@@ -1,0 +1,2780 @@
+{
+ "en": {
+  "kak-napisat-vvedenie-kursovoy": {
+   "slug": "kak-napisat-vvedenie-kursovoy",
+   "svc": "kursovaya",
+   "title": "How to Write a Coursework Introduction: Structure and Example",
+   "desc": "What a coursework introduction consists of: relevance, goal, tasks, object, subject, methods. Step-by-step framework and typical mistakes.",
+   "sec": [
+    [
+     "What Should Be Included in the Introduction",
+     [
+      "The introduction is a 2–3 page section that allows the advisor to determine whether you understand your topic. The order of elements is almost universally standardized:"
+     ],
+     [
+      "Relevance: why the topic is important right now",
+      "Goal: the single outcome you will achieve",
+      "Tasks: 3–5 steps to reach the goal, which correspond to chapters and paragraphs",
+      "Object and Subject: what you are studying and which specific aspect of that object",
+      "Methods: literature analysis, calculation, experiment, survey",
+      "Structure of the work: what the coursework consists of"
+     ]
+    ],
+    [
+     "How to Formulate the Goal and Tasks",
+     [
+      "The goal starts with a result-oriented verb: 'to develop', 'to substantiate', 'to calculate', 'to propose'. The words 'to study' and 'to examine' denote a process rather than a result, and students are frequently asked to rewrite them.",
+      "The tasks mirror the logic of the chapters: the first is theory, the second is analysis or calculation, and the third is proposals. This allows the advisor to immediately see that the work is structurally sound."
+     ],
+     []
+    ],
+    [
+     "Common Mistakes",
+     [],
+     [
+      "Relevance phrased as 'in the modern world...' without figures and facts",
+      "The goal does not match the conclusions in the final section",
+      "The object and subject are swapped",
+      "The introduction is written before the main body and is not updated afterward"
+     ]
+    ],
+    [
+     "Tip",
+     [
+      "Write the introduction last, once the chapters are complete: the formulations will be precise and take 20–30 minutes rather than an entire evening."
+     ],
+     []
+    ]
+   ]
+  },
+  "oformlenie-spiska-literatury-gost": {
+   "slug": "oformlenie-spiska-literatury-gost",
+   "svc": "oformlenie-gost",
+   "title": "How to Format a Reference List According to GOST: Examples for Books, Articles, and Websites",
+   "desc": "Rules for formatting sources according to GOST R 7.0.100 and GOST 7.1: books, articles, websites, laws. Order, numbering, and common mistakes.",
+   "sec": [
+    [
+     "Which GOST to Use",
+     [
+      "In most universities in Kazakhstan and Russia, sources are formatted according to GOST 7.1-2003 or GOST R 7.0.100-2018. The exact standard is always specified in the department guidelines — if it provides its own template, follow it."
+     ],
+     []
+    ],
+    [
+     "Formatting Examples",
+     [],
+     [
+      "Book: Ivanov I. I. Teplotekhnika : uchebnik / I. I. Ivanov. – Almaty : Nauka, 2021. – 320 p.",
+      "Article: Petrov P. P. Analiz poter v teplovykh setyakh / P. P. Petrov // Vestnik VKTU. – 2023. – No. 2. – P. 45–52.",
+      "Website: Page title. – URL: https://… (date of access: 01.12.2026).",
+      "Law: Law of the Republic of Kazakhstan \"On Education\" dated July 27, 2007 No. 319-III."
+     ]
+    ],
+    [
+     "Order of Sources",
+     [
+      "Most commonly, sources are arranged alphabetically: first normative acts, then books and articles in Cyrillic, followed by Latin script, and finally electronic resources. Numbering is continuous, and in-text citations are enclosed in square brackets: [5, p. 12]."
+     ],
+     []
+    ],
+    [
+     "Common Mistakes",
+     [],
+     [
+      "Outdated sources (older than 5–10 years) used where recent ones are required",
+      "In-text citations do not match the numbers in the reference list",
+      "Websites lacking a date of access",
+      "Inconsistent formatting of similar types of sources"
+     ]
+    ]
+   ]
+  },
+  "kak-povysit-originalnost-antiplagiat": {
+   "slug": "kak-povysit-originalnost-antiplagiat",
+   "svc": "antiplagiat",
+   "title": "How to Fairly Increase the Originality of a Text in Anti-Plagiarism Systems",
+   "desc": "Why the originality percentage drops and how to raise it without using rewriting software: citations, paraphrasing, personal calculations, and conclusions.",
+   "sec": [
+    [
+     "Why the percentage is low",
+     [
+      "Most of the time, the culprit is not 'plagiarized' chapters, but minor details: improperly formatted citations, boilerplate phrases from guidelines, textbook definitions, and tables copied in their entirety."
+     ],
+     []
+    ],
+    [
+     "What actually helps",
+     [],
+     [
+      "Format quotations with quotation marks and references—many systems account for them correctly.",
+      "Paraphrase the meaning in your own words rather than simply substituting synonyms.",
+      "Add your own analysis: calculations, comparisons, and conclusions for each chapter.",
+      "Use recent and international sources, translating them and providing proper references.",
+      "Create tables and figures yourself based on data rather than inserting screenshots."
+     ]
+    ],
+    [
+     "What must not be done",
+     [
+      "Character substitution, white text, invisible symbols, and system workarounds are detected by modern anti-plagiarism tools, and the work may be rejected for defense as a result. The honest approach is faster than it seems."
+     ],
+     []
+    ],
+    [
+     "What percentage is required",
+     [
+      "The standard depends on the university and the type of work: for term papers, it is usually 50–70%; for theses, 60–80%; and higher for dissertations. The exact figure can be found in your university regulations."
+     ],
+     []
+    ]
+   ]
+  },
+  "sistemy-antiplagiata-v-kazakhstane": {
+   "slug": "sistemy-antiplagiata-v-kazakhstane",
+   "svc": "antiplagiat",
+   "title": "2026 жылы Қазақстандағы түпнұсқалықты тексеру (антиплагиат) жүйелері: жоғары оқу орындары қайсысын қолданады",
+   "desc": "StrikePlagiarism, Антиплагиат.ВУЗ және Антиплагиат-Казахстан: ҚР жоғары оқу орындарында курстық жұмыстарды, дипломдық жұмыстарды және диссертацияларды қандай жүйемен тексереді, олар нені іздейді және өз оқу орныңыздың жүйесін қалай білуге болады.",
+   "sec": [
+    [
+     "Қысқаша",
+     [
+      "2026 жылы қазақстандық жоғары оқу орындарында түпнұсқалықты тексеру (антиплагиат) жүйелерінің үшеуі жиі кездеседі: StrikePlagiarism.com, Антиплагиат.ВУЗ және отандық Антиплагиат-Казахстан. Сіздің жоғары оқу орныңыз нақты қайсысын пайдаланатыны оның лицензиясына байланысты — әр университеттің өз лицензиясы бар."
+     ],
+     []
+    ],
+    [
+     "StrikePlagiarism.com",
+     [
+      "Польшалық жүйе (Plagiat.pl компаниясы), онымен көптеген өңірлік және медициналық жоғары оқу орындары жұмыс істейді. Ол тек тікелей сәйкестіктерді ғана емес, сөздерді синонимдермен ауыстырып қайта мазмұндауды, сөздердің орын тәртібін өзгертуді де табады, ал есепте жүйені алдау әрекеттерін: әріптерді ауыстыруды, микробос орындар мен көрінбейтін ақ таңбаларды көрсетеді. Жасанды интеллект жазған мәтінді іздеу модулі бар."
+     ],
+     [
+      "Қазақстандық және басқа да ТМД елдері жұмыстарының дерекқоры бойынша тексеру",
+      "Жоғары оқу орнының жеке дерекқоры — бұрын тапсырылған курстық жұмыстар мен дипломдық жұмыстар",
+      "Scopus пен Web of Science ғылыми журналдары, ашық интернет-дереккөздері"
+     ]
+    ],
+    [
+     "Антиплагиат.ВУЗ",
+     [
+      "Ресейлік «Антиплагиат» жүйесінің жоғары оқу орындарына арналған нұсқасы. Оны Қазақстанның ірі университеттері де пайдаланады. Ғаламтор, Ресей мемлекеттік кітапханасының диссертациялар қоры, eLIBRARY және Қазақстан мен Ресей жоғары оқу орындарының ортақ жұмыстар қоры («жоғары оқу орындарының сақинасы») бойынша тексереді."
+     ],
+     []
+    ],
+    [
+     "Антиплагиат-Казахстан",
+     [
+      "Отандық жүйе, 2021 жылдан бері жұмыс істейді және бірқатар қазақстандық университеттерде жоғары оқу орындарына арналған нұсқасы орнатылған. Қазақ тіліндегі жұмыстарды тексеруге өте қолайлы."
+     ],
+     []
+    ],
+    [
+     "Диссертациялар қатаңырақ тексеріледі",
+     [
+      "Жоғары оқу орнында диссертациялық кеңес жұмыс істеуі үшін оның түпнұсқалықты тексеруге (антиплагиатқа), соның ішінде халықаралық дерекқорлар бойынша іздеуге арналған лицензияланған жүйесі болуы тиіс. Сондықтан диссертациялар мен ғылыми мақалалар курстық жұмыстарға қарағанда әлдеқайда ауқымды дерекқорлар бойынша тексеріледі."
+     ],
+     []
+    ],
+    [
+     "Оқу орныңызда қай жүйе екенін қалай білуге болады",
+     [],
+     [
+      "Университет сайтынан «Академиялық адалдық» немесе «Антиплагиат лицензиясы» парақшасын табыңыз — оқу орындары лицензия көшірмесін жариялайды",
+      "Кітапханадан немесе кафедрадан сұраңыз: тексеруді әдетте солар жүргізеді",
+      "Жазбаша жұмыстарды тексеру ережесін қараңыз — онда түпнұсқалықтың шекті мөлшері де көрсетіледі"
+     ]
+    ],
+    [
+     "Қанша пайыз қажет",
+     [
+      "Ел бойынша бірыңғай талап жоқ: шекті деңгейді оқу орнының өзі белгілейді және ол жұмыс түріне байланысты болады — курстық жұмыстар үшін төменірек, ал дипломдық жұмыстар мен диссертациялар үшін жоғарырақ. Нақты көрсеткіш — оқу орныңыздың ресми ережесінде жазылған."
+     ],
+     []
+    ],
+    [
+     "Жұмысты алдын ала қалай тексеруге болады",
+     [
+      "Мәтінді кездейсоқ онлайн-сервистерде тексермеңіз — олар жұмысты өз дерекқорына сақтап қалуы мүмкін, кейін оқу орнында тексергенде ол көшірілген болып шығады. Жұмысты оқу орны қолданатын жүйеде тексеріп, нәтиже есебін талдаған әлдеқайда сенімді: қай үзінділерді дәйексөз ретінде рәсімдеу керек, ал қайсысын өз сөзіңізбен қайта жазу қажет екенін көресіз. Біз тексеруге және есепті талдауға көмектесеміз — осы парақшада өтінім қалдырыңыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "struktura-diplomnoy-raboty": {
+   "slug": "struktura-diplomnoy-raboty",
+   "svc": "vkr-diplom",
+   "title": "Structure of a Thesis: Components and Page Count",
+   "desc": "What parts a thesis (final qualifying work) consists of: title page, assignment, abstract, introduction, chapters, conclusion, references, appendices.",
+   "sec": [
+    [
+     "Mandatory Sections",
+     [],
+     [
+      "Title page and thesis assignment",
+      "Abstract in 2–3 languages (for universities in Kazakhstan: Kazakh, Russian, English)",
+      "Table of contents",
+      "Introduction — 3–5 pages",
+      "Theoretical chapter — 15–20 pages",
+      "Analytical or computational chapter — 20–25 pages",
+      "Practical (project) chapter — 15–20 pages",
+      "Conclusion — 3–4 pages",
+      "References — typically 30–50 sources",
+      "Appendices"
+     ]
+    ],
+    [
+     "Technical Majors",
+     [
+      "Engineering theses additionally include an explanatory calculation note, graphical part (A1 format drawings according to GOST/ESKD standards), and sections on occupational safety, environmental protection, and economics."
+     ],
+     []
+    ],
+    [
+     "How to Stay Afloat",
+     [
+      "Approve the outline with your advisor before writing the text. Submit chapters one by one so that revisions come in portions rather than all at once in the final week."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-podgotovitsya-k-zashchite-diploma": {
+   "slug": "kak-podgotovitsya-k-zashchite-diploma",
+   "svc": "podgotovka-k-zashchite",
+   "title": "How to Prepare for Your Thesis Defense: Presentation, Slides, and Committee Questions",
+   "desc": "A checklist for preparing your thesis defense: a 7-minute report, a 10–12 slide presentation, and answers to common committee questions.",
+   "sec": [
+    [
+     "The 5–7 Minute Report",
+     [
+      "The structure is straightforward: relevance (30 seconds), aims and objectives, chapter-by-chapter overview, main result, and conclusions. Do not read directly from a sheet—the committee will notice this immediately."
+     ],
+     []
+    ],
+    [
+     "The Presentation",
+     [],
+     [
+      "10–12 slides, one slide per idea",
+      "Minimum text, more diagrams, charts, and tables",
+      "Font size no smaller than 24 pt",
+      "The final slide should feature conclusions rather than \"Thank you for your attention\""
+     ]
+    ],
+    [
+     "Common Committee Questions",
+     [],
+     [
+      "What is the scientific novelty or practical significance of the study?",
+      "Why did you choose this particular method?",
+      "Where can the results be applied?",
+      "What would you do differently?"
+     ]
+    ],
+    [
+     "The Day Before the Defense",
+     [
+      "Print out your report, save the presentation to a USB flash drive and the cloud, and check how it opens on a different computer."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-vybrat-zhurnal-scopus-kkson": {
+   "slug": "kak-vybrat-zhurnal-scopus-kkson",
+   "svc": "podbor-zhurnala",
+   "title": "How to Choose a Scopus or CCESQW Journal and Avoid Predatory Publications",
+   "desc": "The differences between Scopus, Web of Science, and CCESQW, how to check a journal, and how to recognize predatory publishers.",
+   "sec": [
+    [
+     "Databases and Lists",
+     [
+      "Scopus and Web of Science are international databases, and publications in them are highly valued for PhD degrees and academic promotions. The CCESQW list (Committee for Quality Assurance in Science and Higher Education of the Republic of Kazakhstan) is a register of Kazakhstani journals whose publications are recognized for master's and doctoral students."
+     ],
+     []
+    ],
+    [
+     "How to Check a Journal",
+     [],
+     [
+      "Find the journal in Scopus Sources or the Web of Science Master Journal List using its ISSN",
+      "Verify that indexing has not been discontinued",
+      "Compare the journal's website with the official one—predatory journals often have clones",
+      "Check the quartile (Q1–Q4) in SJR or Scopus"
+     ]
+    ],
+    [
+     "Signs of a Predatory Journal",
+     [],
+     [
+      "Promise publication within a week",
+      "Accept articles on any topic whatsoever",
+      "Lack a genuine peer-review process",
+      "Send invitation emails from free email services"
+     ]
+    ],
+    [
+     "Timelines",
+     [
+      "Peer review in reputable journals takes 2 to 6 months. If publication is required by the defense deadline, start well in advance."
+     ],
+     []
+    ]
+   ]
+  },
+  "otchet-po-praktike-kak-napisat": {
+   "slug": "otchet-po-praktike-kak-napisat",
+   "svc": "otchet-po-praktike",
+   "title": "How to Write an Internship Report: Structure, Daily Log, and Reference",
+   "desc": "What is included in academic, industrial, and pre-graduation internship reports, how to maintain a daily log, and what to write in the conclusions.",
+   "sec": [
+    [
+     "Report Structure",
+     [],
+     [
+      "Title page and individual assignment",
+      "Internship daily log with dates and types of work",
+      "Introduction: purpose and objectives of the internship",
+      "Company overview: structure, activities, performance indicators",
+      "Completed tasks: what you accomplished independently",
+      "Conclusion and findings",
+      "Appendices: documents, diagrams, calculations"
+     ]
+    ],
+    [
+     "Daily Log",
+     [
+      "Record your tasks every day, even briefly. Trying to reconstruct a month of internship from memory on the final evening is the most common and stressful situation."
+     ],
+     []
+    ],
+    [
+     "Pre-Graduation Internship",
+     [
+      "Its report serves as the foundation for the second chapter of your thesis. Collect company data immediately in the format required for subsequent analysis: tables, 3-year performance indicators, and diagrams."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-sdelat-chertezh-v-kompas-po-gost": {
+   "slug": "kak-sdelat-chertezh-v-kompas-po-gost",
+   "svc": "chertezhi",
+   "title": "Drawings in KOMPAS-3D according to GOST: Frame, Title Block, Dimensions",
+   "desc": "Key ESKD requirements for engineering drawings in KOMPAS-3D and AutoCAD: formats, frames, title blocks, line types, dimensions, and surface roughness.",
+   "sec": [
+    [
+     "Format and Frame",
+     [
+      "Formats A4–A1 comply with GOST 2.301, featuring a frame with 20 mm margins on the left and 5 mm on the remaining sides, alongside a title block pursuant to GOST 2.104 in the bottom right corner. In KOMPAS-3D, these parameters are defined within the sheet properties."
+     ],
+     []
+    ],
+    [
+     "Lines and Dimensions",
+     [],
+     [
+      "Line types comply with GOST 2.303: solid main, thin, center, and dashed lines",
+      "Dimensions comply with GOST 2.307 and must not be duplicated",
+      "Surface roughness complies with GOST 2.309",
+      "Threads comply with GOST 2.311"
+     ]
+    ],
+    [
+     "Common Normative Control Comments",
+     [],
+     [
+      "Incorrectly filled title block",
+      "Missing material designation",
+      "Dimensions intersecting with drawing lines",
+      "Scale outside the standard series"
+     ]
+    ],
+    [
+     "Files",
+     [
+      "Submit both the source file (.cdw, .dwg) and the PDF version: the instructor can open the PDF on any computer, while the source file is required for revisions."
+     ],
+     []
+    ]
+   ]
+  },
+  "aktualnost-temy-kak-napisat": {
+   "slug": "aktualnost-temy-kak-napisat",
+   "svc": "dissertatsiya",
+   "title": "How to Write the Relevance of a Thesis and Master's Dissertation",
+   "desc": "The relevance formula for Master's and PhD dissertations: problem, data, research gap, and the contribution of the study.",
+   "sec": [
+    [
+     "Four-Step Formula",
+     [],
+     [
+      "Problem: what is wrong in science or practice",
+      "Facts: figures, statistics, regulatory documents, state programs",
+      "Gap: what has not been studied or resolved yet",
+      "Contribution: what exactly your work will add"
+     ]
+    ],
+    [
+     "Sources for Relevance",
+     [
+      "State programs and addresses, industry statistics, and recent Scopus reviews from the last 3–5 years. References to specific figures convince the committee better than general words."
+     ],
+     []
+    ],
+    [
+     "Common Mistakes",
+     [],
+     [
+      "Relevance spanning three pages without specifics",
+      "No connection to the aim of the work",
+      "References to outdated data"
+     ]
+    ]
+   ]
+  },
+  "kak-napisat-zaklyuchenie-i-vyvody": {
+   "slug": "kak-napisat-zaklyuchenie-i-vyvody",
+   "svc": "kursovaya",
+   "title": "How to Write a Conclusion and Chapter Summaries",
+   "desc": "How chapter summaries differ from the conclusion, how long they should be, and how to link them with the research objectives from the introduction.",
+   "sec": [
+    [
+     "Chapter Summaries",
+     [
+      "These are 1–2 paragraphs at the end of each chapter explaining what was discovered and what implications it has for the next chapter. No new facts or citations should be included."
+     ],
+     []
+    ],
+    [
+     "Conclusion",
+     [
+      "The conclusion mirrors the logic of the objectives outlined in the introduction: one paragraph with a result for each objective. The final paragraph addresses the research goal and its practical significance."
+     ],
+     []
+    ],
+    [
+     "5-Minute Check",
+     [],
+     [
+      "Every objective from the introduction corresponds to a specific finding",
+      "The research goal in the conclusion is formulated identically to the introduction",
+      "There are no phrases such as \"this paper examined\" without stating a result"
+     ]
+    ]
+   ]
+  },
+  "plan-diploma-za-vecher": {
+   "slug": "plan-diploma-za-vecher",
+   "svc": "vkr-diplom",
+   "title": "How to Draft a Thesis Outline in a Single Evening",
+   "desc": "A step-by-step method for creating a graduation thesis outline: from the research topic to objectives, chapters, and sections—and getting it approved by your supervisor.",
+   "sec": [
+    [
+     "Step 1. Topic → Objective",
+     [
+      "Reformulate your topic into a concrete result: the topic \"Energy conservation in a boiler house\" → the objective \"To develop measures for reducing heat losses in boiler house N\"."
+     ],
+     []
+    ],
+    [
+     "Step 2. Objective → Tasks",
+     [
+      "Define 3–5 tasks, with each task representing a future section: reviewing approaches, analyzing the object, performing calculations, proposing solutions, and evaluating the effect."
+     ],
+     []
+    ],
+    [
+     "Step 3. Tasks → Chapters",
+     [],
+     [
+      "Chapter 1 – Theory and literature review",
+      "Chapter 2 – Object analysis or calculation",
+      "Chapter 3 – Proposals and their evaluation"
+     ]
+    ],
+    [
+     "Step 4. Approval",
+     [
+      "Send the outline to your supervisor before writing the text. Five minutes of approval saves weeks of rewriting."
+     ],
+     []
+    ]
+   ]
+  },
+  "sessiya-plan-na-7-dney": {
+   "slug": "sessiya-plan-na-7-dney",
+   "svc": "zadaniya",
+   "title": "Exam Session Ahead: A 7-Day Preparation Plan",
+   "desc": "How to manage the week before exam session: clearing debts on complex engineering assignments and laboratory works, preparing for exams, sleep, and daily routine.",
+   "sec": [
+    [
+     "Day 1. Review",
+     [
+      "List all academic debts: complex engineering assignments, laboratory works, term papers, and course clearances. Identify what is blocking your exam admission—this is your top priority."
+     ],
+     []
+    ],
+    [
+     "Days 2–4. Clearing Admissions",
+     [
+      "Focus on one major task per day plus 2–3 minor ones. If you are falling behind, it is better to honestly negotiate with the instructor or ask for help immediately rather than letting things accumulate."
+     ],
+     []
+    ],
+    [
+     "Days 5–6. Exams",
+     [],
+     [
+      "Divide the exam questions into blocks of 5–7 topics",
+      "Answer aloud—this improves retention significantly",
+      "Take a 10-minute break every 50 minutes"
+     ]
+    ],
+    [
+     "Day 7. Rest",
+     [
+      "Review without learning new material and get 7–8 hours of sleep: memory consolidation happens during the night."
+     ],
+     []
+    ]
+   ]
+  },
+  "pochemu-nelzya-pisat-rabotu-cherez-ii": {
+   "slug": "pochemu-nelzya-pisat-rabotu-cherez-ii",
+   "svc": "snizhenie-ii",
+   "title": "Why You Should Not Write a Term Paper or Thesis Using an AI: The Risks",
+   "desc": "What happens if you submit a paper written by ChatGPT or another neural network: AI detectors, limited plagiarism checks, fabricated sources and figures, questions during the defense, and how to use AI safely.",
+   "sec": [
+    [
+     "In Short",
+     [
+      "A neural network can generate smooth text in a minute, making it seem like your term paper or thesis is ready. In reality, such work usually creates more problems than it solves: it gets flagged by detectors, contains errors and fabricated sources, and fixing it later takes longer than writing it properly."
+     ],
+     []
+    ],
+    [
+     "1. Universities Check Papers for AI",
+     [
+      "The verification systems used by universities in Kazakhstan and Russia now include modules for detecting text generated by artificial intelligence. The report highlights fragments that resemble machine-generated text, and the reviewer sees the overall percentage. These systems are constantly updated and learn to recognize new models and texts processed by paraphrasing tools."
+     ],
+     []
+    ],
+    [
+     "2. Limited Number of Submission Attempts",
+     [
+      "In many universities, the number of official paper reviews is limited by regulations—often only a few attempts are allowed. If the first check reveals a high percentage of AI content, you only have one or two attempts left to fix it. Every failed attempt means stress, missed deadlines, and sometimes disqualification from the thesis defense."
+     ],
+     []
+    ],
+    [
+     "3. Removing AI Markers Independently is Nearly Impossible",
+     [
+      "Synonym replacement, humanizers, and paraphrasers do not change the core issue—the text structure, which is what detectors use to recognize AI. Furthermore, text processed by such services degrades: strange words appear, and key terms and meaning are lost. Your advisor will notice this immediately."
+     ],
+     []
+    ],
+    [
+     "4. Neural Networks Fabricate Facts",
+     [],
+     [
+      "Non-existent sources: books, articles, and authors that do not exist",
+      "Incorrect numbers, dates, and statistics that sound convincing",
+      "Outdated regulations and laws",
+      "Errors in formulas and calculations—the neural network makes confident mistakes",
+      "General phrases without any connection to your enterprise, data, or departmental guidelines"
+     ]
+    ],
+    [
+     "5. The Defense Will Reveal Everything",
+     [
+      "The committee asks questions about the work: why this method was chosen, where the figures came from, and what new contribution you made. If the work was 'written' by a neural network, answering these questions is difficult—and it becomes obvious immediately."
+     ],
+     []
+    ],
+    [
+     "6. Consequences for Academic Integrity",
+     [
+      "University regulations on academic integrity treat unoriginal work as a violation. The paper may be rejected, the student barred from the defense, or the grade annulled altogether."
+     ],
+     []
+    ],
+    [
+     "Can You Use AI at All?",
+     [
+      "Yes, as an assistant rather than an author: to understand a topic, draft an outline, or find ideas for literature review. However, any figures, facts, and references generated by the neural network must be verified against real sources, as it frequently makes mistakes even in simple matters. The text of the paper must be your own."
+     ],
+     []
+    ],
+    [
+     "If Your Paper Has Already Been Written by AI",
+     [
+      "Do not waste your check attempts on experiments with humanizers. We scan the text with a detector, and then a human author manually reworks it: correcting facts, selecting real sources, and adding specific details and your personal data. The cost depends on the AI percentage and the number of pages—send us your report for a free evaluation."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-ponizit-ii-v-tekste": {
+   "slug": "kak-ponizit-ii-v-tekste",
+   "svc": "snizhenie-ii",
+   "title": "How to Reduce the AI Percentage in a Text and Why AI Humanizers Do Not Help",
+   "desc": "Did the detector show a high AI percentage in your term paper, thesis, or article? We examine how detectors work, why humanizers and paraphrasers do not save the day, and what actually helps.",
+   "sec": [
+    [
+     "Why the Detector Detects AI",
+     [
+      "Detectors do not look for specific words, but rather for the 'smoothness' of the text: uniform sentence lengths, predictable turns of phrase, general phrases without specifics, and identical paragraph structures. This is precisely how neural networks write—smooth and correct, yet faceless.",
+      "Therefore, the AI percentage can be high even for text written by a human, provided it was written in a very formulaic manner. Conversely, detectors almost ignore lively text enriched with examples and figures."
+     ],
+     []
+    ],
+    [
+     "Why Humanizers Do Not Work",
+     [
+      "‘Humanizer’ services and paraphrasers promise to remove AI in a single click. In practice, they do one of two things: either they slightly change the words—and the detector still sees the same structure—or they break the text to the point where strange words, errors, and a loss of meaning emerge."
+     ],
+     [
+      "The academic style turns into a set of synonyms that a supervisor will immediately notice",
+      "Terms are replaced with everyday words, leading to a loss of meaning",
+      "New detectors are specifically trained to recognize texts that have undergone paraphrasing",
+      "Invisible characters and letter substitutions appear in anti-plagiarism reports as an attempted deception"
+     ]
+    ],
+    [
+     "What Actually Reduces the AI Percentage",
+     [],
+     [
+      "Rewrite the fragment in your own words rather than merely swapping words",
+      "Add specifics: figures, dates, enterprise names, and personal calculations",
+      "Cite real sources and incorporate facts from them",
+      "Vary sentence lengths and use natural transitional phrases between ideas",
+      "Add your own conclusions and evaluation—things that a neural network does not know"
+     ]
+    ],
+    [
+     "How Much Time It Takes",
+     [
+      "Manual revision takes approximately 15–30 minutes per page, provided the author understands the subject matter. For a 60-page thesis, this amounts to several days of work, which is why many delegate it to a specialist."
+     ],
+     []
+    ],
+    [
+     "How We Help",
+     [
+      "We check the text with a detector, after which a human author manually revises the problematic fragments: preserving the meaning and academic style, while adding specifics and sources. No humanizers or 'bypasses'. Leave a request at the bottom of the page, and we will evaluate the volume free of charge."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-proverit-tekst-na-ii": {
+   "slug": "kak-proverit-tekst-na-ii",
+   "svc": "snizhenie-ii",
+   "title": "How to Check Your Text for AI Before Submitting It to a University",
+   "desc": "How universities check assignments for AI-generated text, how accurate AI detectors are, and how to check your term paper or thesis in advance to avoid unpleasant surprises.",
+   "sec": [
+    [
+     "Do universities check for AI?",
+     [
+      "Yes, increasingly often. Plagiarism detection systems used by universities are adding modules to identify text generated by artificial intelligence. The report highlights fragments that resemble machine-generated text and provides an overall percentage."
+     ],
+     []
+    ],
+    [
+     "How accurate are detectors?",
+     [
+      "No detector offers one hundred percent accuracy; they estimate probability. Errors occur in both directions—formulaic \"human\" writing can receive a high percentage, while well-revised text can get a low one. Therefore, what matters is not just the percentage, but also how the text reads."
+     ],
+     []
+    ],
+    [
+     "How to check in advance",
+     [],
+     [
+      "Check your work in the same system your university uses, as results from different services vary significantly.",
+      "Look not only at the overall percentage but also at the highlighted fragments.",
+      "Do not upload your text to random free services, as some of them save it to a database.",
+      "After making edits, check the text again: the percentage should decrease in the highlighted areas."
+     ]
+    ],
+    [
+     "If the percentage is high",
+     [
+      "Do not try to \"trick\" the detector with a paraphraser—read our article on why humanizers do not help. A reliable approach is to manually revise the fragments by adding specific details. We perform such revisions and check the results both before and after."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-podnyat-originalnost-diplomnoy": {
+   "slug": "kak-podnyat-originalnost-diplomnoy",
+   "svc": "povyshenie-originalnosti",
+   "title": "How to Increase the Originality of Your Diploma Thesis to the Required Percentage",
+   "desc": "A step-by-step guide on how to honestly increase the originality of a final qualification work or diploma thesis: identifying problem areas, properly formatting citations, rewriting the text, and avoiding system bypasses.",
+   "sec": [
+    [
+     "Step 1. Find out the standard and the system",
+     [
+      "The originality threshold is set by the university itself and varies for term papers, diploma theses, and dissertations. Find out the exact figure in the university regulations or at your department, as well as the system that will be used for checking — StrikePlagiarism, Antiplagiat.VUZ, or another."
+     ],
+     []
+    ],
+    [
+     "Step 2. Identify what drags your score down",
+     [],
+     [
+      "Definitions and theory taken from textbooks",
+      "Quotations without quotation marks and references",
+      "Regulatory documents and GOST standards inserted in full",
+      "Description of the enterprise from its website",
+      "Standard phrases from the methodological guidelines"
+     ]
+    ],
+    [
+     "Step 3. Format citations correctly",
+     [
+      "Many systems allow correctly formatted citations to be accounted for separately. Enclose the fragment in quotation marks and provide a reference to the source — this is no longer plagiarism, but quoting."
+     ],
+     []
+    ],
+    [
+     "Step 4. Paraphrase the text meaningfully",
+     [
+      "Do not just swap words for synonyms: retell the idea in your own words, combine multiple sources, add comparisons and your own conclusions. Build tables and charts yourself based on the data."
+     ],
+     []
+    ],
+    [
+     "What not to do",
+     [
+      "Replacing letters with Cyrillic/Latin lookalikes, white text, invisible spaces, inserting text as images — modern systems flag all of these in the report as manipulation attempts. This can lead to your work being rejected from defense."
+     ],
+     []
+    ],
+    [
+     "No time?",
+     [
+      "We check the work in the required system and manually rewrite matching fragments, format citations, and add analysis. Leave a request and we will tell you how long it will take."
+     ],
+     []
+    ]
+   ]
+  },
+  "sinonimayzery-i-obhod-antiplagiata": {
+   "slug": "sinonimayzery-i-obhod-antiplagiata",
+   "svc": "povyshenie-originalnosti",
+   "title": "Spinners and Anti-Plagiarism Bypasses: Why It Is a Bad Idea",
+   "desc": "Why text spinners, character substitution, and anti-plagiarism «bypasses» do not work in 2026, and what risks students face. What to do instead.",
+   "sec": [
+    [
+     "What «Bypasses» Offer",
+     [],
+     [
+      "Text spinners — automated word substitution",
+      "Replacing Cyrillic letters with similar Latin ones",
+      "Invisible characters and white text between words",
+      "Inserting text as images or formulas"
+     ]
+    ],
+    [
+     "Why It Does Not Work",
+     [
+      "Checking systems used by universities are capable of detecting paraphrasing via synonyms and word rearrangement, and they also flag manipulation attempts in the report, such as character substitution, micro-spaces, and white symbols. Reviewers immediately see reports with such marks."
+     ],
+     []
+    ],
+    [
+     "What Risks Students Face",
+     [
+      "At best, the work will be sent back for revision; at worst, you may not be allowed to defend it due to academic integrity regulations. Furthermore, text processed by a spinner is poorly readable, and the supervisor will immediately notice strange words instead of proper terminology."
+     ],
+     []
+    ],
+    [
+     "What to Do Instead",
+     [
+      "Properly format citations, paraphrase meanings in your own words, and add your own analysis and calculations. If you are short on time, let a professional handle it: we perform manual rewriting that successfully passes checks legitimately."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-napisat-diplomnuyu-rabotu": {
+   "slug": "kak-napisat-diplomnuyu-rabotu",
+   "svc": "vkr-diplom",
+   "title": "How to Write a Thesis: A Step-by-Step Guide from Topic Selection to Defense",
+   "desc": "A step-by-step guide to writing a diploma thesis (final qualifying work): topic, outline, literature, chapters, plagiarism check, standard compliance, and defense preparation. Timelines for each stage.",
+   "sec": [
+    [
+     "Stage 1. Topic and Advisor (Week 1)",
+     [
+      "Choose a topic with readily available data: practical cases, an enterprise, or accessible statistics. Immediately coordinate the wording and outline with your advisor to save weeks of revisions."
+     ],
+     []
+    ],
+    [
+     "Stage 2. Literature and Outline (Week 2)",
+     [
+      "Gather 30–50 sources: textbooks, articles from the last 5 years, and regulatory documents. Use them to compile a detailed outline including subsections."
+     ],
+     []
+    ],
+    [
+     "Stage 3. Chapters (Weeks 3–8)",
+     [],
+     [
+      "Theoretical chapter: concepts, approaches, and literature review",
+      "Analytical chapter: analysis of the subject, data, and calculations",
+      "Practical chapter: your proposals and their justification",
+      "Submit chapters to your advisor one by one"
+     ]
+    ],
+    [
+     "Stage 4. Introduction, Conclusion, and Checks (Week 9)",
+     [
+      "The introduction and conclusion are written last. Afterward, perform a plagiarism check (e.g., via StrikePlagiarism), format according to standards, and undergo standard compliance control."
+     ],
+     []
+    ],
+    [
+     "Stage 5. Defense (Week 10)",
+     [
+      "A 5–7 minute presentation speech, a 10–12 slide presentation, and Q&A preparation. Learn more in the article on defense preparation."
+     ],
+     []
+    ],
+    [
+     "If Deadlines Are Pressing",
+     [
+      "We assist at any stage: from the outline to defense preparation, with revisions until final submission. Send us your topic and deadline for a free evaluation."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-vybrat-temu-diploma": {
+   "slug": "kak-vybrat-temu-diploma",
+   "svc": "vkr-diplom",
+   "title": "How to Choose a Thesis Topic: 7 Rules",
+   "desc": "How to choose a graduation thesis or diploma topic to make writing and defense easier: data, interest, supervisor, relevance. Examples of successful and unsuccessful formulations.",
+   "sec": [
+    [
+     "7 Rules for Choosing a Topic",
+     [],
+     [
+      "Access to data is available: internship, enterprise, open statistics",
+      "The topic continues your term paper — part of the work is already done",
+      "The supervisor is an expert in this field",
+      "The formulation is narrow: not \"Economy of Kazakhstan\", but a specific task for a specific object",
+      "Fresh sources from the last 5 years are available",
+      "A practical result can be offered",
+      "The topic interests you — you will have to write it for several months"
+     ]
+    ],
+    [
+     "Successful and Unsuccessful Formulation",
+     [
+      "Unsuccessful: \"Problems of energy saving\". Successful: \"Improving the energy efficiency of the boiler house of LLP '...' through waste gas heat recovery\". The second one immediately makes the object, task, and result clear."
+     ],
+     []
+    ],
+    [
+     "Need Help with Your Topic?",
+     [
+      "We will select a topic based on your data and department requirements and draft a plan for approval with your supervisor."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-napisat-zaklyuchenie-diploma": {
+   "slug": "kak-napisat-zaklyuchenie-diploma",
+   "svc": "vkr-diplom",
+   "title": "How to Write a Thesis Conclusion: Structure and Example",
+   "desc": "What to write in the conclusion of a graduation thesis and capstone project: task conclusions, results, practical significance. Length, structure, common mistakes.",
+   "sec": [
+    [
+     "Structure of the Conclusion",
+     [],
+     [
+      "A single sentence stating the objective of the study",
+      "Conclusions for each task from the introduction in chronological order",
+      "Main result: what has been proposed and what it achieves",
+      "Practical significance and potential areas of application",
+      "Prospects for further research"
+     ]
+    ],
+    [
+     "Length",
+     [
+      "Typically 2–4 pages for a bachelor's thesis and 3–5 pages for a master's dissertation. The conclusion does not retell the chapters, but summarizes the findings."
+     ],
+     []
+    ],
+    [
+     "Common Mistakes",
+     [],
+     [
+      "Introducing new data that was not presented in the chapters",
+      "Conclusions that do not align with the tasks outlined in the introduction",
+      "General statements instead of specific results",
+      "An excessively long conclusion that resembles a summary"
+     ]
+    ]
+   ]
+  },
+  "kak-napisat-kursovuyu-za-nedelyu": {
+   "slug": "kak-napisat-kursovuyu-za-nedelyu",
+   "svc": "kursovaya",
+   "title": "How to Write a Course Paper in a Week: A Day-by-Day Plan",
+   "desc": "A realistic plan on how to write a course paper in 7 days: literature, outline, chapters, introduction, formatting, and checking. What to do if you are running out of time.",
+   "sec": [
+    [
+     "Day-by-Day Plan",
+     [],
+     [
+      "Day 1: Approve the topic and outline, gather 15–20 sources",
+      "Day 2: Theoretical chapter",
+      "Day 3: Data collection for the practical part",
+      "Day 4: Calculations or analysis, practical chapter",
+      "Day 5: Introduction and conclusion",
+      "Day 6: Formatting according to the guidelines, bibliography",
+      "Day 7: Plagiarism check (StrikePlagiarism) and revisions"
+     ]
+    ],
+    [
+     "How to Speed Up",
+     [
+      "Use the department's guidelines as a basis—they often already contain the structure and sample calculations. Write directly in the formatted template rather than a draft."
+     ],
+     []
+    ],
+    [
+     "If the Week Has Already Passed",
+     [
+      "We accept urgent course papers starting from 1–3 days, depending on the volume and complexity of calculations. Send us your topic and deadline, and we will immediately tell you if it is feasible."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-oformit-kursovuyu-po-gost": {
+   "slug": "kak-oformit-kursovuyu-po-gost",
+   "svc": "oformlenie-gost",
+   "title": "How to Format a Course Paper According to GOST: Margins, Font, Numbering",
+   "desc": "Requirements for course paper formatting according to GOST 7.32 and university guidelines: margins, font, line spacing, headings, page numbering, tables, and figures.",
+   "sec": [
+    [
+     "Main Parameters",
+     [],
+     [
+      "Times New Roman font, 14 pt, 1.5 line spacing (unless specified otherwise in your institutional guidelines)",
+      "Margins: left 30 mm, right 10–15 mm, top and bottom 20 mm",
+      "Paragraph indent 1.25 cm, justified alignment",
+      "Page numbers centered at the bottom, no page number on the title page",
+      "Chapter headings start on a new page"
+     ]
+    ],
+    [
+     "Tables and Figures",
+     [
+      "The title of a table is written above it: 'Table 1 – Title'. The caption for a figure is placed below it: 'Figure 1 – Title'. Every table and figure in the text must have a corresponding reference."
+     ],
+     []
+    ],
+    [
+     "The Main Rule",
+     [
+      "Your department's guidelines take precedence over general GOST standards. If they contain specific requirements, follow them—norm-control checks compliance precisely against those rules."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-napisat-magisterskuyu-dissertatsiyu": {
+   "slug": "kak-napisat-magisterskuyu-dissertatsiyu",
+   "svc": "dissertatsiya",
+   "title": "How to Write a Master’s Thesis: Structure and Stages",
+   "desc": "The structure of a master's thesis, stage-by-stage workflow by semester, publications, approbation, plagiarism check, and pre-defense. How a master's thesis differs from an undergraduate diploma project.",
+   "sec": [
+    [
+     "How It Differs from an Undergraduate Diploma",
+     [
+      "A master's thesis is a piece of independent research: it must feature scientific novelty, a literature review with critical analysis, an experiment or calculation, and the approbation of results—such as a publication or a conference presentation."
+     ],
+     []
+    ],
+    [
+     "Structure",
+     [],
+     [
+      "Introduction: relevance, aim, objectives, object, subject, novelty, practical significance",
+      "Chapter 1 — Literature Review and Problem Statement",
+      "Chapter 2 — Research Methodology",
+      "Chapter 3 — Results and Discussion",
+      "Conclusion, references (typically 50–100 sources), appendices"
+     ]
+    ],
+    [
+     "Stages by Semester",
+     [],
+     [
+      "1st semester: topic approval, outline, literature review",
+      "2nd semester: methodology, data collection, first publication",
+      "3rd semester: results, second publication or conference presentation",
+      "4th semester: manuscript finalization, plagiarism check, pre-defense, defense"
+     ]
+    ],
+    [
+     "How We Can Help",
+     [
+      "We support master's students from topic selection to the final defense: outline development, chapter consultations, data analysis, preparation of research papers for approbation, and presentation design for the defense."
+     ],
+     []
+    ]
+   ]
+  },
+  "nauchnaya-novizna-dissertatsii": {
+   "slug": "nauchnaya-novizna-dissertatsii",
+   "svc": "dissertatsiya",
+   "title": "Scientific Novelty of a Dissertation: How to Formulate It with Examples",
+   "desc": "What scientific novelty means in Master's and PhD dissertations, how to formulate it, and how it differs from practical significance. Examples of formulations.",
+   "sec": [
+    [
+     "What Is Novelty",
+     [
+      "This is what you have obtained for the first time: a new method, model, relationship, refined classification, or the application of a known method to a new object. Novelty is a result, not a research topic."
+     ],
+     []
+    ],
+    [
+     "How to Formulate It",
+     [
+      "Start with result-oriented verbs: \"it is proposed for the first time,\" \"a model has been developed,\" \"a relationship has been established,\" \"a methodology has been refined.\" Each point of novelty must be supported by a chapter and a publication."
+     ],
+     []
+    ],
+    [
+     "Novelty and Practical Significance",
+     [
+      "Novelty answers the question \"what new knowledge has been obtained?\", while practical significance answers \"where can this be applied?\" These are often confused during pre-defense."
+     ],
+     []
+    ],
+    [
+     "Common Mistakes",
+     [],
+     [
+      "Novelty is formulated as a task (\"to investigate...\")",
+      "Points of novelty are not supported by the results",
+      "Overly general formulations lacking a clear object"
+     ]
+    ]
+   ]
+  },
+  "kak-napisat-literaturnyy-obzor": {
+   "slug": "kak-napisat-literaturnyy-obzor",
+   "svc": "dissertatsiya",
+   "title": "How to Write a Literature Review for a Thesis or Research Article",
+   "desc": "How to search for sources, structure a literature review, and write critically rather than merely summarizing. How many sources are required.",
+   "sec": [
+    [
+     "Where to Find Sources",
+     [],
+     [
+      "Scopus, Web of Science, Google Scholar — international articles",
+      "eLIBRARY and КиберЛенинка — Russian-language publications",
+      "КОКСНВО-listed journals — Kazakhstani publications",
+      "Dissertations and thesis abstracts in your research field"
+     ]
+    ],
+    [
+     "How to Structure the Review",
+     [
+      "Organize by research themes and problems rather than by author: identify existing approaches, where they diverge, and what gaps remain unexplored. Conclude the review with a synthesis that leads directly to your research objective."
+     ],
+     []
+    ],
+    [
+     "Critical Analysis Instead of Summary",
+     [
+      "Compare and contrast: \"While Study A found that..., Study B demonstrated that...\". Highlight methodological and theoretical limitations. This critical synthesis is precisely what distinguishes a literature review from a basic summary."
+     ],
+     []
+    ],
+    [
+     "How Many Sources Are Needed",
+     [
+      "A master's thesis typically requires 50–100 sources, whereas a Scopus research article generally requires 25–50, with a substantial portion published within the last 5 years."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-opublikovat-statyu-v-scopus": {
+   "slug": "kak-opublikovat-statyu-v-scopus",
+   "svc": "nauchnaya-statya",
+   "title": "How to Publish a Paper in Scopus: A Step-by-Step Guide",
+   "desc": "How to choose a Scopus journal, prepare your manuscript, go through the peer-review process, and avoid predatory journals. Publication timelines and common reasons for rejection.",
+   "sec": [
+    [
+     "Step 1. Choose a Journal",
+     [
+      "Verify the journal directly in the Scopus database: ensure it is on the active list rather than discontinued. Check the quartile, subject area, peer-review timeline, and specific author guidelines."
+     ],
+     []
+    ],
+    [
+     "Step 2. Prepare the Manuscript",
+     [],
+     [
+      "IMRAD structure: Introduction, Methods, Results, and Discussion",
+      "References: 25–50 sources, with a strong emphasis on recent international publications",
+      "High-quality academic English",
+      "Strict adherence to the journal's formatting guidelines"
+     ]
+    ],
+    [
+     "Step 3. Peer Review",
+     [
+      "Typically takes from 1 to 6 months. Revisions are almost always requested—address every comment point by point in your response letter to the reviewers."
+     ],
+     []
+    ],
+    [
+     "How to Avoid Scams",
+     [],
+     [
+      "Guaranteed publication for a fee without peer review is a red flag",
+      "The journal's website does not match the official data in Scopus",
+      "Unrealistically short review periods, such as \"within a week\""
+     ]
+    ],
+    [
+     "How We Can Help",
+     [
+      "We select a suitable journal for your topic, prepare and translate the manuscript, and assist with drafting responses to reviewers."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-oformit-chertezh-po-eskd": {
+   "slug": "kak-oformit-chertezh-po-eskd",
+   "svc": "chertezhi",
+   "title": "How to Format an Engineering Drawing According to GOST: Frames, Title Blocks, and Formats",
+   "desc": "Key GOST requirements for engineering drawings in term papers and diploma projects: formats, frames, title blocks, scales, lines, and dimensions.",
+   "sec": [
+    [
+     "Formats and Frames",
+     [
+      "Standard formats: A4, A3, A2, A1. The frame is drawn with a 20 mm indent on the left and 5 mm on the other sides. In the bottom-right corner is the title block (stamp)."
+     ],
+     []
+    ],
+    [
+     "Title Block",
+     [
+      "The title block indicates the name of the product, document designation, scale, material, sheet numbers, and the names of the designer and reviewer. Different forms are used for the first sheet and subsequent sheets."
+     ],
+     []
+    ],
+    [
+     "Lines, Scales, and Dimensions",
+     [],
+     [
+      "Solid thick line — visible contour, thin line — dimension and extension lines",
+      "Dashed line — hidden contour, chain-dotted line — centerlines",
+      "Scales from the standard series: 1:1, 1:2, 1:5, 2:1, etc.",
+      "Dimensions are specified in millimeters without units of measurement"
+     ]
+    ],
+    [
+     "Need Help?",
+     [
+      "We will create drawings in КОМПАС or AutoCAD in accordance with GOST and department requirements, in cdw, dwg, dxf, and pdf formats."
+     ],
+     []
+    ]
+   ]
+  },
+  "kompas-ili-autocad": {
+   "slug": "kompas-ili-autocad",
+   "svc": "chertezhi",
+   "title": "KOMPAS or AutoCAD: Which to Choose for Your Coursework and Diploma Project",
+   "desc": "How KOMPAS-3D and AutoCAD differ, what is typically required in universities in Kazakhstan and Russia, and in what format to submit engineering drawings.",
+   "sec": [
+    [
+     "KOMPAS-3D",
+     [
+      "A Russian CAD system originally designed for the ESKD (Unified System for Design Documentation) standards: drawing borders, title blocks, bills of materials, and standard components are available out of the box. It is frequently required in mechanical engineering and power engineering programs."
+     ],
+     []
+    ],
+    [
+     "AutoCAD",
+     [
+      "A universal CAD system widely used in construction, architecture, and electrical engineering. ESKD compliance requires configuring templates."
+     ],
+     []
+    ],
+    [
+     "Which to Choose",
+     [
+      "Consult your guidelines and department requirements: if the .cdw format is specified, you need KOMPAS; if .dwg, you need AutoCAD. If it is optional, KOMPAS is generally more convenient for mechanical engineering, while AutoCAD is preferred for construction."
+     ],
+     []
+    ],
+    [
+     "How We Can Help",
+     [
+      "We create technical drawings in both systems and can deliver results in multiple formats simultaneously."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-napisat-otchet-po-praktike": {
+   "slug": "kak-napisat-otchet-po-praktike",
+   "svc": "otchet-po-praktike",
+   "title": "How to Write a Internship Report: Structure, Daily Log, and Reference",
+   "desc": "The structure of educational, professional, and pre-graduation internship reports, how to fill out the daily log, and what to write in each section.",
+   "sec": [
+    [
+     "Report Structure",
+     [],
+     [
+      "Title page and individual assignment",
+      "Introduction: goals and objectives of the internship",
+      "Company profile: history, structure, and operations",
+      "Description of completed work by day or by tasks",
+      "Analysis and proposals",
+      "Conclusion, references, and appendices"
+     ]
+    ],
+    [
+     "Internship Log",
+     [
+      "Records are maintained on a daily basis: date, work performed, and signature of the company supervisor. The log must correspond to the report section on completed work."
+     ],
+     []
+    ],
+    [
+     "Pre-Graduation Internship",
+     [
+      "Its report is essentially a draft of the thesis's analytical chapter. Collect company data in a way that allows them to be used directly in your final qualifying work."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-sdelat-prezentatsiyu-k-diplomu": {
+   "slug": "kak-sdelat-prezentatsiyu-k-diplomu",
+   "svc": "podgotovka-k-zashchite",
+   "title": "How to Create a Thesis Defense Presentation: Slide Structure",
+   "desc": "How many slides are needed for a graduation thesis defense, what goes on each slide, and how to format charts and tables. A ready-to-use presentation structure.",
+   "sec": [
+    [
+     "Structure for 10–12 slides",
+     [],
+     [
+      "1 — topic, author, supervisor",
+      "2 — background and relevance",
+      "3 — aim and objectives",
+      "4 — object, subject, and methods",
+      "5–8 — main results: diagrams, charts, calculations",
+      "9 — proposals and their impact",
+      "10 — conclusions",
+      "11 — approbation and publications (if any)"
+     ]
+    ],
+    [
+     "Design and Formatting",
+     [],
+     [
+      "One idea per slide",
+      "Minimum text, large font size",
+      "Charts instead of tables of figures",
+      "Consistent style and color palette"
+     ]
+    ],
+    [
+     "How We Can Help",
+     [
+      "We will create the presentation and speech tailored to your thesis and prepare answers to common questions from the committee."
+     ],
+     []
+    ]
+   ]
+  },
+  "annotatsiya-na-treh-yazykah": {
+   "slug": "annotatsiya-na-treh-yazykah",
+   "svc": "vkr-diplom",
+   "title": "Дипломдық жұмысқа үш тілде аңдатпа: қалай жазу керек",
+   "desc": "Бітіру жұмысының аңдатпасын қазақ, орыс және ағылшын тілдерінде қалай жазу керек: көлемі, құрылымы, мысалдар. Қазақстан жоғары оқу орындарының талаптары.",
+   "sec": [
+    [
+     "Аңдатпаға не кіреді",
+     [],
+     [
+      "Зерттеу тақырыбы мен нысаны",
+      "Мақсаты мен негізгі міндеттері",
+      "Зерттеу әдістері",
+      "Негізгі нәтижелері және олардың маңыздылығы",
+      "Жұмыстың көлемі: беттер, кестелер, суреттер, дереккөздер"
+     ]
+    ],
+    [
+     "Көлемі",
+     [
+      "Әдетте әр тілде 0,5–1 бет. Үш тілдегі мәтін де мағынасы жағынан бір-біріне сәйкес келуі тиіс."
+     ],
+     []
+    ],
+    [
+     "Аудару",
+     [
+      "Терминдерді сөзбе-сөз машиналық аудармамен аудармаңыз — салалық терминологияны тексеріңіз. Ағылшын тіліндегі аңдатпадағы қателерді комиссия бірден байқайды."
+     ],
+     []
+    ],
+    [
+     "Біздің көмек",
+     [
+      "Аңдатпаны жазып, дұрыс ғылыми терминологиямен қазақ және ағылшын тілдеріне сапалы аударып береміз."
+     ],
+     []
+    ]
+   ]
+  },
+  "chto-takoe-rgr": {
+   "slug": "chto-takoe-rgr",
+   "svc": "zadaniya",
+   "title": "What is a Calculation and Graphical Work (RGR) and how to complete it",
+   "desc": "Calculation and Graphical Work (RGR): definition, structure, how to format calculations and graphs. Tips for faster completion.",
+   "sec": [
+    [
+     "What is an RGR",
+     [
+      "A calculation and graphical work is a short independent assignment in engineering and economic disciplines, consisting of calculations based on specific variant data and a graphical part featuring diagrams, graphs, and stress diagrams."
+     ],
+     []
+    ],
+    [
+     "Structure of the work",
+     [],
+     [
+      "Title page and assignment with the variant number",
+      "Initial data",
+      "Calculations with formulas and explanations",
+      "Graphs, diagrams, or technical drawings",
+      "Conclusions"
+     ]
+    ],
+    [
+     "How to complete it faster",
+     [
+      "Find a solved example in the guidelines—calculations almost always follow the same algorithm. Use Excel or Mathcad to easily recalculate values in case of an error."
+     ],
+     []
+    ],
+    [
+     "Need help?",
+     [
+      "We assist with RGRs, tests, and laboratory work: we explain the solutions and check the calculations. Completion time starts from one day."
+     ],
+     []
+    ]
+   ]
+  }
+ },
+ "kk": {
+  "kak-napisat-vvedenie-kursovoy": {
+   "slug": "kak-napisat-vvedenie-kursovoy",
+   "svc": "kursovaya",
+   "title": "Курстық жұмыстың кіріспесін қалай жазу керек: құрылымы мен үлгісі",
+   "desc": "Курстық жұмыстың кіріспесі неден тұрады: өзектілігі, мақсаты, міндеттері, объектісі, пәні, әдістері. Қадамдық схема және жиі жіберілетін қателер.",
+   "sec": [
+    [
+     "Кіріспеде не болуы тиіс",
+     [
+      "Кіріспе — бұл жетекші сіздің тақырыпты түсінесіз бе, жоқ па, соны шешетін 2–3 бет. Элементтердің реті дерлік барлық жерде бірдей:"
+     ],
+     [
+      "Өзектілігі: тақырып неліктен дәл қазір маңызды",
+      "Мақсаты: сіз қол жеткізетін бір нәтиже",
+      "Міндеттері: мақсатқа жетудің 3–5 қадамы — олар сондай-ақ тараулар мен параграфтар болып табылады",
+      "Объектісі мен пәні: нені зерттейсіз және осы объектінің қай жағын",
+      "Әдістері: әдебиеттерді талдау, есептеу, эксперимент, сауалнама",
+      "Жұмыстың құрылымы: курстық жұмыс неден тұрады"
+     ]
+    ],
+    [
+     "Мақсат пен міндеттерді қалай тұжырымдау керек",
+     [
+      "Мақсат нәтиже етістігінен басталады: «әзірлеу», «негіздеу», «есептеу», «ұсыну». «Зерттеу» және «қарастыру» сөздері — бұл нәтиже емес, үдеріс, оларды қайта жазуды жиі сұрайды.",
+      "Міндеттер тараулардың логикасын қайталайды: біріншісі — теория, екіншісі — талдау немесе есептеу, үшіншісі — ұсыныстар. Осылайша жетекші жұмыстың дұрыс құрылғанын бірден көреді."
+     ],
+     []
+    ],
+    [
+     "Жиі жіберілетін қателер",
+     [],
+     [
+      "Сандар мен фактілерсіз «қазіргі әлемде...» деген өзектілік",
+      "Мақсат қорытындыдағы тұжырымдармен сәйкеспейді",
+      "Объект пен пән орындары ауыстырып алынған",
+      "Кіріспе негізгі бөлімге дейін жазылып, кейін жаңартылмаған"
+     ]
+    ],
+    [
+     "Кеңес",
+     [
+      "Кіріspectі тараулар дайын болғанда ең соңында жазыңыз: тұжырымдар кешке емес, 20–30 минутта дәл шығады."
+     ],
+     []
+    ]
+   ]
+  },
+  "oformlenie-spiska-literatury-gost": {
+   "slug": "oformlenie-spiska-literatury-gost",
+   "svc": "oformlenie-gost",
+   "title": "МЕМСТ бойынша әдебиеттер тізімін қалай рәсімдеу керек: кітаптар, мақалалар мен сайттарға арналған үлгілер",
+   "desc": "МЕМСТ Р 7.0.100 және МЕМСТ 7.1 талаптары бойынша дереккөздерді рәсімдеу ережелері: кітаптар, мақалалар, сайттар, заңдар. Реті, нөмірленуі, жиі жіберілетін қателер.",
+   "sec": [
+    [
+     "Қандай МЕМСТ қолдану керек",
+     [
+      "Қазақстан мен Ресейдің жоғары оқу орындарының көпшілігінде дереккөздер МЕМСТ 7.1-2003 немесе МЕМСТ Р 7.0.100-2018 бойынша рәсімделеді. Нақты стандарт әрқашан кафедраның әдістемелік нұсқауында көрсетіледі — егер онда өзіндік үлгі болса, соны басшылыққа алыңыз."
+     ],
+     []
+    ],
+    [
+     "Рәсімдеу үлгілері",
+     [],
+     [
+      "Кітап: Иванов И. И. Теплотехника : учебник / И. И. Иванов. – Алматы : Наука, 2021. – 320 с.",
+      "Мақала: Петров П. П. Анализ потерь в тепловых сетях / П. П. Петров // Вестник ВКТУ. – 2023. – № 2. – С. 45–52.",
+      "Сайт: Название страницы. – URL: https://… (дата обращения: 01.12.2026).",
+      "Закон: Қазақстан Республикасының «Білім туралы» 2007 жылғы 27 шілдедегі № 319-III Заңы."
+     ]
+    ],
+    [
+     "Дереккөздердің реті",
+     [
+      "Көбінесе алфавит бойынша: алдымен нормативтік актілер, содан кейін кириллицадағы кітаптар мен мақалалар, кейін латын қарпіндегілер, соңында электрондық ресурстар көрсетіледі. Нөмірлеу тұтас жүргізіледі, мәтін ішіндегі сілтемелер тік жақшаға алынады: [5, 12-б.]."
+     ],
+     []
+    ],
+    [
+     "Жиі жіберілетін қателер",
+     [],
+     [
+      "Өзекті дереккөздер қажет жерде ескі дереккөздерді қолдану (5–10 жылдан асқан)",
+      "Мәтіндегі сілтемелер тізімдегі нөмірлермен сәйкес келмеуі",
+      "Қаралған күні көрсетілмеген сайттар",
+      "Бір типті дереккөздердің әртүрлі тәсілмен рәсімделуі"
+     ]
+    ]
+   ]
+  },
+  "kak-povysit-originalnost-antiplagiat": {
+   "slug": "kak-povysit-originalnost-antiplagiat",
+   "svc": "antiplagiat",
+   "title": "Мәтіннің антиплагиаттағы оригиналдығын адал жолмен қалай арттыруға болады",
+   "desc": "Оригиналдық пайызы неге төмендейді және синонимайзерлерсіз оны қалай көтеруге болады: дәйексөздер, баяндау, жеке есептеулер мен қорытындылар.",
+   "sec": [
+    [
+     "Парыз неге төмен",
+     [
+      "Көбінесе «көшірілген» тараулар емес, ұсақ-түйектер кінәлі: ресімделмеген дәйексөздер, әдістемелік құралдан алынған шаблонды фразалар, оқулықтан алынған анықтамалар, толығымен көшірілген кестелер."
+     ],
+     []
+    ],
+    [
+     "Шын мәнінде не көмектеседі",
+     [],
+     [
+      "Дәйексөздерді тырнақшамен және сілтемелермен ресімдеңіз — көптеген жүйелер оларды дұрыс есепке алады",
+      "Сөздерді синонимдермен алмастырмай, мағынасын өз сөзіңізбен баяндаңыз",
+      "Жеке талдауыңызды қосыңыз: есептеулер, салыстыру, әр тарау бойынша қорытындылар",
+      "Аударма және сілтеме жасай отырып, жаңа және шетелдік дереккөздерді пайдаланыңыз",
+      "Кестелер мен суреттерді скриншот ретінде кірістірмей, деректер негізінде өзіңіз жасаңыз"
+     ]
+    ],
+    [
+     "Не істеуге болмайды",
+     [
+      "Әріптерді алмастыру, ақ мәтін, көрінбейтін таңбалар және жүйені «айналып өту» тәсілдерін заманауи антиплагиаттар таниды, ал бұл үшін жұмысты қорғауға жібермеуі мүмкін. Адал жол көрінгеннен гөрі жылдамырақ."
+     ],
+     []
+    ],
+    [
+     "Қанша пайыз қажет",
+     [
+      "Норма ЖОО-ға және жұмыс түріне байланысты: курстық жұмыстар үшін әдетте 50–70%, дипломдық жұмыстар үшін 60–80%, диссертациялар үшін жоғарырақ. Нақты цифр — сіздің ЖОО ережесінде көрсетілген."
+     ],
+     []
+    ]
+   ]
+  },
+  "sistemy-antiplagiata-v-kazakhstane": {
+   "slug": "sistemy-antiplagiata-v-kazakhstane",
+   "svc": "antiplagiat",
+   "title": "2026 жылғы Қазақстандағы түпнұсқалықты тексеру жүйелері: жоғары оқу орындары қандай жүйелерді қолданады",
+   "desc": "StrikePlagiarism, Антиплагиат.ВУЗ және Антиплагиат-Қазақстан: Қазақстан Республикасының жоғары оқу орындарында курстық жұмыс, дипломдық жұмыс пен диссертациялар немен тексеріледі, олар нені іздейді және өз жоғары оқу орныңыздың жүйесін қалай білуге болады.",
+   "sec": [
+    [
+     "Қысқаша",
+     [
+      "2026 жылы қазақстандық жоғары оқу орындарында түпнұсқалықты тексерудің үш жүйесі жиі кездеседі: StrikePlagiarism.com, Антиплагиат.ВУЗ және отандық Антиплагиат-Қазақстан. Сіздің жоғары оқу орныңыз нақты қай жүйені пайдаланатыны оның лицензиясына байланысты — әр университетте ол өзінікі."
+     ],
+     []
+    ],
+    [
+     "StrikePlagiarism.com",
+     [
+      "Польшалық жүйе (Plagiat.pl компаниясы), көптеген өңірлік және медициналық жоғары оқу орындары осы жүйемен жұмыс істейді. Ол тек тікелей сәйкестіктерді ғана емес, сонымен қатар сөздерді синонимдермен ауыстырып баяндауды, сөздердің орындарын ауыстыруды іздейді, ал есепте алдау әрекеттерін көрсетеді: әріптерді ауыстыру, микробос орындар және ақ таңбалар. Жасанды интеллект жазған мәтінді іздеу модулі бар."
+     ],
+     [
+      "Қазақстандық жұмыстардың және ТМД басқа елдерінің дерекқоры бойынша тексеру",
+      "Жоғары оқу орнының жеке дерекқоры — бұрын тапсырылған курстық және дипломдық жұмыстар",
+      "Scopus пен Web of Science ғылыми журналдары, ашық интернет-дереккөздер"
+     ]
+    ],
+    [
+     "Антиплагиат.ВУЗ",
+     [
+      "Ресейлік «Антиплагиат» жүйесі, университеттерге арналған нұсқасы. Мұнымен Қазақстанның ірі университеттері де пайдаланады. Интернет, Ресей мемлекеттік кітапханасының диссертациялар жинағы, eLIBRARY және Қазақстан мен Ресей жоғары оқу орындарының жұмыстарының ортақ дерекқоры («жоғары оқу орындары сақинасы») арқылы тексереді."
+     ],
+     []
+    ],
+    [
+     "Антиплагиат-Қазақстан",
+     [
+      "Отандық жүйе, 2021 жылдан бері жұмыс істейді және бірқатар қазақстандық университеттерге жоғары оқу орындарына арналған нұсқада қосылған. Қазақ тіліндегі жұмыстар үшін өте қолайлы."
+     ],
+     []
+    ],
+    [
+     "Диссертацияларды қатаңдау тексереді",
+     [
+      "Жоғары оқу орнында диссертациялық кеңес жұмыс істеуі үшін оның халықаралық дерекқорлар бойынша да заңсыз көшірілген үзінділерді анықтайтын лицензиялық жүйесі болуы тиіс. Сондықтан диссертациялар мен мақалалар курстық жұмыстарға қарағанда кеңірек дерекқорлар арқылы тексеруден өтеді."
+     ],
+     []
+    ],
+    [
+     "Жоғары оқу орныңызда қандай жүйе екенін қалай білуге болады",
+     [],
+     [
+      "Университет сайтынан «Академиялық адалдық» немесе «Антиплагиат лицензиясы» бетін табыңыз — жоғары оқу орындары лицензия көшірмесін жариялайды",
+      "Кітапханадан немесе кафедрадан сұраңыз: тексеруді әдетте солар жасайды",
+      "Жазба жұмыстарын тексеру ережесін қараңыз — сол жерде түпнұсқалық шегі де көрсетілген"
+     ]
+    ],
+    [
+     "Қанша пайыз қажет",
+     [
+      "Ел бойынша бірыңғай норма жоқ: шекті жоғары оқу орнының өзі белгілейді және бұл жұмыс түріне байланысты — курстық жұмыстар үшін ол төменірек, дипломдық және диссертациялар үшін жоғарырақ болады. Нақты сан — жоғары оқу орныңыздың ережесінде көрсетілген."
+     ],
+     []
+    ],
+    [
+     "Жұмысты алдын ала қалай тексеруге болады",
+     [
+      "Мәтінді кездейсоқ онлайн-сервистерде тексермеңіз — олар оны өз дерекқорында сақтап қалуы мүмкін, кейін жоғары оқу орнында бұл көшірме ретінде көрінеді. Жұмысты жоғары оқу орнымен бірдей жүйеде тексеріп, есепті талдап шыққан сенімдірек: қандай үзінділерді дәйексөз ресімдеу керектігін, ал қайсысын өз сөзіңізбен жазып шығу керектігін анықтау қажет. Біз тексеруге және есепті талдауға көмектесеміз — осы бетте өтінім қалдырыңыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "struktura-diplomnoy-raboty": {
+   "slug": "struktura-diplomnoy-raboty",
+   "svc": "vkr-diplom",
+   "title": "Диплом жұмысының құрылымы: нелер кіреді және көлемі қанша бет",
+   "desc": "Диплом жұмысының (БЖЖ) қандай бөліктерден тұратыны: титул, тапсырма, аңдатпа, кіріспе, тараулар, қорытынды, әдебиеттер тізімі, қосымшалар.",
+   "sec": [
+    [
+     "Міндетті бөліктер",
+     [],
+     [
+      "Титул парағы және БЖЖ тапсырмасы",
+      "2–3 тілдегі аңдатпа (Қазақстан жоғары оқу орындары үшін — қазақ, орыс, ағылшын)",
+      "Мазмұны",
+      "Кіріспе — 3–5 бет",
+      "Теориялық тарау — 15–20 бет",
+      "Аналитикалық немесе есептеу тарауы — 20–25 бет",
+      "Практикалық (жобалық) тарау — 15–20 бет",
+      "Қорытынды — 3–4 бет",
+      "Әдебиеттер тізімі — әдетте 30–50 дереккөз",
+      "Қосымшалар"
+     ]
+    ],
+    [
+     "Техникалық мамандықтар",
+     [
+      "Инженерлік дипломдарға есептік-түсіндірме жазба, графикалық бөлім (ЕСКД бойынша А1 форматындағы сызбалар), еңбекті қорғау, экология және экономика бөлімдері қосылады."
+     ],
+     []
+    ],
+    [
+     "Қалай шатасып кетпеуге болады",
+     [
+      "Мәтінді жазар алдында жоспарды жетекшімен келісіңіз. Тарауларды жеке-жеке тапсырыңыз — бұл түзетулерді соңғы аптада емес, бөлік-бөлікпен алуға көмектеседі."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-podgotovitsya-k-zashchite-diploma": {
+   "slug": "kak-podgotovitsya-k-zashchite-diploma",
+   "svc": "podgotovka-k-zashchite",
+   "title": "Диплом жұмысының қорғанысына қалай дайындалу керек: баяндама, презентация, комиссия сұрақтары",
+   "desc": "БЖЗ қорғанысына дайындық чек-парағы: 7 минуттық баяндама, 10–12 слайдтан тұратын презентация, комиссияның жиі қойылатын сұрақтарына жауаптар.",
+   "sec": [
+    [
+     "5–7 минуттық баяндама",
+     [
+      "Құрылымы қарапайым: өзектілігі (30 секунд), мақсаты мен міндеттері, тараулар бойынша не істелді, негізгі нәтиже, қорытындылар. Қағаздан оқымаңыз — мұны комиссия бірден байқайды."
+     ],
+     []
+    ],
+    [
+     "Презентация",
+     [],
+     [
+      "10–12 слайд, бір слайд — бір ой",
+      "Мәтін минимумы, сызбалар, графиктер мен кестелер көбірек",
+      "Қаріп 24 пт-дан кем болмауы тиіс",
+      "Соңғы слайд — «Назарларыңызға рахмет» емес, қорытындылар"
+     ]
+    ],
+    [
+     "Комиссияның жиі қойылатын сұрақтары",
+     [],
+     [
+      "Жұмыстың ғылыми жаңалығы немесе практикалық маңыздылығы неде?",
+      "Неліктен дәл осы әдісті таңдадыңыз?",
+      "Нәтижелерді қайда қолдануға болады?",
+      "Нені басқаша жасар едіңіз?"
+     ]
+    ],
+    [
+     "Қорғауға бір күн қалғанда",
+     [
+      "Баяндаманы басып шығарыңыз, презентацияны флешка мен бұлттық қоймаға сақтаңыз, оның бөгде компьютерде қалай ашылатынын тексеріңіз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-vybrat-zhurnal-scopus-kkson": {
+   "slug": "kak-vybrat-zhurnal-scopus-kkson",
+   "svc": "podbor-zhurnala",
+   "title": "Scopus немесе ҚКСОН журналын қалай таңдауға болады және жыртқыш журналға қалай түспеуге болады",
+   "desc": "Scopus, Web of Science пен ҚКСОН-ның айырмашылығы неде, журналды қалай тексеруге болады және жыртқыш басылымдарды қалай анықтауға болады.",
+   "sec": [
+    [
+     "Деректер базалары мен тізімдер",
+     [
+      "Scopus пен Web of Science — халықаралық деректер базалары, ондағы жарияланымдар философия докторы (PhD) дәрежесін алу және аттестация үшін жоғары бағаланады. ҚКСОН тізбесі (ҚР Ғылым және жоғары білім саласындағы сапаны қамтамасыз ету комитеті) — магистранттар мен докторанттардың жарияланымдары есептелетін қазақстандық журналдардың тізімі."
+     ],
+     []
+    ],
+    [
+     "Журналды қалай тексеруге болады",
+     [],
+     [
+      "Журналды ISSN бойынша Scopus Sources немесе Web of Science Master Journal List жүйесінен табыңыз",
+      "Индекстеудің тоқтатылмағанын (discontinued) тексеріңіз",
+      "Журналдың сайты мен ресми сайтын салыстырыңыз — жыртқыш басылымдардың көшірмелері болуы мүмкін",
+      "SJR немесе Scopus жүйесінен квартильді (Q1–Q4) қараңыз"
+     ]
+    ],
+    [
+     "Жыртқыш журналдың белгілері",
+     [],
+     [
+      "Бір апта ішінде жариялауға уәде береді",
+      "Кез келген тақырыптағы мақалаларды қабылдайды",
+      "Нақты рецензиялау жоқ",
+      "Тегін пошталардан шақыру хаттары келеді"
+     ]
+    ],
+    [
+     "Мерзімдері",
+     [
+      "Жақсы журналдарда рецензиялау 2–6 айға созылады. Егер жарияланым қорғауға қажет болса — жұмысты алдын ала бастаңыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "otchet-po-praktike-kak-napisat": {
+   "slug": "otchet-po-praktike-kak-napisat",
+   "svc": "otchet-po-praktike",
+   "title": "Өндірістік тәжірибе есебін қалай жазуға болады: құрылымы, күнделігі және мінездемесі",
+   "desc": "Оқу, өндірістік және диплом алдындағы тәжірибе есебіне не кіреді, күнделікті қалай жүргізу керек және қорытындыда не жазу қажет.",
+   "sec": [
+    [
+     "Есептің құрылымы",
+     [],
+     [
+      "Титул парағы және жеке тапсырма",
+      "Күндері мен жұмыс түрлері көрсетілген тәжірибе күнделігі",
+      "Кіріспе: тәжірибе мақсаты мен міндеттері",
+      "Кәсіпорынның мінездемесі: құрылымы, қызметі, көрсеткіштері",
+      "Орындалған тапсырмалар: өз бетіңізбен не істедіңіз",
+      "Қорытынды және тұжырымдар",
+      "Қосымшалар: құжаттар, сызбалар, есептеулер"
+     ]
+    ],
+    [
+     "Күнделік",
+     [
+      "Міндеттерді күн сайын, тіпті қысқаша болса да жазып отырыңыз. Тәжірибе айлығын соңғы күні еске түсіріп жазу – ең жиі кездесетін және жағымсыз жағдай."
+     ],
+     []
+    ],
+    [
+     "Диплом алдындағы тәжірибе",
+     [
+      "Оның есебі — дипломның екінші тарауының іргетасы. Кәсіпорын деректерін талдау үшін қажет болатын пішінде бірден жинаңыз: кестелер, 3 жылдық көрсеткіштер, сызбалар."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-sdelat-chertezh-v-kompas-po-gost": {
+   "slug": "kak-sdelat-chertezh-v-kompas-po-gost",
+   "svc": "chertezhi",
+   "title": "МЕМСТ бойынша КОМПАС-3D жүйесіндегі сызба: жиек, негізгі жазу, өлшемдер",
+   "desc": "КОМПАС-3D және AutoCAD жүйелеріндегі сызбаларға қойылатын ҚСТЖ негізгі талаптары: форматтар, жиек, штамп, сызықтар, өлшемдер, бұдырлық.",
+   "sec": [
+    [
+     "Формат және жиек",
+     [
+      "МЕМСТ 2.301 бойынша А4–А1 форматтары, сол жағынан 20 мм және қалған жақтарынан 5 мм шегіністері бар жиек, оң төменгі бұрышта МЕМСТ 2.104 бойынша негізгі жазу. КОМПАС-3D жүйесінде бұл парақ параметрлерінде көрсетіледі."
+     ],
+     []
+    ],
+    [
+     "Сызықтар мен өлшемдер",
+     [],
+     [
+      "Сызық түрлері – МЕМСТ 2.303 бойынша: негізгі, жіңішке, осьтік, штрихты",
+      "Өлшемдер – МЕМСТ 2.307 бойынша, қайталаусыз",
+      "Бұдырлық – МЕМСТ 2.309 бойынша",
+      "Бұранда – МЕМСТ 2.311 бойынша"
+     ]
+    ],
+    [
+     "Нормобақылаудың жиі кездесетін ескертулері",
+     [],
+     [
+      "Штамп қате толтырылған",
+      "Материалдың белгіленуі жоқ",
+      "Өлшемдер сызықтармен қиылысады",
+      "Масштаб стандартты қатардан емес"
+     ]
+    ],
+    [
+     "Файлдар",
+     [
+      "Бастапқы файлды да (.cdw, .dwg), PDF форматын да тапсырыңыз: оқытушы PDF файлын кез келген компьютерде ашады, ал бастапқы файл түзетулер енгізу үшін қажет."
+     ],
+     []
+    ]
+   ]
+  },
+  "aktualnost-temy-kak-napisat": {
+   "slug": "aktualnost-temy-kak-napisat",
+   "svc": "dissertatsiya",
+   "title": "Диссертация және магистрлік жұмыс тақырыбының өзектілігін қалай жазуға болады",
+   "desc": "Магистрлік және PhD диссертация үшін өзектілік формуласы: мәселе, деректер, зерттеулердегі олқылық, жұмыстың үлесі.",
+   "sec": [
+    [
+     "Төрт қадамдық формула",
+     [],
+     [
+      "Мәселе: ғылымда немесе тәжірибеде не дұрыс емес",
+      "Фактілер: цифрлар, статистика, нормативтік құжаттар, мемлекеттік бағдарламалар",
+      "Олқылық: әлі зерттелмеген немесе шешілмеген мәселелер",
+      "Үлесі: сіздің жұмысыңыз нақты не қосады"
+     ]
+    ],
+    [
+     "Өзектілік көздері",
+     [
+      "Мемлекеттік бағдарламалар мен жолдаулар, салалық статистика, соңғы 3–5 жылдағы Scopus базасындағы жаңа шолулар. Нақты цифрларға сілтеме жасау комиссияны жалпы сөздерден гөрі көбірек сендіреді."
+     ],
+     []
+    ],
+    [
+     "Қателер",
+     [],
+     [
+      "Нақтылықсыз үш беттік өзектілік",
+      "Жұмыс мақсатымен байланыстың болмауы",
+      "Ескірген деректерге сілтеме жасау"
+     ]
+    ]
+   ]
+  },
+  "kak-napisat-zaklyuchenie-i-vyvody": {
+   "slug": "kak-napisat-zaklyuchenie-i-vyvody",
+   "svc": "kursovaya",
+   "title": "Тараулар бойынша қорытынды мен тұжырымды қалай жазу керек",
+   "desc": "Тараулар бойынша тұжырымдардың қорытындыдан айырмашылығы қандай, көлемі қандай болуы керек және оларды кіріспедегі міндеттермен қалай байланыстыруға болады.",
+   "sec": [
+    [
+     "Тараулар бойынша тұжырымдар",
+     [
+      "Бұл әр тараудың соңындағы 1-2 абзац: нені анықтады және бұдан келесі тарау үшін қандай қорытынды шығады. Жаңа деректер мен дәйөзсөздерсіз."
+     ],
+     []
+    ],
+    [
+     "Қорытынды",
+     [
+      "Қорытынды кіріспедегі міндеттердің логикасын қайталайды: әр міндет бойынша — нәтижесі бар бір абзац. Соңғы абзац — жұмыстың мақсатына берілген жауап және тәжірибелік маңыздылығы."
+     ],
+     []
+    ],
+    [
+     "5 минутта тексеру",
+     [],
+     [
+      "Кіріспедегі әрбір міндетке сәйкес тұжырым бар",
+      "Қорытындыдағы мақсат кіріспедегідей етіліп тұжырымдалған",
+      "Нәтижесіз «осы жұмыста қарастырылды» деген тіркестер жоқ"
+     ]
+    ]
+   ]
+  },
+  "plan-diploma-za-vecher": {
+   "slug": "plan-diploma-za-vecher",
+   "svc": "vkr-diplom",
+   "title": "Диплом жұмысының жоспарын бір кеште қалай құруға болады",
+   "desc": "Диплом жұмысының жоспарын (мазмұнын) кезең-кезеңімен құру тәсілі: тақырыптан міндеттерге, тараулар мен параграфтарға дейін және оны жетекшімен келісу.",
+   "sec": [
+    [
+     "1-қадам. Тақырып → мақсат",
+     [
+      "Тақырыпты нәтиже түрінде қайта тұжырымдаңыз: «Қазандықтағы энергия үнемдеу» тақырыбы → «N қазандығындағы жылу шығынын азайту жөніндегі іс-шараларды әзірлеу» мақсаты."
+     ],
+     []
+    ],
+    [
+     "2-қадам. Мақсат → міндеттер",
+     [
+      "3–5 міндет, әрқайсысы — болашақ параграф: тәсілдерді зерделеу, объектіні талдау, есептеу, ұсыну, тиімділігін бағалау."
+     ],
+     []
+    ],
+    [
+     "3-қадам. Міндеттер → тараулар",
+     [],
+     [
+      "1-тарау — теория және шолу",
+      "2-тарау — объектіні талдау немесе есептеу",
+      "3-тарау — ұсыныстар және оларды бағалау"
+     ]
+    ],
+    [
+     "4-қадам. Келісу",
+     [
+      "Мәтінді жазар алдында жоспарды жетекшіге жіберіңіз. Бес минуттық келісу апталар бойы қайта жасау жұмыстарын үнемдейді."
+     ],
+     []
+    ]
+   ]
+  },
+  "sessiya-plan-na-7-dney": {
+   "slug": "sessiya-plan-na-7-dney",
+   "svc": "zadaniya",
+   "title": "Сессия жақындап қалды: 7 күнге арналған дайындық жоспары",
+   "desc": "Сессия алдындағы аптаны қалай бөлуге болады: есептік-графикалық жұмыстар мен зертханалық жұмыстар бойынша қарыздар, емтихандарға дайындық, ұйқы және режим.",
+   "sec": [
+    [
+     "1-күн. Түгендеу",
+     [
+      "Барлық қарыздарды жазып шығыңыз: есептік-графикалық жұмыстар, зертханалық жұмыстар, курстық жұмыстар, рұқсаттар. Емтиханға жіберуді не шектейтінін белгілеңіз — бұл бірінші кезекте атқарылуы тиіс."
+     ],
+     []
+    ],
+    [
+     "2–4-күндер. Рұқсаттарды жабу",
+     [
+      "Күніне бір үлкен тапсырма және 2–3 ұсақ тапсырма. Егер бірдеңені үлгермей жатсаңыз — созып жүргеннен гөрі, оқытушымен бірден ашық келіскен немесе көмек сұраған дұрыс."
+     ],
+     []
+    ],
+    [
+     "5–6-күндер. Емтихандар",
+     [],
+     [
+      "Билеттерді 5–7 сұрақтан тұратын блоктарға бөліңіз",
+      "Дауыстап жауап беріңіз — бұл есте бірнеше есе жақсы сақталады",
+      "Әр 50 минут сайын 10 минуттық үзіліс жасаңыз"
+     ]
+    ],
+    [
+     "7-күн. Демалыс",
+     [
+      "Жаңа материалсыз қайталау және 7–8 сағаттық ұйқы: есте сақтау қабілеті түнде бекітіледі."
+     ],
+     []
+    ]
+   ]
+  },
+  "pochemu-nelzya-pisat-rabotu-cherez-ii": {
+   "slug": "pochemu-nelzya-pisat-rabotu-cherez-ii",
+   "svc": "snizhenie-ii",
+   "title": "Курстық пен дипломды нейрожелі арқылы жазуға неге болмайды: бұл қандай қатер төндіреді",
+   "desc": "ChatGPT немесе басқа нейрожелі жазған жұмысты өткізсеңіз не болады: жасанды интеллект детекторы, тексеру әрекеттерінің шектеулі болуы, ойдан шығарылған дереккөздер мен цифрлар, қорғаудағы сұрақтар. Жұмысты қауіпсіз түрде қалай пайдалануға болады.",
+   "sec": [
+    [
+     "Қысқаша",
+     [
+      "Нейрожелі бір минутта тегіс мәтін ұсынады, сөйтіп курстық немесе диплом дайын сияқты көрінеді. Шын мәнінде, мұндай жұмыс шешуге қарағанда көбірек мәселе туындайды: оны детекторлар таниды, онда қателер мен ойдан шығарылған дереккөздер бар, ал оны кейін түзету қалыпты жағдайда жазғаннан да ұзаққа созылады."
+     ],
+     []
+    ],
+    [
+     "1. ЖОО-лар жұмыстарды жасанды интеллектке тексереді",
+     [
+      "Қазақстан мен Ресейдің жоғары оқу орындары қолданатын тексеру жүйелері жасанды интеллект жасаған мәтінді іздеу модульдерімен толықтырылған. Есепте машиналық мәтінге ұқсайтын үзінділер ерекшеленіп тұрады және тексеруші жалпы пайызын көреді. Бұл жүйелер үнемі жаңартылып, жаңа модельдер мен парафразерден өткен мәтіндерді тануды үйренеді."
+     ],
+     []
+    ],
+    [
+     "2. Тексеру әрекеттері аз",
+     [
+      "Көптеген ЖОО-ларда жұмысты ресми тексеру саны ережемен шектелген, көбінесе бұл бірнеше әрекет қана. Егер бірінші тексеру жасанды интеллект пайызының жоғары екенін көрсетсе, түзетуге бір-ақ немесе екі әрекет қалады. Әрбір сәтсіз әрекет — бұл жүйке жұқаруы, мерзімнің бұзылуы, ал кейде қорғауға жібермеу."
+     ],
+     []
+    ],
+    [
+     "3. Жасанды интеллектіні өз бетімен алып тастау дерлік мүмкін емес",
+     [
+      "Сөздерді ауыстыру, гуманизаторлар мен парафразерлер басты нәрсені — детекторлар танитын мәтін құрылымын өзгертпейтінін өзгерте алмайды. Ал мұндай сервистерден кейін мәтін нашарлай түседі: түсініксіз сөздер пайда болады, терминдер мен мағына жоғалады. Жетекші бұны бірден байқайды."
+     ],
+     []
+    ],
+    [
+     "4. Нейрожелі фактілерді ойдан шығарады",
+     [],
+     [
+      "Өмірде жоқ дереккөздер: бұрын-соңды болмаған кітаптар, мақалалар мен авторлар",
+      "Қисынды естілетін, бірақ қате цифрлар, даталар мен статистика",
+      "Ескірген нормативтер мен заңдар",
+      "Формулалар мен есептеулердегі қателер — нейрожелі сенімді түрде қателеседі",
+      "Сіздің кәсіпорныңызға, деректеріңізге және кафедраның әдістемелік нұсқауына қатысы жоқ жалпы фразалар"
+     ]
+    ],
+    [
+     "5. Қорғауда бәрі белгілі болады",
+     [
+      "Комиссия жұмыс бойынша сұрақтар қояды: неге бұл әдіс таңдалды, цифрлар қайдан алынды, сіз қандай жаңалық ұсындыңыз. Егер жұмысты нейрожелі «жазған» болса, бұларға жауап беру қиын, әрі бұл бірден көрініп тұрады."
+     ],
+     []
+    ],
+    [
+     "6. Академиялық адалдық салдары",
+     [
+      "ЖОО-лардың академиялық адалдық ережелері өз бетінше орындалмаған жұмысты ереже бұзушылыққа теңейді. Жұмысты кері қайтарып, қорғауға жібермеуі немесе бағаны жоюы мүмкін."
+     ],
+     []
+    ],
+    [
+     "Жалпы Жасанды интеллектіні пайдалануға бола ма",
+     [
+      "Болады — автор ретінде емес, көмекші ретінде: тақырыпты түсіну үшін, жоба жоспарын құру, әдебиет іздеуге идеялар табу үшін. Бірақ нейрожелінің кез келген цифрларын, фактілерін және сілтемелерін нақты дереккөздер арқылы тексеру қажет, өйткені ол қарапайым нәрселердің өзінде жиі қателеседі. Жұмыс мәтіні сіздікі болуы тиіс."
+     ],
+     []
+    ],
+    [
+     "Егер жұмыс нейрожелі арқылы жазылып қойған болса",
+     [
+      "Гуманизаторлармен эксперимент жасап, тексеру әрекеттерін босқа жұмсамаңыз. Біз мәтінді детектор арқылы тексереміз, содан кейін адам-автор оны қолмен қайта өңдейді: фактілерді түзетеді, нақты дереккөздерді таңдайды, нақтылық пен өзіңіздің деректеріңізді қосады. Құны жасанды интеллект пайызы мен бет санына байланысты — есепті жіберіңіз, тегін бағалап береміз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-ponizit-ii-v-tekste": {
+   "slug": "kak-ponizit-ii-v-tekste",
+   "svc": "snizhenie-ii",
+   "title": "Мәтіндегі ЖИ үлесін қалай азайтуға болады және гуманизаторлар неліктен көмектеспейді",
+   "desc": "Детектор курстық, дипломдық жұмыста немесе ғылыми мақалада ЖИ-дің жоғары үлесін көрсетті ме? Детекторлардың қалай жұмыс істейтінін, гуманизаторлар мен парафраздаушылардың неліктен нәтиже бермейтінін және мәселені шынайы шешу жолдарын талдаймыз.",
+   "sec": [
+    [
+     "Детектор ЖИ-ді неліктен анықтайды",
+     [
+      "Детекторлар нақты сөздерді емес, мәтіннің «біркелкілігін» тексереді: сөйлемдердің бірдей ұзындығын, үйреншікті тіркестерді, нақтылықсыз жалпылама сөздерді және абзацтардың бірсарынды құрылымын іздейді. Нейрожелілер дәл осылай — түзу әрі сауатты, бірақ жеке қолтаңбасыз жазады.",
+      "Сондықтан ЖИ үлесі адамның өзі жазған, бірақ өте бірқалыпты мәтіндерде де жоғары болуы мүмкін. Ал керісінше, нақты мысалдар мен мәліметтерге толы жанды мәтінді детектор дерлік байқамайды."
+     ],
+     []
+    ],
+    [
+     "Гуманизаторлар неліктен көмектеспейді",
+     [
+      "«Гуманизатор» қызметтері мен парафраздау құралдары бір батырма арқылы ЖИ-ді жоюға уәде береді. Іс жүзінде олар мына екі әрекеттің бірін ғана жасайды: не сөздерді шамалы өзгертеді — нәтижесінде детектор сол баяғы құрылымды қайта анықтайды, не болмаса мәтінді бүлдіріп, оғаш сөздер, қателер мен мағынасыз сөйлемдер тудырады."
+     ],
+     [
+      "Ғылыми стиль жетекші бірден байқайтын синонимдер тізбегіне айналады",
+      "Терминдер тұрмыстық сөздермен ауыстырылып, бастапқы мағынасы жоғалады",
+      "Жаңа детекторлар дәл осы парафраздаудан өткен мәтіндерді тануға бейімделген",
+      "Көрінбейтін таңбалар мен әріптерді ауыстыру антиплагиат есептерінде жүйені алдау әрекеті ретінде тіркеледі"
+     ]
+    ],
+    [
+     "ЖИ үлесін шынайы түрде не азайтады",
+     [],
+     [
+      "Сөздерді жай ғана алмастырмай, мәтін үзіндісін өз сөзіңізбен қайта жазу",
+      "Нақтылық қосу: сандық мәліметтер, мерзімдер, кәсіпорын атаулары, жеке есептеулер",
+      "Шынайы дереккөздерге сілтеме жасап, олардан нақты дәйектер келтіру",
+      "Сөйлемдердің ұзындығын әртүрлі ету және ойлар арасында жанды логикалық байланыс орнату",
+      "Өз қорытындыларыңыз бен бағалауыңызды — нейрожеліге беймәлім тұжырымдарды қосу"
+     ]
+    ],
+    [
+     "Бұл қанша уақытты алады",
+     [
+      "Егер автор тақырыпты жетік меңгерген болса, әр бетті қолмен қайта өңдеу шамамен 15–30 минутты алады. 60 беттік дипломдық жұмыс үшін бұл бірнеше күндік еңбек, сондықтан көбі бұл жұмысты маманға тапсыруды жөн көреді."
+     ],
+     []
+    ],
+    [
+     "Біз қалай көмектесеміз",
+     [
+      "Біз мәтінді детектор арқылы тексереміз, содан кейін маман-автор күмәнді үзінділерді қолмен қайта өңдейді: мағынасы мен ғылыми стилін сақтайды, нақты мәліметтер мен дереккөздерді қосады. Гуманизаторлар мен «алдап өту» тәсілдерінсіз. Беттің төменгі жағында өтінім қалдырыңыз — жұмыс көлемін тегін бағалап береміз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-proverit-tekst-na-ii": {
+   "slug": "kak-proverit-tekst-na-ii",
+   "svc": "snizhenie-ii",
+   "title": "Мәтінді жоғары оқу орнына тапсырмас бұрын жасанды интеллектке тексеру әдістері",
+   "desc": "Жоғары оқу орындары жұмыстарды нейрожелілердің мәтіндеріне қалай тексереді, жасанды интеллект детекторы қаншалықты дәл және тосынсыйлар болмас үшін курстық немесе дипломдық жұмысты алдын ала қалай тексеруге болады.",
+   "sec": [
+    [
+     "ЖОО-лар жасанды интеллектке тексере ме",
+     [
+      "Иә, жиілей түсуде. ЖОО пайдаланатын заимствованияны тексеру жүйелері жасанды интеллект арқылы жасалған мәтінді іздеу модульдерін қосуда. Есеп машиналық мәтінге ұқсас фрагменттер мен жалпы пайызын көрсетеді."
+     ],
+     []
+    ],
+    [
+     "Детекторлардың дәлдігі қандай",
+     [
+      "Бірде-бір детектор жүз пайыздық дәлдік бермейді: ол ықтималдықты бағалайды. Қателіктер екі бағытта да болады — үлгідегі «адам» мәтіні жоғары пайызын алуы мүмкін, ал жақсы өңделген мәтін төмен пайызын алуы мүмкін. Сондықтан тек пайызы ғана емес, мәтіннің қалай оқылатыны да маңызды."
+     ],
+     []
+    ],
+    [
+     "Алдын ала қалай тексеруге болады",
+     [],
+     [
+      "Жұмысты ЖОО-мен бір жүйеде тексеріңіз — әртүрлі сервис нәтижелері қатты ерекшеленеді",
+      "Тек жалпы пайызға ғана емес, сонымен қатар бөлінген фрагменттерге де назар аударыңыз",
+      "Мәтінді кездейсоқ тегін сервистерге жүктемеңіз — кейбіреулері оны дерекқорда сақтайды",
+      "Түзетулерден кейін қайтадан тексеріңіз: бөлінген орындар бойынша пайыз төмендеуі тиіс"
+     ]
+    ],
+    [
+     "Егер пайыз жоғары болса",
+     [
+      "Детекторды перефразер көмегімен «алдауға» тырыспаңыз — гуманизаторлардың неліктен көмектеспейтіні туралы біздің мақаланы оқыңыз. Сенімді жол — нақты деректерді қоса отырып, фрагменттерді қолмен өңдеу. Біз мұндай өңдеуді жасап, нәтижесін дейін және кейін тексереміз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-podnyat-originalnost-diplomnoy": {
+   "slug": "kak-podnyat-originalnost-diplomnoy",
+   "svc": "povyshenie-originalnosti",
+   "title": "Диплом жұмысының бірегейлігін қажетті пайызға дейін қалай көтеруге болады",
+   "desc": "Дипломдық жұмысты немесе бітіру жұмысын адал жолмен бірегейлігін арттырудың қадамдық жоспары: проблемалық жерлерді табу, дәйексөздерді дұрыс ресімдеу, мәтінді өңдеу және жүйені «айналып өтуге» түспеу.",
+   "sec": [
+    [
+     "1-қадам. Норма мен жүйені анықтаңыз",
+     [
+      "Бірегейлік шегін жоғары оқу орнының өзі белгілейді және ол курстық, дипломдық жұмыстар мен диссертациялар үшін әртүрлі болады. ЖОО ережесінен немесе кафедрадан көрсеткішті және қандай жүйеде тексерілетінін — StrikePlagiarism, Антиплагиат.ВУЗ немесе басқа жүйе екенін біліп алыңыз."
+     ],
+     []
+    ],
+    [
+     "2-қадам. «Төмен тартатын» тұстарды табыңыз",
+     [],
+     [
+      "Оқулықтардан алынған анықтамалар мен теория",
+      "Трнақшаға қойылмаған және сілтеме жасалмаған дәйексөздер",
+      "Толықтай кірістірілген нормативтік құжаттар мен мемлекеттік стандарттар",
+      "Кәсіпорынның өз сайтынан алынған сипаттамасы",
+      "Әдістемелік құралдан алынған үлгілі фразалар"
+     ]
+    ],
+    [
+     "3-қадам. Дәйексөздерді дұрыс ресімдеңіз",
+     [
+      "Көптеген жүйелер дұрыс ресімделген дәйексөздерді бөлек есепке алуға мүмкіндік береді. Үзіндіні тырнақшаға алып, дереккөзге сілтеме жасаңыз — бұл енді плагиат емес, дәйексөз болып саналады."
+     ],
+     []
+    ],
+    [
+     "4-қадам. Мәтінді мағынасы бойынша қайта өңдеңіз",
+     [
+      "Сөздерді синонимдермен алмастырмаңыз: ойды өз сөзіңізбен жеткізіңіз, бірнеше дереккөзді біріктіріңіз, салыстыру және жеке қорытынды қосыңыз. Кестелер мен графиктерді деректер негізінде өзіңіз құрыңыз."
+     ],
+     []
+    ],
+    [
+     "Не істеуге болмайды",
+     [
+      "Латын әріптерін қолдану, ақ мәтін, көрінбейтін бос орындар, мәтінді сурет ретінде кірістіру — мұның бәрін заманауи жүйелер есепте манипуляция жасау әрекеті ретінде көрсетеді. Осы үшін жұмысты қорғаудан алып тастауы мүмкін."
+     ],
+     []
+    ],
+    [
+     "Уақытыңыз жоқ па?",
+     [
+      "Біз жұмысты қажетті жүйеде тексеріп, сәйкес келген үзінділерді қолмен өңдейміз, дәйексөздерді ресімдейміз және талдау қосамыз. Өтінім қалдырыңыз — қанша уақыт кететінін айтамыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "sinonimayzery-i-obhod-antiplagiata": {
+   "slug": "sinonimayzery-i-obhod-antiplagiata",
+   "svc": "povyshenie-originalnosti",
+   "title": "Синонимайзерлер және антиплагиатты айналып өту: бұл неге нашар идея",
+   "desc": "Неліктен 2026 жылы синонимайзерлер, әріптерді алмастыру және антиплагиатты «айналып өту» әдістері жұмыс істемейді және студент қандай тәуекелге барадЫ. Оның орнына не істеу керек.",
+   "sec": [
+    [
+     "«Айналып өту» жолдары не ұсынады",
+     [],
+     [
+      "Синонимайзерлер — сөздерді автоматты түрде алмастыру",
+      "Кириллица әріптерін ұқсас латын әріптеріне ауыстыру",
+      "Көрінбейтін таңбалар мен сөздер арасындағы ақ мәтін",
+      "Мәтінді сурет немесе формула түрінде енгізу"
+     ]
+    ],
+    [
+     "Бұл неге жұмыс істемейді",
+     [
+      "ЖОО пайдаланатын тексеру жүйелері синониములు арқылы мазмұндауды және сөздердің орын ауыстыруын анықтай алады, сондай-ақ есепте манипуляция жасау әрекеттерін: әріптерді алмастыруды, микробос орындарды және ақ таңбаларды көрсетеді. Мұндай белгілері бар есепті тексерушілер көреді."
+     ],
+     []
+    ],
+    [
+     "Студент қандай тәуекелге барады",
+     [
+      "Ең жақсы жағдайда – қайта өңдеуге қайтарады, ең нашар жағдайда – академиялық адалдық ережесіне сәйкес қорғауға жібермейді. Ал синонимайзерден өткен мәтін нашар оқылады: жетекші терминдердің орнына оғаш сөздерді бірден байқайды."
+     ],
+     []
+    ],
+    [
+     "Оның орнына не істеу керек",
+     [
+      "Дәйексөздерді дұрыс рәсімдеу, мағынасын өз сөзімен жеткізу, жеке талдау мен есептеулер қосу. Егер уақыт болмаса – мұны маманға сеніп тапсырыңыз: біз тексеруден адал өтетін қолмен қайта өңдеу жұмыстарын жасаймыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-napisat-diplomnuyu-rabotu": {
+   "slug": "kak-napisat-diplomnuyu-rabotu",
+   "svc": "vkr-diplom",
+   "title": "Диплом жұмысын қалай жазуға болады: тақырыптан қорғауға дейінгі қадамдық жоспар",
+   "desc": "Диплом жұмысын (БЖЖ) жазудың қадамдық жоспары: тақырып, жоспар, әдебиеттер, тараулар, антиплагиат, нормобақылау және қорғауға дайындық. Әр кезеңнің мерзімдері.",
+   "sec": [
+    [
+     "1-кезең. Тақырып және жетекші (1-апта)",
+     [
+      "Деректері бар тақырыпты таңдаңыз: өндірістік тәжірибе, кәсіпорын, қолжетімді статистика. Тұжырым мен жоспарды бірден жетекшімен келісіңіз — бұл түзетулерге кететін апталарды үнемдейді."
+     ],
+     []
+    ],
+    [
+     "2-кезең. Әдебиеттер және жоспар (2-апта)",
+     [
+      "30–50 дереккөз жинаңыз: оқулықтар, соңғы 5 жылдағы мақалалар, нормативтік құжаттар. Олардың негізінде параграфтар бар егжей-тегжейлі жоспар жасаңыз."
+     ],
+     []
+    ],
+    [
+     "3-кезең. Тараулар (3–8 апталар)",
+     [],
+     [
+      "Теориялық тарау: ұғымдар, тәсілдер, зерттеулерге шолу",
+      "Аналитикалық тарау: объектіні талдау, деректер, есептеулер",
+      "Практикалық тарау: сіздің ұсыныстарыңыз және олардың негіздемесі",
+      "Тарауларды жетекшіге бір-бірден тапсырыңыз"
+     ]
+    ],
+    [
+     "4-кезең. Кіріспе, қорытынды, тексерулер (9-апта)",
+     [
+      "Кіріспе мен қорытынды соңынан жазылады. Содан кейін — антиплагиатқа тексеру, мемлекеттік стандарттарға сай рәсімдеу және нормобақылау."
+     ],
+     []
+    ],
+    [
+     "5-кезең. Қорғау (10-апта)",
+     [
+      "5–7 минуттық баяндама, 10–12 слайдтан тұратын презентация, сұрақтарға жауаптар. Толығырақ — қорғауға дайындық туралы мақалада."
+     ],
+     []
+    ],
+    [
+     "Егер мерзім тығыз болса",
+     [
+      "Біз кез келген кезеңде көмектесеміз: жоспардан бастап қорғауға дайындыққа дейін, қабылдауға дейінгі түзетулермен. Тақырып пен мерзімін жазыңыз — тегін бағалап береміз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-vybrat-temu-diploma": {
+   "slug": "kak-vybrat-temu-diploma",
+   "svc": "vkr-diplom",
+   "title": "Диплом жұмысының тақырыбын қалай таңдауға болады: 7 ереже",
+   "desc": "Жазу және қорғау оңай болуы үшін дипломдық жұмыстың немесе БЖЖ тақырыбын қалай таңдау керек: деректер, қызығушылық, жетекші, өзектілік. Сәтті және сәтсіз тұжырымдардың мысалдары.",
+   "sec": [
+    [
+     "Тақырыпты таңдаудың 7 ережесі",
+     [],
+     [
+      "Деректерге қолжетімділік бар: өндірістік тәжірибе, кәсіпорын, ашық статистика",
+      "Тақырып курстық жұмысыңыздың жалғасы болып табылады — жұмыстың бір бөлігі дайын",
+      "Жетекші осы саланы жақсы түсінеді",
+      "Тұжырым нақты әрі тар ауқымды: «Қазақстан экономикасы» емес, нақты нысандағы нақты міндет",
+      "Соңғы 5 жылдағы жаңа дереккөздер бар",
+      "Практикалық нәтиже ұсынуға болады",
+      "Тақырып сізге қызықты — бірнеше ай бойы жазуға тура келеді"
+     ]
+    ],
+    [
+     "Сәтті және сәтсіз тұжырымдар",
+     [
+      "Сәтсіз: «Энергия үнемдеу мәселелері». Сәтті: «Шығатын газдардың жылуын кәдеге жарату есебінен «…» ЖШС қазандығының энергия тиімділігін арттыру». Екінші нұсқада нысан, міндет және нәтиже бірден түсінікті."
+     ],
+     []
+    ],
+    [
+     "Тақырып таңдауға көмек керек пе?",
+     [
+      "Сіздің деректеріңіз бен кафедра талаптарына сай тақырыпты таңдап, жетекшімен келісу үшін жоспар құрып береміз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-napisat-zaklyuchenie-diploma": {
+   "slug": "kak-napisat-zaklyuchenie-diploma",
+   "svc": "vkr-diplom",
+   "title": "Диплом жұмысының қорытындысын қалай жазуға болады: құрылымы мен үлгісі",
+   "desc": "Дипломдық жұмыстың қорытындысында не жазу керек: міндеттер бойынша тұжырымдар, нәтижелер, практикалық маңыздылығы. Көлемі, құрылымы, жиі кездесетін қателер.",
+   "sec": [
+    [
+     "Қорытындының құрылымы",
+     [],
+     [
+      "Жұмыстың мақсаты туралы бір сөйлем",
+      "Кіріспедегі әрбір міндет бойынша тұжырымдар – ретімен",
+      "Басты нәтиже: не ұсынылды және бұл не береді",
+      "Практикалық маңыздылығы және қай жерде қолдануға болады",
+      "Әрі қарай зерттеу перспективалары"
+     ]
+    ],
+    [
+     "Көлемі",
+     [
+      "Әдетте дипломдық жұмыс үшін 2–4 бет және магистрлік диссертация үшін 3–5 бет. Қорытынды тарауларды қайталамайды, қайта қорытынды шығарады."
+     ],
+     []
+    ],
+    [
+     "Жиі кездесетін қателер",
+     [],
+     [
+      "Тарауларда болмаған жаңа деректер",
+      "Тұжырымдар кіріспедегі міндеттерге сәйкес келмейді",
+      "Нақты нәтижелердің орнына жалпы сөздер",
+      "Қайталауға ұқсайтын тым ұзын қорытынды"
+     ]
+    ]
+   ]
+  },
+  "kak-napisat-kursovuyu-za-nedelyu": {
+   "slug": "kak-napisat-kursovuyu-za-nedelyu",
+   "svc": "kursovaya",
+   "title": "Курстық жұмысты бір аптада қалай жазуға болады: күндер бойынша жоспар",
+   "desc": "Курстық жұмысты 7 күнде жазып шығудың шынайы жоспары: әдебиеттер, жоспар, тараулар, кіріспе, ресімдеу және тексеру. Егер үлгермей жатсаңыз, не істеу керек.",
+   "sec": [
+    [
+     "Күндер бойынша жоспар",
+     [],
+     [
+      "1-күн: тақырып пен жоспарды бекіту, 15–20 дереккөз жинау",
+      "2-күн: теориялық тарау",
+      "3-күн: практикалық бөлім үшін деректер жинау",
+      "4-күн: есептеулер немесе талдау, практикалық тарау",
+      "5-күн: кіріспе және қорытынды",
+      "6-күн: әдістемелік нұсқаулық бойынша ресімдеу, әдебиеттер тізімі",
+      "7-күн: плагиатқа тексеру және түзетулер"
+     ]
+    ],
+    [
+     "Қалай жылдамдатуға болады",
+     [
+      "Кафедраның әдістемелік нұсқаулығын негізге алыңыз — онда көбінесе құрылым мен есептеу үлгілері болады. Қараламаға емес, бірден ресімделген үлгіге жазыңыз."
+     ],
+     []
+    ],
+    [
+     "Егер бір апта өтіп кетсе",
+     [
+      "Біз шұғыл курстық жұмыстарды көлемі мен есептеу күрделілігіне байланысты 1–3 күннен бастап қабылдаймыз. Тақырып пен мерзімін жазыңыз — үлгеру шынайы ма, жоқ па, бірден айтамыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-oformit-kursovuyu-po-gost": {
+   "slug": "kak-oformit-kursovuyu-po-gost",
+   "svc": "oformlenie-gost",
+   "title": "Мемлекеттік стандарт бойынша курстық жұмысты ресімдеу: өрістер, қаріп, нөмірлеу",
+   "desc": "Мемлекеттік стандарт 7.32 және жоғары оқу орындарының әдістемелік нұсқауларына сәйкес курстық жұмысты ресімдеу талаптары: өрістер, қаріп, интервал, тақырыптар, беттерді нөмірлеу, кестелер мен суреттер.",
+   "sec": [
+    [
+     "Негізгі параметрлер",
+     [],
+     [
+      "Times New Roman қаріпі, 14 пт, жолақаралық интервал 1,5 (егер әдістемелік нұсқауда басқаша көрсетілмесе)",
+      "Өрістер: сол жағы 30 мм, оң жағы 10–15 мм, үстіңгі және астыңғы жақтары 20 мм",
+      "Абзац шегінісі 1,25 см, ені бойынша туралау",
+      "Беттерді нөмірлеу төменгі жағында ортасында, титулдық парақта нөмір қойылмайды",
+      "Тараулардың тақырыптары — жаңа беттен"
+     ]
+    ],
+    [
+     "Кестелер мен суреттер",
+     [
+      "Кестенің атауы оның үстіне жазылады: «1-кесте – Атауы». Суреттің түсіндірме жазуы оның астына қойылады: «1-сурет – Атауы». Мәтінде әрбір кесте мен суретке сілтеме жасалуы тиіс."
+     ],
+     []
+    ],
+    [
+     "Басты ереже",
+     [
+      "Кафедраңыздың әдістемелік нұсқауы жалпы мемлекеттік стандарттан маңыздырақ. Егер онда өзгеше талаптар болса, соларды ұстаныңыз — нормобақылау дәл солар бойынша тексереді."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-napisat-magisterskuyu-dissertatsiyu": {
+   "slug": "kak-napisat-magisterskuyu-dissertatsiyu",
+   "svc": "dissertatsiya",
+   "title": "Магистрлік диссертацияны қалай жазуға болады: құрылымы мен кезеңдері",
+   "desc": "Магистрлік диссертацияның құрылымы, семестрлер бойынша жұмыс кезеңдері, жарияланымдар, апробация, антиплагиат және алдын ала қорғау. Магистрліктің дипломнан айырмашылығы.",
+   "sec": [
+    [
+     "Дипломнан айырмашылығы",
+     [
+      "Магистрлік диссертация – бұл зерттеу: онда ғылыми жаңашылдық, әдебиеттерге талдау жасалған шолу, эксперимент немесе есептеу және нәтижелерді апробациялау – жарияланым немесе конференцияда сөз сөйлеу болуы тиіс."
+     ],
+     []
+    ],
+    [
+     "Құрылымы",
+     [],
+     [
+      "Кіріспе: өзектілігі, мақсаты, міндеттері, объектісі, пәні, жаңашылдығы, практикалық маңыздылығы",
+      "1-тарау – әдебиеттерге шолу және міндет қою",
+      "2-тарау – зерттеу әдістемесі",
+      "3-тарау – нәтижелер және оларды талқылау",
+      "Қорытынды, пайдаланылған әдебиеттер тізімі (әдетте 50–100 көз), қосымшалар"
+     ]
+    ],
+    [
+     "Семестрлер бойынша кезеңдер",
+     [],
+     [
+      "1-семестр: тақырып, жоспар, әдебиеттерге шолу",
+      "2-семестр: әдістеме, деректерді жинау, бірінші жарияланым",
+      "3-семестр: нәтижелер, екінші жарияланым немесе конференция",
+      "4-семестр: мәтін, антиплагиат, алдын ала қорғау, қорғау"
+     ]
+    ],
+    [
+     "Қалай көмектесеміз",
+     [
+      "Магистранттарды тақырыптан бастап қорғауға дейін сүйемелдейміз: жоспар, тараулар бойынша кеңестер, деректерді талдау, апробацияға арналған мақала дайындау және қорғауға арналған презентация."
+     ],
+     []
+    ]
+   ]
+  },
+  "nauchnaya-novizna-dissertatsii": {
+   "slug": "nauchnaya-novizna-dissertatsii",
+   "svc": "dissertatsiya",
+   "title": "Диссертацияның ғылыми жаңалығы: қалай тұжырымдауға болады және мысалдар",
+   "desc": "Магистрлік және PhD диссертациядағы ғылыми жаңалық дегеніміз не, оны қалай тұжырымдау керек және тәжірибелік маңыздылығынан несімен ерекшеленеді. Тұжырымдау мысалдары.",
+   "sec": [
+    [
+     "Жаңалық дегеніміз не",
+     [
+      "Бұл сіз алғаш рет алған нәтиже: жаңа әдіс, модель, тәуелділік, нақтыланған жіктеме, белгілі бір әдісті жаңа объектіге қолдану. Жаңалық — тақырып емес, нәтиже."
+     ],
+     []
+    ],
+    [
+     "Қалай тұжырымдау керек",
+     [
+      "Нәтиже етістіктерінен бастаңыз: «алғаш рет ұсынылды», «модель әзірленді», «тәуелділік орнатылды», «әдістеме нақтыланды». Жаңалықтың әрбір тармағы тараумен және жарияланыммен расталуы тиіс."
+     ],
+     []
+    ],
+    [
+     "Жаңалық және тәжірибелік маңыздылық",
+     [
+      "Жаңалық «не жаңа нәрсе алынды» деген сұраққа жауап береді, ал тәжірибелік маңыздылық — «мұны қайда қолдануға болады». Оларды алдын ала қорғауда жиі шатастырады."
+     ],
+     []
+    ],
+    [
+     "Жиі жіберілетін қателіктер",
+     [],
+     [
+      "Жаңалықтың міндет ретінде тұжырымдалуы («зерттеу...»)",
+      "Жаңалық тармақтарының нәтижелермен расталмауы",
+      "Объектісіз тым жалпы тұжырымдар"
+     ]
+    ]
+   ]
+  },
+  "kak-napisat-literaturnyy-obzor": {
+   "slug": "kak-napisat-literaturnyy-obzor",
+   "svc": "dissertatsiya",
+   "title": "Диссертацияға немесе мақалаға әдеби шолуды қалай жазу керек",
+   "desc": "Дереккөздерді қалай іздеу керек, әдебиеттер шолуын қалай құрылымдау керек және оны мазмұндау емес, талдау ретінде қалай жазу керек. Қанша дереккөз қажет.",
+   "sec": [
+    [
+     "Дереккөздерді қайдан іздеу керек",
+     [],
+     [
+      "Scopus, Web of Science, Google Scholar — шетелдік мақалалар",
+      "eLIBRARY және КиберЛенинка — орыс тіліндегі деректер",
+      "ҚР БҒСБК тізбесіндегі журналдар — қазақстандық басылымдар",
+      "Сіздің тақырыбыңыз бойынша диссертациялар мен авторефераттар"
+     ]
+    ],
+    [
+     "Құрылымын қалай құру керек",
+     [
+      "Авторлар бойынша емес, мәселелер бойынша: қандай тәсілдер бар, олардың айырмашылықтары неде, не әлі зерттелмеген. Шолудың соңында сіздің міндетіңізге жетелейтін қорытынды жасалады."
+     ],
+     []
+    ],
+    [
+     "Мазмұндау орнына талдау жасау",
+     [
+      "Салыстырыңыз: «А жұмысында ... алынды, алайда Б ... көрсетті». Зерттеулердің шектеулерін көрсетіңіз. Шолуды рефераттан ерекшелендіретін де осы."
+     ],
+     []
+    ],
+    [
+     "Қанша дереккөз қажет",
+     [
+      "Магистрлік диссертация үшін әдетте 50–100, Scopus мақаласы үшін 25–50, оның ішінде едәуір бөлігі — соңғы 5 жылдағы деректер болуы тиіс."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-opublikovat-statyu-v-scopus": {
+   "slug": "kak-opublikovat-statyu-v-scopus",
+   "svc": "nauchnaya-statya",
+   "title": "Scopus базасында мақаланы қалай жариялауға болады: қадамдық нұсқаулық",
+   "desc": "Scopus журналын қалай таңдауға болады, қолжазбаны дайындау, рецензиялаудан өту және жыртқыш журналға түсіп қалмау жолдары. Жариялау мерзімдері және бас тартылудың жиі кездесетін себептері.",
+   "sec": [
+    [
+     "1-қадам. Журналды таңдаңыз",
+     [
+      "Журналды Scopus базасының өзінен тексеріңіз: ол шығарылып тасталмаған, қолданыстағы тізімде болуы тиіс. Квартилін, тақырыбын, рецензиялау мерзімдері мен мақалаға қойылатын талаптарды қараңыз."
+     ],
+     []
+    ],
+    [
+     "2-қадам. Қолжазбаны дайындаңыз",
+     [],
+     [
+      "IMRaD құрылымы: кіріспе, әдістер, нәтижелер, талқылау",
+      "Әдебиеттер тізімі – 25–50 дереккөз, көбі шетелдік жаңа басылымдар болуы тиіс",
+      "Сапалы ағылшын тілі",
+      "Ресімдеу журналдың талаптарына қатаң сәйкес келуі тиіс"
+     ]
+    ],
+    [
+     "3-қадам. Рецензиялау",
+     [
+      "Әдетте 1 айдан 6 айға дейін уақыт алады. Көп жағдайда ескертулер келеді – рецензенттерге жауап хатта әрбір пункт бойынша жеке жауап беріңіз."
+     ],
+     []
+    ],
+    [
+     "Алаяқтардың құрығына түсіп қалмау жолдары",
+     [],
+     [
+      "Рецензиясыз, ақшаға жариялауға кепілдік беру – сақ болудың белгісі",
+      "Журналдың сайты Scopus деректеріне сәйкес келмейді",
+      "«Бір апта ішінде» деген тым қысқа мерзімдер"
+     ]
+    ],
+    [
+     "Қалай көмектесеміз",
+     [
+      "Тақырып бойынша журнал таңдаймыз, қолжазбаны дайындап, аударамыз, рецензенттерге жауап беруге көмектесеміз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-oformit-chertezh-po-eskd": {
+   "slug": "kak-oformit-chertezh-po-eskd",
+   "svc": "chertezhi",
+   "title": "САЖД бойынша сызбаны ресімдеу: жиек, бұрыштық штамп, форматтар",
+   "desc": "Курстік және дипломдық жобаларға арналған сызбаларға қойылатын САЖД негізгі талаптары: форматтар, жиек, негізгі жазу, масштабтар, сызықтар және өлшемдер.",
+   "sec": [
+    [
+     "Форматтар мен жиек",
+     [
+      "Негізгі форматтар: А4, А3, А2, А1. Жиек сол жақтан 20 мм және қалған жақтарынан 5 мм шегініспен жүргізіледі. Оң жақ төменгі бұрышта — негізгі жазу (штамп)."
+     ],
+     []
+    ],
+    [
+     "Негізгі жазу",
+     [
+      "Штампта бұйымның атауы, құжаттың белгіленуі, масштабы, материалы, парақтар, әзірлеуші мен тексерушінің тегі көрсетіледі. Бірінші парақ пен кейінгі парақтар үшін әртүрлі формалар қолданылады."
+     ],
+     []
+    ],
+    [
+     "Сызықтар, масштабтар, өлшемдер",
+     [],
+     [
+      "Қалың тұтас сызық — көрінетін контур, жіңішке сызық — өлшем және көшрме сызықтар",
+      "Штрихты сызық — көрінбейтін контур, штрих-нүктелі сызық — өстік сызықтар",
+      "Стандартты қатардан алынатын масштабтар: 1:1, 1:2, 1:5, 2:1 және т.б.",
+      "Өлшемдер өлшем бірліксіз миллиметрмен қойылады"
+     ]
+    ],
+    [
+     "Көмек керек пе?",
+     [
+      "САЖД және кафедра талаптарына сәйкес КОМПАС немесе AutoCAD бағдарламаларында cdw, dwg, dxf және pdf форматтарында сызбаларды орындаймыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kompas-ili-autocad": {
+   "slug": "kompas-ili-autocad",
+   "svc": "chertezhi",
+   "title": "КОМПАС немесе AutoCAD: курстық және дипломдық жоба үшін нені таңдау керек",
+   "desc": "КОМПАС-3D пен AutoCAD арасындағы айырмашылықтар, Қазақстан мен Ресей жоғары оқу орындарында нені жиі талап ететіні және сызбаларды қандай форматта тапсыру керектігі туралы.",
+   "sec": [
+    [
+     "КОМПАС-3D",
+     [
+      "Ресейлік жүйе, бастапқыда бірыңғай конструкторлық құжаттама жүйесіне бейімделген: рамкалар, мөрлер, спецификациялар және стандартты элементтер «дайын күйінде» бар. Мұны көбінесе машина жасау және энергетика мамандықтарында талап етеді."
+     ],
+     []
+    ],
+    [
+     "AutoCAD",
+     [
+      "Әмбебап жүйе, құрылыста, сәулетте және электр саласында танымал. Бірыңғай конструкторлық құжаттама жүйесінің талаптары үлгілер арқылы бапталады."
+     ],
+     []
+    ],
+    [
+     "Нені таңдау керек",
+     [
+      "Әдістемелік құрал мен кафедра талаптарын қараңыз: егер cdw форматы көрсетілсе — КОМПАС қажет, ал егер dwg болса — AutoCAD. Егер бәрібір болса, машина жасау үшін КОМПАС, ал құрылыс үшін AutoCAD ыңғайлырақ."
+     ],
+     []
+    ],
+    [
+     "Қалай көмектесеміз",
+     [
+      "Сызбаларды екі жүйеде де жасаймыз және бірден бірнеше форматта тапсыра аламыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-napisat-otchet-po-praktike": {
+   "slug": "kak-napisat-otchet-po-praktike",
+   "svc": "otchet-po-praktike",
+   "title": "Практика есебя қалай жазуға болады: құрылымы, күнделік, мінездеме",
+   "desc": "Оқу, өндірістік және диплом алдындағы практика есебінің құрылымы, күнделікті қалай толтыру керектігі және әр бөлімде не жазу қажет.",
+   "sec": [
+    [
+     "Есептің құрылымы",
+     [],
+     [
+      "Титулдық парақ және жеке тапсырма",
+      "Кіріспе: практиканың мақсаттары мен міндеттері",
+      "Кәсіпорынның мінездемесі: тарихы, құрылымы, қызметі",
+      "Күндер немесе міндеттер бойынша орындалған жұмыстың сипаттамасы",
+      "Талдау және ұсыныстар",
+      "Қорытынды, әдебиеттер тізімі, қосымшалар"
+     ]
+    ],
+    [
+     "Практика күнделігі",
+     [
+      "Жазбалар күні бойынша жүргізіледі: күні, не істелді, кәсіпорын басшысының қолы. Күнделік орындалған жұмыс туралы есеп бөліміне сәйкес келуі тиіс."
+     ],
+     []
+    ],
+    [
+     "Диплом алдындағы практика",
+     [
+      "Оның есебі — бұл дипломның аналитикалық тарауының шын мәніндегі қараламасы. Кәсіпорын деректерін дипломдық жұмыста пайдалануға болатындай етіп бірден жинаңыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "kak-sdelat-prezentatsiyu-k-diplomu": {
+   "slug": "kak-sdelat-prezentatsiyu-k-diplomu",
+   "svc": "podgotovka-k-zashchite",
+   "title": "Диплом жұмысын қорғауға арналған презентация жасау: слайдтар құрылымы",
+   "desc": "Дипломдық жұмысты қорғауға қанша слайд қажет, әр слайдта не болуы керек, графиктер мен кестелерді қалай ресімдеу керек. Презентацияның дайын құрылымы.",
+   "sec": [
+    [
+     "10–12 слайдқа арналған құрылым",
+     [],
+     [
+      "1 — тақырып, автор, жетекші",
+      "2 — өзектілігі",
+      "3 — мақсаты мен міндеттері",
+      "4 — объектісі мен пәні, әдістері",
+      "5–8 — негізгі нәтижелер: сызбалар, графиктер, есептеулер",
+      "9 — ұсыныстар және олардың тиімділігі",
+      "10 — қорытындылар",
+      "11 — апробация және жарияланымдар (егер болса)"
+     ]
+    ],
+    [
+     "Ресімдеу",
+     [],
+     [
+      "Бір слайдта — бір ой",
+      "Мәтін мінімум, қаріп өлшемі үлкен",
+      "Сандары бар кестелердің орнына графиктер",
+      "Бірыңғай стиль және түстер"
+     ]
+    ],
+    [
+     "Қалай көмектесеміз",
+     [
+      "Диплом жұмысыңызға сай презентация мен баяндама жасап, комиссияның жиі қойылатын сұрақтарына жауап дайындаймыз."
+     ],
+     []
+    ]
+   ]
+  },
+  "annotatsiya-na-treh-yazykah": {
+   "slug": "annotatsiya-na-treh-yazykah",
+   "svc": "vkr-diplom",
+   "title": "Дипломдық жұмысқа үш тілдегі аннотация: қалай жазу керек",
+   "desc": "Бітіру жұмысына қазақ, орыс және ағылшын тілдерінде аннотация жазу тәртібі: көлемі, құрылымы, үлгісі. Қазақстан жоғары оқу орындарының талаптары.",
+   "sec": [
+    [
+     "Аннотацияға нелер кіреді",
+     [],
+     [
+      "Тақырып пен зерттеу объектісі",
+      "Мақсаты мен негізгі міндеттері",
+      "Әдістері",
+      "Негізгі нәтижелер және олардың маңызы",
+      "Жұмыс көлемі: беттер, кестелер, суреттер, дереккөздер"
+     ]
+    ],
+    [
+     "Көлемі",
+     [
+      "Әдетте әр тілде 0,5–1 бет. Барлық үш тілдегі мәтін мағынасы жағынан бірдей болуы тиіс."
+     ],
+     []
+    ],
+    [
+     "Тәржіма",
+     [
+      "Терминдерді сөзбе-сөз машиналық аударма арқылы аудармаңыз, салалық терминологияны міндетті түрде тексеріңіз. Ағылшын тіліндегі аннотациядағы қателерді комиссия бірінші болып байқайды."
+     ],
+     []
+    ],
+    [
+     "Қандай көмек көрсетеміз",
+     [
+      "Аннотацияны жазып, дұрыс ғылыми терминологияны қолдана отырып қазақ және ағылшын тілдеріне аударып береміз."
+     ],
+     []
+    ]
+   ]
+  },
+  "chto-takoe-rgr": {
+   "slug": "chto-takoe-rgr",
+   "svc": "zadaniya",
+   "title": "ЕСЖД деген не және оны қалай орындау керек",
+   "desc": "Есептеу-графикалық жұмыс (ЕСЖД): бұл не, неден тұрады, есептеулер мен графиктерді қалай ресімдеу керек. Жылдам жасау туралы кеңестер.",
+   "sec": [
+    [
+     "ЕСЖД деген не",
+     [
+      "Есептеу-графикалық жұмыс — техникалық және экономикалық пәндер бойынша шағын дербес тапсырма: нұсқаның бастапқы деректері бойынша есептеулер және графикалық бөлік — сұлбалар, графиктер, эпюралар."
+     ],
+     []
+    ],
+    [
+     "Неден тұрады",
+     [],
+     [
+      "Титулдық парақ және нұсқасы бар тапсырма",
+      "Бастапқы деректер",
+      "Формулалар мен түсіндірмелері бар есептеулер",
+      "Графиктер, сұлбалар немесе сызбалар",
+      "Қорытындылар"
+     ]
+    ],
+    [
+     "Қалай жылдам жасауға болады",
+     [
+      "Әдістемелік нұсқаулықтан шешу үлгісін табыңыз — есептеу дерлік әрқашан сол алгоритм бойынша жүреді. Қате кеткен жағдайда қайта есептеу оңай болуы үшін Excel немесе Mathcad бағдарламаларында есептеңіз."
+     ],
+     []
+    ],
+    [
+     "Көмек керек пе?",
+     [
+      "ЕСЖД, бақылау және зертханалық жұмыстарға көмектесеміз: шешімін талдап, есептеулерді тексереміз. Мерзімі — бір күннен бастап."
+     ],
+     []
+    ]
+   ]
+  }
+ }
+}

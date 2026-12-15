@@ -1,0 +1,49 @@
+name: campaign-test
+# Тестовая рекламная кампания «Курсовая работа» (новая креативная система). Ничего не публикует —
+# результат в Artifacts: посты, серия сторис, карусель, Reels.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Установка
+        run: |
+          pip install -q -r requirements.txt
+          python -m playwright install chromium >/dev/null
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Уже нарисованные сцены (экономим дневной лимит Cloudflare)
+        run: |
+          git fetch -q --depth 1 origin campaign-preview && mkdir -p campaign_out && git --work-tree=campaign_out checkout origin/campaign-preview -- _scenes || echo "сцен ещё нет"
+          git reset -q
+      - name: Кампания
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+        run: python campaign_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign
+          path: |
+            campaign_out/*.jpg
+            campaign_out/*.mp4
+            campaign_out/README.md
+            campaign_out/_scenes/*.png
+      - name: Превью в ветку campaign-preview
+        if: always()
+        run: |
+          cd campaign_out
+          rm -f _page.html _music.wav _ov*.png _clip*.mp4
+          git init -q && git checkout -q -b campaign-preview
+          git add -A
+          git -c user.name=disserio-bot -c user.email=bot@disserio.com commit -qm "campaign preview $(date -u +%F_%H%M)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" campaign-preview

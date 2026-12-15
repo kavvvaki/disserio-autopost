@@ -1,0 +1,49 @@
+name: daily-article
+# До 3 статей в день (3D/10D · чертежи · общие темы): ИИ пишет статью (RU), переводит на EN и KK, сайт пересобирается и публикуется.
+on:
+  schedule:
+    - cron: "23 2 * * *"   # 07:23 Астана
+    - cron: "41 8 * * *"   # 13:41 Астана
+    - cron: "17 13 * * *"  # 18:17 Астана
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "1 = выпустить ещё одну статью, даже если сегодня уже была"
+        default: ""
+concurrency: daily-article
+permissions:
+  contents: write
+  actions: write
+jobs:
+  article:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install Pillow
+      - name: Статья
+        working-directory: services-site
+        env:
+          FORCE: ${{ github.event.inputs.force }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python daily_article.py
+      - name: Проверка, что сайт собирается (сломанную статью не публикуем)
+        working-directory: services-site
+        run: python gen.py && python check.py
+      - name: Сохранить и опубликовать
+        run: |
+          git config user.name "disserio-bot"; git config user.email "bot@disserio.com"
+          git add services-site/blog_daily.json
+          git diff --cached --quiet && { echo "новой статьи нет"; exit 0; }
+          git commit -m "Блог: статья дня $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run deploy-site.yml --ref main   # пуш от бота сам деплой не запускает
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,39 @@
+name: translate-blog
+# Переводит новые статьи блога на английский и казахский (кэш services-site/blog_tr.json) и публикует сайт.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["services-site/blog_more.py", "services-site/seo_blog.py"]
+concurrency: translate-blog
+permissions:
+  contents: write
+  actions: write
+jobs:
+  tr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Перевод
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        working-directory: services-site
+        run: python translate_blog.py
+      - name: Сохранить переводы
+        run: |
+          git config user.name "disserio-bot"; git config user.email "bot@disserio.com"
+          git add services-site/blog_tr.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Переводы блога (EN/KK)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run deploy-site.yml --ref main   # пуш от бота сам деплой не запускает
+        env:
+          GH_TOKEN: ${{ github.token }}
