@@ -9,8 +9,8 @@ LANGS = ["ru", "en", "kk", "zh", "hi", "es", "ar", "fr", "pt", "bn", "ur", "id",
 NAME = {"ru": "Русский", "en": "English", "kk": "Қазақша", "zh": "中文", "hi": "हिन्दी", "es": "Español", "ar": "العربية", "fr": "Français", "pt": "Português", "bn": "বাংলা", "ur": "اردو", "id": "Indonesia", "de": "Deutsch", "ja": "日本語", "tr": "Türkçe", "vi": "Tiếng Việt", "ko": "한국어", "it": "Italiano", "th": "ไทย", "pl": "Polski", "fa": "فارسی", "nl": "Nederlands"}
 RTL = {"ar", "ur", "fa"}
 CAT_IC = ["📱", "💻", "🏠", "🤖", "🎧", "🚁", "🪑", "🧙", "💍", "⚙️", "🎮", "🏛️"]
-GAL = [("phone_real", "c_phone"), ("laptop_real", "c_pc"), ("pc_real", "c_pc"), ("house_real", "c_house"), ("robot_real", "c_robot"), ("head_real", "c_small"), ("drone_real", "c_vehicle"), ("chair_real", "c_furn")]
-STY = [("phone_real", "st_real"), ("phone_low", "st_low"), ("phone_clay", "st_clay"), ("phone_wire", "st_wire")]
+GAL = [("ph17", "c_phone"), ("phduo_closed", "c_phone"), ("pc_real", "c_pc"), ("house_real", "c_house"), ("robot_real", "c_robot"), ("head_real", "c_small"), ("drone_real", "c_vehicle"), ("chair_real", "c_furn")]
+STY = [("ph18", "st_real"), ("phone_low", "st_low"), ("phone_clay", "st_clay"), ("phone_wire", "st_wire")]
 
 
 def path(l):
@@ -88,7 +88,7 @@ def page(g, l):
 <section class="hero"><div class="w"><div><span class="eb">{E(t["exp"])}</span><h1>{E(t["h1"])}</h1><p class="lead">{E(t["lead"])}</p>
 <div class="cta"><a class="btn" href="#order">{E(t["cta_quote"])}</a><a class="btn o" href="#cat">{E(t["cta_models"])}</a></div></div>
 <div><img src="/assets/3d/phone_real.jpg" width="1200" height="900" alt="{E(t["h1"])}" fetchpriority="high"></div></div></section>
-<section id="cat"><div class="w"><h2>{E(t["s_cat"])}</h2><div class="grid g4" style="margin-bottom:22px">{cats}</div><div class="grid g4">{gal}</div><p class="note">{E(t["sample_note"])}</p></div></section>
+<section id="cat"><div class="w"><h2>{E(t["s_cat"])}</h2><div class="grid g4" style="margin-bottom:22px">{cats}</div><div class="grid g4">{gal}</div></div></section>
 <section style="background:var(--bg2)"><div class="w"><h2>{E(t["s_style"])}</h2><div class="grid g4" style="margin-top:20px">{sty}</div></div></section>
 <section><div class="w"><h2>{E(t["v_title"])}</h2><p class="sub">{E(t["v_note"])}</p>
 <div class="v3d" id="v3d"><canvas></canvas><div class="vbar">{sw}<button data-act="explode">{E(t["v_explode"])}</button><button data-act="wire">{E(t["v_wire"])}</button><button data-act="spin" class="on">{E(t["v_spin"])}</button><span class="vinfo" id="v3d-info" data-hint="{E(t["v_hint"])}">{E(t["v_hint"])}</span></div></div></div></section>
@@ -98,7 +98,7 @@ def page(g, l):
 <h2 style="margin-top:40px">{E(t["s_fmt"])}</h2><div class="fm" style="margin-top:14px">{fm}</div></div></section>
 <section style="background:var(--bg2)" id="draw"><div class="w"><h2>{E(t["s_draw"])}</h2><p class="sub">{E(t["draw_lead"])}</p>
 <div class="grid g2 dr"><figure class="fig"><img src="/assets/3d/draw_flange.png" width="1200" height="900" loading="lazy" alt="{E(t["s_draw"])} 1"></figure><figure class="fig"><img src="/assets/3d/draw_bracket.png" width="1200" height="900" loading="lazy" alt="{E(t["s_draw"])} 2"></figure></div>
-<p class="note">{E(t["draw_cap"])}</p><ul style="margin:16px 0 0;padding-inline-start:22px;color:var(--mu)">{dl}</ul></div></section>
+<ul style="margin:16px 0 0;padding-inline-start:22px;color:var(--mu)">{dl}</ul></div></section>
 <section><div class="w"><h2>{E(t["s_proc"])}</h2><div class="grid g4 st" style="margin-top:16px">{proc}</div></div></section>
 <section style="background:var(--bg2)" id="order"><div class="w"><h2>{E(t["s_order"])}</h2>
 <form id="f" onsubmit="return false"><label>{E(t["fl_name"])}<input name="n" autocomplete="name"></label><label>{E(t["fl_contact"])}<input name="c"></label><label>{E(t["fl_what"])}<textarea name="w" rows="4"></textarea></label><label>{E(t["fl_when"])}<input name="d"></label>
