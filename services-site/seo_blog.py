@@ -183,12 +183,12 @@ def build(g):
             continue
         t, pre = g.T[lang], g.PREFIX[lang]
         name = "Blog" if lang == "en" else "Блог"
-        h1 = {"ru": "Полезное для студентов и магистрантов", "kk": "Студенттер мен магистранттарға пайдалы", "en": "Guides for students and researchers"}[lang]
+        h1 = {"ru": "Блог: чертежи, 3D, расчёты и научные работы", "kk": "Блог: сызбалар, 3D, есептеулер және ғылыми жұмыстар", "en": "Blog: drawings, 3D, calculations and research"}[lang]
         r = "../" if lang == "ru" else "../../"
         cards = "".join(f'<a class="card svc" href="{r}{pre}blog/{a["slug"]}/"><h3>{E(a["title"])}</h3><p>{E(a["desc"])}</p></a>' for a in arts)
-        lead = {"ru": "Как написать введение, оформить литературу, какие системы антиплагиата в вузах Казахстана, как поднять оригинальность и подготовиться к защите — коротко и по делу.",
-                "kk": "Кіріспені жазу, әдебиетті рәсімдеу, түпнұсқалықты арттыру және қорғауға дайындық — қысқа әрі нақты.",
-                "en": "How to write a thesis, format references, pass similarity and AI checks, publish in Scopus and prepare for your defense — short and practical."}[lang]
+        lead = {"ru": "Практические материалы для заказчиков, студентов, инженеров и исследователей: чертежи и 3D-модели, моделирование в MATLAB, расчёты, оформление работ, антиплагиат и подготовка к защите — коротко и по делу.",
+                "kk": "Тапсырыс берушілерге, студенттерге, инженерлер мен зерттеушілерге: сызбалар, 3D модельдер, MATLAB модельдеу, есептеулер, жұмыстарды рәсімдеу және қорғауға дайындық.",
+                "en": "Practical guides for clients, students, engineers and researchers: drawings and 3D models, MATLAB modeling, calculations, formatting, similarity checks and defense preparation."}[lang]
         g.page(lang, "blog/", f"{h1} — {g.BRAND}", lead[:158],
                f'{g.page_hero(lang, name, h1, lead, h1)}<section class="wrap sec"><div class="grid">{cards}</div></section>{g.form_block(lang)}',
                crumbs=[(name, "blog/")])

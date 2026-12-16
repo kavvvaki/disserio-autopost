@@ -475,10 +475,10 @@ def home(lang):
 <div class="hero-text"><p class="eyebrow">{E(t['eyebrow'])}</p><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p>
 {hero_cta(lang)}<ul class="trust">{trust}</ul></div>
 {hero_art(lang)}
-</div></section>
+</div>
+<div class="wrap hero-calc calc-fold"><details><summary><b>{E(t['calc_h'])}</b><span>{E(t['calc_p'])}</span></summary>{form_block(lang)}</details></div></section>
 {showcase(lang, r)}
 {tasks_block(lang, r)}
-<section class="wrap sec calc-fold"><details><summary><b>{E(t['calc_h'])}</b><span>{E(t['calc_p'])}</span></summary>{form_block(lang)}</details></section>
 <section class="wrap sec" id="uslugi"><p class="kicker">{t['svc_k']}</p><h2 class="h2">{t['svc_h']}</h2><div class="grid">{''.join(svc_card(x, r, lang) for x in SERVICES)}</div></section>
 {urgent_block(lang, r)}
 {steps_block(lang)}

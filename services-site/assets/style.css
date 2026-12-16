@@ -427,3 +427,13 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .calc-fold summary::after{content:"▾";margin-left:auto;font-size:20px;color:var(--acc2)}.calc-fold details[open] summary::after{transform:rotate(180deg)}
 .calc-fold #zayavka{padding:0 0 10px}.calc-fold .form-card{box-shadow:none;border:0}
 @media(max-width:1060px){.show-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.show-grid{grid-template-columns:1fr}}
+
+/* калькулятор в первом экране, под строкой доверия */
+.hero-calc{margin-top:6px;padding-bottom:28px}
+.hero-calc details{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);color:#fff}
+.hero-calc details[open]{background:#fff;color:var(--ink,#13233a)}
+.hero-calc summary{padding:16px 22px}
+.hero-calc summary b{color:inherit}.hero-calc summary span{color:rgba(255,255,255,.82)}
+.hero-calc details[open] summary span{color:var(--muted)}
+.hero-calc summary::after{content:"Рассчитать ▾";font:700 14px var(--fh);background:var(--acc,#f97316);color:#fff;padding:8px 16px;border-radius:999px}
+.hero-calc details[open] summary::after{content:"Свернуть ▴";transform:none}
