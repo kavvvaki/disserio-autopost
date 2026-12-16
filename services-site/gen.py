@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Генератор сайта Disserio. Запуск: python gen.py → папка site/ (только результат сборки, вручную не править).
 Данные и цены — data.py, тексты интерфейса — i18n.py, образцы — samples.py.
@@ -103,6 +104,28 @@ def slug_ru(s):
 
 def money(n: float, lang: str = 'ru') -> str:
     return f'{int(n):,}'.replace(',', ' ') + ' ' + CURRENCY
+
+
+_NUM = r'\d{1,3}(?:[ \u00a0]\d{3})*'
+_PR = [
+    (re.compile(r'\b(?:От|от)\s+' + _NUM + r'\s?₸'), lambda m: 'По заданию' if m.group(0)[0] == 'О' else 'по заданию'),
+    (re.compile(r'\b(?:From|from)\s+' + _NUM + r'\s?₸'), lambda m: 'Free quote' if m.group(0)[0] == 'F' else 'free quote'),
+    (re.compile(_NUM + r'\s?₸\s+бастап'), 'келісім бойынша'),
+    (re.compile(r'бастап\s+' + _NUM + r'\s?₸'), 'келісім бойынша'),
+    (re.compile(_NUM + r'\s?₸'), 'по заданию'),
+]
+
+
+def strip_prices(h):
+    """Цены на сайте не публикуем: везде «по заданию», точный расчёт — бесплатно за 15 минут."""
+    for rx, rep in _PR:
+        h = rx.sub(rep, h)
+    h = re.sub(r'\s+data-(?:price|per)="[^"]*"', '', h)
+    h = h.replace(' — по заданию</option>', '</option>')
+    h = re.sub(r'(по заданию|Free quote|free quote|келісім бойынша)(\s*[,.]?\s*)(?=(?:по заданию|Free quote|free quote))', r'\1\2', h)
+    h = h.replace('по заданию, от', 'расчёт за 15 минут, от').replace('— по заданию |', '— расчёт за 15 минут |').replace(' по заданию |', ' расчёт за 15 минут |')
+    h = h.replace('help free quote', 'free quote in 15 minutes').replace('free quote |', 'free quote in 15 minutes |').replace('келісім бойынша |', 'бағасы 15 минутта |')
+    return h
 
 
 def svg(name: str, cls: str = 'ic') -> str:
@@ -226,7 +249,7 @@ def page(lang, path, title, desc, body, crumbs=None, schema=None, alt=None, ctx=
 '''
     p = os.path.join(OUT, full, 'index.html') if full else os.path.join(OUT, 'index.html')
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, 'w', encoding='utf-8').write(doc)
+    open(p, 'w', encoding='utf-8').write(strip_prices(doc))
     if index:
         PAGES.append(full)
     INDEX.append({'t': title.split(' — ')[0].split(' | ')[0], 'u': '/' + full, 'l': lang})
@@ -422,7 +445,7 @@ ORG = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name':
 
 
 def offer(price):
-    return {'@type': 'Offer', 'priceCurrency': 'KZT', 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': price, 'priceCurrency': 'KZT'}}
+    return {'@type': 'Offer', 'priceCurrency': 'KZT', 'description': 'Стоимость рассчитывается по заданию, расчёт бесплатно за 15 минут'}
 
 
 # ---------------- страницы ----------------
@@ -705,9 +728,9 @@ def misc_pages(lang):
     page(lang, 'otzyv/', f"{ot['rf_h1']} — {BRAND}", ot['rf_lead'][:158], body, crumbs=[(ot['rev_k'], 'otzyv/')], alt={l: 'otzyv/' for l in LANGS}, ctx=ot['rev_k'])
     # Цены
     rows = ''.join(f'<tr><td><a href="{r}{PREFIX[lang]}uslugi/{s["slug"]}/">{E(s[lang]["name"])}</a></td><td>{t["from"]} {money(s["price"])}</td><td>{t["from"]} {s["days"]} {t["days"]}</td></tr>' for s in SERVICES)
-    note = {'ru': 'Цены «от» — ориентир. Срочность: «в 2 раза быстрее» +30%, «в самые сжатые сроки» +60%. Оплата по этапам. Точную стоимость называем бесплатно после просмотра задания.',
-            'kk': '«Бастап» бағалар — бағдар. Шұғыл: +30%, өте шұғыл: +60%. Кезең-кезеңмен төлеу.',
-            'en': 'Starting prices are a guide. Urgent +30%, ASAP +60%. Pay in stages. The exact price is free to request.'}[lang]
+    note = {'ru': 'Стоимость зависит от вида работы, объёма, срока и требований кафедры. Пришлите задание — рассчитаем точную цену бесплатно за 15 минут. Оплата по этапам, договор и чек.',
+            'kk': 'Құны жұмыс түріне, көлемге, мерзімге және кафедра талаптарына байланысты. Тапсырманы жіберіңіз — нақты бағаны 15 минутта тегін есептейміз. Кезең-кезеңмен төлеу, шарт және чек.',
+            'en': 'The price depends on the type of work, size, deadline and department requirements. Send your task and get an exact quote free within 15 minutes. Pay in stages, with a contract and receipt.'}[lang]
     body = f'''<section class="page-hero"><div class="wrap"><h1>{t['prices']}</h1><p class="lead">{E(note)}</p>{hero_cta(lang)}</div></section>
 <section class="wrap sec"><div class="tbl"><table class="prices"><thead><tr><th>{t['service']}</th><th>{t['price']}</th><th>{t['term']}</th></tr></thead><tbody>{rows}</tbody></table></div><p class="disclaimer-line">{E(t['disclaimer'])}</p></section>{form_block(lang)}'''
     page(lang, 'ceny/', f'{t["prices"]} — {BRAND}', note[:158], body, crumbs=[(t['prices'], 'ceny/')], alt={l: 'ceny/' for l in LANGS})
@@ -805,7 +828,7 @@ def main():
     d3.build(sys.modules[__name__])
     seo_big.build(sys.modules[__name__])
     seo_big.build_base(sys.modules[__name__])
-    open(os.path.join(OUT, 'assets', 'search.json'), 'w', encoding='utf-8').write(json.dumps(INDEX, ensure_ascii=False))
+    open(os.path.join(OUT, 'assets', 'search.json'), 'w', encoding='utf-8').write(strip_prices(json.dumps(INDEX, ensure_ascii=False)))
     _today = __import__("datetime").date.today().isoformat()
     _parts = {}
     for p in PAGES:

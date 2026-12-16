@@ -5,9 +5,9 @@
   const WA = body.dataset.wa, TG = body.dataset.tg, API = body.dataset.api;
   const lead = (o) => { try { navigator.sendBeacon(API + '/lead', new Blob([JSON.stringify(Object.assign({ lang, page: location.pathname }, o))], { type: 'text/plain' })); } catch (e) {} };
   const L = {
-    ru: { from: 'от', none: '—', days: 'дн.', hello: 'Здравствуйте! Хочу рассчитать стоимость работы.', svc: 'Вид работы', spec: 'Специальность', term: 'Срочность', vol: 'Объём', topic: 'Тема/задание', name: 'Имя', contact: 'Контакт', est: 'Ориентировочная оценка', time: 'срок от', copied: 'Текст заявки скопирован. Вставьте его в чат Telegram и прикрепите файл задания.', manual: 'Скопируйте текст и вставьте в чат Telegram:', pick: 'Сначала выберите вид работы', nores: 'Ничего не найдено. Напишите нам — подскажем.' },
-    kk: { from: 'бастап', none: '—', days: 'күн', hello: 'Сәлеметсіз бе! Жұмыс құнын есептегім келеді.', svc: 'Жұмыс түрі', spec: 'Мамандық', term: 'Шұғылдығы', vol: 'Көлемі', topic: 'Тақырып', name: 'Аты', contact: 'Байланыс', est: 'Шамамен баға', time: 'мерзімі', copied: 'Өтінім мәтіні көшірілді. Оны Telegram чатына қойып, файлды тіркеңіз.', manual: 'Мәтінді көшіріп, Telegram-ға қойыңыз:', pick: 'Алдымен жұмыс түрін таңдаңыз', nores: 'Ештеңе табылмады. Бізге жазыңыз.' },
-    en: { from: 'from', none: '—', days: 'days', hello: 'Hello! I’d like a price estimate.', svc: 'Type', spec: 'Field', term: 'Urgency', vol: 'Size', topic: 'Topic', name: 'Name', contact: 'Contact', est: 'Estimate', time: 'time from', copied: 'Request copied. Paste it into Telegram and attach your task file.', manual: 'Copy the text and paste it into Telegram:', pick: 'Choose the type of work first', nores: 'Nothing found. Message us and we’ll help.' },
+    ru: { free: 'Расчёт стоимости — бесплатно за 15 минут', from: 'от', none: '—', days: 'дн.', hello: 'Здравствуйте! Хочу рассчитать стоимость работы.', svc: 'Вид работы', spec: 'Специальность', term: 'Срочность', vol: 'Объём', topic: 'Тема/задание', name: 'Имя', contact: 'Контакт', est: 'Ориентировочная оценка', time: 'срок от', copied: 'Текст заявки скопирован. Вставьте его в чат Telegram и прикрепите файл задания.', manual: 'Скопируйте текст и вставьте в чат Telegram:', pick: 'Сначала выберите вид работы', nores: 'Ничего не найдено. Напишите нам — подскажем.' },
+    kk: { free: 'Құнын 15 минутта тегін есептейміз', from: 'бастап', none: '—', days: 'күн', hello: 'Сәлеметсіз бе! Жұмыс құнын есептегім келеді.', svc: 'Жұмыс түрі', spec: 'Мамандық', term: 'Шұғылдығы', vol: 'Көлемі', topic: 'Тақырып', name: 'Аты', contact: 'Байланыс', est: 'Шамамен баға', time: 'мерзімі', copied: 'Өтінім мәтіні көшірілді. Оны Telegram чатына қойып, файлды тіркеңіз.', manual: 'Мәтінді көшіріп, Telegram-ға қойыңыз:', pick: 'Алдымен жұмыс түрін таңдаңыз', nores: 'Ештеңе табылмады. Бізге жазыңыз.' },
+    en: { free: 'Free quote within 15 minutes', from: 'from', none: '—', days: 'days', hello: 'Hello! I’d like a price estimate.', svc: 'Type', spec: 'Field', term: 'Urgency', vol: 'Size', topic: 'Topic', name: 'Name', contact: 'Contact', est: 'Estimate', time: 'time from', copied: 'Request copied. Paste it into Telegram and attach your task file.', manual: 'Copy the text and paste it into Telegram:', pick: 'Choose the type of work first', nores: 'Nothing found. Message us and we’ll help.' },
   }[lang];
 
   // ---- аналитика (только обезличенные события) ----
@@ -99,7 +99,7 @@
       const k = Number(f.term.value || 1), div = Number(f.term.selectedOptions[0].dataset.div || 1);
       const total = (base + extra) * k;
       const days = Math.max(1, Math.ceil(Number(o.dataset.days) / div));
-      out.textContent = `${L.from} ${fmt(total)}${f.dataset.cur}`;
+      out.textContent = L.free;
       daysEl.textContent = `· ${L.time} ${days} ${L.days}`;
       track('calculator_estimate_shown', { service: o.value });
     };
