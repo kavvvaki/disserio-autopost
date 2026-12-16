@@ -1112,6 +1112,47 @@
    "palette": "red",
    "service": "3d-modeli",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-16T16:01+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-flash-latest",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Ваш текст зазвучит безупречно",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "perevod-redaktura",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-16T16:06+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Scopus за 7 дней",
+   "kind": "carousel7",
+   "direction": "lifestyle",
+   "layout": "tape",
+   "palette": "lime",
+   "service": "nauchnaya-statya",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-16T16:10+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Получите Scopus за 24 часа",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "podbor-zhurnala",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1241,7 +1282,10 @@
   "повысим уникальность вашего текста",
   "поднимем уникальность вашего текста",
   "курсовая в кризисе поможем",
-  "сдайте проект с 3dмоделью"
+  "сдайте проект с 3dмоделью",
+  "ваш текст зазвучит безупречно",
+  "scopus за 7 дней",
+  "получите scopus за 24 часа"
  ],
  "cf_budget": {
   "day": "2026-12-16",
@@ -1645,6 +1689,39 @@
    "palette": "red",
    "idea": "Метафора безупречной объемной 3D-модели, которая оживает на экране и помогает успешно сдать сложный проект или экзамен в",
    "headline": "Сдайте проект с 3D-моделью"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-16",
+   "lang": "ru",
+   "service": "perevod-redaktura",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Метафора многослойной бумажной линзы, которая преломляет и собирает разрозненные черновики в безупречный академический т",
+   "headline": "Ваш текст зазвучит безупречно"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-16",
+   "lang": "ru",
+   "service": "nauchnaya-statya",
+   "direction": "lifestyle",
+   "layout": "tape",
+   "palette": "lime",
+   "idea": "Научная статья в Scopus без лишних хлопот за неделю",
+   "headline": "Scopus за 7 дней"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-16",
+   "lang": "ru",
+   "service": "podbor-zhurnala",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Scopus‑публикация за сутки – ваш научный билет в мир признания",
+   "headline": "Получите Scopus за 24 часа"
   }
  ],
  "music": [
