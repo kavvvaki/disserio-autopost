@@ -1153,6 +1153,34 @@
    "palette": "coral",
    "service": "podbor-zhurnala",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-16T18:20+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Точный бизнес-план для вашей учебы",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "biznes-plan",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-16T18:24+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Презентация, которая покорит комиссию",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "prezentatsiya",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1285,7 +1313,9 @@
   "сдайте проект с 3dмоделью",
   "ваш текст зазвучит безупречно",
   "scopus за 7 дней",
-  "получите scopus за 24 часа"
+  "получите scopus за 24 часа",
+  "точный бизнесплан для вашей учебы",
+  "презентация которая покорит комиссию"
  ],
  "cf_budget": {
   "day": "2026-12-16",
@@ -1722,6 +1752,28 @@
    "palette": "coral",
    "idea": "Scopus‑публикация за сутки – ваш научный билет в мир признания",
    "headline": "Получите Scopus за 24 часа"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-16",
+   "lang": "ru",
+   "service": "biznes-plan",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Метафора безупречного финансового механизма из матового стекла и металла, где каждая шестерёнка символизирует точный рас",
+   "headline": "Точный бизнес-план для вашей учебы"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-16",
+   "lang": "ru",
+   "service": "prezentatsiya",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Метафора дизайнерской раскадровки, где хаотичные заметки и сырые тезисы выстраиваются в безупречно структурированный ряд",
+   "headline": "Презентация, которая покорит комиссию"
   }
  ],
  "music": [
