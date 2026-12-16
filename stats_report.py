@@ -103,12 +103,17 @@ def main():
     else:
         lines += ["👤 Реальных посетителей отдельно не видно: включите Web Analytics для disserio.com в Cloudflare."]
     lines += ["", "ℹ️ В запросы и IP входят поисковые и сторонние роботы, поэтому цифры выше реального числа людей."]
+    if not st.get("full_sent") or os.getenv("FULL"):
+        lines += ["", "По дням (запросы · просмотры · уник. IP):"] + [f"{k}: {n(v[0])} · {n(v[1])} · {n(v[2])}" for k, v in sorted(d.items()) if v[0]]
+        st["full_sent"] = True
     chat = find_chat(st)
     json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not chat:
         print("[stats] нет личного чата: откройте бота @disserio_poster_bot и нажмите Start")
         return
-    tg("sendMessage", chat_id=chat, text="\n".join(lines))
+    txt = "\n".join(lines)
+    for i in range(0, len(txt), 3900):  # лимит Telegram 4096 знаков
+        tg("sendMessage", chat_id=chat, text=txt[i:i + 3900])
     print("[stats] отчёт отправлен")
 
 
