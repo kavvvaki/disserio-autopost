@@ -1181,6 +1181,34 @@
    "palette": "amber",
    "service": "prezentatsiya",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-16T19:56+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "script",
+   "engine": "v8",
+   "title": "SMM без SMM-щика",
+   "palette": "blue",
+   "service": "biz",
+   "theme": "biz",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-16T20:00+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Бизнес привлекает клиентов сам",
+   "direction": "surreal",
+   "layout": "series4",
+   "palette": "mint",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -1315,12 +1343,13 @@
   "scopus за 7 дней",
   "получите scopus за 24 часа",
   "точный бизнесплан для вашей учебы",
-  "презентация которая покорит комиссию"
+  "презентация которая покорит комиссию",
+  "бизнес привлекает клиентов сам"
  ],
  "cf_budget": {
-  "day": "2026-12-16",
-  "lucid": 3,
-  "cheap": 1,
+  "day": "2026-12-17",
+  "lucid": 0,
+  "cheap": 0,
   "dead": true
  },
  "creative": [
@@ -1774,9 +1803,32 @@
    "palette": "amber",
    "idea": "Метафора дизайнерской раскадровки, где хаотичные заметки и сырые тезисы выстраиваются в безупречно структурированный ряд",
    "headline": "Презентация, которая покорит комиссию"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "blue",
+   "idea": "motion",
+   "headline": "SMM без SMM-щика"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "surreal",
+   "layout": "series4",
+   "palette": "mint",
+   "idea": "Метафора кинетического стеклянного сада: автономная цифровая экосистема бренда, которая непрерывно растёт и приносит кли",
+   "headline": "Бизнес привлекает клиентов сам"
   }
  ],
  "music": [
-  "814c46a1-35b2-4ebd-859c-8121667cf77f"
+  "814c46a1-35b2-4ebd-859c-8121667cf77f",
+  "911e057c-7403-4a28-a02f-496d50a2c02b"
  ]
 }
