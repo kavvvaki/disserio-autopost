@@ -405,4 +405,9 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .form-or{text-align:center;margin:4px 0 0}
 .actions:has(.send){grid-template-columns:1fr}
 
-.d3strip{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:9px 14px;background:linear-gradient(90deg,#1b1450,#4a2bd6 50%,#1b1450);color:#fff;font-size:14px;text-decoration:none;position:relative;z-index:44}.d3strip b{background:#ff8a1f;color:#1a0c00;padding:2px 10px;border-radius:99px}.d3strip u{text-decoration:none;font-weight:800}.d3strip:hover{filter:brightness(1.12)}
+.d3strip{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;padding:14px 16px;background:linear-gradient(100deg,#2a1a8f,#6a3dff 45%,#1fb6e8);color:#fff;font-size:17px;text-decoration:none;position:relative;z-index:44;box-shadow:0 8px 30px -12px rgba(80,60,255,.8)}
+.d3strip .d3i{font-size:26px;line-height:1}.d3strip b{font-size:20px;letter-spacing:.01em}.d3strip .d3t{opacity:.95}
+.d3strip em{font-style:normal;font-weight:800;background:#fff;color:#2a1a8f;padding:9px 20px;border-radius:99px;animation:d3p 2.2s ease-in-out infinite}
+.d3strip:hover em{background:#ffb15e;color:#1a0c00}
+@keyframes d3p{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
+@media(max-width:600px){.d3strip{font-size:15px;gap:8px}.d3strip b{font-size:17px}.d3strip .d3t{display:none}}

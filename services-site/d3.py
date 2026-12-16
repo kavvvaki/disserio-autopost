@@ -9,8 +9,8 @@ LANGS = ["ru", "en", "kk", "zh", "hi", "es", "ar", "fr", "pt", "bn", "ur", "id",
 NAME = {"ru": "Русский", "en": "English", "kk": "Қазақша", "zh": "中文", "hi": "हिन्दी", "es": "Español", "ar": "العربية", "fr": "Français", "pt": "Português", "bn": "বাংলা", "ur": "اردو", "id": "Indonesia", "de": "Deutsch", "ja": "日本語", "tr": "Türkçe", "vi": "Tiếng Việt", "ko": "한국어", "it": "Italiano", "th": "ไทย", "pl": "Polski", "fa": "فارسی", "nl": "Nederlands"}
 RTL = {"ar", "ur", "fa"}
 CAT_IC = ["📱", "💻", "🏠", "🤖", "🎧", "🚁", "🪑", "🧙", "💍", "⚙️", "🎮", "🏛️"]
-GAL = [("ph17", "c_phone"), ("phduo_closed", "c_phone"), ("pc_real", "c_pc"), ("house_real", "c_house"), ("robot_real", "c_robot"), ("head_real", "c_small"), ("drone_real", "c_vehicle"), ("chair_real", "c_furn")]
-STY = [("ph18", "st_real"), ("phone_low", "st_low"), ("phone_clay", "st_clay"), ("phone_wire", "st_wire")]
+GAL = [("ph17", "c_phone"), ("phduo_open", "c_phone"), ("ph18", "c_phone"), ("phduo_closed", "c_phone")]
+STY = [("ph18", "st_real"), ("ph_clay", "st_clay"), ("ph_wire", "st_wire")]
 
 
 def path(l):
@@ -29,6 +29,9 @@ def tr(l):
     t = dict(zip(KEYS, L[l]))
     t.update(zip(XK, X[l]))
     return t
+
+
+GEO = "<script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "geo.js"), encoding="utf-8").read() + "</script>"
 
 
 def page(g, l):
@@ -50,7 +53,7 @@ def page(g, l):
     fm = "".join(f'<span><b>{c}</b> — {E(t[k])}</span>' for c, k in (((".blend"), "f1"), (".glb", "f2"), (".fbx", "f3"), (".obj + .mtl", "f4"), ("PBR", "f5"), ("PNG / JPG", "f6")))
     dirs = "".join(f'<div class="card"><b>{n}</b><p style="margin-top:8px;color:var(--mu)">{E(t[k])}</p></div>' for n, k in (("Marketplace", "d1"), ("3D Studio", "d2"), ("Digital Twin Lab", "d3")))
     proc = "".join(f'<div class="card">{E(t[k])}</div>' for k in ("p1", "p2", "p3", "p4"))
-    dl = "".join(f"<li>{E(x.strip())}</li>" for x in t["draw_list"].split("·"))
+    dl = "".join(f'<div class="card cat"><i>📐</i><span>{E(x.strip())}</span></div>' for x in t["draw_list"].split("·"))
     faq = "".join(f'<details class="q"><summary>{E(t[q])}</summary><p>{E(t[a])}</p></details>' for q, a in (("q1", "a1"), ("q2", "a2"), ("q3", "a3")))
     sw = "".join(f'<button class="sw{" on" if i == 0 else ""}" data-c="{c}" style="background:{c}" aria-label="color {c}"></button>' for i, c in enumerate(("#6a4cff", "#ff5a3c", "#16c79a", "#e8e6ee")))
     msg = lambda: t["h_cta"]
@@ -80,25 +83,25 @@ def page(g, l):
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/3d/phone_real_s.jpg">
 <link rel="stylesheet" href="/assets/d3.css">
-{"".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in ld)}{analytics}
+{GEO}{"".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in ld)}{analytics}
 </head><body>
-<header class="top"><div class="w"><a class="brand" href="{home(l)}">Dissert<b>io</b> 3D</a>
+<header class="top"><div class="w"><a class="brand" href="{home(l)}">Disser<b>io</b> 3D</a>
 <details class="lg"><summary>🌐 {NAME[l]}</summary><div>{langs}</div></details></div></header>
 <main>
+<nav class="sn"><div class="w"><a href="#cat">{E(t["s_cat"])}</a><a href="#d10">{E(t["s_10d"])}</a><a href="#price">{E(t["s_time"])}</a><a href="#draw">{E(t["s_draw"])}</a><a href="#order" class="hot">{E(t["s_order"])}</a></div></nav>
 <section class="hero"><div class="w"><div><span class="eb">{E(t["exp"])}</span><h1>{E(t["h1"])}</h1><p class="lead">{E(t["lead"])}</p>
-<div class="cta"><a class="btn" href="#order">{E(t["cta_quote"])}</a><a class="btn o" href="#cat">{E(t["cta_models"])}</a></div></div>
-<div><img src="/assets/3d/phone_real.jpg" width="1200" height="900" alt="{E(t["h1"])}" fetchpriority="high"></div></div></section>
-<section id="cat"><div class="w"><h2>{E(t["s_cat"])}</h2><div class="grid g4" style="margin-bottom:22px">{cats}</div><div class="grid g4">{gal}</div></div></section>
-<section style="background:var(--bg2)"><div class="w"><h2>{E(t["s_style"])}</h2><div class="grid g4" style="margin-top:20px">{sty}</div></div></section>
-<section><div class="w"><h2>{E(t["v_title"])}</h2><p class="sub">{E(t["v_note"])}</p>
-<div class="v3d" id="v3d"><canvas></canvas><div class="vbar">{sw}<button data-act="explode">{E(t["v_explode"])}</button><button data-act="wire">{E(t["v_wire"])}</button><button data-act="spin" class="on">{E(t["v_spin"])}</button><span class="vinfo" id="v3d-info" data-hint="{E(t["v_hint"])}">{E(t["v_hint"])}</span></div></div></div></section>
+<div class="cta"><a class="btn" href="#order">{E(t["cta_quote"])}</a><a class="btn o" href="#cat">{E(t["cta_models"])}</a></div>
+<div class="chips"><span>.blend</span><span>.glb</span><span>.fbx</span><span>.obj</span><span>STEP</span><span>DWG</span><span>PDF</span></div></div>
+<div class="v3d" id="v3d"><canvas></canvas><div class="vbar"><button data-m="pro" class="on">Pro</button><button data-m="promax">Pro Max</button><button data-m="fold">Fold</button><button data-act="wire">{E(t["v_wire"])}</button><button data-act="spin" class="on">{E(t["v_spin"])}</button><span class="vinfo">360° ↔</span></div></div></div></section>
+<section id="cat"><div class="w"><h2>{E(t["s_cat"])}</h2><div class="grid g4" style="margin:16px 0 22px">{cats}</div><div class="grid g4">{gal}</div></div></section>
+<section style="background:var(--bg2)"><div class="w"><h2>{E(t["s_style"])}</h2><div class="grid g3" style="margin-top:20px">{sty}</div></div></section>
 <section style="background:var(--bg2)" id="d10"><div class="w"><h2>{E(t["s_10d"])}</h2><p class="sub">{E(t["lead_10d"])}</p><div class="grid g4">{lv}</div><p class="note">{E(t["note_10d"])}</p>
 <h2 style="margin-top:40px">{E(t["s_dir"])}</h2><div class="grid g3" style="margin-top:14px">{dirs}</div></div></section>
-<section><div class="w"><h2>{E(t["s_time"])}</h2><div class="tw" style="margin-top:16px"><table><thead><tr><th>{E(t["col_pkg"])}</th><th>{E(t["col_incl"])}</th><th>{E(t["col_time"])}</th><th>{E(t["col_price"])}</th></tr></thead><tbody>{trs}</tbody></table></div><p class="note">{E(t["time_note"])}</p>
+<section id="price"><div class="w"><h2>{E(t["s_time"])}</h2><div class="tw" style="margin-top:16px"><table><thead><tr><th>{E(t["col_pkg"])}</th><th>{E(t["col_incl"])}</th><th>{E(t["col_time"])}</th><th>{E(t["col_price"])}</th></tr></thead><tbody>{trs}</tbody></table></div><p class="note">{E(t["time_note"])}</p>
 <h2 style="margin-top:40px">{E(t["s_fmt"])}</h2><div class="fm" style="margin-top:14px">{fm}</div></div></section>
 <section style="background:var(--bg2)" id="draw"><div class="w"><h2>{E(t["s_draw"])}</h2><p class="sub">{E(t["draw_lead"])}</p>
 <div class="grid g2 dr"><figure class="fig"><img src="/assets/3d/draw_flange.png" width="1200" height="900" loading="lazy" alt="{E(t["s_draw"])} 1"></figure><figure class="fig"><img src="/assets/3d/draw_bracket.png" width="1200" height="900" loading="lazy" alt="{E(t["s_draw"])} 2"></figure></div>
-<ul style="margin:16px 0 0;padding-inline-start:22px;color:var(--mu)">{dl}</ul></div></section>
+<div class="grid g3" style="margin-top:20px">{dl}</div><div class="chips" style="margin-top:18px"><span>ЕСКД / ГОСТ</span><span>ISO</span><span>DWG</span><span>DXF</span><span>PDF</span><span>STEP</span><span>AutoCAD</span><span>KOMPAS-3D</span><span>SolidWorks</span><span>Fusion 360</span><span>Revit</span></div><div class="cta" style="margin-top:22px"><a class="btn" href="#order">{E(t["cta_quote"])}</a></div></div></section>
 <section><div class="w"><h2>{E(t["s_proc"])}</h2><div class="grid g4 st" style="margin-top:16px">{proc}</div></div></section>
 <section style="background:var(--bg2)" id="order"><div class="w"><h2>{E(t["s_order"])}</h2>
 <form id="f" onsubmit="return false"><label>{E(t["fl_name"])}<input name="n" autocomplete="name"></label><label>{E(t["fl_contact"])}<input name="c"></label><label>{E(t["fl_what"])}<textarea name="w" rows="4"></textarea></label><label>{E(t["fl_when"])}<input name="d"></label>
@@ -113,7 +116,7 @@ function txt(){{var v=[f.n.value,f.c.value,f.w.value,f.d.value],s=M;for(var i=0;
 function up(){{var s=encodeURIComponent(txt());document.getElementById("bwa").href="{wa}"+s;document.getElementById("btg").href="{tg}"+s;document.getElementById("bml").href="mailto:{g.EMAIL}?subject="+encodeURIComponent(M)+"&body="+s}}
 f.addEventListener("input",up);
 var b=document.getElementById("v3d"),loaded=0;function load(){{if(loaded)return;loaded=1;var m=document.createElement("script");m.type="importmap";m.textContent=JSON.stringify({{imports:{{three:"/assets/3d/three.min.js"}}}});document.head.appendChild(m);var s=document.createElement("script");s.type="module";s.src="/assets/3d/viewer.js";document.head.appendChild(s)}}
-if("IntersectionObserver" in window){{new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{load();o.disconnect()}}}},{{rootMargin:"300px"}}).observe(b)}}else load()}})();
+if("IntersectionObserver" in window){{new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{load();o.disconnect()}}}},{{rootMargin:"600px"}}).observe(b)}}else load()}})();
 </script></body></html>'''
     return html
 

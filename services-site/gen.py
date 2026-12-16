@@ -171,7 +171,7 @@ def page(lang, path, title, desc, body, crumbs=None, schema=None, alt=None, ctx=
     doc = f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">{GEO_JS}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 {f'<meta name="keywords" content="{E(", ".join(kw))}">' if kw else ''}
@@ -189,7 +189,7 @@ def page(lang, path, title, desc, body, crumbs=None, schema=None, alt=None, ctx=
 <body data-lang="{lang}" data-wa="{WHATSAPP}" data-tg="{TELEGRAM}" data-api="{BOT_API}">
 <a class="skip" href="#main">{t['skip']}</a>
 <div class="topbar" id="topbar"><div class="wrap tb-in"><a href="{r}{PREFIX[lang]}srochno/" class="tb-link">{svg('bolt', 'tb-ic')}<b>{E(t['tb_b'])}</b><span>{E(t['tb_s'])}</span><span class="tb-go">{E(t['tb_go'])} →</span></a><button class="tb-x" type="button" aria-label="{t['close']}">{svg('x', 'tb-xi')}</button></div></div>
-<a class="d3strip" href="/{__import__('d3').path(lang)}"><b>3D · 10D · {'Чертежи' if lang == 'ru' else 'Сызбалар' if lang == 'kk' else 'Drawings'}</b><span>{__import__('d3').X[lang][11]}</span><u>→</u></a>
+<a class="d3strip" href="/{__import__('d3').path(lang)}"><span class="d3i">🧊</span><b>3D · 10D · {'Чертежи' if lang == 'ru' else 'Сызбалар' if lang == 'kk' else 'Drawings'}</b><span class="d3t">{__import__('d3').X[lang][11]}</span><em>{'Смотреть работы' if lang == 'ru' else 'Жұмыстарды көру' if lang == 'kk' else 'View works'} →</em></a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="{home}" aria-label="{BRAND}">{logo("h")}<span>{wordmark()}<small>{E(BRAND_SUB[lang])}</small></span></a>
 <nav class="nav" id="nav" aria-label="{t['menu']}">{nav}<a class="nav-search" href="{r}{PREFIX[lang]}poisk/">{svg('search', 'si')}{t['search']}</a><a class="nav-ch" href="https://t.me/{TG_CHANNEL}" target="_blank" rel="noopener" data-ev="click_tg_channel">{E(t['tg_ch'])}</a></nav>
@@ -751,6 +751,9 @@ def check_config():
         if '--prod' in sys.argv:
             sys.exit('ОШИБКА: ' + msg + '. Заполните реальные контакты перед публикацией.')
         print('ВНИМАНИЕ:', msg, '(для публикации запускайте с --prod)')
+
+
+GEO_JS = "<script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "geo.js"), encoding="utf-8").read() + "</script>"
 
 
 def main():
