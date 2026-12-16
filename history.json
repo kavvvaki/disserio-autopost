@@ -1237,6 +1237,48 @@
    "palette": "magenta",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-16T22:47+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Статья не публикуется?",
+   "palette": "amber",
+   "service": "nauchnaya-statya",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-16T22:48+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Сделайте автопилот для продаж",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-16T22:51+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Мелодия без усилий",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -1374,7 +1416,10 @@
   "презентация которая покорит комиссию",
   "бизнес привлекает клиентов сам",
   "ваш бренд работает на автопилоте",
-  "пускай ваш бренд работает сами"
+  "пускай ваш бренд работает сами",
+  "статья не публикуется",
+  "сделайте автопилот для продаж",
+  "мелодия без усилий"
  ],
  "cf_budget": {
   "day": "2026-12-17",
@@ -1877,10 +1922,44 @@
    "palette": "magenta",
    "idea": "Автопилот вашего бренда — как точный цифровой часовой механизм",
    "headline": "Пускай ваш бренд работает сами"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "nauchnaya-statya",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "amber",
+   "idea": "motion",
+   "headline": "Статья не публикуется?"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Метафора точного часового механизма из бумаги, где бизнес работает автономно и приводит клиентов без участия владельца.",
+   "headline": "Сделайте автопилот для продаж"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Автопилот бизнеса как дирижёр оркестра, а ваш бренд — инструмент, который играет сам",
+   "headline": "Мелодия без усилий"
   }
  ],
  "music": [
   "814c46a1-35b2-4ebd-859c-8121667cf77f",
-  "911e057c-7403-4a28-a02f-496d50a2c02b"
+  "911e057c-7403-4a28-a02f-496d50a2c02b",
+  "6b368854-60e7-4e1c-b9bd-9e0ce84da18d"
  ]
 }
