@@ -74,9 +74,41 @@ def pick_topic(store):
     return (d["svc"], d["topic"]) if d else (None, None)
 
 
+LANG_NAME = {"en": "английский язык (естественный академический английский для студентов из разных стран)",
+             "kk": "казахский язык (литературный казахский, без лишних русских слов, термины как в вузах Казахстана)"}
+
+
+def translate(ru, lang):
+    p = (f"Переведи статью на {LANG_NAME[lang]}. Сохрани структуру JSON: title, desc, sec — список из [заголовок, [абзацы], [пункты списка]]. "
+         "Ничего не добавляй и не убирай. Названия систем и программ оставь как есть.\n" + json.dumps({"title": ru["title"], "desc": ru["desc"], "sec": ru["sec"]}, ensure_ascii=False))
+
+    def v(d, n=len(ru["sec"])):
+        check(d, 400)
+        assert len(d["sec"]) == n, "число разделов"
+    d, _ = generate_json("Ты профессиональный переводчик академических текстов. Возвращай только JSON.", p, v)
+    if not d:
+        return None
+    return {"slug": ru["slug"], "svc": ru["svc"], "title": d["title"], "desc": d["desc"], "sec": [list(x) for x in d["sec"]]}
+
+
+def finish_pending(store):
+    """Дописываем переводы к ранее сохранённым статьям (если ИИ был перегружен)."""
+    done = False
+    for rec in store:
+        for lang in ("en", "kk"):
+            if lang not in rec:
+                tr = translate(rec["ru"], lang)
+                if tr:
+                    rec[lang] = tr; done = True
+                    print(f"[daily] дописан перевод {lang}: {rec['slug']}")
+    return done
+
+
 def main():
     store = json.load(open(PATH, encoding="utf-8")) if os.path.exists(PATH) else []
     today = datetime.date.today().isoformat()
+    if finish_pending(store):
+        json.dump(store, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     per_day = int(os.getenv("PER_DAY", "3"))
     if sum(a["date"] == today for a in store) >= per_day and not os.getenv("FORCE"):
         print("[daily] норма статей на сегодня выполнена"); return 0
@@ -98,18 +130,12 @@ def main():
         base += "-" + today.replace("-", "")
     rec = {"date": today, "slug": base, "svc": svc, "topic": topic, "ai": ai,
            "ru": {"slug": base, "svc": svc, "title": ru["title"], "desc": ru["desc"], "sec": [list(x) for x in ru["sec"]]}}
-    for lang, name in (("en", "английский язык (естественный академический английский для студентов из разных стран)"),
-                       ("kk", "казахский язык (литературный казахский, без лишних русских слов, термины как в вузах Казахстана)")):
-        p = (f"Переведи статью на {name}. Сохрани структуру JSON: title, desc, sec — список из [заголовок, [абзацы], [пункты списка]]. "
-             "Ничего не добавляй и не убирай. Названия систем и программ оставь как есть.\n" + json.dumps({"title": ru["title"], "desc": ru["desc"], "sec": ru["sec"]}, ensure_ascii=False))
-
-        def v(d, n=len(ru["sec"])):
-            check(d, 400)
-            assert len(d["sec"]) == n, "число разделов"
-        d, ai2 = generate_json("Ты профессиональный переводчик академических текстов. Возвращай только JSON.", p, v)
-        if not d:
-            print(f"[daily] перевод {lang} не удался — статья не публикуется целиком"); return 0
-        rec[lang] = {"slug": base, "svc": svc, "title": d["title"], "desc": d["desc"], "sec": [list(x) for x in d["sec"]]}
+    for lang in ("en", "kk"):
+        tr = translate(rec["ru"], lang)
+        if tr:
+            rec[lang] = tr
+        else:
+            print(f"[daily] перевод {lang} не удался — статья сохранена, переведём при следующем запуске")
     store.append(rec)
     json.dump(store, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"[daily] ✓ {today}: {ru['title']} ({base})")
