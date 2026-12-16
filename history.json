@@ -1098,6 +1098,20 @@
    "voice": true,
    "shots": "site,app",
    "kind": "motion"
+  },
+  {
+   "at": "2026-12-16T03:01+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Сдайте проект с 3D-моделью",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "red",
+   "service": "3d-modeli",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1226,13 +1240,14 @@
   "наведем идеальный порядок в цифрах",
   "повысим уникальность вашего текста",
   "поднимем уникальность вашего текста",
-  "курсовая в кризисе поможем"
+  "курсовая в кризисе поможем",
+  "сдайте проект с 3dмоделью"
  ],
  "cf_budget": {
   "day": "2026-12-16",
   "lucid": 3,
   "cheap": 1,
-  "dead": false
+  "dead": true
  },
  "creative": [
   {
@@ -1619,6 +1634,17 @@
    "palette": "blue",
    "idea": "motion",
    "headline": "Курсовая в кризисе? Поможем"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-16",
+   "lang": "ru",
+   "service": "3d-modeli",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Метафора безупречной объемной 3D-модели, которая оживает на экране и помогает успешно сдать сложный проект или экзамен в",
+   "headline": "Сдайте проект с 3D-моделью"
   }
  ],
  "music": [
