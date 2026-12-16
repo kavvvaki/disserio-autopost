@@ -134,9 +134,48 @@ def _ru_ok(data):
         raise ValueError(f"в русском тексте казахские слова: {', '.join(sorted(set(kk))[:6])}")
 
 
+_AGREE = [(re.compile(r"\b(сроки|дедлайны|сессии|работы|курсовые|дипломы|задания|экзамены)(\s+(?:уже\s+|прямо\s+сейчас\s+)?)(горит|поджимает|наступает|заканчивается)\b", re.I | re.U),
+           {"горит": "горят", "поджимает": "поджимают", "наступает": "наступают", "заканчивается": "заканчиваются"})]
+
+
+def _fix_agree(x):
+    """Детерминированные поправки согласования в русском (мн. число + глагол ед. числа), включая заглавные буквы."""
+    if isinstance(x, str):
+        for rx, mp in _AGREE:
+            def rep(m):
+                v = mp[m.group(3).lower()]
+                v = v.upper() if m.group(3).isupper() else v
+                return m.group(1) + m.group(2) + v
+            x = rx.sub(rep, x)
+        return x
+    if isinstance(x, list):
+        return [_fix_agree(i) for i in x]
+    if isinstance(x, dict):
+        return {k: _fix_agree(v) for k, v in x.items()}
+    return x
+
+
+def _proofread_ru_en(name, key, model, data, validate, lang):
+    """Второй проход: корректор исправляет орфографию, согласование, падежи и пунктуацию. Смысл, структуру и ключи не меняет."""
+    who = "русского языка (орфография, согласование подлежащего и сказуемого в числе и роде, падежи, пунктуация, естественные обороты)" if lang == "ru" \
+        else "английского языка (grammar, agreement, articles, natural phrasing)"
+    sys_ = (f"Ты — строгий корректор {who}. Исправь ВСЕ ошибки, включая «сроки горит» → «сроки горят», «сессия горят» → «сессия горит». "
+            "Не меняй смысл, длину, структуру, цифры, названия программ и сервисов. Ключи JSON, звёздочки *…*, эмодзи, хэштеги, ссылки и поля на другом языке оставь как есть. Ответ — только JSON.")
+    try:
+        fixed = parse_json(_call(name, key, model, sys_, json.dumps(data, ensure_ascii=False)))
+        validate(fixed)
+        if set(fixed) >= set(data):
+            return fixed
+    except Exception as e:
+        print(f"[ai] корректура {lang} не удалась ({type(e).__name__}) — оставляю текст как есть")
+    return data
+
+
 def target_lang(prompt):
     if "казахском" in prompt:
         return "kk"
+    if "на английский язык" in prompt or "английский язык (" in prompt:
+        return "en"
     if "на русском языке" in prompt:
         return "ru"
     return None
@@ -226,6 +265,10 @@ def generate_json(system, prompt, validate):
                         data = _proofread(name, key, model, data, validate)
                     elif lang == "ru":
                         _ru_ok(data)
+                        data = _proofread_ru_en(name, key, model, data, validate, "ru")
+                        data = _fix_agree(data)
+                    elif lang == "en":
+                        data = _proofread_ru_en(name, key, model, data, validate, "en")
                     print(f"[ai] OK: {name}/{model}")
                     return data, f"{name}/{model}"
                 except urllib.error.HTTPError as e:
