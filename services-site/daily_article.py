@@ -29,7 +29,26 @@ def words(d):
     return n
 
 
+def _norm(d):
+    """Мягко чиним типичные отклонения ИИ: пункт раздела с 2 элементами, строка вместо списка, словарь вместо тройки."""
+    out = []
+    for x in d.get("sec") or []:
+        if isinstance(x, dict):
+            x = [x.get("title") or x.get("h") or "", x.get("paragraphs") or x.get("p") or [], x.get("list") or x.get("items") or []]
+        x = list(x) if isinstance(x, (list, tuple)) else [str(x)]
+        while len(x) < 3:
+            x.append([])
+        x = x[:3]
+        for i in (1, 2):
+            if isinstance(x[i], str):
+                x[i] = [x[i]] if x[i].strip() else []
+        out.append(x)
+    if out:
+        d["sec"] = out
+
+
 def check(d, min_words):
+    _norm(d)
     assert isinstance(d.get("title"), str) and 20 <= len(d["title"]) <= 120, "title"
     assert isinstance(d.get("desc"), str) and 60 <= len(d["desc"]) <= 220, "desc"
     assert isinstance(d.get("sec"), list) and len(d["sec"]) >= 4, "sec"
@@ -67,11 +86,11 @@ def main():
     prompt = (f"Напиши статью для блога по теме: «{topic}». Русский язык. Структура JSON: "
               '{"title": "заголовок до 100 знаков", "desc": "описание 110–180 знаков для поисковой выдачи", '
               '"sec": [["заголовок раздела", ["абзац", "абзац"], ["пункт списка", "пункт списка"]], ...]}. '
-              "5–7 разделов; в каждом либо абзацы, либо список, либо оба; общий объём 700–1100 слов. Конкретные шаги, примеры, типичные ошибки, короткий чек-лист в конце. "
+              "5–7 разделов; в каждом либо абзацы, либо список, либо оба; общий объём 900–1300 слов (не меньше 800). Конкретные шаги, примеры, типичные ошибки, короткий чек-лист в конце. "
               "Не раскрывай внутреннюю технологию и приёмы работы студии: объясняй проблему, критерии выбора и когда разумно заказать профессиональную работу. Без цен и сроков студии. "
               "Органично используй 3–5 поисковых фраз по теме (в заголовках и тексте, без переспама): " + ", ".join(topic_engine.keywords_for(svc, topic)) + ". "
               "Без вводных фраз вроде «в современном мире», без рекламы услуг, без выдуманных статистик и ссылок.")
-    ru, ai = generate_json(SYS, prompt, lambda d: check(d, 600))
+    ru, ai = generate_json(SYS, prompt, lambda d: check(d, 480))
     if not ru:
         print("[daily] ИИ недоступен — сегодня без статьи"); return 0
     base = slugify(ru["title"])
