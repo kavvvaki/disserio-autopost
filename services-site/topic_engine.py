@@ -65,5 +65,13 @@ def next_topic(store):
 
 
 def keywords_for(slug, topic, n=5):
-    ks = _kws("chertezhi" if slug == "3d" else slug) if slug != "3d" else UNIT_3D
-    return ks[:n]
+    base = UNIT_3D if slug == "3d" else _kws(slug)
+    h = int(hashlib.md5(topic.encode()).hexdigest(), 16)
+    ks = [base[(h + i) % len(base)] for i in range(3)]
+    try:  # коммерческие/гео-фразы из семантического ядра (разные каждый день)
+        import semantic_core
+        core = [q for q, l in semantic_core.rows() if l == "ru"]
+        ks += [core[(h // 7 + i * 977) % len(core)] for i in range(2)]
+    except Exception:
+        pass
+    return list(dict.fromkeys(ks))[:n]
