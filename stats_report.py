@@ -63,6 +63,23 @@ def fetch_rum():
         return {}
 
 
+def fetch_top():
+    """Топ страниц, источников и стран по реальным визитам за 7 дней (Web Analytics)."""
+    if not ACC:
+        return {}
+    since = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+    out = {}
+    for key, dim in (("Страницы", "requestPath"), ("Источники", "refererHost"), ("Страны", "countryName")):
+        q = ('query{viewer{accounts(filter:{accountTag:"%s"}){rumPageloadEventsAdaptiveGroups(limit:6,filter:{date_geq:"%s"},orderBy:[count_DESC])'
+             '{count dimensions{%s}}}}}') % (ACC, since, dim)
+        try:
+            g = cf("/graphql", {"query": q})["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]
+            out[key] = [(x["dimensions"][dim] or "прямой заход", x["count"]) for x in g]
+        except Exception:
+            pass
+    return out
+
+
 def find_chat(st):
     if st.get("chat"):
         return st["chat"]
@@ -102,6 +119,8 @@ def main():
                   f"за {len(st['rum'])} дн.: {n(sum(v[0] for v in st['rum'].values()))} визитов"]
     else:
         lines += ["👤 Реальных посетителей отдельно не видно: включите Web Analytics для disserio.com в Cloudflare."]
+    for k, rows in fetch_top().items():
+        lines += ["", f"{k} (люди, 7 дн.):"] + [f"• {a}: {n(c)}" for a, c in rows]
     lines += ["", "ℹ️ В запросы и IP входят поисковые и сторонние роботы, поэтому цифры выше реального числа людей."]
     if not st.get("full_sent") or os.getenv("FULL"):
         lines += ["", "По дням (запросы · просмотры · уник. IP):"] + [f"{k}: {n(v[0])} · {n(v[1])} · {n(v[2])}" for k, v in sorted(d.items()) if v[0]]
