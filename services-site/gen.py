@@ -427,6 +427,34 @@ def offer(price):
 
 # ---------------- страницы ----------------
 
+def showcase(lang, r):
+    d3 = __import__('d3')
+    p3 = '/' + d3.path(lang)
+    L = {
+     'ru': ('Что мы делаем', 'Четыре направления в одном месте', [
+        ('🎓', 'Курсовые, дипломы, диссертации, статьи', 'Сопровождение учебных и научных работ: структура, расчёты, оформление, защита.', '#uslugi', 'Смотреть услуги'),
+        ('🧊', '3D-модели и 10D', 'Blender, GLB, FBX, OBJ: товары, интерьеры, игры, AR/VR, цифровые двойники.', p3, 'Открыть 3D-страницу'),
+        ('📐', 'Чертежи и проекты', 'КОМПАС-3D, AutoCAD, SolidWorks: детали, сборки, схемы, планы по ЕСКД и ГОСТ.', p3 + '#draw', 'Про чертежи'),
+        ('📈', 'Моделирование MATLAB и Simulink', 'Математические и имитационные модели, расчёты в MATLAB, Simulink, Python, Ansys.', r + 'uslugi/chertezhi/', 'Про моделирование')]),
+     'kk': ('Біз не істейміз', 'Төрт бағыт бір жерде', [
+        ('🎓', 'Курстық, дипломдық, диссертация, мақала', 'Оқу және ғылыми жұмыстарды сүйемелдеу: құрылым, есептер, рәсімдеу, қорғау.', '#uslugi', 'Қызметтерді көру'),
+        ('🧊', '3D модельдер және 10D', 'Blender, GLB, FBX, OBJ: тауар, интерьер, ойын, AR/VR, цифрлық егіз.', p3, '3D бетін ашу'),
+        ('📐', 'Сызбалар және жобалар', 'КОМПАС-3D, AutoCAD, SolidWorks: бөлшек, құрастыру, сұлба, жоспар.', p3 + '#draw', 'Сызбалар туралы'),
+        ('📈', 'MATLAB және Simulink модельдеу', 'Математикалық және имитациялық модельдер, MATLAB, Simulink, Python, Ansys есептері.', r + '../kk/uslugi/chertezhi/' if lang == 'ru' else r + 'kk/uslugi/chertezhi/', 'Модельдеу туралы')]),
+     'en': ('What we do', 'Four directions in one place', [
+        ('🎓', 'Coursework, theses, dissertations, papers', 'Support for academic work: structure, calculations, formatting, defense.', '#uslugi', 'See services'),
+        ('🧊', '3D models and 10D', 'Blender, GLB, FBX, OBJ: products, interiors, games, AR/VR, digital twins.', p3, 'Open the 3D page'),
+        ('📐', 'Drawings and projects', 'KOMPAS-3D, AutoCAD, SolidWorks: parts, assemblies, schematics, plans to standards.', p3 + '#draw', 'About drawings'),
+        ('📈', 'MATLAB and Simulink modeling', 'Mathematical and simulation models, MATLAB, Simulink, Python, Ansys calculations.', r + 'uslugi/chertezhi/', 'About modeling')])}
+    k, h, cards = L[lang]
+    if lang == 'kk':
+        cards[3] = cards[3][:3] + (r + PREFIX[lang] + 'uslugi/chertezhi/', cards[3][4])
+    elif lang == 'en':
+        cards[3] = cards[3][:3] + (r + PREFIX[lang] + 'uslugi/chertezhi/', cards[3][4])
+    c = ''.join(f'<a class="card show" href="{u}"><i>{ic}</i><h3>{E(tt)}</h3><p>{E(pp)}</p><span class="sgo">{E(bb)} &rarr;</span></a>' for ic, tt, pp, u, bb in cards)
+    return f'<section class="wrap sec" id="napravleniya"><p class="kicker">{k}</p><h2 class="h2">{h}</h2><div class="show-grid">{c}</div></section>'
+
+
 def home(lang):
     t = T[lang]
     r = './' if lang == 'ru' else '../'
@@ -448,8 +476,9 @@ def home(lang):
 {hero_cta(lang)}<ul class="trust">{trust}</ul></div>
 {hero_art(lang)}
 </div></section>
-{form_block(lang)}
+{showcase(lang, r)}
 {tasks_block(lang, r)}
+<section class="wrap sec calc-fold"><details><summary><b>{E(t['calc_h'])}</b><span>{E(t['calc_p'])}</span></summary>{form_block(lang)}</details></section>
 <section class="wrap sec" id="uslugi"><p class="kicker">{t['svc_k']}</p><h2 class="h2">{t['svc_h']}</h2><div class="grid">{''.join(svc_card(x, r, lang) for x in SERVICES)}</div></section>
 {urgent_block(lang, r)}
 {steps_block(lang)}

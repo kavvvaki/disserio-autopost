@@ -197,3 +197,5 @@
     }).catch(() => {});
   }
 })();
+
+(function(){var o=function(){var d=document.querySelector('.calc-fold details');if(d&&location.hash==='#zayavka'){d.open=true}};o();addEventListener('hashchange',o);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#zayavka"],a[href="#zayavka"]');var d=document.querySelector('.calc-fold details');if(a&&d)d.open=true})})();

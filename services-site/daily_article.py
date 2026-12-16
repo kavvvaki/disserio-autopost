@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 from ai import generate_json
 from blog_topics import TOPICS, TOPICS_3D, TOPICS_DRAW
-import data
+import data, topic_engine
 
 PATH = os.path.join(HERE, "blog_daily.json")
 SVC = [s["slug"] for s in data.SERVICES] + ["3d"]
@@ -40,6 +40,9 @@ def check(d, min_words):
 
 
 def pick_topic(store):
+    s, t = topic_engine.next_topic(store)
+    if s:
+        return s, t
     used = {a["topic"] for a in store}
     pool = (TOPICS_3D, TOPICS_DRAW, TOPICS)[len(store) % 3]  # чередуем: 3D/10D · чертежи · общие темы
     for svc, t in pool + TOPICS + TOPICS_3D + TOPICS_DRAW:
@@ -66,6 +69,7 @@ def main():
               '"sec": [["заголовок раздела", ["абзац", "абзац"], ["пункт списка", "пункт списка"]], ...]}. '
               "5–7 разделов; в каждом либо абзацы, либо список, либо оба; общий объём 700–1100 слов. Конкретные шаги, примеры, типичные ошибки, короткий чек-лист в конце. "
               "Не раскрывай внутреннюю технологию и приёмы работы студии: объясняй проблему, критерии выбора и когда разумно заказать профессиональную работу. Без цен и сроков студии. "
+              "Органично используй 3–5 поисковых фраз по теме (в заголовках и тексте, без переспама): " + ", ".join(topic_engine.keywords_for(svc, topic)) + ". "
               "Без вводных фраз вроде «в современном мире», без рекламы услуг, без выдуманных статистик и ссылок.")
     ru, ai = generate_json(SYS, prompt, lambda d: check(d, 600))
     if not ru:

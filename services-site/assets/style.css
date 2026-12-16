@@ -411,3 +411,19 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .d3strip:hover em{background:#ffb15e;color:#1a0c00}
 @keyframes d3p{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
 @media(max-width:600px){.d3strip{font-size:15px;gap:8px}.d3strip b{font-size:17px}.d3strip .d3t{display:none}}
+
+.top .wrap.bar{width:min(1360px,100% - 32px)}
+.nav{gap:16px;white-space:nowrap}.nav a{font-size:14.5px}
+.nav .nav-ch{display:none}.nav.open .nav-ch{display:inline-flex}
+.bar .btn.small{flex-shrink:0;white-space:nowrap}.lang{flex-shrink:0}
+.nav a[href$="/3d/"]{background:linear-gradient(100deg,#6a3dff,#1fb6e8);color:#fff;padding:6px 14px;border-radius:99px;box-shadow:0 0 0 0 rgba(106,61,255,.6);animation:d3p2 2.4s ease-in-out infinite}
+@keyframes d3p2{0%,100%{box-shadow:0 0 0 0 rgba(106,61,255,.55)}50%{box-shadow:0 0 0 8px rgba(106,61,255,0)}}
+.show-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card.show{display:flex;flex-direction:column;gap:8px;padding:22px;transition:transform .15s,box-shadow .15s}.card.show:hover{transform:translateY(-3px)}
+.card.show i{font-style:normal;font-size:34px;line-height:1}.card.show h3{font-size:18px;margin:0}.card.show p{margin:0;color:var(--muted);font-size:15px;flex:1}.card.show .sgo{display:block;font-weight:700;color:#e8730c;margin-top:4px}
+.calc-fold details{background:#fff;border:1px solid var(--line,#e3e8f0);border-radius:18px;overflow:hidden}
+.calc-fold summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:18px 22px;font-size:18px}
+.calc-fold summary::-webkit-details-marker{display:none}.calc-fold summary b{font:700 20px var(--fh)}.calc-fold summary span{color:var(--muted);font-size:15px;flex:1 1 280px}
+.calc-fold summary::after{content:"▾";margin-left:auto;font-size:20px;color:var(--acc2)}.calc-fold details[open] summary::after{transform:rotate(180deg)}
+.calc-fold #zayavka{padding:0 0 10px}.calc-fold .form-card{box-shadow:none;border:0}
+@media(max-width:1060px){.show-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.show-grid{grid-template-columns:1fr}}
