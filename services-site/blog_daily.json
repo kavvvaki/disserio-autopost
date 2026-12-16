@@ -254,5 +254,276 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-16",
+  "slug": "diplomnyy-proekt-konsultatsii-i-poshagovyy-plan-dlya-studenta",
+  "svc": "vkr-diplom",
+  "topic": "дипломный проект консультации: пошаговый план для студента",
+  "ai": "gemini/gemini-3.5-flash-lite",
+  "ru": {
+   "slug": "diplomnyy-proekt-konsultatsii-i-poshagovyy-plan-dlya-studenta",
+   "svc": "vkr-diplom",
+   "title": "Дипломный проект: консультации и пошаговый план для студента",
+   "desc": "Как эффективно организовать дипломный проект: консультации с научным руководителем, пошаговый план подготовки ВКР и разбор типичных ошибок.",
+   "sec": [
+    [
+     "Зачем нужны консультации по дипломному проекту",
+     [
+      "Подготовка выпускной квалификационной работы — это сложный самостоятельный процесс, требующий не только глубоких знаний по специальности, но и строгого соблюдения академических стандартов. На разных этапах исследования студент неизбежно сталкивается с трудностями: от формулировки актуальности до интерпретации полученных данных. Регулярные консультации по дипломному проекту помогают вовремя скорректировать направление работы, избежать грубых методологических ошибок и сэкономить время.",
+      "Важно понимать разницу между формальными встречами с научным руководителем из вуза и профильной помощью сторонних экспертов. Вузовский руководитель оценивает работу в целом и проверяет соответствие общим требованиям кафедры. Профессиональная помощь с дипломной работой или узкоспециализированные консультации требуются тогда, когда возникают технические тупики — например, при расчетах в сложных программных пакетах или при глубоком теоретическом анализе.",
+      "Эффективная ВКР помощь заключается не в перекладывании ответственности на чужие плечи, а в выстраивании четкой логики исследования. Консультант помогает понять структуру работы, объясняет требования к оформлению по ГОСТ или локальным стандартам университета, а также учит грамотно защищать собственные мысли перед аттестационной комиссией."
+     ],
+     [
+      "Снижение риска получить отрицательный отзыв на предзащите",
+      "Оперативное устранение методологических и расчетных ошибок",
+      "Глубокое понимание собственной темы и уверенность при ответах на вопросы"
+     ]
+    ],
+    [
+     "Пошаговый план работы над дипломным проектом",
+     [
+      "Успех защиты на 80% зависит от грамотного планирования. Хаотичное написание текста в последние недели перед сдачей почти всегда приводит к глубоким структурным провалам. Дипломный проект требует последовательного прохождения нескольких четких этапов, каждый из которых фиксируется в календарном плане.",
+      "На первом этапе утверждается тема, составляется подробный оглавление и собирается первичная библиография. Второй этап посвящен теоретической части: обзору литературы, анализу существующих подходов и обоснованию выбранной методики. Третий этап — самый трудоемкий — связан с практической частью, расчетами, моделированием или проведением эксперимента.",
+      "Четвертый этап включает оформление пояснительной записки, графической части и подготовку презентации с докладом. На каждом из этих шагов целесообразно проводить промежуточные консультации, чтобы убедиться в соответствии работы первоначальному техническому заданию."
+     ],
+     [
+      "Шаг 1: Утверждение темы, составление плана и сбор источников",
+      "Шаг 2: Написание теоретической главы и обоснование методологии",
+      "Шаг 3: Практическая реализация, расчеты и аналитическая часть",
+      "Шаг 4: Оформление по стандартам вуза и подготовка к защите"
+     ]
+    ],
+    [
+     "Технические сложности: моделирование и чертежи",
+     [
+      "Технические и инженерные специальности часто вызывают у студентов наибольшее количество трудностей. Если теоретическую часть можно написать на основе учебников и статей, то практическая часть требует владения профессиональным софтом. Например, модель в Simulink помощь Ташкент или других регионах часто требуется студентам, которые столкнулись с необходимостью динамического моделирования сложных электротехнических или механических систем.",
+      "Аналогичная ситуация возникает с конструкторской документацией. Создание чертежей требует безупречного знания ЕСКД и владения САПР. Запрос купить чертёж AutoCAD Актау или заказ консультации по его выполнению возникают тогда, когда студент понимает физику процесса, но технически не успевает оформить графический материал по всем правилам нормоконтроля.",
+      "Главное правило при работе с техническим софтом — студент должен самостоятельно разобраться в полученной модели или чертеже. Консультант объясняет логику построения блоков, параметры симуляции или алгоритм расчетов, чтобы на защите можно было уверенно ответить на любые вопросы инженеров из комиссии."
+     ],
+     [
+      "Проверка правильности граничных условий в инженерных расчетах",
+      "Настройка параметров симуляции в специализированных программах",
+      "Соблюдение требований нормоконтроля при оформлении чертежей"
+     ]
+    ],
+    [
+     "Критерии выбора экспертов и когда разумно обратиться за помощью",
+     [
+      "Рынок образовательных услуг предлагает множество вариантов поддержки студентов. Однако важно отличать добросовестных специалистов и учебные центры от москвичей-посредников, предлагающих моментальный результат за бесценок. Разумно заказать профессиональную работу или взять расширенные консультации тогда, когда объективно не хватает времени из-за работы, или когда сложность темы превышает уровень полученных за годы бакалавриата знаний.",
+      "При выборе консультанта или профильной организации следует обращать внимание на прозрачность условий сотрудничества. Надежные исполнители всегда заключают договор, прописывают этапы сдачи материала, гарантируют прохождение нормоконтроля на плагиат и готовы отвечать на вопросы вплоть до дня защиты.",
+      "Стоит избегать предложений с гарантией «автоматической защиты на отлично» или предоплатой 100% на личный кошелек фрилансера без подтверждения его квалификации. Настоящая дипломный проект консультации предполагает совместный труд, где эксперт выступает наставником, передающим практический опыт."
+     ],
+     [
+      "Наличие профильного образования и опыта работы по вашей специальности",
+      "Готовность поэтапно согласовывать разделы с научным руководителем",
+      "Прозрачная система правок и доработок в рамках согласованного плана"
+     ]
+    ],
+    [
+     "Типичные ошибки студентов при подготовке ВКР",
+     [
+      "Анализ защиты прошлых лет показывает, что большинство неудач связано не со слабыми знаниями, а с типичными организационными и методическими ошибками. Первая и самая распространенная ошибка — отсутствие связи между теоретической и практической частями. Теория пишется сама по себе, расчеты — сами по себе, и между ними нет логического мостика.",
+      "Вторая ошибка — игнорирование требований нормоконтроля и стандартов вуза до самого последнего момента. Переделывать оформление списка литературы, таблиц и формул за три дня до сдачи — огромный стресс, которого можно избежать, если проверять оформление постепенно.",
+      "Третья ошибка — плохая подготовка к защите. Студент может идеально сдать работу, но из-за неумения уложиться в 7-10 минут регламента и незнания сути собственных выводов получить заниженную оценку."
+     ],
+     [
+      "Отсутствие четкой цели, задач и выводов по главам",
+      "Использование устаревших статистических данных и нормативных актов",
+      "Чрезмерный объем заимствований без должного переосмысления"
+     ]
+    ],
+    [
+     "Чек-лист готовности к защите дипломного проекта",
+     [
+      "Чтобы проверить, насколько качественно выполнена работа и готовы ли вы к защите перед государственной комиссией, пройдите по этому короткому финальному списку. Если на каждый пункт вы можете ответить утвердительно, значит, дипломный проект выполнен на высоком уровне и успешно пройдет все стадии проверки.",
+      "Чек-лист охватывает ключевые аспекты от текста пояснительной записки до готовности раздаточного материала."
+     ],
+     [
+      "Пояснительная записка полностью оформлена по ГОСТ и требованиям кафедры",
+      "Уникальность текста соответствует внутренним нормам вуза (проверка на плагиат пройдена)",
+      "Графическая часть, чертежи или разработанные модели проверены и распечатаны",
+      "Имеются положительные отзывы научного руководителя и внешнего рецензента",
+      "Подготовлена презентация на 10-15 слайдов и речь для выступления длительностью до 7 минут"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "slug": "diplomnyy-proekt-konsultatsii-i-poshagovyy-plan-dlya-studenta",
+   "svc": "vkr-diplom",
+   "title": "Diploma Project: Consultations and Step-by-Step Guide for Students",
+   "desc": "How to effectively organize a diploma project: consultations with the academic supervisor, a step-by-step guide to preparing a graduation thesis, and an analysis of common mistakes.",
+   "sec": [
+    [
+     "Why Consultations on a Diploma Project Are Necessary",
+     [
+      "Preparing a graduation thesis is a complex, independent process that requires not only deep knowledge of the specialty but also strict adherence to academic standards. At various stages of research, students inevitably encounter difficulties ranging from formulating relevance to interpreting obtained data. Regular consultations on the diploma project help timely adjust the direction of the work, avoid gross methodological errors, and save time.",
+      "It is important to understand the difference between formal meetings with a university academic supervisor and specialized assistance from third-party experts. The university supervisor evaluates the work as a whole and checks compliance with the general requirements of the department. Professional assistance with a diploma thesis or highly specialized consultations are required when technical deadlocks arise—for example, during calculations in complex software packages or during deep theoretical analysis.",
+      "Effective graduation thesis assistance does not mean shifting responsibility to others, but rather building a clear research logic. A consultant helps understand the structure of the work, explains the formatting requirements according to GOST or local university standards, and teaches how to competently defend one's own ideas before the attestation committee."
+     ],
+     [
+      "Reducing the risk of receiving a negative review during the pre-defense",
+      "Prompt elimination of methodological and computational errors",
+      "Deep understanding of one's own topic and confidence when answering questions"
+     ]
+    ],
+    [
+     "Step-by-Step Guide to Working on a Diploma Project",
+     [
+      "Defense success depends 80% on proper planning. Chaotic writing of the text in the final weeks before submission almost always leads to deep structural failures. A diploma project requires the sequential completion of several clear stages, each of which is fixed in a calendar plan.",
+      "At the first stage, the topic is approved, a detailed table of contents is compiled, and primary bibliography is gathered. The second stage is devoted to the theoretical part: a literature review, analysis of existing approaches, and justification of the chosen methodology. The third stage—the most labor-intensive—is associated with the practical part, calculations, modeling, or conducting an experiment.",
+      "The fourth stage includes formatting the explanatory note, graphic part, and preparing the presentation with a speech. At each of these steps, it is advisable to conduct intermediate consultations to ensure the work complies with the original technical specification."
+     ],
+     [
+      "Step 1: Topic approval, planning, and source collection",
+      "Step 2: Writing the theoretical chapter and methodological justification",
+      "Step 3: Practical implementation, calculations, and analytical part",
+      "Step 4: Formatting according to university standards and preparation for defense"
+     ]
+    ],
+    [
+     "Technical Challenges: Modeling and Drawings",
+     [
+      "Technical and engineering specialties often cause students the greatest number of difficulties. While the theoretical part can be written based on textbooks and articles, the practical part requires mastery of professional software. For example, Simulink assistance Tashkent or other regions is often required by students facing the need for dynamic modeling of complex electrical or mechanical systems.",
+      "A similar situation arises with design documentation. Creating drawings requires flawless knowledge of ESKD and proficiency in CAD systems. The request to buy an AutoCAD drawing Aktau or order a consultation for its execution arises when a student understands the physics of the process but technically lacks the time to format the graphic material according to all norm-control rules.",
+      "The main rule when working with technical software is that the student must independently understand the resulting model or drawing. The consultant explains the logic of building blocks, simulation parameters, or the calculation algorithm so that during the defense, they can confidently answer any questions from the engineering committee members."
+     ],
+     [
+      "Checking the correctness of boundary conditions in engineering calculations",
+      "Configuring simulation parameters in specialized software",
+      "Compliance with norm-control requirements when drafting drawings"
+     ]
+    ],
+    [
+     "Criteria for Choosing Experts and When It Is Wise to Seek Help",
+     [
+      "The educational services market offers many options for student support. However, it is important to distinguish conscientious specialists and educational centers from intermediary brokers offering instant results for pennies. It is wise to order professional work or take extended consultations when time is objectively lacking due to work, or when the complexity of the topic exceeds the knowledge gained during undergraduate years.",
+      "When choosing a consultant or specialized organization, attention should be paid to the transparency of cooperation terms. Reliable contractors always conclude an agreement, outline the stages of material submission, guarantee compliance with plagiarism norm control, and are ready to answer questions up until the day of defense.",
+      "Offers promising an 'automatic excellent defense' or 100% prepayment to a freelancer's personal wallet without confirmation of qualifications should be avoided. A real diploma project consultation implies joint work where the expert acts as a mentor passing on practical experience."
+     ],
+     [
+      "Presence of specialized education and work experience in your major",
+      "Readiness to coordinate sections step-by-step with the academic supervisor",
+      "Transparent system of revisions and adjustments within the agreed plan"
+     ]
+    ],
+    [
+     "Common Student Mistakes During Graduation Thesis Preparation",
+     [
+      "An analysis of past defenses shows that most failures are not due to weak knowledge, but to typical organizational and methodological mistakes. The first and most common mistake is the lack of connection between the theoretical and practical parts. Theory is written by itself, calculations by themselves, and there is no logical bridge between them.",
+      "The second mistake is ignoring norm-control requirements and university standards until the very last moment. Redoing the formatting of the bibliography, tables, and formulas three days before submission is a huge stress that can be avoided by checking the formatting gradually.",
+      "The third mistake is poor preparation for the defense. A student may submit the work perfectly, but due to an inability to fit within the 7-10 minute time limit and unfamiliarity with the essence of their own conclusions, they may receive a lower grade."
+     ],
+     [
+      "Absence of a clear goal, objectives, and conclusions by chapters",
+      "Use of outdated statistical data and regulatory acts",
+      "Excessive volume of borrowings without proper rethinking"
+     ]
+    ],
+    [
+     "Diploma Project Defense Readiness Checklist",
+     [
+      "To check how well the work has been performed and whether you are ready for the defense before the state committee, go through this short final list. If you can answer affirmatively to each point, then the diploma project has been completed at a high level and will successfully pass all verification stages.",
+      "The checklist covers key aspects ranging from the text of the explanatory note to the readiness of handout materials."
+     ],
+     [
+      "The explanatory note is fully formatted according to GOST and department requirements",
+      "Text uniqueness complies with internal university standards (plagiarism check passed)",
+      "The graphic part, drawings, or developed models are checked and printed",
+      "There are positive reviews from the academic supervisor and external reviewer",
+      "A presentation of 10-15 slides and a speech lasting up to 7 minutes have been prepared"
+     ]
+    ]
+   ]
+  },
+  "kk": {
+   "slug": "diplomnyy-proekt-konsultatsii-i-poshagovyy-plan-dlya-studenta",
+   "svc": "vkr-diplom",
+   "title": "Дипломдық жоба: студентке арналған кеңестер мен қадамдық жоспар",
+   "desc": "Дипломдық жобаны қалай тиімді ұйымдастыру керек: ғылыми жетекшімен кеңесу, БҚЖ (дипломдық жұмыс) дайындаудың қадамдық жоспары және жиі кездесетін қателіктерді талдау.",
+   "sec": [
+    [
+     "Дипломдық жоба бойынша кеңестер не үшін қажет",
+     [
+      "Бітіруші түлек жұмысын дайындау — бұл мамандық бойынша терең білімді ғана емес, сонымен қатар академиялық стандарттарды қатаң сақтауды талап ететін күрделі дербес үдеріс. Зерттеудің әртүрлі кезеңдерінде студент өзектілікті тұжырымдаудан бастап алынған деректерді интерпретациялауға дейінгі қиындықтармен сөзсіз бетпе-бет келеді. Дипломдық жоба бойынша жүйелі кеңестер жұмыс бағытын уақтылы түзетуге, өрескел әдіснамалық қателіктердің алдын алуға және уақытты үнемдеуге көмектеседі.",
+      "ЖОО-дағы ғылыми жетекшімен өтетін формалды кездесулер мен сыртқы сарапшылардың бейіндік көмегі арасындағы айырмашылықты түсіну маңызды. ЖОО жетекшісі жұмысты жалпылама бағалап, кафедраның жалпы талаптарына сәйкестігін тексереді. Дипломдық жұмыс бойынша кәсіби көмек немесе арнайы мамандандырылған кеңестер күрделі бағдарламалық пакеттерде есептеу жүргізу немесе терең теориялық талдау жасау кезінде техникалық тығырықтар туындаған жағдайда қажет болады.",
+      "Тиімді БҚЖ көмегі жауапкершілікті басқа біреуге жүктеу емес, зерттеудің нақты логикасын құру болып табылады. Кеңесші жұмыс құрылымын түсінуге көмектеседі, ГОСТ немесе университет стандарттарына сәйкес рәсімдеу талаптарын түсіндіреді, сондай-ақ аттестациялық комиссия алдында өз ойын сауатты түрде қорғауға үйретеді."
+     ],
+     [
+      "Алдын ала қорғауда теріс пікір алу қаупін азайту",
+      "Әдіснамалық және есептеу қателіктерін жедел түрде жою",
+      "Өз тақырыбыңды терең түсіну және сұрақтарға жауап берудегі сенімділік"
+     ]
+    ],
+    [
+     "Дипломдық жобамен жұмыс істеудің қадамдық жоспары",
+     [
+      "Қорғаудың сәтті өтуі 80%-ға сауатты жоспарлауға байланысты. Тапсыруға қалған соңғы апталарда мәтінді ретсіз жазу әдетте терең құрыρυмдық олқылықтарға әкеліп соқтырады. Дипломдық жоба күнтізбелік жоспарда бекітілетін бірнеше нақты кезеңнен дәйекті түрде өтуді талап етеді.",
+      "Бірінші кезеңде тақырып бекітіліп, егжей-тегжейлі мазмұны жасалады және алғашқы библиография жиналады. Екінші кезең теориялық бөлімге арналады: әдебиеттерге шолу жасау, қолданыстағы тәсілдерді талдау және таңдалған әдістемені негіздеу. Үшінші кезең — ең еңбекті қажет ететіні — практикалық бөліммен, есептеулермен, модельдеумен немесе эксперимент жүргізумен байланысты.",
+      "Төртінші кезең түсіндірме жазбаны, графикалық бөлімді рәсімдеуді және баяндамамен бірге презентация дайындауды қамтиды. Осы қадамдардың әрқайсысында жұмыстың бастапқы техникалық тапсырмаға сәйкестігіне көз жеткізу үшін аралық кеңестер өткізген жөн."
+     ],
+     [
+      "1-қадам: Тақырыпты бекіту, жоспар құру және дереккөздерді жинау",
+      "2-қадам: Теориялық тарауды жазу және әдіснаманы негіздеу",
+      "3-қадам: Практикалық іске асыру, есептеулер және аналитикалық бөлім",
+      "4-қадам: ЖОО стандарттарына сай рәсімдеу және қорғауға дайындық"
+     ]
+    ],
+    [
+     "Техникалық күрделіліктер: модельдеу және сызбалар",
+     [
+      "Техникалық және инженерлік мамандықтар студенттерде көбінесе ең көп қиындықтар тудырады. Егер теориялық бөлімді оқулықтар мен мақалалар негізінде жазуға болса, практикалық бөлім кәсіби бағдарламалық қамтуды меңгеруді талап етеді. Мысалы, күрделі электротехникалық немесе механикалық жүйелерді динамикалық модельдеу қажеттілігіне тап болған студенттерге көбінесе Simulink көмегі қажет болады.",
+      "Конструкторлық құжаттамада да осындай жағдай туындайды. Сызбаларды жасау МСКЖ (ЕСКД) мінсіз білуді және САПР (АКЖ) жүйелерін меңгеруді талап етеді. AutoCAD сызбасын жасау немесе оны орындау бойынша кеңес сұрау студент процестің физикасын түсініп, бірақ нормативтік бақылаудың барлық ережелері бойынша графикалық материалды техникалық тұрғыдан үлгермей қалған жағдайда туындайды.",
+      "Техникалық бағдарламалармен жұмыс істеудің басты ережесі — студент алынған модельді немесе сызбаны өз бетінше түсініп шығуы тиіс. Кеңесші комиссиядағы инженерлердің кез келген сұрақтарына сенімді жауап бере алуы үшін блоктардың құрылу логикасын, симуляция параметрлерін немесе есептеу алгоритмін түсіндіреді."
+     ],
+     [
+      "Инженерлік есептеулердегі шекаралық шарттардың дұрыстығын тексеру",
+      "Арнайы бағдарламаларда симуляция параметрлерін баптау",
+      "Сызбаларды рәсімдеу кезінде нормативтік бақылау талаптарын сақтау"
+     ]
+    ],
+    [
+     "Сарапшыларды таңдау критерийлері және көмекке жүгінудің орынды уақыты",
+     [
+      "Білім беру қызметтері нарығы студенттерге қолдау көрсетудің көптеген нұсқаларын ұсынады. Алайда, адал маман мен оқу орталықтарын бір сәтте тиынға нәтиже ұсынатын делдалдардан ажырата білу маңызды. Жұмыстың көлемі жұмысқа байланысты объективті түрде жетіспесе немесе тақырып күрделілігі бакалавриат жылдарында алған білім деңгейінен асып түссе, кәсіби жұмысқа тапсырыс беру немесе кеңейтілген кеңес алу орынды.",
+      "Кеңесшіні немесе бейінді ұйымды таңдаған кезде ынтымақтастық шарттарының ашықтығына назар аударған жөн. Сенімді орындаушылар әрқашан шарт түзеді, материалды тапсыру кезеңдерін көрсетеді, плагиатқа қарсы нормоконтрольден өтуге кепілдік береді және қорғау күніне дейін сұрақтарға жауап беруге дайын тұрады.",
+      "«Автомати түрде үздік бағамен қорғауға» кепілдік беретін немесе фрилансердің жеке әмиянына біліктілігін растамай 100% алдын ала төлем сұрайтын ұсыныстардан аулақ болған жөн. Шынайы дипломдық жоба кеңесі эксперт тәлімгер ретінде әрекет етіп, практикалық тәжірибе беретін бірлескен еңбекті білдіреді."
+     ],
+     [
+      "Бейінді білімнің және сіздің мамандығыңыз бойынша жұмыс тәжірибесінің болуы",
+      "Бөлімдерді ғылыми жетекшімен кезең-кезеңімен келісуге дайын болу",
+      "Келісілген жоспар шеңберінде түзетулер мен пысықтаулардың ашық жүйесі"
+     ]
+    ],
+    [
+     "БҚЖ дайындау кезінде студенттердің жіберетін жиі қателіктері",
+     [
+      "Өткен жылдардың қорғауларын талдау сәтсіздіктердің көбі әлсіз біліммен емес, ұйымдастырушылық және әдіснамалық қателіктермен байланысты екенін көрсетеді. Бірінші әрі ең көп тараған қателік — теориялық және практикалық бөлімдер арасындағы байланыстың болмауы. Теория өз бетінше жазылады, есептеулер өз бетінше жасалады, ал олардың арасында логикалық көпір жоқ.",
+      "Екінші қателік — соңғы сәтке дейін нормоконтроль мен ЖОО стандарттарының талаптарын елемеу. Тапсыруға үш күн қалғанда әдебиеттер тізімін, кестелер мен формулаларды қайта рәсімдеу — бұл біртіндеп тексеру арқылы болдырмауға болатын үлкен стресс.",
+      "Үшінші қателік — қорғауға нашар дайындық. Студент жұмысты мінсіз тапсыруы мүмкін, бірақ 7-10 минуттық регламентке сыя алмау және өз тұжырымдарының мәнін білмеу салдарынан төмендетілген баға алуы ықтимал."
+     ],
+     [
+      "Нақты мақсаттың, міндеттердің және тараулар бойынша қорытындылардың болмауы",
+      "Ескірген статистикалық деректер мен нормативтік актілерді пайдалану",
+      "Тиісті түрде қайта ойластырылмай кіріктірілген материалдардың тым көп болуы"
+     ]
+    ],
+    [
+     "Дипломдық жобаның қорғауға дайындық чек-парағы",
+     [
+      "Жұмыстың қаншалықты сапалы орындалғанын және мемлекеттік комиссия алдында қорғауға дайын екеніңізді тексеру үшін осы қысқаша қорытынды тізімнен өтіңіз. Егер әрбір тармаққа оң жауап бере алсаңыз, демек дипломдық жоба жоғары деңгейде орындалды және тексерудің барлық сатыларынан сәтті өтеді.",
+      "Чек-парақ түсіндірме жазбаның мәтінінен бастап үлестірмелі материалдың дайындығына дейінгі негізгі аспектілерді қамтиды."
+     ],
+     [
+      "Түсіндірме жазба ГОСТ және кафедра талаптарына сай толық рәсімделген",
+      "Мәтіннің бірегейлігі ЖОО-ның ішкі нормаларына сәйкес келеді (плагиат тексерісі сәтті өтті)",
+      "Графикалық бөлім, сызбалар немесе әзірленген модельдер тексерілді және басып шығарылды",
+      "Ғылыми жетекші мен сыртқы рецензенттің оң пікірлері бар",
+      "10-15 слайдтан тұратын презентация және ұзақтығы 7 минутқа дейінгі баяндама мәтіні дайындалды"
+     ]
+    ]
+   ]
+  }
  }
 ]
