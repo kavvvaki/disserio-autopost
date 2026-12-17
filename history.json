@@ -1279,6 +1279,47 @@
    "palette": "coral",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-17T11:43+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-flash-latest",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Контент привлекает клиентов круглосуточно",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "blue",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-17T11:46+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Ваш бизнес – магнит клиентов",
+   "kind": "carousel7",
+   "direction": "cinema",
+   "layout": "swiss",
+   "palette": "mint",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-17T11:49+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Запусти автопилот бренда",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "red",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -1419,7 +1460,10 @@
   "пускай ваш бренд работает сами",
   "статья не публикуется",
   "сделайте автопилот для продаж",
-  "мелодия без усилий"
+  "мелодия без усилий",
+  "контент привлекает клиентов круглосуточно",
+  "ваш бизнес  магнит клиентов",
+  "запусти автопилот бренда"
  ],
  "cf_budget": {
   "day": "2026-12-17",
@@ -1955,6 +1999,39 @@
    "palette": "coral",
    "idea": "Автопилот бизнеса как дирижёр оркестра, а ваш бренд — инструмент, который играет сам",
    "headline": "Мелодия без усилий"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "blue",
+   "idea": "Метафора невесомой зеркальной сферы, легко парящей над ладонью предпринимателя и отражающей весь цифровой мир без единог",
+   "headline": "Контент привлекает клиентов круглосуточно"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "cinema",
+   "layout": "swiss",
+   "palette": "mint",
+   "idea": "Бренд‑магнит: ваш сайт и соцсети автоматически притягивают клиентов, как невидимый магнит.",
+   "headline": "Ваш бизнес – магнит клиентов"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Автопилот контента: ваш бренд живёт, а вы отдыхаете",
+   "headline": "Запусти автопилот бренда"
   }
  ],
  "music": [
