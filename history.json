@@ -1348,6 +1348,36 @@
    "palette": "lime",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-17T16:35+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "format": "deadline",
+   "hook": "number",
+   "service": "kursovaya",
+   "title": "3 шага к *курсовой*",
+   "poster": {
+    "pal": "graphite",
+    "pair": "condensed",
+    "layout": "giant",
+    "render": 3
+   }
+  },
+  {
+   "at": "2026-12-17T16:38+00:00",
+   "task": "ig_story",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Бизнесіңіз автопилотта жұмыс істейді",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "blue",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -1493,7 +1523,10 @@
   "ваш бизнес  магнит клиентов",
   "запусти автопилот бренда",
   "запустите автопилот для своего бизнеса",
-  "ваш маркетинг оживает сам"
+  "ваш маркетинг оживает сам",
+  "чертеж завис поможем",
+  "3 шага к курсовой",
+  "бизнесіңіз автопилотта жұмыс істейді"
  ],
  "cf_budget": {
   "day": "2026-12-17",
@@ -2084,11 +2117,34 @@
    "palette": "lime",
    "idea": "Метафора автономного светового генератора: изящный кинетический механизм непрерывно материализует светящиеся цифровые ви",
    "headline": "Ваш маркетинг оживает сам"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "chertezhi",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "amber",
+   "idea": "motion",
+   "headline": "Чертеж завис? Поможем"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-17",
+   "lang": "kk",
+   "service": "biz",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "blue",
+   "idea": "Автопилот бизнесі – контент пен клиенттер өздігінен ағып, уақытты үнемдейді.",
+   "headline": "Бизнесіңіз автопилотта жұмыс істейді"
   }
  ],
  "music": [
   "814c46a1-35b2-4ebd-859c-8121667cf77f",
   "911e057c-7403-4a28-a02f-496d50a2c02b",
-  "6b368854-60e7-4e1c-b9bd-9e0ce84da18d"
+  "6b368854-60e7-4e1c-b9bd-9e0ce84da18d",
+  "78b9cfd0-5ca5-4bad-b9cf-c88dc851ddbc"
  ]
 }
