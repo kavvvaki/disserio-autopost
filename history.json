@@ -1378,6 +1378,34 @@
    "palette": "blue",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-17T18:26+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Часовой Бренд",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-17T18:28+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Запусти кристальный автопилот",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "red",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -1526,7 +1554,9 @@
   "ваш маркетинг оживает сам",
   "чертеж завис поможем",
   "3 шага к курсовой",
-  "бизнесіңіз автопилотта жұмыс істейді"
+  "бизнесіңіз автопилотта жұмыс істейді",
+  "часовой бренд",
+  "запусти кристальный автопилот"
  ],
  "cf_budget": {
   "day": "2026-12-17",
@@ -2139,6 +2169,28 @@
    "palette": "blue",
    "idea": "Автопилот бизнесі – контент пен клиенттер өздігінен ағып, уақытты үнемдейді.",
    "headline": "Бизнесіңіз автопилотта жұмыс істейді"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Ваш бренд как кристальный механизм, работающий без вашего участия",
+   "headline": "Часовой Бренд"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-17",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Ваш бренд — кристальный автопилот, который притягивает клиентов без усилий",
+   "headline": "Запусти кристальный автопилот"
   }
  ],
  "music": [
