@@ -1448,6 +1448,47 @@
    "palette": "mint",
    "service": "prezentatsiya",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-18T11:17+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-flash-latest",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Сделайте исследование по-настоящему безупречным",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "retsenziya",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-18T11:19+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Программируй уверенно с компасом",
+   "kind": "single",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "programmirovanie",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-18T11:21+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Ваш научный полет за неделю",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "red",
+   "service": "nauchnaya-statya",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1601,13 +1642,16 @@
   "запусти кристальный автопилот",
   "ргр зависла поможем",
   "уверенная защита проекта",
-  "защитите проект с блеском"
+  "защитите проект с блеском",
+  "сделайте исследование понастоящему безупречным",
+  "программируй уверенно с компасом",
+  "ваш научный полет за неделю"
  ],
  "cf_budget": {
   "day": "2026-12-18",
   "lucid": 2,
   "cheap": 0,
-  "dead": false
+  "dead": true
  },
  "creative": [
   {
@@ -2269,6 +2313,39 @@
    "palette": "mint",
    "idea": "Метафора безупречной модульной сетки: хаотичный черновик доклада трансформируется в геометрически выверенный графический",
    "headline": "Защитите проект с блеском"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-18",
+   "lang": "ru",
+   "service": "retsenziya",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Метафора ювелирной экспертизы: независимый взгляд специалиста находит скрытые неточности и шлифует исследование перед за",
+   "headline": "Сделайте исследование по-настоящему безупречным"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-18",
+   "lang": "ru",
+   "service": "programmirovanie",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Код как цифровой компас, который проведёт вас сквозь зимнюю сессию к успешной сдаче проекта",
+   "headline": "Программируй уверенно с компасом"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-18",
+   "lang": "ru",
+   "service": "nauchnaya-statya",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Научная статья летит к Scopus за неделю, как кристальная птица",
+   "headline": "Ваш научный полет за неделю"
   }
  ],
  "music": [
