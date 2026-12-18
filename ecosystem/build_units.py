@@ -205,7 +205,10 @@ def main():
         tt = len([x for x in ITEMS.get(uid, []) if x[0] == "tool"])
         grp = "products" if uid in PROD else ("directions" if (uid in NAMES and uid != "portal") else "tools")
         cat.append({"group": grp, "uid": uid, "host": u["host"], "title": title, "lead": lead, "services": len(SVC.get(uid, [])), "tools_live": tl, "tools_total": tt})
-        open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n"); n += 1; rep.append((u["host"], len(items)))
+        urls = ["/"] + [("/" + os.path.relpath(r, d).replace(os.sep, "/") + "/") for r, _, fs in os.walk(d) if "index.html" in fs and r != d]
+        sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://{u['host']}{x}</loc></url>\n" for x in sorted(set(urls))) + "</urlset>\n"
+        open(os.path.join(d, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+        open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"Sitemap: https://{u['host']}/sitemap.xml\n" if LAUNCH else "")); n += 1; rep.append((u["host"], len(items)))
     json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]
 
