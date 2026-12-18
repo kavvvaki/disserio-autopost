@@ -32,6 +32,18 @@ class Workflows(unittest.TestCase):
             s = open(f, encoding="utf-8").read()
             self.assertNotRegex(s, r"wrangler@4(\s|$)", os.path.basename(f))
 
+    def test_actions_pinned_by_sha(self):
+        """P1-11: сторонние actions закреплены по commit SHA (Dependabot обновляет SHA)."""
+        for f in glob.glob(os.path.join(WF, "*.yml")):
+            for u in re.findall(r"uses:\s*([^\s#]+)", open(f, encoding="utf-8").read()):
+                self.assertRegex(u, r"@[0-9a-f]{40}$", f"{os.path.basename(f)}: {u}")
+
+    def test_python_installs_use_lockfile(self):
+        for f in glob.glob(os.path.join(WF, "*.yml")):
+            s = open(f, encoding="utf-8").read()
+            self.assertNotIn("-r requirements.txt", s, os.path.basename(f))
+        self.assertIn("--hash=sha256:", read("requirements.lock"))
+
     def test_ecosystem_pr_gate_exists(self):
         s = read(".github", "workflows", "ecosystem-check.yml")
         self.assertIn("pull_request", s); self.assertIn("check_units.py", s); self.assertIn("node --test", s)
