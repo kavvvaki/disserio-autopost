@@ -110,7 +110,7 @@ T48,инструмент,E-Sign: онлайн-подпись PDF (простая
 T49,инструмент,Invoice and Quote Generator,convert,S11+,НЕ НАЧАТО,,
 T50,инструмент,Barcode and Label Generator,convert,S11,НЕ НАЧАТО,,
 T51,инструмент,Social Scheduler Lite,post,S11,НЕ НАЧАТО,,
-T52,инструмент,Link-in-bio Builder,post,S5,НЕ НАЧАТО,,
+T52,инструмент,Link-in-bio Builder,post,S5,"ЧАСТИЧНО: генератор HTML-файла со ссылками (без хостинга, без статистики кликов). Проверено: экранирование, отсев javascript:",post.disserio.com/link-in-bio/,2026-12-19
 T53,инструмент,Public Profile Analytics,post,S11,НЕ НАЧАТО,,
 T54,инструмент,"Hashtag, Caption and Bio Generator",post,S5,НЕ НАЧАТО,,
 T55,инструмент,Telegram Channel Analytics and Growth Toolkit,post,S11,НЕ НАЧАТО,,
