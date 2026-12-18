@@ -142,8 +142,20 @@ def page(uid, th, title, lead, items, kind, host, custom=None, path=""):
     sec = f"<h2>{h2}</h2><ul class=\"grid\">{lis}</ul>" if lis else ""
     cta = '<a class="btn" href="https://disserio.com/kontakty/">Оставить заявку</a>'
     if kind == "tool" or custom: cta = ""
+    ld = ""
+    if path:
+        is_svc = any(x["slug"] + "/" == path for x in SVC.get(uid, []))
+        node = {"@context": "https://schema.org", "@type": "Service" if is_svc else "WebApplication", "name": title, "description": lead, "url": f"https://{host}/{path}",
+                "inLanguage": "ru", "provider": {"@type": "Organization", "name": "DISSERIO", "url": "https://disserio.com/"}}
+        if not is_svc: node.update({"applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True})
+        bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "DISSERIO", "item": "https://disserio.com/"},
+            {"@type": "ListItem", "position": 2, "name": NAMES.get(uid, uid), "item": f"https://{host}/"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": f"https://{host}/{path}"}]}
+        ld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>" for x in (node, bc))
+    og = f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)} | DISSERIO"><meta property="og:description" content="{E(lead)}"><meta property="og:url" content="https://{E(host)}/{path}"><meta property="og:locale" content="ru_RU">'
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)} | DISSERIO</title><meta name="description" content="{E(lead)}"><meta name="robots" content="{robots}">
+<title>{E(title)} | DISSERIO</title><meta name="description" content="{E(lead)}"><meta name="robots" content="{robots}">{og}{ld}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://{E(host)}/{path}">
 <meta name="theme-color" content="{bg}"><style>:root{{--bg:{bg};--fg:{fg};--accent:{ac};--link:{link};--onacc:{onacc};--card:{card};--line:{line};--r:{radius};
 --head:"{head}",system-ui,sans-serif;--body:"{body}",system-ui,sans-serif;--mono:"{mono}",ui-monospace,monospace}}{CSS}</style></head><body>
