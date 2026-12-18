@@ -1853,5 +1853,276 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "oformlenie-diplomnoy-raboty-dlya-raznykh-spetsialnostey-na-chto-delat",
+  "svc": "oformlenie-gost",
+  "topic": "оформление дипломной работы для разных специальностей: на что делать акцент",
+  "ai": "gemini/gemini-flash-latest",
+  "ru": {
+   "slug": "oformlenie-diplomnoy-raboty-dlya-raznykh-spetsialnostey-na-chto-delat",
+   "svc": "oformlenie-gost",
+   "title": "Оформление дипломной работы для разных специальностей: на что делать акцент",
+   "desc": "Разбираем нюансы оформления диплома для инженеров, гуманитариев и IT: требования ГОСТ, нормоконтроль, специфика чертежей и чек-лист проверки перед защитой.",
+   "sec": [
+    [
+     "Базовые стандарты: оформление по ГОСТ и нормоконтроль",
+     [
+      "Текстовый каркас выпускной квалификационной работы всегда подчиняется академическим стандартам. Качественное оформление дипломной работы начинается с внимательного изучения методических указаний кафедры, однако базой для них всегда выступают общие межгосударственные нормы. Процедура под названием нормоконтроль проверяет не глубину проведенного исследования, а строгое следование форме: параметры шрифта, поля, отступы, структуру рубрикации и единообразие заголовков.",
+      "Главная сложность заключается в том, что требования нормоконтролера в конкретном вузе имеют приоритет над общими нормами, если методичка вводит внутренние уточнения. Поэтому сверку необходимо проводить по локальному регламенту, опираясь на правила системы стандартов по информации, библиотечному и издательскому делу."
+     ],
+     [
+      "Параметры страницы: стандартно левое поле составляет 30 мм для переплета, правое — 10–15 мм, верхнее и нижнее — по 20 мм.",
+      "Единая сквозная нумерация: титульный лист и бланк задания учитываются в общем объеме, но номера страниц на них физически не проставляются.",
+      "Иерархия рубрикации: запрещаются висячие строки в конце страниц и отрыв заголовков разделов от последующего текста."
+     ]
+    ],
+    [
+     "Инженерные направления: графическая часть и ЕСКД",
+     [
+      "Для технических профилей первостепенное значение имеет графическая составляющая: сборочные чертежи, принципиальные технологические схемы и разрезы узлов. Здесь оформление по ГОСТ строится на жестких правилах Единой системы конструкторской документации. Небрежность в масштабах, типах линий или угловых штампах приводит к отклонению всего дипломного проекта еще до содержательной рецензии.",
+      "Когда студент сам подготовил расчетную часть, провел эксперименты, но перегружен подготовкой пояснительной записки, перевод эскизов в цифровой вид становится технической рутиной. Ситуации, в которых выпускники рассматривают чертёж КОМПАС-3D на заказ Йошкар-Ола или в других технологических хабах, обычно продиктованы необходимостью оперативно оцифровать наброски по всем канонам конструкторских стандартов к предзащите."
+     ],
+     [
+      "Спецификации и ведомости: обязательное соответствие позиций в таблице позициям на сборочном чертеже.",
+      "Форматы листов: использование стандартных форматов от А4 до А1 со строгим соблюдением рамок (20 мм слева, по 5 мм с остальных сторон).",
+      "Интеграция в текст: схемы в пояснительной записке должны быть векторными, чтобы при масштабировании не терялась читаемость обозначений."
+     ]
+    ],
+    [
+     "IT и прикладная математика: листинги, алгоритмы и симуляции",
+     [
+      "В работах программистов, аналитиков и специалистов по автоматизации фокус смещается на математический аппарат, блочные схемы алгоритмов и фрагменты программного кода. Распространенная ошибка на стыке дисциплин — вставка скриншотов из сред разработки с темной темой или низким разрешением, что грубо нарушает стандарты печатных изданий.",
+      "Если диплом включает имитационное моделирование, автору необходимо предоставить верифицируемую схему переходных процессов. Когда дипломник сталкивается с отсутствием лицензионного софта или нехваткой мощностей для численного эксперимента, решение заказать модель в Simulink Брянск или привлечь внешнего консультанта помогает перепроверить расчетные блоки и корректно визуализировать отклики динамической системы."
+     ],
+     [
+      "Листинги кода: фрагменты объемом более 15–20 строк выносятся в приложения, в основном тексте остаются лишь ключевые функции с пояснениями.",
+      "Типографика кода: для листингов используется только моноширинный шрифт (например, Courier New) уменьшенного кегля с одинарным интервалом.",
+      "Экспликация формул: каждая переменная в математическом уравнении должна быть расшифрована сразу под строкой расчета."
+     ]
+    ],
+    [
+     "Гуманитарные и экономические науки: цитирование и аналитика",
+     [
+      "В социальных, правовых и экономических исследованиях нормоконтроль фокусируется на достоверности источниковой базы и культуре научного аппарата. Оформление дипломной работы гуманитарного профиля требует скрупулезного подхода к статистическим выборкам, финансовым отчетам и библиографическим ссылкам.",
+      "Главный акцент делается на прозрачности источников данных: каждая таблица с финансовыми показателями предприятия или результатами социологического опроса должна сопровождаться указанием базы расчетов."
+     ],
+     [
+      "Единообразие ссылок: выбор одной системы цитирования (подстрочные сноски или квадратные скобки со ссылкой на список литературы) на протяжении всего текста.",
+      "Структура таблиц: обязательное наличие единиц измерения в шапке или заголовке, запрет на оставление пустых ячеек без поясняющего знака.",
+      "Библиография: структурирование списка литературы с разделением на нормативные акты, научные труды и электронные ресурсы."
+     ]
+    ],
+    [
+     "Типичные ошибки оформления по профилям",
+     [
+      "Опыт проверок показывает, что до 80% замечаний комиссии связаны с невнимательностью к деталям верстки. Ошибки легко предотвратить, если знать слабые места своей специальности."
+     ],
+     [
+      "Игнорирование приоритета вузовской методички: использование общих шаблонов из интернета вопреки внутренним предписаниям кафедры.",
+      "Плавающие иллюстрации: размещение рисунка или графика раньше текстового упоминания о нем.",
+      "Разрыв таблиц без повторения заголовков: перенос строк на следующую страницу без плашки «Продолжение таблицы» и дублирования номеров столбцов.",
+      "Некорректная вставка формул: смешение знаков из текстового редактора и редактора формул в рамках одного уравнения."
+     ]
+    ],
+    [
+     "Самостоятельная доработка или делегирование: критерии выбора",
+     [
+      "Выпускная работа оценивает исследовательские компетенции будущего специалиста. Однако подготовка диплома включает и значительный объем механической работы: выверку ссылок по ГОСТ, конвертацию графики, рутинную вставку спецификаций. Студенту важно трезво оценивать оставшееся до защиты время.",
+      "Обращаться за профильной помощью разумно, когда концепция, логика и выводы уже сформулированы автором, но требуются глубокий технический аудит, проверка на соответствие ГОСТ или помощь в отрисовке чертежей по сырым эскизам. При выборе исполнителя ключевыми критериями служат работа строго по методичке вашего учебного заведения, передача редактируемых исходников (файлы САПР, математические модели, разметка), а не только готового PDF, и прозрачная экспертная коммуникация без скрытых манипуляций."
+     ],
+     []
+    ],
+    [
+     "Чек-лист финальной проверки диплома",
+     [],
+     [
+      "Титульный лист и бланк задания заполнены без сокращений и соответствуют актуальному году защиты.",
+      "Введение и заключение по объему согласованы с рекомендациями кафедры и отражают поставленные задачи.",
+      "Все графические материалы, таблицы и формулы имеют сквозную или поглавную нумерацию и упомянуты в тексте.",
+      "Листинги программ, громоздкие таблицы и масштабные чертежи вынесены в приложения с правильным буквенным обозначением.",
+      "Библиографический список оформлен по единому стандарту с указанием выходных данных для каждого источника.",
+      "Файл проверен на отсутствие скрытых символов, некорректных разрывов страниц и неформатированных фрагментов."
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "slug": "oformlenie-diplomnoy-raboty-dlya-raznykh-spetsialnostey-na-chto-delat",
+   "svc": "oformlenie-gost",
+   "title": "Formatting a Diploma Thesis for Different Specializations: Where to Focus",
+   "desc": "We examine the nuances of thesis formatting for engineers, humanities students, and IT specialists: GOST requirements, standard compliance control, drawing specifics, and a pre-defense checklist.",
+   "sec": [
+    [
+     "Basic Standards: GOST Formatting and Compliance Control",
+     [
+      "The textual framework of a graduation thesis always adheres to academic standards. High-quality thesis formatting begins with a careful study of the department's methodological guidelines, although their foundation is always based on general interstate standards. The compliance control procedure checks not the depth of the conducted research, but strict adherence to the format: font parameters, margins, indents, heading structure, and uniformity of titles.",
+      "The main difficulty lies in the fact that the requirements of the compliance controller at a specific university take precedence over general norms if the guidelines introduce internal clarifications. Therefore, verification must be carried out according to local regulations, relying on the rules of the system of standards for information, librarianship, and publishing."
+     ],
+     [
+      "Page parameters: standardly, the left margin is 30 mm for binding, the right is 10–15 mm, and the top and bottom are 20 mm each.",
+      "Unified continuous pagination: the title page and assignment sheet are included in the total volume, but page numbers are not physically printed on them.",
+      "Heading hierarchy: hanging lines at the end of pages and the separation of section headings from the subsequent text are prohibited."
+     ]
+    ],
+    [
+     "Engineering Fields: Graphic Part and ESKD",
+     [
+      "For technical profiles, the graphic component is of paramount importance: assembly drawings, schematic technological diagrams, and section views of assemblies. Here, GOST formatting is built on the strict rules of the Unified System for Design Documentation (ESKD). Carelessness in scales, line types, or title blocks leads to data rejection and the revision of the entire thesis project even before the substantive review.",
+      "When a student has independently prepared the calculation part and conducted experiments, but is overloaded with preparing the explanatory note, converting sketches into digital form becomes a technical routine. Situations in which graduates consider ordering a KOMPAS-3D drawing in Yoshkar-Ola or other technological hubs are usually dictated by the need to quickly digitize sketches according to all the canons of engineering standards for the pre-defense."
+     ],
+     [
+      "Specifications and statements: mandatory correspondence of items in the table to items on the assembly drawing.",
+      "Sheet formats: the use of standard formats from A4 to A1 with strict adherence to frames (20 mm on the left, 5 mm on the other sides).",
+      "Integration into the text: diagrams in the explanatory note must be vector-based so that the readability of designations is not lost upon scaling."
+     ]
+    ],
+    [
+     "IT and Applied Mathematics: Code Listings, Algorithms, and Simulations",
+     [
+      "In the works of programmers, analysts, and automation specialists, the focus shifts to the mathematical apparatus, block diagrams of algorithms, and fragments of program code. A common mistake at the intersection of disciplines is inserting screenshots from development environments with a dark theme or low resolution, which grossly violates the standards of printed publications.",
+      "If the thesis includes simulation modeling, the author must provide a verifiable transient response scheme. When a graduate student faces a lack of licensed software or insufficient computing power for a numerical experiment, the solution to order a model in Simulink in Bryansk or involve an external consultant helps to recheck the calculation blocks and correctly visualize the responses of the dynamic system."
+     ],
+     [
+      "Code listings: fragments exceeding 15–20 lines are placed in the appendices; only key functions with explanations remain in the main text.",
+      "Code typography: for listings, only a monospaced font (such as Courier New) of reduced point size with single spacing is used.",
+      "Formula explication: every variable in a mathematical equation must be explained immediately below the calculation line."
+     ]
+    ],
+    [
+     "Humanities and Economics: Citation and Analytics",
+     [
+      "In social, legal, and economic research, compliance control focuses on the reliability of the source base and the culture of the scientific apparatus. The formatting of a humanities-profile thesis requires a scrupulous approach to statistical samples, financial reports, and bibliographic references.",
+      "The main emphasis is placed on the transparency of data sources: every table with the enterprise's financial indicators or the results of a sociological survey must be accompanied by an indication of the calculation base."
+     ],
+     [
+      "Uniformity of references: choosing a single citation system (footnotes or square brackets with a reference to the list of references) throughout the text.",
+      "Table structure: mandatory presence of units of measurement in the header or title, prohibition of leaving empty cells without an explanatory sign.",
+      "Bibliography: structuring the list of references with division into regulatory acts, scientific papers, and electronic resources."
+     ]
+    ],
+    [
+     "Typical Formatting Errors by Profile",
+     [
+      "Audit experience shows that up to 80% of commission comments are related to inattention to layout details. Errors are easy to prevent if you know the weak points of your specialty."
+     ],
+     [
+      "Ignoring the priority of the university's methodological guide: using general templates from the internet contrary to the internal instructions of the department.",
+      "Floating illustrations: placing a figure or chart before its textual mention.",
+      "Table breaks without repeating headers: transferring rows to the next page without the \"Continued table\" header and duplication of column numbers.",
+      "Incorrect formula insertion: mixing characters from the text editor and the formula editor within a single equation."
+     ]
+    ],
+    [
+     "Independent Revision or Delegation: Selection Criteria",
+     [
+      "A graduation thesis assesses the research competencies of a future specialist. However, preparing a thesis also includes a significant amount of mechanical work: verifying references according to GOST, converting graphics, and routinely inserting specifications. It is important for the student to soberly assess the time remaining before the defense.",
+      "Applying for specialized help is reasonable when the concept, logic, and conclusions have already been formulated by the author, but a deep technical audit, GOST compliance check, or assistance with drawing up rough sketches is required. When choosing a contractor, the key criteria are working strictly according to the guidelines of your educational institution, transferring editable source files (CAD files, mathematical models, markup) rather than just a ready-made PDF, and transparent expert communication without hidden manipulations."
+     ],
+     []
+    ],
+    [
+     "Final Thesis Verification Checklist",
+     [],
+     [
+      "The title page and assignment sheet are filled out without abbreviations and correspond to the current defense year.",
+      "The introduction and conclusion in volume are coordinated with the department's recommendations and reflect the set tasks.",
+      "All graphic materials, tables, and formulas have continuous or chapter-by-chapter numbering and are mentioned in the text.",
+      "Program listings, bulky tables, and large-scale drawings are moved to appendices with correct letter designations.",
+      "The bibliographic list is formatted according to a single standard with the indication of publication data for each source.",
+      "The file has been checked for the absence of hidden characters, incorrect page breaks, and unformatted fragments."
+     ]
+    ]
+   ]
+  },
+  "kk": {
+   "slug": "oformlenie-diplomnoy-raboty-dlya-raznykh-spetsialnostey-na-chto-delat",
+   "svc": "oformlenie-gost",
+   "title": "Диплом жұмысын әртүрлі мамандықтар бойынша рәсімдеу: неге назар аудару керек",
+   "desc": "Инженерлер, гуманитарлық сала мамандары және IT саласы үшін дипломды рәсімдеу нюанстарын талдаймыз: МЕМСТ талаптары, нормабақылау, сызбалардың ерекшелігі және қорғау алдындағы тексеру чек-парағы.",
+   "sec": [
+    [
+     "Базовые стандарты: оформление по ГОСТ и нормоконтроль",
+     [
+      "Бүтіндік біліктілік жұмысының мәтіндік қаңқасы әрқашан академиялық стандарттарға бағынады. Диплом жұмысын сапалы рәсімдеу кафедраның әдістемелік нұсқауларын мұқият зерделеуден басталады, алайда олардың негізі ретінде әрқашан жалпы мемметаралық нормалар қызмет етеді. Нормабақылау деп аталатын рәсім жүргізілген зерттеудің тереңдігін емес, пішіннің қатаң сақталуын тексереді: қаріп параметрлері, өрістер, шегіністер, айдарлар құрылымы және тақырыптардың біркелкілігі.",
+      "Басты күрделілік нақты жоғары оқу орнындағы нормабақылаушының талаптары, егер әдістемелік құрал ішкі нақтылауларды енгізетін болса, жалпы нормалардан басым болатындығында жатыр. Сондықтан ақпарат, кітапхана және баспа ісі жөніндегі стандарттар жүйесінің ережелеріне сүйене отырып, жергілікті регламент бойынша салыстырып тексеру жүргізу қажет."
+     ],
+     [
+      "Бет параметрлері: стандартты түрде сол жақ өріс түптеу үшін 30 мм, оң жақ өріс — 10–15 мм, жоғарғы және төменгі өрістер — 20 мм-ден болады.",
+      "Бірыңғай тұтас нөмірлеу: титулдық парақ пен тапсырма бланкісі жалпы көлемге есепке алынады, бірақ оларда бет нөмірлері физикалық түрде қойылмайды.",
+      "Айдарлар иерархиясы: беттердің соңында ілініп қалған жолдарға және бөлім тақырыптарының кейінгі мәтіннен бөлініп қалуына тыйым салынады."
+     ]
+    ],
+    [
+     "Инженерные направления: графическая часть и ЕСКД",
+     [
+      "Техникалық профильдер үшін графикалық бөліктің маңызы зор: құрастыру сызбалары, принципті технологиялық сұлбалар және түйіндердің қималары. Мұнда МЕМСТ бойынша рәсімдеу Құрастыру құжаттамасының бірыңғай жүйесінің қатаң ережелеріне негізделеді. Масштабтардағы, сызық түрлеуріндегі немесе бұрыштық штамптардағы немқұрайлылық мазмұндық пікір-ресмиге дейін бүкіл дипломдық жобаның қабылданбауына әкеледі.",
+      "Студент есептеу бөлімін өзі дайындап, эксперименттер жүргізсе де, түсіндірме жазбаны дайындауға шамасы жетпей жатса, эскиздерді цифрлық түрге көшіру техникалық рутинаға айналады. Түлектердің КОМПАС-3D сызбасына тапсырыс беру немесе басқа да технологиялық хабтардағы қызметтерді қарастыру жағдайлары әдетте алдын ала қорғауға конструкторлық стандарттардың барлық канондары бойынша нобайларды жедел түрде цифрландыру қажеттілігінен туындайды."
+     ],
+     [
+      "Сипаттамалар мен ведомостар: кестедегі позициялардың құрастыру сызбасындағы позицияларға міндетті түрде сәйкес келуі.",
+      "Парақ форматтары: жиектерді қатаң сақтай отырып (сол жағынан 20 мм, қалған жақтарынан 5 мм-ден), А4-тен А1-ге дейінгі стандартты форматтарды пайдалану.",
+      "Мәтінге біріктіру: түсіндірме жазбадағы сұлбалар масштабтаған кезде белгілердің оқылуы жоғалмауы үшін векторлық болуы тиіс."
+     ]
+    ],
+    [
+     "IT и прикладная математика: листинги, алгоритмы и симуляции",
+     [
+      "Бағдарламашылар, аналитиктер және автоматтандыру мамандарының жұмыстарында назар математикалық аппаратқа, алгоритмдердің блок-сұлбаларына және бағдарлама кодының фрагменттеріне ауысады. Пәндер тоғысындағы жиі кездесетін қателік — қараңғы тақырыбы немесе ажыратымдылығы төмен әзірлеу орталарынан скриншоттарды кірістіру, бұл баспа басылымдарының стандарттарын өрескел бұзады.",
+      "Егер дипломға имитациялық модельдеу кірсе, авторға өтпелі процестердің тексерілетін сұлбасын ұсыну қажет. Дипломник лицензияланған бағдарламалық жасақтаманың жоқтығына немесе сандық эксперимент үшін қуаттардың жетіспеушілігіне тап болған кезде, Simulink-те модельге тапсырыс беру немесе сыртқы кеңесшіні тарту шешімі есептеу блоктарын қайта тексеруге және динамикалық жүйенің жауаптарын дұрыс визуализациялауға көмектеседі."
+     ],
+     [
+      "Код листингтері: көлемі 15–20 жолдан асатын фрагменттер қосымшаларға шығарылады, негізгі мәтінде тек түсініктемелері бар негізгі функциялар қалады.",
+      "Код типографикасы: листингтер үшін бірдей интервалды кішірейтілген кегльдегі тек моноенілі қаріп (мысалы, Courier New) қолданылады.",
+      "Формулаларды экспликациялау: математикалық теңдеудегі әрбір айнымалы есептеу жолының астында бірден тарқатылып жазылуы тиіс."
+     ]
+    ],
+    [
+     "Гуманитарные и экономические науки: цитирование и аналитика",
+     [
+      "Әлеуметтік, құқықтық және экономикалық зерттеулерде нормабақылау дереккөздер базасының сенімділігіне және ғылыми аппарат мәдениетіне бағытталады. Гуманитарлық профильдегі диплом жұмысын рәсімдеу статистикалық іріктемелерге, қаржылық есептерге және библиографиялық сілтемелерге ұқыпты қарауды талап етеді.",
+      "Негізгі назар деректер көздерінің айқындылығына аударылады: кәсіпорынның қаржылық көрсеткіштері немесе әлеуметтік сауалнама нәтижелері бар әрбір кесте есептеу базасын көрсетумен бірге жүруі тиіс."
+     ],
+     [
+      "Сілтемелердің біркелкілігі: бүкіл мәтін бойына дәйексөз келтірудің бір жүйесін таңдау (жол асты сілтемелері немесе әдебиеттер тізіміне сілтемесі бар шаршы жақшалар).",
+      "Кестелер құрылымы: тақырыпшада немесе атауда өлшем бірліктерінің болуы міндетті, түсіндірме белгісіз бос ұяшықтарды қалдыруға тыйым салынады.",
+      "Библиография: нормативтік актілерге, ғылыми еңбектерге және электронды ресурстарға бөле отырып, әдебиеттер тізімін құрылымдау."
+     ]
+    ],
+    [
+     "Типичные ошибки оформления по профилям",
+     [
+      "Тексеру тәжірибесі көрсеткендей, комиссия ескертулерінің 80%-ға жуығы беттеу детальдарына немқұрайлы қараумен байланысты. Егер өз мамандығыңыздың әлсіз жақтарын білсеңіз, қателіктердің алдын алу оңай."
+     ],
+     [
+      "ЖОО әдістемелік құралының басымдығын елемеу: кафедраның ішкі нұсқауларына қайшы интернеттен жалпы үлгілерді пайдалану.",
+      "Жылжымалы иллюстрациялар: суретті немесе график мәтінде оған сілтеме жасалғанға дейін орналастыру.",
+      "Тақырыптарды қайталамай кестелерді бөлу: «Кесте жалғасы» деген жазусыз және баған нөмірлерін дублирлемей жолдарды келесі бетке ауыстыру.",
+      "Формулаларды дұрыс енгізбеу: бір теңдеу шеңберінде мәтіндік редактор мен формулалар редакторының белгілерін араластыру."
+     ]
+    ],
+    [
+     "Самостоятельная доработка или делегирование: критерии выбора",
+     [
+      "Бітіру жұмысы болашақ маманның зерттеу құзыреттерін бағалайды. Алайда дипломды дайындау сонымен қатар механикалық жұмыстың едәуір көлемін қамтиды: МЕМСТ бойынша сілтемелерді тексеру, графиканы конвертациялау, сипаттамаларды рутиналы енгізу. Студент үшін қорғауға дейін қалған уақытты шынайы бағалау маңызды.",
+      "Бейіндік көмекке жүгіну тұжырымдама, логика және қорытындылар автормен қалыптасқан кезде, бірақ терең техникалық аудит, МЕМСТ-қа сәйкестігін тексеру немесе шикі нобайлар бойынша сызбаларды сызуға көмек қажет болған кезде орынды. Орындаушыны таңдаған кезде негізгі критерийлер болып оқу орныңыздың әдістемелігі бойынша қатаң жұмыс істеу, дайын PDF-ті ғана емес, өңделетін бастапқы файлдарды (САПР файлдары, математикалық модельдер, таңбалау) беру және жасырын манипуляцияларсыз ашық сараптамалық коммуникация саналады."
+     ],
+     []
+    ],
+    [
+     "Чек-лист финальной проверки диплома",
+     [],
+     [
+      "Титулдық парақ пен тапсырма бланкісі қысқартуларсыз толтырылған және қорғаудың ағымдағы жылына сәйкес келеді.",
+      "Кіріспе мен қорытынды көлемі бойынша кафедраның ұсыныстарымен келісілген және қойылған міндеттерді көрсетеді.",
+      "Барлық графикалық материалдар, кестелер мен формулалар тұтас немесе тараулар бойынша нөмірленген және мәтінде аталған.",
+      "Бағдарлама листингтері, көлемді кестелер мен ауқымды сызбалар дұрыс әріптік белгіленуімен қосымшаларға шығарылған.",
+      "Библиографиялық тізім әрбір дереккөз үшін шығару деректерін көрсете отырып, бірыңғай стандарт бойынша рәсімделген.",
+      "Файлдың скрытые символы (жасырын таңбалар), дұрыс емес бет үзілімдері және пішімделмеген фрагменттердің жоқтығы тексерілді."
+     ]
+    ]
+   ]
+  }
  }
 ]
