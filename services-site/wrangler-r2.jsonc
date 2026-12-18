@@ -1,7 +1,42 @@
+// Worker запускается только на разделах из R2 (список = R2_PREFIXES в worker/index.js = OFFLOAD в split_site.py).
+// Остальные статические файлы отдаются напрямую и не тратят лимит запросов Worker (решение D-P0-7).
+// Проверяется тестом tests/test_config_consistency.py.
 {
   "name": "disserio",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash", "run_worker_first": true },
-  "r2_buckets": [ { "binding": "PAGES", "bucket_name": "disserio-pages" } ]
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": [
+      "/en",
+      "/en/*",
+      "/kk",
+      "/kk/*",
+      "/goroda",
+      "/goroda/*",
+      "/raboty",
+      "/raboty/*",
+      "/vuzy",
+      "/vuzy/*",
+      "/temy",
+      "/temy/*",
+      "/baza-tem",
+      "/baza-tem/*",
+      "/predmety",
+      "/predmety/*",
+      "/kak-napisat",
+      "/kak-napisat/*",
+      "/blog",
+      "/blog/*"
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "PAGES",
+      "bucket_name": "disserio-pages"
+    }
+  ]
 }

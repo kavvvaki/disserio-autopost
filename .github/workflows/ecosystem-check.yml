@@ -1,0 +1,26 @@
+name: ecosystem-check
+# Обязательная проверка Pull Request для сайтов-единиц экосистемы (аудит P1-10/P0 п.10). Ничего не публикует.
+on:
+  pull_request:
+    paths: ["ecosystem/**", "DISSERIO/**", "tests/**", ".github/workflows/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Регрессионные тесты
+        run: python -m unittest discover -s tests -v && node --test "tests/*.test.mjs"
+      - name: Сборка и строгая проверка 26 сайтов
+        run: python ecosystem/build_units.py && python ecosystem/check_units.py
+      - name: Тест инструментов
+        run: node ecosystem/tools/citation_test.js
+      - name: Проверка конфигурации Worker (без публикации)
+        working-directory: ecosystem
+        run: npx --yes wrangler@4.176.0 deploy --dry-run --outdir /tmp/wr
