@@ -1,4 +1,6 @@
-# Отчёт по выкладке PR #14 (до согласия владельца не сливать)
+# Отчёт по выкладке PR #15 (до согласия владельца не сливать)
+
+Контекст: PR #14 (SHA-закрепление actions, lockfile, Semgrep, реестры) уже влит 19.12.2026; он запустил только deploy-units #30 (успешно, содержимое сайтов прежнее) и security #78 (успешно). Основной сайт им не выкладывался. Этот отчёт — для PR #15 (ветка claude/p0-complete).
 
 ## Что запускает каждый Worker
 
@@ -9,7 +11,7 @@
 | `deploy-units-split.yml` | 26 Worker `du-<id>` | **только вручную**, ввод SPLIT-UNITS | — (слияние его не запускает) |
 | `deploy-site.yml` | `disserio` без R2 | только вручную, ввод LEGACY-NO-R2 | — |
 
-## Что сделает слияние PR #14
+## Что сделает слияние PR #15
 
 PR меняет `services-site/**` и `ecosystem/**`, `tests/**`, `DISSERIO/DEVELOPMENT/*.csv` → **запустятся оба деплоя.**
 
@@ -28,11 +30,11 @@ PR меняет `services-site/**` и `ecosystem/**`, `tests/**`, `DISSERIO/DEVE
 
 ## Откат
 
-1. GitHub → PR #14 → Revert → слить revert-PR. Оба деплоя перезапустятся с прежним кодом.
+1. GitHub → PR #15 → Revert → слить revert-PR. Оба деплоя перезапустятся с прежним кодом.
 2. R2: удалять ничего не нужно — `_routes.json` с пустыми правилами и `_stale.json` безвредны.
 3. Если нужен мгновенный откат Worker без git: Cloudflare → Workers → `disserio` / `disserio-units` → Deployments → Rollback на предыдущую версию.
 
 ## Перед слиянием
 
 - Дождаться окончания текущей выкладки `deploy-site-r2 #7` (полная перезаливка 17 293 объектов после правки geo.js; идёт ~1 ч). Новый запуск встанет в очередь, но лучше сливать после.
-- Все проверки PR #14 должны быть зелёными: `pr-gate` (tests, site, ecosystem) и `security` (gitleaks, semgrep, pip-audit).
+- Все проверки PR #15 должны быть зелёными: `pr-gate` (tests, site, ecosystem) и `security` (gitleaks, semgrep, pip-audit).
