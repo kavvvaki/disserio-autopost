@@ -1,0 +1,20 @@
+<!--{"unit":"shop","slug":"product-card","match":"Product Card Generator","title":"Карточка товара: заголовок, описание, характеристики","lead":"Заполните данные о товаре и получите заготовку карточки для маркетплейса: заголовок, список преимуществ, описание и характеристики. Без ИИ, по шаблону, текст нужно проверить и дополнить."}-->
+<section><h2>Данные о товаре</h2><div class="f">
+<label>Название<input id="n" placeholder="Термокружка"></label>
+<label>Тип товара<input id="t" placeholder="для кофе и чая"></label>
+<label>Бренд<input id="b"></label>
+<label>Ключевые слова через запятую<input id="k" placeholder="термос, в дорогу, нержавеющая сталь"></label>
+<label>Преимущества, по одному на строке<textarea id="p" rows="4" style="width:100%"></textarea></label>
+<label>Характеристики, «название: значение» по строке<textarea id="c" rows="4" style="width:100%"></textarea></label>
+<label>Лимит длины заголовка<select id="l"><option value="60">60 (Wildberries)</option><option value="120">120 (Ozon)</option><option value="80">80 (универсально)</option></select></label>
+</div><div class="row"><button id="go" type="button">Собрать</button><button id="cp" type="button">Копировать</button></div></section>
+<section><h2>Результат</h2><pre class="out" id="o" aria-live="polite" style="white-space:pre-wrap">Заполните поля и нажмите «Собрать».</pre><div class="out" id="m"></div></section>
+<script>(function(){const $=i=>document.getElementById(i);
+$("go").addEventListener("click",()=>{const n=$("n").value.trim();if(!n){$("o").textContent="Укажите название товара.";return}
+const t=$("t").value.trim(),b=$("b").value.trim(),k=$("k").value.split(",").map(x=>x.trim()).filter(Boolean),lim=+$("l").value;
+let ti=[b,n,t].filter(Boolean).join(" ");for(const w of k){if((ti+" "+w).length<=lim&&!ti.toLowerCase().includes(w.toLowerCase()))ti+=" "+w}
+if(ti.length>lim)ti=ti.slice(0,lim).replace(/\s+\S*$/,"");
+const pr=$("p").value.split("\n").map(x=>x.trim()).filter(Boolean),ch=$("c").value.split("\n").map(x=>x.trim()).filter(Boolean);
+let o="ЗАГОЛОВОК ("+ti.length+" из "+lim+")\n"+ti+"\n\nПРЕИМУЩЕСТВА\n"+(pr.length?pr.map(x=>"• "+x).join("\n"):"(добавьте 3-5 преимуществ)")+"\n\nОПИСАНИЕ\n"+n+(t?" "+t:"")+(b?" от бренда "+b:"")+". "+(pr.length?pr.slice(0,3).join(". ")+". ":"")+(k.length?"Подходит, если вы ищете: "+k.join(", ")+".":"")+"\n\nХАРАКТЕРИСТИКИ\n"+(ch.length?ch.join("\n"):"(добавьте характеристики)");
+$("o").textContent=o;const w=[];if(pr.length<3)w.push("Добавьте минимум 3 преимущества.");if(ch.length<4)w.push("Заполните хотя бы 4 характеристики: покупатели их сравнивают.");if(!k.length)w.push("Добавьте ключевые слова из реальных запросов покупателей.");w.push("Не указывайте то, чего нет у товара: заявления должны быть правдивыми.");$("m").textContent=w.join(" ")});
+$("cp").addEventListener("click",()=>{navigator.clipboard&&navigator.clipboard.writeText($("o").textContent)})})();</script>

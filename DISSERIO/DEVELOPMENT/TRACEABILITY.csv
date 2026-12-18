@@ -130,7 +130,7 @@ T68,инструмент,Meta Tags and Open Graph Previewer,seo,S5,"РАБОТА
 T69,инструмент,Accessibility (WCAG 2.2) Scanner,seo,S11,НЕ НАЧАТО,,
 T70,инструмент,Uptime and Performance Monitor,seo,S11,НЕ НАЧАТО,,
 T71,инструмент,Marketplace Profit and Fee Calculator,shop,S5,"ЧАСТИЧНО: универсальный калькулятор, тарифы площадок вводит пользователь",shop.disserio.com/profit/,2026-12-19
-T72,инструмент,Product Card Generator,shop,S5,НЕ НАЧАТО,,
+T72,инструмент,Product Card Generator,shop,S5,ЧАСТИЧНО,https://shop.disserio.com/product-card/,шаблонная сборка без ИИ
 T73,инструмент,Marketplace Analytics,shop,S11+,НЕ НАЧАТО,,
 T74,инструмент,Competitor Price Monitor,shop,S11+,НЕ НАЧАТО,,
 T75,инструмент,"Product Feed Converter (YML, Google Merchant, Meta, Excel)",shop,S11,НЕ НАЧАТО,,
