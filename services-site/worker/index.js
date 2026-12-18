@@ -1,6 +1,14 @@
 // Отдаёт большие разделы из R2, остальное из Workers assets.
 const R2_PREFIXES = ["en", "kk", "goroda", "raboty", "vuzy", "temy", "baza-tem", "predmety", "kak-napisat", "blog"];
 
+const SEC = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "strict-transport-security": "max-age=31536000",
+  "content-security-policy": "frame-ancestors 'self' https://metrika.yandex.ru https://metrika.yandex.kz https://metrica.yandex.com https://webvisor.com https://*.webvisor.com",
+};
+
 function keyFor(pathname) {
   let k = decodeURIComponent(pathname).replace(/^\/+/, "");
   if (k === "" || k.endsWith("/")) k += "index.html";
@@ -30,6 +38,7 @@ export default {
     h.set("etag", obj.httpEtag);
     if (!h.has("content-type")) h.set("content-type", key.endsWith(".xml") ? "application/xml" : "text/html; charset=utf-8");
     if (!h.has("cache-control")) h.set("cache-control", "public, max-age=300");
+    for (const [k, v] of Object.entries(SEC)) h.set(k, v);
     return new Response(request.method === "HEAD" ? null : obj.body, { headers: h });
   },
 };
