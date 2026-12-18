@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 campaign_out/
 services-site/site/
+services-site/r2site/

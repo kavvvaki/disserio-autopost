@@ -28,6 +28,7 @@ export default {
     const h = new Headers();
     obj.writeHttpMetadata(h);
     h.set("etag", obj.httpEtag);
+    if (!h.has("content-type")) h.set("content-type", key.endsWith(".xml") ? "application/xml" : "text/html; charset=utf-8");
     if (!h.has("cache-control")) h.set("cache-control", "public, max-age=300");
     return new Response(request.method === "HEAD" ? null : obj.body, { headers: h });
   },
