@@ -1,0 +1,16 @@
+<!--{"unit":"images","slug":"marketplace-photo","match":"Marketplace Photo Studio","title":"Фото товара для маркетплейса: холст, поля, фон","lead":"Поместите фото товара на ровный холст нужного размера с белым или цветным фоном и полями. Фон на самой фотографии не удаляется: нужна съёмка на однотонном фоне. Работает в браузере."}-->
+<section><h2>Фото</h2>
+<label>Картинки<input id="f" type="file" accept="image/*" multiple></label>
+<div class="f"><label>Размер холста<select id="z"><option value="1200x1200">1200×1200 (квадрат)</option><option value="900x1200">900×1200 (3:4, Wildberries)</option><option value="1000x1000">1000×1000</option><option value="2000x2000">2000×2000</option></select></label>
+<label>Фон<input id="bg" type="color" value="#ffffff"></label>
+<label>Поля: <span id="pv">8</span>%<input id="p" type="range" min="0" max="25" value="8"></label></div>
+<div class="row"><button id="go" type="button">Собрать</button></div></section>
+<section><h2>Результат</h2><div class="out" id="o" aria-live="polite">Выберите фото.</div></section>
+<script>(function(){const $=i=>document.getElementById(i);$("p").addEventListener("input",()=>{$("pv").textContent=$("p").value});
+function load(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("не удалось открыть"))};im.src=u})}
+$("go").addEventListener("click",async()=>{const fs=[...$("f").files];if(!fs.length){$("o").textContent="Сначала выберите фото.";return}
+const [W,H]=$("z").value.split("x").map(Number),pad=+$("p").value/100;$("o").textContent="";const ul=document.createElement("ul");
+for(const f of fs){const li=document.createElement("li");try{const im=await load(f),c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle=$("bg").value;x.fillRect(0,0,W,H);
+const aw=W*(1-2*pad),ah=H*(1-2*pad),r=Math.min(aw/im.naturalWidth,ah/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;x.imageSmoothingQuality="high";x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name.replace(/\.[^.]+$/,"")+"-"+W+"x"+H+".jpg";a.textContent=a.download+" ("+Math.round(b.size/1024)+" КБ)";li.appendChild(a)}catch(e){li.textContent=f.name+": "+e.message}ul.appendChild(li)}
+$("o").appendChild(ul)})})();</script>

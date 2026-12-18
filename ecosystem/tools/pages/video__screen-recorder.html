@@ -1,0 +1,14 @@
+<!--{"unit":"video","slug":"screen-recorder","match":"Video to GIF","title":"Запись экрана в браузере","lead":"Запишите экран, окно или вкладку и скачайте видео. Запись идёт в браузере и не отправляется на сервер. Нужен компьютер с современным Chrome, Edge или Firefox."}-->
+<section><h2>Запись</h2>
+<label><input id="a" type="checkbox" style="width:auto"> Записывать звук вкладки или системы, если браузер разрешит</label>
+<div class="row"><button id="st" type="button">Начать запись</button><button id="sp" type="button" disabled>Остановить</button></div></section>
+<section><h2>Результат</h2><div class="out" id="o" aria-live="polite">Нажмите «Начать запись» и выберите, что показывать.</div><video id="v" controls style="max-width:100%;display:none"></video></section>
+<script>(function(){const $=i=>document.getElementById(i);let rec,ch=[],stream;
+if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.MediaRecorder){$("o").textContent="Этот браузер не поддерживает запись экрана. Откройте страницу на компьютере в Chrome, Edge или Firefox.";$("st").disabled=true}
+$("st").addEventListener("click",async()=>{try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:$("a").checked})}catch(e){$("o").textContent="Запись не начата: доступ к экрану не выдан.";return}
+const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"],mt=types.find(t=>MediaRecorder.isTypeSupported(t))||"";rec=new MediaRecorder(stream,mt?{mimeType:mt}:{});ch=[];
+rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const b=new Blob(ch,{type:rec.mimeType||"video/webm"}),u=URL.createObjectURL(b);$("v").src=u;$("v").style.display="block";const a=document.createElement("a");a.href=u;a.download="zapis-ekrana.webm";a.textContent="Скачать WebM ("+Math.round(b.size/1024)+" КБ)";$("o").textContent="";$("o").appendChild(a);$("st").disabled=false;$("sp").disabled=true};
+stream.getVideoTracks()[0].addEventListener("ended",()=>{if(rec.state!=="inactive")rec.stop()});
+rec.start();$("st").disabled=true;$("sp").disabled=false;$("o").textContent="Идёт запись..."});
+$("sp").addEventListener("click",()=>{if(rec&&rec.state!=="inactive")rec.stop()})})();</script>

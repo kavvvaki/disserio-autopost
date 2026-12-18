@@ -1,0 +1,16 @@
+<!--{"unit":"post","slug":"hashtags","match":"Hashtag, Caption and Bio","title":"Хештеги и заготовка подписи к посту","lead":"Из темы и ключевых слов соберите набор хештегов и заготовку подписи. Это шаблон без ИИ: текст нужно отредактировать под себя. Хештеги не гарантируют охват."}-->
+<section><h2>Данные</h2><div class="f">
+<label>Тема поста<input id="t" placeholder="Кофе дома"></label>
+<label>Ключевые слова через запятую<input id="k" placeholder="кофе, эспрессо, рецепт"></label>
+<label>Площадка<select id="p"><option value="30">Instagram (до 30, рекомендуем 5-10)</option><option value="5">TikTok (3-5)</option><option value="3">YouTube Shorts (до 3)</option><option value="10">Telegram, VK (5-10)</option></select></label>
+<label>Призыв к действию<input id="c" placeholder="Сохраните, чтобы не потерять"></label></div>
+<div class="row"><button id="go" type="button">Собрать</button><button id="cp" type="button">Копировать</button></div></section>
+<section><h2>Результат</h2><pre class="out" id="o" style="white-space:pre-wrap" aria-live="polite">Заполните тему и нажмите «Собрать».</pre></section>
+<script>(function(){const $=i=>document.getElementById(i);
+const tag=s=>"#"+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+$("go").addEventListener("click",()=>{const t=$("t").value.trim();if(!t){$("o").textContent="Укажите тему поста.";return}
+const ks=$("k").value.split(",").map(x=>x.trim()).filter(Boolean);let c=[t,...ks];const set=[];
+for(const x of c){const w=x.split(/\s+/).filter(Boolean);set.push(tag(w.join("")));if(w.length>1&&w.length<4)w.forEach(y=>y.length>3&&set.push(tag(y)))}
+const lim=Math.min(+$("p").value,$("p").value==="30"?10:+$("p").value),u=[...new Set(set)].filter(x=>x.length>2).slice(0,lim);
+const cta=$("c").value.trim();$("o").textContent="ПОДПИСЬ (заготовка)\n"+t+".\n[Одна-две фразы о том, что получит читатель.]\n"+(cta?cta+".\n":"")+"\nХЕШТЕГИ ("+u.length+")\n"+u.join(" ")+"\n\nПроверьте: хештеги должны соответствовать посту. Подборка не гарантирует охват."});
+$("cp").addEventListener("click",()=>{navigator.clipboard&&navigator.clipboard.writeText($("o").textContent)})})();</script>

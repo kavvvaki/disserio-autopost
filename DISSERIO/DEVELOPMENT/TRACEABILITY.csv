@@ -79,7 +79,7 @@ T17,инструмент,Object Remover / Inpainting,images,S11,НЕ НАЧАТ�
 T18,инструмент,"Image Compressor and Converter (JPG, PNG, WebP, AVIF, HEIC)",images,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",images.disserio.com/compress/,2026-12-19
 T19,инструмент,Image to Vector (PNG → SVG),images,S11,НЕ НАЧАТО,,
 T20,инструмент,ID/Passport Photo Maker под требования страны,images,S5,"ЧАСТИЧНО: ручная обрезка и масштаб под 5 размеров, лист 10x15 см, 300 dpi. Нет замены фона, нет проверки лица, нет требований по странам. Проверено: размеры файлов 413x531 и 1772x1181",images.disserio.com/photo-crop/,2026-12-19
-T21,инструмент,Marketplace Photo Studio (карточки товаров),images,S5,НЕ НАЧАТО,,
+T21,инструмент,Marketplace Photo Studio (карточки товаров),images,S5,ЧАСТИЧНО,https://images.disserio.com/marketplace-photo/,холст и поля без удаления фона
 T22,инструмент,AI Logo Maker,images,S11+,НЕ НАЧАТО,,
 T23,инструмент,QR-code Generator (статичные и динамические),images,S5,"ЧАСТИЧНО: только статичные QR (декодируется, проверено)",images.disserio.com/qr/,2026-12-19
 T24,инструмент,Image to Text (OCR),images,S5,НЕ НАЧАТО,,
@@ -94,7 +94,7 @@ T32,инструмент,"Audio Cleaner: шумоподавление, норм�
 T33,инструмент,Vocal / Stem Separator,video,S11+,НЕ НАЧАТО,,
 T34,инструмент,Podcast to Clips and Show Notes,video,S11+,НЕ НАЧАТО,,
 T35,инструмент,AI Avatar Video (говорящая голова),video,S11+,НЕ НАЧАТО,,
-T36,инструмент,Video to GIF / Screen Recorder онлайн,video,S11+,НЕ НАЧАТО,,
+T36,инструмент,Video to GIF / Screen Recorder онлайн,video,S11+,ЧАСТИЧНО,https://video.disserio.com/screen-recorder/,только запись экрана, без GIF; запись проверена только на запуск страницы
 T37,инструмент,YouTube Thumbnail and Title Generator,video,S11+,НЕ НАЧАТО,,
 T38,инструмент,Universal File Converter,convert,S5,ЧАСТИЧНО,https://convert.disserio.com/image-format/,только картинки PNG/JPG/WebP
 T39,инструмент,"PDF Toolkit (слияние, разделение, сжатие, редактор, защита)",convert,S5,"ЧАСТИЧНО: объединение, извлечение страниц, поворот (проверено pypdf); без разделения по размеру и водяных знаков",convert.disserio.com/pdf/,2026-12-19
@@ -112,7 +112,7 @@ T50,инструмент,Barcode and Label Generator,convert,S11,"ЧАСТИЧН
 T51,инструмент,Social Scheduler Lite,post,S11,НЕ НАЧАТО,,
 T52,инструмент,Link-in-bio Builder,post,S5,"ЧАСТИЧНО: генератор HTML-файла со ссылками (без хостинга, без статистики кликов). Проверено: экранирование, отсев javascript:",post.disserio.com/link-in-bio/,2026-12-19
 T53,инструмент,Public Profile Analytics,post,S11,НЕ НАЧАТО,,
-T54,инструмент,"Hashtag, Caption and Bio Generator",post,S5,НЕ НАЧАТО,,
+T54,инструмент,"Hashtag, Caption and Bio Generator",post,S5,ЧАСТИЧНО,https://post.disserio.com/hashtags/,шаблон без ИИ
 T55,инструмент,Telegram Channel Analytics and Growth Toolkit,post,S11,НЕ НАЧАТО,,
 T56,инструмент,Comment and DM Auto-reply Builder,post,S11,НЕ НАЧАТО,,
 T57,инструмент,Brand Monitoring and Social Listening,post,S11+,НЕ НАЧАТО,,
