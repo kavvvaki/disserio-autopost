@@ -177,6 +177,7 @@ def main():
             if p["unit"] != uid: continue
             os.makedirs(os.path.join(d, p["slug"]))
             open(os.path.join(d, p["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, p["title"], p["lead"], [], "tool", u["host"], custom=f"<style>{CSS_TOOL}</style>" + p["body"], path=p["slug"] + "/"))
+            for a in p.get("assets", []): shutil.copy(os.path.join(ROOT, "tools", "vendor", a), os.path.join(d, p["slug"], a))
         open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n"); n += 1; rep.append((u["host"], len(items)))
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]
 

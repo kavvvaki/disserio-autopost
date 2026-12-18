@@ -81,7 +81,7 @@ T19,инструмент,Image to Vector (PNG → SVG),images,S11,НЕ НАЧА�
 T20,инструмент,ID/Passport Photo Maker под требования страны,images,S5,НЕ НАЧАТО,,
 T21,инструмент,Marketplace Photo Studio (карточки товаров),images,S5,НЕ НАЧАТО,,
 T22,инструмент,AI Logo Maker,images,S11+,НЕ НАЧАТО,,
-T23,инструмент,QR-code Generator (статичные и динамические),images,S5,НЕ НАЧАТО,,
+T23,инструмент,QR-code Generator (статичные и динамические),images,S5,"ЧАСТИЧНО: только статичные QR (декодируется, проверено)",images.disserio.com/qr/,2026-12-19
 T24,инструмент,Image to Text (OCR),images,S5,НЕ НАЧАТО,,
 T25,инструмент,Social Image Resizer and Templates,images,S11,НЕ НАЧАТО,,
 T26,инструмент,Speech-to-Text / Transcription,video,S5,НЕ НАЧАТО,,
@@ -129,7 +129,7 @@ T67,инструмент,Content Optimizer,seo,S11+,НЕ НАЧАТО,,
 T68,инструмент,Meta Tags and Open Graph Previewer,seo,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",seo.disserio.com/meta-og/,2026-12-19
 T69,инструмент,Accessibility (WCAG 2.2) Scanner,seo,S11,НЕ НАЧАТО,,
 T70,инструмент,Uptime and Performance Monitor,seo,S11,НЕ НАЧАТО,,
-T71,инструмент,Marketplace Profit and Fee Calculator,shop,S5,НЕ НАЧАТО,,
+T71,инструмент,Marketplace Profit and Fee Calculator,shop,S5,"ЧАСТИЧНО: универсальный калькулятор, тарифы площадок вводит пользователь",shop.disserio.com/profit/,2026-12-19
 T72,инструмент,Product Card Generator,shop,S5,НЕ НАЧАТО,,
 T73,инструмент,Marketplace Analytics,shop,S11+,НЕ НАЧАТО,,
 T74,инструмент,Competitor Price Monitor,shop,S11+,НЕ НАЧАТО,,
@@ -144,7 +144,7 @@ T82,инструмент,AI Website Builder для малого бизнеса,d
 T83,инструмент,Status Page and Changelog Hosting,dev,S11+,НЕ НАЧАТО,,
 T84,инструмент,Equipment Digital Passport + CMMS Lite (SaaS),plant,S5,НЕ НАЧАТО,,
 T85,инструмент,Spare Parts Catalog and Analog Finder,plant,S11,НЕ НАЧАТО,,
-T86,инструмент,Engineering Calculators Hub,plant,S5,НЕ НАЧАТО,,
+T86,инструмент,Engineering Calculators Hub,plant,S5,"ЧАСТИЧНО: 4 калькулятора (Ом, 3ф мощность, поток в трубе, единицы), сверено с ручным расчётом",plant.disserio.com/eng-calc/,2026-12-19
 T87,инструмент,Drawing Checker (оформление чертежа по ГОСТ/ЕСКД),cad,S11+,НЕ НАЧАТО,,
 T88,инструмент,CAD Configurator Builder,cad,S11+,НЕ НАЧАТО,,
 T89,инструмент,Digital Product Passport (DPP) Creator,plant,S11,НЕ НАЧАТО,,
