@@ -14,4 +14,8 @@ for h in sorted(os.listdir(OUT)):
     if not os.path.exists(os.path.join(OUT, h, "favicon.svg")): err.append("нет favicon")
     if "{" in re.sub(r"<style>.*?</style>", "", s, flags=re.S): err.append("остались шаблонные скобки")
     if err: bad += 1; print("FAIL", h, err)
+for dp, dn, fn in os.walk(OUT):
+    if "index.html" in fn and os.path.dirname(dp) != OUT and os.path.relpath(dp, OUT).count(os.sep) >= 1:
+        t = open(os.path.join(dp, "index.html"), encoding="utf-8").read()
+        if not re.search(r"<h1>.+</h1>", t) or "noindex" not in t and not LAUNCH: bad += 1; print("FAIL страница инструмента:", dp)
 print(f"сайтов: {n}; с ошибками: {bad}"); sys.exit(1 if bad else 0)
