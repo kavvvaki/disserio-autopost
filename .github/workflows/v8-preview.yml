@@ -48,11 +48,15 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          IN_TASKS: ${{ github.event.inputs.tasks }}
+          IN_LANG: ${{ github.event.inputs.lang }}
         run: |
           mkdir -p preview
-          for t in ${{ github.event.inputs.tasks }}; do
+          # ввод из формы — только через переменные окружения и с проверкой символов (защита от подстановки команд)
+          case "$IN_TASKS$IN_LANG" in *[!A-Za-z0-9_\ -]*) echo "::error::недопустимые символы во вводе"; exit 1;; esac
+          for t in $IN_TASKS; do
             rm -rf out
-            python post.py --task "$t" --lang "${{ github.event.inputs.lang }}" --dry-run 2>&1 | tee "preview/$t.log" || true
+            python post.py --task "$t" --lang "$IN_LANG" --dry-run 2>&1 | tee "preview/$t.log" || true
             mkdir -p "preview/$t"
             find out -maxdepth 1 \( -name '*.jpg' -o -name '*.mp4' \) -exec cp {} "preview/$t/" \; || true
           done

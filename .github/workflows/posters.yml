@@ -41,7 +41,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python bank.py fill ${{ github.event.inputs.mode == 'test' && '--test' || '' }}
+          IN_MODE: ${{ github.event.inputs.mode }}
+        run: if [ "$IN_MODE" = "test" ]; then python bank.py fill --test; else python bank.py fill; fi
       - name: Отчёт теста
         if: always() && github.event.inputs.mode == 'test'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
