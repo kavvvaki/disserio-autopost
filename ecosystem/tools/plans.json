@@ -1,4 +1,4 @@
-{"status":"draft-not-enabled","note":"Черновик. Лимиты не включены до S6 и согласия владельца. Цены не утверждены.","owner":{"limits":"none"},"tools":{
+{"status":"draft-not-enabled","note":"Черновик. Лимиты не включены до S6 и согласия владельца. Цены не утверждены.","owner":{"limits":"none","ads":false},"ads":{"free_tools":true,"paid_users":false,"file_upload_pages":false},"tools":{
 "T10":{"unit":"study","free":{"per_day":10,"unit":"записей"},"paid_ideas":["безлимит","импорт списком","экспорт docx"],"priority":"high"},
 "T97":{"unit":"study","free":{"per_day":3,"unit":"проверок"},"paid_ideas":["пакет","отчёт PDF","профили вузов"],"priority":"high"},
 "T18":{"unit":"images","free":{"per_batch":5,"unit":"файлов"},"paid_ideas":["пакет до 100","форматы маркетплейсов"],"priority":"medium"},
