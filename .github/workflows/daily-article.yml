@@ -47,7 +47,7 @@ jobs:
           git add services-site/blog_daily.json
           git diff --cached --quiet && { echo "новой статьи нет"; exit 0; }
           git commit -m "Блог: статья дня $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          for _ in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
           gh workflow run deploy-site-r2.yml --ref main   # пуш от бота сам деплой не запускает; только R2-деплой (P0-1)
         env:
           GH_TOKEN: ${{ github.token }}

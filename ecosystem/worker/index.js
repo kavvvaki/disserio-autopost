@@ -25,7 +25,7 @@ export default {
     if (!/^[a-z0-9-]+\.disserio\.com$/.test(host)) return new Response("Not found", { status: 404 });
     const SEC = secHeaders(host);
     let path = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
-    if (/\.\./.test(path)) return new Response("Not found", { status: 404, headers: SEC });
+    if (/\.\./.test(path) || path.startsWith("/_")) return new Response("Not found", { status: 404, headers: SEC });  // служебные файлы (_headers) не отдаём
     if (!/\.[a-z0-9]+$/.test(path)) return Response.redirect(`${url.origin}${path}/`, 301);
     const r = await env.ASSETS.fetch(new Request(`${url.origin}/${host}${path}`, request));
     if (r.status === 404) return new Response("Страница не найдена", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", ...SEC } });

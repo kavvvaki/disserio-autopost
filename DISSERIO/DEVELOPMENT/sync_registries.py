@@ -4,14 +4,15 @@ TOOLS_REGISTRY.csv и SERVICES_REGISTRY.csv не правятся вручную
   python3 DISSERIO/DEVELOPMENT/sync_registries.py          — переписать status в реестрах
   python3 DISSERIO/DEVELOPMENT/sync_registries.py --check  — только проверить (CI), код 1 при расхождении
 
-Статусы: NOT STARTED | PARTIAL | WORKING (работает, но без e2e-теста) | READY (только с тестом в колонке «тест») | BLOCKED.
+Статусы: NOT STARTED | PARTIAL | WORKING (работает, но без e2e-теста) | READY (только с тестом в колонке «тест») | BLOCKED | EXTERNAL.
+Строки: 60 услуг (SVC), 107 инструментов (T), 29 логических единиц (U01–U29; единица ≠ адрес: ядро — одна единица на 4 адресах).
 Для всего, что не NOT STARTED, в «проверено где» должен быть адрес host/путь/, и если ecosystem/dist собран — такая страница должна существовать."""
 import csv, os, re, sys
 
 DEV = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(DEV))
 DIST = os.path.join(REPO, "ecosystem", "dist")
-MAP = {"НЕ НАЧАТО": "NOT STARTED", "ЧАСТИЧНО": "PARTIAL", "РАБОТАЕТ": "WORKING", "ГОТОВО": "READY", "БЛОК": "BLOCKED"}
+MAP = {"НЕ НАЧАТО": "NOT STARTED", "ЧАСТИЧНО": "PARTIAL", "РАБОТАЕТ": "WORKING", "ГОТОВО": "READY", "БЛОК": "BLOCKED", "ВНЕШНИЙ": "EXTERNAL"}
 
 
 def status_of(row):
@@ -37,9 +38,12 @@ def main(check):
         try: s = status_of(row)
         except ValueError as e: errs.append(str(e)); continue
         st[row["id"]] = s
-        where = re.sub(r"^https?://", "", re.split(r"[;\s]", row.get("проверено где", "").strip() + " ", maxsplit=1)[0])
+        where = re.sub(r"^https?://", "", re.split(r"[;,\s]", row.get("проверено где", "").strip() + " ", maxsplit=1)[0])
         if s == "READY" and not row.get("тест", "").strip():
             errs.append(f"{row['id']}: READY без ссылки на тест (колонка «тест»)")
+        if row["тип"] == "единица":
+            if s not in ("NOT STARTED", "EXTERNAL") and not where: errs.append(f"{row['id']}: статус {s} без адреса")
+            continue
         if s != "NOT STARTED":
             if not re.match(r"^[a-z0-9-]+\.disserio\.com/", where):
                 errs.append(f"{row['id']}: статус {s}, но нет адреса в «проверено где»")

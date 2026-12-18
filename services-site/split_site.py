@@ -2,9 +2,9 @@
 """Делит собранный сайт: большие разделы уходят в r2site/ (для R2), остальное остаётся в site/ (Workers assets).
 Запуск после gen.py: python3 split_site.py
 Лимит Workers: 20 000 файлов в assets. R2 лимита на число файлов не имеет."""
-import os, shutil, sys
+import json, os, shutil, sys
 SITE, OUT = "site", "r2site"
-OFFLOAD = {"en", "kk", "goroda", "raboty", "vuzy", "temy", "baza-tem", "predmety", "kak-napisat", "blog"}
+OFFLOAD = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "r2_prefixes.json"))))  # единый список разделов R2
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)

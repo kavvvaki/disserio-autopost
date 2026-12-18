@@ -16,7 +16,7 @@ export function plan(old, fresh) {
 export function deletable(stale, { redirects = {}, retired = [] } = {}) {
   const ret = new Set(retired), ok = [], keep = [];
   for (const k of stale) {
-    const url = "/" + k.replace(/index\.html$/, "");
+    const url = urlOf(k);
     (redirects[url] || ret.has(url) || ret.has(k) ? ok : keep).push(k);
   }
   return { ok, keep };
@@ -27,4 +27,28 @@ export function nextManifest(old, fresh, removed) {
   const out = { ...fresh }, gone = new Set(removed);
   for (const [k, h] of Object.entries(old)) if (!(k in fresh) && !gone.has(k) && !PROTECT.has(k)) out[k] = h;
   return out;
+}
+
+/** Адрес страницы для ключа R2: en/x/index.html → /en/x/ ; прочие файлы — /путь. */
+export const urlOf = (key) => "/" + key.replace(/index\.html$/, "");
+
+/** Проверка правил r2_retire.json до заливки. keys — ключи новой сборки R2, assetPaths — адреса из site/ (assets).
+ *  Ошибки: источник не в разделах R2, источник всё ещё собирается, цель не существует, цепочки/петли, конфликт redirect+retired. */
+export function validateRules(rules, keys, assetPaths, prefixes) {
+  const errs = [], built = new Set(keys.map(urlOf)), assets = new Set(assetPaths);
+  const red = rules.redirects || {}, ret = new Set(rules.retired || []);
+  const inR2 = (u) => prefixes.includes(u.split("/")[1]);
+  for (const [from, to] of Object.entries(red)) {
+    if (!from.startsWith("/") || !from.endsWith("/")) errs.push(`${from}: адрес должен начинаться и заканчиваться на /`);
+    if (!inR2(from)) errs.push(`${from}: не раздел R2 — редиректы assets задаются в site/_redirects`);
+    if (built.has(from)) errs.push(`${from}: страница всё ещё собирается, редирект её скроет`);
+    if (!(built.has(to) || assets.has(to) || /^https:\/\//.test(to))) errs.push(`${from} → ${to}: цели нет в сборке`);
+    if (red[to]) errs.push(`${from} → ${to}: цепочка редиректов`);
+    if (ret.has(from)) errs.push(`${from}: одновременно redirect и retired`);
+  }
+  for (const u of ret) {
+    if (!inR2(u)) errs.push(`${u}: retired вне разделов R2`);
+    if (built.has(u)) errs.push(`${u}: retired, но страница всё ещё собирается`);
+  }
+  return errs;
 }

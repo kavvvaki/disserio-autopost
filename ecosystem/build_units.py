@@ -12,6 +12,37 @@ INDEX_STATES = ("draft", "review", "indexable", "noindex", "redirect", "retired"
 if os.getenv("LAUNCH"):
     raise SystemExit("LAUNCH больше не поддерживается: индексация включается по одному сайту через index_status в ecosystem/units.json")
 
+SEC_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Content-Security-Policy": "frame-ancestors 'none'",
+}
+HOST_POLICY = {"room.disserio.com": {"Permissions-Policy": "camera=(self), microphone=(self), geolocation=(), display-capture=()"}}
+
+
+def headers_file(host):
+    """Файл _headers сайта: те же заголовки, что ставит общий Worker (ecosystem/worker/index.js)."""
+    h = {**SEC_HEADERS, **HOST_POLICY.get(host, {})}
+    return "/*\n" + "".join(f"  {k}: {v}\n" for k, v in h.items())
+
+
+def custom_home(uid, u, indexable, title, lead):
+    """Собственная главная сайта (ecosystem/sites/<uid>/home.html) — отдельный дизайн вместо общего шаблона.
+    Подстановки: __ROBOTS__, __LD__ (JSON-LD), __TOOLS__ (ссылки на инструменты этого сайта)."""
+    f = os.path.join(ROOT, "sites", uid, "home.html")
+    if not os.path.exists(f): return None
+    s = open(f, encoding="utf-8").read()
+    tools = "".join(f'<a href="/{p["slug"]}/"><b>{E(p["title"])}</b><span>{E(p["lead"])}</span></a>' for p in PAGES if p["unit"] == uid)
+    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": title, "url": f"https://{u['host']}/",
+          "description": lead, "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "inLanguage": "ru",
+          "isAccessibleForFree": True, "provider": {"@type": "Organization", "name": "DISSERIO", "url": "https://disserio.com/"}}
+    return (s.replace("__ROBOTS__", "index,follow" if indexable else "noindex,nofollow")
+             .replace("__LD__", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+             .replace("__TOOLS__", tools))
+
+
 def unit_indexable(u):
     st = u.get("index_status", "noindex")
     if st not in INDEX_STATES: raise SystemExit(f"{u['host']}: неизвестный index_status {st!r}")
@@ -217,9 +248,15 @@ def main():
         else: title = th["title"]; lead = f"Онлайн-инструменты группы «{th['title']}»."; items = ITEMS.get(uid, []); kind = "tool"
         if uid == "portal": items = []; kind = "portal"
         d = os.path.join(OUT, u["host"]); os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(uid, th, title, lead, items, kind, u["host"], indexable=page_indexable(u, u.get("home"))))
+        home = custom_home(uid, u, page_indexable(u, u.get("home")), title, lead)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(home or page(uid, th, title, lead, items, kind, u["host"], indexable=page_indexable(u, u.get("home"))))
+        if home and os.path.isdir(os.path.join(ROOT, "sites", uid, "assets")):
+            shutil.copytree(os.path.join(ROOT, "sites", uid, "assets"), os.path.join(d, "assets"))
         idx = {"/": page_indexable(u, u.get("home"))}
         src = os.path.join(BRAND, "units", f"{uid}.svg"); shutil.copy(src if os.path.exists(src) else os.path.join(BRAND, "mark.svg"), os.path.join(d, "favicon.svg"))
+        # для отдельного Worker «только статика» на каждый сайт (D-P0-7): заголовки и страница 404 — файлами
+        open(os.path.join(d, "_headers"), "w", encoding="utf-8").write(headers_file(u["host"]))
+        open(os.path.join(d, "404.html"), "w", encoding="utf-8").write(page(uid, th, "Страница не найдена", "Такой страницы нет. Вернитесь на главную сайта.", [], "tool", u["host"], custom=f'<p><a class="btn" href="/">На главную</a></p>', path="404.html"))
         if uid == "study":
             os.makedirs(os.path.join(d, "citation"))
             open(os.path.join(d, "citation", "index.html"), "w", encoding="utf-8").write(page(uid, th, "Генератор списка литературы", "ГОСТ Р 7.0.100-2018 и APA 7: книга, статья, сайт. Работает в браузере.", [], "tool", u["host"], custom=citation_body(), path="citation/", indexable=page_indexable(u, u.get("pages", {}).get("citation"))))
