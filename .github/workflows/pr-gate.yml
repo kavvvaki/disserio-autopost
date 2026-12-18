@@ -64,6 +64,15 @@ jobs:
         run: python ecosystem/build_units.py && python ecosystem/check_units.py
       - name: Тесты маршрутизации и заголовков на собранных сайтах (_headers = политика Worker)
         run: node --test "tests/*.test.mjs"
+      - name: E2E в браузере — images.disserio.com (проверка и подготовка фото, ZIP, мобильная вёрстка)
+        run: |
+          pip install -q playwright==1.66.1 pillow==13.0.0
+          python -m playwright install --with-deps chromium >/dev/null
+          python tests/e2e/images_studio.py
+      - name: Скриншоты E2E
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: e2e-screenshots, path: tests/e2e/out/, if-no-files-found: ignore }
       - name: Тест генератора списка литературы
         run: node ecosystem/tools/citation_test.js
       - name: Конфигурации Worker (общий и 26 отдельных, dry-run)
