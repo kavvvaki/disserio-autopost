@@ -73,7 +73,7 @@ T11,инструмент,Uniqueness Checker (проверка уникально
 T12,инструмент,Presentation Generator (текст → слайды),write,S11,НЕ НАЧАТО,,
 T13,инструмент,"Text Utilities Hub: счётчик, регистр, сравнение, транслит",write,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",write.disserio.com/text-utils/,2026-12-19
 T14,инструмент,Background Remover: удаление фона,images,S5,НЕ НАЧАТО,,
-T15,инструмент,Image Upscaler и улучшение резкости,images,S5,НЕ НАЧАТО,,
+T15,инструмент,Image Upscaler и улучшение резкости,images,S5,ЧАСТИЧНО,https://images.disserio.com/upscale/,обычное масштабирование и резкость без ИИ
 T16,инструмент,Photo Restoration and Colorize,images,S11,НЕ НАЧАТО,,
 T17,инструмент,Object Remover / Inpainting,images,S11,НЕ НАЧАТО,,
 T18,инструмент,"Image Compressor and Converter (JPG, PNG, WebP, AVIF, HEIC)",images,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",images.disserio.com/compress/,2026-12-19

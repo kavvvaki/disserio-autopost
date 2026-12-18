@@ -1,0 +1,18 @@
+<!--{"unit":"images","slug":"upscale","match":"Image Upscaler","title":"Увеличение картинки и резкость","lead":"Увеличьте изображение в 2 или 3 раза и добавьте резкости. Это обычное сглаженное масштабирование без ИИ: детали, которых не было на снимке, оно не дорисует. Всё работает в браузере."}-->
+<section><h2>Файл</h2>
+<label>Картинка<input id="f" type="file" accept="image/*"></label>
+<label>Увеличить<select id="k"><option value="2">в 2 раза</option><option value="3">в 3 раза</option><option value="1">без изменения размера</option></select></label>
+<label>Резкость: <span id="sv">40</span>%<input id="s" type="range" min="0" max="100" value="40"></label>
+<div class="row"><button id="go" type="button">Обработать</button></div></section>
+<section><h2>Результат</h2><div class="out" id="o" aria-live="polite">Выберите файл.</div><canvas id="c" style="max-width:100%;display:none"></canvas></section>
+<script>(function(){const $=i=>document.getElementById(i);$("s").addEventListener("input",()=>{$("sv").textContent=$("s").value});
+function sharpen(cv,a){const x=cv.getContext("2d"),w=cv.width,h=cv.height,im=x.getImageData(0,0,w,h),s=im.data,o=new Uint8ClampedArray(s);
+for(let y=1;y<h-1;y++)for(let i=1;i<w-1;i++){const p=(y*w+i)*4;for(let c=0;c<3;c++){const v=5*s[p+c]-s[p-4+c]-s[p+4+c]-s[p-w*4+c]-s[p+w*4+c];o[p+c]=s[p+c]+(v-s[p+c])*a}}
+x.putImageData(new ImageData(o,w,h),0,0)}
+$("go").addEventListener("click",()=>{const f=$("f").files[0];if(!f){$("o").textContent="Сначала выберите файл.";return}
+const k=+$("k").value,u=URL.createObjectURL(f),im=new Image();
+im.onerror=()=>{URL.revokeObjectURL(u);$("o").textContent="Не удалось открыть файл."};
+im.onload=()=>{const W=im.naturalWidth*k,H=im.naturalHeight*k;if(W*H>40e6){URL.revokeObjectURL(u);$("o").textContent="Результат получится слишком большим (больше 40 млн пикселей). Выберите меньший масштаб.";return}
+const c=$("c");c.width=W;c.height=H;const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(im,0,0,W,H);URL.revokeObjectURL(u);
+const a=+$("s").value/100;if(a>0)sharpen(c,a);c.style.display="block";
+c.toBlob(b=>{const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download=f.name.replace(/\.[^.]+$/,"")+"-x"+k+".png";l.textContent="Скачать PNG "+W+"×"+H+" ("+Math.round(b.size/1024)+" КБ)";$("o").textContent="";$("o").appendChild(l)},"image/png")};im.src=u})})();</script>
