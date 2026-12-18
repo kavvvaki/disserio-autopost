@@ -107,7 +107,7 @@ T45,инструмент,"E-book Converter (FB2, EPUB, MOBI, PDF)",convert,S11+,
 T46,инструмент,Excel and Google Sheets AI Assistant,convert,S5,НЕ НАЧАТО,,
 T47,инструмент,Table Extractor (PDF/изображение → Excel/CSV/JSON),convert,S11,НЕ НАЧАТО,,
 T48,инструмент,E-Sign: онлайн-подпись PDF (простая),convert,S11+,НЕ НАЧАТО,,
-T49,инструмент,Invoice and Quote Generator,convert,S11+,НЕ НАЧАТО,,
+T49,инструмент,Invoice and Quote Generator,convert,S11+,"ЧАСТИЧНО: расчёт позиций, скидки, НДС и печатная форма (PDF через печать браузера). Не заменяет первичные документы, нет хранения, нет шаблонов по странам. Проверено: итог 70 560,50 совпал с ручным расчётом",shop.disserio.com/invoice/,2026-12-19
 T50,инструмент,Barcode and Label Generator,convert,S11,"ЧАСТИЧНО: штрихкоды Code128, EAN-13, EAN-8, Code39, ITF в PNG (JsBarcode, MIT). Нет листов этикеток и каталога. Проверено: валидный и неверный EAN, размер PNG",convert.disserio.com/barcode/,2026-12-19
 T51,инструмент,Social Scheduler Lite,post,S11,НЕ НАЧАТО,,
 T52,инструмент,Link-in-bio Builder,post,S5,"ЧАСТИЧНО: генератор HTML-файла со ссылками (без хостинга, без статистики кликов). Проверено: экранирование, отсев javascript:",post.disserio.com/link-in-bio/,2026-12-19
