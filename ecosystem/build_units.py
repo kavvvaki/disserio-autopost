@@ -75,6 +75,25 @@ def load_pages():
         m = re.match(r"<!--(\{.*?\})-->\n?", raw, re.S); meta = json.loads(m.group(1)); meta["body"] = raw[m.end():]; out.append(meta)
     return out
 PAGES = load_pages()
+def load_services():
+    out = {}; d = os.path.join(ROOT, "services")
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if fn.endswith(".json"): out[fn[:-5]] = json.load(open(os.path.join(d, fn), encoding="utf-8"))
+    return out
+SVC = load_services()
+def svc_slug(uid, name):
+    for x in SVC.get(uid, []):
+        if x["service"] == name: return x["slug"]
+    return None
+def svc_body(x):
+    ul = lambda a: "<ul>" + "".join(f"<li>{E(i)}</li>" for i in a) + "</ul>"
+    ol = lambda a: "<ol>" + "".join(f"<li>{E(i)}</li>" for i in a) + "</ol>"
+    faq = "".join(f"<h3>{E(f['q'])}</h3><p>{E(f['a'])}</p>" for f in x["faq"])
+    return (f"<style>main section h3{{font:700 1.1rem var(--head);margin:1.4rem 0 .3rem}}main section ul,main section ol{{padding-left:1.3rem}}</style><section>"
+            f"<h2>Кому подходит</h2>{ul(x['for'])}<h2>Что нужно от вас</h2>{ul(x['need'])}<h2>Что вы получите</h2>{ul(x['result'])}"
+            f"<h2>Как проходит работа</h2>{ol(x['steps'])}<h2>Ограничения и честные условия</h2>{ul(x['limits'])}<h2>Частые вопросы</h2>{faq}"
+            f"<div class=\"note\">Цена и сроки называются после разбора задачи: заранее мы их не обещаем. Данные и доступы передаются по договорённости, пароли в переписку не отправляйте.</div>"
+            f"<p><a class=\"btn\" href=\"https://disserio.com/kontakty/\">Оставить заявку</a></p></section>")
 class _Live(dict):  # (unit, имя инструмента из реестра) -> slug
     pass
 def live_slug(uid, name):
@@ -114,6 +133,7 @@ def page(uid, th, title, lead, items, kind, host, custom=None, path=""):
     for it in items:
         if it[0] == "tool" and live_slug(uid, it[1]): lis += f'<li><a href="/{live_slug(uid, it[1])}/">{E(it[1])}</a><small>инструмент · работает в браузере</small></li>'
         elif it[0] == "tool": lis += f'<li>{E(it[1])}<small>инструмент · этап {E(it[2])} · в разработке</small></li>'
+        elif svc_slug(uid, it[1]): lis += f'<li><a href="/{svc_slug(uid, it[1])}/">{E(it[1])}</a><small>услуга · подробнее</small></li>'
         else: lis += f'<li>{E(it[1])}<small>услуга · по заявке</small></li>'
     bars = "".join(f'<a href="https://{E(u["host"])}/">{E(PUBLIC.get(u["id"], u["name"]))}</a>' for u in UNITS if u["state"] in ("live", "external") and u["host"] != host)
     robots = "index,follow" if LAUNCH else "noindex,nofollow"
@@ -178,6 +198,9 @@ def main():
             os.makedirs(os.path.join(d, p["slug"]))
             open(os.path.join(d, p["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, p["title"], p["lead"], [], "tool", u["host"], custom=f"<style>{CSS_TOOL}</style>" + p["body"], path=p["slug"] + "/"))
             for a in p.get("assets", []): shutil.copy(os.path.join(ROOT, "tools", "vendor", a), os.path.join(d, p["slug"], a))
+        for x in SVC.get(uid, []):
+            os.makedirs(os.path.join(d, x["slug"]))
+            open(os.path.join(d, x["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, x["service"], x["lead"], [], "tool", u["host"], custom=svc_body(x), path=x["slug"] + "/"))
         open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n"); n += 1; rep.append((u["host"], len(items)))
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]
 
