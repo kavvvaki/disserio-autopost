@@ -1,0 +1,32 @@
+{
+ "tile": "#0B1B33",
+ "accent_portal": "#FFB020",
+ "units": {
+  "portal": "#FFB020",
+  "science": "#2EC4A0",
+  "engineering": "#FF7A2F",
+  "software": "#7C93FF",
+  "automation": "#12D6A0",
+  "social": "#FF5C9A",
+  "business": "#FFC233",
+  "3d": "#9C7BFF",
+  "technical": "#3FA9FF",
+  "write": "#FFB020",
+  "images": "#22D3EE",
+  "video": "#FF5C5C",
+  "convert": "#4DA8FF",
+  "cad": "#74C0FC",
+  "seo": "#A3E635",
+  "post": "#FF7AB0",
+  "shop": "#FF9F40",
+  "dev": "#69E08A",
+  "plant": "#FFC107",
+  "study": "#A98BFF",
+  "bots": "#38E8B8",
+  "store": "#FF7B7B",
+  "studio": "#FF8DBB",
+  "room": "#B9A0FF",
+  "passport": "#5EEAC0",
+  "visibility": "#5AB8FF"
+ }
+}
