@@ -1489,6 +1489,34 @@
    "palette": "red",
    "service": "nauchnaya-statya",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-18T14:22+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Светлый путь к защите",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "dissertatsiya",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-18T14:24+00:00",
+   "task": "threads",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Ескертулерді жылдам түзетіңіз",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "blue",
+   "service": "dorabotka",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1645,7 +1673,9 @@
   "защитите проект с блеском",
   "сделайте исследование понастоящему безупречным",
   "программируй уверенно с компасом",
-  "ваш научный полет за неделю"
+  "ваш научный полет за неделю",
+  "светлый путь к защите",
+  "ескертулерді жылдам түзетіңіз"
  ],
  "cf_budget": {
   "day": "2026-12-18",
@@ -2346,6 +2376,28 @@
    "palette": "red",
    "idea": "Научная статья летит к Scopus за неделю, как кристальная птица",
    "headline": "Ваш научный полет за неделю"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-18",
+   "lang": "ru",
+   "service": "dissertatsiya",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Диссертационный световой маяк, который ведёт через зимнюю стужу к уверенной защите",
+   "headline": "Светлый путь к защите"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-18",
+   "lang": "kk",
+   "service": "dorabotka",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "blue",
+   "idea": "Әдіс «кристалдық шестернялы механизм» ескертулерді жылдам түзетуге көмектеседі, сағат дәл қозғалғандай.",
+   "headline": "Ескертулерді жылдам түзетіңіз"
   }
  ],
  "music": [
