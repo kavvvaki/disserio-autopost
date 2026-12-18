@@ -1,0 +1,26 @@
+name: deploy-units
+# Публикация Worker disserio-units: сайты-единицы экосистемы (по заголовку Host). Основной Worker disserio не затрагивает.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ecosystem/**", "DISSERIO/BRAND/units/**", "DISSERIO/DEVELOPMENT/*.csv", "DISSERIO/DEVELOPMENT/MASTER_PLAN.md"]
+concurrency: deploy-units
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Сборка и проверка
+        run: python ecosystem/build_units.py && python ecosystem/check_units.py
+      - name: Публикация Worker
+        working-directory: ecosystem
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy

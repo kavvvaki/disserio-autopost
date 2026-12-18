@@ -9,7 +9,9 @@ const SEC = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const host = url.hostname.replace(/^www\./, "");
+    // Основной сайт обслуживает прежний Worker: через сервисную привязку ничего не меняется, даже если маршрут совпадёт.
+    if (url.hostname === "disserio.com" || url.hostname === "www.disserio.com") return env.MAIN.fetch(request);
+    const host = url.hostname;
     if (!/^[a-z0-9-]+\.disserio\.com$/.test(host)) return new Response("Not found", { status: 404 });
     let path = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
     const r = await env.ASSETS.fetch(new Request(`${url.origin}/${host}${path}`, request));
