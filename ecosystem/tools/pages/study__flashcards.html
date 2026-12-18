@@ -1,0 +1,12 @@
+<!--{"unit":"study","slug":"flashcards","match":"Flashcards and Quiz","title":"Карточки для заучивания","lead":"Вставьте пары «вопрос; ответ» и повторяйте карточки по кругу. Работает в браузере, данные остаются на устройстве. Автоматическое создание карточек из текста пока не готово."}-->
+<section><h2>Карточки</h2><label>По одной паре на строке: вопрос ; ответ<textarea id="t" rows="7" style="width:100%" placeholder="Столица Казахстана ; Астана&#10;2 + 2 ; 4"></textarea></label>
+<div class="row"><button id="s" type="button">Начать</button><button id="sh" type="button">Показать ответ</button><button id="k" type="button">Знаю</button><button id="n" type="button">Ещё раз</button></div>
+<div class="out" id="q" aria-live="polite" style="font-size:1.4em;min-height:3em">Введите пары и нажмите «Начать».</div><div class="out" id="o"></div></section>
+<script>(function(){const $=i=>document.getElementById(i);let d=[],i=0,sh=false,known=0,total=0;
+function parse(){return $("t").value.split("\n").map(l=>{const p=l.split(";");return p.length>1&&p[0].trim()&&p.slice(1).join(";").trim()?[p[0].trim(),p.slice(1).join(";").trim()]:null}).filter(Boolean)}
+function render(){if(!d.length){$("q").textContent=total?"Все карточки пройдены: знаю "+known+" из "+total+".":"Нужна хотя бы одна пара «вопрос ; ответ».";$("o").textContent="";return}
+const c=d[i%d.length];$("q").textContent=sh?c[1]:c[0];$("o").textContent="Осталось: "+d.length+" из "+total+(sh?" (ответ)":" (вопрос)")}
+$("s").addEventListener("click",()=>{d=parse();for(let j=d.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[d[j],d[k]]=[d[k],d[j]]}total=d.length;known=0;i=0;sh=false;render()});
+$("sh").addEventListener("click",()=>{if(d.length){sh=!sh;render()}});
+$("k").addEventListener("click",()=>{if(!d.length)return;d.splice(i%d.length,1);known++;sh=false;if(i>=d.length)i=0;render()});
+$("n").addEventListener("click",()=>{if(!d.length)return;i=(i+1)%d.length;sh=false;render()})})();</script>

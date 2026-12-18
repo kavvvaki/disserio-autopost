@@ -119,7 +119,7 @@ T57,инструмент,Brand Monitoring and Social Listening,post,S11+,НЕ Н
 T58,инструмент,"UTM Builder, Short Links and Click Analytics",post,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок) ЧАСТИЧНО",post.disserio.com/utm/ (только UTM; короткие ссылки и клики позже),2026-12-19
 T59,инструмент,Ad Library Explorer (публичные библиотеки рекламы),post,S11+,НЕ НАЧАТО,,
 T60,инструмент,Google Maps Reviews Reply Assistant,post,S11+,НЕ НАЧАТО,,
-T61,инструмент,Newsletter and Content Calendar Planner,post,S11+,НЕ НАЧАТО,,
+T61,инструмент,Newsletter and Content Calendar Planner,post,S11+,"ЧАСТИЧНО: план публикаций, экспорт CSV и .ics, защита CSV от формул. Нет рассылок и автопубликации. Проверено: неверная дата отсеивается, .ics корректен",post.disserio.com/calendar/,2026-12-19
 T62,инструмент,AI Search Visibility Tracker,seo,S5,НЕ НАЧАТО,,
 T63,инструмент,Keyword Research (многоязычный),seo,S11,НЕ НАЧАТО,,
 T64,инструмент,"Rank Tracker (Google, Yandex, Bing)",seo,S11+,НЕ НАЧАТО,,
@@ -157,7 +157,7 @@ T95,инструмент,"Online Statistics (t-тест, ANOVA, регресси
 T96,инструмент,"Journal Finder (Scopus, WoS, ВАК, РИНЦ, ККСОН)",study,S11,НЕ НАЧАТО,,
 T97,инструмент,"Thesis Formatting Checker (ГОСТ 7.32, 7.0.11, требования вузов)",study,S5,"ЧАСТИЧНО: проверка .docx (поля, шрифт, размер, интервал, отступ, выравнивание) по настраиваемым требованиям; без структуры работы, нумерации, оглавления, литературы. Проверено на двух эталонных docx",study.disserio.com/thesis-check/,2026-12-19
 T98,инструмент,Abstract and Annotation Translator RU/EN/KK,study,S11,НЕ НАЧАТО,,
-T99,инструмент,Flashcards and Quiz Maker,study,S11+,НЕ НАЧАТО,,
+T99,инструмент,Flashcards and Quiz Maker,study,S11+,"ЧАСТИЧНО: ручные карточки «вопрос ; ответ», повтор по кругу. Нет автосоздания из текста, нет викторины с вариантами. Проверено в браузере",study.disserio.com/flashcards/,2026-12-19
 T100,инструмент,Math and Formula Solver с пошаговым решением,study,S11+,НЕ НАЧАТО,,
 T101,инструмент,LaTeX / Formula Editor and OCR,study,S11+,НЕ НАЧАТО,,
 T102,инструмент,Telegram Bot and Mini App Builder,bots,S11,НЕ НАЧАТО,,

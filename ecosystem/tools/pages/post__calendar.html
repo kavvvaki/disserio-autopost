@@ -1,0 +1,15 @@
+<!--{"unit":"post","slug":"calendar","match":"Newsletter and Content Calendar","title":"Контент-календарь","lead":"Составьте список публикаций с датами и скачайте его как CSV или файл календаря. Работает в браузере. Автопубликации здесь нет: это только план."}-->
+<section><h2>План</h2><p><small>По одной публикации на строке: дата ГГГГ-ММ-ДД | площадка | тема</small></p><textarea id="t" rows="8" style="width:100%" placeholder="2026-12-25 | Telegram | Итоги года&#10;2026-12-27 | YouTube | Обзор инструмента"></textarea>
+<div class="out" id="o" aria-live="polite">Введите план.</div><div class="row"><button id="c" type="button">Скачать CSV</button><button id="i" type="button">Скачать календарь (.ics)</button></div>
+<p><small>Календарь содержит события на весь день. Данные остаются на устройстве.</small></p></section>
+<script>(function(){const $=i=>document.getElementById(i);let rows=[];
+function parse(){const ok=[],bad=[];$("t").value.split("\n").forEach((l,n)=>{l=l.trim();if(!l)return;const p=l.split("|").map(x=>x.trim());const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p[0]||"");let good=false;if(m){const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));good=d.getUTCFullYear()==+m[1]&&d.getUTCMonth()==+m[2]-1&&d.getUTCDate()==+m[3]}
+if(good&&p[2])ok.push([p[0],p[1]||"",p.slice(2).join(" | ")]);else bad.push(n+1)});rows=ok.sort((a,b)=>a[0]<b[0]?-1:1);$("o").textContent=ok.length?("Публикаций: "+ok.length+(bad.length?"; ошибка в строках: "+bad.join(", "):"")):("Нет верных строк"+(bad.length?" (ошибка в строках: "+bad.join(", ")+")":"")+".")}
+$("t").addEventListener("input",parse);
+function dl(txt,name,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+const q=s=>/^[=+\-@\t\r]/.test(s)?"'"+s:s,cs=s=>'"'+q(s).replace(/"/g,'""')+'"';
+$("c").addEventListener("click",()=>{parse();if(!rows.length)return;dl("\ufeffдата,площадка,тема\r\n"+rows.map(r=>r.map(cs).join(",")).join("\r\n"),"calendar.csv","text/csv")});
+const esc=s=>s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+$("i").addEventListener("click",()=>{parse();if(!rows.length)return;const nx=d=>{const x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()+1);return x.toISOString().slice(0,10).replace(/-/g,"")};
+const ev=rows.map((r,k)=>"BEGIN:VEVENT\r\nUID:cal"+k+"-"+r[0]+"@disserio.com\r\nDTSTAMP:20260101T000000Z\r\nDTSTART;VALUE=DATE:"+r[0].replace(/-/g,"")+"\r\nDTEND;VALUE=DATE:"+nx(r[0])+"\r\nSUMMARY:"+esc((r[1]?r[1]+": ":"")+r[2])+"\r\nEND:VEVENT").join("\r\n");
+dl("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//disserio//calendar//RU\r\n"+ev+"\r\nEND:VCALENDAR\r\n","calendar.ics","text/calendar")})})();</script>
