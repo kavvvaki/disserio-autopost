@@ -1,0 +1,18 @@
+<!--{"unit":"dev","slug":"toolkit","match":"JSON, XML, YAML","title":"Инструменты разработчика","lead":"JSON, Base64, URL, хеши, регулярные выражения и время Unix. Работает в браузере, данные никуда не отправляются. XML, YAML, SQL и cron пока не готовы."}-->
+<section><h2>Выберите действие</h2><div class="f"><label>Действие<select id="m"><option value="jf">JSON: форматировать и проверить</option><option value="jm">JSON: сжать</option><option value="be">Base64: кодировать</option><option value="bd">Base64: декодировать</option><option value="ue">URL: кодировать</option><option value="ud">URL: декодировать</option><option value="h1">Хеш SHA-1</option><option value="h2">Хеш SHA-256</option><option value="h5">Хеш SHA-512</option><option value="rx">Регулярное выражение</option><option value="ts">Время Unix ↔ дата</option></select></label><label id="pl" style="display:none">Шаблон<input id="pt" placeholder="\d+"></label><label id="fl" style="display:none">Флаги<input id="fg" value="g"></label></div>
+<label>Вход<textarea id="i" rows="7" style="width:100%"></textarea></label><label>Результат<textarea id="r" rows="7" style="width:100%" readonly></textarea></label><div class="out" id="o" aria-live="polite"></div><div class="row"><button id="c" type="button">Копировать</button></div>
+<p><small>Не вставляйте сюда пароли и ключи от рабочих систем. Для регулярных выражений проверяются только первые 1000 совпадений, сложные шаблоны на больших текстах могут подвесить вкладку.</small></p></section>
+<script>(function(){const $=i=>document.getElementById(i);
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function run(){const m=$("m").value,s=$("i").value;$("pl").style.display=$("fl").style.display=m==="rx"?"":"none";let out="",msg="";
+try{if(m==="jf"||m==="jm"){if(!s.trim()){$("r").value="";$("o").textContent="";return}const j=JSON.parse(s);out=JSON.stringify(j,null,m==="jf"?2:0);msg="JSON корректен"}
+else if(m==="be"){out=btoa(String.fromCharCode(...new TextEncoder().encode(s)))}
+else if(m==="bd"){const bin=atob(s.trim().replace(/\s/g,""));out=new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+else if(m==="ue"){out=encodeURIComponent(s)}else if(m==="ud"){out=decodeURIComponent(s)}
+else if(m[0]==="h"){const a={h1:"SHA-1",h2:"SHA-256",h5:"SHA-512"}[m];out=hex(await crypto.subtle.digest(a,new TextEncoder().encode(s)));msg=a}
+else if(m==="rx"){const p=$("pt").value;if(!p){$("r").value="";$("o").textContent="Введите шаблон.";return}let f=$("fg").value.replace(/[^dgimsuy]/g,"");if(!f.includes("g"))f+="g";const re=new RegExp(p,f),res=[];let x;while((x=re.exec(s))&&res.length<1000){res.push(x.index+": "+JSON.stringify(x[0])+(x.length>1?" группы "+JSON.stringify(x.slice(1)):""));if(x[0]==="")re.lastIndex++}out=res.join("\n");msg="Совпадений: "+res.length}
+else if(m==="ts"){const t=s.trim();if(/^-?\d+$/.test(t)){const n=+t,ms=Math.abs(n)<1e11?n*1000:n,d=new Date(ms);if(isNaN(d))throw new Error("Некорректное число");out=d.toISOString();msg="Число принято как "+(Math.abs(n)<1e11?"секунды":"миллисекунды")}else{const d=new Date(t);if(!t||isNaN(d))throw new Error("Нужно число или дата, например 2026-12-19T10:00:00Z");out=String(Math.floor(d.getTime()/1000));msg="Секунды Unix"}}
+}catch(e){$("r").value="";$("o").textContent="Ошибка: "+e.message;return}
+$("r").value=out;$("o").textContent=msg}
+["m","i","pt","fg"].forEach(i=>$(i).addEventListener("input",run));
+$("c").addEventListener("click",()=>{navigator.clipboard&&navigator.clipboard.writeText($("r").value)})})();</script>

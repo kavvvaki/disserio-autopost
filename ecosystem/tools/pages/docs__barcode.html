@@ -1,0 +1,11 @@
+<!--{"unit":"convert","slug":"barcode","match":"Barcode and Label","title":"Генератор штрихкодов","lead":"Code 128, EAN-13, EAN-8, Code 39 и ITF. Результат скачивается как PNG. Работает в браузере. Печать этикеток листом и каталог товаров пока не готовы.","assets":["JsBarcode.all.min.js"]}-->
+<section><h2>Штрихкод</h2><div class="f"><label>Тип<select id="t"><option value="CODE128">Code 128 (любой текст)</option><option value="EAN13">EAN-13 (12 или 13 цифр)</option><option value="EAN8">EAN-8 (7 или 8 цифр)</option><option value="CODE39">Code 39</option><option value="ITF">ITF (чётное число цифр)</option></select></label><label>Значение<input id="v" value="123456789012"></label><label>Ширина линии<input id="w" type="number" min="1" max="6" value="2"></label><label>Высота<input id="h" type="number" min="30" max="300" value="100"></label></div>
+<canvas id="cv" style="max-width:100%;background:#fff"></canvas><div class="out" id="o" aria-live="polite"></div><div class="row"><button id="d" type="button">Скачать PNG</button></div>
+<p><small>Для товаров в магазинах номер EAN выдаёт GS1 вашей страны, придуманный номер может совпасть с чужим. Инструмент только рисует код. Проверяйте сканером перед печатью тиража.</small></p></section>
+<script src="JsBarcode.all.min.js"></script>
+<script>(function(){const $=i=>document.getElementById(i);let ok=false;
+function go(){const v=$("v").value.trim();ok=false;if(!v){$("o").textContent="Введите значение.";$("cv").width=1;return}
+try{JsBarcode("#cv",v,{format:$("t").value,width:Math.min(6,Math.max(1,+$("w").value||2)),height:Math.min(300,Math.max(30,+$("h").value||100)),displayValue:true,margin:12,background:"#ffffff",lineColor:"#000000",valid:function(r){ok=r}});
+$("o").textContent=ok?"Готово.":"Значение не подходит для выбранного типа."}catch(e){ok=false;$("o").textContent="Значение не подходит для выбранного типа."}}
+["t","v","w","h"].forEach(i=>$(i).addEventListener("input",go));
+$("d").addEventListener("click",()=>{if(!ok)return;$("cv").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="barcode.png";a.click()})});go()})();</script>

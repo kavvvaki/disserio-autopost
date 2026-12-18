@@ -83,7 +83,7 @@ T21,инструмент,Marketplace Photo Studio (карточки товаро
 T22,инструмент,AI Logo Maker,images,S11+,НЕ НАЧАТО,,
 T23,инструмент,QR-code Generator (статичные и динамические),images,S5,"ЧАСТИЧНО: только статичные QR (декодируется, проверено)",images.disserio.com/qr/,2026-12-19
 T24,инструмент,Image to Text (OCR),images,S5,НЕ НАЧАТО,,
-T25,инструмент,Social Image Resizer and Templates,images,S11,НЕ НАЧАТО,,
+T25,инструмент,Social Image Resizer and Templates,images,S11,"ЧАСТИЧНО: обрезка под 7 типовых размеров, JPEG/PNG/WebP. Нет шаблонов и текста, размеры площадок надо сверять. Проверено: выход 1080x1920",images.disserio.com/social-resize/,2026-12-19
 T26,инструмент,Speech-to-Text / Transcription,video,S5,НЕ НАЧАТО,,
 T27,инструмент,Auto Subtitles: авто-субтитры и перевод,video,S5,НЕ НАЧАТО,,
 T28,инструмент,Video Clipper: длинное видео в шорты,video,S5,НЕ НАЧАТО,,
@@ -108,7 +108,7 @@ T46,инструмент,Excel and Google Sheets AI Assistant,convert,S5,НЕ Н
 T47,инструмент,Table Extractor (PDF/изображение → Excel/CSV/JSON),convert,S11,НЕ НАЧАТО,,
 T48,инструмент,E-Sign: онлайн-подпись PDF (простая),convert,S11+,НЕ НАЧАТО,,
 T49,инструмент,Invoice and Quote Generator,convert,S11+,НЕ НАЧАТО,,
-T50,инструмент,Barcode and Label Generator,convert,S11,НЕ НАЧАТО,,
+T50,инструмент,Barcode and Label Generator,convert,S11,"ЧАСТИЧНО: штрихкоды Code128, EAN-13, EAN-8, Code39, ITF в PNG (JsBarcode, MIT). Нет листов этикеток и каталога. Проверено: валидный и неверный EAN, размер PNG",convert.disserio.com/barcode/,2026-12-19
 T51,инструмент,Social Scheduler Lite,post,S11,НЕ НАЧАТО,,
 T52,инструмент,Link-in-bio Builder,post,S5,"ЧАСТИЧНО: генератор HTML-файла со ссылками (без хостинга, без статистики кликов). Проверено: экранирование, отсев javascript:",post.disserio.com/link-in-bio/,2026-12-19
 T53,инструмент,Public Profile Analytics,post,S11,НЕ НАЧАТО,,
@@ -138,7 +138,7 @@ T76,инструмент,Product Video from Images,shop,S11+,НЕ НАЧАТО,,
 T77,инструмент,Review and Q&A Reply Assistant для маркетплейсов,shop,S11+,НЕ НАЧАТО,,
 T78,инструмент,Screenshot and HTML to PDF API,dev,S11,НЕ НАЧАТО,,
 T79,инструмент,Background Removal / OCR / Convert API,dev,S11,НЕ НАЧАТО,,
-T80,инструмент,"JSON, XML, YAML, SQL, Regex and Cron Tools",dev,S11,НЕ НАЧАТО,,
+T80,инструмент,"JSON, XML, YAML, SQL, Regex and Cron Tools",dev,S11,"ЧАСТИЧНО: JSON, Base64, URL, SHA-1/256/512, regex, время Unix. Нет XML, YAML, SQL, cron. Проверено: SHA-256 совпал с эталоном, ошибки JSON показываются",dev.disserio.com/toolkit/,2026-12-19
 T81,инструмент,Webhook Tester and API Mock,dev,S11+,НЕ НАЧАТО,,
 T82,инструмент,AI Website Builder для малого бизнеса,dev,S11+,НЕ НАЧАТО,,
 T83,инструмент,Status Page and Changelog Hosting,dev,S11+,НЕ НАЧАТО,,
