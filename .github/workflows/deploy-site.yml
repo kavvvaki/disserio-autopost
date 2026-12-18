@@ -1,10 +1,8 @@
 name: deploy-site
+# СТАРЫЙ деплой, только вручную и только пока страниц меньше 20 000.
+# Основной деплой: deploy-site-r2.yml (страницы в R2). Не запускать после перехода на R2.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 1 * * 1"
-  push:
-    paths: ["services-site/**"]
 concurrency: deploy-site
 jobs:
   deploy:

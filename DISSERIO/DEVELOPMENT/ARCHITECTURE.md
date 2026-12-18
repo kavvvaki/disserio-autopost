@@ -8,3 +8,7 @@
 Проблема: Workers assets принимают до 20 000 файлов, сайт занимает 17 584.
 Решение: `split_site.py` выносит большие разделы (en, kk, goroda, raboty, vuzy, temy, baza-tem, predmety, kak-napisat, blog) в R2, `worker/index.js` отдаёт их из бакета `disserio-pages`, остальное из assets. После разделения в assets остаётся около 300 файлов. R2 лимита на число файлов не имеет; бесплатно 10 ГБ (сайт около 0,8 ГБ).
 Проверено локально: страница из R2 отдаётся (200), адрес без слэша редиректится (301), отсутствующая страница даёт 404. В Cloudflare не развёрнуто. Запуск: workflow `deploy-site-r2` вручную, после создания бакета и секретов R2.
+
+
+## Статус R2 (18.12.2026)
+Включено и проверено на живом сайте: 17 287 страниц лежат в бакете R2 `disserio-pages`, в assets осталось 297 файлов. Worker `disserio` отдаёт разделы en, kk, goroda, raboty, vuzy, temy, baza-tem, predmety, kak-napisat, blog из R2. Основной деплой: `deploy-site-r2.yml`. Старый `deploy-site.yml` только вручную: он снял бы Worker и вернул лимит.

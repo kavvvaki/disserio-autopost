@@ -1,9 +1,14 @@
 name: deploy-site-r2
-# Ручной запуск. Обходит лимит Workers в 20 000 файлов: большие разделы хранятся в R2.
+# Основной деплой сайта (push, расписание, вручную). Обходит лимит Workers в 20 000 файлов: большие разделы хранятся в R2.
 # Нужны секреты: CLOUDFLARE_API_TOKEN (права Workers и R2 Edit), CLOUDFLARE_ACCOUNT_ID.
 # Бакет R2 disserio-pages уже создан.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * 1"
+  push:
+    branches: [main]
+    paths: ["services-site/**", "!services-site/r2site/**"]
 concurrency: deploy-site
 jobs:
   deploy:
@@ -32,5 +37,4 @@ jobs:
         run: npx --yes wrangler@4 deploy --config wrangler-r2.jsonc --name "${{ vars.CF_WORKER || 'disserio' }}"
       - name: Сообщить поисковикам (IndexNow)
         continue-on-error: true
-        working-directory: services-site
         run: sleep 30 && python seo_ping.py
