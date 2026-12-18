@@ -1,0 +1,32 @@
+{
+ "worker": "disserio-units",
+ "custom_domains": [
+  "science.disserio.com",
+  "engineering.disserio.com",
+  "software.disserio.com",
+  "automation.disserio.com",
+  "social.disserio.com",
+  "business.disserio.com",
+  "3d.disserio.com",
+  "technical.disserio.com",
+  "write.disserio.com",
+  "images.disserio.com",
+  "video.disserio.com",
+  "convert.disserio.com",
+  "cad.disserio.com",
+  "seo.disserio.com",
+  "post.disserio.com",
+  "shop.disserio.com",
+  "dev.disserio.com",
+  "plant.disserio.com",
+  "study.disserio.com",
+  "bots.disserio.com",
+  "store.disserio.com",
+  "studio.disserio.com",
+  "room.disserio.com",
+  "passport.disserio.com",
+  "visibility.disserio.com",
+  "grow.disserio.com"
+ ],
+ "note": "Создавать только после подтверждения владельца. Каждый домен = запись DNS + маршрут Worker. Существующие записи disserio.com и www не трогать."
+}

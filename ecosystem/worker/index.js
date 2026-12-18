@@ -1,0 +1,20 @@
+// Один Worker для всех сайтов-единиц: по заголовку Host выбирает папку в статике (dist/<host>/...).
+const SEC = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "strict-transport-security": "max-age=31536000",
+  "content-security-policy": "frame-ancestors 'none'",
+};
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const host = url.hostname.replace(/^www\./, "");
+    if (!/^[a-z0-9-]+\.disserio\.com$/.test(host)) return new Response("Not found", { status: 404 });
+    let path = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
+    const r = await env.ASSETS.fetch(new Request(`${url.origin}/${host}${path}`, request));
+    const h = new Headers(r.headers);
+    for (const [k, v] of Object.entries(SEC)) h.set(k, v);
+    return new Response(r.body, { status: r.status, headers: h });
+  },
+};
