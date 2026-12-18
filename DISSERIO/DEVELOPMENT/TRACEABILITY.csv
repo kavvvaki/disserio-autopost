@@ -97,7 +97,7 @@ T35,инструмент,AI Avatar Video (говорящая голова),video
 T36,инструмент,Video to GIF / Screen Recorder онлайн,video,S11+,НЕ НАЧАТО,,
 T37,инструмент,YouTube Thumbnail and Title Generator,video,S11+,НЕ НАЧАТО,,
 T38,инструмент,Universal File Converter,convert,S5,НЕ НАЧАТО,,
-T39,инструмент,"PDF Toolkit (слияние, разделение, сжатие, редактор, защита)",convert,S5,НЕ НАЧАТО,,
+T39,инструмент,"PDF Toolkit (слияние, разделение, сжатие, редактор, защита)",convert,S5,"ЧАСТИЧНО: объединение, извлечение страниц, поворот (проверено pypdf); без разделения по размеру и водяных знаков",convert.disserio.com/pdf/,2026-12-19
 T40,инструмент,PDF to Word/Excel with OCR,convert,S5,НЕ НАЧАТО,,
 T41,инструмент,Document Translator с сохранением вёрстки,convert,S5,НЕ НАЧАТО,,
 T42,инструмент,PDF/Scan to CAD (DXF/DWG),cad,S11,НЕ НАЧАТО,,
