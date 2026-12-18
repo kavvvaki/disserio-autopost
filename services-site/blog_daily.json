@@ -1591,5 +1591,267 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "isbn-monografiya-kazakhstan-etapy-podgotovki-prisvoenie-nomera-i-sroki",
+  "svc": "monografiya",
+  "topic": "Сроки и этапы: ISBN монография Казахстан",
+  "ai": "gemini/gemini-3.8-flash",
+  "ru": {
+   "slug": "isbn-monografiya-kazakhstan-etapy-podgotovki-prisvoenie-nomera-i-sroki",
+   "svc": "monografiya",
+   "title": "ISBN монография Казахстан: этапы подготовки, присвоение номера и сроки публикации",
+   "desc": "Пошаговый план выпуска монографии в Казахстане: получение ISBN, верстка, прохождение проверок, типичные ошибки и сроки каждого этапа.",
+   "sec": [
+    [
+     "Зачем нужен международный стандартный номер",
+     [
+      "Публикация научного труда требует соблюдения четких издательских стандартов. Без официальной регистрации исследование остается рукописью, не имеющей юридического и библиографического веса в академическом сообществе. Запрос «ISBN монография Казахстан» актуален для исследователей, готовящихся к защите докторской диссертации, получению ученого звания ассоциированного профессора или оформлению результатов грантового финансирования.",
+      "Международный стандартный книжный номер (ISBN) идентифицирует конкретное издание в мировых и национальных базах данных. Вместе с индексами УДК, ББК и авторским знаком он формирует обязательный издательский пакет (выходные сведения). Присвоение номера гарантирует учет книги в Книжной палате Республики Казахстан и защищает авторские права."
+     ],
+     []
+    ],
+    [
+     "Этапы подготовки: от авторского текста к макету",
+     [
+      "Процесс издания состоит из нескольких последовательных шагов. Нарушение их очередности ведет к затягиванию сроков или необходимости перепечатки тиража. Если готовится академическая монография или учебное пособие, издание проходит путь от вычитки черновика до финальной верстки.",
+      "Научное рецензирование является базовым требованием. Текст монографии должны оценить минимум два специалиста с учеными степенями по соответствующему профилю. Рецензии утверждаются на заседании ученого или научно-методического совета вуза либо НИИ. Только после получения выписки из протокола открывается путь к официальной допечатной подготовке."
+     ],
+     [
+      "Литературное и техническое редактирование (исправление терминологических нестыковок, синтаксиса, устранение смысловых повторов);",
+      "Корректура текста (вычитка грамматики, пунктуации, проверка написания фамилий и библиографических ссылок);",
+      "Верстка книжного блока (расстановка таблиц, формул, иллюстраций по стандартам конкретного формата);"
+     ]
+    ],
+    [
+     "Проверка оригинальности и академическая корректность",
+     [
+      "Перед сдачей макета в издательство рукопись обязательно тестируется на неправомерные заимствования через утвержденные университетские базы. В Казахстане стандартным требованием является проверка через систему «Антиплагиат.Казахстан» или аналогичные лицензированные платформы. Попытки механического обхода алгоритмов приводят к отклонению работы советом.",
+      "Нередко исследователи сталкиваются со сложностями при межвузовской кооперации или проверке рукописей в удаленном формате. Например, авторы, которым требуется проверка на заимствования на заказ Атырау или в других региональных центрах, должны ориентироваться на официальные вузовские отчеты со справкой, а не на сторонние сайты-симуляторы. При этом искусственное повышение оригинальности текста недорого Челябинск или иные сервисы «технической очистки» несут прямую угрозу репутации ученого: скрытые символы и микроразметка легко детектируются современными алгоритмами. Допустимый способ улучшения показателей — только глубокий авторский рерайтинг и корректное цитирование."
+     ],
+     []
+    ],
+    [
+     "Сроки присвоения ISBN и выпуск обязательных экземпляров",
+     [
+      "Сроки издания монографии напрямую зависят от загруженности издательства и оперативности согласования правок автором. Процедура присвоения номеров через издательство, имеющее право работы с Национальной государственной книжной палатой РК, занимает в среднем от 5 до 15 рабочих дней при готовом макете.",
+      "Общий временной цикл проекта распределяется следующим образом:"
+     ],
+     [
+      "Рецензирование и утверждение советом: от 2 до 6 недель (зависит от графика заседаний кафедры и ученого совета);",
+      "Допечатная подготовка (редактура, верстка, создание обложки): от 10 до 25 рабочих дней в зависимости от объема текста и сложности формульного аппарата;",
+      "Регистрация в Книжной палате, получение ISBN, штрихкода: 1–2 недели;",
+      "Печать сигнального и основного тиража: от 5 до 10 рабочих дней;",
+      "Рассылка обязательных экземпляров в Национальную библиотеку, Книжную палату и профильные фонды: до 30 дней после выхода тиража."
+     ]
+    ],
+    [
+     "Типичные ошибки при подготовке публикации",
+     [
+      "Задержка выпуска книги чаще всего связана с недочетами, которые автор допускает еще на стадии сдачи рукописи.",
+      "Игнорирование требований ГОСТ к оформлению списка литературы заставляет верстальщика возвращать файл автору, что сдвигает сроки печати на недели. Вторая распространенная проблема — использование иллюстраций низкого разрешения (менее 300 dpi), которые непригодны для полиграфической печати."
+     ],
+     [
+      "Несоответствие структуры монографии академическим канонам (отсутствие введения, выводов, методической базы);",
+      "Ошибки в выходных данных (неверно оформленный титульный лист, оборот титула без сведений о рецензентах);",
+      "Публикация под чужим или ранее использованным ISBN, что делает издание нелегитимным;",
+      "Отсутствие подтверждения отправки обязательных экземпляров, из-за чего труд не учитывается Комитетом по обеспечению качества в сфере науки и высшего образования (КОКСНВО)."
+     ]
+    ],
+    [
+     "Когда автору необходима профессиональная издательская помощь",
+     [
+      "Подготовить рукопись самостоятельно возможно, однако это требует профессиональных навыков работы в программах верстки (Adobe InDesign), глубокого знания стандартов библиографии и времени на взаимодействие с Книжной палатой.",
+      "Комплексное сопровождение монографии и учебного пособия оправдано в ситуациях, когда сроки защиты диссертации ограничены, либо исследователю требуется гарантированное соблюдение стандартов без отвлечения от научной работы. При выборе издателя или редактора следует оценивать наличие официального договора, открытость процессов согласования правок и предоставление подлинных выходных сведений."
+     ],
+     []
+    ],
+    [
+     "Чек-лист автора перед сдачей монографии в печать",
+     [
+      "Перед передачей финального макета в типографию сверьте работу со следующим списком требований:"
+     ],
+     [
+      "Получены две положительные рецензии и выписка из протокола ученого совета с рекомендацией к изданию;",
+      "Пройдена официальная проверка на оригинальность, сформирован полный отчет без признаков технического обхода;",
+      "Оформлены все элементы аппарата издания: УДК, ББК, авторский знак, аннотация, ключевые слова;",
+      "Присвоен официальный номер ISBN, зарегистрированный на данное наименование книги;",
+      "Проведена контрольная вычитка верстки (сигнального макета) с проверкой переносов, нумерации страниц и концевых сносок;",
+      "Согласовано количество обязательных экземпляров для отправки в государственные книгохранилища."
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "slug": "isbn-monografiya-kazakhstan-etapy-podgotovki-prisvoenie-nomera-i-sroki",
+   "svc": "monografiya",
+   "title": "ISBN Monograph Kazakhstan: Preparation Stages, Number Assignment, and Publication Deadlines",
+   "desc": "A step-by-step guide to publishing a monograph in Kazakhstan: obtaining an ISBN, layout design, passing checks, common mistakes, and the timeline for each stage.",
+   "sec": [
+    [
+     "Why an International Standard Book Number is Necessary",
+     [
+      "Publishing a scholarly work requires strict adherence to publishing standards. Without official registration, the research remains a manuscript lacking legal and bibliographic weight in the academic community. The search query \"ISBN monograph Kazakhstan\" is relevant for researchers preparing to defend a doctoral dissertation, obtain the academic rank of associate professor, or formalize the results of grant funding.",
+      "The International Standard Book Number (ISBN) identifies a specific publication in global and national databases. Together with UDC, LBC, and author marks, it forms the mandatory publishing package (imprint data). Assigning a number guarantees the book's registration in the Book Chamber of the Republic of Kazakhstan and protects copyright."
+     ],
+     []
+    ],
+    [
+     "Preparation Stages: From Author's Text to Layout",
+     [
+      "The publication process consists of several consecutive steps. Violating their sequence leads to delayed timelines or the need to reprint the run. Whether preparing an academic monograph or a textbook, the publication goes through a path from proofreading the draft to the final layout.",
+      "Peer review is a fundamental requirement. The text of the monograph must be evaluated by at least two specialists holding academic degrees in the relevant profile. The reviews are approved at a meeting of the academic or research-methodological council of a university or research institute. Only after receiving an extract from the protocol does the path to official pre-press preparation open."
+     ],
+     [
+      "Literary and technical editing (correction of terminological inconsistencies, syntax, and elimination of semantic repetitions);",
+      "Text proofreading (grammar and punctuation checks, verification of spelling for names and bibliographic references);",
+      "Book block layout (placement of tables, formulas, and illustrations according to specific format standards);"
+     ]
+    ],
+    [
+     "Originality Check and Academic Integrity",
+     [
+      "Before submitting the layout to the publishing house, the manuscript is mandatory tested for unauthorized borrowing through approved university databases. In Kazakhstan, the standard requirement is checking via the \"Anti-plagiarism.Kazakhstan\" system or similar licensed platforms. Attempts to mechanically bypass algorithms lead to the rejection of the work by the council.",
+      "Researchers often face difficulties with inter-university cooperation or remote manuscript verification. For example, authors requiring a plagiarism check on order in Atyrau or other regional centers must rely on official university reports with a certificate rather than third-party simulator sites. At the same time, artificially increasing text originality cheaply in Chelyabinsk or other \"technical cleaning\" services poses a direct threat to a scientist's reputation: hidden characters and micro-markup are easily detected by modern algorithms. The only acceptable way to improve metrics is through deep authorial rewriting and proper citation."
+     ],
+     []
+    ],
+    [
+     "Deadlines for ISBN Assignment and Distribution of Mandatory Copies",
+     [
+      "The timeline for publishing a monograph directly depends on the workload of the publishing house and the author's promptness in agreeing on edits. The procedure for assigning numbers through a publishing house authorized to work with the National State Book Chamber of the RK takes on average from 5 to 15 working days once the layout is ready.",
+      "The general time cycle of the project is distributed as follows:"
+     ],
+     [
+      "Peer review and council approval: from 2 to 6 weeks (depending on the schedule of department and academic council meetings);",
+      "Pre-press preparation (editing, layout design, cover creation): from 10 to 25 working days depending on the volume of text and complexity of the formula apparatus;",
+      "Registration with the Book Chamber, obtaining ISBN and barcode: 1–2 weeks;",
+      "Printing of the pilot and main print run: from 5 to 10 working days;",
+      "Distribution of mandatory copies to the National Library, Book Chamber, and specialized funds: up to 30 days after the print run is released."
+     ]
+    ],
+    [
+     "Common Mistakes in Preparing a Publication",
+     [
+      "Book release delays are most often associated with flaws made by the author as early as the manuscript submission stage.",
+      "Ignoring GOST requirements for formatting the reference list forces the layout designer to return the file to the author, shifting printing deadlines by weeks. The second common issue is using low-resolution illustrations (less than 300 dpi) that are unsuitable for offset printing."
+     ],
+     [
+      "Non-compliance of the monograph structure with academic canons (lack of introduction, conclusions, methodological base);",
+      "Errors in imprint data (incorrectly formatted title page, back of the title without reviewer information);",
+      "Publication under someone else's or a previously used ISBN, making the publication illegitimate;",
+      "Lack of confirmation regarding the dispatch of mandatory copies, resulting in the work not being accounted for by the Committee for Quality Assurance in Science and Higher Education (CQASHE)."
+     ]
+    ],
+    [
+     "When an Author Needs Professional Publishing Assistance",
+     [
+      "Preparing a manuscript independently is possible; however, it requires professional skills in layout software (Adobe InDesign), deep knowledge of bibliographic standards, and time to interact with the Book Chamber.",
+      "Comprehensive support for a monograph and textbook is justified in situations where dissertation defense deadlines are tight or when the researcher needs guaranteed compliance with standards without distracting from scientific work. When choosing a publisher or editor, one should evaluate the presence of an official contract, the transparency of the edit approval processes, and the provision of authentic imprint data."
+     ],
+     []
+    ],
+    [
+     "Author's Checklist Before Submitting the Monograph to Press",
+     [
+      "Before transferring the final layout to the printing house, check your work against the following list of requirements:"
+     ],
+     [
+      "Two positive reviews and an extract from the academic council protocol recommending the work for publication have been obtained;",
+      "The official originality check has been passed, and a complete report without signs of technical bypass has been generated;",
+      "All elements of the publication apparatus have been formatted: UDC, LBC, author mark, abstract, keywords;",
+      "An official ISBN number registered to this specific book title has been assigned;",
+      "A control proofreading of the layout (pilot mock-up) has been conducted, checking hyphenation, page numbering, and endnotes;",
+      "The number of mandatory copies for dispatch to state book depositories has been agreed upon."
+     ]
+    ]
+   ]
+  },
+  "kk": {
+   "slug": "isbn-monografiya-kazakhstan-etapy-podgotovki-prisvoenie-nomera-i-sroki",
+   "svc": "monografiya",
+   "title": "Қазақстандағы ISBN монографиясы: дайындық кезеңдері, нөмір беру және жариялау мерзімдері",
+   "desc": "Қазақстанда монографияны шығарудың қадамдық жоспары: ISBN алу, беттеу, тексерулерден өту, жиі кездесетін қателіктер және әр кезеңнің мерзімдері.",
+   "sec": [
+    [
+     "Халықаралық стандартты нөмір не үшін қажет",
+     [
+      "Ғылыми еңбекті жариялау нақты баспа стандарттарын сақтауды талап етеді. Ресми тіркеусіз зерттеу академиялық ортада заңды және библиографиялық салмағы жоқ қолжазба күйінде қалады. «ISBN монография Казахстан» сұранысы докторлық диссертацияны қорғауға, қауымдастырылған профессор ғылыми атағын алуға немесе гранттық қаржыландыру нәтижелерін рәсімдеуге дайындалып жатқан зерттеушілер үшін өзекті.",
+      "Халықаралық стандартты кітап нөмірі (ISBN) әлемдік және ұлттық деректер базасындағы нақты басылымды бірегейлендіреді. ҰДК, ББК индекстерімен және авторлық белгімен бірге ол міндетті баспа пакетін (шығыс деректерін) қалыптастырады. Нөмір беру Қазақстан Республикасының Кітап палатасында кітаптың есепке алынуына кепілдік береді және авторлық құқықты қорғайды."
+     ],
+     []
+    ],
+    [
+     "Дайындық кезеңдері: авторлық мәтіннен макетке дейін",
+     [
+      "Басып шығару процесі бірнеше дәйекті қадамнан тұрады. Олардың реттілігін бұзу мерзімдердің созылуына немесе таралымды қайта басып шығару қажеттілігіне әкеледі. Егер академиялық монография немесе оқу құралы дайындалып жатса, басылым ширкөшірмені оқып шығудан бастап соңғы беттеуге дейінгі жолдан өтеді.",
+      "Ғылыми рецензиялау – негізгі талап. Монография мәтінін тиісті бейіні бойынша ғылыми дәрежесі бар ең аз дегенде екі маман бағалауы тиіс. Рецензиялар жоғары оқу орнының немесе ҒЗИ-дың ғылыми немесе ғылыми-әдістемелік кеңесінің отырысында бекітіледі. Хттамадан үзінді көшірме алғаннан кейін ғана ресми баспаға дейінгі дайындыққа жол ашылады."
+     ],
+     [
+      "Әдеби және техникалық өңдеу (терминологиялық сәйкесиздіктерді, синтаксисті түзету, мағыналық қайталауларды жою);",
+      "Мәтінді түзету (грамматиканы, пунктуацияны оқып шығу, тегі мен библиографиялық сілтемелердің дұрыс жазылуын тексеру);",
+      "Кітап блогын беттеу (кестелерді, формулаларды, иллюстрацияларды нақты формат стандарттары бойынша орналастыру);"
+     ]
+    ],
+    [
+     "Түпнұсқалықты тексеру және академиялық дұрыстық",
+     [
+      "Макетті баспаға өткізер алдында қолжазба бекітілген университеттік базалар арқылы заңсыз кірістірулерге міндетті түрде тексеріледі. Қазақстанда «Антиплагиат.Казахстан» жүйесі немесе ұқсас лицензияланған платформалар арқылы тексеру стандартты талап болып табылады. Алгоритмдерді механикалық түрде айналып өту әрекеттері жұмыстың кеңес тарапынан қабылданбауына әкеледі.",
+      "Зерттеушілер көбінесе жоғары оқу орындары аралық ынтымақтастық немесе қолжазбаларды қашықтан тексеру кезінде қиындықтарға тап болады. Мысалы, Атырау қаласына немесе басқа да өңірлік орталықтарға тапсырыс бойынша кірістірулерге тексеру қажет болатын авторлар үшінші тараптың симулятор сайттарына емес, анықтамасы бар ресми университет есептеріне бағдар жасауы тиіс. Бұл ретте мәтіннің түпнұсқалығын Челябинск немесе басқа да «техникалық тазарту» сервистері арқылы арзан әрі жасанды түрде жоғарылату ғалымның беделіне тікелей қауіп төндіреді: жасырын таңбалар мен микробелгілерді заманауи алгоритмдер оңай анықтайды. Көрсеткіштерді жақсартудың бірден-бір дұрыс жолы — тек терең авторлық рерайтинг және дұрыс дәйексөз келтіру."
+     ],
+     []
+    ],
+    [
+     "ISBN беру мерзімдері және міндетті даналарды шығару",
+     [
+      "Монографияны басып шығару мерзімдері тікелей баспаның жұмысбастылығына және автордың түзетулерді жедел келісуіне байланысты. ҚР Ұлттық мемлекеттік кітап палатасымен жұмыс істеу құқығы бар баспа арқылы нөмірлер беру процедурасы дайын макет болған жағдайда орта есеппен 5 пен 15 жұмыс күні аралығын алады.",
+      "Жобаның жалпы уақытша циклі келесідей бөлінеді:"
+     ],
+     [
+      "Рецензиялау және кеңесте бекіту: 2-ден 6 аптаға дейін (кафедра мен ғылыми кеңес отырыстарының кестесіне байланысты);",
+      "Баспаға дейінгі дайындық (редакциялау, беттеу, мұқаба жасау): мәтін көлемі мен формула аппаратының күрделілігіне қарай 10-нан 25 жұмыс күніне дейін;",
+      "Кітап палатасында тіркеу, ISBN, штрихкод алу: 1–2 апта;",
+      "Сигналдық және негізгі таралымды басып шығару: 5-тен 10 жұмыс күніне дейін;",
+      "Міндетті даналарды Ұлттық кітапханаға, Кітап палатасына және бейінді қоорларға жіберу: таралым шыққаннан кейін 30 күнге дейін."
+     ]
+    ],
+    [
+     "Жариялауға дайындық кезіндегі жиі кездесетін қателіктер",
+     [
+      "Кітап шығарудың кешігуі көбінесе автордың қолжазбаны тапсыру сатысында жіберген кемшіліктеріне байланысты болады.",
+      "Әдебиеттер тізмін рәсімдеуге қойылатын МЕМСТ (ГОСТ) талаптарын елемеу беттеушіге файлды авторға қайтаруға мәжбүрлейді, бұл басып шығару мерзімін апталарға ығыстырады. Екінші кең таралған мәселе – полиграфиялық басып шығаруға жарамсыз төмен ажыратымдылықтағы (300 dpi-ден кем) иллюстрацияларды пайдалану."
+     ],
+     [
+      "Монография құрылымының академиялық канондарға сәйкеспеуі (кіріспе, қорытынды, әдістемелік базаның болмауы);",
+      "Шығыс деректеріндегі қателіктер (дұрыс рәсімделмеген титулдық парақ, рецензенттер туралы мәліметі жоқ титулдың сырт жағы);",
+      "Бөгде немесе бұрын пайдаланылған ISBN астында жариялау, бұл басылымды заңсыз етеді;",
+      "Ғылым және жоғары білім саласындағы сапаны қамтамасыз етідегі комитет (ҒЖБССҚК) еңбекті есепке алмайтын міндетті даналарды жібергенін растаудың болмауы."
+     ]
+    ],
+    [
+     "Авторға кәсіби баспа көмегі қашан қажет",
+     [
+      "Қолжазбаны өз бетінше дайындауға болады, алайда бұл беттеу программаларында (Adobe InDesign) жұмыс істеудің кәсіби дағдыларын, библиография стандарттарын терең білуді және Кітап палатасымен өзара әрекеттесуге уақытты талап етеді.",
+      "Диссертацияны қорғау мерзімдері шектеулі болғанда немесе зерттеушіге ғылыми жұмыстан алаңдамай стандарттардың сақталуына кепілдік қажет болған жағдайларда монография мен оқу құралын кешенді сүйемелдеу негізделген. Баспагерді немесе редакторды таңдаған кезде ресми шарттың болуын, түзетулерді келісу процестерінің ашықтығын және түпнұсқа шығыс деректерін беруді бағалау қажет."
+     ],
+     []
+    ],
+    [
+     "Монографияны баспаға тапсырар алдындағы автордың чек-парағы",
+     [
+      "Соңғы макетті баспаханаға берер алдында жұмысты келесі талаптар тізімімен салыстырыңыз:"
+     ],
+     [
+      "Екі оң рецензия және басып шығаруға ұсынысы бар ғылыми кеңес хаттамасынан үзінді көшірме алынды;",
+      "Түпнұсқалыққа ресми тексеруден өтті, техникалық айналып өту белгілері жоқ толық есеп қалыптастырылды;",
+      "Басылым аппаратының барлық элементтері рәсімделді: ҰДК, ББК, авторлық белгі, аңдатпа, түйінді сөздер;",
+      "Кітаптың осы атауына тіркелген ресми ISBN нөмірі берілді;",
+      "Тасымалдауды, бет нөмірлерін және соңғы сілтемелерді тексеру арқылы беттеуге (сигналдық макетке) бақылау оқуы жүргізілді;",
+      "Мемлекеттік кітап сақтау орындарына жіберу үшін міндетті даналардың саны келісілді."
+     ]
+    ]
+   ]
+  }
  }
 ]
