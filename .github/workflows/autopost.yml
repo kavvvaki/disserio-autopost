@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Кэш модели вырезания объектов
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.rembg
           key: rembg-isnet-v1
