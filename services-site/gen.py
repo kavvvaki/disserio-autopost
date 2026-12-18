@@ -89,10 +89,19 @@ _LOGO = ('<svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><l
 
 
 def logo(uid='h'):
-    return _LOGO.replace('id="lg"', f'id="lg{uid}"').replace('url(#lg)', f'url(#lg{uid})')
+    # Новый знак (выбран владельцем 19.12.2026): внешний SVG, кэшируется браузером и не утяжеляет страницы
+    return '<img class="logo-mark" src="/assets/logo-mark.svg" width="46" height="36" alt="" decoding="async">'
 
 
-LOGO_MARK = logo()
+def logo_inline(uid='o'):
+    """Тот же знак встроенным SVG (нужен для рендера og и иконок через Playwright)."""
+    svg = open(os.path.join(HERE, 'assets', 'logo-mark.svg'), encoding='utf-8').read()
+    for k in ('b', 'o', 'h', 'c'):
+        svg = svg.replace(f'id="{k}m"', f'id="{k}{uid}"').replace(f'url(#{k}m)', f'url(#{k}{uid})')
+    return svg.replace('<svg ', '<svg class="logo-mark" ', 1)
+
+
+LOGO_MARK = None  # см. logo_inline()
 
 
 def slug_ru(s):
@@ -778,10 +787,10 @@ def og_and_icons():
         print('playwright не найден — og.png не обновлён')
         return
     og = f'''<html><body style="margin:0;width:1200px;height:630px;background:radial-gradient(700px 400px at 90% 0%,rgba(255,138,31,.35),transparent 60%),linear-gradient(135deg,#0a1a2f,#0f2a44 55%,#0c3b35);font-family:Unbounded,Manrope,sans-serif;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:26px">{logo('o').replace('class="logo-mark"', 'width="120" height="120"')}<div style="font-size:92px;font-weight:700;letter-spacing:-2px">DISSER<span style="color:#ff8a1f">IO</span></div></div>
+<div style="display:flex;align-items:center;gap:26px">{logo_inline('o').replace('class="logo-mark"', 'width="150" height="117"')}<div style="font-size:92px;font-weight:700;letter-spacing:-2px">DISSER<span style="color:#ff8a1f">IO</span></div></div>
 <div style="font-size:38px;margin-top:34px;line-height:1.25;font-weight:600">Задания · курсовые · дипломы ·<br>диссертации · статьи · чертежи</div>
 <div style="font-family:Manrope,sans-serif;font-size:28px;margin-top:26px;color:#ffb877">Срочно — от 24 часов · RU · KZ · EN</div></body></html>'''
-    icon = f'<html><body style="margin:0;width:180px;height:180px">{LOGO_MARK.replace("class=\"logo-mark\"", "width=\"180\" height=\"180\"")}</body></html>'
+    icon = f'<html><body style="margin:0;width:180px;height:180px">{open(os.path.join(a, "favicon.svg"), encoding="utf-8").read().replace("<svg ", "<svg width=\"180\" height=\"180\" ", 1)}</body></html>'
     with sync_playwright() as p:
         kw = {'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {}
         b = p.chromium.launch(**kw)
