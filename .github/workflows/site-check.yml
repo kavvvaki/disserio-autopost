@@ -1,0 +1,24 @@
+name: site-check
+on:
+  pull_request:
+    paths: ["services-site/**"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Сборка и проверка
+        working-directory: services-site
+        run: python gen.py && python check.py
+      - name: Число файлов (лимит Workers 20000)
+        working-directory: services-site
+        run: |
+          n=$(find site -type f | wc -l)
+          echo "Файлов: $n"
+          if [ "$n" -ge 19500 ]; then echo "::error::Файлов $n, лимит 20000"; exit 1; fi
+          if [ "$n" -ge 18500 ]; then echo "::warning::Файлов $n, близко к лимиту 20000"; fi
