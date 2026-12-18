@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фото под Kaspi, Wildberries и Ozon — проверка и подготовка в браузере | DISSERIO</title>
+<meta name="description" content="Проверьте фото на требования Kaspi.kz, Wildberries и Ozon и исправьте сразу пачкой: размер, пропорции 3:4, вес, формат. Файлы не покидают ваш компьютер.">
+<meta name="robots" content="__ROBOTS__">
+<link rel="canonical" href="https://images.disserio.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Фото под Kaspi, Wildberries и Ozon | DISSERIO"><meta property="og:description" content="Проверка и подготовка фото товаров в браузере, без загрузки на сервер."><meta property="og:url" content="https://images.disserio.com/"><meta property="og:locale" content="ru_RU">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#EDEFF2">
+<link rel="preload" href="/assets/golos.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">__LD__</script>
+<style>
+@font-face{font-family:"Golos";src:url(/assets/golos.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/assets/geist-mono.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#edeff2;--fg:#1f242b;--accent:#383d96;--link:#383d96;--onacc:#ffffff;
+  --panel:#ffffff;--line:#cfd4db;--muted:#5b626c;
+  --pass:#3f5a2e;--fix:#8a4a10;--fail:#a2313a;
+  --r-s:4px;--r-m:10px;
+  --sans:"Golos",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--sans)}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.checker{display:grid;grid-template-columns:repeat(24,1fr);height:6px}
+.checker i:nth-child(1){background:#735244}.checker i:nth-child(2){background:#c29682}.checker i:nth-child(3){background:#627a9d}.checker i:nth-child(4){background:#576c43}.checker i:nth-child(5){background:#8580b1}.checker i:nth-child(6){background:#67bdaa}
+.checker i:nth-child(7){background:#d67e2c}.checker i:nth-child(8){background:#505ba6}.checker i:nth-child(9){background:#c15a63}.checker i:nth-child(10){background:#5e3c6c}.checker i:nth-child(11){background:#9dbc40}.checker i:nth-child(12){background:#e0a32e}
+.checker i:nth-child(13){background:#383d96}.checker i:nth-child(14){background:#469449}.checker i:nth-child(15){background:#af363c}.checker i:nth-child(16){background:#e7c71f}.checker i:nth-child(17){background:#bb5695}.checker i:nth-child(18){background:#0885a1}
+.checker i:nth-child(19){background:#f3f3f2}.checker i:nth-child(20){background:#c8c8c8}.checker i:nth-child(21){background:#a0a0a0}.checker i:nth-child(22){background:#7a7a79}.checker i:nth-child(23){background:#555555}.checker i:nth-child(24){background:#343434}
+.top{display:flex;align-items:center;gap:14px;max-width:1280px;margin:0 auto;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--fg)}
+.brand img{width:26px;height:26px}
+.brand small{font-weight:400;color:var(--muted)}
+.top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.top nav a{color:var(--fg);text-decoration:none}.top nav a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:8px 20px 48px}
+.bench{display:grid;grid-template-columns:minmax(280px,360px) 1fr;grid-template-areas:"side work" "opts work";grid-template-rows:auto 1fr;gap:0 20px;align-items:start}
+.side{grid-area:side}.opts{grid-area:opts}.work{grid-area:work}
+.side h1{font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.01em;margin:6px 0 10px;font-weight:800}
+.lead{margin:0 0 20px;color:var(--muted);max-width:36ch}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:8px}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.targets button{font:inherit;text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r-s);cursor:pointer;color:var(--fg)}
+.targets button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.spec{background:var(--panel);border-left:4px solid var(--accent);padding:10px 12px;border-radius:0 var(--r-s) var(--r-s) 0;margin:10px 0 0;font-size:15px}
+.spec p{margin:0}.spec .src{margin-top:6px;font-size:13px;color:var(--muted)}.spec .src.warn{color:var(--fix)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:14px;color:var(--muted)}
+select,input[type=number],input[type=color]{display:block;width:100%;margin-top:4px;font:inherit;color:var(--fg);padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel)}
+input[type=color]{height:42px;padding:4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+output{font-family:var(--mono)}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.drop{position:relative;display:flex;gap:16px;align-items:center;padding:18px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(56,61,150,.035) 10px 20px)}
+.drop.over{background:rgba(56,61,150,.08)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop strong{display:block;font-size:18px}
+.drop span{color:var(--muted);font-size:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:var(--r-s);padding:11px 16px;cursor:pointer;background:var(--accent);color:var(--onacc)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.drop .btn{position:relative;pointer-events:none;white-space:nowrap;color:var(--onacc);font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(240px,340px) 1fr;min-height:420px}
+.qwrap{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.qhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+#queue{list-style:none;margin:0;padding:6px;overflow:auto;max-height:520px;flex:1}
+.q-pick{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto auto;column-gap:10px;width:100%;text-align:left;font:inherit;background:none;border:1px solid transparent;border-radius:var(--r-s);padding:6px;cursor:pointer;color:var(--fg)}
+.q-item[aria-current=true] .q-pick{border-color:var(--accent);background:rgba(56,61,150,.05)}
+.q-pick img{grid-row:1/4;width:56px;height:56px;object-fit:cover;border-radius:3px;background:#dde1e6}
+.q-name{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-meta{font:12px/1.4 var(--mono);color:var(--muted)}
+.q-v{font-size:13px;font-weight:700}
+.v-ok,.v-done{color:var(--pass)}.v-fix,.v-work{color:var(--fix)}.v-fail{color:var(--fail)}
+.empty{padding:24px 16px;color:var(--muted);font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+progress{width:100%;height:6px;accent-color:var(--accent);margin:0}
+.view{padding:16px;display:grid;gap:14px;align-content:start}
+.compare{--cut:50%;position:relative;background:#dde1e6 repeating-conic-gradient(#cfd4db 0 25%,#e6e9ed 0 50%) 0 0/20px 20px;border-radius:var(--r-s);aspect-ratio:4/3;overflow:hidden}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.compare #after{clip-path:inset(0 0 0 var(--cut))}
+.compare:not(.has-after) #after{display:none}
+.compare .cutline{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:var(--accent)}
+.compare:not(.has-after) .cutline,.compare:not(.has-after)+.slide{display:none}
+.caps{display:flex;justify-content:space-between;gap:10px;font:13px/1.4 var(--mono);color:var(--muted)}
+#checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+#checks li{padding-left:22px;position:relative}
+#checks li::before{position:absolute;left:0;top:0;font-weight:800}
+.c-ok::before{content:"✓";color:var(--pass)}.c-bad::before{content:"!";color:var(--fail)}
+section{margin-top:56px}
+h2{font-size:24px;margin:0 0 8px;letter-spacing:-.005em}
+.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.tbl{overflow-x:auto;border-radius:var(--r-m)}
+table{min-width:640px;border-collapse:collapse;width:100%;background:var(--panel);border-radius:var(--r-m);overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e3e6ea;font-weight:700}
+td.num{font-family:var(--mono);white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0;border-top:1px solid var(--line)}
+.tools a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.tools a b{display:block}.tools a span{color:var(--muted);font-size:14px}
+.tools a:hover b{text-decoration:underline}
+.privacy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.privacy p{margin:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:20px;color:var(--muted);font-size:14px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.bench{grid-template-columns:1fr;grid-template-areas:"side" "work" "opts";gap:16px}.lead{max-width:none}.cols{grid-template-columns:1fr}.qwrap{border-right:0;border-bottom:1px solid var(--line)}#queue{max-height:260px}.top nav{display:none}}
+@media (max-width:420px){.drop{flex-direction:column;align-items:flex-start}.grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="checker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="">DISSERIO <small>Изображения</small></a>
+  <nav aria-label="Разделы"><a href="#tools">Инструменты</a><a href="#rules">Требования площадок</a><a href="#privacy">Где обрабатываются файлы</a><a href="https://disserio.com/servisy/">Все сервисы</a></nav>
+</header>
+<main class="wrap">
+<div class="bench">
+  <div class="side">
+    <h1>Фото под Kaspi, Wildberries и Ozon за один проход</h1>
+    <p class="lead">Добавьте снимки — покажу, что площадка не примет, и исправлю всё сразу: размер, пропорции, вес, формат. Файлы остаются на вашем устройстве.</p>
+    <fieldset>
+      <legend>Куда загружаете</legend>
+      <div class="targets">
+        <button type="button" data-preset="kaspi" aria-pressed="true">Kaspi.kz</button>
+        <button type="button" data-preset="wb" aria-pressed="false">Wildberries</button>
+        <button type="button" data-preset="ozon" aria-pressed="false">Ozon</button>
+        <button type="button" data-preset="limit" aria-pressed="false">Лимит веса</button>
+        <button type="button" data-preset="custom" aria-pressed="false">Свой размер</button>
+      </div>
+      <div class="spec"><p id="spec"></p><p class="src" id="spec-src"></p></div>
+    </fieldset>
+  </div>
+  <div class="opts">
+    <fieldset>
+      <legend>Как подогнать</legend>
+      <div class="grid2">
+        <label>Пропорции<select id="fit"><option value="keep">Оставить как есть</option><option value="pad">Добавить поля</option><option value="cover">Обрезать по центру</option></select></label>
+        <label>Формат<select id="fmt"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
+      </div>
+      <div class="grid2" id="row-size" hidden>
+        <label>Ширина, px<input id="w" type="number" min="16" max="8000" step="1" value="1080" inputmode="numeric"></label>
+        <label>Высота, px<input id="h" type="number" min="16" max="8000" step="1" value="1080" inputmode="numeric"></label>
+      </div>
+      <div id="bg-row"><label>Цвет полей<input id="bg" type="color" value="#ffffff"></label></div>
+      <div id="row-kb" hidden><label>Лимит, КБ<input id="kb" type="number" min="10" max="20000" step="10" value="200" inputmode="numeric"></label></div>
+      <label for="quality">Качество: <output id="q-out" for="quality">90</output></label>
+      <input id="quality" type="range" min="40" max="100" value="90">
+    </fieldset>
+  </div>
+
+  <div class="work" aria-label="Рабочий стол">
+    <div class="drop" id="drop">
+      <input id="file" type="file" accept="image/*,.heic,.heif" multiple aria-label="Выбрать фото">
+      <div><strong>Перетащите фото сюда</strong><span>JPEG, PNG, WebP. Можно сразу много. Или вставьте из буфера: Ctrl+V</span></div>
+      <span class="btn">Выбрать файлы</span>
+    </div>
+    <div class="cols">
+      <div class="qwrap">
+        <div class="qhead"><span>Очередь</span><span id="count"></span></div>
+        <p class="empty" id="empty">Пока пусто. Добавьте хотя бы одно фото — проверка начнётся сразу.</p>
+        <ul id="queue" aria-label="Добавленные фото"></ul>
+        <progress id="progress" value="0" max="1" hidden></progress>
+        <div class="actions">
+          <button class="btn" id="run" type="button" disabled>Подготовить</button>
+          <button class="btn ghost" id="stop" type="button" hidden>Остановить</button>
+          <button class="btn ghost" id="zip" type="button" disabled>Скачать</button>
+          <button class="btn ghost" id="clear" type="button" disabled>Очистить</button>
+        </div>
+      </div>
+      <div class="view" id="view" hidden>
+        <div class="compare" id="compare"><img id="before" alt="Исходное фото"><img id="after" alt="Подготовленное фото"><span class="cutline" aria-hidden="true"></span></div>
+        <label class="slide">Сравнить до и после<input id="slider" type="range" min="0" max="100" value="50"></label>
+        <div class="caps"><span id="cap-before"></span><span id="cap-after"></span></div>
+        <ul id="checks" aria-label="Результат проверки"></ul>
+        <div><button class="btn ghost" id="one" type="button" disabled>Скачать это фото</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p id="live" class="sr" aria-live="polite"></p>
+
+<section id="rules">
+  <h2>Требования площадок</h2>
+  <p class="intro">Цифры, по которым идёт проверка. Площадки меняют правила, поэтому рядом указано, откуда взято и когда. Если источник не официальный — сверьтесь с кабинетом продавца.</p>
+  <div class="tbl" role="region" aria-label="Таблица требований" tabindex="0"><table>
+    <thead><tr><th scope="col">Площадка</th><th scope="col">Размер</th><th scope="col">Пропорции</th><th scope="col">Вес файла</th><th scope="col">Источник</th></tr></thead>
+    <tbody>
+      <tr><td>Kaspi.kz</td><td class="num">500×500 – 5000×5000</td><td>не заданы</td><td class="num">до 25 МБ</td><td><a href="https://guide.kaspi.kz/partner/ru/shop/goods/edit/q2968" rel="nofollow noopener">Kaspi Гид</a>, 10.04.2026</td></tr>
+      <tr><td>Wildberries</td><td class="num">от 900×1200</td><td>3:4</td><td class="num">до 10 МБ</td><td>справочные статьи (Skillbox, Checkroi), 2026 — неофициально</td></tr>
+      <tr><td>Ozon</td><td class="num">от 600×600</td><td>3:4 (Ozon Fresh — 1:1)</td><td class="num">до 10 МБ</td><td><a href="https://docs.ozon.ru/global/products/upload/adding-content/photo-editor/" rel="nofollow noopener">docs.ozon.ru</a> — минимум; 3:4 и вес — по пересказу базы знаний, 2026</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tools">
+  <h2>Отдельные инструменты</h2>
+  <p class="intro">Для задач, где нужна ручная настройка одного снимка.</p>
+  <div class="tools">__TOOLS__</div>
+</section>
+
+<section id="privacy">
+  <h2>Где обрабатываются файлы</h2>
+  <div class="privacy">
+    <p>Всё происходит в вашем браузере: фото не загружаются на наш сервер и не сохраняются у нас. Закроете вкладку — файлы исчезнут из памяти.</p>
+    <p>Поэтому нет лимита на число фото, кроме памяти устройства. Очень большие снимки (больше 50 мегапикселей) на слабых телефонах могут обрабатываться медленно.</p>
+    <p>Увеличение не добавляет деталей. Если снимок меньше минимума площадки, честнее взять оригинал с камеры, чем растягивать.</p>
+  </div>
+</section>
+</main>
+<footer>© DISSERIO · Изображения. Независимый сервис; не связан с Kaspi.kz, Wildberries и Ozon.</footer>
+<script src="/assets/studio.js" defer></script>
+</body>
+</html>
