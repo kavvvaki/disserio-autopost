@@ -68,7 +68,7 @@ T06,инструмент,Chat with PDF/Docs,write,S11,НЕ НАЧАТО,,
 T07,инструмент,AI SEO-writer статей по семантике,write,S11+,НЕ НАЧАТО,,
 T08,инструмент,Resume and CV Builder + проверка ATS,write,S11,НЕ НАЧАТО,,
 T09,инструмент,Cover Letter and Email Writer,write,S11+,НЕ НАЧАТО,,
-T10,инструмент,"Citation and Bibliography Generator (ГОСТ, APA, MLA, Chicago, Harvard)",study,S5,НЕ НАЧАТО,,
+T10,инструмент,"Citation and Bibliography Generator (ГОСТ, APA, MLA, Chicago, Harvard)",study,S5,"РАБОТАЕТ (noindex, проверено локально и тестами node)",study.disserio.com/citation/; ecosystem/tools/citation_test.js,2026-12-19
 T11,инструмент,Uniqueness Checker (проверка уникальности текста),write,S11+,НЕ НАЧАТО,,
 T12,инструмент,Presentation Generator (текст → слайды),write,S11,НЕ НАЧАТО,,
 T13,инструмент,"Text Utilities Hub: счётчик, регистр, сравнение, транслит",write,S5,НЕ НАЧАТО,,

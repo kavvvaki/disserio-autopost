@@ -1,0 +1,12 @@
+const C = require("./citation.js"); const assert = require("assert");
+const book = { authors: "Иванов Иван Петрович", title: "Основы автоматизации", city: "Москва", publisher: "Наука", year: "2020", pages: "320" };
+assert.strictEqual(C.gost("book", book), "Иванов, И. П. Основы автоматизации / И. П. Иванов. – Москва : Наука, 2020. – 320 с.");
+const art = { authors: "Петров А. Б.\nСидорова В. Г.", title: "Анализ данных", journal: "Вестник науки", year: "2023", volume: "5", issue: "2", pages: "10-20", doi: "10.1234/abc" };
+assert.strictEqual(C.gost("article", art), "Петров, А. Б. Анализ данных / А. Б. Петров, В. Г. Сидорова // Вестник науки. – 2023. – Т. 5, № 2. – С. 10–20. – DOI 10.1234/abc.");
+assert.strictEqual(C.apa("article", art), "Петров, А. Б., & Сидорова, В. Г. (2023). Анализ данных. Вестник науки, 5(2), 10–20. https://doi.org/10.1234/abc");
+assert.strictEqual(C.apa("book", book), "Иванов, И. П. (2020). Основы автоматизации. Наука.");
+const web = { authors: "", title: "Госзакупки РК", site: "x", url: "https://goszakup.gov.kz/", accessed: "19.12.2026" };
+assert.strictEqual(C.gost("web", web), "Госзакупки РК : сайт. – URL: https://goszakup.gov.kz/ (дата обращения: 19.12.2026). – Текст : электронный.");
+const many = { authors: "А Б\nВ Г\nД Е\nЖ З", title: "Т", city: "М", publisher: "П", year: "2020", pages: "1" };
+assert(C.gost("book", many).startsWith("Т / А. [и др.]") || C.gost("book", many).includes("[и др.]"));
+console.log("tests ok");

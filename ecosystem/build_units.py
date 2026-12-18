@@ -68,6 +68,7 @@ UNITS = [u for u in json.load(open(os.path.join(ROOT, "units.json"), encoding="u
 def uid_of(u):
     i = u["id"]; return i[6:] if i.startswith("tools-") else i
 LIVE = {"portal"}
+LIVE_TOOLS = {"Citation and Bibliography Generator (ГОСТ, APA, MLA, Chicago, Harvard)": "citation"}  # реально работающие инструменты
 PUBLIC = {"soavtor": "Соавтор", "portal": "Портал"}  # подписи для посетителей (служебные пометки из реестра не показываем)
 
 CSS = """*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
@@ -86,7 +87,7 @@ main{max-width:62rem;margin:0 auto;padding:0 1.2rem 3rem}.grid{display:grid;grid
 
 def fam(s):
     names = [x.strip() for x in s.split(",")]; return names
-def page(uid, th, title, lead, items, kind, host):
+def page(uid, th, title, lead, items, kind, host, custom=None, path=""):
     bg, fg, ac = th["pal"]
     # плана: первая — фон, вторая — текст, третья — акцент. Контраст проверяем и подтягиваем.
     if cr(fg, bg) < 7: fg = readable(fg, bg, 7)
@@ -98,24 +99,50 @@ def page(uid, th, title, lead, items, kind, host):
     logo = os.path.join(BRAND, "units", f"{uid}.svg"); logo = logo if os.path.exists(logo) else os.path.join(BRAND, "mark.svg")
     lis = ""
     for it in items:
-        if it[0] == "tool": lis += f'<li>{E(it[1])}<small>инструмент · этап {E(it[2])} · в разработке</small></li>'
+        if it[0] == "tool" and it[1] in LIVE_TOOLS: lis += f'<li><a href="/{LIVE_TOOLS[it[1]]}/">{E(it[1])}</a><small>инструмент · работает в браузере</small></li>'
+        elif it[0] == "tool": lis += f'<li>{E(it[1])}<small>инструмент · этап {E(it[2])} · в разработке</small></li>'
         else: lis += f'<li>{E(it[1])}<small>услуга · по заявке</small></li>'
     bars = "".join(f'<a href="https://{E(u["host"])}/">{E(PUBLIC.get(u["id"], u["name"]))}</a>' for u in UNITS if u["state"] in ("live", "external") and u["host"] != host)
     robots = "index,follow" if LAUNCH else "noindex,nofollow"
-    state = "" if uid in LIVE else '<p><span class="badge">в разработке</span></p>'
+    state = "" if (uid in LIVE or custom) else '<p><span class="badge">в разработке</span></p>'
     h2 = {"service": "Услуги", "tool": "Инструменты"}.get(kind, "")
     sec = f"<h2>{h2}</h2><ul class=\"grid\">{lis}</ul>" if lis else ""
     cta = '<a class="btn" href="https://disserio.com/kontakty/">Оставить заявку</a>'
-    if kind == "tool": cta = ""
+    if kind == "tool" or custom: cta = ""
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} | DISSERIO</title><meta name="description" content="{E(lead)}"><meta name="robots" content="{robots}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://{E(host)}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://{E(host)}/{path}">
 <meta name="theme-color" content="{bg}"><style>:root{{--bg:{bg};--fg:{fg};--accent:{ac};--link:{link};--onacc:{onacc};--card:{card};--line:{line};--r:{radius};
 --head:"{head}",system-ui,sans-serif;--body:"{body}",system-ui,sans-serif;--mono:"{mono}",ui-monospace,monospace}}{CSS}</style></head><body>
 <nav class="bar" aria-label="Экосистема"><img src="/favicon.svg" alt=""><strong>DISSERIO</strong><span class="sp"></span>{bars}</nav>
 <header class="hero"><p class="kick">{E(th["idea"])}</p><h1>{E(title)}</h1><p class="lead">{E(lead)}</p>{state}{cta}</header>
-<main>{sec}<div class="note">Сайт собирается по плану экосистемы. Всё, что помечено «в разработке», пока не работает; цены и сроки появятся после запуска.</div></main>
+<main>{custom or ''}{sec}<div class="note">Сайт собирается по плану экосистемы. Всё, что помечено «в разработке», пока не работает; цены и сроки появятся после запуска.</div></main>
 <footer>© DISSERIO. Независимый сервис консультаций. Фирменная деталь стиля: {E(th["detail"])}</footer></body></html>"""
+
+CSS_TOOL = ".f{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}label{display:block;font-size:.9rem}input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--fg);font:inherit}textarea{min-height:5rem}.out{white-space:pre-wrap;border:1px dashed var(--accent);border-radius:var(--r);padding:1rem;margin-top:1rem;min-height:3rem}.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}button{background:var(--accent);color:var(--onacc);border:0;border-radius:var(--r);padding:.6rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}button.s{background:transparent;color:var(--fg);border:1px solid var(--line)}"
+def citation_body():
+    js = open(os.path.join(ROOT, "tools", "citation.js"), encoding="utf-8").read()
+    return f'''<style>{CSS_TOOL}</style><section aria-labelledby="t"><h2 id="t">Заполните поля</h2>
+<div class="f"><label>Стиль<select id="st"><option value="gost">ГОСТ Р 7.0.100-2018</option><option value="apa">APA 7</option></select></label>
+<label>Тип источника<select id="ty"><option value="book">Книга</option><option value="article">Статья в журнале</option><option value="web">Сайт</option></select></label></div>
+<div class="f" style="margin-top:.8rem"><label>Авторы (по одному на строку: Фамилия И. О.)<textarea id="authors"></textarea></label><label>Заглавие<input id="title"></label>
+<label class="b">Город<input id="city"></label><label class="b">Издательство<input id="publisher"></label><label class="b">Страниц всего<input id="pages_b"></label>
+<label class="a">Журнал<input id="journal"></label><label class="a">Том<input id="volume"></label><label class="a">Номер<input id="issue"></label><label class="a">Страницы (10-20)<input id="pages_a"></label><label class="a">DOI<input id="doi"></label>
+<label class="w">Название сайта<input id="site"></label><label class="w">Адрес (URL)<input id="url"></label><label class="w">Дата обращения (ДД.ММ.ГГГГ)<input id="accessed"></label>
+<label>Год<input id="year"></label></div>
+<div class="row"><button id="add" type="button">Добавить в список</button><button class="s" id="copy" type="button">Копировать список</button><button class="s" id="clr" type="button">Очистить</button></div>
+<div class="out" id="out" aria-live="polite">Список пока пуст.</div>
+<p><small>Всё считается в вашем браузере, данные никуда не отправляются. Проверьте результат по требованиям вашей кафедры: правила могут отличаться. Список сортируется по алфавиту.</small></p></section>
+<script>{js}
+(function(){{const $=i=>document.getElementById(i);let list=[];
+function vis(){{const t=$("ty").value;document.querySelectorAll(".b").forEach(e=>e.hidden=t!=="book");document.querySelectorAll(".a").forEach(e=>e.hidden=t!=="article");document.querySelectorAll(".w").forEach(e=>e.hidden=t!=="web");}}
+$("ty").onchange=vis;vis();
+function val(){{const t=$("ty").value;return{{authors:$("authors").value,title:$("title").value,city:$("city").value,publisher:$("publisher").value,pages:t==="book"?$("pages_b").value:$("pages_a").value,journal:$("journal").value,volume:$("volume").value,issue:$("issue").value,doi:$("doi").value,site:$("site").value,url:$("url").value,accessed:$("accessed").value,year:$("year").value}}}}
+function draw(){{const o=$("out");o.textContent=list.length?list.slice().sort((a,b)=>a.localeCompare(b,"ru")).map((x,i)=>(i+1)+". "+x).join("\\n"):"Список пока пуст."}}
+$("add").onclick=()=>{{const f=val();if(!f.title.trim()){{$("title").focus();return}}list.push(Cite[$("st").value]($("ty").value,f));draw()}};
+$("clr").onclick=()=>{{list=[];draw()}};
+$("copy").onclick=()=>{{if(navigator.clipboard)navigator.clipboard.writeText($("out").textContent)}};}})();
+</script>'''
 
 def main():
     shutil.rmtree(OUT, ignore_errors=True); n = 0; rep = []
@@ -130,6 +157,9 @@ def main():
         d = os.path.join(OUT, u["host"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(uid, th, title, lead, items, kind, u["host"]))
         src = os.path.join(BRAND, "units", f"{uid}.svg"); shutil.copy(src if os.path.exists(src) else os.path.join(BRAND, "mark.svg"), os.path.join(d, "favicon.svg"))
+        if uid == "study":
+            os.makedirs(os.path.join(d, "citation"))
+            open(os.path.join(d, "citation", "index.html"), "w", encoding="utf-8").write(page(uid, th, "Генератор списка литературы", "ГОСТ Р 7.0.100-2018 и APA 7: книга, статья, сайт. Работает в браузере.", [], "tool", u["host"], custom=citation_body(), path="citation/"))
         open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n"); n += 1; rep.append((u["host"], len(items)))
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]
 
