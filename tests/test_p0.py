@@ -84,6 +84,13 @@ class IndexGate(unittest.TestCase):
         self.assertFalse([u["host"] for u in units if u.get("index_status") == "indexable"])
 
 
+class Registries(unittest.TestCase):
+    def test_registries_follow_traceability(self):
+        """P1-9: статусы реестров выводятся из TRACEABILITY.csv и не расходятся."""
+        r = subprocess.run([sys.executable, os.path.join(REPO, "DISSERIO", "DEVELOPMENT", "sync_registries.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:])
+
+
 class Status(unittest.TestCase):
     def test_all_deployed_subdomains_monitored(self):
         """P0-5: мониторятся все staging/live, а не только портал."""

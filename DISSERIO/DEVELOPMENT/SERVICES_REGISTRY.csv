@@ -1,61 +1,61 @@
 n,service,score,evidence,direction,site,status
-1,AI-автоматизация бизнес-процессов и интеграции,89,A,AUTOMATION,automation,NOT STARTED
-2,Корпоративные AI-базы знаний и RAG,89,A/B,AUTOMATION,automation,NOT STARTED
-3,"Внутренние веб-системы, Excel → приложения",89,A/B,SOFTWARE,software,NOT STARTED
-4,"AI-обработка документов, OCR, извлечение данных",88,A/B,AUTOMATION,automation,NOT STARTED
-5,Цифровые паспорта оборудования и CMMS Lite,87,A/B,TECHNICAL,technical,NOT STARTED
-6,Оцифровка технических архивов и чертежей,87,B,TECHNICAL,technical,NOT STARTED
-7,"Цифровые каталоги запчастей, подбор аналогов",86,B,TECHNICAL,technical,NOT STARTED
-8,"Производственная аналитика, интеграция данных",86,A,BUSINESS,business,NOT STARTED
-9,Автоматизация соцсетей под ключ,85,A,SOCIAL MEDIA,social-media,NOT STARTED
-10,"B2B-каталоги, PIM, интеграции e-commerce",85,A,SOFTWARE,software,NOT STARTED
-11,Технические паспорта и цифровые инструкции,85,A/B,TECHNICAL,technical,NOT STARTED
-12,Разработка SaaS и веб-приложений,85,A,SOFTWARE,software,NOT STARTED
-13,"AI-видеофабрика: Reels, Shorts, TikTok",84,A,SOCIAL MEDIA,social-media,NOT STARTED
-14,SOP и цифровые рабочие инструкции,84,B,TECHNICAL,technical,NOT STARTED
-15,Data Engineering и ETL,83,A/B,SOFTWARE,software,NOT STARTED
-16,"API-интеграции, объединение старых программ",83,A,AUTOMATION,automation,NOT STARTED
-17,Реверс-инжиниринг и Scan-to-CAD,83,B,ENGINEERING,engineering,NOT STARTED
-18,Автоматические CAD-конфигураторы,83,C,ENGINEERING,engineering,NOT STARTED
-19,"AI Agent QA, мониторинг, оценка качества",82,B/C,AUTOMATION,automation,NOT STARTED
-20,Digital Product Passport — подготовка данных,82,B,TECHNICAL,technical,NOT STARTED
-21,Предиктивное обслуживание оборудования,82,B,TECHNICAL,technical,NOT STARTED
-22,BIM-координация и проверка моделей,81,B,ENGINEERING,engineering,NOT STARTED
-23,Scan-to-BIM,81,B,ENGINEERING,engineering,NOT STARTED
-24,Аудит и исправление доступности WCAG,81,B,SOFTWARE,software,NOT STARTED
-25,Анализ тендеров и технической документации,80,B,BUSINESS,business,NOT STARTED
-26,Единый центр сообщений соцсетей и CRM,80,A/B,SOCIAL MEDIA,social-media,NOT STARTED
-27,"Мониторинг закупок, фильтрация тендеров",80,B,BUSINESS,business,NOT STARTED
-28,"AI-перевод видео, озвучка, субтитры",80,A/B,SOCIAL MEDIA,social-media,NOT STARTED
-29,Интернет-магазины с интеграциями,80,A,SOFTWARE,software,NOT STARTED
-30,Инженерные онлайн-калькуляторы,80,B,ENGINEERING,engineering,NOT STARTED
-31,"AI Search Visibility, представление бренда в AI",79,B/C,BUSINESS,business,NOT STARTED
-32,Локальные корпоративные AI-системы,79,B,AUTOMATION,automation,NOT STARTED
-33,"AI Red Teaming, защита агентов",78,C,AUTOMATION,automation,NOT STARTED
-34,"Аналитика соцсетей, эффективность контента",79,B,SOCIAL MEDIA,social-media,NOT STARTED
-35,Цифровые двойники оборудования,79,B,TECHNICAL,technical,NOT STARTED
-36,"Industrial IoT, мониторинг оборудования",78,B,TECHNICAL,technical,NOT STARTED
-37,Мониторинг энергопотребления предприятий,78,B,TECHNICAL,technical,NOT STARTED
-38,Мультиязычная локализация сайтов и SEO,78,B,SOFTWARE,software,NOT STARTED
-39,Корпоративные сайты,78,A,SOFTWARE,software,NOT STARTED
-40,Автотестирование ПО и API,78,A/B,SOFTWARE,software,NOT STARTED
-41,Модернизация устаревшего ПО,78,B,SOFTWARE,software,NOT STARTED
-42,Десктопные инженерные приложения,78,B,SOFTWARE,software,NOT STARTED
-43,"Управление товарными данными, B2B-каталоги",78,A/B,SOFTWARE,software,NOT STARTED
-44,Локализация контента на несколько языков,77,B,BUSINESS,business,NOT STARTED
-45,Автоматизация интернет-магазинов и маркетплейсов,77,A,AUTOMATION,automation,NOT STARTED
-46,3D-визуализация товаров для e-commerce,77,B,3D,3d,NOT STARTED
-47,Подготовка моделей к 3D-печати,76,B,3D,3d,NOT STARTED
-48,AI-аватары и синтетический UGC,76,B,SOCIAL MEDIA,social-media,NOT STARTED
-49,"Social Listening, мониторинг репутации",76,B,SOCIAL MEDIA,social-media,NOT STARTED
-50,Исследование B2B-покупателей и компаний,75,B,BUSINESS,business,NOT STARTED
-51,"Базовая киберзащита, резервное копирование",75,A/B,SOFTWARE,software,NOT STARTED
-52,DevOps и мониторинг облачных систем,75,B,SOFTWARE,software,NOT STARTED
-53,Мониторинг конкурентов и рынка,75,B,BUSINESS,business,NOT STARTED
-54,"Производственные инструкции, техническая локализация",74,B,TECHNICAL,technical,NOT STARTED
-55,Сметы и ведомости объёмов для тендеров,74,B,BUSINESS,business,NOT STARTED
-56,Перевод и локализация паспортов продукции,72,B,TECHNICAL,technical,NOT STARTED
-57,Статистика и обработка научных данных,73,B,SCIENCE,science,NOT STARTED
-58,"Редактура научных статей, подбор журналов",70,B,SCIENCE,science,NOT STARTED
-59,3D-модели для игр и виртуальных сред,69,C,3D,3d,NOT STARTED
-60,Обычное создание контента для соцсетей без автоматизации,68,C,SOCIAL MEDIA,social-media,NOT STARTED
+1,AI-автоматизация бизнес-процессов и интеграции,89,A,AUTOMATION,automation,PARTIAL
+2,Корпоративные AI-базы знаний и RAG,89,A/B,AUTOMATION,automation,PARTIAL
+3,"Внутренние веб-системы, Excel → приложения",89,A/B,SOFTWARE,software,PARTIAL
+4,"AI-обработка документов, OCR, извлечение данных",88,A/B,AUTOMATION,automation,PARTIAL
+5,Цифровые паспорта оборудования и CMMS Lite,87,A/B,TECHNICAL,technical,PARTIAL
+6,Оцифровка технических архивов и чертежей,87,B,TECHNICAL,technical,PARTIAL
+7,"Цифровые каталоги запчастей, подбор аналогов",86,B,TECHNICAL,technical,PARTIAL
+8,"Производственная аналитика, интеграция данных",86,A,BUSINESS,business,PARTIAL
+9,Автоматизация соцсетей под ключ,85,A,SOCIAL MEDIA,social-media,PARTIAL
+10,"B2B-каталоги, PIM, интеграции e-commerce",85,A,SOFTWARE,software,PARTIAL
+11,Технические паспорта и цифровые инструкции,85,A/B,TECHNICAL,technical,PARTIAL
+12,Разработка SaaS и веб-приложений,85,A,SOFTWARE,software,PARTIAL
+13,"AI-видеофабрика: Reels, Shorts, TikTok",84,A,SOCIAL MEDIA,social-media,PARTIAL
+14,SOP и цифровые рабочие инструкции,84,B,TECHNICAL,technical,PARTIAL
+15,Data Engineering и ETL,83,A/B,SOFTWARE,software,PARTIAL
+16,"API-интеграции, объединение старых программ",83,A,AUTOMATION,automation,PARTIAL
+17,Реверс-инжиниринг и Scan-to-CAD,83,B,ENGINEERING,engineering,PARTIAL
+18,Автоматические CAD-конфигураторы,83,C,ENGINEERING,engineering,PARTIAL
+19,"AI Agent QA, мониторинг, оценка качества",82,B/C,AUTOMATION,automation,PARTIAL
+20,Digital Product Passport — подготовка данных,82,B,TECHNICAL,technical,PARTIAL
+21,Предиктивное обслуживание оборудования,82,B,TECHNICAL,technical,PARTIAL
+22,BIM-координация и проверка моделей,81,B,ENGINEERING,engineering,PARTIAL
+23,Scan-to-BIM,81,B,ENGINEERING,engineering,PARTIAL
+24,Аудит и исправление доступности WCAG,81,B,SOFTWARE,software,PARTIAL
+25,Анализ тендеров и технической документации,80,B,BUSINESS,business,PARTIAL
+26,Единый центр сообщений соцсетей и CRM,80,A/B,SOCIAL MEDIA,social-media,PARTIAL
+27,"Мониторинг закупок, фильтрация тендеров",80,B,BUSINESS,business,PARTIAL
+28,"AI-перевод видео, озвучка, субтитры",80,A/B,SOCIAL MEDIA,social-media,PARTIAL
+29,Интернет-магазины с интеграциями,80,A,SOFTWARE,software,PARTIAL
+30,Инженерные онлайн-калькуляторы,80,B,ENGINEERING,engineering,PARTIAL
+31,"AI Search Visibility, представление бренда в AI",79,B/C,BUSINESS,business,PARTIAL
+32,Локальные корпоративные AI-системы,79,B,AUTOMATION,automation,PARTIAL
+33,"AI Red Teaming, защита агентов",78,C,AUTOMATION,automation,PARTIAL
+34,"Аналитика соцсетей, эффективность контента",79,B,SOCIAL MEDIA,social-media,PARTIAL
+35,Цифровые двойники оборудования,79,B,TECHNICAL,technical,PARTIAL
+36,"Industrial IoT, мониторинг оборудования",78,B,TECHNICAL,technical,PARTIAL
+37,Мониторинг энергопотребления предприятий,78,B,TECHNICAL,technical,PARTIAL
+38,Мультиязычная локализация сайтов и SEO,78,B,SOFTWARE,software,PARTIAL
+39,Корпоративные сайты,78,A,SOFTWARE,software,PARTIAL
+40,Автотестирование ПО и API,78,A/B,SOFTWARE,software,PARTIAL
+41,Модернизация устаревшего ПО,78,B,SOFTWARE,software,PARTIAL
+42,Десктопные инженерные приложения,78,B,SOFTWARE,software,PARTIAL
+43,"Управление товарными данными, B2B-каталоги",78,A/B,SOFTWARE,software,PARTIAL
+44,Локализация контента на несколько языков,77,B,BUSINESS,business,PARTIAL
+45,Автоматизация интернет-магазинов и маркетплейсов,77,A,AUTOMATION,automation,PARTIAL
+46,3D-визуализация товаров для e-commerce,77,B,3D,3d,PARTIAL
+47,Подготовка моделей к 3D-печати,76,B,3D,3d,PARTIAL
+48,AI-аватары и синтетический UGC,76,B,SOCIAL MEDIA,social-media,PARTIAL
+49,"Social Listening, мониторинг репутации",76,B,SOCIAL MEDIA,social-media,PARTIAL
+50,Исследование B2B-покупателей и компаний,75,B,BUSINESS,business,PARTIAL
+51,"Базовая киберзащита, резервное копирование",75,A/B,SOFTWARE,software,PARTIAL
+52,DevOps и мониторинг облачных систем,75,B,SOFTWARE,software,PARTIAL
+53,Мониторинг конкурентов и рынка,75,B,BUSINESS,business,PARTIAL
+54,"Производственные инструкции, техническая локализация",74,B,TECHNICAL,technical,PARTIAL
+55,Сметы и ведомости объёмов для тендеров,74,B,BUSINESS,business,PARTIAL
+56,Перевод и локализация паспортов продукции,72,B,TECHNICAL,technical,PARTIAL
+57,Статистика и обработка научных данных,73,B,SCIENCE,science,PARTIAL
+58,"Редактура научных статей, подбор журналов",70,B,SCIENCE,science,PARTIAL
+59,3D-модели для игр и виртуальных сред,69,C,3D,3d,PARTIAL
+60,Обычное создание контента для соцсетей без автоматизации,68,C,SOCIAL MEDIA,social-media,PARTIAL

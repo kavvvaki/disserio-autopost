@@ -19,6 +19,8 @@ jobs:
         run: python -m unittest discover -s tests -v && node --test "tests/*.test.mjs"
       - name: Сборка и строгая проверка 26 сайтов
         run: python ecosystem/build_units.py && python ecosystem/check_units.py
+      - name: Реестры согласованы с TRACEABILITY.csv (единый источник статусов)
+        run: python DISSERIO/DEVELOPMENT/sync_registries.py --check
       - name: Тест инструментов
         run: node ecosystem/tools/citation_test.js
       - name: Проверка конфигурации Worker (без публикации)

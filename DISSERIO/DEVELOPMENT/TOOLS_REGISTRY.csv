@@ -8,22 +8,22 @@ T06,Chat with PDF/Docs,TXT,Текст и AI-письмо,P2,NOT STARTED
 T07,AI SEO-writer статей по семантике,TXT,Текст и AI-письмо,P3,NOT STARTED
 T08,Resume and CV Builder + проверка ATS,TXT,Текст и AI-письмо,P2,NOT STARTED
 T09,Cover Letter and Email Writer,TXT,Текст и AI-письмо,P3,NOT STARTED
-T10,"Citation and Bibliography Generator (ГОСТ, APA, MLA, Chicago, Harvard)",SCI,Наука и учёба,P1,NOT STARTED
+T10,"Citation and Bibliography Generator (ГОСТ, APA, MLA, Chicago, Harvard)",SCI,Наука и учёба,P1,WORKING
 T11,Uniqueness Checker (проверка уникальности текста),TXT,Текст и AI-письмо,P3,NOT STARTED
 T12,Presentation Generator (текст → слайды),TXT,Текст и AI-письмо,P2,NOT STARTED
-T13,"Text Utilities Hub: счётчик, регистр, сравнение, транслит",TXT,Текст и AI-письмо,P1,NOT STARTED
+T13,"Text Utilities Hub: счётчик, регистр, сравнение, транслит",TXT,Текст и AI-письмо,P1,WORKING
 T14,Background Remover: удаление фона,IMG,Изображения,P1,NOT STARTED
-T15,Image Upscaler и улучшение резкости,IMG,Изображения,P1,NOT STARTED
+T15,Image Upscaler и улучшение резкости,IMG,Изображения,P1,PARTIAL
 T16,Photo Restoration and Colorize,IMG,Изображения,P2,NOT STARTED
 T17,Object Remover / Inpainting,IMG,Изображения,P2,NOT STARTED
-T18,"Image Compressor and Converter (JPG, PNG, WebP, AVIF, HEIC)",IMG,Изображения,P1,NOT STARTED
+T18,"Image Compressor and Converter (JPG, PNG, WebP, AVIF, HEIC)",IMG,Изображения,P1,WORKING
 T19,Image to Vector (PNG → SVG),IMG,Изображения,P2,NOT STARTED
-T20,ID/Passport Photo Maker под требования страны,IMG,Изображения,P1,NOT STARTED
-T21,Marketplace Photo Studio (карточки товаров),IMG,Изображения,P1,NOT STARTED
+T20,ID/Passport Photo Maker под требования страны,IMG,Изображения,P1,PARTIAL
+T21,Marketplace Photo Studio (карточки товаров),IMG,Изображения,P1,PARTIAL
 T22,AI Logo Maker,IMG,Изображения,P3,NOT STARTED
-T23,QR-code Generator (статичные и динамические),IMG,Изображения,P1,NOT STARTED
+T23,QR-code Generator (статичные и динамические),IMG,Изображения,P1,PARTIAL
 T24,Image to Text (OCR),IMG,Изображения,P1,NOT STARTED
-T25,Social Image Resizer and Templates,IMG,Изображения,P2,NOT STARTED
+T25,Social Image Resizer and Templates,IMG,Изображения,P2,PARTIAL
 T26,Speech-to-Text / Transcription,VID,Видео и аудио,P1,NOT STARTED
 T27,Auto Subtitles: авто-субтитры и перевод,VID,Видео и аудио,P1,NOT STARTED
 T28,Video Clipper: длинное видео в шорты,VID,Видео и аудио,P1,NOT STARTED
@@ -34,10 +34,10 @@ T32,"Audio Cleaner: шумоподавление, нормализация",VID,
 T33,Vocal / Stem Separator,VID,Видео и аудио,P3,NOT STARTED
 T34,Podcast to Clips and Show Notes,VID,Видео и аудио,P3,NOT STARTED
 T35,AI Avatar Video (говорящая голова),VID,Видео и аудио,P3,NOT STARTED
-T36,Video to GIF / Screen Recorder онлайн,VID,Видео и аудио,P3,NOT STARTED
+T36,Video to GIF / Screen Recorder онлайн,VID,Видео и аудио,P3,PARTIAL
 T37,YouTube Thumbnail and Title Generator,VID,Видео и аудио,P3,NOT STARTED
-T38,Universal File Converter,DOC,Документы и конвертеры,P1,NOT STARTED
-T39,"PDF Toolkit (слияние, разделение, сжатие, редактор, защита)",DOC,Документы и конвертеры,P1,NOT STARTED
+T38,Universal File Converter,DOC,Документы и конвертеры,P1,PARTIAL
+T39,"PDF Toolkit (слияние, разделение, сжатие, редактор, защита)",DOC,Документы и конвертеры,P1,PARTIAL
 T40,PDF to Word/Excel with OCR,DOC,Документы и конвертеры,P1,NOT STARTED
 T41,Document Translator с сохранением вёрстки,DOC,Документы и конвертеры,P1,NOT STARTED
 T42,PDF/Scan to CAD (DXF/DWG),CAD,CAD и 3D-инструменты,P2,NOT STARTED
@@ -47,30 +47,30 @@ T45,"E-book Converter (FB2, EPUB, MOBI, PDF)",DOC,Документы и конв
 T46,Excel and Google Sheets AI Assistant,DOC,Документы и конвертеры,P1,NOT STARTED
 T47,Table Extractor (PDF/изображение → Excel/CSV/JSON),DOC,Документы и конвертеры,P2,NOT STARTED
 T48,E-Sign: онлайн-подпись PDF (простая),DOC,Документы и конвертеры,P3,NOT STARTED
-T49,Invoice and Quote Generator,DOC,Документы и конвертеры,P3,NOT STARTED
-T50,Barcode and Label Generator,DOC,Документы и конвертеры,P2,NOT STARTED
+T49,Invoice and Quote Generator,DOC,Документы и конвертеры,P3,PARTIAL
+T50,Barcode and Label Generator,DOC,Документы и конвертеры,P2,PARTIAL
 T51,Social Scheduler Lite,SOC,Соцсети и маркетинг,P2,NOT STARTED
-T52,Link-in-bio Builder,SOC,Соцсети и маркетинг,P1,NOT STARTED
+T52,Link-in-bio Builder,SOC,Соцсети и маркетинг,P1,PARTIAL
 T53,Public Profile Analytics,SOC,Соцсети и маркетинг,P2,NOT STARTED
-T54,"Hashtag, Caption and Bio Generator",SOC,Соцсети и маркетинг,P1,NOT STARTED
+T54,"Hashtag, Caption and Bio Generator",SOC,Соцсети и маркетинг,P1,PARTIAL
 T55,Telegram Channel Analytics and Growth Toolkit,SOC,Соцсети и маркетинг,P2,NOT STARTED
 T56,Comment and DM Auto-reply Builder,SOC,Соцсети и маркетинг,P2,NOT STARTED
 T57,Brand Monitoring and Social Listening,SOC,Соцсети и маркетинг,P3,NOT STARTED
-T58,"UTM Builder, Short Links and Click Analytics",SOC,Соцсети и маркетинг,P1,NOT STARTED
+T58,"UTM Builder, Short Links and Click Analytics",SOC,Соцсети и маркетинг,P1,WORKING
 T59,Ad Library Explorer (публичные библиотеки рекламы),SOC,Соцсети и маркетинг,P3,NOT STARTED
 T60,Google Maps Reviews Reply Assistant,SOC,Соцсети и маркетинг,P3,NOT STARTED
-T61,Newsletter and Content Calendar Planner,SOC,Соцсети и маркетинг,P3,NOT STARTED
+T61,Newsletter and Content Calendar Planner,SOC,Соцсети и маркетинг,P3,PARTIAL
 T62,AI Search Visibility Tracker,SEO,SEO и AI-поиск,P1,NOT STARTED
 T63,Keyword Research (многоязычный),SEO,SEO и AI-поиск,P2,NOT STARTED
 T64,"Rank Tracker (Google, Yandex, Bing)",SEO,SEO и AI-поиск,P3,NOT STARTED
-T65,Site SEO Auditor and Crawler,SEO,SEO и AI-поиск,P1,NOT STARTED
-T66,"llms.txt, robots.txt, Schema and Sitemap Generator",SEO,SEO и AI-поиск,P1,NOT STARTED
+T65,Site SEO Auditor and Crawler,SEO,SEO и AI-поиск,P1,PARTIAL
+T66,"llms.txt, robots.txt, Schema and Sitemap Generator",SEO,SEO и AI-поиск,P1,WORKING
 T67,Content Optimizer,SEO,SEO и AI-поиск,P3,NOT STARTED
-T68,Meta Tags and Open Graph Previewer,SEO,SEO и AI-поиск,P1,NOT STARTED
+T68,Meta Tags and Open Graph Previewer,SEO,SEO и AI-поиск,P1,WORKING
 T69,Accessibility (WCAG 2.2) Scanner,SEO,SEO и AI-поиск,P2,NOT STARTED
 T70,Uptime and Performance Monitor,SEO,SEO и AI-поиск,P2,NOT STARTED
-T71,Marketplace Profit and Fee Calculator,ECO,E-commerce и маркетплейсы,P1,NOT STARTED
-T72,Product Card Generator,ECO,E-commerce и маркетплейсы,P1,NOT STARTED
+T71,Marketplace Profit and Fee Calculator,ECO,E-commerce и маркетплейсы,P1,PARTIAL
+T72,Product Card Generator,ECO,E-commerce и маркетплейсы,P1,PARTIAL
 T73,Marketplace Analytics,ECO,E-commerce и маркетплейсы,P3,NOT STARTED
 T74,Competitor Price Monitor,ECO,E-commerce и маркетплейсы,P3,NOT STARTED
 T75,"Product Feed Converter (YML, Google Merchant, Meta, Excel)",ECO,E-commerce и маркетплейсы,P2,NOT STARTED
@@ -78,13 +78,13 @@ T76,Product Video from Images,ECO,E-commerce и маркетплейсы,P3,NOT 
 T77,Review and Q&A Reply Assistant для маркетплейсов,ECO,E-commerce и маркетплейсы,P3,NOT STARTED
 T78,Screenshot and HTML to PDF API,DEV,Разработчики и API,P2,NOT STARTED
 T79,Background Removal / OCR / Convert API,DEV,Разработчики и API,P2,NOT STARTED
-T80,"JSON, XML, YAML, SQL, Regex and Cron Tools",DEV,Разработчики и API,P2,NOT STARTED
+T80,"JSON, XML, YAML, SQL, Regex and Cron Tools",DEV,Разработчики и API,P2,PARTIAL
 T81,Webhook Tester and API Mock,DEV,Разработчики и API,P3,NOT STARTED
 T82,AI Website Builder для малого бизнеса,DEV,Разработчики и API,P3,NOT STARTED
 T83,Status Page and Changelog Hosting,DEV,Разработчики и API,P3,NOT STARTED
 T84,Equipment Digital Passport + CMMS Lite (SaaS),BIZ,"Производство, бизнес, тендеры",P1,NOT STARTED
 T85,Spare Parts Catalog and Analog Finder,BIZ,"Производство, бизнес, тендеры",P2,NOT STARTED
-T86,Engineering Calculators Hub,BIZ,"Производство, бизнес, тендеры",P1,NOT STARTED
+T86,Engineering Calculators Hub,BIZ,"Производство, бизнес, тендеры",P1,PARTIAL
 T87,Drawing Checker (оформление чертежа по ГОСТ/ЕСКД),CAD,CAD и 3D-инструменты,P3,NOT STARTED
 T88,CAD Configurator Builder,CAD,CAD и 3D-инструменты,P3,NOT STARTED
 T89,Digital Product Passport (DPP) Creator,BIZ,"Производство, бизнес, тендеры",P2,NOT STARTED
@@ -93,11 +93,11 @@ T91,Tender Finder and Alerts,BIZ,"Производство, бизнес, тен
 T92,Tender Document Checker and Bid Estimator,BIZ,"Производство, бизнес, тендеры",P3,NOT STARTED
 T93,3D Print Quote and Mesh Repair,CAD,CAD и 3D-инструменты,P3,NOT STARTED
 T94,Online STEP/DWG Viewer with Measurements,CAD,CAD и 3D-инструменты,P2,NOT STARTED
-T95,"Online Statistics (t-тест, ANOVA, регрессия) на русском",SCI,Наука и учёба,P2,NOT STARTED
+T95,"Online Statistics (t-тест, ANOVA, регрессия) на русском",SCI,Наука и учёба,P2,PARTIAL
 T96,"Journal Finder (Scopus, WoS, ВАК, РИНЦ, ККСОН)",SCI,Наука и учёба,P2,NOT STARTED
-T97,"Thesis Formatting Checker (ГОСТ 7.32, 7.0.11, требования вузов)",SCI,Наука и учёба,P1,NOT STARTED
+T97,"Thesis Formatting Checker (ГОСТ 7.32, 7.0.11, требования вузов)",SCI,Наука и учёба,P1,PARTIAL
 T98,Abstract and Annotation Translator RU/EN/KK,SCI,Наука и учёба,P2,NOT STARTED
-T99,Flashcards and Quiz Maker,SCI,Наука и учёба,P3,NOT STARTED
+T99,Flashcards and Quiz Maker,SCI,Наука и учёба,P3,PARTIAL
 T100,Math and Formula Solver с пошаговым решением,SCI,Наука и учёба,P3,NOT STARTED
 T101,LaTeX / Formula Editor and OCR,SCI,Наука и учёба,P3,NOT STARTED
 T102,Telegram Bot and Mini App Builder,BOT,"Боты, мессенджеры, голосовые агенты",P2,NOT STARTED
