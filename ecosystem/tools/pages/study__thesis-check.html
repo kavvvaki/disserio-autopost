@@ -1,0 +1,43 @@
+<!--{"unit":"study","slug":"thesis-check","match":"Thesis Formatting","title":"","lead":"Загрузите .docx и проверьте поля, шрифт, интервал и абзацный отступ. Требования настраиваются под ваш вуз. Файл не покидает ваше устройство.","assets":["jszip.min.js"]}-->
+<script src="jszip.min.js"></script>
+<section><h2>Требования</h2><p>Поставлены типовые значения: поля 30/10/20/20 мм, Times New Roman 12–14 пт, интервал 1,5, отступ 1,25 см. В ГОСТ 7.32-2017 правое поле указано 15 мм, а требования вузов различаются (например, интервал бывает 1,0 или 1,5). Сверьте со своей методичкой и измените значения ниже.</p>
+<div class="f"><label>Поле слева, мм (не меньше)<input id="rl" type="number" value="30"></label><label>Поле справа, мм (не меньше)<input id="rr" type="number" value="10"></label><label>Поле сверху, мм (не меньше)<input id="rt" type="number" value="20"></label><label>Поле снизу, мм (не меньше)<input id="rb" type="number" value="20"></label><label>Шрифт<input id="rf" value="Times New Roman"></label><label>Размер, пт (от)<input id="rs1" type="number" value="12"></label><label>Размер, пт (до)<input id="rs2" type="number" value="14"></label><label>Междустрочный интервал<input id="ri" type="number" step="0.05" value="1.5"></label><label>Абзацный отступ, см<input id="rn" type="number" step="0.05" value="1.25"></label></div>
+<label style="margin-top:1rem">Документ .docx<input id="f" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+<div id="err" class="note" style="display:none"></div><div class="out" id="o">Файл не выбран.</div>
+<p><small>Проверяются основные абзацы (длиннее 60 знаков, не заголовки и не списки). Значения берутся из настроек абзаца, его стиля и стиля по умолчанию; сложные случаи (поля в нескольких разделах, текст в таблицах, номера страниц, оглавление, список литературы) здесь не проверяются, как и сама структура работы. Старый формат .doc не поддерживается: сохраните как .docx. Это помощник, а не замена нормоконтроля.</small></p></section>
+<script>(function(){const $=i=>document.getElementById(i);const NS="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const W=(el,n)=>{for(const c of el.children)if(c.localName===n)return c;return null};const A=(el,n)=>el?el.getAttributeNS(NS,n)||el.getAttribute("w:"+n):null;
+const tw2mm=t=>t/56.6929,tw2cm=t=>t/566.929;
+function styles(xml){const d=new DOMParser().parseFromString(xml,"application/xml"),map={},def={};const dd=d.getElementsByTagNameNS(NS,"docDefaults")[0];
+if(dd){def.rPr=dd.getElementsByTagNameNS(NS,"rPrDefault")[0]?.getElementsByTagNameNS(NS,"rPr")[0];def.pPr=dd.getElementsByTagNameNS(NS,"pPrDefault")[0]?.getElementsByTagNameNS(NS,"pPr")[0]}
+for(const s of d.getElementsByTagNameNS(NS,"style")){const id=A(s,"styleId");map[id]={id,type:A(s,"type"),name:A(W(s,"name"),"val")||"",based:A(W(s,"basedOn"),"val"),def:A(s,"default")==="1",pPr:W(s,"pPr"),rPr:W(s,"rPr")}}return{map,def}}
+function chain(S,id){const out=[];let g=0;while(id&&S.map[id]&&g++<10){out.push(S.map[id]);id=S.map[id].based}return out}
+function pick(els,path){for(const e of els){if(!e)continue;let c=e;for(const p of path.slice(0,-1)){c=c&&W(c,p)}if(c){const x=W(c,path[path.length-1]);if(x)return x}}return null}
+function analyze(doc,S){const body=doc.getElementsByTagNameNS(NS,"body")[0];const res={margins:null,size:null,ps:0,paras:0,fonts:{},sizes:{},spacing:{},indent:{},align:{}};
+const sect=[...doc.getElementsByTagNameNS(NS,"sectPr")];const last=sect[sect.length-1];if(last){const m=W(last,"pgMar"),z=W(last,"pgSz");if(m)res.margins={l:tw2mm(+A(m,"left")),r:tw2mm(+A(m,"right")),t:tw2mm(+A(m,"top")),b:tw2mm(+A(m,"bottom"))};if(z)res.size={w:+A(z,"w"),h:+A(z,"h")}}
+const defStyle=Object.values(S.map).find(s=>s.type==="paragraph"&&s.def);
+for(const p of body.children){if(p.localName!=="p")continue;const txt=[...p.getElementsByTagNameNS(NS,"t")].map(t=>t.textContent).join("");if(txt.length<60)continue;
+const pPr=W(p,"pPr"),sid=pPr&&A(W(pPr,"pStyle"),"val")||(defStyle&&defStyle.id);const ch=chain(S,sid);const sname=(ch[0]?.name||"").toLowerCase();if(/heading|заголовок|title|toc|оглавление|caption|list|список/.test(sname)||(pPr&&W(pPr,"numPr")))continue;res.paras++;
+const pp=[pPr,...ch.map(c=>c.pPr),S.def.pPr];
+const sp=pick(pp,["spacing"]);let line=null;if(sp&&A(sp,"line")){const lr=A(sp,"lineRule")||"auto";if(lr==="auto")line=+A(sp,"line")/240}const lk=line===null?"не задан":line.toFixed(2);res.spacing[lk]=(res.spacing[lk]||0)+1;
+const ind=pick(pp,["ind"]);const fl=ind&&A(ind,"firstLine")?tw2cm(+A(ind,"firstLine")):0;const ik=fl.toFixed(2);res.indent[ik]=(res.indent[ik]||0)+1;
+const jc=A(pick(pp,["jc"]),"val")||"left";res.align[jc]=(res.align[jc]||0)+1;
+// шрифты и размеры по символам прямых run
+for(const r of p.getElementsByTagNameNS(NS,"r")){const t=[...r.getElementsByTagNameNS(NS,"t")].map(x=>x.textContent).join("");if(!t.trim())continue;const rs=A(W(r,"rPr")&&W(W(r,"rPr"),"rStyle"),"val");const rc=rs?chain(S,rs):[];const rp=[W(r,"rPr"),...rc.map(c=>c.rPr),...ch.map(c=>c.rPr),S.def.rPr];
+const fo=pick(rp,["rFonts"]);const fn=(fo&&(A(fo,"ascii")||A(fo,"hAnsi")||A(fo,"cs")))||"не задан (тема)";const sz=pick(rp,["sz"]);const sv=sz?+A(sz,"val")/2:null;res.fonts[fn]=(res.fonts[fn]||0)+t.length;const k=sv===null?"не задан":String(sv);res.sizes[k]=(res.sizes[k]||0)+t.length}}
+return res}
+const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);const tot=o=>Object.values(o).reduce((a,b)=>a+b,0);const pct=(o,k)=>tot(o)?Math.round((o[k]||0)/tot(o)*100):0;
+function show(r){const n=i=>parseFloat($(i).value),L=[],ok=(c,t,d)=>L.push((c?"✓ ":"✗ ")+t+(d?" — "+d:""));const tol=.6;
+if(r.size){const a4=Math.abs(r.size.w-11906)<60&&Math.abs(r.size.h-16838)<60;ok(a4,"Формат страницы A4",a4?"":Math.round(r.size.w/56.6929)+"×"+Math.round(r.size.h/56.6929)+" мм")}
+if(r.margins){[["l","слева"],["r","справа"],["t","сверху"],["b","снизу"]].forEach(([k,nm])=>{const need=n("r"+k);ok(r.margins[k]+tol>=need,"Поле "+nm+" не меньше "+need+" мм","в документе "+r.margins[k].toFixed(1)+" мм")})}else L.push("? Поля не найдены в документе");
+if(!r.paras){L.push("? Основные абзацы не найдены (текст слишком короткий или в таблицах).");$("o").textContent=L.join("\n");return}
+L.push("\nПроверено основных абзацев: "+r.paras);const font=$("rf").value.trim().toLowerCase();const fp=top(r.fonts);const good=Object.entries(r.fonts).filter(([k])=>k.toLowerCase()===font).reduce((a,[,v])=>a+v,0);const gp=tot(r.fonts)?Math.round(good/tot(r.fonts)*100):0;ok(gp>=95,"Шрифт "+$("rf").value,"соответствует "+gp+"% текста; чаще всего: "+(fp[0]?fp[0][0]:"—"));
+const s1=n("rs1"),s2=n("rs2");const sg=Object.entries(r.sizes).filter(([k])=>k!=="не задан"&&+k>=s1&&+k<=s2).reduce((a,[,v])=>a+v,0);const sp=tot(r.sizes)?Math.round(sg/tot(r.sizes)*100):0;ok(sp>=95,"Размер шрифта "+s1+"–"+s2+" пт","соответствует "+sp+"% текста; чаще всего: "+(top(r.sizes)[0]?top(r.sizes)[0][0]:"—"));
+const iv=n("ri");const ig=Object.entries(r.spacing).filter(([k])=>k!=="не задан"&&Math.abs(+k-iv)<.06).reduce((a,[,v])=>a+v,0);const ip=Math.round(ig/r.paras*100);ok(ip>=90,"Междустрочный интервал "+iv,"у "+ip+"% абзацев; чаще всего: "+top(r.spacing)[0][0]);
+const nv=n("rn");const ng=Object.entries(r.indent).filter(([k])=>Math.abs(+k-nv)<.06).reduce((a,[,v])=>a+v,0);const np=Math.round(ng/r.paras*100);ok(np>=90,"Абзацный отступ "+nv+" см","у "+np+"% абзацев; чаще всего: "+top(r.indent)[0][0]+" см");
+const jp=pct(r.align,"both");ok(jp>=90,"Выравнивание по ширине","у "+jp+"% абзацев");
+$("o").textContent=L.join("\n")}
+async function run(){const f=$("f").files[0];$("err").style.display="none";if(!f)return;if(!/\.docx$/i.test(f.name)){$("err").style.display="block";$("err").textContent="Нужен файл .docx.";return}
+try{const z=await JSZip.loadAsync(await f.arrayBuffer());const dx=await z.file("word/document.xml").async("string");const sx=z.file("word/styles.xml")?await z.file("word/styles.xml").async("string"):"<w:styles xmlns:w=\""+NS+"\"/>";
+const doc=new DOMParser().parseFromString(dx,"application/xml");show(analyze(doc,styles(sx)))}catch(e){$("o").textContent="";$("err").style.display="block";$("err").textContent="Не удалось прочитать файл: он повреждён или защищён паролем."}}
+$("f").onchange=run;document.querySelectorAll(".f input").forEach(i=>i.oninput=run)})();</script>

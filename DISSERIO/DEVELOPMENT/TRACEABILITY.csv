@@ -155,7 +155,7 @@ T93,инструмент,3D Print Quote and Mesh Repair,cad,S11+,НЕ НАЧАТ
 T94,инструмент,Online STEP/DWG Viewer with Measurements,cad,S11,НЕ НАЧАТО,,
 T95,инструмент,"Online Statistics (t-тест, ANOVA, регрессия) на русском",study,S11,НЕ НАЧАТО,,
 T96,инструмент,"Journal Finder (Scopus, WoS, ВАК, РИНЦ, ККСОН)",study,S11,НЕ НАЧАТО,,
-T97,инструмент,"Thesis Formatting Checker (ГОСТ 7.32, 7.0.11, требования вузов)",study,S5,НЕ НАЧАТО,,
+T97,инструмент,"Thesis Formatting Checker (ГОСТ 7.32, 7.0.11, требования вузов)",study,S5,"ЧАСТИЧНО: проверка .docx (поля, шрифт, размер, интервал, отступ, выравнивание) по настраиваемым требованиям; без структуры работы, нумерации, оглавления, литературы. Проверено на двух эталонных docx",study.disserio.com/thesis-check/,2026-12-19
 T98,инструмент,Abstract and Annotation Translator RU/EN/KK,study,S11,НЕ НАЧАТО,,
 T99,инструмент,Flashcards and Quiz Maker,study,S11+,НЕ НАЧАТО,,
 T100,инструмент,Math and Formula Solver с пошаговым решением,study,S11+,НЕ НАЧАТО,,
