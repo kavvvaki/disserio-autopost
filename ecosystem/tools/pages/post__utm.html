@@ -1,0 +1,10 @@
+<!--{"unit":"post","slug":"utm","match":"UTM Builder","title":"UTM-конструктор","lead":"Собирает ссылку с UTM-метками для учёта переходов. Работает в браузере. Короткие ссылки и статистика кликов появятся позже."}-->
+<section><h2>Параметры</h2><div class="f"><label>Адрес страницы<input id="u" placeholder="https://example.com/page"></label><label>utm_source (источник)<input id="s" placeholder="instagram"></label><label>utm_medium (канал)<input id="m" placeholder="social"></label><label>utm_campaign (кампания)<input id="c"></label><label>utm_term (ключ, по желанию)<input id="te"></label><label>utm_content (вариант, по желанию)<input id="co"></label></div>
+<div class="out" id="o" aria-live="polite">Заполните адрес, источник и канал.</div><div class="row"><button id="cp" type="button">Копировать ссылку</button></div>
+<p><small>Метки в нижнем регистре и без пробелов проще анализировать. Не добавляйте в метки личные данные.</small></p></section>
+<script>(function(){const $=i=>document.getElementById(i);let cur="";
+function go(){const raw=$("u").value.trim();let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:"https://"+raw);if(!raw||!u.hostname.includes("."))throw 0}catch(e){$("o").textContent="Введите корректный адрес страницы.";cur="";return}
+const m={utm_source:"s",utm_medium:"m",utm_campaign:"c",utm_term:"te",utm_content:"co"};let miss=[];
+for(const k in m){const v=$(m[k]).value.trim();if(v)u.searchParams.set(k,v);else{u.searchParams.delete(k);if(k==="utm_source"||k==="utm_medium")miss.push(k)}}
+cur=u.toString().replace(/\+/g,"%20");$("o").textContent=cur+(miss.length?"\n\nНе заполнено: "+miss.join(", "):"")}
+document.querySelectorAll("input").forEach(i=>i.oninput=go);$("cp").onclick=()=>{if(cur&&navigator.clipboard)navigator.clipboard.writeText(cur)}})();</script>

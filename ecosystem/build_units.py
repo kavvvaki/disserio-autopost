@@ -68,7 +68,20 @@ UNITS = [u for u in json.load(open(os.path.join(ROOT, "units.json"), encoding="u
 def uid_of(u):
     i = u["id"]; return i[6:] if i.startswith("tools-") else i
 LIVE = {"portal"}
-LIVE_TOOLS = {"Citation and Bibliography Generator (ГОСТ, APA, MLA, Chicago, Harvard)": "citation"}  # реально работающие инструменты
+def load_pages():
+    out = []; d = os.path.join(ROOT, "tools", "pages")
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        raw = open(os.path.join(d, fn), encoding="utf-8").read()
+        m = re.match(r"<!--(\{.*?\})-->\n?", raw, re.S); meta = json.loads(m.group(1)); meta["body"] = raw[m.end():]; out.append(meta)
+    return out
+PAGES = load_pages()
+class _Live(dict):  # (unit, имя инструмента из реестра) -> slug
+    pass
+def live_slug(uid, name):
+    if uid == "study" and name.startswith("Citation and Bibliography"): return "citation"
+    for p in PAGES:
+        if p["unit"] == uid and p["match"] in name: return p["slug"]
+    return None
 PUBLIC = {"soavtor": "Соавтор", "portal": "Портал"}  # подписи для посетителей (служебные пометки из реестра не показываем)
 
 CSS = """*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
@@ -99,7 +112,7 @@ def page(uid, th, title, lead, items, kind, host, custom=None, path=""):
     logo = os.path.join(BRAND, "units", f"{uid}.svg"); logo = logo if os.path.exists(logo) else os.path.join(BRAND, "mark.svg")
     lis = ""
     for it in items:
-        if it[0] == "tool" and it[1] in LIVE_TOOLS: lis += f'<li><a href="/{LIVE_TOOLS[it[1]]}/">{E(it[1])}</a><small>инструмент · работает в браузере</small></li>'
+        if it[0] == "tool" and live_slug(uid, it[1]): lis += f'<li><a href="/{live_slug(uid, it[1])}/">{E(it[1])}</a><small>инструмент · работает в браузере</small></li>'
         elif it[0] == "tool": lis += f'<li>{E(it[1])}<small>инструмент · этап {E(it[2])} · в разработке</small></li>'
         else: lis += f'<li>{E(it[1])}<small>услуга · по заявке</small></li>'
     bars = "".join(f'<a href="https://{E(u["host"])}/">{E(PUBLIC.get(u["id"], u["name"]))}</a>' for u in UNITS if u["state"] in ("live", "external") and u["host"] != host)
@@ -160,6 +173,10 @@ def main():
         if uid == "study":
             os.makedirs(os.path.join(d, "citation"))
             open(os.path.join(d, "citation", "index.html"), "w", encoding="utf-8").write(page(uid, th, "Генератор списка литературы", "ГОСТ Р 7.0.100-2018 и APA 7: книга, статья, сайт. Работает в браузере.", [], "tool", u["host"], custom=citation_body(), path="citation/"))
+        for p in PAGES:
+            if p["unit"] != uid: continue
+            os.makedirs(os.path.join(d, p["slug"]))
+            open(os.path.join(d, p["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, p["title"], p["lead"], [], "tool", u["host"], custom=f"<style>{CSS_TOOL}</style>" + p["body"], path=p["slug"] + "/"))
         open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n"); n += 1; rep.append((u["host"], len(items)))
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]
 

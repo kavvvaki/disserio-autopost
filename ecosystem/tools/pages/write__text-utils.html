@@ -1,0 +1,11 @@
+<!--{"unit":"write","slug":"text-utils","match":"Text Utilities","title":"Счётчик символов и преобразователь текста","lead":"Символы, слова, предложения, время чтения, регистр и чистка пробелов. Работает в браузере."}-->
+<section><h2>Ваш текст</h2><label>Текст<textarea id="tx" style="min-height:10rem"></textarea></label>
+<div class="row"><button class="s" data-a="up" type="button">ВЕРХНИЙ РЕГИСТР</button><button class="s" data-a="low" type="button">нижний регистр</button><button class="s" data-a="sent" type="button">Как в предложении</button><button class="s" data-a="title" type="button">Каждое Слово С Заглавной</button><button class="s" data-a="sp" type="button">Убрать лишние пробелы</button><button class="s" data-a="br" type="button">Убрать пустые строки</button><button class="s" data-a="copy" type="button">Копировать</button></div>
+<ul class="grid" id="st" style="margin-top:1rem"></ul><p><small>Текст остаётся в вашем браузере. Время чтения: 200 слов в минуту, оценка.</small></p></section>
+<script>(function(){const $=i=>document.getElementById(i),t=$("tx");
+function stats(){const s=t.value,w=(s.match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu)||[]).length,sen=(s.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[]).filter(x=>x.trim()).length,p=s.split(/\n\s*\n/).filter(x=>x.trim()).length;
+const rows=[["Символов с пробелами",[...s].length],["Символов без пробелов",[...s.replace(/\s/g,"")].length],["Слов",w],["Предложений",sen],["Абзацев",p],["Чтение, мин",w?Math.max(1,Math.round(w/200)):0]];
+$("st").innerHTML="";rows.forEach(r=>{const li=document.createElement("li");li.textContent=r[0]+": "+r[1];$("st").appendChild(li)})}
+const f={up:s=>s.toUpperCase(),low:s=>s.toLowerCase(),sent:s=>s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),title:s=>s.toLowerCase().replace(/(^|[\s\-(«"])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),sp:s=>s.replace(/[ \t]+/g," ").replace(/ +\n/g,"\n").trim(),br:s=>s.replace(/\n\s*\n+/g,"\n").trim()};
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="copy"){if(navigator.clipboard)navigator.clipboard.writeText(t.value)}else{t.value=f[a](t.value);stats()}});
+t.oninput=stats;stats()})();</script>

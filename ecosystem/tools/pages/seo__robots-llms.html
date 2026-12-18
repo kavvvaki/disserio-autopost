@@ -1,0 +1,15 @@
+<!--{"unit":"seo","slug":"robots-llms","match":"llms.txt","title":"Генератор robots.txt и llms.txt","lead":"Соберите robots.txt с правилами для поисковиков и ИИ-ботов и черновик llms.txt. Работает в браузере."}-->
+<section><h2>robots.txt</h2><div class="f"><label>Адрес сайта<input id="site" placeholder="https://example.com"></label><label>Закрыть от всех (по одному пути на строку)<textarea id="dis" placeholder="/admin/&#10;/cart/"></textarea></label></div>
+<h3>ИИ-боты</h3><div class="f" id="bots"></div><div class="out" id="ro"></div><div class="row"><button id="cr" type="button">Копировать robots.txt</button></div>
+<h2>llms.txt (черновик)</h2><div class="f"><label>Название сайта<input id="ln"></label><label>Описание в одну-две фразы<textarea id="ld"></textarea></label><label>Важные страницы (по строке: Название | адрес | описание)<textarea id="ll" style="min-height:7rem"></textarea></label></div><div class="out" id="lo"></div><div class="row"><button id="cl" type="button">Копировать llms.txt</button></div>
+<p><small>Файл robots.txt не защищает данные: он лишь просьба к роботам. llms.txt пока не стандарт и не гарантирует учёт в ИИ-поиске. Названия ботов проверьте в документации их владельцев.</small></p></section>
+<script>(function(){const $=i=>document.getElementById(i);const B=[["GPTBot","OpenAI (обучение)"],["OAI-SearchBot","OpenAI (поиск)"],["ClaudeBot","Anthropic"],["PerplexityBot","Perplexity"],["Google-Extended","Google (обучение Gemini)"],["CCBot","Common Crawl"]];
+B.forEach(b=>{const l=document.createElement("label");l.textContent=b[0]+" — "+b[1];const s=document.createElement("select");s.id="b_"+b[0];[["","не указывать"],["allow","разрешить"],["block","запретить"]].forEach(o=>{const e=document.createElement("option");e.value=o[0];e.textContent=o[1];s.appendChild(e)});l.appendChild(s);$("bots").appendChild(l)});
+const site=()=>$("site").value.trim().replace(/\/+$/,"");
+function r(){let o="User-agent: *\n";const d=$("dis").value.split("\n").map(x=>x.trim()).filter(Boolean);if(d.length)d.forEach(x=>o+="Disallow: "+(x[0]==="/"?x:"/"+x)+"\n");else o+="Disallow:\n";
+B.forEach(b=>{const v=$("b_"+b[0]).value;if(v)o+="\nUser-agent: "+b[0]+"\n"+(v==="block"?"Disallow: /\n":"Allow: /\n")});
+if(site())o+="\nSitemap: "+site()+"/sitemap.xml\n";$("ro").textContent=o}
+function l(){let o="# "+($("ln").value.trim()||"Название сайта")+"\n";const d=$("ld").value.trim();if(d)o+="\n> "+d.replace(/\n+/g," ")+"\n";const ls=$("ll").value.split("\n").map(x=>x.split("|").map(y=>y.trim())).filter(x=>x[0]&&x[1]);
+if(ls.length){o+="\n## Основные страницы\n\n";ls.forEach(x=>o+="- ["+x[0]+"]("+x[1]+")"+(x[2]?": "+x[2]:"")+"\n")}$("lo").textContent=o}
+document.querySelectorAll("input,textarea,select").forEach(e=>e.addEventListener("input",()=>{r();l()}));r();l();
+$("cr").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($("ro").textContent);$("cl").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($("lo").textContent)})();</script>

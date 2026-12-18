@@ -1,0 +1,13 @@
+<!--{"unit":"seo","slug":"meta-og","match":"Meta Tags","title":"Мета-теги и Open Graph: код и превью","lead":"Заполните поля и получите HTML-код, длины и примерное превью в поиске и в соцсетях. Работает в браузере."}-->
+<section><h2>Данные страницы</h2><div class="f"><label>Заголовок (title)<input id="t"></label><label>Описание (description)<textarea id="d"></textarea></label><label>Адрес страницы (canonical)<input id="u" placeholder="https://example.com/page/"></label><label>Картинка для соцсетей (URL, 1200×630)<input id="i"></label><label>Название сайта<input id="n"></label></div>
+<div id="w" class="note" style="display:none"></div><h3>Превью в поиске (примерное)</h3><div class="out" id="pv"></div><h3>Код для &lt;head&gt;</h3><div class="out" id="co"></div><div class="row"><button id="cp" type="button">Копировать код</button></div>
+<p><small>Рекомендуемые длины ориентировочны: поисковики обрезают по ширине в пикселях, а не по символам. Идеального заголовка не существует: пишите для человека.</small></p></section>
+<script>(function(){const $=i=>document.getElementById(i);const e=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function go(){const t=$("t").value.trim(),d=$("d").value.trim().replace(/\s+/g," "),u=$("u").value.trim(),i=$("i").value.trim(),n=$("n").value.trim(),w=[];
+if(t.length>60)w.push("Заголовок "+t.length+" симв.: вероятно, будет обрезан (ориентир до 60).");if(d.length>160)w.push("Описание "+d.length+" симв.: вероятно, будет обрезано (ориентир до 160).");if(t&&t.length<20)w.push("Заголовок короткий.");if(!d)w.push("Нет описания.");if(u&&!/^https?:\/\//i.test(u))w.push("Адрес должен начинаться с https://");
+$("w").style.display=w.length?"block":"none";$("w").textContent=w.join(" ");
+$("pv").textContent=(n||"сайт")+"\n"+(t||"Заголовок страницы")+"\n"+(u||"https://…")+"\n"+(d.slice(0,160)||"Описание страницы…");
+let c="<title>"+e(t)+"</title>\n<meta name=\"description\" content=\""+e(d)+"\">\n";if(u)c+="<link rel=\"canonical\" href=\""+e(u)+"\">\n";
+c+="<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\""+e(t)+"\">\n<meta property=\"og:description\" content=\""+e(d)+"\">\n";if(u)c+="<meta property=\"og:url\" content=\""+e(u)+"\">\n";if(n)c+="<meta property=\"og:site_name\" content=\""+e(n)+"\">\n";if(i)c+="<meta property=\"og:image\" content=\""+e(i)+"\">\n";
+c+="<meta name=\"twitter:card\" content=\""+(i?"summary_large_image":"summary")+"\">\n";$("co").textContent=c}
+document.querySelectorAll("input,textarea").forEach(x=>x.oninput=go);go();$("cp").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($("co").textContent)})();</script>

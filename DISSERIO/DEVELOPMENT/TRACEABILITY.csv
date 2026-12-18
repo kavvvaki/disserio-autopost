@@ -71,12 +71,12 @@ T09,инструмент,Cover Letter and Email Writer,write,S11+,НЕ НАЧА�
 T10,инструмент,"Citation and Bibliography Generator (ГОСТ, APA, MLA, Chicago, Harvard)",study,S5,"РАБОТАЕТ (noindex, проверено локально и тестами node)",study.disserio.com/citation/; ecosystem/tools/citation_test.js,2026-12-19
 T11,инструмент,Uniqueness Checker (проверка уникальности текста),write,S11+,НЕ НАЧАТО,,
 T12,инструмент,Presentation Generator (текст → слайды),write,S11,НЕ НАЧАТО,,
-T13,инструмент,"Text Utilities Hub: счётчик, регистр, сравнение, транслит",write,S5,НЕ НАЧАТО,,
+T13,инструмент,"Text Utilities Hub: счётчик, регистр, сравнение, транслит",write,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",write.disserio.com/text-utils/,2026-12-19
 T14,инструмент,Background Remover: удаление фона,images,S5,НЕ НАЧАТО,,
 T15,инструмент,Image Upscaler и улучшение резкости,images,S5,НЕ НАЧАТО,,
 T16,инструмент,Photo Restoration and Colorize,images,S11,НЕ НАЧАТО,,
 T17,инструмент,Object Remover / Inpainting,images,S11,НЕ НАЧАТО,,
-T18,инструмент,"Image Compressor and Converter (JPG, PNG, WebP, AVIF, HEIC)",images,S5,НЕ НАЧАТО,,
+T18,инструмент,"Image Compressor and Converter (JPG, PNG, WebP, AVIF, HEIC)",images,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",images.disserio.com/compress/,2026-12-19
 T19,инструмент,Image to Vector (PNG → SVG),images,S11,НЕ НАЧАТО,,
 T20,инструмент,ID/Passport Photo Maker под требования страны,images,S5,НЕ НАЧАТО,,
 T21,инструмент,Marketplace Photo Studio (карточки товаров),images,S5,НЕ НАЧАТО,,
@@ -116,7 +116,7 @@ T54,инструмент,"Hashtag, Caption and Bio Generator",post,S5,НЕ НА�
 T55,инструмент,Telegram Channel Analytics and Growth Toolkit,post,S11,НЕ НАЧАТО,,
 T56,инструмент,Comment and DM Auto-reply Builder,post,S11,НЕ НАЧАТО,,
 T57,инструмент,Brand Monitoring and Social Listening,post,S11+,НЕ НАЧАТО,,
-T58,инструмент,"UTM Builder, Short Links and Click Analytics",post,S5,НЕ НАЧАТО,,
+T58,инструмент,"UTM Builder, Short Links and Click Analytics",post,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок) ЧАСТИЧНО",post.disserio.com/utm/ (только UTM; короткие ссылки и клики позже),2026-12-19
 T59,инструмент,Ad Library Explorer (публичные библиотеки рекламы),post,S11+,НЕ НАЧАТО,,
 T60,инструмент,Google Maps Reviews Reply Assistant,post,S11+,НЕ НАЧАТО,,
 T61,инструмент,Newsletter and Content Calendar Planner,post,S11+,НЕ НАЧАТО,,
@@ -124,9 +124,9 @@ T62,инструмент,AI Search Visibility Tracker,seo,S5,НЕ НАЧАТО,,
 T63,инструмент,Keyword Research (многоязычный),seo,S11,НЕ НАЧАТО,,
 T64,инструмент,"Rank Tracker (Google, Yandex, Bing)",seo,S11+,НЕ НАЧАТО,,
 T65,инструмент,Site SEO Auditor and Crawler,seo,S5,НЕ НАЧАТО,,
-T66,инструмент,"llms.txt, robots.txt, Schema and Sitemap Generator",seo,S5,НЕ НАЧАТО,,
+T66,инструмент,"llms.txt, robots.txt, Schema and Sitemap Generator",seo,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",seo.disserio.com/robots-llms/,2026-12-19
 T67,инструмент,Content Optimizer,seo,S11+,НЕ НАЧАТО,,
-T68,инструмент,Meta Tags and Open Graph Previewer,seo,S5,НЕ НАЧАТО,,
+T68,инструмент,Meta Tags and Open Graph Previewer,seo,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",seo.disserio.com/meta-og/,2026-12-19
 T69,инструмент,Accessibility (WCAG 2.2) Scanner,seo,S11,НЕ НАЧАТО,,
 T70,инструмент,Uptime and Performance Monitor,seo,S11,НЕ НАЧАТО,,
 T71,инструмент,Marketplace Profit and Fee Calculator,shop,S5,НЕ НАЧАТО,,
