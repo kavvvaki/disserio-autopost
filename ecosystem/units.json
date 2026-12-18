@@ -4,189 +4,227 @@
   "host": "disserio.com",
   "name": "Портал",
   "style": "Чертёжный лист",
-  "state": "live"
+  "state": "live",
+  "smoke": [
+   "/",
+   "/uslugi/",
+   "/3d/",
+   "/en/",
+   "/kk/",
+   "/sitemap.xml"
+  ]
  },
  {
   "id": "science",
   "host": "science.disserio.com",
   "name": "SCIENCE",
   "style": "Лабораторный журнал",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "engineering",
   "host": "engineering.disserio.com",
   "name": "ENGINEERING",
   "style": "Инженерная записка",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "software",
   "host": "software.disserio.com",
   "name": "SOFTWARE",
   "style": "Чистый терминал",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "automation",
   "host": "automation.disserio.com",
   "name": "AUTOMATION",
   "style": "Конвейер",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "social",
   "host": "social.disserio.com",
   "name": "SOCIAL MEDIA (услуги)",
   "style": "Воксельная лента",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "business",
   "host": "business.disserio.com",
   "name": "BUSINESS",
   "style": "Аналитическая панель",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "3d",
   "host": "3d.disserio.com",
   "name": "3D и чертежи",
   "style": "Синька и графит",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "technical",
   "host": "technical.disserio.com",
   "name": "TECHNICAL",
   "style": "Техпаспорт",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-write",
   "host": "write.disserio.com",
   "name": "Инструменты: write",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-images",
   "host": "images.disserio.com",
   "name": "Инструменты: images",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-video",
   "host": "video.disserio.com",
   "name": "Инструменты: video",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-convert",
   "host": "convert.disserio.com",
   "name": "Инструменты: convert",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-cad",
   "host": "cad.disserio.com",
   "name": "Инструменты: cad",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-seo",
   "host": "seo.disserio.com",
   "name": "Инструменты: seo",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-post",
   "host": "post.disserio.com",
   "name": "Инструменты: post",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-shop",
   "host": "shop.disserio.com",
   "name": "Инструменты: shop",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-dev",
   "host": "dev.disserio.com",
   "name": "Инструменты: dev",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-plant",
   "host": "plant.disserio.com",
   "name": "Инструменты: plant",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-study",
   "host": "study.disserio.com",
   "name": "Инструменты: study",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex",
+  "smoke": [
+   "/",
+   "/citation/"
+  ]
  },
  {
   "id": "tools-bots",
   "host": "bots.disserio.com",
   "name": "Инструменты: bots",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "tools-store",
   "host": "store.disserio.com",
   "name": "Инструменты: store",
   "style": "см. раздел 6 плана",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "studio",
   "host": "studio.disserio.com",
   "name": "Social Studio",
   "style": "Блоки и лента публикаций",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "room",
   "host": "room.disserio.com",
   "name": "AI Studio «Комната»",
   "style": "Сцена с прожектором",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "passport",
   "host": "passport.disserio.com",
   "name": "Passport (CMMS Lite)",
   "style": "Паспорт с QR",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "visibility",
   "host": "visibility.disserio.com",
   "name": "Visibility (AI-поиск)",
   "style": "Обсерватория",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "grow",
   "host": "grow.disserio.com",
   "name": "Growth",
   "style": "Радар роста",
-  "state": "planned"
+  "state": "staging",
+  "index_status": "noindex"
  },
  {
   "id": "soavtor",

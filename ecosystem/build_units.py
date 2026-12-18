@@ -1,11 +1,28 @@
 """Генератор сайтов-единиц экосистемы Disserio (этап S3). Читает план (темы), реестры услуг и инструментов,
-пишет ecosystem/dist/<id>/index.html + favicon + robots.txt. Пока всё закрыто noindex (LAUNCH=1 снимает) и честно помечено «в разработке».
+пишет ecosystem/dist/<id>/index.html + favicon + robots.txt. Индексация — только через index_status в units.json (сайт)
+и в записи страницы (страница): draft | review | indexable | noindex | redirect | retired. Страница индексируется, только если
+и сайт, и страница indexable. Глобального флага LAUNCH больше нет (решение D-P0-6).
 Запуск: python3 ecosystem/build_units.py  (затем python3 ecosystem/check_units.py)"""
 import csv, html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(ROOT)
 DEV = os.path.join(REPO, "DISSERIO", "DEVELOPMENT"); BRAND = os.path.join(REPO, "DISSERIO", "BRAND")
-OUT = os.path.join(ROOT, "dist"); LAUNCH = os.getenv("LAUNCH") == "1"
+OUT = os.path.join(ROOT, "dist")
+INDEX_STATES = ("draft", "review", "indexable", "noindex", "redirect", "retired")
+if os.getenv("LAUNCH"):
+    raise SystemExit("LAUNCH больше не поддерживается: индексация включается по одному сайту через index_status в ecosystem/units.json")
+
+def unit_indexable(u):
+    st = u.get("index_status", "noindex")
+    if st not in INDEX_STATES: raise SystemExit(f"{u['host']}: неизвестный index_status {st!r}")
+    return st == "indexable"
+
+def page_indexable(u, rec=None):
+    """Страница открыта для поиска, только если открыт сайт и сама страница помечена indexable."""
+    if not unit_indexable(u): return False
+    st = (rec or {}).get("index_status", "noindex")
+    if st not in INDEX_STATES: raise SystemExit(f"{u['host']}: неизвестный index_status страницы {st!r}")
+    return st == "indexable"
 E = html.escape
 
 def lum(h):
@@ -119,7 +136,7 @@ main{max-width:62rem;margin:0 auto;padding:0 1.2rem 3rem}.grid{display:grid;grid
 
 def fam(s):
     names = [x.strip() for x in s.split(",")]; return names
-def page(uid, th, title, lead, items, kind, host, custom=None, path=""):
+def page(uid, th, title, lead, items, kind, host, custom=None, path="", indexable=False):
     bg, fg, ac = th["pal"]
     # плана: первая — фон, вторая — текст, третья — акцент. Контраст проверяем и подтягиваем.
     if cr(fg, bg) < 7: fg = readable(fg, bg, 7)
@@ -136,7 +153,7 @@ def page(uid, th, title, lead, items, kind, host, custom=None, path=""):
         elif svc_slug(uid, it[1]): lis += f'<li><a href="/{svc_slug(uid, it[1])}/">{E(it[1])}</a><small>услуга · подробнее</small></li>'
         else: lis += f'<li>{E(it[1])}<small>услуга · по заявке</small></li>'
     bars = '<a href="https://disserio.com/servisy/">Все сервисы</a>' + "".join(f'<a href="https://{E(u["host"])}/">{E(PUBLIC.get(u["id"], u["name"]))}</a>' for u in UNITS if u["state"] in ("live", "external") and u["host"] != host)
-    robots = "index,follow" if LAUNCH else "noindex,nofollow"
+    robots = "index,follow" if indexable else "noindex,nofollow"
     state = "" if (uid in LIVE or custom) else '<p><span class="badge">в разработке</span></p>'
     h2 = {"service": "Услуги", "tool": "Инструменты"}.get(kind, "")
     sec = f"<h2>{h2}</h2><ul class=\"grid\">{lis}</ul>" if lis else ""
@@ -200,27 +217,32 @@ def main():
         else: title = th["title"]; lead = f"Онлайн-инструменты группы «{th['title']}»."; items = ITEMS.get(uid, []); kind = "tool"
         if uid == "portal": items = []; kind = "portal"
         d = os.path.join(OUT, u["host"]); os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(uid, th, title, lead, items, kind, u["host"]))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(uid, th, title, lead, items, kind, u["host"], indexable=page_indexable(u, u.get("home"))))
+        idx = {"/": page_indexable(u, u.get("home"))}
         src = os.path.join(BRAND, "units", f"{uid}.svg"); shutil.copy(src if os.path.exists(src) else os.path.join(BRAND, "mark.svg"), os.path.join(d, "favicon.svg"))
         if uid == "study":
             os.makedirs(os.path.join(d, "citation"))
-            open(os.path.join(d, "citation", "index.html"), "w", encoding="utf-8").write(page(uid, th, "Генератор списка литературы", "ГОСТ Р 7.0.100-2018 и APA 7: книга, статья, сайт. Работает в браузере.", [], "tool", u["host"], custom=citation_body(), path="citation/"))
+            open(os.path.join(d, "citation", "index.html"), "w", encoding="utf-8").write(page(uid, th, "Генератор списка литературы", "ГОСТ Р 7.0.100-2018 и APA 7: книга, статья, сайт. Работает в браузере.", [], "tool", u["host"], custom=citation_body(), path="citation/", indexable=page_indexable(u, u.get("pages", {}).get("citation"))))
+            idx["/citation/"] = page_indexable(u, u.get("pages", {}).get("citation"))
         for p in PAGES:
             if p["unit"] != uid: continue
             os.makedirs(os.path.join(d, p["slug"]))
-            open(os.path.join(d, p["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, p["title"], p["lead"], [], "tool", u["host"], custom=f"<style>{CSS_TOOL}</style>" + p["body"], path=p["slug"] + "/"))
+            open(os.path.join(d, p["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, p["title"], p["lead"], [], "tool", u["host"], custom=f"<style>{CSS_TOOL}</style>" + p["body"], path=p["slug"] + "/", indexable=page_indexable(u, p)))
+            idx["/" + p["slug"] + "/"] = page_indexable(u, p)
             for a in p.get("assets", []): shutil.copy(os.path.join(ROOT, "tools", "vendor", a), os.path.join(d, p["slug"], a))
         for x in SVC.get(uid, []):
             os.makedirs(os.path.join(d, x["slug"]))
-            open(os.path.join(d, x["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, x["service"], x["lead"], [], "tool", u["host"], custom=svc_body(x), path=x["slug"] + "/"))
+            open(os.path.join(d, x["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, x["service"], x["lead"], [], "tool", u["host"], custom=svc_body(x), path=x["slug"] + "/", indexable=page_indexable(u, x)))
+            idx["/" + x["slug"] + "/"] = page_indexable(u, x)
         tl = len([x for x in PAGES if x["unit"] == uid]) + (1 if uid == "study" else 0)
         tt = len([x for x in ITEMS.get(uid, []) if x[0] == "tool"])
         grp = "products" if uid in PROD else ("directions" if (uid in NAMES and uid != "portal") else "tools")
         cat.append({"group": grp, "uid": uid, "host": u["host"], "title": title, "lead": lead, "services": len(SVC.get(uid, [])), "tools_live": tl, "tools_total": tt})
-        urls = ["/"] + [("/" + os.path.relpath(r, d).replace(os.sep, "/") + "/") for r, _, fs in os.walk(d) if "index.html" in fs and r != d]
+        # в sitemap — только канонические индексируемые адреса; черновики и noindex туда не попадают
+        urls = [x for x, ok in idx.items() if ok]
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://{u['host']}{x}</loc></url>\n" for x in sorted(set(urls))) + "</urlset>\n"
         open(os.path.join(d, "sitemap.xml"), "w", encoding="utf-8").write(sm)
-        open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"Sitemap: https://{u['host']}/sitemap.xml\n" if LAUNCH else "")); n += 1; rep.append((u["host"], len(items)))
+        open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"Sitemap: https://{u['host']}/sitemap.xml\n" if urls else "")); n += 1; rep.append((u["host"], len(items)))
     json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]
 
