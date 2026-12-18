@@ -1545,6 +1545,34 @@
    "palette": "mint",
    "service": "3d-modeli",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-18T18:03+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Сдайте чертежи в срок",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "chertezhi",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-18T18:04+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Успейте сдать диплом вовремя",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "vkr-diplom",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1705,7 +1733,9 @@
   "светлый путь к защите",
   "ескертулерді жылдам түзетіңіз",
   "монография без хлопот",
-  "жобаңызға шынайы 3d модель"
+  "жобаңызға шынайы 3d модель",
+  "сдайте чертежи в срок",
+  "успейте сдать диплом вовремя"
  ],
  "cf_budget": {
   "day": "2026-12-18",
@@ -2450,6 +2480,28 @@
    "palette": "mint",
    "idea": "3D модельдермен жобаны шапшаң аяқтаймыз",
    "headline": "Жобаңызға шынайы 3D модель"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-18",
+   "lang": "ru",
+   "service": "chertezhi",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Метафора безупречной модульной сетки: хаотичный черновик превращается в точную объемную 3D-модель.",
+   "headline": "Сдайте чертежи в срок"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-18",
+   "lang": "ru",
+   "service": "vkr-diplom",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Метафора неонового голографического моста, который соединяет черновик дипломной работы со сдачей комиссии во время зимне",
+   "headline": "Успейте сдать диплом вовремя"
   }
  ],
  "music": [
