@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Панель владельца</title><style>body{font:16px/1.5 system-ui;margin:0;background:#0f1720;color:#e6edf3}main{max-width:60rem;margin:auto;padding:1rem}
+h1{font-size:1.4rem}.c{background:#17212b;border:1px solid #2a3846;border-radius:8px;padding:.8rem 1rem;margin:.8rem 0}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.3rem .5rem;border-bottom:1px solid #2a3846;font-size:.9rem}
+.ok{color:#5ee08a}.bad{color:#ff7b7b}.nd{color:#9aa7b4}</style></head><body><main><h1>Панель владельца</h1><div id="r">Загрузка…</div></main>
+<script>
+fetch("data.json").then(r=>r.json()).then(d=>{const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n=v=>v===null?'<span class="nd">нет данных</span>':e(v);
+let h=`<div class="c">Обновлено: ${e(d.updated)}<br>Автопост: ${d.autopost_paused?'<b class="bad">на паузе</b>':'<b class="ok">работает по расписанию</b>'}</div>`;
+h+=`<div class="c">Оплаты и выручка: ${n(d.money)}<br>Посетители: ${n(d.visitors)}<br><small class="nd">${e(d.note)}</small></div>`;
+h+='<div class="c"><b>Сайты экосистемы</b><table>'+d.units.map(u=>`<tr><td>${e(u.host)}</td><td>${e(u.name)}</td><td>${e(u.state)}</td></tr>`).join("")+'</table></div>';
+h+='<div class="c"><b>Последние запуски</b><table>'+d.runs.map(r=>`<tr><td>${e(r.name)}</td><td>${e(r.status)}</td><td class="${r.conclusion==="success"?"ok":r.conclusion?"bad":"nd"}">${e(r.conclusion||"")}</td><td>${e(r.createdAt)}</td></tr>`).join("")+'</table></div>';
+document.getElementById("r").innerHTML=h}).catch(()=>{document.getElementById("r").textContent="Нет data.json"})
+</script></body></html>
