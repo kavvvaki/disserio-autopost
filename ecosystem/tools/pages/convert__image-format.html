@@ -1,0 +1,14 @@
+<!--{"unit":"convert","slug":"image-format","match":"Universal File Converter","title":"Конвертер изображений: PNG, JPG, WebP","lead":"Перевод картинок между PNG, JPG и WebP прямо в браузере. Файлы не загружаются на сервер."}-->
+<section><h2>Файлы</h2>
+<label>Выберите картинки<input id="f" type="file" accept="image/*" multiple></label>
+<label>Во что превратить<select id="fm"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+<label>Качество (для JPG и WebP): <span id="qv">85</span>%<input id="q" type="range" min="40" max="100" value="85"></label>
+<div class="row"><button id="go" type="button">Конвертировать</button></div></section>
+<section><h2>Результат</h2><div class="out" id="o" aria-live="polite">Выберите файлы.</div></section>
+<script>(function(){const $=i=>document.getElementById(i);const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+$("q").addEventListener("input",()=>{$("qv").textContent=$("q").value});
+function conv(file,type,q){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");if(type==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error("формат не поддерживается этим браузером")),type,q/100)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("не удалось открыть файл"))};im.src=u})}
+$("go").addEventListener("click",async()=>{const fs=[...$("f").files];if(!fs.length){$("o").textContent="Сначала выберите файлы.";return}
+$("o").textContent="Работаю...";const type=$("fm").value,out=[];
+for(const f of fs){try{const b=await conv(f,type,+$("q").value);const n=f.name.replace(/\.[^.]+$/,"")+"."+ext[type];const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.textContent=n+" ("+Math.round(b.size/1024)+" КБ, было "+Math.round(f.size/1024)+" КБ)";const li=document.createElement("li");li.appendChild(a);out.push(li)}catch(e){const li=document.createElement("li");li.textContent=f.name+": "+e.message;out.push(li)}}
+const ul=document.createElement("ul");out.forEach(l=>ul.appendChild(l));$("o").textContent="";$("o").appendChild(ul)})})();</script>

@@ -1,0 +1,31 @@
+<!--{"unit":"seo","slug":"audit","match":"Site SEO Auditor","title":"SEO-проверка страницы по HTML-коду","lead":"Вставьте HTML-код страницы и получите список проблем: title, description, заголовки, alt у картинок, canonical, Open Graph, lang. Код никуда не отправляется, проверка идёт в браузере."}-->
+<section><h2>HTML страницы</h2>
+<label>Код страницы (в браузере: правый клик, «Просмотр кода страницы», скопировать всё)<textarea id="h" rows="9" style="width:100%" placeholder="<!doctype html>..."></textarea></label>
+<div class="row"><button id="go" type="button">Проверить</button></div></section>
+<section><h2>Результат</h2><div class="out" id="o" aria-live="polite">Вставьте код и нажмите «Проверить».</div></section>
+<script>(function(){const $=i=>document.getElementById(i);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+$("go").addEventListener("click",()=>{const src=$("h").value;if(src.trim().length<30){$("o").textContent="Вставьте HTML-код страницы.";return}
+const d=new DOMParser().parseFromString(src,"text/html"),r=[];
+const add=(lvl,t)=>r.push([lvl,t]);
+const q=s=>d.querySelector(s),qa=s=>[...d.querySelectorAll(s)];
+const title=(q("title")||{}).textContent;const ti=(title||"").trim();
+if(!ti)add("err","Нет тега title.");else{add("ok","title: «"+ti+"» ("+ti.length+" симв.)");if(ti.length<20)add("warn","Title короткий: лучше 30-65 символов.");if(ti.length>70)add("warn","Title длинный (больше 70): в выдаче обрежется.")}
+const de=q('meta[name="description"]'),dc=de?(de.getAttribute("content")||"").trim():"";
+if(!dc)add("err","Нет meta description.");else{add("ok","description: "+dc.length+" симв.");if(dc.length<70)add("warn","Description короткий: лучше 100-160 символов.");if(dc.length>170)add("warn","Description длинный (больше 170): обрежется.")}
+const h1=qa("h1");if(h1.length===0)add("err","Нет заголовка h1.");else if(h1.length>1)add("warn","Несколько h1 ("+h1.length+"): оставьте один.");else add("ok","h1: «"+h1[0].textContent.trim().slice(0,80)+"»");
+if(!qa("h2").length)add("warn","Нет заголовков h2: структура текста не видна поисковикам.");
+const html=d.documentElement;if(!html.getAttribute("lang"))add("warn","Не указан lang у тега html.");
+const cn=q('link[rel="canonical"]');if(!cn)add("warn","Нет canonical: возможны дубли страниц.");else add("ok","canonical: "+cn.getAttribute("href"));
+const rb=q('meta[name="robots"]');if(rb&&/noindex/i.test(rb.getAttribute("content")||""))add("err","Стоит noindex: страница не попадёт в поиск.");
+if(!q('meta[name="viewport"]'))add("err","Нет meta viewport: плохо на телефонах.");
+["og:title","og:description","og:image","og:url"].forEach(p=>{if(!q('meta[property="'+p+'"]'))add("warn","Нет "+p+": плохое превью в соцсетях.")});
+const im=qa("img"),na=im.filter(i=>!(i.getAttribute("alt")||"").trim());if(na.length)add("warn","Картинок без alt: "+na.length+" из "+im.length+".");else if(im.length)add("ok","У всех картинок ("+im.length+") есть alt.");
+const a=qa("a[href]");const empty=a.filter(x=>!x.textContent.trim()&&!x.querySelector("img"));if(empty.length)add("warn","Ссылок без текста: "+empty.length+".");
+const bad=a.filter(x=>/^(#|javascript:)/i.test(x.getAttribute("href"))&&x.getAttribute("href")!=="#").length;
+const words=(d.body?d.body.textContent:"").trim().split(/\s+/).filter(Boolean).length;add(words<250?"warn":"ok","Слов в тексте: "+words+(words<250?" (мало, лучше от 300)":""));
+if(!qa('script[type="application/ld+json"]').length)add("warn","Нет структурированных данных JSON-LD.");
+if(!qa('link[rel~="icon"]').length)add("warn","Нет favicon.");
+const e=r.filter(x=>x[0]==="err").length,w=r.filter(x=>x[0]==="warn").length;
+const ic={ok:"✔",warn:"⚠",err:"✖"};
+$("o").innerHTML="<p><b>Ошибок: "+e+", замечаний: "+w+"</b></p><ul>"+r.map(x=>"<li>"+ic[x[0]]+" "+esc(x[1])+"</li>").join("")+"</ul><p>Это быстрая проверка основ. Позиции в поиске она не гарантирует.</p>"})})();</script>
