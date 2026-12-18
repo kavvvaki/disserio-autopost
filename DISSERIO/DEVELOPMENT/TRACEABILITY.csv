@@ -78,7 +78,7 @@ T16,инструмент,Photo Restoration and Colorize,images,S11,НЕ НАЧА
 T17,инструмент,Object Remover / Inpainting,images,S11,НЕ НАЧАТО,,
 T18,инструмент,"Image Compressor and Converter (JPG, PNG, WebP, AVIF, HEIC)",images,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",images.disserio.com/compress/,2026-12-19
 T19,инструмент,Image to Vector (PNG → SVG),images,S11,НЕ НАЧАТО,,
-T20,инструмент,ID/Passport Photo Maker под требования страны,images,S5,НЕ НАЧАТО,,
+T20,инструмент,ID/Passport Photo Maker под требования страны,images,S5,"ЧАСТИЧНО: ручная обрезка и масштаб под 5 размеров, лист 10x15 см, 300 dpi. Нет замены фона, нет проверки лица, нет требований по странам. Проверено: размеры файлов 413x531 и 1772x1181",images.disserio.com/photo-crop/,2026-12-19
 T21,инструмент,Marketplace Photo Studio (карточки товаров),images,S5,НЕ НАЧАТО,,
 T22,инструмент,AI Logo Maker,images,S11+,НЕ НАЧАТО,,
 T23,инструмент,QR-code Generator (статичные и динамические),images,S5,"ЧАСТИЧНО: только статичные QR (декодируется, проверено)",images.disserio.com/qr/,2026-12-19
