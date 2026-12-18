@@ -487,6 +487,49 @@ def showcase(lang, r):
     return f'<section class="wrap sec" id="napravleniya"><p class="kicker">{k}</p><h2 class="h2">{h}</h2><div class="show-grid">{c}</div></section>'
 
 
+def _catalog():
+    fp = os.path.join(HERE, '..', 'ecosystem', 'catalog.json')
+    return json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else []
+
+
+def ecosystem_block():
+    """Только ru: короткий блок на главной со ссылкой на каталог сервисов."""
+    if not _catalog():
+        return ''
+    return ('<section class="wrap sec" id="servisy"><p class="kicker">Наши сервисы</p><h2 class="h2">Не только помощь с работами</h2>'
+            '<p class="lead">Отдельные сайты по направлениям: автоматизация, разработка, техническая документация, 3D и чертежи, соцсети, наука. '
+            'Плюс бесплатные онлайн-инструменты: список литературы, проверка оформления, штрихкоды, калькуляторы.</p>'
+            '<p><a class="btn big" href="servisy/">Смотреть все сервисы</a></p></section>')
+
+
+def servisy_page():
+    cat = _catalog()
+    if not cat:
+        return
+    def card(x):
+        bits = []
+        if x['services']:
+            bits.append(f"{x['services']} услуг с описанием")
+        if x['tools_live']:
+            bits.append(f"работает инструментов: {x['tools_live']} из {x['tools_total']}")
+        elif x['tools_total']:
+            bits.append(f"инструментов в плане: {x['tools_total']}, пока в разработке")
+        if not bits:
+            bits.append('в разработке')
+        return (f'<a class="card svc" href="https://{E(x["host"])}/"><h3>{E(x["title"])}</h3><p>{E(x["lead"])}</p>'
+                f'<p class="muted">{E(x["host"])} · {E("; ".join(bits))}</p></a>')
+    groups = (('directions', 'Услуги по направлениям', 'Каждое направление живёт на своём сайте: описания услуг и заявка.'),
+              ('tools', 'Онлайн-инструменты', 'Работают в браузере, файлы остаются у вас. Часть инструментов ещё в разработке, честно помечено на каждом сайте.'),
+              ('products', 'Продукты', 'Отдельные сервисы. Пока в разработке.'))
+    sec = ''.join(f'<section class="wrap sec"><h2 class="h2">{h}</h2><p class="muted">{d}</p><div class="grid">{"".join(card(x) for x in cat if x["group"] == g)}</div></section>' for g, h, d in groups)
+    sec += ('<section class="wrap sec"><h2 class="h2">Партнёрский проект</h2><p class="muted">Приложение для соавторства живёт отдельно.</p>'
+            f'<div class="grid"><a class="card svc" href="{SOAVTOR_URL}" target="_blank" rel="noopener"><h3>Soavtor — соавторы</h3><p>Отдельный продукт на собственном домене.</p></a></div></section>')
+    body = ('<section class="page-hero"><div class="wrap"><h1>Наши сервисы</h1><p class="lead">Все сайты и инструменты экосистемы Disserio в одном месте. '
+            'Некоторые сайты ещё наполняются: в карточках указано, что уже работает.</p></div></section>' + sec)
+    page('ru', 'servisy/', f'Наши сервисы — {BRAND}', 'Сайты направлений Disserio и онлайн-инструменты: автоматизация, разработка, документация, 3D, соцсети, наука.', body,
+         crumbs=[('Наши сервисы', 'servisy/')])
+
+
 def home(lang):
     t = T[lang]
     r = './' if lang == 'ru' else '../'
@@ -519,6 +562,7 @@ def home(lang):
 {works_block(lang, ['shaft', 'scheme', 'toc', 'article'])}
 {reviews_block(lang, r)}
 {soavtor_block(lang)}
+{ecosystem_block() if lang == 'ru' else ''}
 {specs}
 {disc}
 {faq}
@@ -670,6 +714,7 @@ def spec_pages():
     page('ru', 'specialnosti/', f'Специальности — {BRAND}', f'Помощь с работами по {DIRS_N}+ направлениям: инженерия, экономика, IT, дизайн, право, педагогика, медицина.',
          f'<section class="page-hero"><div class="wrap"><h1>Специальности</h1><p class="lead">{DIRS_N}+ направлений: технические, экономические, гуманитарные, медицинские, IT и дизайн. Подробные страницы — по основным, остальные — в списке ниже.</p>{hero_cta("ru")}</div></section><section class="wrap sec"><div class="chips">{chips}</div></section>{form_block("ru")}',
          crumbs=[('Специальности', 'specialnosti/')])
+    servisy_page()
 
 
 DISC_SVC = {'Встроенные системы': 'programmirovanie', 'Программирование микроконтроллеров на C++': 'programmirovanie', 'Промышленные контроллеры': 'programmirovanie',

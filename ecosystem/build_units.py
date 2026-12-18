@@ -135,7 +135,7 @@ def page(uid, th, title, lead, items, kind, host, custom=None, path=""):
         elif it[0] == "tool": lis += f'<li>{E(it[1])}<small>инструмент · этап {E(it[2])} · в разработке</small></li>'
         elif svc_slug(uid, it[1]): lis += f'<li><a href="/{svc_slug(uid, it[1])}/">{E(it[1])}</a><small>услуга · подробнее</small></li>'
         else: lis += f'<li>{E(it[1])}<small>услуга · по заявке</small></li>'
-    bars = "".join(f'<a href="https://{E(u["host"])}/">{E(PUBLIC.get(u["id"], u["name"]))}</a>' for u in UNITS if u["state"] in ("live", "external") and u["host"] != host)
+    bars = '<a href="https://disserio.com/servisy/">Все сервисы</a>' + "".join(f'<a href="https://{E(u["host"])}/">{E(PUBLIC.get(u["id"], u["name"]))}</a>' for u in UNITS if u["state"] in ("live", "external") and u["host"] != host)
     robots = "index,follow" if LAUNCH else "noindex,nofollow"
     state = "" if (uid in LIVE or custom) else '<p><span class="badge">в разработке</span></p>'
     h2 = {"service": "Услуги", "tool": "Инструменты"}.get(kind, "")
@@ -178,7 +178,7 @@ $("copy").onclick=()=>{{if(navigator.clipboard)navigator.clipboard.writeText($("
 </script>'''
 
 def main():
-    shutil.rmtree(OUT, ignore_errors=True); n = 0; rep = []
+    shutil.rmtree(OUT, ignore_errors=True); n = 0; rep = []; cat = []
     for u in UNITS:
         uid = uid_of(u)
         if u["id"] in ("soavtor", "id", "pay", "admin", "status", "portal") or uid not in THEME: continue
@@ -201,7 +201,12 @@ def main():
         for x in SVC.get(uid, []):
             os.makedirs(os.path.join(d, x["slug"]))
             open(os.path.join(d, x["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, x["service"], x["lead"], [], "tool", u["host"], custom=svc_body(x), path=x["slug"] + "/"))
+        tl = len([x for x in PAGES if x["unit"] == uid]) + (1 if uid == "study" else 0)
+        tt = len([x for x in ITEMS.get(uid, []) if x[0] == "tool"])
+        grp = "products" if uid in PROD else ("directions" if (uid in NAMES and uid != "portal") else "tools")
+        cat.append({"group": grp, "uid": uid, "host": u["host"], "title": title, "lead": lead, "services": len(SVC.get(uid, [])), "tools_live": tl, "tools_total": tt})
         open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n"); n += 1; rep.append((u["host"], len(items)))
+    json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]
 
 if __name__ == "__main__": main()

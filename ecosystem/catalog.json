@@ -1,0 +1,262 @@
+[
+ {
+  "group": "directions",
+  "uid": "science",
+  "host": "science.disserio.com",
+  "title": "Science",
+  "lead": "Научные статьи, оформление, подбор журналов.",
+  "services": 2,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "directions",
+  "uid": "engineering",
+  "host": "engineering.disserio.com",
+  "title": "Engineering",
+  "lead": "Инженерные расчёты и проектная документация.",
+  "services": 5,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "directions",
+  "uid": "software",
+  "host": "software.disserio.com",
+  "title": "Software",
+  "lead": "Сайты, приложения, интеграции и боты на заказ.",
+  "services": 14,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "directions",
+  "uid": "automation",
+  "host": "automation.disserio.com",
+  "title": "Automation",
+  "lead": "Автоматизация процессов и AI-ассистенты для бизнеса.",
+  "services": 8,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "directions",
+  "uid": "social",
+  "host": "social.disserio.com",
+  "title": "Social Media",
+  "lead": "Ведение и продвижение соцсетей без накруток.",
+  "services": 8,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "directions",
+  "uid": "business",
+  "host": "business.disserio.com",
+  "title": "Business",
+  "lead": "Бизнес-планы, анализ рынка, расчёты.",
+  "services": 8,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "directions",
+  "uid": "3d",
+  "host": "3d.disserio.com",
+  "title": "3D и чертежи",
+  "lead": "3D-модели и чертежи на заказ.",
+  "services": 3,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "directions",
+  "uid": "technical",
+  "host": "technical.disserio.com",
+  "title": "Technical",
+  "lead": "Техническая документация и паспорта.",
+  "services": 12,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "tools",
+  "uid": "write",
+  "host": "write.disserio.com",
+  "title": "Текст",
+  "lead": "Онлайн-инструменты группы «Текст».",
+  "services": 0,
+  "tools_live": 1,
+  "tools_total": 12
+ },
+ {
+  "group": "tools",
+  "uid": "images",
+  "host": "images.disserio.com",
+  "title": "Изображения",
+  "lead": "Онлайн-инструменты группы «Изображения».",
+  "services": 0,
+  "tools_live": 4,
+  "tools_total": 12
+ },
+ {
+  "group": "tools",
+  "uid": "video",
+  "host": "video.disserio.com",
+  "title": "Видео",
+  "lead": "Онлайн-инструменты группы «Видео».",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 12
+ },
+ {
+  "group": "tools",
+  "uid": "convert",
+  "host": "convert.disserio.com",
+  "title": "Документы",
+  "lead": "Онлайн-инструменты группы «Документы».",
+  "services": 0,
+  "tools_live": 2,
+  "tools_total": 10
+ },
+ {
+  "group": "tools",
+  "uid": "cad",
+  "host": "cad.disserio.com",
+  "title": "CAD и 3D",
+  "lead": "Онлайн-инструменты группы «CAD и 3D».",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 7
+ },
+ {
+  "group": "tools",
+  "uid": "seo",
+  "host": "seo.disserio.com",
+  "title": "SEO",
+  "lead": "Онлайн-инструменты группы «SEO».",
+  "services": 0,
+  "tools_live": 2,
+  "tools_total": 10
+ },
+ {
+  "group": "tools",
+  "uid": "post",
+  "host": "post.disserio.com",
+  "title": "Соцсети",
+  "lead": "Онлайн-инструменты группы «Соцсети».",
+  "services": 0,
+  "tools_live": 3,
+  "tools_total": 12
+ },
+ {
+  "group": "tools",
+  "uid": "shop",
+  "host": "shop.disserio.com",
+  "title": "E-commerce",
+  "lead": "Онлайн-инструменты группы «E-commerce».",
+  "services": 0,
+  "tools_live": 2,
+  "tools_total": 7
+ },
+ {
+  "group": "tools",
+  "uid": "dev",
+  "host": "dev.disserio.com",
+  "title": "Разработчики",
+  "lead": "Онлайн-инструменты группы «Разработчики».",
+  "services": 0,
+  "tools_live": 1,
+  "tools_total": 6
+ },
+ {
+  "group": "tools",
+  "uid": "plant",
+  "host": "plant.disserio.com",
+  "title": "Производство",
+  "lead": "Онлайн-инструменты группы «Производство».",
+  "services": 0,
+  "tools_live": 1,
+  "tools_total": 7
+ },
+ {
+  "group": "tools",
+  "uid": "study",
+  "host": "study.disserio.com",
+  "title": "Наука и учёба",
+  "lead": "Онлайн-инструменты группы «Наука и учёба».",
+  "services": 0,
+  "tools_live": 4,
+  "tools_total": 8
+ },
+ {
+  "group": "tools",
+  "uid": "bots",
+  "host": "bots.disserio.com",
+  "title": "Боты",
+  "lead": "Онлайн-инструменты группы «Боты».",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 3
+ },
+ {
+  "group": "tools",
+  "uid": "store",
+  "host": "store.disserio.com",
+  "title": "Цифровые продукты",
+  "lead": "Онлайн-инструменты группы «Цифровые продукты».",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 1
+ },
+ {
+  "group": "products",
+  "uid": "studio",
+  "host": "studio.disserio.com",
+  "title": "Social Studio",
+  "lead": "Планирование и публикация контента в соцсети по расписанию, одобренному владельцем аккаунта, через официальные API.",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "products",
+  "uid": "room",
+  "host": "room.disserio.com",
+  "title": "AI Studio «Комната»",
+  "lead": "Тренажёр выступлений и защиты: вопросы, таймер, разбор ответов.",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "products",
+  "uid": "passport",
+  "host": "passport.disserio.com",
+  "title": "Passport",
+  "lead": "Паспорта оборудования с QR-кодами и журналом ремонтов (CMMS Lite).",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "products",
+  "uid": "visibility",
+  "host": "visibility.disserio.com",
+  "title": "Visibility",
+  "lead": "Проверка того, как бренд виден в ответах ИИ-поиска.",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 0
+ },
+ {
+  "group": "products",
+  "uid": "grow",
+  "host": "grow.disserio.com",
+  "title": "Growth",
+  "lead": "Рост аккаунтов YouTube, Instagram и TikTok без накруток: аудит, идеи, лучшее время, A/B заголовков, отчёты.",
+  "services": 0,
+  "tools_live": 0,
+  "tools_total": 0
+ }
+]
