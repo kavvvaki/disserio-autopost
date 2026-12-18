@@ -139,6 +139,10 @@ def main():
     ap.add_argument("--format", help="для tg: carousel, service, urgent, soavtor, poll; check — проверка ключей")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    # Выключатель: файл AUTOPOST_PAUSED в корне репозитория или переменная AUTOPOST_PAUSED=1 останавливают все публикации.
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "AUTOPOST_PAUSED")) or os.getenv("AUTOPOST_PAUSED") == "1":
+        print("[autopost] ПАУЗА: найден выключатель AUTOPOST_PAUSED. Ничего не публикую.")
+        return
     from config import SLOTS, CRON_SLOT, KK_DAYS
     import tasks as TK
     import design as D

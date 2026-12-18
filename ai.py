@@ -239,8 +239,19 @@ def _proofread(name, key, model, data, validate):
     return data
 
 
+_CALLS = 0
+
+
+def _limit_hit():
+    """Предохранитель расходов: не больше AI_CALLS_MAX_PER_RUN запросов к ИИ за один запуск (по умолчанию 150)."""
+    return _CALLS >= int(os.getenv("AI_CALLS_MAX_PER_RUN", "150"))
+
+
 def generate_json(system, prompt, validate):
     """Возвращает (dict, 'провайдер/модель') или (None, None), если все ИИ отказали."""
+    if _limit_hit():
+        print("[ai] лимит запросов за запуск исчерпан (AI_CALLS_MAX_PER_RUN) — ИИ не вызываю")
+        return None, None
     lang = target_lang(prompt)
     system = system + (KK_RULE if lang == "kk" else RU_RULE if lang == "ru" else "")
     order = [x.strip() for x in os.getenv("AI_ORDER", ",".join(AI_ORDER)).split(",") if x.strip()]
@@ -257,6 +268,11 @@ def generate_json(system, prompt, validate):
             for model in models:
                 if f"{name}/{model}" in _DEAD:
                     continue
+                if _limit_hit():
+                    print("[ai] лимит запросов за запуск исчерпан — останавливаюсь")
+                    return None, None
+                global _CALLS
+                _CALLS += 1
                 try:
                     data = parse_json(_call(name, key, model, system, prompt))
                     validate(data)
