@@ -40,3 +40,18 @@ test("disserio.com уходит в основной Worker", async () => {
 test("чужой домен — 404", async () => {
   assert.equal((await get("https://evil.example.com/")).status, 404);
 });
+
+test("служебные файлы (_headers) общий Worker не отдаёт", async () => {
+  assert.equal((await get("https://write.disserio.com/_headers")).status, 404);
+});
+test("файлы _headers отдельных сайтов совпадают с заголовками общего Worker", async () => {
+  const { secHeaders } = await import("../ecosystem/worker/index.js");
+  const { readFileSync, existsSync, readdirSync } = await import("node:fs");
+  const dist = new URL("../ecosystem/dist/", import.meta.url).pathname;
+  if (!existsSync(dist)) return;   // в CI сборка идёт до тестов; локально без сборки пропускаем
+  for (const host of readdirSync(dist)) {
+    const txt = readFileSync(dist + host + "/_headers", "utf8");
+    const got = Object.fromEntries([...txt.matchAll(/^\s+([\w-]+): (.+)$/gm)].map((m) => [m[1].toLowerCase(), m[2]]));
+    assert.deepEqual(got, secHeaders(host), host);
+  }
+});

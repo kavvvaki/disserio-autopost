@@ -44,9 +44,19 @@ class Workflows(unittest.TestCase):
             self.assertNotIn("-r requirements.txt", s, os.path.basename(f))
         self.assertIn("--hash=sha256:", read("requirements.lock"))
 
-    def test_ecosystem_pr_gate_exists(self):
-        s = read(".github", "workflows", "ecosystem-check.yml")
-        self.assertIn("pull_request", s); self.assertIn("check_units.py", s); self.assertIn("node --test", s)
+    def test_pr_gate_covers_everything(self):
+        """Один обязательный PR-gate без фильтра путей: сборка обоих сайтов, тесты, R2, Worker, реестры."""
+        s = read(".github", "workflows", "pr-gate.yml")
+        self.assertIn("pull_request:", s); self.assertNotIn("paths:", s)
+        for must in ("check.py", "check_units.py", "split_site.py", "DRY_RUN=1 node upload_r2.mjs", "unittest", "node --test",
+                     "sync_registries.py --check", "wrangler-r2.jsonc", "split_workers.py", "actionlint"):
+            self.assertIn(must, s, must)
+
+    def test_deploys_use_production_environment(self):
+        for name in ("deploy-site-r2.yml", "deploy-units.yml", "deploy-units-split.yml"):
+            self.assertIn("environment: production", read(".github", "workflows", name), name)
+        self.assertIn("python smoke.py", read(".github", "workflows", "deploy-site-r2.yml"))
+        self.assertIn("status_check.py", read(".github", "workflows", "deploy-units.yml"))
 
     def test_units_deploy_runs_tests_first(self):
         s = read(".github", "workflows", "deploy-units.yml")
@@ -55,15 +65,29 @@ class Workflows(unittest.TestCase):
 
 class R2Config(unittest.TestCase):
     def test_r2_prefixes_consistent(self):
-        """P0-7: Worker запускается ровно на разделах, которые лежат в R2."""
-        worker = set(re.search(r"R2_PREFIXES = \[([^\]]*)\]", read("services-site", "worker", "index.js")).group(1).replace('"', "").replace(" ", "").split(","))
-        split = set(re.findall(r'"([\w-]+)"', re.search(r"OFFLOAD = \{([^}]*)\}", read("services-site", "split_site.py")).group(1)))
+        """P0-7: Worker запускается ровно на разделах, которые лежат в R2 (единый список r2_prefixes.json)."""
+        pre = json.loads(read("services-site", "r2_prefixes.json"))
+        self.assertIn('from "../r2_prefixes.json"', read("services-site", "worker", "index.js"))
+        self.assertIn("r2_prefixes.json", read("services-site", "split_site.py"))
+        self.assertIn("r2_prefixes.json", read("services-site", "upload_r2.mjs"))
         cfg = json.loads(re.sub(r"^\s*//.*$", "", read("services-site", "wrangler-r2.jsonc"), flags=re.M))
         rwf = cfg["assets"]["run_worker_first"]
         self.assertIsInstance(rwf, list, "run_worker_first должен быть списком маршрутов, а не true")
-        want = sorted([f"/{p}" for p in worker] + [f"/{p}/*" for p in worker])
-        self.assertEqual(worker, split)
-        self.assertEqual(sorted(rwf), want)
+        self.assertEqual(sorted(rwf), sorted([f"/{p}" for p in pre] + [f"/{p}/*" for p in pre]))
+
+    def test_units_split_workers_are_static_only(self):
+        """P0-7 (ecosystem): отдельные Worker сайтов — без кода, только статика, маршрут на свой host."""
+        sys.path.insert(0, os.path.join(REPO, "ecosystem"))
+        import split_workers
+        cfgs = dict(split_workers.configs())
+        self.assertEqual(len(cfgs), 26)
+        for host, c in cfgs.items():
+            self.assertNotIn("main", c); self.assertNotIn("run_worker_first", c["assets"])
+            self.assertEqual(c["routes"], [{"pattern": f"{host}/*", "zone_name": "disserio.com"}])
+
+    def test_retire_rules_valid_json(self):
+        r = json.loads(read("services-site", "r2_retire.json"))
+        self.assertIsInstance(r.get("redirects"), dict); self.assertIsInstance(r.get("retired"), list)
 
 
 class IndexGate(unittest.TestCase):
