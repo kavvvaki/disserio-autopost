@@ -270,7 +270,7 @@ def page(lang, mp, s, tools, robots, ahash):
 <div class="b-queue"><div class="q-head"><h2>{E(s["queue"])} <span id="count"></span></h2><button type="button" class="link" id="clear" disabled>{E(s["clear"])}</button></div><p class="empty" id="empty">{E(s["empty"])}</p><ol class="queue" id="queue"></ol></div>
 <figure class="stage" id="stage">
 <div class="demo" id="demo"><div class="frame-wrap"><div class="frame" id="frame" data-mode="pad"><span class="dim dim-w" id="dim-w"></span><span class="dim dim-h" id="dim-h"></span>{PRODUCT}</div></div><figcaption><b id="demo-cap"></b><span class="tags" id="demo-tags"></span><small>{E(s["demo_hint"])}</small></figcaption></div>
-<div class="cmp" id="cmp" hidden style="--cut:50%"><div class="cmp-box"><canvas id="after" aria-label="{E(s["after"])}"></canvas><img id="before" alt="{E(s["before"])}"><input type="range" id="slider" min="0" max="100" value="50" aria-label="{E(s["compare"])}"></div><figcaption><span id="cap-before"></span><span id="cap-after"></span></figcaption><button type="button" class="ghost" id="one" disabled>{E(s["one"])}</button></div>
+<div class="cmp" id="cmp" hidden style="--cut:50%"><div class="cmp-box"><canvas id="after" aria-label="{E(s["after"])}"></canvas><img id="before" alt="{E(s["before"])}"><span class="cut" aria-hidden="true"></span><input type="range" id="slider" min="0" max="100" value="50" aria-label="{E(s["compare"])}"></div><figcaption><span id="cap-before"></span><span id="cap-after"></span></figcaption><button type="button" class="ghost" id="one" disabled>{E(s["one"])}</button></div>
 </figure>
 <aside class="panel">
 <ul class="spec" id="spec"></ul>
@@ -299,7 +299,7 @@ def page(lang, mp, s, tools, robots, ahash):
 <section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">{E(faq_h)}</h2>{faq_html}</section>
 </main>
 <footer class="foot"><div><h2>{E(s["all_mp"])}</h2><ul class="mp-links">{mp_links}</ul></div><div><h2>{E(s["lang_label"])}</h2><ul class="lang-links">{langs_menu}</ul></div><p>{E(s["footer"])}</p></footer>
-<div class="dock" id="dock" hidden><button type="button" class="primary" data-act="run" disabled>{E(s["run"])}</button><button type="button" class="ghost" data-act="stop" hidden>{E(s["stop"])}</button><button type="button" class="ghost" data-act="zip" disabled>{E(s["download"])}</button></div>
+<div class="dock" id="dock"><label class="primary dock-add" for="file">{E(s["pick"])}</label><button type="button" class="primary" data-act="run" disabled>{E(s["run"])}</button><button type="button" class="ghost" data-act="stop" hidden>{E(s["stop"])}</button><button type="button" class="ghost" data-act="zip" disabled>{E(s["download"])}</button></div>
 <dialog id="dlg-all" aria-labelledby="all-h"><div class="dlg-head"><h2 id="all-h">{E(s["all_mp"])}</h2><button type="button" class="x" data-close aria-label="{E(s["close"])}">×</button></div>
 <input type="search" id="all-q" placeholder="{E(s["search_ph"])}" aria-label="{E(s["search"])}"><div class="chips" id="all-regions" role="group">{chips}</div><ul class="list" id="all-list"></ul>
 <p class="dlg-note">{E(s["multi_hint"])}</p></dialog>

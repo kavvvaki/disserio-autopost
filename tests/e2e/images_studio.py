@@ -165,6 +165,7 @@ def main():
         c = ctx(b, viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True); m = watch(c.new_page())
         m.goto(base + "/ru/"); m.wait_for_timeout(500)
         m.screenshot(path=os.path.join(OUT, "mobile-first-screen.png"))
+        ok(m.locator(".dock-add").is_visible(), "телефон: кнопка «Выбрать файлы» внизу экрана сразу")
         m.set_input_files("#file", files(["wide.jpg", "ok34.jpg"])); m.wait_for_function("document.querySelectorAll('.q').length === 2")
         ok(m.locator("#dock").is_visible(), "телефон: панель действий внизу экрана")
         sw = m.evaluate("document.documentElement.scrollWidth"); ok(sw <= 390, f"телефон: без горизонтальной прокрутки ({sw})")

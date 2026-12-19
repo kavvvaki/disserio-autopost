@@ -360,11 +360,22 @@
       const c = draw(bmp, Math.max(1, Math.round(W * s)), Math.max(1, Math.round(H * s)), o);
       bmp.close && bmp.close();
       const a = $("#after"); a.width = c.width; a.height = c.height; a.getContext("2d").drawImage(c, 0, 0);
-      $("#cmp").style.setProperty("--ar", `${W} / ${H}`);
+      fitBox(W, H);
       const r = it.res && it.res[id];
       $("#cap-after").textContent = r ? `${S.after}: ${r.w}×${r.h} · ${bytes(r.blob.size)} · ${typeName(r.blob.type)}` : `${S.after}: ${W}×${H} · ${typeName(o.type)}`;
     } catch {}
   }
+
+  // размер кадра сравнения: вписываем пропорции результата в доступную область, «до» и «после» одного размера
+  function fitBox(W, H) {
+    const box = $(".cmp-box"), cs = getComputedStyle(box);
+    const aw = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const ah = Math.min(innerWidth <= 720 ? 360 : 520, innerHeight * 0.62);
+    const s = Math.min(aw / W, ah / H), w = Math.max(1, Math.floor(W * s)), h = Math.max(1, Math.floor(H * s));
+    for (const el of [$("#after"), $("#before")]) { el.style.width = w + "px"; el.style.height = h + "px"; }
+    box.style.setProperty("--bw", w + "px");
+  }
+  addEventListener("resize", () => { const a = $("#after"); if (a.width && !$("#cmp").hidden) render(); });
 
   function renderQueue() {
     const q = $("#queue"); q.textContent = "";
@@ -423,7 +434,6 @@
     $("#clear").disabled = st.busy || !st.items.length;
     $("#count").textContent = st.items.length ? `${st.items.length}` : "";
     document.body.classList.toggle("has-items", st.items.length > 0);
-    $("#dock").hidden = !st.items.length;
     void done;
   }
   function render() {
