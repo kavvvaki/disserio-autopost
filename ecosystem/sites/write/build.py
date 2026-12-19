@@ -9,7 +9,7 @@ from t_write import S  # noqa: E402
 E = kit.E
 UID = "write"
 LANGS = ["ru", "en", "kk"]
-PAGES = ["", "counter", "case", "translit"]
+PAGES = ["", "counter", "text-utils", "translit"]   # text-utils — прежний адрес инструмента, сохраняем
 OWN_PAGES = True
 FONTS = [("Literata", "literata"), ("Onest", "onest")]
 LIGHT = {"bg": "#fffefa", "fg": "#1f1e1c", "accent": "#c2410c", "link": "#b23a0a", "onacc": "#ffffff"}
@@ -26,7 +26,7 @@ def is_indexable(u, rel, page_indexable):
 
 
 def tabs(s, lang, cur):
-    items = [("", s["nav_check"]), ("counter", s["nav_count"]), ("case", s["nav_case"]), ("translit", s["nav_translit"])]
+    items = [("", s["nav_check"]), ("counter", s["nav_count"]), ("text-utils", s["nav_case"]), ("translit", s["nav_translit"])]
     return '<nav class="w-tabs" aria-label="' + E(s["name"]) + '">' + "".join(
         f'<a href="{kit.url(lang, p)}"{" aria-current=page" if p == cur else ""}>{E(t)}</a>' for p, t in items) + "</nav>"
 
@@ -85,7 +85,7 @@ def translit(s, lang):
 
 
 def related(s, lang, p):
-    links = [(kit.url(lang, x), s[k]) for x, k in (("", "nav_check"), ("counter", "nav_count"), ("case", "nav_case"), ("translit", "nav_translit")) if x != p]
+    links = [(kit.url(lang, x), s[k]) for x, k in (("", "nav_check"), ("counter", "nav_count"), ("text-utils", "nav_case"), ("translit", "nav_translit")) if x != p]
     links += [("https://convert.disserio.com/" + ("" if lang == "ru" else lang + "/"), s["rel_convert"]), ("https://study.disserio.com/", s["rel_study"])]
     return f'<section class="w-rel"><h2>{E(s["related"])}</h2><div>' + "".join(f'<a href="{h}">{E(t)}</a>' for h, t in links) + "</div></section>"
 
@@ -100,8 +100,8 @@ def build(d, u, page_indexable, tools=()):
         nav = [(kit.url(lang, ""), s["nav_check"]), (kit.url(lang, "counter"), s["nav_count"]), (kit.url(lang, "translit"), s["nav_translit"]), ((kit.url(lang, "") + "#human"), s["nav_human"])]
         for p in PAGES:
             rel = kit.url(lang, p)
-            title, desc = {"": (s["t_home"], s["d_home"]), "counter": (s["c_t"], s["c_d"]), "case": (s["r_t"], s["r_d"]), "translit": (s["tr_t"], s["tr_d"])}[p]
-            body = tabs(s, lang, p) + {"": home, "counter": counter, "case": case, "translit": translit}[p](s, lang) + related(s, lang, p)
+            title, desc = {"": (s["t_home"], s["d_home"]), "counter": (s["c_t"], s["c_d"]), "text-utils": (s["r_t"], s["r_d"]), "translit": (s["tr_t"], s["tr_d"])}[p]
+            body = tabs(s, lang, p) + {"": home, "counter": counter, "text-utils": case, "translit": translit}[p](s, lang) + related(s, lang, p)
             ok = is_indexable(u, rel, page_indexable)
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": title.split(" | ")[0].split(":")[0], "url": f"https://{kit.host(UID)}{rel}", "inLanguage": lang,
                    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "description": desc}]

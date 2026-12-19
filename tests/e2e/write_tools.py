@@ -52,7 +52,7 @@ async def main():
             await page.goto(base + "/counter/"); await page.fill("#w-text", "Один два три. Четыре пять!\n\nШесть.")
             ok(await page.inner_text("#st-words") == "6" and await page.inner_text("#st-sent") == "3", f"{tag}: счётчик слов и предложений")
             # регистр
-            await page.goto(base + "/case/"); await page.fill("#w-text", "ПРИВЕТ. КАК ДЕЛА?"); await page.click("[data-op=sent]")
+            await page.goto(base + "/text-utils/"); await page.fill("#w-text", "ПРИВЕТ. КАК ДЕЛА?"); await page.click("[data-op=sent]")
             ok(await page.input_value("#w-text") == "Привет. Как дела?", f"{tag}: регистр как в предложении")
             await page.click("#w-undo"); ok(await page.input_value("#w-text") == "ПРИВЕТ. КАК ДЕЛА?", f"{tag}: отмена")
             # транслит
