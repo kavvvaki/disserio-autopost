@@ -70,6 +70,7 @@ jobs:
           python -m playwright install --with-deps chromium >/dev/null
           python tests/e2e/images_studio.py
           python tests/e2e/convert_tray.py
+          python tests/e2e/write_tools.py
       - name: Скриншоты E2E
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

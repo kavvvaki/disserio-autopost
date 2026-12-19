@@ -155,3 +155,37 @@ def fonts(families):
                         files.append(st)
                         css.append(f'@font-face{{font-family:"{name}";font-style:normal;font-display:swap;font-weight:{w};src:url(f/{st}) format("woff2");unicode-range:{RANGES[sub]}}}')
     return "\n".join(css), files
+
+
+FORM_T = {
+    "name": {"ru": "Как к вам обращаться", "kk": "Сізге қалай жүгінейік", "en": "Your name"},
+    "contact": {"ru": "Телефон, Telegram или почта", "kk": "Телефон, Telegram немесе пошта", "en": "Phone, Telegram or email"},
+    "message": {"ru": "Задача", "kk": "Тапсырма", "en": "What you need"},
+    "deadline": {"ru": "Срок", "kk": "Мерзім", "en": "Deadline"},
+    "budget": {"ru": "Бюджет", "kk": "Бюджет", "en": "Budget"},
+    "files": {"ru": "Файлы — перетащите или выберите (до 20 МБ каждый)", "kk": "Файлдар — сүйреңіз немесе таңдаңыз (әрқайсысы 20 МБ дейін)", "en": "Files — drop or choose (up to 20 MB each)"},
+    "consent": {"ru": "Согласен на обработку контактов для ответа по заявке. Файлы видит только команда DISSERIO.", "kk": "Өтінім бойынша жауап беру үшін байланыс деректерін өңдеуге келісемін. Файлдарды тек DISSERIO командасы көреді.", "en": "I agree that my contact details are used to answer this request. Only the DISSERIO team sees the files."},
+    "send": {"ru": "Отправить заявку", "kk": "Өтінім жіберу", "en": "Send request"},
+    "opt": {"ru": "необязательно", "kk": "міндетті емес", "en": "optional"},
+}
+
+
+def lead_form(lang, service, *, fields=("name", "contact", "message"), files=True, placeholder="", extra=""):
+    """Форма заявки: kit.js отправляет её в Supabase (файлы — в приватное хранилище)."""
+    ft = lambda k: E(FORM_T[k][lang])
+    req = {"contact", "message"}
+    parts = []
+    for f in fields:
+        r = f in req
+        lab = f'<span>{ft(f)}{"" if r else f" <small>({ft("opt")})</small>"}</span>'
+        if f == "message":
+            ctl = f'<textarea name="message" required maxlength="4000" placeholder="{E(placeholder)}"></textarea>'
+        else:
+            ac = {"name": "name", "contact": "email"}.get(f, "off")
+            ctl = f'<input name="{f}" {"required" if r else ""} maxlength="200" autocomplete="{ac}">'
+        parts.append(f'<label class="k-field">{lab}{ctl}</label>')
+    fl = (f'<label class="k-files"><input type="file" name="files" multiple><span>{ft("files")}</span></label><ul class="k-filelist"></ul>' if files else "")
+    return (f'<form class="k-form" data-lead data-service="{E(service)}" novalidate>{"".join(parts)}{extra}{fl}'
+            f'<div class="k-hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>'
+            f'<label class="k-consent"><input type="checkbox" name="consent" required><span>{ft("consent")}</span></label>'
+            f'<button class="k-submit" type="submit">{ft("send")}</button><p class="k-status" role="status" aria-live="polite"></p></form>')
