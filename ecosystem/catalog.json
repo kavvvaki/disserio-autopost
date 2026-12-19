@@ -5,6 +5,10 @@
   "host": "science.disserio.com",
   "title": "Science",
   "lead": "Научные статьи, оформление, подбор журналов.",
+  "i18n": {
+   "en": "Scientific articles, formatting, journal selection.",
+   "kk": "Ғылыми мақалалар, рәсімдеу, журнал таңдау."
+  },
   "services": 2,
   "tools_live": 0,
   "tools_working": 0,
@@ -17,6 +21,10 @@
   "host": "engineering.disserio.com",
   "title": "Engineering",
   "lead": "Инженерные расчёты и проектная документация.",
+  "i18n": {
+   "en": "Engineering calculations and design documentation.",
+   "kk": "Инженерлік есептеулер және жобалық құжаттама."
+  },
   "services": 5,
   "tools_live": 0,
   "tools_working": 0,
@@ -29,6 +37,10 @@
   "host": "software.disserio.com",
   "title": "Software",
   "lead": "Сайты, приложения, интеграции и боты на заказ.",
+  "i18n": {
+   "en": "Websites, apps, integrations and bots to order.",
+   "kk": "Тапсырыс бойынша сайттар, қосымшалар, интеграциялар және боттар."
+  },
   "services": 14,
   "tools_live": 0,
   "tools_working": 0,
@@ -41,6 +53,10 @@
   "host": "automation.disserio.com",
   "title": "Automation",
   "lead": "Автоматизация процессов и AI-ассистенты для бизнеса.",
+  "i18n": {
+   "en": "Process automation and AI assistants for business.",
+   "kk": "Бизнеске арналған процестерді автоматтандыру және ЖИ көмекшілері."
+  },
   "services": 8,
   "tools_live": 0,
   "tools_working": 0,
@@ -53,6 +69,10 @@
   "host": "social.disserio.com",
   "title": "Social Media",
   "lead": "Ведение и продвижение соцсетей без накруток.",
+  "i18n": {
+   "en": "Social media management and promotion without fake engagement.",
+   "kk": "Жалған белсенділіксіз әлеуметтік желілерді жүргізу және ілгерілету."
+  },
   "services": 8,
   "tools_live": 0,
   "tools_working": 0,
@@ -65,6 +85,10 @@
   "host": "business.disserio.com",
   "title": "Business",
   "lead": "Бизнес-планы, анализ рынка, расчёты.",
+  "i18n": {
+   "en": "Business plans, market analysis, calculations.",
+   "kk": "Бизнес-жоспарлар, нарықты талдау, есептеулер."
+  },
   "services": 8,
   "tools_live": 0,
   "tools_working": 0,
@@ -77,6 +101,12 @@
   "host": "3d.disserio.com",
   "title": "3D и чертежи",
   "lead": "3D-модели и чертежи на заказ.",
+  "i18n": {
+   "title_en": "3D & drawings",
+   "title_kk": "3D және сызбалар",
+   "en": "3D models and drawings to order.",
+   "kk": "Тапсырыс бойынша 3D-модельдер мен сызбалар."
+  },
   "services": 3,
   "tools_live": 0,
   "tools_working": 0,
@@ -89,6 +119,10 @@
   "host": "technical.disserio.com",
   "title": "Technical",
   "lead": "Техническая документация и паспорта.",
+  "i18n": {
+   "en": "Technical documentation and passports.",
+   "kk": "Техникалық құжаттама және паспорттар."
+  },
   "services": 12,
   "tools_live": 0,
   "tools_working": 0,
@@ -100,7 +134,13 @@
   "uid": "write",
   "host": "write.disserio.com",
   "title": "Текст",
-  "lead": "Чистая страница",
+  "lead": "Корректор с правками на полях, счётчик знаков с лимитами площадок, транслитерация.",
+  "i18n": {
+   "title_en": "Text",
+   "title_kk": "Мәтін",
+   "en": "Proofreader with margin notes, character counter with platform limits, transliteration.",
+   "kk": "Жиектегі түзетулері бар корректор, платформа шектеулері бар таңба санағыш, транслитерация."
+  },
   "services": 0,
   "tools_live": 2,
   "tools_working": 1,
@@ -112,7 +152,13 @@
   "uid": "images",
   "host": "images.disserio.com",
   "title": "Изображения",
-  "lead": "Фотостудия",
+  "lead": "Подготовка фото товаров под требования маркетплейсов, сжатие, обрезка, QR-коды.",
+  "i18n": {
+   "title_en": "Images",
+   "title_kk": "Суреттер",
+   "en": "Product photos prepared to marketplace requirements, compression, cropping, QR codes.",
+   "kk": "Маркетплейс талаптарына сай тауар фотолары, сығу, қию, QR-кодтар."
+  },
   "services": 0,
   "tools_live": 6,
   "tools_working": 1,
@@ -124,7 +170,13 @@
   "uid": "video",
   "host": "video.disserio.com",
   "title": "Видео",
-  "lead": "Тёмная студия",
+  "lead": "Субтитры на таймлайне, распознавание речи в браузере, запись экрана, обрезка звука.",
+  "i18n": {
+   "title_en": "Video",
+   "title_kk": "Бейне",
+   "en": "Subtitles on a timeline, in-browser speech recognition, screen recording, audio trimming.",
+   "kk": "Уақыт жолындағы субтитрлер, браузерде сөйлеуді тану, экранды жазу, дыбысты қию."
+  },
   "services": 0,
   "tools_live": 4,
   "tools_working": 0,
@@ -136,7 +188,13 @@
   "uid": "convert",
   "host": "convert.disserio.com",
   "title": "Документы",
-  "lead": "Швейцарская функциональность",
+  "lead": "PDF: объединить, разделить, повернуть, в картинки и обратно; форматы изображений; штрихкоды.",
+  "i18n": {
+   "title_en": "Documents",
+   "title_kk": "Құжаттар",
+   "en": "PDF merge, split, rotate, to images and back; image formats; barcodes.",
+   "kk": "PDF біріктіру, бөлу, бұру, суретке және кері; сурет пішімдері; штрихкодтар."
+  },
   "services": 0,
   "tools_live": 4,
   "tools_working": 0,
@@ -148,7 +206,13 @@
   "uid": "cad",
   "host": "cad.disserio.com",
   "title": "CAD и 3D",
-  "lead": "Чертёжный экран",
+  "lead": "Просмотр STEP, STL, OBJ, DXF в браузере: разрез, замеры, объём и масса, экспорт.",
+  "i18n": {
+   "title_en": "CAD & 3D",
+   "title_kk": "CAD және 3D",
+   "en": "View STEP, STL, OBJ, DXF in the browser: section, measure, volume and mass, export.",
+   "kk": "STEP, STL, OBJ, DXF браузерде қарау: қима, өлшеу, көлем мен масса, экспорт."
+  },
   "services": 0,
   "tools_live": 3,
   "tools_working": 0,
@@ -160,7 +224,13 @@
   "uid": "seo",
   "host": "seo.disserio.com",
   "title": "SEO",
-  "lead": "Радар",
+  "lead": "Проверка страницы для поиска и ИИ-ответов, метатеги с предпросмотром, robots и llms.txt.",
+  "i18n": {
+   "title_en": "SEO",
+   "title_kk": "SEO",
+   "en": "Page check for search and AI answers, meta tags with preview, robots and llms.txt.",
+   "kk": "Іздеу және ЖИ жауаптары үшін бетті тексеру, алдын ала қарауы бар метатегтер, robots және llms.txt."
+  },
   "services": 0,
   "tools_live": 4,
   "tools_working": 2,
@@ -172,7 +242,13 @@
   "uid": "post",
   "host": "post.disserio.com",
   "title": "Соцсети",
-  "lead": "Лента",
+  "lead": "Планер публикаций на неделю и месяц, хештеги, страница ссылок, UTM-метки.",
+  "i18n": {
+   "title_en": "Social posts",
+   "title_kk": "Әлеуметтік желілер",
+   "en": "Weekly and monthly post planner, hashtags, link-in-bio page, UTM tags.",
+   "kk": "Апталық және айлық жарияланым жоспарлағышы, хэштегтер, сілтемелер беті, UTM-белгілер."
+  },
   "services": 0,
   "tools_live": 6,
   "tools_working": 1,
@@ -184,7 +260,13 @@
   "uid": "shop",
   "host": "shop.disserio.com",
   "title": "E-commerce",
-  "lead": "Прилавок",
+  "lead": "Юнит-экономика продажи на маркетплейсах, наценка, карточка товара, фиды, счёт и КП.",
+  "i18n": {
+   "title_en": "E-commerce",
+   "title_kk": "E-commerce",
+   "en": "Marketplace unit economics, markup, product card, feeds, invoice and quote.",
+   "kk": "Маркетплейстегі сатудың юнит-экономикасы, үстеме баға, тауар карточкасы, фидтер, шот."
+  },
   "services": 0,
   "tools_live": 3,
   "tools_working": 0,
@@ -196,7 +278,13 @@
   "uid": "dev",
   "host": "dev.disserio.com",
   "title": "Разработчики",
-  "lead": "Консоль",
+  "lead": "JSON, JWT, регулярные выражения, cron и другие преобразования прямо в браузере.",
+  "i18n": {
+   "title_en": "Developers",
+   "title_kk": "Әзірлеушілер",
+   "en": "JSON, JWT, regex, cron and other transforms right in the browser.",
+   "kk": "JSON, JWT, тұрақты өрнектер, cron және басқа түрлендірулер браузерде."
+  },
   "services": 0,
   "tools_live": 1,
   "tools_working": 0,
@@ -208,7 +296,13 @@
   "uid": "plant",
   "host": "plant.disserio.com",
   "title": "Производство",
-  "lead": "Цех",
+  "lead": "Бирки и шильдики с QR для оборудования, инженерные калькуляторы.",
+  "i18n": {
+   "title_en": "Plant",
+   "title_kk": "Өндіріс",
+   "en": "QR tags and nameplates for equipment, engineering calculators.",
+   "kk": "Жабдыққа арналған QR бирколар мен тақтайшалар, инженерлік калькуляторлар."
+  },
   "services": 0,
   "tools_live": 1,
   "tools_working": 0,
@@ -220,7 +314,13 @@
   "uid": "study",
   "host": "study.disserio.com",
   "title": "Наука и учёба",
-  "lead": "Тетрадь и маркер",
+  "lead": "Список литературы по ГОСТ и APA по DOI, карточки, статистика, проверка оформления .docx.",
+  "i18n": {
+   "title_en": "Study",
+   "title_kk": "Ғылым және оқу",
+   "en": "Reference lists in GOST and APA from DOI, flashcards, statistics, .docx formatting check.",
+   "kk": "DOI бойынша ГОСТ және APA әдебиеттер тізімі, карточкалар, статистика, .docx рәсімдеуін тексеру."
+  },
   "services": 0,
   "tools_live": 4,
   "tools_working": 1,
@@ -232,7 +332,13 @@
   "uid": "bots",
   "host": "bots.disserio.com",
   "title": "Боты",
-  "lead": "Чат",
+  "lead": "Конструктор сценария Telegram-бота с живым чатом и выгрузкой кода.",
+  "i18n": {
+   "title_en": "Bots",
+   "title_kk": "Боттар",
+   "en": "Telegram bot flow builder with a live chat preview and code export.",
+   "kk": "Тікелей чат пен код экспорты бар Telegram-бот сценарийінің конструкторы."
+  },
   "services": 0,
   "tools_live": 1,
   "tools_working": 0,
@@ -244,7 +350,13 @@
   "uid": "store",
   "host": "store.disserio.com",
   "title": "Цифровые продукты",
-  "lead": "Витрина-лавка",
+  "lead": "Бесплатные шаблоны таблиц и чертёжных рамок, собираются в браузере.",
+  "i18n": {
+   "title_en": "Templates",
+   "title_kk": "Цифрлық өнімдер",
+   "en": "Free spreadsheet and drawing-frame templates, built in the browser.",
+   "kk": "Браузерде жиналатын тегін кесте және сызба жақтау үлгілері."
+  },
   "services": 0,
   "tools_live": 1,
   "tools_working": 0,
@@ -256,7 +368,11 @@
   "uid": "studio",
   "host": "studio.disserio.com",
   "title": "Social Studio",
-  "lead": "Планирование и публикация контента в соцсети по расписанию, одобренному владельцем аккаунта, через официальные API.",
+  "lead": "Один пост — превью и пакет для всех соцсетей, кадрирование, доска согласования. Публикует сам пользователь.",
+  "i18n": {
+   "en": "One post — previews and a package for every network, cropping, approval board. You publish it yourself.",
+   "kk": "Бір пост — барлық желілерге алдын ала қарау мен пакет, кадрлау, келісу тақтасы. Жариялауды пайдаланушы өзі жасайды."
+  },
   "services": 0,
   "tools_live": 0,
   "tools_working": 0,
@@ -269,6 +385,10 @@
   "host": "room.disserio.com",
   "title": "AI Studio «Комната»",
   "lead": "Тренажёр выступлений и защиты: вопросы, таймер, разбор ответов.",
+  "i18n": {
+   "en": "Practice for talks and defences: questions, timer, answer review.",
+   "kk": "Сөз сөйлеу мен қорғауға жаттығу: сұрақтар, таймер, жауаптарды талдау."
+  },
   "services": 0,
   "tools_live": 0,
   "tools_working": 0,
@@ -281,6 +401,10 @@
   "host": "passport.disserio.com",
   "title": "Passport",
   "lead": "Паспорта оборудования с QR-кодами и журналом ремонтов (CMMS Lite).",
+  "i18n": {
+   "en": "Equipment passports with QR codes and a repair log (CMMS Lite).",
+   "kk": "QR-кодтары мен жөндеу журналы бар жабдық паспорттары (CMMS Lite)."
+  },
   "services": 0,
   "tools_live": 1,
   "tools_working": 0,
@@ -293,6 +417,10 @@
   "host": "visibility.disserio.com",
   "title": "Visibility",
   "lead": "Проверка того, как бренд виден в ответах ИИ-поиска.",
+  "i18n": {
+   "en": "Check how your brand appears in AI search answers.",
+   "kk": "Брендіңіз ЖИ-іздеу жауаптарында қалай көрінетінін тексеру."
+  },
   "services": 0,
   "tools_live": 0,
   "tools_working": 0,
@@ -304,7 +432,11 @@
   "uid": "grow",
   "host": "grow.disserio.com",
   "title": "Growth",
-  "lead": "Рост аккаунтов YouTube, Instagram и TikTok без накруток: аудит, идеи, лучшее время, A/B заголовков, отчёты.",
+  "lead": "Дневник роста по выгрузке статистики: лучшее время, форматы, решения до и после, A/B заголовков.",
+  "i18n": {
+   "en": "Growth diary from your stats export: best time, formats, before/after decisions, title A/B.",
+   "kk": "Статистика экспорты бойынша өсу күнделігі: ең жақсы уақыт, форматтар, A/B тақырыптар."
+  },
   "services": 0,
   "tools_live": 0,
   "tools_working": 0,
