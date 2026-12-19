@@ -1,15 +1,9 @@
 # NEXT TASK
 
-**Задача:** шаг 1–2 из `HANDOFF_v4.0.md` — read-only аудит: таблица расхождений паспорт v4 ↔ код ↔ TRACEABILITY ↔ PROGRESS.
+**Задача:** срез 2 аудита v4 — проверка уникальности дизайна 26 сайтов.
 
-**Область:** только чтение и отчёт `DISSERIO/DEVELOPMENT/AUDIT_v4_GAPS.md`. Без деплоя, без правок production.
+**Как:** скрипт на Playwright (как в tests/e2e) снимает главные 26 сайтов из `ecosystem/dist` локально: 1440, 390, 360 px, светлая и тёмная тема; собрать contact sheet; отметить сайты, похожие на общий шаблон `_kit` (одинаковые композиция/hero/сетка). Отчёт — раздел 5 в `AUDIT_v4_GAPS.md`.
 
-**Как:**
-1. Скриптом собрать по `ecosystem/units.json`, `TRACEABILITY.csv`, `TOOLS_REGISTRY.csv`, `SERVICES_REGISTRY.csv` список единиц/инструментов/услуг и их статусы.
-2. Для каждого инструмента найти код (`rg` по адресу/ID), e2e-тест и живой URL (HTTP 200 + noindex).
-3. Пометить `working / partial / stub / not started / blocked`. Без доказательства — не `working`.
-4. Отдельно: верхнее меню disserio.com — есть ли «Все продукты».
+**Потом:** `catalog.json` — `tools_live` из TRACEABILITY; PAYMENTS_MATRIX.md; ADS_MATRIX.md.
 
-**Готово, когда:** есть AUDIT_v4_GAPS.md с таблицей и списком провалов; SESSION_BRIEF.md и этот файл обновлены.
-
-**Блокер, не мешающий задаче:** GitHub Actions (OWNER_ACTIONS 33) — проверки запускать локально.
+**Не делать:** деплой основного сайта (PR #24) без согласия владельца.
