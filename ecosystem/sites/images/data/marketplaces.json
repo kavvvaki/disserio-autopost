@@ -674,9 +674,10 @@
     "q": 0.9,
     "bg": "#ffffff"
    },
-   "src": "база знаний Ozon в пересказе tochka.com, 2026 (одежда — от 900×1200)",
-   "url": "https://tochka.com/knowledge/marketpleisy/foto-tovara-na-ozon/",
-   "official": false
+   "src": "Ozon для продавцов — «Загрузка изображений»: 3:4 во всех категориях, JPEG/PNG/HEIC/WebP, до 30 фото (официально); минимальные размеры и 10 МБ — по пересказу tochka.com",
+   "url": "https://docs.ozon.ru/global/products/upload/adding-content/images/",
+   "official": false,
+   "checked": "2026-12-20"
   },
   {
    "id": "yandexmarket",
