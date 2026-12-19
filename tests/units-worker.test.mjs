@@ -55,3 +55,27 @@ test("файлы _headers отдельных сайтов совпадают с 
     assert.deepEqual(got, secHeaders(host), host);
   }
 });
+
+import { safeTarget } from "../ecosystem/worker/index.js";
+test("seo: безопасные адреса для загрузки страницы", () => {
+  assert.ok(safeTarget("https://example.kz/page?x=1"));
+  for (const bad of ["http://localhost/", "http://127.0.0.1/", "http://10.0.0.1/", "http://[::1]/", "ftp://a.com/", "http://a.com:8080/", "http://intranet/", "http://srv.internal/", "https://user:pw@a.com/", "javascript:alert(1)", "http://169.254.169.254/latest/"])
+    assert.equal(safeTarget(bad), null, bad);
+});
+test("seo: /api/fetch только на seo., адрес проверяется", async () => {
+  const r = await get("https://seo.disserio.com/api/fetch?url=http://127.0.0.1/");
+  assert.equal(r.status, 400); assert.equal((await r.json()).error, "bad_url");
+  const r2 = await get("https://write.disserio.com/api/fetch?url=https://example.kz/");
+  assert.notEqual(r2.headers.get("content-type"), "application/json; charset=utf-8");
+});
+test("seo: переходы проверяются, тело читается", async () => {
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (u) => u.startsWith("https://a.kz/") ? new Response(null, { status: 301, headers: { location: "https://b.kz/x" } })
+    : u === "https://b.kz/x" ? new Response("<title>ok</title>", { status: 200, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } }) : new Response(null, { status: 302, headers: { location: "http://127.0.0.1/" } });
+  try {
+    const j = await (await get("https://seo.disserio.com/api/fetch?url=https://a.kz/")).json();
+    assert.equal(j.status, 200); assert.equal(j.hops.length, 1); assert.equal(j.body, "<title>ok</title>"); assert.equal(j.headers["x-robots-tag"], "noindex");
+    const k = await (await get("https://seo.disserio.com/api/fetch?url=https://c.kz/")).json();
+    assert.equal(k.error, "bad_redirect");
+  } finally { globalThis.fetch = orig; }
+});
