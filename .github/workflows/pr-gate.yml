@@ -83,6 +83,7 @@ jobs:
           python tests/e2e/bots_tools.py
           python tests/e2e/store_tools.py
           python tests/e2e/passport_app.py
+          python tests/e2e/room_app.py
       - name: Скриншоты E2E
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
