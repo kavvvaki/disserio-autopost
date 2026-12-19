@@ -1,0 +1,43 @@
+/* engineering.disserio.com — калька и тушь: лист А3 с рамкой 20/5/5/5 мм и штампом; тёмная тема — синька. */
+:root{--surface:#faf9f4;--surface-2:#ebe8dd;--ink-2:#4e5566;--line:#c9c6b8;--display:"Commissioner",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--r-s:0px;--draw:#27406b;--grid:rgba(39,64,107,.06)}
+[data-theme=dark]{--surface:#13284d;--surface-2:#183060;--ink-2:#a9bad6;--line:#2f4a7a;--draw:#dce6f5;--grid:rgba(220,230,245,.05)}
+@media (prefers-color-scheme:dark){[data-theme=auto]{--surface:#13284d;--surface-2:#183060;--ink-2:#a9bad6;--line:#2f4a7a;--draw:#dce6f5;--grid:rgba(220,230,245,.05)}}
+body.engineering{font-family:var(--display);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:10px 10px}
+body.engineering h1,body.engineering h2{font-weight:700;letter-spacing:-.02em}
+.eg-hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:center;padding:44px 0 10px}
+.eg-hero h1{font-size:clamp(2rem,1.2rem + 2vw,2.9rem);line-height:1.06}
+.eg-sheet{position:relative;aspect-ratio:420/297;background:var(--surface);border:2px solid var(--draw);outline:1px solid var(--draw);outline-offset:-14px;display:grid;grid-template-rows:1fr auto;padding:14px 14px 14px 48px}
+.eg-sheet::before{content:"";position:absolute;inset:0 auto 0 0;width:34px;border-inline-end:1px solid var(--draw)}
+.eg-field{position:relative;min-height:0}
+.eg-fig{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+.eg-fig.on{opacity:1}
+.eg-fig .dw{fill:none;stroke:var(--draw);stroke-width:2;stroke-linejoin:round}
+.eg-fig .ax{stroke-dasharray:18 4 3 4;stroke-width:1}
+.eg-fig .dim{stroke-width:.9}
+.eg-fig text{fill:var(--draw);stroke:none;font:500 13px var(--mono)}
+.eg-fig.on .dw path:not(.ax):not(.dim){stroke-dasharray:1400;stroke-dashoffset:1400;animation:egd 2.4s ease forwards}
+@keyframes egd{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.eg-fig.on .dw path{animation:none;stroke-dashoffset:0}}
+.eg-stamp{display:grid;grid-template-columns:auto 1fr;border:2px solid var(--draw);margin-inline-start:auto;width:min(100%,440px);background:var(--surface)}
+.eg-title{display:grid;align-content:center;gap:2px;padding:8px 12px;border-inline-end:1px solid var(--draw);min-width:150px}
+.eg-title small{font:500 .62rem var(--mono);color:var(--ink-2)}
+.eg-title b{font:700 .8rem var(--mono);letter-spacing:.08em}
+.eg-name{display:none;font:600 .92rem var(--display)}.eg-name.on{display:block}
+.eg-cells{display:grid;grid-template-columns:repeat(3,1fr)}
+.eg-cell{min-height:30px;border:0;border-inline-end:1px solid var(--draw);border-bottom:1px solid var(--draw);background:transparent;color:var(--fg);font:500 .72rem var(--mono);cursor:pointer}
+.eg-cell:hover{background:var(--surface-2)}.eg-cell[aria-pressed=true]{background:var(--draw);color:var(--bg)}
+.eg-tips{grid-column:1/-1;min-height:46px;padding:8px 12px;border-top:1px solid var(--draw);font-size:.82rem;line-height:1.4}
+.eg-tips p{margin:0}.eg-tip0{color:var(--ink-2);font-family:var(--mono);font-size:.75rem}
+body.engineering .v-svcs{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;border:0}
+body.engineering .v-svc a{padding:18px 20px;border:1px solid var(--draw);background:var(--surface);position:relative}
+body.engineering .v-svc a::after{content:"";position:absolute;inset-inline-end:8px;bottom:8px;width:28px;height:12px;border:1px solid var(--draw);border-width:1px 0 0 1px}
+body.engineering .v-proc li{border-top:2px solid var(--draw)}
+body.engineering .v-proc li::before{font-family:var(--mono)}
+body.engineering .v-brief,body.engineering .v-box{border:1px solid var(--draw)}
+body.engineering .v-cta{border-radius:0}
+@media (max-width:960px){.eg-hero{grid-template-columns:1fr;gap:24px}}
+@media (max-width:600px){
+  .eg-sheet{aspect-ratio:auto;padding:10px;outline-offset:-8px;grid-template-rows:200px auto}.eg-sheet::before{display:none}
+  .eg-stamp{width:100%;grid-template-columns:1fr}.eg-title{border-inline-end:0;border-bottom:1px solid var(--draw)}
+  body.engineering .v-svcs{grid-template-columns:1fr}
+}
