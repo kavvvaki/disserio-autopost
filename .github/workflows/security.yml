@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   gitleaks:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { fetch-depth: 0 }
@@ -19,7 +19,7 @@ jobs:
           ./gitleaks detect --source . --redact --no-banner
   semgrep:
     # SAST: бесплатные наборы правил Semgrep (OWASP Top 10, секреты, JS/Python). Только чтение, ничего не публикует.
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -30,7 +30,7 @@ jobs:
           pip install -q semgrep==1.190.0
           semgrep scan --config p/ci --config p/secrets --error --metrics=off --exclude "services-site/site" --exclude "ecosystem/dist"
   pip-audit:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
