@@ -1,0 +1,5 @@
+cad-vendor.min.js — сборка (esbuild) из:
+- three.js 0.187.0 с модулями examples/jsm (OrbitControls, STL/OBJ/GLTF/PLY/3MF loaders, STL/OBJ/GLTF exporters, BufferGeometryUtils) — MIT, © 2010-2025 three.js authors, см. three.LICENSE.txt
+- fflate (входит в three/examples/jsm/libs, используется 3MFLoader) — MIT, © 2023 Arjun Barrett
+- dxf-parser 1.1.2 — MIT, см. dxf-parser.LICENSE.txt
+occt-import-js 0.0.23 (STEP/IGES/BREP) — LGPL-2.1, без изменений, загружается только при открытии STEP/IGES; см. occt-import-js.LICENSE.txt и occt.LICENSE.txt
