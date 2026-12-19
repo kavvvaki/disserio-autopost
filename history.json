@@ -1573,6 +1573,47 @@
    "palette": "olive",
    "service": "vkr-diplom",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-19T10:44+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Контент выходит автоматически ежедневно",
+   "direction": "collage",
+   "layout": "bottom",
+   "palette": "red",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-19T10:47+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "engine": "v8",
+   "title": "Маркетинг бизнеса на автоматике",
+   "kind": "carousel7",
+   "direction": "flatlay",
+   "layout": "split",
+   "palette": "lime",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-19T10:53+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Сделайте маркетинг на автопилоте",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -1735,13 +1776,16 @@
   "монография без хлопот",
   "жобаңызға шынайы 3d модель",
   "сдайте чертежи в срок",
-  "успейте сдать диплом вовремя"
+  "успейте сдать диплом вовремя",
+  "контент выходит автоматически ежедневно",
+  "маркетинг бизнеса на автоматике",
+  "сделайте маркетинг на автопилоте"
  ],
  "cf_budget": {
-  "day": "2026-12-18",
-  "lucid": 2,
-  "cheap": 0,
-  "dead": true
+  "day": "2026-12-19",
+  "lucid": 3,
+  "cheap": 1,
+  "dead": false
  },
  "creative": [
   {
@@ -2502,6 +2546,39 @@
    "palette": "olive",
    "idea": "Метафора неонового голографического моста, который соединяет черновик дипломной работы со сдачей комиссии во время зимне",
    "headline": "Успейте сдать диплом вовремя"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-19",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "collage",
+   "layout": "bottom",
+   "palette": "red",
+   "idea": "Метафора автономной бумажной оранжереи: сложная кинетическая экосистема из слоёв бумаги, которая непрерывно распускает н",
+   "headline": "Контент выходит автоматически ежедневно"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-19",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "flatlay",
+   "layout": "split",
+   "palette": "lime",
+   "idea": "Метафора безупречной архитектурной панели: идеальная модульная система из полированного мрамора, стекла и латуни, где ка",
+   "headline": "Маркетинг бизнеса на автоматике"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-19",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Метафора автономной бумажной оранжереи: сложная кинетическая экосистема из бумаги работает без участия человека, олицетв",
+   "headline": "Сделайте маркетинг на автопилоте"
   }
  ],
  "music": [
