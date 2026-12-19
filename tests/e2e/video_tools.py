@@ -41,7 +41,7 @@ async def main():
             ok(await page.is_visible("#v-video") and not await page.is_visible("#v-file-drop"), f"{tag}: ролик открыт")
             await page.wait_for_function("(()=>{const c=document.querySelector('#v-wave');const d=c.getContext('2d').getImageData(0,40,c.width,20).data;for(let i=3;i<d.length;i+=4)if(d[i])return true;return false})()", timeout=15000)
             ok(True, f"{tag}: волна нарисована")
-            await page.set_input_files("#v-subfile", "/tmp/e2e-subs.srt")
+            await page.set_input_files("#v-subfile", "/tmp/e2e-subs.srt"); await page.wait_for_function("document.querySelectorAll('#v-list li').length===2", timeout=10000)
             ok(await page.locator("#v-list li").count() == 2 and await page.locator(".v-cue").count() == 2, f"{tag}: SRT загружен на дорожку и в список")
             await page.locator("#v-list li").first.locator("textarea").fill("Исправленная реплика")
             ok("Исправленная" in await page.inner_text(".v-cue >> nth=0"), f"{tag}: правка текста видна на дорожке")
