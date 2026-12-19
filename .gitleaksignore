@@ -1,3 +1,6 @@
 # IndexNow-ключ публичный по протоколу (лежит на сайте как /<ключ>.txt), это не секрет.
 90d5f5acf9e537ef1bcc0c160908d99afdc9d150:seo_ping.py:generic-api-key:6
 90d5f5acf9e537ef1bcc0c160908d99afdc9d150:services-site/gen.py:generic-api-key:802
+# transformers.js (вендор): unk_token — имя поля токенизатора, не секрет.
+de81a9f2fdafda209a3ab4bfe475dc777bb2b7e7:ecosystem/sites/room/assets/vendor/transformers.min.js:generic-api-key:3
+de2b6af8bc67dc752b46a4ec7ec137ffb8564b37:ecosystem/sites/video/assets/vendor/transformers.min.js:generic-api-key:3
