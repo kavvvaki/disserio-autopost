@@ -267,7 +267,8 @@ def main():
             if home and os.path.isdir(os.path.join(ROOT, "sites", uid, "assets")):
                 shutil.copytree(os.path.join(ROOT, "sites", uid, "assets"), os.path.join(d, "assets"))
             idx = {"/": page_indexable(u, u.get("home"))}
-        src = os.path.join(BRAND, "units", f"{uid}.svg"); shutil.copy(src if os.path.exists(src) else os.path.join(BRAND, "mark.svg"), os.path.join(d, "favicon.svg"))
+        src = os.path.join(BRAND, "units", f"{uid}.svg"); shutil.copy(src if os.path.exists(src) else os.path.join(BRAND, "mark-tile.svg"), os.path.join(d, "favicon.svg"))
+        shutil.copy(os.path.join(BRAND, "favicon.ico"), os.path.join(d, "favicon.ico"))   # знак v3: иконка для поисковиков (48/32/16)
         # для отдельного Worker «только статика» на каждый сайт (D-P0-7): заголовки и страница 404 — файлами
         open(os.path.join(d, "_headers"), "w", encoding="utf-8").write(headers_file(u["host"]))
         open(os.path.join(d, "404.html"), "w", encoding="utf-8").write(page(uid, th, "Страница не найдена", "Такой страницы нет. Вернитесь на главную сайта.", [], "tool", u["host"], custom=f'<p><a class="btn" href="/">На главную</a></p>', path="404.html"))

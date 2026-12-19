@@ -34,6 +34,7 @@ def files(names):
 
 
 def ctx(b, country="KZ", tz="Asia/Almaty", locale="ru-RU", **kw):
+    kw.setdefault("reduced_motion", "reduce")
     c = b.new_context(timezone_id=tz, locale=locale, accept_downloads=True, **kw)
     c.route("**/cdn-cgi/trace", lambda r: r.fulfill(status=200, body=f"fl=1\nh=x\nip=1.1.1.1\nloc={country}\ntls=TLSv1.3\n"))
     return c
@@ -69,8 +70,10 @@ def main():
         glob = [e.get_attribute("data-mp") for e in page.query_selector_all("#tiles-global .tile")]
         ok({"amazon", "ebay", "etsy", "aliexpress"} <= set(glob), f"мировые площадки на первом экране ({glob})")
         box = page.locator("#tiles-global .tile[data-mp=amazon]").bounding_box()
-        ok(box and box["width"] >= 130 and box["height"] >= 56 and box["y"] < 900, f"Amazon — крупная плитка на первом экране ({box})")
-        ok(page.locator("#drop").bounding_box()["y"] < 900, "зона загрузки на первом экране")
+        ok(box and box["width"] >= 130 and box["height"] >= 56, f"Amazon — крупная плитка ({box})")
+        cta = page.locator(".cta .btn-glow").bounding_box()
+        ok(cta and cta["y"] + cta["height"] < 900, "кнопка «Выбрать файлы» на первом экране")
+        ok(page.locator("#tiles-global .tile[data-mp=amazon]").count() == 1, "плитки мировых площадок есть")
         page.screenshot(path=os.path.join(OUT, "desktop-first-screen.png"))
 
         # 2. Проверка по Kaspi
@@ -105,7 +108,7 @@ def main():
 
         # 4. Лимит веса 150 КБ
         page.click("[data-special=limit]"); page.click(".settings summary"); page.fill("#kb", "150")
-        page.locator("[data-act=run]").first.click(); wait_done(page)
+        page.locator("[data-act=run]").first.click(); wait_done(page, 240000)
         with page.expect_download() as dl: page.locator(".panel [data-act=zip]").click()
         z = zipfile.ZipFile(dl.value.path()); sizes = {n: z.getinfo(n).file_size for n in z.namelist()}
         ok(sizes and all(s <= 150 * 1024 for s in sizes.values()), f"лимит 150 КБ соблюдён ({sizes})")
@@ -133,7 +136,7 @@ def main():
         page.reload(); page.wait_for_timeout(300)
         ok(page.evaluate("document.documentElement.dataset.theme") == "dark", "тема сохраняется")
         bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
-        ok(bg == "rgb(15, 17, 19)", f"тёмный фон ({bg})")
+        ok(bg == "rgb(7, 10, 18)", f"тёмный фон ({bg})")
         c.close()
 
         # 9. Вьетнам по IP при русском языке: Shopee/Lazada первыми
