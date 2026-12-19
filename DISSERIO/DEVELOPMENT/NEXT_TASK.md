@@ -1,9 +1,7 @@
 # NEXT TASK
 
-**Задача:** срез 2 аудита v4 — проверка уникальности дизайна 26 сайтов.
+**Задача:** `catalog.json` — считать `tools_live` из TRACEABILITY (единый статус), а не из `ecosystem/tools/pages`; затем sandbox-срез платежей: интерфейс PaymentProvider + ledger + адаптер ManualKaspiLink (без реальных денег) — см. PAYMENTS_MATRIX.md §2.
 
-**Как:** скрипт на Playwright (как в tests/e2e) снимает главные 26 сайтов из `ecosystem/dist` локально: 1440, 390, 360 px, светлая и тёмная тема; собрать contact sheet; отметить сайты, похожие на общий шаблон `_kit` (одинаковые композиция/hero/сетка). Отчёт — раздел 5 в `AUDIT_v4_GAPS.md`.
+**Сделано в этом цикле:** AUDIT_v4_GAPS.md (срезы 1–2, снимки дизайна в qa/), PAYMENTS_MATRIX.md, ADS_MATRIX.md, PR #24 (меню), PR #25 (аудит).
 
-**Потом:** `catalog.json` — `tools_live` из TRACEABILITY; PAYMENTS_MATRIX.md; ADS_MATRIX.md.
-
-**Не делать:** деплой основного сайта (PR #24) без согласия владельца.
+**Не делать:** реальные платежи, деплой основного сайта без согласия.
