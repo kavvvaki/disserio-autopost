@@ -102,9 +102,9 @@
   "title": "Текст",
   "lead": "Чистая страница",
   "services": 0,
-  "tools_live": 1,
+  "tools_live": 2,
   "tools_working": 1,
-  "tools_partial": 0,
+  "tools_partial": 1,
   "tools_total": 12
  },
  {
@@ -126,9 +126,9 @@
   "title": "Видео",
   "lead": "Тёмная студия",
   "services": 0,
-  "tools_live": 1,
+  "tools_live": 4,
   "tools_working": 0,
-  "tools_partial": 1,
+  "tools_partial": 4,
   "tools_total": 12
  },
  {
@@ -150,9 +150,9 @@
   "title": "CAD и 3D",
   "lead": "Чертёжный экран",
   "services": 0,
-  "tools_live": 0,
+  "tools_live": 3,
   "tools_working": 0,
-  "tools_partial": 0,
+  "tools_partial": 3,
   "tools_total": 7
  },
  {
@@ -162,9 +162,9 @@
   "title": "SEO",
   "lead": "Радар",
   "services": 0,
-  "tools_live": 3,
+  "tools_live": 4,
   "tools_working": 2,
-  "tools_partial": 1,
+  "tools_partial": 2,
   "tools_total": 10
  },
  {
@@ -174,9 +174,9 @@
   "title": "Соцсети",
   "lead": "Лента",
   "services": 0,
-  "tools_live": 4,
+  "tools_live": 6,
   "tools_working": 1,
-  "tools_partial": 3,
+  "tools_partial": 5,
   "tools_total": 12
  },
  {
@@ -186,9 +186,9 @@
   "title": "E-commerce",
   "lead": "Прилавок",
   "services": 0,
-  "tools_live": 2,
+  "tools_live": 3,
   "tools_working": 0,
-  "tools_partial": 2,
+  "tools_partial": 3,
   "tools_total": 7
  },
  {
@@ -213,7 +213,7 @@
   "tools_live": 1,
   "tools_working": 0,
   "tools_partial": 1,
-  "tools_total": 7
+  "tools_total": 6
  },
  {
   "group": "tools",
@@ -234,9 +234,9 @@
   "title": "Боты",
   "lead": "Чат",
   "services": 0,
-  "tools_live": 0,
+  "tools_live": 1,
   "tools_working": 0,
-  "tools_partial": 0,
+  "tools_partial": 1,
   "tools_total": 3
  },
  {
@@ -246,9 +246,9 @@
   "title": "Цифровые продукты",
   "lead": "Витрина-лавка",
   "services": 0,
-  "tools_live": 0,
+  "tools_live": 1,
   "tools_working": 0,
-  "tools_partial": 0,
+  "tools_partial": 1,
   "tools_total": 1
  },
  {
@@ -282,10 +282,10 @@
   "title": "Passport",
   "lead": "Паспорта оборудования с QR-кодами и журналом ремонтов (CMMS Lite).",
   "services": 0,
-  "tools_live": 0,
+  "tools_live": 1,
   "tools_working": 0,
-  "tools_partial": 0,
-  "tools_total": 0
+  "tools_partial": 1,
+  "tools_total": 1
  },
  {
   "group": "products",
