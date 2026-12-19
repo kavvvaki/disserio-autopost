@@ -74,6 +74,7 @@ jobs:
           python tests/e2e/study_tools.py
           python tests/e2e/dev_tools.py
           python tests/e2e/seo_tools.py
+          python tests/e2e/shop_tools.py
       - name: Скриншоты E2E
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
