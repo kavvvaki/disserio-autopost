@@ -187,7 +187,7 @@ def page(lang, mp, s, tools, robots, ahash):
         badge = s["official"] if m.get("official") else s["unofficial"]
         spec_block = (f'<section class="mp-spec" aria-labelledby="mpspec"><h2 id="mpspec">{E(s["spec_h"].format(mp=m["name"]))}</h2><ul>'
                       + "".join(f"<li>{E(x)}</li>" for x in parts)
-                      + f'</ul><p class="src{"" if m.get("official") else " warn"}"><a href="{E(m["url"])}" rel="noopener nofollow" target="_blank">{E(s["open_src"])}: {E(m["src"])}</a> · {E(badge)} · <time datetime="{DATA["checked"]}">{E(s["s_checked"].format(d=DATA["checked"]))}</time></p></section>')
+                      + f'</ul><p class="src{"" if m.get("official") else " warn"}"><a href="{E(m["url"])}" rel="noopener nofollow" target="_blank">{E(s["open_src"])}: {E(m["src"])}</a> · {E(badge)} · <time datetime="{m.get("checked", DATA["checked"])}">{E(s["s_checked"].format(d=m.get("checked", DATA["checked"])))}</time></p></section>')
 
     # таблица требований
     chips = f'<button type="button" data-r="" aria-pressed="true">{E(s["region_all"])}</button>' + "".join(
