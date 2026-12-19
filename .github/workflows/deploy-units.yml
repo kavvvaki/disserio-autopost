@@ -11,7 +11,7 @@ permissions:
 concurrency: deploy-units
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     environment: production
     steps:

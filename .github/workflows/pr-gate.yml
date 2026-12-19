@@ -14,7 +14,7 @@ concurrency:
 jobs:
   tests:
     name: tests
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -30,7 +30,7 @@ jobs:
         run: python DISSERIO/DEVELOPMENT/sync_registries.py --check
   site:
     name: site
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -52,7 +52,7 @@ jobs:
         run: npx --yes wrangler@4.176.0 deploy --dry-run --config wrangler-r2.jsonc --outdir /tmp/wr-main
   ecosystem:
     name: ecosystem
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
