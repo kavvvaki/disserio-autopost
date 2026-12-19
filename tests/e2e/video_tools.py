@@ -60,7 +60,14 @@ async def main():
             await page.locator("#v-list li").nth(2).locator("textarea").fill("Финал")
             await page.evaluate("document.querySelector('#v-video').currentTime=5.5"); await page.wait_for_timeout(200)
             ok(await page.inner_text("#v-cap") == "Финал", f"{tag}: субтитр поверх видео")
-            if tag == "desktop": await page.screenshot(path="/tmp/v/vid_work_d.png")
+            if tag == "desktop":
+                await page.screenshot(path="/tmp/v/vid_work_d.png")
+                # движок распознавания грузится в отдельном потоке; сеть к модели здесь закрыта — должно прийти понятное сообщение об ошибке
+                await ctx.route("https://huggingface.co/**", lambda r: r.abort()); await ctx.route("https://cdn.jsdelivr.net/**", lambda r: r.abort())
+                await page.click("#v-stt summary"); await page.select_option("#stt-model", "onnx-community/whisper-tiny"); await page.click("#stt-go")
+                await page.wait_for_function("document.querySelector('#stt-msg').textContent.includes('Не получилось')", timeout=60000)
+                ok(await page.is_enabled("#stt-go") and await page.locator("#v-list li").count() == 3, "desktop: без сети к модели — сообщение, реплики целы")
+                ext.clear()
             await page.reload(); await page.wait_for_selector("#v-list li"); ok(await page.locator("#v-list li").count() == 3, f"{tag}: реплики сохранены")
             ok(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"), f"{tag}: нет горизонтальной прокрутки")
             # запись экрана
