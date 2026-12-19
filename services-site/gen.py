@@ -831,8 +831,8 @@ def og_and_icons():
     except ImportError:
         print('playwright не найден — og.png не обновлён')
         return
-    og = f'''<html><body style="margin:0;width:1200px;height:630px;background:radial-gradient(700px 400px at 90% 0%,rgba(255,138,31,.35),transparent 60%),linear-gradient(135deg,#0a1a2f,#0f2a44 55%,#0c3b35);font-family:Unbounded,Manrope,sans-serif;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:26px">{logo_inline('o').replace('class="logo-mark"', 'width="150" height="117"')}<div style="font-size:92px;font-weight:700;letter-spacing:-2px">DISSER<span style="color:#ff8a1f">IO</span></div></div>
+    og = f'''<html><body style="margin:0;width:1200px;height:630px;background:radial-gradient(800px 480px at 15% 0%,rgba(92,108,255,.45),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(242,66,63,.28),transparent 60%),#0b101c;font-family:Unbounded,Manrope,sans-serif;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:26px">{logo_inline('o').replace('class="logo-mark"', 'width="150" height="150"')}<div style="font-size:92px;font-weight:700;letter-spacing:-2px">DISSER<span style="color:#ff8a1f">IO</span></div></div>
 <div style="font-size:38px;margin-top:34px;line-height:1.25;font-weight:600">Задания · курсовые · дипломы ·<br>диссертации · статьи · чертежи</div>
 <div style="font-family:Manrope,sans-serif;font-size:28px;margin-top:26px;color:#ffb877">Срочно — от 24 часов · RU · KZ · EN</div></body></html>'''
     icon = f'<html><body style="margin:0;width:180px;height:180px">{open(os.path.join(a, "favicon.svg"), encoding="utf-8").read().replace("<svg ", "<svg width=\"180\" height=\"180\" ", 1)}</body></html>'
@@ -841,8 +841,7 @@ def og_and_icons():
         b = p.chromium.launch(**kw)
         pg = b.new_page(viewport={'width': 1200, 'height': 630})
         pg.set_content(og); pg.wait_for_timeout(300); pg.screenshot(path=os.path.join(a, 'og.jpg'), type='jpeg', quality=82)
-        pg = b.new_page(viewport={'width': 180, 'height': 180})
-        pg.set_content(icon); pg.screenshot(path=os.path.join(a, 'apple-touch-icon.png'), omit_background=True)
+        # apple-touch-icon берётся готовым из DISSERIO/BRAND/png (знак v3 на всю площадь, без прозрачных углов)
         b.close()
 
 
