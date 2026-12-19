@@ -12,7 +12,7 @@ const MM = lang === "en" ? "mm" : "мм", CM3 = lang === "en" ? "cm³" : "см³
 const vp = $("#c-vp"), cv = $("#c-cv"), msg = $("#c-msg");
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true }); renderer.setClearColor(0x000000, 0); }
-catch { msg.textContent = "WebGL недоступен в этом браузере."; throw new Error("no webgl"); }
+catch { msg.textContent = s.no_gl; vp.classList.add("no-gl"); throw new Error("no webgl"); }
 renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.localClippingEnabled = true;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1e7); camera.up.set(0, 0, 1);
