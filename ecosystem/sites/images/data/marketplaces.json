@@ -1,0 +1,714 @@
+{
+ "_doc": "Требования площадок к фото товара. Каждая запись: источник (src, url), дата проверки (checked), official=true только если цифры взяты со страницы самой площадки. Числа в пикселях и байтах. minLong/maxLong — по длинной стороне, minW/minH — обе стороны, maxMP — мегапиксели, ratio — обязательные пропорции (w/h), ratioRec — рекомендуемые. out — во что приводим по умолчанию: mode pad (поля), cover (обрезка), keep (как есть с ограничениями), long (длинная сторона = w). white — главное фото на чистом белом фоне (RGB 255). Пересматривать раз в квартал.",
+ "checked": "2026-12-19",
+ "items": [
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "region": "global",
+   "countries": [
+    "US",
+    "CA",
+    "MX",
+    "BR",
+    "GB",
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "NL",
+    "PL",
+    "SE",
+    "TR",
+    "AE",
+    "SA",
+    "EG",
+    "IN",
+    "JP",
+    "SG",
+    "AU"
+   ],
+   "minLong": 500,
+   "maxLong": 10000,
+   "zoomLong": 1000,
+   "maxBytes": null,
+   "formats": [
+    "jpg",
+    "png",
+    "tif",
+    "gif"
+   ],
+   "white": true,
+   "fill": 85,
+   "out": {
+    "mode": "pad",
+    "w": 2000,
+    "h": 2000,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "Amazon Seller Central — Technical image file requirements; Image issues",
+   "url": "https://sellercentral.amazon.com/gp/help/external/G9FUUH87RBNXGKB7",
+   "official": true
+  },
+  {
+   "id": "ebay",
+   "name": "eBay",
+   "region": "global",
+   "countries": [
+    "US",
+    "GB",
+    "DE",
+    "AU",
+    "CA",
+    "FR",
+    "IT",
+    "ES"
+   ],
+   "minLong": 500,
+   "recLong": 1600,
+   "maxBytes": 12582912,
+   "formats": [
+    "jpg",
+    "png",
+    "gif",
+    "tif",
+    "bmp",
+    "webp",
+    "heic"
+   ],
+   "white": false,
+   "out": {
+    "mode": "long",
+    "w": 1600,
+    "type": "image/jpeg",
+    "q": 0.9
+   },
+   "src": "eBay Help — Adding pictures to your listings; Picture policy",
+   "url": "https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148",
+   "official": true
+  },
+  {
+   "id": "etsy",
+   "name": "Etsy",
+   "region": "global",
+   "countries": [
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "DE",
+    "FR"
+   ],
+   "minW": 635,
+   "minH": 635,
+   "recShort": 2000,
+   "maxBytes": null,
+   "formats": [
+    "jpg",
+    "png",
+    "gif"
+   ],
+   "white": false,
+   "firstLandscapeOrSquare": true,
+   "out": {
+    "mode": "pad",
+    "w": 2000,
+    "h": 2000,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "Etsy Help — Requirements and Best Practices for Images",
+   "url": "https://help.etsy.com/hc/articles/115015663347",
+   "official": true
+  },
+  {
+   "id": "walmart",
+   "name": "Walmart Marketplace",
+   "region": "na",
+   "countries": [
+    "US",
+    "CA",
+    "MX"
+   ],
+   "minW": 500,
+   "minH": 500,
+   "zoomW": 1500,
+   "ratio": 1,
+   "maxBytes": 5242880,
+   "formats": [
+    "jpg",
+    "png",
+    "bmp"
+   ],
+   "white": true,
+   "out": {
+    "mode": "pad",
+    "w": 2200,
+    "h": 2200,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "Walmart Marketplace Learn — Product detail page: Image guidelines & requirements (обновлено 08.12.2025)",
+   "url": "https://marketplacelearn.walmart.com/guides/Item%20setup/Item%20content%2C%20imagery%2C%20and%20media/Product-detail-page:-Image-guidelines-&-requirements",
+   "official": true,
+   "short": "Walmart"
+  },
+  {
+   "id": "google",
+   "name": "Google Merchant Center",
+   "region": "global",
+   "countries": [
+    "*"
+   ],
+   "minW": 100,
+   "minH": 100,
+   "maxMP": 64,
+   "maxBytes": 16777216,
+   "formats": [
+    "jpg",
+    "png",
+    "gif",
+    "bmp",
+    "tif",
+    "webp"
+   ],
+   "white": false,
+   "noPadding": true,
+   "fill": "75–90",
+   "out": {
+    "mode": "keep",
+    "type": "image/jpeg",
+    "q": 0.92
+   },
+   "src": "Google Merchant Center Help — Image link [image_link]; требование 500×500 вводится 31.01.2027 (до этого минимум 100×100, одежда 250×250)",
+   "url": "https://support.google.com/merchants/answer/6324350",
+   "official": true,
+   "soonMin": {
+    "w": 500,
+    "h": 500,
+    "date": "2027-01-31"
+   },
+   "short": "Google Shopping"
+  },
+  {
+   "id": "mercadolibre",
+   "name": "Mercado Libre",
+   "region": "latam",
+   "countries": [
+    "MX",
+    "BR",
+    "AR",
+    "CO",
+    "CL",
+    "PE",
+    "UY"
+   ],
+   "minW": 500,
+   "minH": 500,
+   "maxW": 1920,
+   "maxH": 1920,
+   "recLong": 1200,
+   "ratioRec": 1,
+   "maxBytes": 10485760,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": true,
+   "out": {
+    "mode": "pad",
+    "w": 1200,
+    "h": 1200,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "Mercado Libre Developers — Trabajar con imágenes (1920×1920 максимум, 10 МБ — документация Mercado Livre)",
+   "url": "https://developers.mercadolibre.com.ar/en_us/working-with-pictures",
+   "official": true
+  },
+  {
+   "id": "shopee",
+   "name": "Shopee",
+   "region": "sea",
+   "countries": [
+    "SG",
+    "MY",
+    "TH",
+    "VN",
+    "PH",
+    "ID",
+    "TW",
+    "BR",
+    "MX"
+   ],
+   "minW": 500,
+   "minH": 500,
+   "recLong": 1024,
+   "ratio": 1,
+   "maxBytes": 2097152,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 1024,
+    "h": 1024,
+    "type": "image/jpeg",
+    "q": 0.88,
+    "bg": "#ffffff"
+   },
+   "src": "сводки продавцов 2026 (BigSeller, Ginee) — официальная страница Shopee не публикует цифры открыто",
+   "url": "https://www.bigseller.pro/blog/articleDetails/207/7-Ways-to-Improve-Shopee-Product-Images.htm",
+   "official": false
+  },
+  {
+   "id": "lazada",
+   "name": "Lazada",
+   "region": "sea",
+   "countries": [
+    "SG",
+    "MY",
+    "TH",
+    "VN",
+    "PH",
+    "ID"
+   ],
+   "minW": 330,
+   "minH": 330,
+   "maxW": 5000,
+   "maxH": 5000,
+   "ratioRec": 1,
+   "maxBytes": 3145728,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 1000,
+    "h": 1000,
+    "type": "image/jpeg",
+    "q": 0.88,
+    "bg": "#ffffff"
+   },
+   "src": "Lazada Seller Help Center (PH/MY/SG) в пересказе ChannelEngine и OpenArt, 12.2026",
+   "url": "https://support.channelengine.com/hc/en-us/articles/4409485398685-Lazada-marketplace-guide",
+   "official": false
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok Shop",
+   "region": "global",
+   "countries": [
+    "US",
+    "GB",
+    "ID",
+    "TH",
+    "VN",
+    "MY",
+    "PH",
+    "SG"
+   ],
+   "minW": 600,
+   "minH": 600,
+   "maxW": 20000,
+   "maxH": 20000,
+   "ratioRec": 1,
+   "maxBytes": 5242880,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 1200,
+    "h": 1200,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "AfterShip Help — Supported image formats for TikTok Shop (05.2026); требования различаются по стране",
+   "url": "https://support.aftership.com/en/articles/15326022-supported-image-formats-to-sync-product-listings-on-tiktok-shop",
+   "official": false
+  },
+  {
+   "id": "aliexpress",
+   "name": "AliExpress",
+   "region": "global",
+   "countries": [
+    "*"
+   ],
+   "minW": 800,
+   "minH": 800,
+   "ratioRec": 1,
+   "maxBytes": 5242880,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 1000,
+    "h": 1000,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "сводки продавцов (WisePIM, FixThePhoto) — сверьте в AliExpress Seller Center",
+   "url": "https://wisepim.com/sv/guides/marketplace-listing/aliexpress",
+   "official": false
+  },
+  {
+   "id": "flipkart",
+   "name": "Flipkart",
+   "region": "in",
+   "countries": [
+    "IN"
+   ],
+   "minW": 1000,
+   "minH": 1000,
+   "maxBytes": null,
+   "formats": [
+    "jpg"
+   ],
+   "white": true,
+   "out": {
+    "mode": "pad",
+    "w": 1100,
+    "h": 1100,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "Fynd — Flipkart image guidelines (JPEG, от 1000×1000, белый/светло-серый фон) — неофициально",
+   "url": "https://platform.fynd.com/help/docs/openapi/listings-management/flipkart/image-guidelines-flipkart",
+   "official": false
+  },
+  {
+   "id": "allegro",
+   "name": "Allegro",
+   "region": "eu",
+   "countries": [
+    "PL",
+    "CZ",
+    "SK",
+    "HU"
+   ],
+   "minLong": 500,
+   "displayMax": 2560,
+   "maxMP": 26,
+   "maxBytes": null,
+   "formats": [
+    "jpg",
+    "png",
+    "webp"
+   ],
+   "white": false,
+   "out": {
+    "mode": "long",
+    "w": 2560,
+    "type": "image/jpeg",
+    "q": 0.9
+   },
+   "src": "Allegro — ответы модераторов в сообществе продавцов (spolecznosc.allegro.pl)",
+   "url": "https://spolecznosc.allegro.pl/t5/pocz%C4%85tkuj%C4%85cy-sprzedawcy/nie-mog%C4%99-doda%C4%87-zdj%C4%99%C4%87-do-oferty/m-p/480610",
+   "official": false
+  },
+  {
+   "id": "zalando",
+   "name": "Zalando",
+   "region": "eu",
+   "countries": [
+    "DE",
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "NL",
+    "PL",
+    "SE",
+    "ES"
+   ],
+   "minW": 762,
+   "minH": 1100,
+   "ratio": 0.6927,
+   "recW": 1801,
+   "recH": 2600,
+   "maxBytes": 20971520,
+   "formats": [
+    "jpg"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 1801,
+    "h": 2600,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#f2f2f2"
+   },
+   "src": "сводка Photoroom по требованиям площадок, 24.09.2026 — сверьте в Zalando Partner",
+   "url": "https://www.photoroom.com/blog/marketplace-image-compliance-at-catalog-scale",
+   "official": false
+  },
+  {
+   "id": "cdon",
+   "name": "CDON",
+   "region": "eu",
+   "countries": [
+    "SE",
+    "NO",
+    "DK",
+    "FI"
+   ],
+   "minW": 600,
+   "minH": 600,
+   "maxBytes": null,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": false,
+   "out": {
+    "mode": "keep",
+    "type": "image/jpeg",
+    "q": 0.9
+   },
+   "src": "CDON Help Center — Product Image Guidelines",
+   "url": "https://support.cdon.com/hc/en-us/articles/37519125790612-Product-Image-Guidelines",
+   "official": true
+  },
+  {
+   "id": "trendyol",
+   "name": "Trendyol",
+   "region": "tr",
+   "countries": [
+    "TR",
+    "AE",
+    "SA",
+    "DE"
+   ],
+   "recW": 1200,
+   "recH": 1800,
+   "minW": 1200,
+   "minH": 1800,
+   "ratio": 0.6667,
+   "maxBytes": 10485760,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 1200,
+    "h": 1800,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "ChannelEngine — Trendyol Turkey marketplace guide (1200×1800, 10 МБ) — неофициально",
+   "url": "https://support.channelengine.com/hc/en-us/articles/9746557071005",
+   "official": false
+  },
+  {
+   "id": "noon",
+   "name": "noon",
+   "region": "mena",
+   "countries": [
+    "AE",
+    "SA",
+    "EG"
+   ],
+   "minW": 660,
+   "minH": 900,
+   "ratio": 0.7333,
+   "maxBytes": null,
+   "formats": [
+    "jpg"
+   ],
+   "white": true,
+   "out": {
+    "mode": "pad",
+    "w": 1100,
+    "h": 1500,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "noon Partners Help — Picture Requirements and Rejection Reasons",
+   "url": "https://help.noon.partners/hc/en-us/articles/4409014578583",
+   "official": true
+  },
+  {
+   "id": "zalora",
+   "name": "ZALORA",
+   "region": "sea",
+   "countries": [
+    "SG",
+    "MY",
+    "PH",
+    "ID",
+    "HK",
+    "TW"
+   ],
+   "minW": 762,
+   "minH": 1100,
+   "ratio": 0.6927,
+   "maxBytes": 2097152,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 762,
+    "h": 1100,
+    "type": "image/jpeg",
+    "q": 0.88,
+    "bg": "#f4f4f4"
+   },
+   "src": "ZALORA Seller Center FAQ — Image Upload",
+   "url": "https://sellercenter.zalora.com.ph/faq_product_imageupload",
+   "official": true
+  },
+  {
+   "id": "kaspi",
+   "name": "Kaspi.kz",
+   "region": "cis",
+   "countries": [
+    "KZ"
+   ],
+   "minW": 500,
+   "minH": 500,
+   "maxW": 5000,
+   "maxH": 5000,
+   "maxBytes": 26214400,
+   "formats": [
+    "jpg",
+    "png"
+   ],
+   "white": false,
+   "out": {
+    "mode": "keep",
+    "type": "image/jpeg",
+    "q": 0.9
+   },
+   "src": "Kaspi Гид для партнёров (обновлено 10.04.2026)",
+   "url": "https://guide.kaspi.kz/partner/ru/shop/goods/edit/q2968",
+   "official": true
+  },
+  {
+   "id": "wildberries",
+   "name": "Wildberries",
+   "region": "cis",
+   "countries": [
+    "RU",
+    "KZ",
+    "BY",
+    "AM",
+    "KG",
+    "UZ"
+   ],
+   "minW": 900,
+   "minH": 1200,
+   "ratio": 0.75,
+   "maxBytes": 10485760,
+   "formats": [
+    "jpg",
+    "png",
+    "webp"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 1200,
+    "h": 1600,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "справочные статьи продавцов 2026 (Skillbox, Checkroi) — сверьте в кабинете WB",
+   "url": "https://skillbox.ru/media/marketing/kakie-razmery-foto-podhodyat-dlya-wildberries-i-kak-ih-obrabotat/",
+   "official": false
+  },
+  {
+   "id": "ozon",
+   "name": "Ozon",
+   "region": "cis",
+   "countries": [
+    "RU",
+    "KZ",
+    "BY",
+    "UZ"
+   ],
+   "minW": 200,
+   "minH": 200,
+   "apparelMinW": 900,
+   "apparelMinH": 1200,
+   "ratioRec": 0.75,
+   "maxBytes": 10485760,
+   "formats": [
+    "jpg",
+    "png",
+    "heic",
+    "webp"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 900,
+    "h": 1200,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "база знаний Ozon в пересказе tochka.com, 2026 (одежда — от 900×1200)",
+   "url": "https://tochka.com/knowledge/marketpleisy/foto-tovara-na-ozon/",
+   "official": false
+  },
+  {
+   "id": "yandexmarket",
+   "name": "Яндекс Маркет",
+   "region": "cis",
+   "countries": [
+    "RU",
+    "KZ",
+    "UZ"
+   ],
+   "minW": 300,
+   "minH": 300,
+   "ratioRec": 1,
+   "maxBytes": 10485760,
+   "formats": [
+    "jpg",
+    "png",
+    "heic",
+    "webp"
+   ],
+   "white": false,
+   "out": {
+    "mode": "pad",
+    "w": 1600,
+    "h": 1600,
+    "type": "image/jpeg",
+    "q": 0.9,
+    "bg": "#ffffff"
+   },
+   "src": "SelSup, сверено со справкой Маркета 15.09.2026",
+   "url": "https://selsup.ru/blog/trebovaniya-k-izobrazheniyam-tovarov-na-yandeks-markete/",
+   "official": false
+  }
+ ]
+}

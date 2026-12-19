@@ -84,7 +84,7 @@
   "uid": "write",
   "host": "write.disserio.com",
   "title": "Текст",
-  "lead": "Онлайн-инструменты группы «Текст».",
+  "lead": "Чистая страница",
   "services": 0,
   "tools_live": 1,
   "tools_total": 12
@@ -94,7 +94,7 @@
   "uid": "images",
   "host": "images.disserio.com",
   "title": "Изображения",
-  "lead": "Онлайн-инструменты группы «Изображения».",
+  "lead": "Фотостудия",
   "services": 0,
   "tools_live": 6,
   "tools_total": 12
@@ -104,7 +104,7 @@
   "uid": "video",
   "host": "video.disserio.com",
   "title": "Видео",
-  "lead": "Онлайн-инструменты группы «Видео».",
+  "lead": "Тёмная студия",
   "services": 0,
   "tools_live": 1,
   "tools_total": 12
@@ -114,7 +114,7 @@
   "uid": "convert",
   "host": "convert.disserio.com",
   "title": "Документы",
-  "lead": "Онлайн-инструменты группы «Документы».",
+  "lead": "Швейцарская функциональность",
   "services": 0,
   "tools_live": 3,
   "tools_total": 10
@@ -124,7 +124,7 @@
   "uid": "cad",
   "host": "cad.disserio.com",
   "title": "CAD и 3D",
-  "lead": "Онлайн-инструменты группы «CAD и 3D».",
+  "lead": "Чертёжный экран",
   "services": 0,
   "tools_live": 0,
   "tools_total": 7
@@ -134,7 +134,7 @@
   "uid": "seo",
   "host": "seo.disserio.com",
   "title": "SEO",
-  "lead": "Онлайн-инструменты группы «SEO».",
+  "lead": "Радар",
   "services": 0,
   "tools_live": 3,
   "tools_total": 10
@@ -144,7 +144,7 @@
   "uid": "post",
   "host": "post.disserio.com",
   "title": "Соцсети",
-  "lead": "Онлайн-инструменты группы «Соцсети».",
+  "lead": "Лента",
   "services": 0,
   "tools_live": 4,
   "tools_total": 12
@@ -154,7 +154,7 @@
   "uid": "shop",
   "host": "shop.disserio.com",
   "title": "E-commerce",
-  "lead": "Онлайн-инструменты группы «E-commerce».",
+  "lead": "Прилавок",
   "services": 0,
   "tools_live": 3,
   "tools_total": 7
@@ -164,7 +164,7 @@
   "uid": "dev",
   "host": "dev.disserio.com",
   "title": "Разработчики",
-  "lead": "Онлайн-инструменты группы «Разработчики».",
+  "lead": "Консоль",
   "services": 0,
   "tools_live": 1,
   "tools_total": 6
@@ -174,7 +174,7 @@
   "uid": "plant",
   "host": "plant.disserio.com",
   "title": "Производство",
-  "lead": "Онлайн-инструменты группы «Производство».",
+  "lead": "Цех",
   "services": 0,
   "tools_live": 1,
   "tools_total": 7
@@ -184,7 +184,7 @@
   "uid": "study",
   "host": "study.disserio.com",
   "title": "Наука и учёба",
-  "lead": "Онлайн-инструменты группы «Наука и учёба».",
+  "lead": "Тетрадь и маркер",
   "services": 0,
   "tools_live": 4,
   "tools_total": 8
@@ -194,7 +194,7 @@
   "uid": "bots",
   "host": "bots.disserio.com",
   "title": "Боты",
-  "lead": "Онлайн-инструменты группы «Боты».",
+  "lead": "Чат",
   "services": 0,
   "tools_live": 0,
   "tools_total": 3
@@ -204,7 +204,7 @@
   "uid": "store",
   "host": "store.disserio.com",
   "title": "Цифровые продукты",
-  "lead": "Онлайн-инструменты группы «Цифровые продукты».",
+  "lead": "Витрина-лавка",
   "services": 0,
   "tools_live": 0,
   "tools_total": 1
