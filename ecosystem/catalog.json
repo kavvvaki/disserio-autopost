@@ -7,6 +7,8 @@
   "lead": "Научные статьи, оформление, подбор журналов.",
   "services": 2,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -17,6 +19,8 @@
   "lead": "Инженерные расчёты и проектная документация.",
   "services": 5,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -27,6 +31,8 @@
   "lead": "Сайты, приложения, интеграции и боты на заказ.",
   "services": 14,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -37,6 +43,8 @@
   "lead": "Автоматизация процессов и AI-ассистенты для бизнеса.",
   "services": 8,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -47,6 +55,8 @@
   "lead": "Ведение и продвижение соцсетей без накруток.",
   "services": 8,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -57,6 +67,8 @@
   "lead": "Бизнес-планы, анализ рынка, расчёты.",
   "services": 8,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -67,6 +79,8 @@
   "lead": "3D-модели и чертежи на заказ.",
   "services": 3,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -77,6 +91,8 @@
   "lead": "Техническая документация и паспорта.",
   "services": 12,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -87,6 +103,8 @@
   "lead": "Чистая страница",
   "services": 0,
   "tools_live": 1,
+  "tools_working": 1,
+  "tools_partial": 0,
   "tools_total": 12
  },
  {
@@ -97,6 +115,8 @@
   "lead": "Фотостудия",
   "services": 0,
   "tools_live": 6,
+  "tools_working": 1,
+  "tools_partial": 5,
   "tools_total": 12
  },
  {
@@ -107,6 +127,8 @@
   "lead": "Тёмная студия",
   "services": 0,
   "tools_live": 1,
+  "tools_working": 0,
+  "tools_partial": 1,
   "tools_total": 12
  },
  {
@@ -116,7 +138,9 @@
   "title": "Документы",
   "lead": "Швейцарская функциональность",
   "services": 0,
-  "tools_live": 3,
+  "tools_live": 4,
+  "tools_working": 0,
+  "tools_partial": 4,
   "tools_total": 10
  },
  {
@@ -127,6 +151,8 @@
   "lead": "Чертёжный экран",
   "services": 0,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 7
  },
  {
@@ -137,6 +163,8 @@
   "lead": "Радар",
   "services": 0,
   "tools_live": 3,
+  "tools_working": 2,
+  "tools_partial": 1,
   "tools_total": 10
  },
  {
@@ -147,6 +175,8 @@
   "lead": "Лента",
   "services": 0,
   "tools_live": 4,
+  "tools_working": 1,
+  "tools_partial": 3,
   "tools_total": 12
  },
  {
@@ -156,7 +186,9 @@
   "title": "E-commerce",
   "lead": "Прилавок",
   "services": 0,
-  "tools_live": 3,
+  "tools_live": 2,
+  "tools_working": 0,
+  "tools_partial": 2,
   "tools_total": 7
  },
  {
@@ -167,6 +199,8 @@
   "lead": "Консоль",
   "services": 0,
   "tools_live": 1,
+  "tools_working": 0,
+  "tools_partial": 1,
   "tools_total": 6
  },
  {
@@ -177,6 +211,8 @@
   "lead": "Цех",
   "services": 0,
   "tools_live": 1,
+  "tools_working": 0,
+  "tools_partial": 1,
   "tools_total": 7
  },
  {
@@ -187,6 +223,8 @@
   "lead": "Тетрадь и маркер",
   "services": 0,
   "tools_live": 4,
+  "tools_working": 1,
+  "tools_partial": 3,
   "tools_total": 8
  },
  {
@@ -197,6 +235,8 @@
   "lead": "Чат",
   "services": 0,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 3
  },
  {
@@ -207,6 +247,8 @@
   "lead": "Витрина-лавка",
   "services": 0,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 1
  },
  {
@@ -217,6 +259,8 @@
   "lead": "Планирование и публикация контента в соцсети по расписанию, одобренному владельцем аккаунта, через официальные API.",
   "services": 0,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -227,6 +271,8 @@
   "lead": "Тренажёр выступлений и защиты: вопросы, таймер, разбор ответов.",
   "services": 0,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -237,6 +283,8 @@
   "lead": "Паспорта оборудования с QR-кодами и журналом ремонтов (CMMS Lite).",
   "services": 0,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -247,6 +295,8 @@
   "lead": "Проверка того, как бренд виден в ответах ИИ-поиска.",
   "services": 0,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  },
  {
@@ -257,6 +307,8 @@
   "lead": "Рост аккаунтов YouTube, Instagram и TikTok без накруток: аудит, идеи, лучшее время, A/B заголовков, отчёты.",
   "services": 0,
   "tools_live": 0,
+  "tools_working": 0,
+  "tools_partial": 0,
   "tools_total": 0
  }
 ]

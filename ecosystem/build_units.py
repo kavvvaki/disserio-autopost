@@ -138,6 +138,8 @@ def load_services():
         if fn.endswith(".json"): out[fn[:-5]] = json.load(open(os.path.join(d, fn), encoding="utf-8"))
     return out
 SVC = load_services()
+import csv as _csv
+TRACE = list(_csv.DictReader(open(os.path.join(REPO, "DISSERIO", "DEVELOPMENT", "TRACEABILITY.csv"), encoding="utf-8")))
 def svc_slug(uid, name):
     for x in SVC.get(uid, []):
         if x["service"] == name: return x["slug"]
@@ -287,10 +289,12 @@ def main():
             os.makedirs(os.path.join(d, x["slug"]))
             open(os.path.join(d, x["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, x["service"], x["lead"], [], "tool", u["host"], custom=svc_body(x), path=x["slug"] + "/", indexable=page_indexable(u, x)))
             idx["/" + x["slug"] + "/"] = page_indexable(u, x)
-        tl = len([x for x in PAGES if x["unit"] == uid]) + (1 if uid == "study" else 0)
-        tt = len([x for x in ITEMS.get(uid, []) if x[0] == "tool"])
+        # счётчики инструментов — из единого статуса TRACEABILITY.csv (паспорт v4 §10), а не из старых tools/pages
+        tr = [x for x in TRACE if x["тип"] == "инструмент" and x["сайт (поддомен)"] == uid]
+        tw = sum(x["статус"].startswith("РАБОТАЕТ") for x in tr); tp = sum(x["статус"].startswith("ЧАСТИЧНО") for x in tr)
+        tl = tw + tp; tt = len(tr)
         grp = "products" if uid in PROD else ("directions" if (uid in NAMES and uid != "portal") else "tools")
-        cat.append({"group": grp, "uid": uid, "host": u["host"], "title": title, "lead": lead, "services": len(SVC.get(uid, [])), "tools_live": tl, "tools_total": tt})
+        cat.append({"group": grp, "uid": uid, "host": u["host"], "title": title, "lead": lead, "services": len(SVC.get(uid, [])), "tools_live": tl, "tools_working": tw, "tools_partial": tp, "tools_total": tt})
         # в sitemap — только канонические индексируемые адреса; черновики и noindex туда не попадают
         urls = [x for x, ok in idx.items() if ok]
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://{u['host']}{x}</loc></url>\n" for x in sorted(set(urls))) + "</urlset>\n"

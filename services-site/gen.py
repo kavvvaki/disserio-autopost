@@ -511,7 +511,7 @@ def servisy_page():
         if x['services']:
             bits.append(f"{x['services']} услуг с описанием")
         if x['tools_live']:
-            bits.append(f"работает инструментов: {x['tools_live']} из {x['tools_total']}")
+            bits.append(f"инструментов доступно: {x['tools_live']} из {x['tools_total']}" + (f", часть — в базовой версии" if x.get('tools_partial') else ''))
         elif x['tools_total']:
             bits.append(f"инструментов в плане: {x['tools_total']}, пока в разработке")
         if not bits:
