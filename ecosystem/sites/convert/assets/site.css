@@ -87,7 +87,7 @@ progress::-webkit-progress-bar{background:var(--surface-2)}progress::-webkit-pro
 .c-zip{width:100%}
 #c-results:not([hidden])+.c-res-empty{display:none}
 .c-res-empty{border:1.5px dashed var(--line);border-radius:var(--r-s);padding:18px;min-height:120px}
-@media (max-width:720px){.c-col-res:has(#c-results[hidden]){display:none}}
+@media (max-width:1100px){.c-col-res:has(#c-results[hidden]){display:none}.c-steps{display:none!important}}
 
 /* таблица форматов */
 .c-formats,.c-two,.c-faq,.c-rel,.c-bc{margin-top:100px}
@@ -127,8 +127,8 @@ progress::-webkit-progress-bar{background:var(--surface-2)}progress::-webkit-pro
   .c-hero h1{grid-column:1/-1}
   .c-quick{grid-column:1/-1;grid-row:auto;margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:20px;border-top:2px solid var(--rule)}
   .c-lead{grid-column:1/-1}
-  .c-cols,.c-steps{grid-template-columns:1fr 1fr}
-  .c-col-res,.c-steps li:last-child{grid-column:1/-1;border-inline-start:0!important;border-top:1px solid var(--line)}
+  .c-cols{grid-template-columns:1fr 1fr}
+  .c-col-res{grid-column:1/-1;border-inline-start:0!important;border-top:1px solid var(--line)}
 }
 @media (max-width:720px){
   main{padding:0 14px}
