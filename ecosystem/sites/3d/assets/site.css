@@ -1,0 +1,26 @@
+/* 3d.disserio.com — мастерская: тёплый серый, вспомогательная сетка, подписи Tektur, оранжевый акцент. */
+:root{--surface:#f7f6f3;--surface-2:#e4e1db;--ink-2:#5f5d59;--line:#d6d2ca;--display:"Tektur","Inter Tight",system-ui,sans-serif;--sans:"Inter Tight",system-ui,sans-serif;--r-s:6px}
+[data-theme=dark]{--surface:#1b1b1b;--surface-2:#232323;--ink-2:#a8a8a8;--line:#333}
+@media (prefers-color-scheme:dark){[data-theme=auto]{--surface:#1b1b1b;--surface-2:#232323;--ink-2:#a8a8a8;--line:#333}}
+body.\33 d{font-family:var(--sans)}
+body.\33 d h1,body.\33 d h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+.td-hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:36px;align-items:center;padding:40px 0 0}
+.td-hero h1{font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem);line-height:1.05}
+.td-stage{position:relative;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:center;overflow:hidden}
+.td-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 30%,var(--surface) 85%);pointer-events:none}
+.td-modes{position:absolute;z-index:2;top:12px;left:12px;display:inline-flex;padding:3px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.td-modes button{min-height:34px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--ink-2);font:600 .8rem var(--display);cursor:pointer}
+.td-modes button[aria-pressed=true]{background:var(--accent);color:var(--onacc)}
+#td-c{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:grab}
+#td-c:active{cursor:grabbing}
+.td-draw{position:absolute;inset:0;z-index:1;display:none;background:var(--surface)}
+.td-stage[data-mode=draw] .td-draw{display:block}.td-stage[data-mode=draw] #td-c{visibility:hidden}
+.td-draw svg{width:100%;height:100%}
+.td-draw .dw{fill:none;stroke:var(--fg);stroke-width:1.6}.td-draw .ax{stroke-dasharray:10 3 2 3;stroke-width:.8}.td-draw .hid{stroke-dasharray:6 4;stroke-width:1}.td-draw .dim{stroke:var(--accent);stroke-width:1}
+.td-draw text{fill:var(--fg);stroke:none;font:500 13px var(--display)}
+.td-stage figcaption{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;gap:10px;font:500 .78rem var(--display);color:var(--ink-2)}
+body.\33 d .v-svcs{grid-template-columns:repeat(3,1fr);gap:16px;border:0}
+body.\33 d .v-svc a{padding:22px;border-radius:var(--r-s);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent)}
+body.\33 d .v-svc b{font-family:var(--display);font-weight:600}
+body.\33 d .v-proc li::before{font-family:var(--display)}
+@media (max-width:960px){.td-hero{grid-template-columns:1fr}body.\33 d .v-svcs{grid-template-columns:1fr}}
