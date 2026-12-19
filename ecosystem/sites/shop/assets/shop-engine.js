@@ -119,6 +119,16 @@
     return [cols.join(","), ...items.map((it) => [it.id, it.title, it.description || it.title, isIn(it.availability) ? "in stock" : "out of stock", it.condition || "new", `${n(it.price).toFixed(2)} ${it.currency || cur}`, it.link, it.image, it.brand].map(cell).join(","))].join("\n") + "\n";
   }
 
-  const api = { n, unit, priceFor, maxAds, cardTitle, cardCheck, csvParse, normalize, validate, google, yml, meta };
+  // ---------- счёт / КП (в копейках, без ошибок округления) ----------
+  function invoice(rows, { discount = 0, vat = 0, vatIncluded = false } = {}) {
+    const c = (x) => Math.round(x * 100);
+    const L = rows.map((r) => ({ ...r, qty: n(r.qty), price: n(r.price) })).filter((r) => String(r.name || "").trim() && r.qty > 0 && r.price >= 0).map((r) => ({ ...r, sum: c(r.qty * r.price) }));
+    const sub = L.reduce((a, r) => a + r.sum, 0), dsc = Math.round(sub * Math.min(Math.max(n(discount), 0), 100) / 100), after = sub - dsc, v = Math.min(Math.max(n(vat), 0), 100);
+    const vatSum = vatIncluded ? Math.round(after * v / (100 + v)) : Math.round(after * v / 100);
+    const total = vatIncluded ? after : after + vatSum;
+    return { rows: L, sub, discount: dsc, net: vatIncluded ? after - vatSum : after, vat: vatSum, total };
+  }
+
+  const api = { invoice, n, unit, priceFor, maxAds, cardTitle, cardCheck, csvParse, normalize, validate, google, yml, meta };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.ShopEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

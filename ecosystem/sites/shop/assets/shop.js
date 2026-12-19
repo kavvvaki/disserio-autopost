@@ -127,6 +127,43 @@
     upd();
   }
 
+  // ================= счёт =================
+  if (document.querySelector("[data-page=invoice]")) {
+    const st = getJ("shop:invoice", null) || { rows: [{ name: "", qty: 1, unit: T.i_unit_def, price: "" }] };
+    const box = $("#i-rows");
+    const F = ["kind", "no", "date", "cur", "seller", "buyer", "disc", "vat", "notes"];
+    for (const k of F) if (st[k] !== undefined) $("#i-" + k).value = st[k];
+    if (!$("#i-date").value) $("#i-date").value = new Date().toISOString().slice(0, 10);
+    if (st.vatin) $("#i-vatin").checked = true;
+    const money = (c) => (c / 100).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function rows() {
+      box.textContent = "";
+      st.rows.forEach((r, i) => {
+        const el = document.createElement("div"); el.className = "h-row";
+        el.innerHTML = `<input aria-label="${esc(T.i_name)}" placeholder="${esc(T.i_name)}" data-k="name"><input aria-label="${esc(T.i_qty)}" type="number" min="0" step="any" data-k="qty"><input aria-label="${esc(T.i_unitc)}" data-k="unit"><input aria-label="${esc(T.i_price)}" placeholder="${esc(T.i_price)}" type="number" min="0" step="any" data-k="price"><button type="button" class="h-x" aria-label="×">×</button>`;
+        el.querySelectorAll("input").forEach((inp) => { inp.value = r[inp.dataset.k] ?? ""; inp.addEventListener("input", () => { r[inp.dataset.k] = inp.value; draw(); }); });
+        el.querySelector("button").onclick = () => { st.rows.splice(i, 1); if (!st.rows.length) st.rows.push({ name: "", qty: 1, unit: T.i_unit_def, price: "" }); rows(); draw(); };
+        box.append(el);
+      });
+    }
+    function draw() {
+      for (const k of F) st[k] = $("#i-" + k).value; st.vatin = $("#i-vatin").checked; setJ("shop:invoice", st);
+      const v = H.n(st.vat), r = H.invoice(st.rows, { discount: st.disc, vat: v, vatIncluded: st.vatin }), cur = st.cur;
+      const d = st.date ? new Date(st.date + "T00:00").toLocaleDateString(loc) : "";
+      const title = `${st.kind === "quote" ? T.k_quote : T.k_invoice} № ${esc(st.no)}${d ? " — " + d : ""}`;
+      const tr = r.rows.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td>${x.qty.toLocaleString(loc)}</td><td>${esc(x.unit || "")}</td><td>${money(Math.round(x.price * 100))}</td><td>${money(x.sum)}</td></tr>`).join("");
+      const tot = [[T.i_sub, r.sub], r.discount ? [`${T.i_dsc} ${H.n(st.disc)}%`, -r.discount] : null, !st.vatin && v ? [T.i_net, r.net] : null, v ? [st.vatin ? `${T.i_incl} ${v}%` : `${T.i_vatl} ${v}%`, r.vat] : [T.i_novat, null]].filter(Boolean);
+      $("#i-doc").innerHTML = `<h2>${title}</h2><div class="pp"><div><small>${esc(T.i_seller.split(" (")[0])}</small><p>${esc(st.seller).replace(/\n/g, "<br>") || "—"}</p></div><div><small>${esc(T.i_buyer)}</small><p>${esc(st.buyer).replace(/\n/g, "<br>") || "—"}</p></div></div>
+<table><thead><tr><th>№</th><th>${esc(T.i_name)}</th><th>${esc(T.i_qty)}</th><th>${esc(T.i_unitc)}</th><th>${esc(T.i_price)}</th><th>${esc(T.i_sum)}</th></tr></thead><tbody>${tr}</tbody></table>
+<dl>${tot.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${x === null ? "—" : money(x)}</dd></div>`).join("")}<div class="t"><dt>${esc(T.i_tot)}</dt><dd>${money(r.total)} ${esc(cur)}</dd></div></dl>
+${st.notes ? `<p class="nt">${esc(st.notes).replace(/\n/g, "<br>")}</p>` : ""}<p class="sg">${esc(T.i_sign)} ____________________</p>`;
+    }
+    $("#i-add").onclick = () => { st.rows.push({ name: "", qty: 1, unit: T.i_unit_def, price: "" }); rows(); box.lastElementChild.querySelector("input").focus(); };
+    document.querySelectorAll("[data-page=invoice] .h-form > label input, [data-page=invoice] .h-form > label select, [data-page=invoice] .h-form > label textarea").forEach((x) => x.addEventListener("input", draw));
+    $("#i-print").onclick = () => window.print();
+    rows(); draw();
+  }
+
   // ================= фиды =================
   if (document.querySelector("[data-page=feed]")) {
     let fmt = "google";

@@ -38,3 +38,9 @@ test("фид: разбор CSV, проверка, Google/YML/Meta", () => {
   const y = S.yml(items.slice(0, 1), { shop: "S" }, new Date("2026-12-19T10:00:00Z")); assert.match(y, /<offer id="A1" available="true">/); assert.match(y, /yml_catalog date="2026-12-19 10:00"/);
   assert.match(S.meta(items.slice(0, 1)), /^id,title,.*\nA1,"Чайник ""Лайт""",/);
 });
+test("счёт: скидка, НДС сверху и в том числе", () => {
+  const rows = [{ name: "Работа", qty: 2, price: 10000 }, { name: "Материал", qty: 3, price: 333.33 }, { name: "", qty: 1, price: 5 }];
+  const a = S.invoice(rows, { discount: 10, vat: 12 });
+  assert.equal(a.rows.length, 2); assert.equal(a.sub, 2099999); assert.equal(a.discount, 210000); assert.equal(a.vat, 226800); assert.equal(a.total, 2116799);
+  const b = S.invoice([{ name: "X", qty: 1, price: 112 }], { vat: 12, vatIncluded: true }); assert.equal(b.vat, 1200); assert.equal(b.total, 11200); assert.equal(b.net, 10000);
+});

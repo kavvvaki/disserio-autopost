@@ -55,6 +55,12 @@ async def main():
             out = await page.inner_text("#f-out"); ok("<g:price>12990.00 KZT</g:price>" in out and "<g:availability>out_of_stock" in out, f"{tag}: Google Merchant XML")
             await page.click("[data-f=yml]"); ok('<offer id="K-100" available="true">' in await page.inner_text("#f-out"), f"{tag}: YML")
             await page.fill("#f-csv", "id;title;price\n1;A;10\n1;B;x"); ok(await page.locator("#f-issues li").count() >= 2, f"{tag}: ошибки фида показаны")
+            # счёт
+            await page.goto(base + "/invoice/"); await page.fill("#i-rows .h-row input[data-k=name]", "Разработка сайта"); await page.fill("#i-rows .h-row input[data-k=price]", "100000")
+            await page.click("#i-add"); await page.locator("#i-rows .h-row").nth(1).locator("[data-k=name]").fill("Хостинг"); await page.locator("#i-rows .h-row").nth(1).locator("[data-k=qty]").fill("12"); await page.locator("#i-rows .h-row").nth(1).locator("[data-k=price]").fill("1500")
+            doc = (await page.inner_text("#i-doc")).replace("\u00a0", " ")
+            ok("118 000,00" in doc and "132 160,00" in doc, f"{tag}: счёт: сумма и итого с НДС 12%")
+            await page.check("#i-vatin"); ok("118 000,00 KZT" in (await page.inner_text("#i-doc")).replace("\u00a0", " "), f"{tag}: НДС в том числе")
             ok(not ext, f"{tag}: нет внешних запросов {ext[:2]}"); ok(not errs, f"{tag}: нет ошибок JS {errs[:2]}")
             await ctx.close()
         await b.close()

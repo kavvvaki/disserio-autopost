@@ -9,7 +9,7 @@ from t_shop import S, MARKETS  # noqa: E402
 E = kit.E
 UID = "shop"
 LANGS = ["ru", "en", "kk"]
-PAGES = ["", "profit", "product-card", "feed"]
+PAGES = ["", "profit", "product-card", "feed", "invoice"]
 OWN_PAGES = True
 FONTS = [("Geologica", "geologica"), ("IBM Plex Mono", "ibm-plex-mono")]
 LIGHT = {"bg": "#fffdf7", "fg": "#1c1a17", "accent": "#0f766e", "link": "#0f766e", "onacc": "#ffffff"}
@@ -28,6 +28,41 @@ PR = {"ru": dict(p_t="Калькулятор наценки и маржи, пр�
                  p_list="Тізім: әр жолға «атауы; өзіндік құн»", p_out="Баға тізімі", p_copy="Көшіру", p_csv=".csv жүктеу", p_name="Тауар", p_profit="Пайда")}
 
 
+INV = {"ru": dict(i_t="Счёт на оплату и коммерческое предложение онлайн: расчёт, НДС, печать в PDF | DISSERIO", i_d="Заполните продавца, покупателя и позиции — получите счёт или коммерческое предложение с НДС и скидкой. Печать и сохранение в PDF из браузера. Данные не уходят на сервер.",
+                  i_h1="Счёт и коммерческое предложение", i_lead="Заполните позиции — справа соберётся документ для печати или PDF. Это расчётный бланк: он не заменяет первичные документы по законодательству вашей страны.",
+                  i_kind="Документ", k_invoice="Счёт на оплату", k_quote="Коммерческое предложение", i_no="Номер", i_date="Дата", i_seller="Продавец (название, БИН/ИНН, адрес, реквизиты)", i_buyer="Покупатель", i_cur="Валюта",
+                  i_items="Позиции", i_name="Наименование", i_qty="Кол-во", i_unitc="Ед.", i_price="Цена", i_sum="Сумма", i_add="+ Строка", i_disc="Скидка, %", i_vat="НДС, %", i_vatin="НДС в том числе (цены с НДС)",
+                  i_notes="Условия и примечания", i_notes_v="Оплата в течение 5 банковских дней. Предложение действует 14 дней.", i_print="Печать / PDF", i_sub="Сумма", i_dsc="Скидка", i_net="Без НДС", i_vatl="НДС", i_tot="Итого", i_incl="в т. ч. НДС", i_novat="Без НДС",
+                  i_sign="Подпись", i_unit_def="шт."),
+       "en": dict(i_t="Invoice and quote generator: totals, VAT, print to PDF | DISSERIO", i_d="Fill in seller, buyer and line items to get an invoice or quote with VAT and discount. Print or save as PDF from your browser. Nothing is sent to a server.",
+                  i_h1="Invoice & quote", i_lead="Fill in the items — the document on the right is ready to print or save as PDF. It's a calculation form, not a substitute for statutory documents in your country.",
+                  i_kind="Document", k_invoice="Invoice", k_quote="Quote", i_no="Number", i_date="Date", i_seller="Seller (name, tax ID, address, bank details)", i_buyer="Buyer", i_cur="Currency",
+                  i_items="Line items", i_name="Item", i_qty="Qty", i_unitc="Unit", i_price="Price", i_sum="Amount", i_add="+ Row", i_disc="Discount, %", i_vat="VAT, %", i_vatin="Prices include VAT",
+                  i_notes="Terms & notes", i_notes_v="Payment due within 5 business days. Quote valid for 14 days.", i_print="Print / PDF", i_sub="Subtotal", i_dsc="Discount", i_net="Net", i_vatl="VAT", i_tot="Total", i_incl="incl. VAT", i_novat="No VAT",
+                  i_sign="Signature", i_unit_def="pcs"),
+       "kk": dict(i_t="Төлем шоты және коммерциялық ұсыныс онлайн: есеп, ҚҚС, PDF басып шығару | DISSERIO", i_d="Сатушыны, сатып алушыны және позицияларды толтырыңыз — ҚҚС пен жеңілдігі бар шот немесе коммерциялық ұсыныс аласыз. Браузерден басып шығару және PDF.",
+                  i_h1="Шот және коммерциялық ұсыныс", i_lead="Позицияларды толтырыңыз — оң жақта басып шығаруға немесе PDF-ке дайын құжат жиналады. Бұл есеп бланкісі, бастапқы құжаттарды алмастырмайды.",
+                  i_kind="Құжат", k_invoice="Төлем шоты", k_quote="Коммерциялық ұсыныс", i_no="Нөмірі", i_date="Күні", i_seller="Сатушы (атауы, БСН/ЖСН, мекенжайы, деректемелері)", i_buyer="Сатып алушы", i_cur="Валюта",
+                  i_items="Позициялар", i_name="Атауы", i_qty="Саны", i_unitc="Өлш.", i_price="Бағасы", i_sum="Сомасы", i_add="+ Жол", i_disc="Жеңілдік, %", i_vat="ҚҚС, %", i_vatin="ҚҚС бағаға кіреді",
+                  i_notes="Шарттар мен ескертпелер", i_notes_v="Төлем 5 банк күні ішінде. Ұсыныс 14 күн жарамды.", i_print="Басып шығару / PDF", i_sub="Сомасы", i_dsc="Жеңілдік", i_net="ҚҚС-сыз", i_vatl="ҚҚС", i_tot="Барлығы", i_incl="оның ішінде ҚҚС", i_novat="ҚҚС-сыз",
+                  i_sign="Қолы", i_unit_def="дана")}
+
+
+def invoice(s, lang):
+    i = INV[lang]
+    f = lambda k, idv, v="", typ="text": f'<label class="h-f"><span>{E(i[k])}</span><input id="{idv}" type="{typ}" value="{E(v)}"></label>'
+    a = lambda k, idv, v="", rows=3: f'<label class="h-f wide"><span>{E(i[k])}</span><textarea id="{idv}" rows="{rows}">{E(v)}</textarea></label>'
+    return f"""<section class="h-hero h-hero-s"><h1>{E(i['i_h1'])}</h1><p class="h-lead">{E(i['i_lead'])}</p></section>
+<section class="h-inv" data-page="invoice"><div class="h-form h-grid">
+<label class="h-f"><span>{E(i['i_kind'])}</span><select id="i-kind"><option value="invoice">{E(i['k_invoice'])}</option><option value="quote">{E(i['k_quote'])}</option></select></label>{f('i_no','i-no','1')}
+{f('i_date','i-date','', 'date')}<label class="h-f"><span>{E(i['i_cur'])}</span><select id="i-cur"><option>KZT</option><option>RUB</option><option>UZS</option><option>USD</option><option>EUR</option></select></label>
+{a('i_seller','i-seller','')}{a('i_buyer','i-buyer','')}
+<fieldset class="h-g wide"><legend>{E(i['i_items'])}</legend><div class="h-rows" id="i-rows"></div><button type="button" class="h-ghost" id="i-add">{E(i['i_add'])}</button></fieldset>
+{f('i_disc','i-disc','0','number')}{f('i_vat','i-vat','12','number')}<label class="h-f h-chk wide"><input type="checkbox" id="i-vatin"> {E(i['i_vatin'])}</label>
+{a('i_notes','i-notes',i['i_notes_v'],2)}</div>
+<div class="h-docwrap"><button type="button" class="h-btn" id="i-print">{E(i['i_print'])}</button><article class="h-doc" id="i-doc" aria-live="polite"></article></div></section>"""
+
+
 def records(u):
     pages = u.get("pages", {})
     return {kit.url(l, p): (u.get("home") if (l == "ru" and not p) else pages.get("/".join(x for x in (l if l != "ru" else "", p) if x))) for l in LANGS for p in PAGES}
@@ -38,7 +73,7 @@ def is_indexable(u, rel, page_indexable):
 
 
 def tabs(s, lang, cur):
-    items = [("", s["nav_calc"]), ("profit", PR[lang]["p_h1"].split(",")[0]), ("product-card", s["nav_card"]), ("feed", s["nav_feed"])]
+    items = [("", s["nav_calc"]), ("profit", PR[lang]["p_h1"].split(",")[0]), ("product-card", s["nav_card"]), ("feed", s["nav_feed"]), ("invoice", INV[lang]["i_h1"].split(" ")[0])]
     return '<nav class="h-tabs" aria-label="' + E(s["name"]) + '">' + "".join(f'<a href="{kit.url(lang, p)}"{" aria-current=page" if p == cur else ""}>{E(t)}</a>' for p, t in items) + "</nav>"
 
 
@@ -132,11 +167,11 @@ def build(d, u, page_indexable, tools=()):
         s = dict(S[lang]); s["copy"] = PR[lang]["p_copy"]
         nav = [(kit.url(lang, ""), s["nav_calc"]), (kit.url(lang, "product-card"), s["nav_card"]), (kit.url(lang, "feed"), s["nav_feed"]), (kit.url(lang, "") + "#help", s["nav_help"])]
         skip = ("t_", "d_home", "q1", "q2", "q3", "q4", "a1", "a2", "a3", "a4", "faq", "how", "help", "related", "rel_", "nav_", "h1", "lead", "c_t", "c_d", "f_t", "f_d")
-        ws = {k: v for k, v in s.items() if not k.startswith(skip)}; ws.update(PR[lang])
+        ws = {k: v for k, v in s.items() if not k.startswith(skip)}; ws.update(PR[lang]); ws.update(INV[lang])
         for p in PAGES:
             rel = kit.url(lang, p)
-            title, desc = {"": (s["t_home"], s["d_home"]), "profit": (PR[lang]["p_t"], PR[lang]["p_d"]), "product-card": (s["c_t"], s["c_d"]), "feed": (s["f_t"], s["f_d"])}[p]
-            body = tabs(s, lang, p) + {"": calc, "profit": profit, "product-card": card, "feed": feed}[p](s, lang) + (tail(s, lang) if p == "" else "") + related(s, lang, p)
+            title, desc = {"": (s["t_home"], s["d_home"]), "profit": (PR[lang]["p_t"], PR[lang]["p_d"]), "product-card": (s["c_t"], s["c_d"]), "feed": (s["f_t"], s["f_d"]), "invoice": (INV[lang]["i_t"], INV[lang]["i_d"])}[p]
+            body = tabs(s, lang, p) + {"": calc, "profit": profit, "product-card": card, "feed": feed, "invoice": invoice}[p](s, lang) + (tail(s, lang) if p == "" else "") + related(s, lang, p)
             ok = is_indexable(u, rel, page_indexable)
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": title.split(" | ")[0], "url": f"https://{kit.host(UID)}{rel}", "inLanguage": lang,
                    "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "description": desc}]
