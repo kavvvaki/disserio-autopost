@@ -108,7 +108,7 @@
     // скорость (по ответу сервера и разметке — не замер в браузере пользователя)
     add("speed", "ttfb", page.ms < 800 ? "ok" : page.ms < 1800 ? "warn" : "bad", 2, { ms: page.ms });
     add("speed", "size", page.size < 150e3 ? "ok" : page.size < 500e3 ? "warn" : "bad", 1, { kb: Math.round(page.size / 1024) });
-    add("speed", "gzip", page.headers["content-encoding"] ? "ok" : "info", 0.5, { e: page.headers["content-encoding"] || "" });
+    // сжатие не проверяем: сервер проверки получает ответ уже распакованным, заголовок content-encoding недостоверен
     add("speed", "blocking", x.blocking === 0 ? "ok" : x.blocking <= 2 ? "warn" : "bad", 1, { n: x.blocking });
     add("speed", "imgsize", !x.images ? "info" : x.noSize === 0 ? "ok" : "warn", 0.5, { n: x.noSize });
     // ИИ-поиск
