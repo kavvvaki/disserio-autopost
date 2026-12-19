@@ -66,9 +66,10 @@ jobs:
         run: node --test "tests/*.test.mjs"
       - name: E2E в браузере — images.disserio.com (проверка и подготовка фото, ZIP, мобильная вёрстка)
         run: |
-          pip install -q playwright==1.66.1 pillow==13.0.0
+          pip install -q playwright==1.66.1 pillow==13.0.0 pypdf==6.17.0
           python -m playwright install --with-deps chromium >/dev/null
           python tests/e2e/images_studio.py
+          python tests/e2e/convert_tray.py
       - name: Скриншоты E2E
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

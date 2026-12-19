@@ -1,0 +1,5 @@
+-- Применено в Supabase 19.12.2026 (миграции disserio_leads_v1, disserio_lead_files_bucket).
+-- Схема disserio (не публикуется в API): таблица leads, RLS включён, доступа у посетителей нет.
+-- Посетители: только public.disserio_submit_lead(...) (security definer, лимит 5 заявок/час с IP) и загрузка файлов
+-- в приватный бакет disserio-lead-files/incoming/ (20 МБ, список типов). Читает заявки только владелец (панель Supabase / admin).
+-- Полный текст — в истории миграций проекта Supabase usxuksdjzqyhwhdqnncj.
