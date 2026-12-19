@@ -62,7 +62,7 @@ SVC60,услуга,Обычное создание контента для со�
 T01,инструмент,Humanizer: улучшение «машинного» текста до естественного стиля,write,S5,НЕ НАЧАТО,,,
 T02,инструмент,AI-детектор текста (индикативный),write,S11,НЕ НАЧАТО,,,
 T03,инструмент,Paraphraser: перефразирование и упрощение,write,S5,НЕ НАЧАТО,,,
-T04,инструмент,Grammar and Style Checker многоязычный,write,S11,НЕ НАЧАТО,,,
+T04,инструмент,Grammar and Style Checker многоязычный,write,S11,"ЧАСТИЧНО: корректор по правилам (типографика, повторы, канцелярит), без словарной орфографии (noindex, браузерный). Аудит v4 20.12.2026",write.disserio.com/,2026-12-20,tests/e2e/write_tools.py; tests/write_engine.test.mjs
 T05,инструмент,"Summarizer документов, статей, видео YouTube",write,S11,НЕ НАЧАТО,,,
 T06,инструмент,Chat with PDF/Docs,write,S11,НЕ НАЧАТО,,,
 T07,инструмент,AI SEO-writer статей по семантике,write,S11+,НЕ НАЧАТО,,,
@@ -84,13 +84,13 @@ T22,инструмент,AI Logo Maker,images,S11+,НЕ НАЧАТО,,,
 T23,инструмент,QR-code Generator (статичные и динамические),images,S5,"ЧАСТИЧНО: только статичные QR (декодируется, проверено)",images.disserio.com/qr/,2026-12-19,
 T24,инструмент,Image to Text (OCR),images,S5,НЕ НАЧАТО,,,
 T25,инструмент,Social Image Resizer and Templates,images,S11,"ЧАСТИЧНО: обрезка под 7 типовых размеров, JPEG/PNG/WebP. Нет шаблонов и текста, размеры площадок надо сверять. Проверено: выход 1080x1920",images.disserio.com/social-resize/,2026-12-19,
-T26,инструмент,Speech-to-Text / Transcription,video,S5,НЕ НАЧАТО,,,
-T27,инструмент,Auto Subtitles: авто-субтитры и перевод,video,S5,НЕ НАЧАТО,,,
+T26,инструмент,Speech-to-Text / Transcription,video,S5,"ЧАСТИЧНО: Whisper в браузере по кнопке; на живом не проверено (noindex, браузерный). Аудит v4 20.12.2026",video.disserio.com/,2026-12-20,tests/e2e/video_tools.py
+T27,инструмент,Auto Subtitles: авто-субтитры и перевод,video,S5,"ЧАСТИЧНО: редактор реплик, SRT/VTT; без перевода (noindex, браузерный). Аудит v4 20.12.2026",video.disserio.com/,2026-12-20,tests/e2e/video_tools.py
 T28,инструмент,Video Clipper: длинное видео в шорты,video,S5,НЕ НАЧАТО,,,
 T29,инструмент,Video Translator / Dubbing,video,S11,НЕ НАЧАТО,,,
 T30,инструмент,Text to Speech: озвучка,video,S5,НЕ НАЧАТО,,,
 T31,инструмент,Video Compressor / Converter / Trimmer,video,S5,НЕ НАЧАТО,,,
-T32,инструмент,"Audio Cleaner: шумоподавление, нормализация",video,S11,НЕ НАЧАТО,,,
+T32,инструмент,"Audio Cleaner: шумоподавление, нормализация",video,S11,"ЧАСТИЧНО: обрезка, нормализация пика, моно, WAV; без шумоподавления (noindex, браузерный). Аудит v4 20.12.2026",video.disserio.com/audio/,2026-12-20,tests/e2e/video_tools.py
 T33,инструмент,Vocal / Stem Separator,video,S11+,НЕ НАЧАТО,,,
 T34,инструмент,Podcast to Clips and Show Notes,video,S11+,НЕ НАЧАТО,,,
 T35,инструмент,AI Avatar Video (говорящая голова),video,S11+,НЕ НАЧАТО,,,
@@ -101,17 +101,17 @@ T39,инструмент,"PDF Toolkit (слияние, разделение, с�
 T40,инструмент,PDF to Word/Excel with OCR,convert,S5,НЕ НАЧАТО,,,
 T41,инструмент,Document Translator с сохранением вёрстки,convert,S5,НЕ НАЧАТО,,,
 T42,инструмент,PDF/Scan to CAD (DXF/DWG),cad,S11,НЕ НАЧАТО,,,
-T43,инструмент,"CAD Converter (DWG, DXF, STEP, IGES, STL, OBJ, PDF)",cad,S11,НЕ НАЧАТО,,,
-T44,инструмент,"3D Viewer and Converter (STL, OBJ, GLB, FBX, 3MF, STEP)",cad,S11,НЕ НАЧАТО,,,
+T43,инструмент,"CAD Converter (DWG, DXF, STEP, IGES, STL, OBJ, PDF)",cad,S11,"ЧАСТИЧНО: STEP/IGES/BREP/STL/OBJ/GLB/PLY/3MF/DXF → STL/OBJ/GLB; без DWG (noindex, браузерный). Аудит v4 20.12.2026",cad.disserio.com/,2026-12-20,tests/e2e/cad_tools.py
+T44,инструмент,"3D Viewer and Converter (STL, OBJ, GLB, FBX, 3MF, STEP)",cad,S11,"ЧАСТИЧНО: просмотр, разрез, замер, объём, экспорт; без FBX (noindex, браузерный). Аудит v4 20.12.2026",cad.disserio.com/,2026-12-20,tests/e2e/cad_tools.py
 T45,инструмент,"E-book Converter (FB2, EPUB, MOBI, PDF)",convert,S11+,НЕ НАЧАТО,,,
 T46,инструмент,Excel and Google Sheets AI Assistant,convert,S5,НЕ НАЧАТО,,,
 T47,инструмент,Table Extractor (PDF/изображение → Excel/CSV/JSON),convert,S11,НЕ НАЧАТО,,,
 T48,инструмент,E-Sign: онлайн-подпись PDF (простая),convert,S11+,НЕ НАЧАТО,,,
 T49,инструмент,Invoice and Quote Generator,convert,S11+,"ЧАСТИЧНО: расчёт позиций, скидки, НДС и печатная форма (PDF через печать браузера). Не заменяет первичные документы, нет хранения, нет шаблонов по странам. Проверено: итог 70 560,50 совпал с ручным расчётом",shop.disserio.com/invoice/,2026-12-19,
 T50,инструмент,Barcode and Label Generator,convert,S11,"ЧАСТИЧНО: штрихкоды Code128, EAN-13, EAN-8, Code39, ITF в PNG (JsBarcode, MIT). Нет листов этикеток и каталога. Проверено: валидный и неверный EAN, размер PNG",convert.disserio.com/barcode/,2026-12-19,
-T51,инструмент,Social Scheduler Lite,post,S11,НЕ НАЧАТО,,,
+T51,инструмент,Social Scheduler Lite,post,S11,"ЧАСТИЧНО: планер недели/месяца, .ics/.csv; публикации нет (noindex, браузерный). Аудит v4 20.12.2026",post.disserio.com/,2026-12-20,tests/e2e/post_tools.py
 T52,инструмент,Link-in-bio Builder,post,S5,"ЧАСТИЧНО: генератор HTML-файла со ссылками (без хостинга, без статистики кликов). Проверено: экранирование, отсев javascript:",post.disserio.com/link-in-bio/,2026-12-19,
-T53,инструмент,Public Profile Analytics,post,S11,НЕ НАЧАТО,,,
+T53,инструмент,Public Profile Analytics,post,S11,"ЧАСТИЧНО: анализ выгрузки статистики; без API (noindex, браузерный). Аудит v4 20.12.2026",grow.disserio.com/,2026-12-20,tests/e2e/grow_app.py
 T54,инструмент,"Hashtag, Caption and Bio Generator",post,S5,ЧАСТИЧНО,https://post.disserio.com/hashtags/,шаблон без ИИ,
 T55,инструмент,Telegram Channel Analytics and Growth Toolkit,post,S11,НЕ НАЧАТО,,,
 T56,инструмент,Comment and DM Auto-reply Builder,post,S11,НЕ НАЧАТО,,,
@@ -120,7 +120,7 @@ T58,инструмент,"UTM Builder, Short Links and Click Analytics",post,S5,
 T59,инструмент,Ad Library Explorer (публичные библиотеки рекламы),post,S11+,НЕ НАЧАТО,,,
 T60,инструмент,Google Maps Reviews Reply Assistant,post,S11+,НЕ НАЧАТО,,,
 T61,инструмент,Newsletter and Content Calendar Planner,post,S11+,"ЧАСТИЧНО: план публикаций, экспорт CSV и .ics, защита CSV от формул. Нет рассылок и автопубликации. Проверено: неверная дата отсеивается, .ics корректен",post.disserio.com/calendar/,2026-12-19,
-T62,инструмент,AI Search Visibility Tracker,seo,S5,НЕ НАЧАТО,,,
+T62,инструмент,AI Search Visibility Tracker,seo,S5,"ЧАСТИЧНО: ручные замеры; без автозапросов к ассистентам (noindex, браузерный). Аудит v4 20.12.2026",visibility.disserio.com/,2026-12-20,tests/e2e/vis_app.py
 T63,инструмент,Keyword Research (многоязычный),seo,S11,НЕ НАЧАТО,,,
 T64,инструмент,"Rank Tracker (Google, Yandex, Bing)",seo,S11+,НЕ НАЧАТО,,,
 T65,инструмент,Site SEO Auditor and Crawler,seo,S5,ЧАСТИЧНО,https://seo.disserio.com/audit/,только проверка вставленного HTML,
@@ -133,7 +133,7 @@ T71,инструмент,Marketplace Profit and Fee Calculator,shop,S5,"ЧАСТ
 T72,инструмент,Product Card Generator,shop,S5,ЧАСТИЧНО,https://shop.disserio.com/product-card/,шаблонная сборка без ИИ,
 T73,инструмент,Marketplace Analytics,shop,S11+,НЕ НАЧАТО,,,
 T74,инструмент,Competitor Price Monitor,shop,S11+,НЕ НАЧАТО,,,
-T75,инструмент,"Product Feed Converter (YML, Google Merchant, Meta, Excel)",shop,S11,НЕ НАЧАТО,,,
+T75,инструмент,"Product Feed Converter (YML, Google Merchant, Meta, Excel)",shop,S11,"ЧАСТИЧНО: CSV → Google Merchant / YML / Meta (noindex, браузерный). Аудит v4 20.12.2026",shop.disserio.com/feed/,2026-12-20,tests/e2e/shop_tools.py
 T76,инструмент,Product Video from Images,shop,S11+,НЕ НАЧАТО,,,
 T77,инструмент,Review and Q&A Reply Assistant для маркетплейсов,shop,S11+,НЕ НАЧАТО,,,
 T78,инструмент,Screenshot and HTML to PDF API,dev,S11,НЕ НАЧАТО,,,
@@ -142,7 +142,7 @@ T80,инструмент,"JSON, XML, YAML, SQL, Regex and Cron Tools",dev,S11,"�
 T81,инструмент,Webhook Tester and API Mock,dev,S11+,НЕ НАЧАТО,,,
 T82,инструмент,AI Website Builder для малого бизнеса,dev,S11+,НЕ НАЧАТО,,,
 T83,инструмент,Status Page and Changelog Hosting,dev,S11+,НЕ НАЧАТО,,,
-T84,инструмент,Equipment Digital Passport + CMMS Lite (SaaS),plant,S5,НЕ НАЧАТО,,,
+T84,инструмент,Equipment Digital Passport + CMMS Lite (SaaS),passport,S5,"ЧАСТИЧНО: CMMS Lite на устройстве; без облака (сайт passport, не plant) (noindex, браузерный). Аудит v4 20.12.2026",passport.disserio.com/,2026-12-20,tests/e2e/passport_app.py
 T85,инструмент,Spare Parts Catalog and Analog Finder,plant,S11,НЕ НАЧАТО,,,
 T86,инструмент,Engineering Calculators Hub,plant,S5,"ЧАСТИЧНО: 4 калькулятора (Ом, 3ф мощность, поток в трубе, единицы), сверено с ручным расчётом",plant.disserio.com/eng-calc/,2026-12-19,
 T87,инструмент,Drawing Checker (оформление чертежа по ГОСТ/ЕСКД),cad,S11+,НЕ НАЧАТО,,,
@@ -152,7 +152,7 @@ T90,инструмент,Digital Manual and SOP Builder,plant,S11,НЕ НАЧА�
 T91,инструмент,Tender Finder and Alerts,plant,S11,НЕ НАЧАТО,,,
 T92,инструмент,Tender Document Checker and Bid Estimator,plant,S11+,НЕ НАЧАТО,,,
 T93,инструмент,3D Print Quote and Mesh Repair,cad,S11+,НЕ НАЧАТО,,,
-T94,инструмент,Online STEP/DWG Viewer with Measurements,cad,S11,НЕ НАЧАТО,,,
+T94,инструмент,Online STEP/DWG Viewer with Measurements,cad,S11,"ЧАСТИЧНО: STEP с замерами; DWG нет (noindex, браузерный). Аудит v4 20.12.2026",cad.disserio.com/,2026-12-20,tests/e2e/cad_tools.py
 T95,инструмент,"Online Statistics (t-тест, ANOVA, регрессия) на русском",study,S11,"ЧАСТИЧНО: описательная статистика, t-критерий Уэлча, парный t, корреляция Пирсона и регрессия. Нет ANOVA, непараметрических критериев, проверки допущений. Проверено: t, df, p, r, наклон и сдвиг совпали со scipy на тестовых данных",study.disserio.com/stats/,2026-12-19,
 T96,инструмент,"Journal Finder (Scopus, WoS, ВАК, РИНЦ, ККСОН)",study,S11,НЕ НАЧАТО,,,
 T97,инструмент,"Thesis Formatting Checker (ГОСТ 7.32, 7.0.11, требования вузов)",study,S5,"ЧАСТИЧНО: проверка .docx (поля, шрифт, размер, интервал, отступ, выравнивание) по настраиваемым требованиям; без структуры работы, нумерации, оглавления, литературы. Проверено на двух эталонных docx",study.disserio.com/thesis-check/,2026-12-19,
@@ -160,11 +160,11 @@ T98,инструмент,Abstract and Annotation Translator RU/EN/KK,study,S11,�
 T99,инструмент,Flashcards and Quiz Maker,study,S11+,"ЧАСТИЧНО: ручные карточки «вопрос ; ответ», повтор по кругу. Нет автосоздания из текста, нет викторины с вариантами. Проверено в браузере",study.disserio.com/flashcards/,2026-12-19,
 T100,инструмент,Math and Formula Solver с пошаговым решением,study,S11+,НЕ НАЧАТО,,,
 T101,инструмент,LaTeX / Formula Editor and OCR,study,S11+,НЕ НАЧАТО,,,
-T102,инструмент,Telegram Bot and Mini App Builder,bots,S11,НЕ НАЧАТО,,,
+T102,инструмент,Telegram Bot and Mini App Builder,bots,S11,"ЧАСТИЧНО: конструктор и экспорт bot.py/worker.js; без хостинга и Mini App (noindex, браузерный). Аудит v4 20.12.2026",bots.disserio.com/,2026-12-20,tests/e2e/bots_tools.py
 T103,инструмент,WhatsApp / Zalo Commerce Assistant,bots,S11+,НЕ НАЧАТО,,,
 T104,инструмент,AI Voice Agent для записи клиентов,bots,S11+,НЕ НАЧАТО,,,
 T105,инструмент,Content Credentials and AI-label Tool (C2PA),post,S11+,НЕ НАЧАТО,,,
-T106,инструмент,"Templates Store (Excel, Notion, n8n/Make, Telegram-боты, промпты, CAD-блоки)",store,S5,НЕ НАЧАТО,,,
+T106,инструмент,"Templates Store (Excel, Notion, n8n/Make, Telegram-боты, промпты, CAD-блоки)",store,S5,"ЧАСТИЧНО: 4 бесплатных шаблона; платных позиций нет (noindex, браузерный). Аудит v4 20.12.2026",store.disserio.com/,2026-12-20,tests/e2e/store_tools.py
 T107,инструмент,Agent-ready Website Kit,seo,S11+,НЕ НАЧАТО,,,
 U01,единица,Портал,disserio.com,S3,"РАБОТАЕТ: основной сайт disserio.com (services-site), RU/KK/EN; P0 исправлены 19.12.2026",disserio.com/,2026-12-19,services-site/check.py
 U02,единица,SCIENCE,science.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",science.disserio.com/,2026-12-19,ecosystem/check_units.py
