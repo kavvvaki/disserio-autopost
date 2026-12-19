@@ -276,13 +276,14 @@ def main():
             os.makedirs(os.path.join(d, "citation"))
             open(os.path.join(d, "citation", "index.html"), "w", encoding="utf-8").write(page(uid, th, "Генератор списка литературы", "ГОСТ Р 7.0.100-2018 и APA 7: книга, статья, сайт. Работает в браузере.", [], "tool", u["host"], custom=citation_body(), path="citation/", indexable=page_indexable(u, u.get("pages", {}).get("citation"))))
             idx["/citation/"] = page_indexable(u, u.get("pages", {}).get("citation"))
+        own = bool(sb and getattr(sb, "OWN_PAGES", False))   # сайт сам собирает все свои страницы
         for p in PAGES:
-            if p["unit"] != uid: continue
+            if p["unit"] != uid or own: continue
             os.makedirs(os.path.join(d, p["slug"]))
             open(os.path.join(d, p["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, p["title"], p["lead"], [], "tool", u["host"], custom=f"<style>{CSS_TOOL}</style>" + p["body"], path=p["slug"] + "/", indexable=page_indexable(u, p)))
             idx["/" + p["slug"] + "/"] = page_indexable(u, p)
             for a in p.get("assets", []): shutil.copy(os.path.join(ROOT, "tools", "vendor", a), os.path.join(d, p["slug"], a))
-        for x in SVC.get(uid, []):
+        for x in ([] if own else SVC.get(uid, [])):
             os.makedirs(os.path.join(d, x["slug"]))
             open(os.path.join(d, x["slug"], "index.html"), "w", encoding="utf-8").write(page(uid, th, x["service"], x["lead"], [], "tool", u["host"], custom=svc_body(x), path=x["slug"] + "/", indexable=page_indexable(u, x)))
             idx["/" + x["slug"] + "/"] = page_indexable(u, x)

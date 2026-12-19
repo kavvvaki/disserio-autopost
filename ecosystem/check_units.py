@@ -26,6 +26,7 @@ def page_records(u):
     uid = uid_of(u); rec = {"/": u.get("home")}
     sb = site_builder(uid)
     if sb: rec = dict(sb.records(u))
+    if sb and getattr(sb, "OWN_PAGES", False): return rec
     if uid == "study": rec["/citation/"] = u.get("pages", {}).get("citation")
     for p in PAGES:
         if p["unit"] == uid: rec["/" + p["slug"] + "/"] = p
