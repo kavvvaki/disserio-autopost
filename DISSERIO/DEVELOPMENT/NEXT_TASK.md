@@ -1,7 +1,9 @@
 # NEXT TASK
 
-**Задача:** `catalog.json` — считать `tools_live` из TRACEABILITY (единый статус), а не из `ecosystem/tools/pages`; затем sandbox-срез платежей: интерфейс PaymentProvider + ledger + адаптер ManualKaspiLink (без реальных денег) — см. PAYMENTS_MATRIX.md §2.
+**Задача:** Images — у каждой площадки в `ecosystem/sites/images/data/marketplaces.json` показать источник требований и дату проверки (паспорт §8.2, LAUNCH_PLAN_v4 срез 1). Сначала скриптом найти площадки без `source`/`checked`.
 
-**Сделано в этом цикле:** AUDIT_v4_GAPS.md (срезы 1–2, снимки дизайна в qa/), PAYMENTS_MATRIX.md, ADS_MATRIX.md, PR #24 (меню), PR #25 (аудит).
+**Потом:** Study — профили требований вузов и экспорт .docx; макеты 3d/engineering с разными композициями.
 
-**Не делать:** реальные платежи, деплой основного сайта без согласия.
+**Сделано 20.12:** аудит v4 (AUDIT_v4_GAPS.md), снимки дизайна (qa/), PAYMENTS/ADS матрицы, NAMING_WAVE1, MONETIZATION_v4, LAUNCH_PLAN_v4; PR #24–#29 влиты (меню «Все сервисы», каталог из TRACEABILITY, /servisy/ без внутренних названий + EN/KK, pay-ядро sandbox).
+
+**Не делать:** реальные платежи; смену публичных названий до решения владельца.
