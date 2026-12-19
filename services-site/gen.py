@@ -502,32 +502,59 @@ def ecosystem_block():
             '<p><a class="btn big" href="servisy/">Смотреть все сервисы</a></p></section>')
 
 
-def servisy_page():
+SV = {
+    'ru': dict(h1='Наши сервисы', lead='Все сайты и инструменты экосистемы Disserio в одном месте. Некоторые сайты ещё наполняются: в карточках указано, что уже работает.',
+               title='Наши сервисы', desc='Сайты направлений Disserio и онлайн-инструменты: автоматизация, разработка, документация, 3D, соцсети, наука.',
+               svc='{n} услуг с описанием', live='инструментов доступно: {a} из {b}', part=', часть — в базовой версии', plan='инструментов в плане: {b}, пока в разработке', dev='в разработке',
+               g=(('directions', 'Услуги по направлениям', 'Каждое направление живёт на своём сайте: описания услуг и заявка.'),
+                  ('tools', 'Онлайн-инструменты', 'Работают в браузере, файлы остаются у вас. Часть инструментов ещё в разработке, честно помечено на каждом сайте.'),
+                  ('products', 'Продукты', 'Отдельные сервисы. Пока в разработке.')),
+               ph='Партнёрский проект', pd='Приложение для соавторства живёт отдельно.', sv='Soavtor — соавторы', sd='Отдельный продукт на собственном домене.'),
+    'en': dict(h1='Our services', lead='All Disserio sites and tools in one place. Some sites are still being filled: each card says what already works.',
+               title='Our services', desc='Disserio direction sites and online tools: automation, development, documentation, 3D, social media, science.',
+               svc='{n} services described', live='tools available: {a} of {b}', part=', some in a basic version', plan='{b} tools planned, in development', dev='in development',
+               g=(('directions', 'Services by direction', 'Each direction has its own site with service descriptions and a brief form.'),
+                  ('tools', 'Online tools', 'They run in your browser; files stay with you. Some tools are still in development, marked on each site.'),
+                  ('products', 'Products', 'Standalone services. In development.')),
+               ph='Partner project', pd='The co-authoring app lives separately.', sv='Soavtor — co-authors', sd='A separate product on its own domain.'),
+    'kk': dict(h1='Біздің сервистер', lead='Disserio экожүйесінің барлық сайттары мен құралдары бір жерде. Кейбір сайттар әлі толтырылуда: әр карточкада не жұмыс істейтіні көрсетілген.',
+               title='Біздің сервистер', desc='Disserio бағыт сайттары және онлайн-құралдар: автоматтандыру, әзірлеу, құжаттама, 3D, әлеуметтік желілер, ғылым.',
+               svc='{n} қызмет сипатталған', live='қолжетімді құралдар: {b} ішінен {a}', part=', бір бөлігі базалық нұсқада', plan='жоспарда {b} құрал, әзірленуде', dev='әзірленуде',
+               g=(('directions', 'Бағыттар бойынша қызметтер', 'Әр бағыттың өз сайты бар: қызмет сипаттамалары және өтінім.'),
+                  ('tools', 'Онлайн-құралдар', 'Браузерде жұмыс істейді, файлдар сізде қалады. Кейбір құралдар әлі әзірленуде, бұл әр сайтта белгіленген.'),
+                  ('products', 'Өнімдер', 'Жеке сервистер. Әзірленуде.')),
+               ph='Серіктес жоба', pd='Бірлескен авторлық қосымша бөлек жұмыс істейді.', sv='Soavtor — бірлескен авторлар', sd='Өз доменіндегі жеке өнім.'),
+}
+
+
+def servisy_page(lang='ru'):
+    """ru — индексируется; en/kk — черновой перевод, noindex до редакторской проверки (паспорт v4 §8.3)."""
     cat = _catalog()
     if not cat:
         return
+    v = SV[lang]
+    def txt(x, key):
+        if lang == 'ru':
+            return x[key]
+        i = x.get('i18n', {})
+        return i.get(('title_' + lang) if key == 'title' else lang) or x[key]
     def card(x):
         bits = []
         if x['services']:
-            bits.append(f"{x['services']} услуг с описанием")
+            bits.append(v['svc'].format(n=x['services']))
         if x['tools_live']:
-            bits.append(f"инструментов доступно: {x['tools_live']} из {x['tools_total']}" + (f", часть — в базовой версии" if x.get('tools_partial') else ''))
+            bits.append(v['live'].format(a=x['tools_live'], b=x['tools_total']) + (v['part'] if x.get('tools_partial') else ''))
         elif x['tools_total']:
-            bits.append(f"инструментов в плане: {x['tools_total']}, пока в разработке")
+            bits.append(v['plan'].format(b=x['tools_total']))
         if not bits:
-            bits.append('в разработке')
-        return (f'<a class="card svc" href="https://{E(x["host"])}/"><h3>{E(x["title"])}</h3><p>{E(x["lead"])}</p>'
+            bits.append(v['dev'])
+        return (f'<a class="card svc" href="https://{E(x["host"])}/"><h3>{E(txt(x, "title"))}</h3><p>{E(txt(x, "lead"))}</p>'
                 f'<p class="muted">{E(x["host"])} · {E("; ".join(bits))}</p></a>')
-    groups = (('directions', 'Услуги по направлениям', 'Каждое направление живёт на своём сайте: описания услуг и заявка.'),
-              ('tools', 'Онлайн-инструменты', 'Работают в браузере, файлы остаются у вас. Часть инструментов ещё в разработке, честно помечено на каждом сайте.'),
-              ('products', 'Продукты', 'Отдельные сервисы. Пока в разработке.'))
-    sec = ''.join(f'<section class="wrap sec"><h2 class="h2">{h}</h2><p class="muted">{d}</p><div class="grid">{"".join(card(x) for x in cat if x["group"] == g)}</div></section>' for g, h, d in groups)
-    sec += ('<section class="wrap sec"><h2 class="h2">Партнёрский проект</h2><p class="muted">Приложение для соавторства живёт отдельно.</p>'
-            f'<div class="grid"><a class="card svc" href="{SOAVTOR_URL}" target="_blank" rel="noopener"><h3>Soavtor — соавторы</h3><p>Отдельный продукт на собственном домене.</p></a></div></section>')
-    body = ('<section class="page-hero"><div class="wrap"><h1>Наши сервисы</h1><p class="lead">Все сайты и инструменты экосистемы Disserio в одном месте. '
-            'Некоторые сайты ещё наполняются: в карточках указано, что уже работает.</p></div></section>' + sec)
-    page('ru', 'servisy/', f'Наши сервисы — {BRAND}', 'Сайты направлений Disserio и онлайн-инструменты: автоматизация, разработка, документация, 3D, соцсети, наука.', body,
-         crumbs=[('Наши сервисы', 'servisy/')])
+    sec = ''.join(f'<section class="wrap sec"><h2 class="h2">{E(h)}</h2><p class="muted">{E(d)}</p><div class="grid">{"".join(card(x) for x in cat if x["group"] == g)}</div></section>' for g, h, d in v['g'])
+    sec += (f'<section class="wrap sec"><h2 class="h2">{E(v["ph"])}</h2><p class="muted">{E(v["pd"])}</p>'
+            f'<div class="grid"><a class="card svc" href="{SOAVTOR_URL}" target="_blank" rel="noopener"><h3>{E(v["sv"])}</h3><p>{E(v["sd"])}</p></a></div></section>')
+    body = f'<section class="page-hero"><div class="wrap"><h1>{E(v["h1"])}</h1><p class="lead">{E(v["lead"])}</p></div></section>' + sec
+    page(lang, 'servisy/', f'{v["title"]} — {BRAND}', v['desc'], body, crumbs=[(v['title'], 'servisy/')], index=(lang == 'ru'))
 
 
 def home(lang):
@@ -714,7 +741,8 @@ def spec_pages():
     page('ru', 'specialnosti/', f'Специальности — {BRAND}', f'Помощь с работами по {DIRS_N}+ направлениям: инженерия, экономика, IT, дизайн, право, педагогика, медицина.',
          f'<section class="page-hero"><div class="wrap"><h1>Специальности</h1><p class="lead">{DIRS_N}+ направлений: технические, экономические, гуманитарные, медицинские, IT и дизайн. Подробные страницы — по основным, остальные — в списке ниже.</p>{hero_cta("ru")}</div></section><section class="wrap sec"><div class="chips">{chips}</div></section>{form_block("ru")}',
          crumbs=[('Специальности', 'specialnosti/')])
-    servisy_page()
+    for _l in LANGS:
+        servisy_page(_l)
 
 
 DISC_SVC = {'Встроенные системы': 'programmirovanie', 'Программирование микроконтроллеров на C++': 'programmirovanie', 'Промышленные контроллеры': 'programmirovanie',

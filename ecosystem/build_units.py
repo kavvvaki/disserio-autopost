@@ -138,6 +138,36 @@ def load_services():
         if fn.endswith(".json"): out[fn[:-5]] = json.load(open(os.path.join(d, fn), encoding="utf-8"))
     return out
 SVC = load_services()
+# Публичные тексты карточек каталога disserio.com/servisy/ (паспорт v4 §2.3: без внутренних названий стилей и без обещаний того, чего нет).
+# en/kk — черновой перевод; страницы /en/servisy/ и /kk/servisy/ закрыты noindex до редакторской проверки.
+CATALOG_TEXT = {
+ "write": {"title": "Текст", "title_en": "Text", "title_kk": "Мәтін", "ru": "Корректор с правками на полях, счётчик знаков с лимитами площадок, транслитерация.", "en": "Proofreader with margin notes, character counter with platform limits, transliteration.", "kk": "Жиектегі түзетулері бар корректор, платформа шектеулері бар таңба санағыш, транслитерация."},
+ "images": {"title": "Изображения", "title_en": "Images", "title_kk": "Суреттер", "ru": "Подготовка фото товаров под требования маркетплейсов, сжатие, обрезка, QR-коды.", "en": "Product photos prepared to marketplace requirements, compression, cropping, QR codes.", "kk": "Маркетплейс талаптарына сай тауар фотолары, сығу, қию, QR-кодтар."},
+ "video": {"title": "Видео", "title_en": "Video", "title_kk": "Бейне", "ru": "Субтитры на таймлайне, распознавание речи в браузере, запись экрана, обрезка звука.", "en": "Subtitles on a timeline, in-browser speech recognition, screen recording, audio trimming.", "kk": "Уақыт жолындағы субтитрлер, браузерде сөйлеуді тану, экранды жазу, дыбысты қию."},
+ "convert": {"title": "Документы", "title_en": "Documents", "title_kk": "Құжаттар", "ru": "PDF: объединить, разделить, повернуть, в картинки и обратно; форматы изображений; штрихкоды.", "en": "PDF merge, split, rotate, to images and back; image formats; barcodes.", "kk": "PDF біріктіру, бөлу, бұру, суретке және кері; сурет пішімдері; штрихкодтар."},
+ "cad": {"title": "CAD и 3D", "title_en": "CAD & 3D", "title_kk": "CAD және 3D", "ru": "Просмотр STEP, STL, OBJ, DXF в браузере: разрез, замеры, объём и масса, экспорт.", "en": "View STEP, STL, OBJ, DXF in the browser: section, measure, volume and mass, export.", "kk": "STEP, STL, OBJ, DXF браузерде қарау: қима, өлшеу, көлем мен масса, экспорт."},
+ "seo": {"title": "SEO", "title_en": "SEO", "title_kk": "SEO", "ru": "Проверка страницы для поиска и ИИ-ответов, метатеги с предпросмотром, robots и llms.txt.", "en": "Page check for search and AI answers, meta tags with preview, robots and llms.txt.", "kk": "Іздеу және ЖИ жауаптары үшін бетті тексеру, алдын ала қарауы бар метатегтер, robots және llms.txt."},
+ "post": {"title": "Соцсети", "title_en": "Social posts", "title_kk": "Әлеуметтік желілер", "ru": "Планер публикаций на неделю и месяц, хештеги, страница ссылок, UTM-метки.", "en": "Weekly and monthly post planner, hashtags, link-in-bio page, UTM tags.", "kk": "Апталық және айлық жарияланым жоспарлағышы, хэштегтер, сілтемелер беті, UTM-белгілер."},
+ "shop": {"title": "E-commerce", "title_en": "E-commerce", "title_kk": "E-commerce", "ru": "Юнит-экономика продажи на маркетплейсах, наценка, карточка товара, фиды, счёт и КП.", "en": "Marketplace unit economics, markup, product card, feeds, invoice and quote.", "kk": "Маркетплейстегі сатудың юнит-экономикасы, үстеме баға, тауар карточкасы, фидтер, шот."},
+ "dev": {"title": "Разработчики", "title_en": "Developers", "title_kk": "Әзірлеушілер", "ru": "JSON, JWT, регулярные выражения, cron и другие преобразования прямо в браузере.", "en": "JSON, JWT, regex, cron and other transforms right in the browser.", "kk": "JSON, JWT, тұрақты өрнектер, cron және басқа түрлендірулер браузерде."},
+ "plant": {"title": "Производство", "title_en": "Plant", "title_kk": "Өндіріс", "ru": "Бирки и шильдики с QR для оборудования, инженерные калькуляторы.", "en": "QR tags and nameplates for equipment, engineering calculators.", "kk": "Жабдыққа арналған QR бирколар мен тақтайшалар, инженерлік калькуляторлар."},
+ "study": {"title": "Наука и учёба", "title_en": "Study", "title_kk": "Ғылым және оқу", "ru": "Список литературы по ГОСТ и APA по DOI, карточки, статистика, проверка оформления .docx.", "en": "Reference lists in GOST and APA from DOI, flashcards, statistics, .docx formatting check.", "kk": "DOI бойынша ГОСТ және APA әдебиеттер тізімі, карточкалар, статистика, .docx рәсімдеуін тексеру."},
+ "bots": {"title": "Боты", "title_en": "Bots", "title_kk": "Боттар", "ru": "Конструктор сценария Telegram-бота с живым чатом и выгрузкой кода.", "en": "Telegram bot flow builder with a live chat preview and code export.", "kk": "Тікелей чат пен код экспорты бар Telegram-бот сценарийінің конструкторы."},
+ "store": {"title": "Цифровые продукты", "title_en": "Templates", "title_kk": "Цифрлық өнімдер", "ru": "Бесплатные шаблоны таблиц и чертёжных рамок, собираются в браузере.", "en": "Free spreadsheet and drawing-frame templates, built in the browser.", "kk": "Браузерде жиналатын тегін кесте және сызба жақтау үлгілері."},
+ "studio": {"ru": "Один пост — превью и пакет для всех соцсетей, кадрирование, доска согласования. Публикует сам пользователь.", "en": "One post — previews and a package for every network, cropping, approval board. You publish it yourself.", "kk": "Бір пост — барлық желілерге алдын ала қарау мен пакет, кадрлау, келісу тақтасы. Жариялауды пайдаланушы өзі жасайды."},
+ "room": {"en": "Practice for talks and defences: questions, timer, answer review.", "kk": "Сөз сөйлеу мен қорғауға жаттығу: сұрақтар, таймер, жауаптарды талдау."},
+ "passport": {"en": "Equipment passports with QR codes and a repair log (CMMS Lite).", "kk": "QR-кодтары мен жөндеу журналы бар жабдық паспорттары (CMMS Lite)."},
+ "visibility": {"en": "Check how your brand appears in AI search answers.", "kk": "Брендіңіз ЖИ-іздеу жауаптарында қалай көрінетінін тексеру."},
+ "grow": {"ru": "Дневник роста по выгрузке статистики: лучшее время, форматы, решения до и после, A/B заголовков.", "en": "Growth diary from your stats export: best time, formats, before/after decisions, title A/B.", "kk": "Статистика экспорты бойынша өсу күнделігі: ең жақсы уақыт, форматтар, A/B тақырыптар."},
+ "science": {"en": "Scientific articles, formatting, journal selection.", "kk": "Ғылыми мақалалар, рәсімдеу, журнал таңдау."},
+ "engineering": {"en": "Engineering calculations and design documentation.", "kk": "Инженерлік есептеулер және жобалық құжаттама."},
+ "software": {"en": "Websites, apps, integrations and bots to order.", "kk": "Тапсырыс бойынша сайттар, қосымшалар, интеграциялар және боттар."},
+ "automation": {"en": "Process automation and AI assistants for business.", "kk": "Бизнеске арналған процестерді автоматтандыру және ЖИ көмекшілері."},
+ "social": {"en": "Social media management and promotion without fake engagement.", "kk": "Жалған белсенділіксіз әлеуметтік желілерді жүргізу және ілгерілету."},
+ "business": {"en": "Business plans, market analysis, calculations.", "kk": "Бизнес-жоспарлар, нарықты талдау, есептеулер."},
+ "3d": {"title_en": "3D & drawings", "title_kk": "3D және сызбалар", "en": "3D models and drawings to order.", "kk": "Тапсырыс бойынша 3D-модельдер мен сызбалар."},
+ "technical": {"en": "Technical documentation and passports.", "kk": "Техникалық құжаттама және паспорттар."},
+}
 import csv as _csv
 TRACE = list(_csv.DictReader(open(os.path.join(REPO, "DISSERIO", "DEVELOPMENT", "TRACEABILITY.csv"), encoding="utf-8")))
 def svc_slug(uid, name):
@@ -294,7 +324,8 @@ def main():
         tw = sum(x["статус"].startswith("РАБОТАЕТ") for x in tr); tp = sum(x["статус"].startswith("ЧАСТИЧНО") for x in tr)
         tl = tw + tp; tt = len(tr)
         grp = "products" if uid in PROD else ("directions" if (uid in NAMES and uid != "portal") else "tools")
-        cat.append({"group": grp, "uid": uid, "host": u["host"], "title": title, "lead": lead, "services": len(SVC.get(uid, [])), "tools_live": tl, "tools_working": tw, "tools_partial": tp, "tools_total": tt})
+        cl = CATALOG_TEXT.get(uid, {})
+        cat.append({"group": grp, "uid": uid, "host": u["host"], "title": cl.get("title", title), "lead": cl.get("ru", lead), "i18n": {k: v for k, v in cl.items() if k in ("en", "kk", "title_en", "title_kk")}, "services": len(SVC.get(uid, [])), "tools_live": tl, "tools_working": tw, "tools_partial": tp, "tools_total": tt})
         # в sitemap — только канонические индексируемые адреса; черновики и noindex туда не попадают
         urls = [x for x, ok in idx.items() if ok]
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://{u['host']}{x}</loc></url>\n" for x in sorted(set(urls))) + "</urlset>\n"
