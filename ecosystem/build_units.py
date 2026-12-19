@@ -43,6 +43,15 @@ def custom_home(uid, u, indexable, title, lead):
              .replace("__TOOLS__", tools))
 
 
+def site_builder(uid):
+    """Собственный сборщик сайта (ecosystem/sites/<uid>/build.py) — многоязычные сайты со своими страницами."""
+    f = os.path.join(ROOT, "sites", uid, "build.py")
+    if not os.path.exists(f): return None
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"site_{uid}", f); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+
 def unit_indexable(u):
     st = u.get("index_status", "noindex")
     if st not in INDEX_STATES: raise SystemExit(f"{u['host']}: неизвестный index_status {st!r}")
@@ -180,12 +189,12 @@ def page(uid, th, title, lead, items, kind, host, custom=None, path="", indexabl
     lis = ""
     for it in items:
         if it[0] == "tool" and live_slug(uid, it[1]): lis += f'<li><a href="/{live_slug(uid, it[1])}/">{E(it[1])}</a><small>инструмент · работает в браузере</small></li>'
-        elif it[0] == "tool": lis += f'<li>{E(it[1])}<small>инструмент · этап {E(it[2])} · в разработке</small></li>'
+        elif it[0] == "tool": continue   # неготовое публично не показываем (аудит дизайна 19.12.2026)
         elif svc_slug(uid, it[1]): lis += f'<li><a href="/{svc_slug(uid, it[1])}/">{E(it[1])}</a><small>услуга · подробнее</small></li>'
         else: lis += f'<li>{E(it[1])}<small>услуга · по заявке</small></li>'
     bars = '<a href="https://disserio.com/servisy/">Все сервисы</a>' + "".join(f'<a href="https://{E(u["host"])}/">{E(PUBLIC.get(u["id"], u["name"]))}</a>' for u in UNITS if u["state"] in ("live", "external") and u["host"] != host)
     robots = "index,follow" if indexable else "noindex,nofollow"
-    state = "" if (uid in LIVE or custom) else '<p><span class="badge">в разработке</span></p>'
+    state = ""
     h2 = {"service": "Услуги", "tool": "Инструменты"}.get(kind, "")
     sec = f"<h2>{h2}</h2><ul class=\"grid\">{lis}</ul>" if lis else ""
     cta = '<a class="btn" href="https://disserio.com/kontakty/">Оставить заявку</a>'
@@ -209,7 +218,7 @@ def page(uid, th, title, lead, items, kind, host, custom=None, path="", indexabl
 --head:"{head}",system-ui,sans-serif;--body:"{body}",system-ui,sans-serif;--mono:"{mono}",ui-monospace,monospace}}{CSS}</style></head><body>
 <nav class="bar" aria-label="Экосистема"><img src="/favicon.svg" alt=""><strong>DISSERIO</strong><span class="sp"></span>{bars}</nav>
 <header class="hero"><p class="kick">{E(th["idea"])}</p><h1>{E(title)}</h1><p class="lead">{E(lead)}</p>{state}{cta}</header>
-<main>{custom or ''}{sec}<div class="note">Сайт собирается по плану экосистемы. Всё, что помечено «в разработке», пока не работает; цены и сроки появятся после запуска.</div></main>
+<main>{custom or ''}{sec}</main>
 <footer>© DISSERIO. Независимый сервис консультаций. Фирменная деталь стиля: {E(th["detail"])}</footer></body></html>"""
 
 CSS_TOOL = ".f{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}label{display:block;font-size:.9rem}input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--fg);font:inherit}textarea{min-height:5rem}.out{white-space:pre-wrap;border:1px dashed var(--accent);border-radius:var(--r);padding:1rem;margin-top:1rem;min-height:3rem}.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}button{background:var(--accent);color:var(--onacc);border:0;border-radius:var(--r);padding:.6rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}button.s{background:transparent;color:var(--fg);border:1px solid var(--line)}"
@@ -245,14 +254,19 @@ def main():
         th = THEME[uid]
         if uid in PROD: title, lead = PROD[uid]; items = []; kind = "product"
         elif uid in NAMES: title = NAMES[uid]; lead = LEAD[uid]; items = ITEMS.get(uid, []); kind = "service"
-        else: title = th["title"]; lead = f"Онлайн-инструменты группы «{th['title']}»."; items = ITEMS.get(uid, []); kind = "tool"
+        else: title = th["title"]; lead = th.get("lead") or th["idea"]; items = ITEMS.get(uid, []); kind = "tool"
         if uid == "portal": items = []; kind = "portal"
         d = os.path.join(OUT, u["host"]); os.makedirs(d)
-        home = custom_home(uid, u, page_indexable(u, u.get("home")), title, lead)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(home or page(uid, th, title, lead, items, kind, u["host"], indexable=page_indexable(u, u.get("home"))))
-        if home and os.path.isdir(os.path.join(ROOT, "sites", uid, "assets")):
-            shutil.copytree(os.path.join(ROOT, "sites", uid, "assets"), os.path.join(d, "assets"))
-        idx = {"/": page_indexable(u, u.get("home"))}
+        sb = site_builder(uid)
+        if sb:
+            tools = [{"slug": p["slug"], "title": p["title"], "lead": p["lead"]} for p in PAGES if p["unit"] == uid]
+            idx = sb.build(d, u, page_indexable, tools)
+        else:
+            home = custom_home(uid, u, page_indexable(u, u.get("home")), title, lead)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(home or page(uid, th, title, lead, items, kind, u["host"], indexable=page_indexable(u, u.get("home"))))
+            if home and os.path.isdir(os.path.join(ROOT, "sites", uid, "assets")):
+                shutil.copytree(os.path.join(ROOT, "sites", uid, "assets"), os.path.join(d, "assets"))
+            idx = {"/": page_indexable(u, u.get("home"))}
         src = os.path.join(BRAND, "units", f"{uid}.svg"); shutil.copy(src if os.path.exists(src) else os.path.join(BRAND, "mark.svg"), os.path.join(d, "favicon.svg"))
         # для отдельного Worker «только статика» на каждый сайт (D-P0-7): заголовки и страница 404 — файлами
         open(os.path.join(d, "_headers"), "w", encoding="utf-8").write(headers_file(u["host"]))

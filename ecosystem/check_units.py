@@ -9,7 +9,7 @@
 Запуск: python3 ecosystem/build_units.py && python3 ecosystem/check_units.py"""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_units import cr, OUT, ROOT, unit_indexable, page_indexable, PAGES, SVC, uid_of
+from build_units import cr, OUT, ROOT, unit_indexable, page_indexable, PAGES, SVC, uid_of, site_builder
 
 EXPECTED_SITES = 26
 MIN_PAGES = int(os.getenv("MIN_UNIT_PAGES", "100"))   # сейчас ~113; резкое падение — признак сломанной сборки
@@ -24,6 +24,8 @@ def expected_units():
 def page_records(u):
     """Адрес → запись страницы (для index_status), как их собирает build_units."""
     uid = uid_of(u); rec = {"/": u.get("home")}
+    sb = site_builder(uid)
+    if sb: rec = dict(sb.records(u))
     if uid == "study": rec["/citation/"] = u.get("pages", {}).get("citation")
     for p in PAGES:
         if p["unit"] == uid: rec["/" + p["slug"] + "/"] = p
@@ -37,7 +39,7 @@ def check_page(path, s, want_index):
     robots = m.group(1) if m else ""
     if want_index and robots != "index,follow": err.append(f"{path}: должна индексироваться, robots={robots!r}")
     if not want_index and "noindex" not in robots: err.append(f"{path}: открыта для поиска без index_status=indexable")
-    if not re.search(r"<h1>.+</h1>", s): err.append(f"{path}: нет h1")
+    if not re.search(r"<h1[^>]*>.+</h1>", s): err.append(f"{path}: нет h1")
     if "{" in re.sub(r"<(style|script)[^>]*>.*?</\1>", "", s, flags=re.S): err.append(f"{path}: остались шаблонные скобки")
     return err
 
@@ -70,8 +72,9 @@ def main():
         for rel in sorted(set(recs) - set(built)): errs.append(f"{h}{rel}: страница не собрана")
         for rel in sorted(set(built) - set(recs)): errs.append(f"{h}{rel}: неизвестная страница (нет записи для index_status)")
         indexable = set()
+        sb = site_builder(uid_of(u))
         for rel, fp in built.items():
-            want = page_indexable(u, recs.get(rel)); pages += 1
+            want = sb.is_indexable(u, rel, page_indexable) if sb and rel in sb.records(u) else page_indexable(u, recs.get(rel)); pages += 1
             if want: indexable.add(rel)
             errs += [f"{h}{e}" for e in check_page(rel, open(fp, encoding="utf-8").read(), want)]
         sm = os.path.join(d, "sitemap.xml"); rb = os.path.join(d, "robots.txt")
