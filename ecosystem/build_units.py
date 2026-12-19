@@ -271,12 +271,12 @@ def main():
         shutil.copy(os.path.join(BRAND, "favicon.ico"), os.path.join(d, "favicon.ico"))   # знак v3: иконка для поисковиков (48/32/16)
         # для отдельного Worker «только статика» на каждый сайт (D-P0-7): заголовки и страница 404 — файлами
         open(os.path.join(d, "_headers"), "w", encoding="utf-8").write(headers_file(u["host"]))
-        open(os.path.join(d, "404.html"), "w", encoding="utf-8").write(page(uid, th, "Страница не найдена", "Такой страницы нет. Вернитесь на главную сайта.", [], "tool", u["host"], custom=f'<p><a class="btn" href="/">На главную</a></p>', path="404.html"))
-        if uid == "study":
+        own = bool(sb and getattr(sb, "OWN_PAGES", False))   # сайт сам собирает все свои страницы (и свою 404)
+        if not (own and os.path.exists(os.path.join(d, "404.html"))): open(os.path.join(d, "404.html"), "w", encoding="utf-8").write(page(uid, th, "Страница не найдена", "Такой страницы нет. Вернитесь на главную сайта.", [], "tool", u["host"], custom=f'<p><a class="btn" href="/">На главную</a></p>', path="404.html"))
+        if uid == "study" and not own:
             os.makedirs(os.path.join(d, "citation"))
             open(os.path.join(d, "citation", "index.html"), "w", encoding="utf-8").write(page(uid, th, "Генератор списка литературы", "ГОСТ Р 7.0.100-2018 и APA 7: книга, статья, сайт. Работает в браузере.", [], "tool", u["host"], custom=citation_body(), path="citation/", indexable=page_indexable(u, u.get("pages", {}).get("citation"))))
             idx["/citation/"] = page_indexable(u, u.get("pages", {}).get("citation"))
-        own = bool(sb and getattr(sb, "OWN_PAGES", False))   # сайт сам собирает все свои страницы
         for p in PAGES:
             if p["unit"] != uid or own: continue
             os.makedirs(os.path.join(d, p["slug"]))

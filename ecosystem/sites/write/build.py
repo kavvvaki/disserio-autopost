@@ -115,4 +115,5 @@ def build(d, u, page_indexable, tools=()):
             dd = os.path.join(d, rel.strip("/")); os.makedirs(dd, exist_ok=True)
             open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(html)
             out[rel] = ok
+    kit.write_404(d, site, ahash)
     return out

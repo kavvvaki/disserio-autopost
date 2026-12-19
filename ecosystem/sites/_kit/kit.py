@@ -189,3 +189,18 @@ def lead_form(lang, service, *, fields=("name", "contact", "message"), files=Tru
             f'<div class="k-hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>'
             f'<label class="k-consent"><input type="checkbox" name="consent" required><span>{ft("consent")}</span></label>'
             f'<button class="k-submit" type="submit">{ft("send")}</button><p class="k-status" role="status" aria-live="polite"></p></form>')
+
+
+NF = {"ru": ("Страница не найдена", "Такой страницы нет. Возможно, адрес изменился.", "На главную"),
+      "kk": ("Бет табылмады", "Мұндай бет жоқ. Мекенжай өзгерген болуы мүмкін.", "Басты бетке"),
+      "en": ("Page not found", "There's no page at this address. It may have moved.", "Go to the home page")}
+
+
+def write_404(d, site, ahash, langs=("ru", "kk", "en")):
+    """404 в оформлении сайта (одна страница, язык — русский, ссылки на главные всех языков)."""
+    t = NF["ru"]
+    links = " · ".join(f'<a href="{url(l, "")}">{E(NF[l][2])}</a>' for l in langs)
+    body = f'<section class="k-404"><p class="k-404-code">404</p><h1>{E(t[0])}</h1><p>{E(t[1])}</p><p>{links}</p></section>'
+    s = dict(site); s["scripts_html"] = ""
+    html = doc(site=s, lang="ru", path="404.html", title=t[0], desc=t[1], body=body, robots="noindex,nofollow", langs=[], ahash=ahash, nav=[], ld=[], body_class=s["uid"])
+    open(os.path.join(d, "404.html"), "w", encoding="utf-8").write(html)
