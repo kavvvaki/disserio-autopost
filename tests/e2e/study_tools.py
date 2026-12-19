@@ -55,6 +55,12 @@ async def main():
             ok(await page.locator("#s-refs li").count() == 2, f"{tag}: в списке 2 записи")
             first = await page.inner_text("#s-refs li:first-child .ref"); ok(first.startswith("Иванов"), f"{tag}: ГОСТ — кириллица первой")
             await page.fill("#s-q", "978-0-306-40615-8"); await page.click("#s-look button"); ok("контрольная" in await page.inner_text("#s-status"), f"{tag}: неверный ISBN распознан")
+            async with page.expect_download() as dl:
+                await page.click("#s-docx")
+            import zipfile, io
+            zf = zipfile.ZipFile(io.BytesIO(open(await (await dl.value).path(), "rb").read()))
+            dx = zf.read("word/document.xml").decode("utf-8")
+            ok("1. Иванов" in dx and "<w:i/>" not in dx.split("1. Иванов")[0][-200:] and "Times New Roman" in dx, f"{tag}: .docx скачивается, список и шрифт на месте")
             await page.reload(); ok(await page.locator("#s-refs li").count() == 2, f"{tag}: список сохраняется после перезагрузки")
             ok(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"), f"{tag}: нет горизонтальной прокрутки")
             f = page.locator("form[data-lead]")

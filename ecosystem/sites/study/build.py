@@ -68,7 +68,7 @@ def citer(s, lang, start_manual):
 <article class="s-card" aria-live="polite"><div class="s-card-num" aria-hidden="true">№</div><p class="s-out" id="s-out">{E(s['card_empty'])}</p><span class="s-hole" aria-hidden="true"></span></article>
 <div class="s-card-act"><button type="button" class="s-btn" id="s-add" disabled>{E(s['add'])}</button><button type="button" class="s-ghost" id="s-copy" disabled>{E(s['copy'])}</button></div>
 </div></div>
-<section class="s-list" id="list"><div class="s-list-h"><h2>{E(s['list_h'])}</h2><div class="s-list-act"><button type="button" class="s-ghost" id="s-copyall" disabled>{E(s['copy_all'])}</button><button type="button" class="s-ghost" id="s-txt" disabled>{E(s['dl_txt'])}</button><button type="button" class="s-ghost s-danger" id="s-clear" disabled>{E(s['clear_list'])}</button></div></div>
+<section class="s-list" id="list"><div class="s-list-h"><h2>{E(s['list_h'])}</h2><div class="s-list-act"><button type="button" class="s-ghost" id="s-copyall" disabled>{E(s['copy_all'])}</button><button type="button" class="s-ghost" id="s-txt" disabled>{E(s['dl_txt'])}</button><button type="button" class="s-ghost" id="s-docx" disabled>{E(s['dl_docx'])}</button><button type="button" class="s-ghost s-danger" id="s-clear" disabled>{E(s['clear_list'])}</button></div></div>
 <p class="s-sortnote">{E(s['sort_note'])}</p><ol class="s-refs" id="s-refs"></ol><p class="s-empty" id="s-empty">{E(s['list_empty'])}</p></section>"""
 
 

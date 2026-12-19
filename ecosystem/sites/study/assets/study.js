@@ -108,12 +108,31 @@
         refs.append(li);
       }
       const n = list.length;
-      $("#s-empty").hidden = n > 0; ["#s-copyall", "#s-txt", "#s-clear"].forEach((id) => ($(id).disabled = !n));
+      $("#s-empty").hidden = n > 0; ["#s-copyall", "#s-txt", "#s-docx", "#s-clear"].forEach((id) => ($(id).disabled = !n));
     }
     const allText = () => sorted().map((r, i) => `${i + 1}. ${St.plain(St.format(style, r))}`).join("\n");
     const allHtml = () => "<ol>" + sorted().map((r) => `<li>${St.html(St.format(style, r))}</li>`).join("") + "</ol>";
     $("#s-copyall").onclick = (e) => copyRich(e.currentTarget, allText(), allHtml());
     $("#s-txt").onclick = () => download("references-" + style + ".txt", allText());
+    // .docx: собирается в браузере (JSZip грузится по кнопке), Times New Roman 14, интервал 1,5, абзацный отступ 1,25 см, курсив сохраняется
+    const xe = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const runs = (s) => s.split(/(\*[^*]+\*)/).filter(Boolean).map((part) => { const it = /^\*[^*]+\*$/.test(part); const t = it ? part.slice(1, -1) : part;
+      return `<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${it ? "<w:i/>" : ""}<w:sz w:val="28"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`; }).join("");
+    const para = (inner) => `<w:p><w:pPr><w:spacing w:line="360" w:lineRule="auto" w:after="0"/><w:ind w:firstLine="709"/><w:jc w:val="both"/></w:pPr>${inner}</w:p>`;
+    function docxXml() {
+      const head = `<w:p><w:pPr><w:spacing w:line="360" w:lineRule="auto" w:after="0"/><w:jc w:val="center"/></w:pPr>${runs(T.docx_title || "Список литературы")}</w:p>`;
+      const body = sorted().map((r, i) => para(runs(`${i + 1}. ` + St.format(style, r)))).join("");
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${head}${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="567" w:bottom="1134" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    }
+    const loadZip = () => window.JSZip ? Promise.resolve(window.JSZip) : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "/assets/vendor/jszip.min.js"; sc.onload = () => ok(window.JSZip); sc.onerror = no; document.head.append(sc); });
+    $("#s-docx").onclick = async () => {
+      const Z = new (await loadZip())();
+      Z.file("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+      Z.file("_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+      Z.file("word/document.xml", docxXml());
+      const blob = await Z.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "references-" + style + ".docx"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    };
     $("#s-clear").onclick = () => { if (confirm(T.confirm_clear)) { list = []; setJ("study:refs", list); renderList(); } };
     showFields(); renderList();
     if (!form.hidden) { F.type.value = "book"; showFields(); }
