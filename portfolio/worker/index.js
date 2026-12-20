@@ -82,6 +82,7 @@ export default {
     }
     const S = REG[host];
     const p = u.pathname;
+    if (env.INDEXNOW_KEY && p === `/${env.INDEXNOW_KEY}.txt`) return new Response(env.INDEXNOW_KEY, { headers: { 'content-type': 'text/plain' } });
     if (p === '/api/contact') return contact(req, env, S.id);
     if (p === '/api/err') return clientError(req, env, S.id);
     if (p.startsWith('/api/')) return json({ ok: false }, 404);

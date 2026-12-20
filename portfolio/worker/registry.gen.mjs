@@ -17,7 +17,7 @@ import L0_kk from '../sites/home-planner/i18n/kk.mjs';
 import L0_vi from '../sites/home-planner/i18n/vi.mjs';
 import L0_id from '../sites/home-planner/i18n/id.mjs';
 export const BUILT = '2026-12-20';
-export const BUILD_ID = 'mxw7ngx1';
+export const BUILD_ID = 'mxw7vvoy';
 export default {
   'planner.disserio.com': { id: 'home-planner', render: R0, data: D0, assets: A0, locales: { en: L0_en, es: L0_es, de: L0_de, fr: L0_fr, pt: L0_pt, it: L0_it, nl: L0_nl, pl: L0_pl, tr: L0_tr, ru: L0_ru, uk: L0_uk, kk: L0_kk, vi: L0_vi, id: L0_id }, site: {"indexable":true,"ga4":null,"cfBeacon":null,"adsense":null,"defaultLocale":"en"} },
 };
