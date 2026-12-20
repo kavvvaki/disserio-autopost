@@ -1,9 +1,9 @@
 // disserio-portfolio Worker: renders every portfolio site on the edge.
 // Host → site; "/" → visitor language by country (tie-break: Accept-Language); pages cached at the edge.
-import REG, { BUILT } from './registry.gen.mjs';
+import REG, { BUILT, BUILD_ID } from './registry.gen.mjs';
 import { COUNTRY_LANGS } from '../sites/home-planner/rooms.mjs';
 
-const VERSION = `${BUILT}-3`;
+const VERSION = BUILD_ID;
 const SEC = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',

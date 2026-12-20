@@ -2,7 +2,7 @@
 import { CATALOG } from './app/catalog.js';
 import { isoSVG, tracePath } from './app/iso.js';
 import { standardRoom } from './app/solver.js';
-import { stats } from './app/engine.js';
+import { stats, analyze } from './app/engine.js';
 import { TYPES, TYPE_SLUGS, metricSizes, imperialSizes, sizeSlug, parseSizeSlug, key, toCm, unitsFor, typeFromSlug, FT } from './rooms.mjs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
@@ -111,7 +111,7 @@ const plannerSection = (attrs = '') => `<section id="planner" class="stage"><div
 function thumbs(ctx, list) { // iso thumbnails for room-type cards
   return list.map(({ type, units, w, l, href, label, sub }) => {
     const { plan } = roomPlan(ctx.data, type, units, w, l);
-    return `<a class="room-card" href="${href}"><div class="room-art">${isoSVG(plan, { theme: 'dark', idPrefix: `t-${type}-${w}${l}` })}</div><b>${esc(label)}</b><span>${esc(sub)}</span></a>`;
+    return `<a class="room-card spot" href="${href}"><div class="room-art">${isoSVG(plan, { theme: 'dark', idPrefix: `t-${type}-${w}${l}` })}</div><b>${esc(label)}</b><span>${esc(sub)}</span></a>`;
   }).join('');
 }
 const POPULAR = { metric: [[300, 340], [340, 400], [400, 460]], imperial: [[10, 12], [12, 14], [14, 16]] };
@@ -121,29 +121,54 @@ function home(ctx) {
   const { loc, L } = ctx; const H = L.home; const u = L.meta.units;
   const [pw, pl] = POPULAR[u][1];
   const { plan } = roomPlan(ctx.data, 'living-room', u, pw, pl);
-  const tr = tracePath(plan, 0);
-  const art = isoSVG(plan, { theme: 'dark', trace: tr, idPrefix: 'hero' });
+  const art = isoSVG(plan, { theme: 'dark', trace: tracePath(plan, 0), idPrefix: 'hero' });
+  // before/after demo: a bedroom where the wardrobe blocks the bed
+  const demo = standardRoom(320, 380, u);
+  demo.items = [{ t: 'bed-eu-160', cx: 160, cy: 100, rot: 0 }, { t: 'nightstand', cx: 57, cy: 20, rot: 0 }, { t: 'nightstand', cx: 263, cy: 20, rot: 0 }, { t: 'wardrobe-150', cx: 290, cy: 165, rot: 90 }];
+  const za = analyze(demo);
+  const before = isoSVG(demo, { theme: 'dark', idPrefix: 'cmpA' });
+  const after = isoSVG(demo, { theme: 'dark', idPrefix: 'cmpB', zones: za.zones, trace: tracePath(demo, 0) });
   const alts = ctx.locales.map((l) => [l, urls.home(l)]);
   const roomCards = thumbs(ctx, TYPES.map((t) => { const [w, l] = POPULAR[u][t === 'nursery' || t === 'kids-room' || t === 'home-office' ? 0 : 1]; return { type: t, units: u, w, l, href: urls.type(loc, t), label: L.ui.types[t], sub: fmtSize(loc, L, u, w, l) }; }));
+  const sizes = u === 'imperial' ? [[10, 10], [10, 12], [11, 12], [12, 12], [12, 14], [13, 15], [14, 16], [15, 18]] : [[300, 300], [300, 340], [320, 400], [340, 400], [360, 420], [400, 400], [400, 460], [420, 500]];
+  const chips = sizes.flatMap(([w, l], i) => { const t = TYPES[i % TYPES.length]; return `<a href="${urls.room(loc, t, u, w, l)}">${esc(L.ui.types[t])} <b>${esc(fmtSize(loc, L, u, w, l))}</b></a>`; }).join('');
+  const span = ['wide', '', '', 'wide', '', ''];
   const body = `
-<section class="hero"><div class="hero-art" aria-hidden="true">${art}</div><div class="wrap hero-in">
-  <p class="kicker"><span class="dot"></span>${esc(H.kicker)}</p>
-  <h1>${H.h1}</h1>
-  <p class="lead">${esc(H.lead)}</p>
-  <div class="cta-row"><a class="btn primary" href="#planner">${esc(H.cta)}</a><a class="btn ghost" href="${urls.rooms(loc)}">${esc(H.cta2)}</a></div>
-  <div id="fit-widget" class="fit-card"></div>
-  <ul class="stats">${H.stats.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul>
+<section class="hero"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="hero-art build" data-tilt aria-hidden="true">${art}</div><div class="wrap hero-in">
+  <p class="kicker reveal"><span class="dot"></span>${esc(H.kicker)}</p>
+  <h1 class="reveal">${H.h1}</h1>
+  <p class="lead reveal">${esc(H.lead)}</p>
+  <div class="cta-row reveal"><a class="btn primary" href="#planner">${esc(H.cta)}<span aria-hidden="true">→</span></a><a class="btn ghost" href="${urls.rooms(loc)}">${esc(H.cta2)}</a></div>
+  <div id="fit-widget" class="fit-card reveal"></div>
+  <ul class="stats reveal">${H.stats.map(([n, t]) => `<li><b data-count="${esc(n)}">${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul>
 </div></section>
+<div class="marquee" aria-label="${esc(H.roomsTitle)}"><div class="marquee-track">${chips}${chips}</div></div>
 ${plannerSection()}
-<section class="features wrap"><div class="grid-3">${H.features.map(([t, d], i) => `<article class="feat"><div class="feat-ico">${FEAT_ICONS[i]}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div></section>
-<section class="how wrap"><h2>${esc(H.how.title)}</h2><ol class="steps">${H.how.steps.map(([t, d], i) => `<li><span class="n">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></section>
-<section class="rooms-teaser wrap"><div class="sec-head"><h2>${esc(H.roomsTitle)}</h2><p>${esc(H.roomsLead)}</p></div><div class="room-grid">${roomCards}</div></section>
-<section class="guides wrap"><h2>${esc(H.guidesTitle)}</h2><div class="grid-4">${Object.keys(GUIDE_SLUGS).map((g) => `<a class="guide-card" href="${urls.guide(loc, g)}"><b>${esc(L.guides[g].h1)}</b><span>${esc(L.guides[g].description)}</span><i>→</i></a>`).join('')}</div></section>
-${faqBlock(L, H.faq)}`;
+<section class="compare wrap" data-reveal><div class="sec-head"><h2>${esc(H.compare.title)}</h2><p>${esc(H.compare.lead)}</p></div>
+  <div class="cmp" style="--pos:50%"><div class="cmp-pane cmp-a">${before}<span class="cmp-tag">${esc(H.compare.before)}</span></div><div class="cmp-pane cmp-b">${after}<span class="cmp-tag good">${esc(H.compare.after)}</span></div>
+  <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="${esc(H.compare.before)} / ${esc(H.compare.after)}"><span class="cmp-handle" aria-hidden="true"></span></div>
+</section>
+<section class="bento wrap" data-reveal>${H.features.map(([t, d], i) => `<article class="tile ${span[i]} spot"><div class="tile-art">${BENTO[i]}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</section>
+<section class="how wrap" data-reveal><h2>${esc(H.how.title)}</h2><ol class="steps">${H.how.steps.map(([t, d], i) => `<li><span class="n">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></section>
+<section class="rooms-teaser wrap" data-reveal><div class="sec-head"><h2>${esc(H.roomsTitle)}</h2><p>${esc(H.roomsLead)}</p></div><div class="room-grid">${roomCards}</div></section>
+<section class="guides wrap" data-reveal><h2>${esc(H.guidesTitle)}</h2><div class="grid-4">${Object.keys(GUIDE_SLUGS).map((g) => `<a class="guide-card spot" href="${urls.guide(loc, g)}"><b>${esc(L.guides[g].h1)}</b><span>${esc(L.guides[g].description)}</span><i>→</i></a>`).join('')}</div></section>
+${faqBlock(L, H.faq)}
+<div class="mega-word" aria-hidden="true">Room<i>trace</i></div>`;
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts, body, bodyClass: 'is-home',
     ld: [appLd(ctx, 'Roomtrace', urls.home(loc), H.description), faqLd(H.faq), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Roomtrace', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }],
     config: appConfig(ctx, { mode: 'home' }) });
 }
+
+// Animated mini-visuals for the bento grid (pure SVG + CSS).
+const BENTO = [
+  '<svg viewBox="0 0 320 150"><rect x="8" y="8" width="304" height="134" rx="8" class="b-wall"/><rect x="30" y="22" width="90" height="56" rx="4" class="b-box"/><rect x="200" y="22" width="90" height="30" rx="4" class="b-box"/><rect x="200" y="96" width="70" height="40" rx="4" class="b-box"/><path d="M160 142V100H245V60" class="b-trace"/><circle cx="245" cy="60" r="5" class="b-dot"/><path d="M160 142V100H75V84" class="b-trace d2"/><circle cx="75" cy="84" r="5" class="b-dot d2"/></svg>',
+  '<svg viewBox="0 0 160 150"><rect x="40" y="16" width="80" height="54" rx="4" class="b-box"/><rect x="40" y="70" width="80" height="46" class="b-zone"/><rect x="92" y="96" width="44" height="36" rx="4" class="b-bad"/></svg>',
+  '<svg viewBox="0 0 160 150"><rect x="14" y="14" width="132" height="122" rx="8" class="b-wall"/><rect class="b-box sh1" x="24" y="24" width="54" height="40" rx="4"/><rect class="b-box sh2" x="88" y="84" width="46" height="40" rx="4"/><rect class="b-box sh3" x="24" y="94" width="40" height="30" rx="4"/></svg>',
+  '<div class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>',
+  '<svg viewBox="0 0 160 150"><path d="M64 88a18 18 0 0 0 26 0l16-16a18 18 0 0 0-26-26l-6 6" class="b-link"/><path d="M96 62a18 18 0 0 0-26 0L54 78a18 18 0 0 0 26 26l6-6" class="b-link l2"/></svg>',
+  '<svg viewBox="0 0 160 150"><rect x="44" y="30" width="72" height="92" rx="6" class="b-sheet s3"/><rect x="40" y="24" width="72" height="92" rx="6" class="b-sheet s2"/><rect x="36" y="18" width="72" height="92" rx="6" class="b-sheet"/><rect x="48" y="34" width="48" height="30" rx="3" class="b-box"/><path d="M48 76h44M48 86h30" class="b-line"/></svg>',
+];
 
 function roomsHub(ctx) {
   const { loc, L } = ctx; const R = L.rooms;
