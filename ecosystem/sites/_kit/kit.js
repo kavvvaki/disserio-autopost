@@ -12,7 +12,7 @@
   // тема: системная → светлая → тёмная
   const order = ["auto", "light", "dark"];
   const apply = (t) => { document.documentElement.dataset.theme = t; $$("[data-theme-toggle]").forEach((b) => { b.dataset.t = t; b.setAttribute("aria-label", `${L.theme}: ${L.t[t]}`); b.title = b.getAttribute("aria-label"); }); };
-  apply(store.get("theme") || "auto");
+  apply(store.get("theme") || document.documentElement.dataset.defaultTheme || "auto");  // тема по умолчанию — своя у каждого продукта (паспорт дизайна)
   $$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => { const t = order[(order.indexOf(b.dataset.t) + 1) % 3]; store.set("theme", t); apply(t); document.dispatchEvent(new CustomEvent("k:theme", { detail: t })); }));
   $$("[data-setlang]").forEach((a) => a.addEventListener("click", () => store.set("lang", a.dataset.setlang)));
 

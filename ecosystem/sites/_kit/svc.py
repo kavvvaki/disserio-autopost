@@ -79,7 +79,7 @@ def build(cfg, d, u, page_indexable):
     font_css, files = kit.fonts(cfg["fonts"])
     base = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "svc.css"), encoding="utf-8").read()
     ahash = kit.copy_assets(cfg["here"], d, files, font_css + "\n" + base)
-    site = {"uid": uid, "name": {l: cfg["S"][l]["name"] for l in LANGS}, "light": cfg["light"], "dark": cfg["dark"], "preload": cfg.get("preload", []), "sb_key": kit.sb_key()}
+    site = {"uid": uid, "name": {l: cfg["S"][l]["name"] for l in LANGS}, "light": cfg["light"], "dark": cfg["dark"], "preload": cfg.get("preload", []), "sb_key": kit.sb_key(), "default_theme": cfg.get("default_theme", "auto")}
     rec = records_for(uid, u); out = {}
     own_js = os.path.join(cfg["here"], "assets", "site.js")
     common = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "svc.js"), encoding="utf-8").read()
@@ -92,7 +92,7 @@ def build(cfg, d, u, page_indexable):
         ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": f"DISSERIO — {s['name']}", "url": f"https://{kit.host(uid)}{rel}", "inLanguage": lang, "description": s["d_home"], "areaServed": ["KZ", "RU", "UZ", "KG"]},
               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]}]
         site["scripts_html"] = f'<script>window.__V={json.dumps({"lang": lang, "s": s.get("js", {})}, ensure_ascii=False)}</script>' + js
-        html = kit.doc(site=site, lang=lang, path="", title=s["t_home"], desc=s["d_home"], body=home(cfg, lang, svcs), robots="index,follow" if ok else "noindex,nofollow",
+        html = kit.doc(site=site, lang=lang, path="", title=s["t_home"], desc=s["d_home"], body=(cfg["home"](lang, svcs) if cfg.get("home") else home(cfg, lang, svcs)), robots="index,follow" if ok else "noindex,nofollow",
                        langs=LANGS, ahash=ahash, nav=nav, ld=ld, body_class=f"svc {uid}")
         dd = os.path.join(d, rel.strip("/")); os.makedirs(dd, exist_ok=True)
         open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(html); out[rel] = ok
