@@ -30,9 +30,9 @@ async def check(b, uid):
         page.on("pageerror", lambda e: errs.append(str(e)))
         for lp in ["/", "/en/", "/kk/"]:
             await page.goto(base + lp)
-            ok(await page.locator("h1").count() == 1 and await page.locator(".v-svc").count() == len(svcs), f"{uid} {tag} {lp}: h1 и {len(svcs)} услуг")
+            ok(await page.locator("h1").count() == 1 and await page.locator(".v-svc, [data-svc]").count() == len(svcs), f"{uid} {tag} {lp}: h1 и {len(svcs)} услуг")
             ok(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"), f"{uid} {tag} {lp}: нет горизонтальной прокрутки")
-        await page.goto(base + "/"); await page.locator(".v-svc a").first.click(); await page.wait_for_load_state()
+        await page.goto(base + "/"); await page.locator(".v-svc a, [data-svc] a").first.click(); await page.wait_for_load_state()
         ok(await page.locator(".v-shero h1").count() == 1 and await page.locator(".v-steps li").count() >= 2, f"{uid} {tag}: страница услуги")
         ok(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"), f"{uid} {tag}: услуга без горизонтальной прокрутки")
         f = page.locator("form[data-lead]")

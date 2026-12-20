@@ -86,7 +86,7 @@ def doc(*, site, lang, path, title, desc, body, robots, langs, ahash, nav=(), ld
     name = site["name"].get(lang, site["name"]["ru"])
     tl, td = site.get("theme_color", (site["light"]["bg"], site["dark"]["bg"]))
     return f"""<!doctype html>
-<html lang="{lang}" data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="{lang}" data-theme="{site.get("default_theme", "auto")}" data-default-theme="{site.get("default_theme", "auto")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{canon}">{alts}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="https://{h}/assets/og.png">

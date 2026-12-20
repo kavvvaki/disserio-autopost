@@ -8,6 +8,7 @@
 - Тесты: `python3 -m unittest discover -s tests && node --test "tests/*.test.mjs"`.
 - В начале сессии читать только `DISSERIO/DEVELOPMENT/SESSION_BRIEF.md` и `NEXT_TASK.md`. Паспорт `PROJECT_PASSPORT.md`, `PROGRESS.md`, `MASTER_PLAN.md`, `EXECUTION_BRIEF_v2.1.md` — по нужному разделу через `rg`, не целиком (индекс: `DOCS_INDEX.md`).
 - Раннер Actions: `runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}`; не возвращать жёсткий `ubuntu-latest`.
+- Дизайн сайтов: только по `DISSERIO/DESIGN/DESIGN_STANDARD_v2.md` (паспорт на каждый сайт, реальные скриншоты, оценка ≥ 4,5). disserio.com не менять без разрешения.
 - Автопосты идут по расписанию в Actions. Публикация в соцсети только по расписанию, одобренному владельцем.
 - Платные сервисы и тарифы только с согласия владельца; сначала показать цену и бесплатную альтернативу.
 - Не удалять `history.json`. Не менять ID платформ без просьбы.
