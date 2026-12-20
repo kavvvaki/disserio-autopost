@@ -5107,6 +5107,7 @@ var worker_default = {
     }
     const S = registry_gen_default[host];
     const p = u.pathname;
+    if (env.INDEXNOW_KEY && p === `/${env.INDEXNOW_KEY}.txt`) return new Response(env.INDEXNOW_KEY, { headers: { "content-type": "text/plain" } });
     if (p === "/api/contact") return contact(req, env, S.id);
     if (p === "/api/err") return clientError(req, env, S.id);
     if (p.startsWith("/api/")) return json2({ ok: false }, 404);
