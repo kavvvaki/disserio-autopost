@@ -1,0 +1,113 @@
+// raw/*.json → dist/<host>/{d,g,sitemaps} + small worker index. Called by core/build.mjs.
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { slugify, entitySlug, shardOf, SHARDS, IUCN } from '../slug.mjs';
+import { GROUPS, BREEDS } from './fetch.mjs';
+
+const RAW = new URL('./raw/', import.meta.url);
+// raw/ is a gitignored cache; the committed snapshot raw.tar.xz restores it (CI).
+if (!existsSync(new URL('ids.json', RAW)) && existsSync(new URL('./raw.tar.xz', import.meta.url))) {
+  mkdirSync(RAW, { recursive: true });
+  execFileSync('tar', ['-xJf', fileURLToPath(new URL('./raw.tar.xz', import.meta.url)), '-C', fileURLToPath(RAW)]);
+}
+const read = (f, d = {}) => (existsSync(new URL(f, RAW)) ? JSON.parse(readFileSync(new URL(f, RAW))) : d);
+const MASS = { Q11570: 1, Q41803: 0.001, Q191118: 1000, Q100995: 0.4536, Q3241121: 1e-6, Q48013: 0.02835 };
+const LEN = { Q11573: 100, Q174728: 1, Q174789: 0.1, Q218593: 2.54, Q3710: 30.48, Q828224: 100000 };
+const LIFE = { Q577: 1, Q1092296: 1, Q5151: 1 / 12, Q573: 1 / 365, Q23387: 1 / 52 };
+const conv = (v, map, lo, hi) => { if (!v) return undefined; const f = map[v[1]]; if (!f) return undefined; const x = v[0] * f; return x > lo && x < hi ? +x.toPrecision(3) : undefined; };
+const RANKS = { Q34740: 'genus', Q35409: 'family', Q36602: 'order' };
+
+export async function buildAnimalData({ out, locales, log = console.log }) {
+  const ids = read('ids.json'); const props = read('props.json'); const labels = read('labels.json'); const taxa = read('taxa.json'); const tl = read('taxa-labels.json'); const refl = read('ref-labels.json'); const credits = read('credits.json'); const quant = read('quant.json');
+  const groupOf = {}; const slOf = {};
+  for (const [g] of GROUPS) for (const [q, sl] of ids[g] || []) { groupOf[q] = groupOf[q] || g; slOf[q] = Math.max(slOf[q] || 0, sl); }
+  for (const [b] of BREEDS) for (const [q, sl] of ids[`breed:${b}`] || []) { groupOf[q] = groupOf[q] || b; slOf[q] = Math.max(slOf[q] || 0, sl); }
+  const breedSet = new Set(BREEDS.map(([b]) => b));
+  const chain = (q) => { const o = {}; let p = props[q]?.parent; for (let i = 0; p && i < 12; i++) { const t = taxa[p]; if (!t) break; const r = RANKS[t.rank]; if (r && !o[r]) o[r] = [p, t.tn || '', (tl[p] && tl[p].l) || {}]; p = t.parent; } return o; };
+  const recs = {};
+  for (const [q, g] of Object.entries(groupOf)) {
+    const p = props[q] || {}; const L = labels[q] || { l: {}, d: {}, w: {} };
+    const breed = breedSet.has(g);
+    if (!breed && !p.img) continue;
+    if (breed && !p.img && (slOf[q] || 0) < 3) continue;
+    const id = +q.slice(1);
+    const r = { id, g, b: breed ? 1 : 0, tn: p.tn || '', s: IUCN[p.iucn] || (breed ? undefined : 'NE'), sl: slOf[q] || 0, l: L.l, d: L.d, w: L.w };
+    if (!r.l.en && !r.tn) continue;
+    if (p.img) { const f = p.img.replace(/ /g, '_'); r.img = f; r.ih = createHash('md5').update(f).digest('hex').slice(0, 2); const c = credits[p.img] || credits[f]; if (c && (c[0] || c[1])) r.cr = c; }
+    if (p.map) { r.map = p.map.replace(/ /g, '_'); r.mh = createHash('md5').update(r.map).digest('hex').slice(0, 2); }
+    const Q = quant[q]; const mx = (arr, one, map, lo, hi) => { const vs = (arr || (one ? [one] : [])).map((v) => conv(v, map, lo, hi)).filter(Boolean); return vs.length ? Math.max(...vs) : undefined; };
+    const m = mx(Q?.m, p.mass, MASS, 1e-6, 2e5), le = mx(Q?.len, p.len, LEN, 0.05, 4e3), h = mx(Q?.hgt, p.hgt, LEN, 0.5, 700), lf = mx(Q?.life, p.life, LIFE, 0.01, 400);
+    if (m) r.m = m; if (le) r.len = le; if (h) r.h = h; if (lf) r.life = lf;
+    if (p.origin && refl[p.origin]) r.o = refl[p.origin].l;
+    if (!breed) { const c = chain(q); if (Object.keys(c).length) r.tax = c; }
+    recs[id] = r;
+  }
+  // related: same genus, then family; breeds: same group by popularity
+  const byKey = {};
+  for (const r of Object.values(recs)) { const k = r.b ? `b:${r.g}` : r.tax?.genus?.[0] || r.tax?.family?.[0]; if (k) (byKey[k] = byKey[k] || []).push(r); }
+  const famKey = {}; for (const r of Object.values(recs)) { const k = r.tax?.family?.[0]; if (k) (famKey[k] = famKey[k] || []).push(r); }
+  for (const r of Object.values(recs)) {
+    const pool = [...(byKey[r.b ? `b:${r.g}` : r.tax?.genus?.[0] || r.tax?.family?.[0]] || []), ...((!r.b && famKey[r.tax?.family?.[0]]) || [])];
+    const seen = new Set([r.id]); r.rel = [];
+    for (const x of pool.sort((a, b) => b.sl - a.sl)) { if (seen.has(x.id)) continue; seen.add(x.id); r.rel.push(x.id); if (r.rel.length >= 8) break; }
+  }
+  // shards
+  const dir = (p) => { mkdirSync(join(out, p), { recursive: true }); return join(out, p); };
+  const shards = Array.from({ length: SHARDS }, () => ({}));
+  const mini = (r) => ({ id: r.id, g: r.g, b: r.b, tn: r.tn, s: r.s, l: r.l, img: r.img, ih: r.ih, m: r.m, len: r.len, h: r.h, life: r.life, fa: r.tax?.family?.[1] });
+  for (const r of Object.values(recs)) { const { rel, sl, ...rest } = r; shards[shardOf(r.id)][r.id] = { ...rest, relc: rel.map((id) => { const x = recs[id]; return { id: x.id, g: x.g, b: x.b, tn: x.tn, s: x.s, l: x.l, img: x.img, ih: x.ih, m: x.m, len: x.len, life: x.life, fa: x.tax?.family?.[1] }; }) }; }
+  const dDir = dir('d'); shards.forEach((s, i) => writeFileSync(join(dDir, `${i}.json`), JSON.stringify(s)));
+  // group lists per locale (sorted by popularity); entities without a label in a locale are left out of that locale
+  const gDir = dir('g'); const counts = {}; const urls = {};
+  const groups = [...GROUPS.map(([g]) => g), ...BREEDS.map(([b]) => b)];
+  const nameIn = (r, loc) => r.l[loc] || (loc === 'en' ? r.tn : null);
+  for (const loc of locales) urls[loc] = [];
+  for (const g of groups) {
+    const list = Object.values(recs).filter((r) => r.g === g).sort((a, b) => b.sl - a.sl);
+    counts[g] = {};
+    for (const loc of locales) {
+      const items = list.filter((r) => nameIn(r, loc)).map((r) => [r.id, nameIn(r, loc), r.tn, r.s || '', r.img || '', r.ih || '', r.m || 0]);
+      counts[g][loc] = items.length;
+      for (let c = 0; c * 480 < Math.max(items.length, 1); c++) writeFileSync(join(gDir, `${g}.${loc}.${c}.json`), JSON.stringify(items.slice(c * 480, c * 480 + 480)));
+      for (const it of items) urls[loc].push([g, entitySlug(it[1], it[0])]);
+    }
+  }
+  const pick = (f, n) => Object.values(recs).filter(f).sort((a, b) => b.sl - a.sl).slice(0, n).map(mini);
+  const index = {
+    counts, total: Object.keys(recs).length,
+    day: pick((r) => !r.b && r.img && r.l.en && r.sl > 60, 400).map((r) => r.id),
+    top: pick((r) => !r.b && r.img && r.sl > 80, 48).map((m) => ({ ...m, d: recs[m.id].d })),
+    cr: pick((r) => (r.s === 'CR' || r.s === 'EN') && r.img, 48),
+    breedsTop: Object.fromEntries(BREEDS.map(([b]) => [b, pick((r) => r.g === b && r.img, 12)])),
+    groupTop: Object.fromEntries(GROUPS.map(([g]) => [g, pick((r) => r.g === g && r.img, 6)])),
+  };
+  const endangered = {}; for (const loc of locales) endangered[loc] = Object.values(recs).filter((r) => ['VU', 'EN', 'CR', 'EW'].includes(r.s) && nameIn(r, loc)).sort((a, b) => ({ EW: 4, CR: 3, EN: 2, VU: 1 }[b.s] - { EW: 4, CR: 3, EN: 2, VU: 1 }[a.s]) || b.sl - a.sl).map((r) => [r.id, nameIn(r, loc), r.tn, r.s, r.img || '', r.ih || '', r.m || 0, r.g]);
+  for (const loc of locales) for (let c = 0; c * 480 < Math.max(endangered[loc].length, 1); c++) writeFileSync(join(gDir, `endangered.${loc}.${c}.json`), JSON.stringify(endangered[loc].slice(c * 480, c * 480 + 480)));
+  index.endCounts = Object.fromEntries(locales.map((l) => [l, endangered[l].length]));
+  // search: per locale, bucketed by first letter of the name and of the latin name
+  const sDir = dir('s'); const key1 = (x) => { const c = slugify(x)[0] || '_'; return /[a-z0-9]/.test(c) ? c : '_'; };
+  for (const loc of locales) {
+    const b = {};
+    for (const r of Object.values(recs).sort((a, z) => z.sl - a.sl)) {
+      const n = nameIn(r, loc); if (!n) continue;
+      const row = [r.id, n, r.tn, r.g, r.ih ? `${r.ih}|${r.img}` : ''];
+      const ks = new Set([key1(n), r.tn && key1(r.tn)].filter(Boolean));
+      for (const k of ks) (b[k] = b[k] || []).push(row);
+    }
+    mkdirSync(join(sDir, loc), { recursive: true });
+    for (const [k, rows] of Object.entries(b)) writeFileSync(join(sDir, loc, `${k}.json`), JSON.stringify(rows));
+  }
+  // static sitemaps
+  const smDir = dir('sitemaps'); const smList = [];
+  for (const loc of locales) {
+    const all = urls[loc].map(([g, s]) => `/${loc}/${g}/${s}/`);
+    for (let i = 0, n = 0; i < all.length; i += 40000, n++) { const f = `${loc}-${n}.xml`; writeFileSync(join(smDir, f), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.slice(i, i + 40000).map((u) => `<url><loc>https://${out.split('/').pop()}${u}</loc></url>`).join('\n')}\n</urlset>`); smList.push(f); }
+  }
+  index.sitemaps = smList;
+  index.pages = Object.fromEntries(locales.map((l) => [l, urls[l].length]));
+  log(`faunary: ${index.total} records, pages ${Object.values(index.pages).reduce((a, b) => a + b, 0)}`);
+  return index;
+}
