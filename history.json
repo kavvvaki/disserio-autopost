@@ -1743,6 +1743,34 @@
    "palette": "coral",
    "service": "3d-modeli",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-20T13:45+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Сдайте работу без правок",
+   "direction": "collage",
+   "layout": "series4",
+   "palette": "blue",
+   "service": "oformlenie-gost",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-20T13:46+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Исправим замечания в миг",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "dorabotka",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1917,7 +1945,9 @@
   "брендіңіз жарық өздігінен басқару режимінде",
   "сдайте проект без лишних нервов",
   "курсовая горит прямо сейчас",
-  "сдайте проект с объёмной графикой"
+  "сдайте проект с объёмной графикой",
+  "сдайте работу без правок",
+  "исправим замечания в миг"
  ],
  "cf_budget": {
   "day": "2026-12-20",
@@ -2805,6 +2835,28 @@
    "palette": "coral",
    "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные элементы 3D-модели в единую реалистичную сце",
    "headline": "Сдайте проект с объёмной графикой"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-20",
+   "lang": "ru",
+   "service": "oformlenie-gost",
+   "direction": "collage",
+   "layout": "series4",
+   "palette": "blue",
+   "idea": "Метафора безупречной модульной сетки: хаотичный черновик доклада трансформируется в идеальный ГОСТ-документ благодаря сл",
+   "headline": "Сдайте работу без правок"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-20",
+   "lang": "ru",
+   "service": "dorabotka",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Метафора неонового голографического моста, который соединяет хаотичный черновик с идеальной готовой работой по всем заме",
+   "headline": "Исправим замечания в миг"
   }
  ],
  "music": [
