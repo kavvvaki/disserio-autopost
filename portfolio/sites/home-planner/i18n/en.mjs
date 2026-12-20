@@ -63,6 +63,7 @@ export default {
       ['Print-ready export', 'PNG, SVG and PDF with dimensions — ready for the store or the moving crew.'],
     ],
     how: { title: 'Three minutes to a layout that works', steps: [['Measure', 'Type the room size in cm, m or feet. Add doors and windows.'], ['Place', 'Drop in the big pieces first, or press Auto-arrange.'], ['Trace', 'Drag until the check panel is green and every piece is reachable.']] },
+    compare: { title: "Fits isn’t the same as works", lead: "Same bedroom, same furniture. A typical planner says it fits. Roomtrace shows the wardrobe can’t open and one side of the bed is blocked.", before: "Typical planner", after: 'Roomtrace' },
     roomsTitle: 'Popular room sizes', roomsLead: 'Ready-made, checked layouts for thousands of room sizes. Open one and make it yours.',
     guidesTitle: 'Measure smarter',
     faq: [

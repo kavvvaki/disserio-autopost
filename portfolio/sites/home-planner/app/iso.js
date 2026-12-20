@@ -61,7 +61,8 @@ export function tracePath(plan, target) {
   return out.reverse();
 }
 
-export function isoSVG(plan0, { theme = 'dark', view = 0, wallH = 240, trace: trace0 = null, width, labels = false, names = null, idPrefix = 'iso' } = {}) {
+export function isoSVG(plan0, { theme = 'dark', view = 0, wallH = 240, trace: trace0 = null, width, labels = false, names = null, idPrefix = 'iso', zones = null } = {}) {
+  const zoneItems = zones ? new Set(zones.filter((z) => z.status !== 'ok').map((z) => z.item)) : null;
   const plan = rotated(plan0, view);
   const k = ((view % 4) + 4) % 4, W0 = plan0.room.w, L0 = plan0.room.l;
   const trace = trace0 && k ? trace0.map(([x, y]) => (k === 1 ? [L0 - y, x] : k === 2 ? [W0 - x, L0 - y] : [y, W0 - x])) : trace0;
@@ -103,6 +104,8 @@ export function isoSVG(plan0, { theme = 'dark', view = 0, wallH = 240, trace: tr
   s += `<g filter="url(#${id}-blur)" opacity="${theme === 'dark' ? 0.7 : 0.35}">`;
   plan.items.forEach((it) => { if (def(it).floor) return; const b = aabb(it); const o = Math.min(26, heightOf(it.t) * 0.18); s += poly([pr(b.x + 4, b.y + 4), pr(b.x + b.w + o, b.y + 4), pr(b.x + b.w + o, b.y + b.h + o), pr(b.x + 4, b.y + b.h + o)], '#000'); });
   s += '</g>';
+  // clearance conflicts on the floor
+  if (zones && !k) zones.filter((z) => z.status !== 'ok').forEach((z) => { const r = z.rect; s += poly([pr(r.x, r.y, 1), pr(r.x + r.w, r.y, 1), pr(r.x + r.w, r.y + r.h, 1), pr(r.x, r.y + r.h, 1)], z.status === 'warn' ? 'rgba(255,93,108,.28)' : 'rgba(111,179,255,.22)', z.status === 'warn' ? '#ff5d6c' : '#6fb3ff', ' stroke-dasharray="5 4" class="iso-zone"'); });
   // trace path on the floor
   if (trace && trace.length > 1) {
     const d = trace.map(([x, y], i) => { const [X, Y] = pr(x, y, 1); return `${i ? 'L' : 'M'}${X.toFixed(1)} ${Y.toFixed(1)}`; }).join('');
@@ -113,7 +116,9 @@ export function isoSVG(plan0, { theme = 'dark', view = 0, wallH = 240, trace: tr
   }
   // furniture boxes, painter's order
   const boxes = plan.items.map((it) => ({ it, b: aabb(it), h: heightOf(it.t), d: def(it) })).sort((a, b) => (a.b.x + a.b.w + a.b.y + a.b.h) - (b.b.x + b.b.w + b.b.y + b.b.h) || a.h - b.h);
-  boxes.forEach(({ it, b, h, d }) => {
+  boxes.forEach(({ it, b, h, d }, n) => {
+    const outer = s; s = '';
+    (() => {
     const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
     const acc = ACCENT[d.cat] || '#9fb7e6';
     if (d.floor) { s += poly([pr(x0, y0, 1), pr(x1, y0, 1), pr(x1, y1, 1), pr(x0, y1, 1)], P.rugTop, P.edge, ' stroke-dasharray="4 3"'); return; }
@@ -139,6 +144,8 @@ export function isoSVG(plan0, { theme = 'dark', view = 0, wallH = 240, trace: tr
       const [lx, ly] = pr((x0 + x1) / 2, (y0 + y1) / 2, h);
       s += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="13" fill="${theme === 'dark' ? '#dfe8ff' : '#222'}" font-family="Onest,system-ui,sans-serif">${String((names && names[it.t]) || d.n.en || '').replace(/\s[\d×Ø″.]+.*$/, '').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
     }
+    })();
+    s = `${outer}<g class="iso-item${zoneItems && zoneItems.has(plan0.items.indexOf(it)) ? ' iso-bad' : ''}" style="--i:${n}">${s}</g>`;
   });
   // front walls as low outline (cut-away)
   s += poly([pr(0, l, 0), pr(w, l, 0), pr(w, l, 12), pr(0, l, 12)], P.left, P.wallEdge);

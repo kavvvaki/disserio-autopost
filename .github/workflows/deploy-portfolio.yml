@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci || npm i
-      - run: node --test tests/*.test.mjs
       - run: node core/build.mjs
+      - run: node --test tests/*.test.mjs
       - run: npx playwright install --with-deps chromium
       - name: OG images + e2e against local worker
         run: |
