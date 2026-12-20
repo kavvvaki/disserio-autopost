@@ -3708,5 +3708,285 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "dorabotka-diplomnoy-raboty-poshagovoe-rukovodstvo-dlya-studenta",
+  "svc": "dorabotka",
+  "topic": "доработка дипломной работы: что важно знать новичку",
+  "ai": "gemini/gemini-flash-latest",
+  "ru": {
+   "slug": "dorabotka-diplomnoy-raboty-poshagovoe-rukovodstvo-dlya-studenta",
+   "svc": "dorabotka",
+   "title": "Доработка дипломной работы: пошаговое руководство для студента",
+   "desc": "Разбираем, как исправить диплом по замечаниям научного руководителя, избежать типичных ошибок при правках и успешно пройти нормоконтроль перед защитой.",
+   "sec": [
+    [
+     "Почему диплом возвращают на доработку",
+     [
+      "Возврат выпускной квалификационной работы на доработку — стандартная часть учебного процесса, а не признак провала. Научный руководитель и рецензенты оценивают текст с точки зрения академических стандартов, логики изложения и практической ценности. Даже сильные исследования редко принимаются с первого раза без единого комментария.",
+      "В отличие от ситуации, когда требуется доработка курсовой, исправление диплома требует более глубокого погружения. Здесь масштаб правок может затрагивать не просто оформление сносок, а структуру глав, методику расчетов или корректность выводов. Основные причины замечаний обычно сводятся к трем факторам: нарушение логики исследования, несоответствие требованиям нормоконтроля и недостаточная аргументация авторской позиции."
+     ],
+     [
+      "Несоответствие содержания заявленной теме, цели и задачам исследования.",
+      "Недостаточный объем практической части или отсутствие наглядных расчетов.",
+      "Низкая оригинальность текста по системе проверки заимствований.",
+      "Ошибки в библиографическом аппарате и оформлении источников по ГОСТу."
+     ]
+    ],
+    [
+     "Доработка работы по замечаниям: пошаговый алгоритм",
+     [
+      "Доработка работы по замечаниям требует системного подхода. Хаотичные исправления в разных частях документа создают новые ошибки и нарушают общую связность текста. Начинать следует с систематизации всех полученных комментариев.",
+      "Первым шагом выпишите замечания в отдельный документ или создайте таблицу с тремя колонками: суть замечания, планируемое действие и статус выполнения. Это позволит не упустить мелкие правки на фоне глобальных структурных переделок.",
+      "После классификации замечаний переходите от крупных правок к мелким. Сначала корректируется структура, затем добавляются недостающие параграфы или расчеты, и лишь в самом конце вычитывается стиль и оформление."
+     ],
+     [
+      "Глобальные правки: переработка структуры глав, добавление недостающих разделов, сбор дополнительных первичных данных.",
+      "Логические правки: выстраивание связок между параграфами, формулировка промежуточных выводов, уточнение гипотезы.",
+      "Технические правки: оформление формул, таблиц, рисунков, списка литературы и ссылок по методическим указаниям кафедры."
+     ]
+    ],
+    [
+     "Как грамотно исправить диплом по замечаниям руководителя",
+     [
+      "Чтобы корректно исправить диплом по замечаниям научного руководителя, важно понимать академический контекст каждого комментария. Замечание «раздел не раскрыт» означает, что в параграфе отсутствуют конкретные факты, статистика или сравнительный анализ, а не просто не хватает объема страниц.",
+      "Если преподаватель указывает на слабую теоретическую базу, добавьте источники за последние три-пять лет, включая профильные научные статьи и монографии. Если критика касается расчетной части, перепроверьте исходные формулы и методику: руководитель чаще всего замечает несоответствие между входными данными и итоговыми выводами.",
+      "В спорных ситуациях не стоит вступать в конфликт. Если замечание кажется неясным, сформулируйте конкретный вопрос и согласуйте план изменений до того, как переписывать главу целиком."
+     ],
+     [
+      "Пример: замечание «нет авторской позиции в выводах». Решение: добавьте в конце каждого параграфа 2–3 предложения с собственным анализом полученных результатов.",
+      "Пример: замечание «устаревшие данные». Решение: замените статистические отчеты пятилетней давности на актуальные показатели профильных ведомств.",
+      "Пример: замечание «нарушен понятийный аппарат». Решение: вынесите ключевые термины во введение и используйте их строго в рамках выбранной научной школы."
+     ]
+    ],
+    [
+     "Специфика инженерных разделов и графической части",
+     [
+      "Для технических направлений доработка диплома часто упирается в расчетно-пояснительную записку, чертежи, спецификации или программный код. Ошибки в размерных цепях, допусках или несоблюдение стандартов ЕСКД приводят к отклонению проекта на нормоконтроле.",
+      "Студенты инженерных профилей в попытке срочно закрыть графическую часть иногда вводят в поиск запросы вроде «купить чертежи Смоленск» или выясняют, какова на «чертежи на заказ цена Нижневартовск», не учитывая стандарты своего вуза. Важно помнить, что любая техническая графика должна строго опираться на расчеты из пояснительной записки. Сторонняя схема, взятая без привязки к вашим формулам, вызовет дополнительные вопросы комиссии.",
+      "При корректировке схем и чертежей проверяйте соответствие форматов рамок, основных надписей, масштабов и условных обозначений требованиям кафедральной методички."
+     ],
+     []
+    ],
+    [
+     "Типичные ошибки при внесении исправлений",
+     [
+      "Студенты часто допускают промахи не на этапе написания, а именно при доработке проекта. Спешка и усталость приводят к механическим сбоям в документе, которые сразу бросаются в глаза рецензенту."
+     ],
+     [
+      "Выборочное исправление: студент устраняет простые замечания по тексту, игнорируя сложные требования по перерасчету данных.",
+      "Нарушение нумерации: после добавления новых рисунков или параграфов сбивается автоматическая нумерация и ссылки по тексту.",
+      "Игнорирование требований антиплагиата: при механическом рерайте искажается научный смысл терминов, текст становится бессвязным.",
+      "Срыв сроков согласования: отправка исправленной версии за день до предзащиты, когда у руководителя нет физической возможности ее проверить."
+     ]
+    ],
+    [
+     "Когда оправдана профессиональная помощь и как выбрать исполнителя",
+     [
+      "Иногда объем замечаний превышает ресурсы студента — например, при совмещении учебы с работой, форс-мажорных обстоятельствах или необходимости работать в узкоспециализированном софте, которым учащийся не владеет. В таких случаях студенты рассматривают внешнюю консультационную помощь.",
+      "Привлечение сторонних специалистов оправдано для решения локальных задач: технической корректуры по ГОСТу, сложной верстки таблиц и схем, глубокого статистического анализа данных или исправления стилистики. Главная цель такой помощи — получить понятный пример правильного оформления или разъяснение сложной методики, а не переложить ответственность за проект.",
+      "При выборе профильного помощника ориентируйтесь на критические критерии: готовность исполнителя работать строго по вашим методическим указаниям, опыт работы с вашей специальностью, прозрачный порядок согласования правок и отказ от использования скрытых систем обхода антиплагиата."
+     ],
+     []
+    ],
+    [
+     "Чек-лист перед повторной отправкой диплома",
+     [
+      "Перед тем как загрузить исправленный вариант в личный кабинет вуза или отправить его руководителю, выполните финальную самопроверку по списку."
+     ],
+     [
+      "Все замечания из рецензии или отзыва научного руководителя закрыты по пунктам.",
+      "Введение и заключение согласованы между собой: цели, задачи и выводы совпадают дословно.",
+      "Проверена сквозная нумерация страниц, таблиц, формул, иллюстраций и приложений.",
+      "Каждый пункт списка литературы имеет корректную ссылку в тексте работы.",
+      "Финальный файл проверен на оригинальность в вузовской системе антиплагиата.",
+      "Подготовлен краткий отчет об изменениях, где указано, на каких страницах внесены правки."
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "slug": "dorabotka-diplomnoy-raboty-poshagovoe-rukovodstvo-dlya-studenta",
+   "svc": "dorabotka",
+   "title": "Revising a Graduation Thesis: A Step-by-Step Guide for Students",
+   "desc": "An overview of how to revise a thesis based on a supervisor's feedback, avoid common mistakes during editing, and successfully pass compliance control before defense.",
+   "sec": [
+    [
+     "Why Theses Are Returned for Revision",
+     [
+      "Returning a final qualification work for revision is a standard part of the educational process, not a sign of failure. The academic supervisor and reviewers evaluate the text in terms of academic standards, logical presentation, and practical value. Even strong research studies are rarely accepted on the first attempt without a single comment.",
+      "Unlike a situation where a term paper requires minor corrections, revising a graduation thesis demands a deeper engagement. The scale of edits here may affect not just footnote formatting, but the structure of chapters, calculation methodology, or the validity of conclusions. The main reasons for comments usually come down to three factors: a violation of research logic, non-compliance with compliance control requirements, and insufficient argumentation of the author's position."
+     ],
+     [
+      "Non-compliance of the content with the stated topic, goal, and objectives of the study.",
+      "Insufficient scope of the practical part or lack of visual calculations.",
+      "Low text originality according to the plagiarism detection system.",
+      "Errors in the bibliographic apparatus and formatting of sources according to state and institutional standards."
+     ]
+    ],
+    [
+     "Revising the Work Based on Comments: A Step-by-Step Algorithm",
+     [
+      "Revising a work based on feedback requires a systematic approach. Chaotic corrections in different parts of the document create new errors and disrupt the overall coherence of the text. One should begin by systematizing all received comments.",
+      "The first step is to write down the comments into a separate document or create a table with three columns: the essence of the comment, the planned action, and the completion status. This will ensure that minor edits are not missed against the background of global structural overhauls.",
+      "After classifying the comments, proceed from major edits to minor ones. First, the structure is corrected, then missing paragraphs or calculations are added, and only at the very end are style and formatting proofread."
+     ],
+     [
+      "Global edits: restructuring chapters, adding missing sections, collecting additional primary data.",
+      "Logical edits: establishing links between paragraphs, formulating interim conclusions, clarifying the hypothesis.",
+      "Technical edits: formatting formulas, tables, figures, the bibliography, and citations according to the department's methodological guidelines."
+     ]
+    ],
+    [
+     "How to Correctly Revise a Thesis Based on Supervisor's Feedback",
+     [
+      "To correctly revise a thesis based on a supervisor's comments, it is important to understand the academic context of each remark. The comment 'the section is not fully developed' means that the paragraph lacks specific facts, statistics, or comparative analysis, rather than simply lacking page volume.",
+      "If the instructor points out a weak theoretical base, add sources from the last three to five years, including specialized academic articles and monographs. If the criticism concerns the calculation part, double-check the initial formulas and methodology: the supervisor most often notices discrepancies between the input data and the final conclusions.",
+      "In controversial situations, avoid conflicts. If a comment seems unclear, formulate a specific question and agree on an action plan before rewriting the entire chapter."
+     ],
+     [
+      "Example: the comment 'no author's position in the conclusions.' Solution: add 2–3 sentences with your own analysis of the obtained results at the end of each paragraph.",
+      "Example: the comment 'outdated data.' Solution: replace five-year-old statistical reports with current figures from relevant agencies.",
+      "Example: the comment 'violated conceptual framework.' Solution: place key terms in the introduction and use them strictly within the chosen scientific school."
+     ]
+    ],
+    [
+     "Specifics of Engineering Sections and Graphical Parts",
+     [
+      "For technical fields, thesis revision often comes down to the explanatory calculation note, drawings, specifications, or program code. Errors in dimensional chains, tolerances, or non-compliance with design standards lead to project rejection during compliance control.",
+      "Engineering students, in an attempt to urgently close the graphical part, sometimes enter search queries like 'buy drawings Smolensk' or figure out what the 'custom drawings price Nizhnevartovsk' is, without considering their university's standards. It is important to remember that any technical graphics must strictly rely on calculations from the explanatory note. A third-party diagram taken without reference to your formulas will raise additional questions from the commission.",
+      "When adjusting diagrams and drawings, check the compliance of frame formats, title blocks, scales, and conventional symbols with the requirements of the departmental methodological manual."
+     ],
+     []
+    ],
+    [
+     "Common Mistakes When Making Corrections",
+     [
+      "Students often make mistakes not at the writing stage, but precisely during the project revision phase. Haste and fatigue lead to mechanical failures in the document that immediately catch the reviewer's eye."
+     ],
+     [
+      "Selective correction: the student eliminates simple text comments while ignoring complex requirements for recalculating data.",
+      "Numbering disruption: after adding new figures or paragraphs, automatic numbering and in-text citations get thrown off.",
+      "Ignoring anti-plagiarism requirements: mechanical rewriting distorts the scientific meaning of terms, making the text incoherent.",
+      "Missing deadlines for approval: sending the revised version a day before the pre-defense, when the supervisor has no physical opportunity to check it."
+     ]
+    ],
+    [
+     "When Professional Assistance Is Justified and How to Choose a Provider",
+     [
+      "Sometimes the volume of comments exceeds a student's resources—for example, when combining studies with work, facing force majeure circumstances, or needing to work in highly specialized software that the student does not master. In such cases, students consider external consulting assistance.",
+      "Involving external specialists is justified for solving local tasks: technical proofreading according to standards, complex layout of tables and diagrams, deep statistical data analysis, or styling corrections. The main goal of such assistance is to obtain a clear example of proper formatting or an explanation of a complex methodology, rather than shifting responsibility for the project.",
+      "When choosing a specialized assistant, focus on critical criteria: the provider's readiness to work strictly according to your methodological guidelines, experience in your specialty, a transparent procedure for coordinating edits, and the refusal to use hidden anti-plagiarism bypass systems."
+     ],
+     []
+    ],
+    [
+     "Checklist Before Resubmitting the Thesis",
+     [
+      "Before uploading the revised version to the university's personal account or sending it to your supervisor, perform a final self-check using the list."
+     ],
+     [
+      "All comments from the review or supervisor's feedback have been addressed item by item.",
+      "The introduction and conclusion are aligned with each other: goals, objectives, and conclusions match word for word.",
+      "The consecutive numbering of pages, tables, formulas, illustrations, and appendices has been checked.",
+      "Every item in the bibliography has a correct citation within the text of the work.",
+      "The final file has been checked for originality in the university's anti-plagiarism system.",
+      "A brief report on changes has been prepared, indicating on which pages the edits were made."
+     ]
+    ]
+   ]
+  },
+  "kk": {
+   "slug": "dorabotka-diplomnoy-raboty-poshagovoe-rukovodstvo-dlya-studenta",
+   "svc": "dorabotka",
+   "title": "Дипломдық жұмысты пысықтау: студентке арналған қадамдық нұсқаулық",
+   "desc": "Ғылыми жетекшінің ескертулері бойынша дипломдық жұмысты қалай түзету керектігін, түзету кезіндегі жиі кездесетін қателіктердің алдын алуды және қорғау алдында нормобақылаудан сәтті өту жолдарын талқылаймыз.",
+   "sec": [
+    [
+     "Дипломдық жұмысты неліктен қайта пысықтауға қайтарады",
+     [
+      "Бітіру жұмысын қайта пысықтауға қайтару — бұл сәтсіздіктің белгісі емес, оқу үдерісінің стандартты бөлігі. Ғылыми жетекші мен пікіржазушылар мәтінді академиялық стандарттар, баяндау логикасы және практикалық құндылық тұрғысынан бағалайды. Тіпті мықты зерттеулердің өзі алғашқы реттен бірде-бір ескертусіз қабылдана бермейді.",
+      "Курстық жұмысты пысықтау қажет болатын жағдайдан айырмашылығы, дипломды түзету тереңірек үңілуді талап етеді. Мұнда түзету ауқымы сілтемелерді рәсімдеуді ғана емес, тараулардың құрылымын, есептеу әдістемесін немесе тұжырымдардың дұрыстығын қамтуы мүмкін. Ескертулердің негізгі себептері әдетте үш факторға саяды: зерттеу логикасының бұзылуы, нормобақылау талаптарына сәйкес келмеуі және авторлық ұстанымның жеткіліксіз дәлелденуі."
+     ],
+     [
+      "Мазмұнның жарияланған тақырыпқа, мақсатқа және зерттеу міндеттеріне сәйкес келмеуі.",
+      "Практикалық бөлімнің жеткіліксіз көлемі немесе көрнекі есептеулердің болмауы.",
+      "Антиплагиат жүйесі бойынша мәтіннің төмен түпнұсқалығы.",
+      "ГОСТ талаптарына сай библиографиялық аппарат пен дереккөздерді рәсімдеудегі қателер."
+     ]
+    ],
+    [
+     "Ескертулер бойынша жұмысты пысықтау: қадамдық алгоритм",
+     [
+      "Жұмысты ескертулер бойынша пысықтау жүйелі тәсілді талап етеді. Құжаттың әр жеріндегі хаосты түзетулер жаңа қателер тудырып, мәтіннің жалпы байланысын бұзады. Барлық алынған пікірлерді жүйелеуден бастау керек.",
+      "Бірінші қадам ретінде ескертулерді жеке құжатқа жазып шығыңыз немесе үш бағаны бар кесте жасаңыз: ескертудің мәні, жоспарланған әрекет және орындалу күйі. Бұл жаһандық құрылымдық өзгерістердің аясында ұсақ түзетулерді назардан тыс қалдырмауға мүмкіндік береді.",
+      "Ескертулерді сыныптағаннан кейін үлкен түзетулерден ұсақтарына көшіңіз. Алдымен құрылым түзетіледі, содан кейін жетіспейтін параграфтар немесе есептеулер қосылады, ең соңында ғана стиль мен рәсімдеу тексеріледі."
+     ],
+     [
+      "Жаһандық түзетулер: тарау құрылымын қайта өңдеу, жетіспейтін бөлімдерді қосу, қосымша бастапқы деректерді жинау.",
+      "Логикалық түзетулер: параграфтар арасындағы байланыстарды құру, аралық тұжырымдарды тұжырымдау, гипотезаны нақтылау.",
+      "Техникалық түзетулер: кафедраның әдістемелік нұсқауларына сәйкес формуларды, кестелерді, суреттерді, әдебиеттер тізімін және сілтемелерді рәсімдеу."
+     ]
+    ],
+    [
+     "Жетекшінің ескертулері бойынша дипломды қалай сауатты түрде түзетуге болады",
+     [
+      "Ғылыми жетекшінің ескертулері бойынша дипломды дұрыс түзету үшін әрбір пікірдің академиялық контекстін түсіну маңызды. «Бөлім ашылмаған» деген ескерту параграфта нақты фактілер, статистика немесе салыстырмалы талдау жоқ екенін білдіреді, яғни беттердің көлемі жетіспейді деген сөз емес.",
+      "Егер оқытушы әлсіз теориялық базаны көрсетсе, соңғы үш-бес жылдағы дереккөздерді, соның ішінде бейінді ғылыми мақалалар мен монографияларды қосыңыз. Егер сын есептеу бөліміне қатысты болса, бастапқы формулар мен әдістемені қайта тексеріңіз: жетекші көбінесе кіріс деректері мен қорытынды тұжырымдар арасындағы сәйкессіздікті байқайды.",
+      "Даулы жағдайларда жанжалға түсудің қажеті жоқ. Егер ескерту түсініксіз болып көрінсе, нақты сұрақ қойып, тарауды толығымен қайта жазбас бұрын өзгерістер жоспарын келісіп алыңыз."
+     ],
+     [
+      "Мысал: «қорытындыда авторлық ұстаным жоқ» деген ескерту. Шешімі: әр параграфтың соңына алынған нәтижелерді өздігінен талдайтын 2-3 сөйлем қосыңыз.",
+      "Мысал: «ескірген деректер» деген ескерту. Шешімі: бес жыл бұрынғы статистикалық есептерді бейінді ведомстволардың өзекті көрсеткіштерімен ауыстырыңыз.",
+      "Мысал: «ұғымдық аппарат бұзылған» деген ескерту. Шешімі: негізгі терминдерді кіріспеге шығарып, оларды таңдалған ғылыми мектеп шеңберінде қатаң қолданыңыз."
+     ]
+    ],
+    [
+     "Инженерлік бөлімдер мен графикалық бөліктің ерекшеліктері",
+     [
+      "Техникалық мамандықтар үшін дипломды пысықтау көбінесе есептеу-түсіндірме жазбаға, сызбаларға, спецификацияларға немесе бағдарламалық кодқа тіреледі. Өлшем тізбектеріндегі, рұқсаттардағы қателер немесе ЕСКД стандарттарын сақтамау жобаның нормобақылаудан өтпей қалуына әкеледі.",
+      "Инженерлік бағыттағы студенттер графикалық бөлікті шұғыл түрде жабуға тырысып, кейде өз ЖОО стандартын ескерместен, ізйеу жүйелеріне сұраныстар енгізеді. Кез келген техникалық графика түсіндірме жазбадағы есептеулерге қатаң сүйенуі тиіс екенін есте ұстаған жөн. Сіздің формулаларыңызға байланыстырылмай алынған бөгде схема комиссияның қосымша сұрақтарын тудырады.",
+      "Схемалар мен сызбаларды түзету кезінде кафедралық әдістемелік құралдың талаптарына рамкалар форматтарының, негізгі жазбалардың, масштабтар мен шартты белгілердің сәйкестігін тексеріңіз."
+     ],
+     []
+    ],
+    [
+     "Түзетулерді енгізу кезіндегі жиі кездесетін қателіктер",
+     [
+      "Студенттер жиі жазу кезеңінде емес, дәл осы жобаны пысықтау кезінде қателіктер жібереді. Асығыстық пен шаршау құжатта рецензенттің көзіне бірден түсетін механикалық ақауларға әкеледі."
+     ],
+     [
+      "Іріктеп түзету: студент деректерді қайта есептеудің күрделі талаптарын елемей, мәтін бойынша қарапайым ескертулерді ғана жояды.",
+      "Нөмірлеудің бұзылуы: жаңа суреттер немесе параграфтар қосылғаннан кейін автоматты нөмірлеу мен мәтін бойынша сілтемелер адасады.",
+      "Антиплагиат талаптарын елемеу: механикалық рерайт кезінде терминдердің ғылыми мағынасы бұрмаланады, мәтін мағынасыз болып қалады.",
+      "Келісу мерзімдерін бұзу: түзетілген нұсқаны алдын ала қорғауға бір күн қалғанда жіберу, бұл кезде жетекшінің оны тексеруге физикалық мүмкіндігі болмайды."
+     ]
+    ],
+    [
+     "Кәсіби көмек қашан орынды және орындаушыны қалай таңдау керек",
+     [
+      "Кейде ескертулер көлемі студенттің ресурстарынан асып түседі — мысалы, оқуды жұмыспен ұштастырғанда, форс-мажорлық жағдайларда немесе студент меңгермеген тар мамандандырылған бағдарламалық жасақтамада жұмыс істеу қажет болғанда. Мұндай жағдайларда студенттер сыртқы консультациялық көмекті қарастырады.",
+      "Үшінші тарап мамандарын тарту локалды міндеттерді шешу үшін орынды: ГОСТ бойынша техникалық түзету, кестелер мен схемаларды күрделі беттеу, деректерді терең статистикалық талдау немесе стилистиканы түзету. Мұндай көмектің басты мақсаты — жоба үшін жауапкершілікті басқаға жүктеу емес, дұрыс рәсімдеудің түсінікті үлгісін немесе күрделі әдістеменің түсіндірмесін алу.",
+      "Бейінді көмекшіні таңдаған кезде мынадай сын өлшемдерді басшылыққа алыңыз: орындаушының сіздің әдістемелік нұсқауларыңыз бойынша қатаң жұмыс істеуге дайындығы, сіздің мамандығыңызбен жұмыс тәжірибесі, түзетулерді келісудің ашық тәртібі және антиплагиатты айналып өтудің жасырын жүйелерін қолданудан бас тарту."
+     ],
+     []
+    ],
+    [
+     "Дипломды қайта жіберер алдындағы чек-лист",
+     [
+      "Түзетілген нұсқаны ЖОО-ның жеке кабинетіне жүктемес бұрын немесе жетекшіге жібермес бұрын, тізім бойынша соңғы өздік тексеруді орындаңыз."
+     ],
+     [
+      "Пікірдегі немесе ғылыми жетекшінің пікіріндегі барлық ескертулер тармақтар бойынша жабылды.",
+      "Кіріспе мен қорытынды өзара келісілген: мақсаттар, міндеттер және тұжырымдар сөзбе-сөз сәйкес келеді.",
+      "Беттердің, кестелердің, формулалардың, иллюстрациялардың және қосымшалардың біртұтас нөмірленуі тексерілді.",
+      "Әдебиеттер тізімінің әрбір тармағының жұмыс мәтінінде дұрыс сілтемесі бар.",
+      "Соңғы файл ЖОО-ның антиплагиат жүйесінде түпнұсқалыққа тексерілді.",
+      "Түзетулер енгізілген беттер көрсетілген өзгерістер туралы қысқаша есеп дайындалды."
+     ]
+    ]
+   ]
+  }
  }
 ]
