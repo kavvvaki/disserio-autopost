@@ -40,12 +40,21 @@ NAMES = {
  "kk": {"product-3d-visualization": ("E-commerce үшін тауарлардың 3D-визуализациясы", "Тауарларыңыздың фотошынайы суреттері, 360° көріністер және AR модельдер."), "3d-print-prep": ("3D басып шығаруға дайындау", "Торды жөндеу, қабырға қалыңдығын тексеру."), "game-3d-models": ("Ойындарға арналған 3D-модельдер", "Ойын қозғалтқыштарына оңтайландырылған модельдер.")}}
 
 
+FMT = {"ru": ("Что получаете", ["STEP · IGES", "STL · 3MF для печати", "GLB · USDZ для сайта и AR", "Рендеры 2000 px", "Вид 360°"]),
+       "en": ("What you get", ["STEP · IGES", "STL · 3MF for print", "GLB · USDZ for web and AR", "2000 px renders", "360° view"]),
+       "kk": ("Не аласыз", ["STEP · IGES", "Басып шығаруға STL · 3MF", "Сайт пен AR үшін GLB · USDZ", "2000 px рендерлер", "360° көрініс"])}
+
+
 def hero(lang, s):
+    """Композиция «студия»: тёмная циклорама на всю ширину, объект в центре, текст поверх внизу слева,
+    переключатель режимов — вертикальной рейкой справа, под сценой — лента форматов. Отличается от engineering (светлый лист А3)."""
     v = V[lang]
     modes = "".join(f'<button type="button" data-mode="{k}" aria-pressed="{"true" if k == "wire" else "false"}">{E(v[k])}</button>' for k in ("wire", "draw", "render"))
-    return f"""<section class="td-hero"><div class="td-txt"><h1>{E(s['h1'])}</h1><p class="v-lead">{E(s['lead'])}</p><a class="v-cta" href="#brief">{E(svc.L[lang]['brief_h'])}</a></div>
-<figure class="td-stage" data-mode="wire"><div class="td-modes" role="group">{modes}</div><canvas id="td-c" width="640" height="480" aria-label="{E(v['part'])}"></canvas>
-<div class="td-draw" aria-hidden="true"></div><figcaption><span>{E(v['part'])}</span><span class="td-hint" data-hint="{E(v['hint'])}" data-tap="{E(v['tap'])}">{E(v['hint'])}</span></figcaption></figure></section>"""
+    fh, fl = FMT[lang]
+    return f"""<section class="td-hero td-studio"><figure class="td-stage" data-mode="wire"><div class="td-modes" role="group">{modes}</div><canvas id="td-c" width="640" height="480" aria-label="{E(v['part'])}"></canvas>
+<div class="td-draw" aria-hidden="true"></div><div class="td-txt"><h1>{E(s['h1'])}</h1><p class="v-lead">{E(s['lead'])}</p><a class="v-cta" href="#brief">{E(svc.L[lang]['brief_h'])}</a></div>
+<figcaption><span>{E(v['part'])}</span><span class="td-hint" data-hint="{E(v['hint'])}" data-tap="{E(v['tap'])}">{E(v['hint'])}</span></figcaption></figure>
+<div class="td-fmt"><b>{E(fh)}</b><ul>{"".join(f"<li>{E(x)}</li>" for x in fl)}</ul></div></section>"""
 
 
 CFG = dict(uid=UID, here=HERE, S=S, svc_names=NAMES, hero=hero, fonts=[("Tektur", "tektur"), ("Inter Tight", "inter-tight")],
