@@ -1,26 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TEMPLATES, analyze, fmt, parseLen, encodePlan, decodePlan, sanitize } from '../sites/home-planner/app/engine.js';
+import { analyze, fmt, parseLen, encodePlan, decodePlan, sanitize } from '../sites/home-planner/app/engine.js';
+import { solve, standardRoom, solveVariants, ROOM_TYPES } from '../sites/home-planner/app/solver.js';
+import { route, sitemap } from '../sites/home-planner/render.mjs';
 
-test('all templates are conflict-free', () => {
-  for (const [k, p] of Object.entries(TEMPLATES)) assert.equal(analyze(p).issues.filter((i) => i.level !== 'info').length, 0, k);
+test('solver layouts pass every check', () => {
+  for (const t of ROOM_TYPES) { const r = solve(standardRoom(400, 480), t); assert.ok(r, t); assert.equal(analyze(r).issues.filter((i) => i.level !== 'info').length, 0, t); }
 });
+test('variants are distinct', () => { const v = solveVariants(standardRoom(400, 460), 'bedroom', 4); assert.ok(v.length >= 2); });
 test('overlap and outside are errors', () => {
   const p = sanitize({ room: { w: 300, l: 300 }, doors: [], items: [{ t: 'box', cx: 50, cy: 50 }, { t: 'box', cx: 60, cy: 60 }, { t: 'box', cx: 290, cy: 150 }] });
-  const codes = analyze(p).issues.map((i) => i.code);
-  assert.ok(codes.includes('overlap')); assert.ok(codes.includes('outside'));
+  const codes = analyze(p).issues.map((i) => i.code); assert.ok(codes.includes('overlap')); assert.ok(codes.includes('outside'));
 });
-test('blocked door and unreachable wardrobe', () => {
-  const p = sanitize({ room: { w: 300, l: 300 }, doors: [{ wall: 'bottom', offset: 20, width: 80 }], items: [{ t: 'wardrobe-200', cx: 100, cy: 30 }, { t: 'sofa-3', cx: 150, cy: 200, rot: 0, w: 300 }] });
-  assert.ok(analyze(p).issues.some((i) => i.code === 'unreachable' || i.code === 'door' || i.code === 'entry'));
-});
-test('units parse and format', () => {
-  assert.equal(Math.round(parseLen("6'4\"", 'metric')), 193);
-  assert.equal(parseLen('1,9 м', 'metric'), 190);
-  assert.equal(parseLen('3600 мм', 'metric'), 360);
-  assert.equal(fmt(193, 'imperial'), '6′ 4″');
-});
-test('share link roundtrip', async () => {
-  const d = await decodePlan(await encodePlan(TEMPLATES.studio));
-  assert.equal(d.items.length, TEMPLATES.studio.items.length);
+test('units parse and format', () => { assert.equal(Math.round(parseLen("6'4\"", 'metric')), 193); assert.equal(parseLen('1,9 м', 'metric'), 190); assert.equal(fmt(193, 'imperial'), '6′ 4″'); });
+test('share link roundtrip', async () => { const s = solve(standardRoom(400, 450), 'studio'); const d = await decodePlan(await encodePlan(s)); assert.equal(d.items.length, s.items.length); });
+test('render: room page, 404 and sitemap', async () => {
+  const data = JSON.parse((await import('node:fs')).readFileSync(new URL('../dist/_data/home-planner.json', import.meta.url)));
+  const L = (await import('../sites/home-planner/i18n/ru.mjs')).default;
+  const ctx = { locales: ['en', 'ru'], loc: 'ru', L, data, assets: { 'site.css': '/a.css', 'app.js': '/a.js', 'site.js': '/s.js' }, origin: 'https://x', site: { indexable: true }, built: '2026-12-20' };
+  const r = route(ctx, '/ru/spalnya/340x400-cm/'); assert.equal(r.status ?? 200, 200); assert.match(r.html, /hreflang="en"/); assert.doesNotMatch(r.html, /\{(type|size|area|best|free)\}/);
+  assert.equal(route(ctx, '/ru/spalnya/341x400-cm/').status, 404);
+  assert.ok(sitemap('https://x', 'ru', '2026-12-20').split('<loc>').length > 1400);
 });

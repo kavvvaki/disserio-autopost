@@ -1,6 +1,6 @@
-# Home Planner — Market Brief + PRD (v1, 20.12.2026)
+# Roomtrace (Home Planner) — Market Brief + PRD (v2, 20.12.2026)
 
-Проект №1 портфеля 40 (Master Plan §4.1, §15.2). Рабочее имя «Home Planner»; финальное имя — решение владельца (меняется в `site.config.mjs`).
+Проект №1 портфеля 40 (Master Plan §4.1, §15.2). Бренд: **Roomtrace** (planner.disserio.com). Тёмная тема по умолчанию, 14 языков (EN, ES, DE, FR, PT, IT, NL, PL, TR, RU, UK, KK, VI, ID), язык по стране посетителя. 20 514 индексируемых страниц: 8 типов комнат × размеры, у каждой — проверенная авторасстановка.
 
 ## Рынок
 - Рынки старта: EN (глобально), RU/СНГ. Далее ES, DE, FR, PT, KK.

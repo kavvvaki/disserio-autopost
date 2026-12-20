@@ -20,8 +20,8 @@ jobs:
       - name: OG images + e2e against local worker
         run: |
           npx wrangler d1 execute disserio-portfolio --local --file db/schema.sql
-          (npx wrangler dev --local --port 8787 &) ; sleep 10
-          node tools/og.mjs && OUT=/tmp/qa node tests/e2e.mjs
+          (npx wrangler dev --local --port 8787 &) ; sleep 15
+          node tests/e2e.mjs && node tools/og.mjs
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
