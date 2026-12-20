@@ -6,6 +6,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { slugify, entitySlug, shardOf, SHARDS, IUCN } from '../slug.mjs';
 import { GROUPS, BREEDS } from './fetch.mjs';
+import PROFILES from '../profiles/index.mjs';
+import { rangeCells } from '../profiles/geo.mjs';
 
 const RAW = new URL('./raw/', import.meta.url);
 // raw/ is a gitignored cache; the committed snapshot raw.tar.xz restores it (CI).
@@ -18,7 +20,7 @@ const MASS = { Q11570: 1, Q41803: 0.001, Q191118: 1000, Q100995: 0.4536, Q324112
 const LEN = { Q11573: 100, Q174728: 1, Q174789: 0.1, Q218593: 2.54, Q3710: 30.48, Q828224: 100000 };
 const LIFE = { Q577: 1, Q1092296: 1, Q5151: 1 / 12, Q573: 1 / 365, Q23387: 1 / 52 };
 const conv = (v, map, lo, hi) => { if (!v) return undefined; const f = map[v[1]]; if (!f) return undefined; const x = v[0] * f; return x > lo && x < hi ? +x.toPrecision(3) : undefined; };
-const RANKS = { Q34740: 'genus', Q35409: 'family', Q36602: 'order' };
+const RANKS = { Q34740: 'genus', Q164280: 'subfamily', Q35409: 'family', Q36602: 'order' };
 
 export async function buildAnimalData({ out, locales, log = console.log }) {
   const ids = read('ids.json'); const props = read('props.json'); const labels = read('labels.json'); const taxa = read('taxa.json'); const tl = read('taxa-labels.json'); const refl = read('ref-labels.json'); const credits = read('credits.json'); const quant = read('quant.json');
@@ -38,7 +40,7 @@ export async function buildAnimalData({ out, locales, log = console.log }) {
     if (!r.l.en && !r.tn) continue;
     if (p.img) { const f = p.img.replace(/ /g, '_'); r.img = f; r.ih = createHash('md5').update(f).digest('hex').slice(0, 2); const c = credits[p.img] || credits[f]; if (c && (c[0] || c[1])) r.cr = c; }
     if (p.map) { r.map = p.map.replace(/ /g, '_'); r.mh = createHash('md5').update(r.map).digest('hex').slice(0, 2); }
-    const Q = quant[q]; const mx = (arr, one, map, lo, hi) => { const vs = (arr || (one ? [one] : [])).map((v) => conv(v, map, lo, hi)).filter(Boolean); return vs.length ? Math.max(...vs) : undefined; };
+    const Q = quant[q]; const mx = (arr, one, map, lo, hi) => { const vs = (Q ? arr || [] : one ? [one] : []).map((v) => conv(v, map, lo, hi)).filter(Boolean); return vs.length ? Math.max(...vs) : undefined; };
     const m = mx(Q?.m, p.mass, MASS, 1e-6, 2e5), le = mx(Q?.len, p.len, LEN, 0.05, 4e3), h = mx(Q?.hgt, p.hgt, LEN, 0.5, 700), lf = mx(Q?.life, p.life, LIFE, 0.01, 400);
     if (m) r.m = m; if (le) r.len = le; if (h) r.h = h; if (lf) r.life = lf;
     if (p.origin && refl[p.origin]) r.o = refl[p.origin].l;
@@ -105,6 +107,21 @@ export async function buildAnimalData({ out, locales, log = console.log }) {
   for (const loc of locales) {
     const all = urls[loc].map(([g, s]) => `/${loc}/${g}/${s}/`);
     for (let i = 0, n = 0; i < all.length; i += 40000, n++) { const f = `${loc}-${n}.xml`; writeFileSync(join(smDir, f), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.slice(i, i + 40000).map((u) => `<url><loc>https://${out.split('/').pop()}${u}</loc></url>`).join('\n')}\n</urlset>`); smList.push(f); }
+  }
+  // rich profiles: family graph + range cells
+  const pDir = dir('p'); index.profiles = [];
+  for (const [pid, P] of Object.entries(PROFILES)) {
+    const r = recs[pid]; if (!r) continue;
+    const fam = r.tax?.family; const members = Object.values(recs).filter((x) => x.tax?.family?.[0] === fam?.[0]);
+    const nm = (x) => x.l; const subs = {};
+    for (const x of members) { const sf = x.tax.subfamily || ['_', '', {}]; const gn = x.tax.genus || ['_', '', {}];
+      const S = (subs[sf[0]] = subs[sf[0]] || { id: sf[0], tn: sf[1], l: sf[2], genera: {} });
+      const G = (S.genera[gn[0]] = S.genera[gn[0]] || { id: gn[0], tn: gn[1], l: gn[2], species: [] });
+      G.species.push({ id: x.id, g: x.g, tn: x.tn, s: x.s, l: nm(x), img: x.img, ih: x.ih, m: x.m, sl: x.sl }); }
+    const graph = { id: fam?.[0], tn: fam?.[1], l: fam?.[2] || {}, subs: Object.values(subs).map((S) => ({ ...S, genera: Object.values(S.genera).map((G) => ({ ...G, species: G.species.sort((a, b) => b.sl - a.sl).map(({ sl, ...rest }) => rest) })).sort((a, b) => b.species.length - a.species.length) })) };
+    const geo = P.range ? rangeCells(fileURLToPath(new URL(`../profiles/${P.slug || 'lion'}.gbif.json`, import.meta.url)), P.range) : null;
+    writeFileSync(join(pDir, `${pid}.json`), JSON.stringify({ graph, geo }));
+    index.profiles.push(+pid);
   }
   index.sitemaps = smList;
   index.pages = Object.fromEntries(locales.map((l) => [l, urls[l].length]));

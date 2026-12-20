@@ -1,5 +1,7 @@
 // Faunary server-side renderer (Worker; importable in Node for tests). Async: entity data comes from static shards.
 import { entitySlug, idFromSlug, shardOf, RANK } from './slug.mjs';
+import { profilePage } from './profile-render.mjs';
+import PROFILES from './profiles/index.mjs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
 const OG = { en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', nl: 'nl_NL', pl: 'pl_PL', tr: 'tr_TR', ru: 'ru_RU', uk: 'uk_UA', kk: 'kk_KZ', vi: 'vi_VN', id: 'id_ID' };
@@ -8,21 +10,21 @@ export const SPECIES = ['mammals', 'birds', 'reptiles', 'amphibians', 'fish', 's
 export const BREEDS = ['dog', 'cat', 'horse', 'cattle', 'sheep', 'goat', 'pig', 'rabbit', 'chicken', 'pigeon', 'duck', 'goose', 'turkey', 'donkey', 'buffalo', 'canary', 'cavy'];
 const GROUPS = [...SPECIES, ...BREEDS];
 export const ACC = { mammals: '#e8a95b', birds: '#7cc6f5', reptiles: '#9bd06f', amphibians: '#3fdc9a', fish: '#4cc9f0', sharks: '#6c9fe0', arachnids: '#c58bff', molluscs: '#f59c8f', butterflies: '#ff8fb4', beetles: '#d9a86c', hymenoptera: '#ffcf5a', dragonflies: '#57d3e6', crustaceans: '#ff7f5c' };
-const accOf = (g) => ACC[g] || '#e9c46a';
+export const accOf = (g) => ACC[g] || '#e9c46a';
 const PAGE_SLUGS = ['about', 'methodology', 'privacy', 'terms', 'contact'];
 const PER = 48, CHUNK = 480;
 
-const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
-const strip = (s) => String(s).replace(/<[^>]+>/g, '');
-const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
-const cap = (s, loc) => (s ? s.charAt(0).toLocaleUpperCase(loc) + s.slice(1) : s);
+export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
+export const strip = (s) => String(s).replace(/<[^>]+>/g, '');
+export const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+export const cap = (s, loc) => (s ? s.charAt(0).toLocaleUpperCase(loc) + s.slice(1) : s);
 export const nameOf = (r, loc) => cap(r.l?.[loc] || r.l?.en || r.tn || '', loc);
-const low = (L, loc, s) => (L.meta.noLower ? s : String(s).toLocaleLowerCase(loc));
+export const low = (L, loc, s) => (L.meta.noLower ? s : String(s).toLocaleLowerCase(loc));
 const hasName = (r, loc) => !!(r.l?.[loc] || (loc === 'en' && r.tn));
 
 // ---------- numbers & units ----------
-const nf = (loc, v, d = 1) => { try { return new Intl.NumberFormat(loc, { maximumFractionDigits: d }).format(v); } catch { return String(Math.round(v * 10 ** d) / 10 ** d); } };
+export const nf = (loc, v, d = 1) => { try { return new Intl.NumberFormat(loc, { maximumFractionDigits: d }).format(v); } catch { return String(Math.round(v * 10 ** d) / 10 ** d); } };
 const sig = (v) => (v >= 100 ? 0 : v >= 10 ? 1 : v >= 1 ? 1 : 2);
 export function fmtMass(loc, L, kg) {
   if (!kg) return null; const f = L.f;
@@ -67,12 +69,12 @@ export const urls = {
   entity: (loc, g, name, id) => `/${loc}/${g}/${entitySlug(name, id)}/`,
   page: (loc, p) => `/${loc}/${p}/`,
 };
-const eUrl = (loc, r) => urls.entity(loc, r.g, nameOf(r, loc), r.id);
+export const eUrl = (loc, r) => urls.entity(loc, r.g, nameOf(r, loc), r.id);
 
 // ---------- shell ----------
 const LOGO = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d58b"/><stop offset=".5" stop-color="#e8a95b"/><stop offset="1" stop-color="#b06ab3"/></linearGradient></defs><rect x="7" y="3" width="17" height="24" rx="3" transform="rotate(-12 16 16)" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".55"/><rect x="8" y="4" width="17" height="24" rx="3" fill="#0f1714" stroke="url(#lg)" stroke-width="1.8"/><path d="M16.5 10.5c2.6 0 4.5 2.2 4.5 4.8 0 3.9-4.5 7.2-4.5 7.2s-4.5-3.3-4.5-7.2c0-2.6 1.9-4.8 4.5-4.8z" fill="url(#lg)"/><circle cx="16.5" cy="15.2" r="1.6" fill="#0f1714"/></svg>';
 
-function shell(ctx, { title, description, path, alts, body, ld = [], robots, ogImage, bodyClass = '', preloadImg }) {
+export function shell(ctx, { title, description, path, alts, body, ld = [], robots, ogImage, bodyClass = '', preloadImg, extraHead = '', extraScripts = '' }) {
   const { loc, L, origin, assets, site } = ctx;
   const S = L.site;
   const canon = `${origin}${path}`;
@@ -94,7 +96,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, ogI
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant-${sub}-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-${preloadImg ? `<link rel="preload" as="image" href="${preloadImg}" fetchpriority="high">` : ''}
+${preloadImg ? `<link rel="preload" as="image" href="${preloadImg}" fetchpriority="high">` : ''}${extraHead}
 <script>try{var t=localStorage.getItem('fy.theme');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
@@ -122,7 +124,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 <dialog class="search" id="search"><form method="dialog" class="search-box"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" autocomplete="off" spellcheck="false" placeholder="${esc(S.search)}" aria-label="${esc(S.search)}"><button value="close" aria-label="Esc">Esc</button></form><ul class="search-res" role="listbox"></ul></dialog>
 <script type="application/json" id="fy-config">${json(cfg)}</script>
 <script src="${assets['site.js']}" defer></script>
-<script type="module" src="${assets['app.js']}"></script>
+<script type="module" src="${assets['app.js']}"></script>${extraScripts}
 </body></html>`;
 }
 
@@ -160,7 +162,7 @@ function rowCard(ctx, row, g, eager) {
   const r = fromRow(row, g); r.l = { [ctx.loc]: row[1] }; r.b = BREEDS.includes(g) ? 1 : 0;
   return card(ctx, r, { eager });
 }
-const deck = (cards, cls = '') => `<div class="deck ${cls}">${cards.join('')}</div>`;
+export const deck = (cards, cls = '') => `<div class="deck ${cls}">${cards.join('')}</div>`;
 function pager(ctx, n, pages, mk) {
   if (pages <= 1) return '';
   const S = ctx.L.site; const out = [];
@@ -169,10 +171,10 @@ function pager(ctx, n, pages, mk) {
   for (const x of [...show].sort((a, b) => a - b)) { if (x - last > 1) out.push('<span class="gap">…</span>'); out.push(x === n ? `<span aria-current="page">${x}</span>` : `<a href="${mk(x)}">${x}</a>`); last = x; }
   return `<nav class="pager" aria-label="pages">${n > 1 ? `<a rel="prev" href="${mk(n - 1)}">← ${esc(S.prev)}</a>` : ''}${out.join('')}${n < pages ? `<a rel="next" href="${mk(n + 1)}">${esc(S.next)} →</a>` : ''}</nav>`;
 }
-const crumbs = (ctx, items) => `<nav class="crumbs" aria-label="breadcrumb">${items.map(([n, h], i) => (h && i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span>${esc(n)}</span>`)).join('<i>/</i>')}</nav>`;
-const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
-const faqLd = (qa) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
-const faqHtml = (S, qa) => `<section class="faq"><h2>${esc(S.faq)}</h2>${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>`;
+export const crumbs = (ctx, items) => `<nav class="crumbs" aria-label="breadcrumb">${items.map(([n, h], i) => (h && i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span>${esc(n)}</span>`)).join('<i>/</i>')}</nav>`;
+export const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
+export const faqLd = (qa) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+export const faqHtml = (S, qa) => `<section class="faq"><h2>${esc(S.faq)}</h2>${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>`;
 const altsAll = (ctx, fn) => ctx.locales.map((l) => [l, fn(l)]);
 const count = (ctx, g) => ctx.data.counts?.[g]?.[ctx.loc] || 0;
 
@@ -262,7 +264,7 @@ async function listing(ctx, g, page) {
 }
 
 // size next to a person (170 cm)
-function sizeSvg(ctx, r, cls = '') {
+export function sizeSvg(ctx, r, cls = '') {
   if (!r) return '';
   const { loc, L } = ctx; const f = L.f;
   const len = r.len || 0, hgt = r.h || (r.len ? r.len * 0.55 : 0);
@@ -307,7 +309,7 @@ async function cmpFragment(ctx, ids) {
   return `<h2 class="cmp-verdict">${esc(fill(C.h1, { a: na, b: nb }))}</h2>${verdict ? `<p class="cmp-verdict sub">${esc(verdict)}</p>` : ''}<div class="cmp-cards">${card(ctx, a)}${card(ctx, b)}</div>${sizeMulti(ctx, [a, b])}`;
 }
 
-function iucnScale(L, s) {
+export function iucnScale(L, s) {
   return `<ol class="iucn">${RANK.concat([]).map((k) => `<li class="r-${k}${k === s ? ' on' : ''}" title="${esc(L.status[k][0])}"><span>${k}</span></li>`).join('')}</ol>`;
 }
 
@@ -319,6 +321,7 @@ async function entity(ctx, g, slug) {
   if (!r || r.g !== g) return r ? { redirect: eUrl(loc, r) } : null;
   const canonical = eUrl(loc, r);
   if (canonical !== `/${loc}/${g}/${slug}/`) return { redirect: canonical };
+  if (PROFILES[id] && ctx.data.profiles?.includes(id)) { const pd = await ctx.load(`/p/${id}.json`); if (pd) return profilePage(ctx, r, PROFILES[id], pd, canonical); }
   const name = nameOf(r, loc); const breed = !!r.b;
   const kind = low(L, loc, L.groups[g][0]);
   const s = r.s || (breed ? null : 'NE');

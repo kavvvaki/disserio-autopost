@@ -120,13 +120,14 @@ async function stageRefs() {
 
 // All quantity values (mass/length/height/lifespan) with units: Wikidata often lists newborn or per-sex values first.
 async function stageQuant() {
-  const ids = load('ids.json', {}); const qv = load('quant.json', {});
+  const ids = load('ids.json', {}); const qv = process.env.FRESH ? {} : load('quant.json', {});
   const all = [...new Set(Object.values(ids).flat().map(([q]) => q))].filter((q) => !qv[q]);
   const batches = []; for (let i = 0; i < all.length; i += 200) batches.push(all.slice(i, i + 200));
   let done = 0;
   await pool(batches, 3, async (b) => {
     const rows = await sparql(`SELECT ?s ?p ?v ?u WHERE { VALUES ?s { ${b.map((q) => `wd:${q}`).join(' ')} } VALUES (?p ?ps ?psv) { ("m" p:P2067 psv:P2067) ("len" p:P2043 psv:P2043) ("hgt" p:P2048 psv:P2048) ("life" p:P2250 psv:P2250) }
-      ?s ?ps ?st . ?st ?psv [ wikibase:quantityAmount ?v; wikibase:quantityUnit ?u ] . MINUS { ?st wikibase:rank wikibase:DeprecatedRank } }`);
+      ?s ?ps ?st . ?st ?psv [ wikibase:quantityAmount ?v; wikibase:quantityUnit ?u ] . MINUS { ?st wikibase:rank wikibase:DeprecatedRank }
+      MINUS { ?st pq:P3831 ?role . VALUES ?role { wd:Q4128476 wd:Q1096542 wd:Q12916 wd:Q17087811 wd:Q193840 wd:Q187920 } } }`);
     for (const q of b) qv[q] = qv[q] || {};
     for (const r of rows) { const o = qv[qid(r.s.value)]; (o[r.p.value] = o[r.p.value] || []).push([+r.v.value, qid(r.u.value)]); }
     done += b.length; if (done % 4000 < 200) { save('quant.json', qv); console.log('quant', done, '/', all.length); }

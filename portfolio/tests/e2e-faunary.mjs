@@ -15,7 +15,7 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   }
   await page.goto(`${BASE}/en/mammals/`, { waitUntil: 'networkidle' });
   ok((await page.locator('.deck.grid .card').count()) === 48, `${name}: mammals grid 48`);
-  const href = await page.locator('.deck.grid .card').first().getAttribute('href');
+  const href = await page.locator('.deck.grid .card:not([href*="-140/"])').first().getAttribute('href');
   await page.goto(BASE + href, { waitUntil: 'networkidle' });
   ok((await page.locator('h1').textContent()).length > 1 && (await page.locator('.facts div').count()) >= 3, `${name}: entity page`);
   await page.locator('[data-flip]').click(); ok(await page.locator('.entity-card .card.flipped').count() === 1, `${name}: card flips`);
@@ -32,6 +32,21 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   // 404, redirect, sitemap
   ok((await page.goto(`${BASE}/en/no-such/`)).status() === 404, `${name}: 404`);
   await page.goto(`${BASE}/ru/mammals/x-140/`); ok(/\/ru\/mammals\/lev-140\/$/.test(page.url()), `${name}: slug 301 → canonical`);
+  // lion profile
+  await page.goto(`${BASE}/en/mammals/lion-140/`, { waitUntil: 'networkidle' });
+  ok(await page.locator('.pf-hero h1').textContent() === 'Lion', `${name}: lion profile hero`);
+  ok(await page.evaluate(() => [...document.querySelectorAll('.pf-hero img')].every((i) => i.complete && i.naturalWidth > 0)), `${name}: hero layers loaded`);
+  await page.locator('#ctab-speed').click(); ok(!(await page.locator('#cpan-speed').isHidden()), `${name}: characteristics tab switch`);
+  await page.locator('#tab-diet').click(); ok(!(await page.locator('#pan-diet').isHidden()), `${name}: chapter tab switch`);
+  await page.locator('#range').scrollIntoViewIfNeeded(); await page.waitForSelector('.map svg .land', { timeout: 10000 }).catch(() => {});
+  ok((await page.locator('.map svg .land.present').count()) >= 25, `${name}: map renders present range`);
+  ok((await page.locator('.map svg .hex').count()) > 50, `${name}: map renders GBIF grid`);
+  await page.locator('[data-layer="former"]').uncheck(); ok(await page.locator('.map.hide-former').count() === 1, `${name}: map layer toggle`);
+  await page.locator('#family').scrollIntoViewIfNeeded();
+  ok((await page.locator('.ft-svg .node').count()) > 20, `${name}: family graph`);
+  await page.locator('.ft-svg .node.genus').first().click(); await page.waitForTimeout(300); ok((await page.locator('.ft-side h4').count()) === 1, `${name}: graph focus shows context`);
+  await page.locator('[data-lb="1"]').click(); ok(await page.locator('dialog.lb[open]').count() === 1, `${name}: lightbox opens`);
+  await page.keyboard.press('ArrowRight'); await page.keyboard.press('Escape'); ok(await page.locator('dialog.lb[open]').count() === 0, `${name}: lightbox closes`);
   ok(errors.length === 0, `${name}: no JS errors ${errors.slice(0, 2).join(' | ')}`);
   await ctx.close();
 }
