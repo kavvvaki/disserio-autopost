@@ -1771,6 +1771,34 @@
    "palette": "lime",
    "service": "dorabotka",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-20T15:42+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "ГОСТ портит нервы? Поможем",
+   "palette": "magenta",
+   "service": "oformlenie-gost",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-20T15:47+00:00",
+   "task": "ig_story",
+   "lang": "kk",
+   "ai": "gemini/gemini-flash-latest",
+   "engine": "v8",
+   "kind": "single",
+   "title": "СӨЖ бен эссені уақытында тапсырыңыз",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "referat-esse",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1947,7 +1975,9 @@
   "курсовая горит прямо сейчас",
   "сдайте проект с объёмной графикой",
   "сдайте работу без правок",
-  "исправим замечания в миг"
+  "исправим замечания в миг",
+  "гост портит нервы поможем",
+  "сөж бен эссені уақытында тапсырыңыз"
  ],
  "cf_budget": {
   "day": "2026-12-20",
@@ -2857,6 +2887,28 @@
    "palette": "lime",
    "idea": "Метафора неонового голографического моста, который соединяет хаотичный черновик с идеальной готовой работой по всем заме",
    "headline": "Исправим замечания в миг"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-20",
+   "lang": "ru",
+   "service": "oformlenie-gost",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "magenta",
+   "idea": "motion",
+   "headline": "ГОСТ портит нервы? Поможем"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-20",
+   "lang": "kk",
+   "service": "referat-esse",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Метафора безупречной скульптурной оригами-ленты, плавно связывающей разрозненные страницы студенческих заданий в цельный",
+   "headline": "СӨЖ бен эссені уақытында тапсырыңыз"
   }
  ],
  "music": [
@@ -2866,6 +2918,7 @@
   "78b9cfd0-5ca5-4bad-b9cf-c88dc851ddbc",
   "031b2262-fb12-4742-b412-6d1c0cc63d0c",
   "5047b986-9f80-4859-a780-b16e7c16a5a6",
-  "028518d8-106c-46c5-acd6-a4bde5dc6bb7"
+  "028518d8-106c-46c5-acd6-a4bde5dc6bb7",
+  "82f65b1b-8ef0-481a-b176-0d0dea4f0b81"
  ]
 }
