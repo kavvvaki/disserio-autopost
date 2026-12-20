@@ -12,6 +12,19 @@ const SEC = {
   'strict-transport-security': 'max-age=31536000; includeSubDomains',
   'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://*.adtrafficquality.google; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.googlesyndication.com https://*.adtrafficquality.google; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
 };
+// Static JSON data (entity shards, lists) read through ASSETS, kept warm in isolate memory.
+const MEM = new Map();
+function loader(env, origin, host) {
+  return async (path) => {
+    const k = `${host}${path}`;
+    if (MEM.has(k)) return MEM.get(k);
+    const r = await env.ASSETS.fetch(new URL(`/${host}${path}`, origin));
+    const v = r.ok ? await r.json() : null;
+    if (MEM.size > 400) MEM.delete(MEM.keys().next().value);
+    MEM.set(k, v);
+    return v;
+  };
+}
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
 export function pickLocale(req, locales, def) {
@@ -77,7 +90,7 @@ export default {
     const u = new URL(req.url);
     let host = u.hostname.toLowerCase();
     if (!REG[host]) {
-      if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.workers.dev')) host = env.DEV_HOST || Object.keys(REG)[0];
+      if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.workers.dev')) host = env.DEV_HOST || Object.keys(REG).find((h) => REG[h].id === 'home-planner') || Object.keys(REG)[0];
       else return new Response('Not found', { status: 404 });
     }
     const S = REG[host];
@@ -92,11 +105,11 @@ export default {
       const loc = pickLocale(req, locales, S.site.defaultLocale);
       return new Response(null, { status: 302, headers: { location: `/${loc}/`, vary: 'accept-language, cookie', 'cache-control': 'private, no-store' } });
     }
-    if (/^\/(assets\/|og\/|favicon\.svg$|robots\.txt$|ads\.txt$|site\.webmanifest$)/.test(p)) return (await staticAsset(env, req, host, p)) || new Response('Not found', { status: 404 });
+    if (/^\/(assets\/|og\/|s\/[a-z]{2}\/[a-z0-9_]\.json$|sitemaps\/[a-z]{2}-\d+\.xml$|favicon\.svg$|robots\.txt$|ads\.txt$|site\.webmanifest$)/.test(p)) return (await staticAsset(env, req, host, p)) || new Response('Not found', { status: 404 });
     const origin = `https://${host}`;
-    if (p === '/sitemap.xml') return new Response(S.render.sitemapIndex(origin, locales), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+    if (p === '/sitemap.xml') return new Response(S.render.sitemapIndex(origin, locales, S.data), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
     const sm = /^\/sitemaps\/([a-z]{2})\.xml$/.exec(p);
-    if (sm && locales.includes(sm[1])) return new Response(S.render.sitemap(origin, sm[1], BUILT), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+    if (sm && locales.includes(sm[1])) return new Response(S.render.sitemap(origin, sm[1], BUILT, S.data), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 
     const seg = p.split('/')[1];
     if (!locales.includes(seg)) {
@@ -109,9 +122,10 @@ export default {
     const cacheKey = new Request(`${origin}${p}?v=${VERSION}`);
     let res = await cache.match(cacheKey);
     if (!res) {
-      const rctx = { locales, loc: seg, L: S.locales[seg], data: S.data, assets: S.assets, origin, site: S.site, built: BUILT };
-      const { html, status = 200 } = S.render.route(rctx, p);
-      res = htmlResponse(html, status, S.site.indexable ? {} : { 'x-robots-tag': 'noindex' });
+      const rctx = { locales, loc: seg, L: S.locales[seg], data: S.data, assets: S.assets, origin, site: S.site, built: BUILT, load: loader(env, u.origin, host), Ls: S.locales };
+      const { html, status = 200, redirect, noindex } = await S.render.route(rctx, p);
+      if (redirect) return Response.redirect(`${u.origin}${redirect}`, 301);
+      res = htmlResponse(html, status, S.site.indexable && !noindex ? {} : { 'x-robots-tag': 'noindex' });
       if (status === 200) ctx.waitUntil(cache.put(cacheKey, res.clone()));
     }
     res = new Response(res.body, res);

@@ -8,7 +8,9 @@ const b = await chromium.launch(); const p = await b.newPage({ viewport: { width
 await mkdir(`dist/${host}/og`, { recursive: true });
 for (const loc of locs) {
   await p.goto(`${BASE}/${loc}/`, { waitUntil: 'networkidle' });
-  await p.addStyleTag({ content: '.top .nav,.top .tools,.fit-card,.stats,.cta-row{display:none!important}.hero{min-height:630px;padding-top:70px}.hero h1{font-size:64px}.hero-art{width:640px;top:40px;right:-30px}' });
+  const css = host.startsWith('faunary') ? '.top .nav,.top .tools,.hero-search,.cta,.counter,.kicker{display:none!important}.hero{min-height:630px;padding-top:40px}.hero-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:72px}.hero .lead{font-size:20px}.fan{height:520px}.fan .card{--w:230px;margin:-161px 0 0 -115px}'
+    : '.top .nav,.top .tools,.fit-card,.stats,.cta-row{display:none!important}.hero{min-height:630px;padding-top:70px}.hero h1{font-size:64px}.hero-art{width:640px;top:40px;right:-30px}';
+  await p.addStyleTag({ content: css });
   await p.waitForTimeout(300);
   await p.screenshot({ path: `dist/${host}/og/${loc}.png` });
 }
