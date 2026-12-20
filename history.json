@@ -1698,6 +1698,51 @@
    "palette": "magenta",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-20T10:45+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Сдайте проект без лишних нервов",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "red",
+   "service": "prezentatsiya",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-20T10:47+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "format": "pain_offer",
+   "hook": "bold",
+   "service": "kursovaya",
+   "style": "poster:bottom",
+   "title": "Курсовая *горит* прямо сейчас?",
+   "kind": "carousel",
+   "poster": {
+    "pal": "navy",
+    "pair": "oswald",
+    "layout": "bottom",
+    "render": 2
+   }
+  },
+  {
+   "at": "2026-12-20T10:47+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Сдайте проект с объёмной графикой",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "3d-modeli",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -1869,12 +1914,15 @@
   "реклама которая выходит сама",
   "брендспутник в орбите продаж",
   "запустите орбиту ваших продаж",
-  "брендіңіз жарық өздігінен басқару режимінде"
+  "брендіңіз жарық өздігінен басқару режимінде",
+  "сдайте проект без лишних нервов",
+  "курсовая горит прямо сейчас",
+  "сдайте проект с объёмной графикой"
  ],
  "cf_budget": {
-  "day": "2026-12-19",
-  "lucid": 3,
-  "cheap": 1,
+  "day": "2026-12-20",
+  "lucid": 0,
+  "cheap": 0,
   "dead": true
  },
  "creative": [
@@ -2735,6 +2783,28 @@
    "palette": "magenta",
    "idea": "Брендіңізді кристалды өздігінен басқарылатын жүйе ретінде іске қосу",
    "headline": "Брендіңіз жарық өздігінен басқару режимінде"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-20",
+   "lang": "ru",
+   "service": "prezentatsiya",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Метафора безупречной модульной сетки: хаотичный черновик доклада трансформируется в чёткую структуру презентации с помощ",
+   "headline": "Сдайте проект без лишних нервов"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-20",
+   "lang": "ru",
+   "service": "3d-modeli",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные элементы 3D-модели в единую реалистичную сце",
+   "headline": "Сдайте проект с объёмной графикой"
   }
  ],
  "music": [
