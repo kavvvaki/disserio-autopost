@@ -26,6 +26,8 @@ async def main():
             await ctx.route("**/cdn-cgi/trace", lambda r: r.fulfill(status=200, body="fl=1\nloc=KZ\n"))
             ext = []; ctx.on("request", lambda r: ext.append(r.url) if not r.url.startswith(base) and not r.url.startswith(("data:", "blob:", "about:")) else None)
             page = await ctx.new_page(); errs = []
+            # фиксируем воскресенье: пример поста ставится на «сегодня», в понедельник тест иначе видит 2 карточки
+            await page.clock.set_fixed_time("2026-12-27T12:00:00")
             page.on("pageerror", lambda e: errs.append(str(e)))
             await page.goto(base + "/"); await page.wait_for_selector(".p-day-col")
             ok(await page.locator(".p-day-col").count() == 7, f"{tag}: 7 дней недели")

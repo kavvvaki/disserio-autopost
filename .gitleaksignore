@@ -4,3 +4,5 @@
 # transformers.js (вендор): unk_token — имя поля токенизатора, не секрет.
 de81a9f2fdafda209a3ab4bfe475dc777bb2b7e7:ecosystem/sites/room/assets/vendor/transformers.min.js:generic-api-key:3
 de2b6af8bc67dc752b46a4ec7ec137ffb8564b37:ecosystem/sites/video/assets/vendor/transformers.min.js:generic-api-key:3
+# Portfolio: IndexNow-ключ и Sentry DSN публичные по устройству (ключ лежит на сайте), не секреты.
+bb82066435f17e5743350026143dab9725c9b913:portfolio/wrangler.jsonc:generic-api-key:8
