@@ -19,6 +19,7 @@ async function buildSite(id) {
   const AS = join(DIST, 'assets');
   await rm(join(out, 'assets'), { recursive: true, force: true });
   await mkdir(AS, { recursive: true });
+  await mkdir(out, { recursive: true });
   const assets = {};
   const put = async (name, buf) => { const f = `${name.replace(/\.[^.]+$/, '')}.${hash(buf)}.${name.split('.').pop()}`; await writeFile(join(AS, f), buf); assets[name] = `/assets/${f}`; };
   const css = (await Promise.all(cfg.css.map((f) => readFile(join(dir, f), 'utf8')))).join('\n');
