@@ -1965,6 +1965,34 @@
    "palette": "coral",
    "service": "podgotovka-k-zashchite",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-21T21:42+00:00",
+   "task": "tg",
+   "lang": "kk",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Цифрлық модельдер мен егіздер",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "blue",
+   "service": "10d-modeli",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-21T21:43+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Оформим работу по ГОСТу",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "oformlenie-gost",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2157,7 +2185,9 @@
   "запустите непрерывный конвейер заявок",
   "антиплагиат не пройти",
   "преподаватель завалил правками",
-  "сдайте диплом с блеском"
+  "сдайте диплом с блеском",
+  "цифрлық модельдер мен егіздер",
+  "оформим работу по госту"
  ],
  "cf_budget": {
   "day": "2026-12-22",
@@ -3210,6 +3240,28 @@
    "palette": "coral",
    "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные черновики, вопросы комиссии и презентацию в ",
    "headline": "Сдайте диплом с блеском"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-22",
+   "lang": "kk",
+   "service": "10d-modeli",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "blue",
+   "idea": "Метафора күрделі көп қабатты қағаз линзаның, ол шашыраңқы деректерді айқын көлемді бейнеге жинайды.",
+   "headline": "Цифрлық модельдер мен егіздер"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "oformlenie-gost",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные страницы дипломной или курсовой работы в иде",
+   "headline": "Оформим работу по ГОСТу"
   }
  ],
  "music": [
