@@ -4,6 +4,7 @@ import REG, { BUILT, BUILD_ID } from './registry.gen.mjs';
 import { COUNTRY_LANGS } from '../sites/home-planner/rooms.mjs';
 
 const VERSION = BUILD_ID;
+const BOTS = /ClaudeBot|anthropic-ai|GPTBot|CCBot|Bytespider|Amazonbot|meta-externalagent|FacebookBot|Diffbot|ImagesiftBot|Omgilibot|Timpibot|PetalBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|l9scan/i;
 const SEC = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
@@ -38,7 +39,7 @@ export function pickLocale(req, locales, def) {
 
 async function staticAsset(env, req, host, path) {
   const u = new URL(req.url);
-  const r = await env.ASSETS.fetch(new URL(`/${host}${path}`, u.origin), { headers: req.headers });
+  const r = await env.ASSETS.fetch(new URL(path.startsWith('/assets/') ? path : `/${host}${path}`, u.origin), { headers: req.headers });
   if (!r.ok && r.status !== 304) return null;
   const h = new Headers(r.headers);
   h.set('x-content-type-options', 'nosniff');
@@ -95,6 +96,8 @@ export default {
     }
     const S = REG[host];
     const p = u.pathname;
+    // AI-training crawlers and SEO scrapers: they ignored our quota, not our robots.txt (served below).
+    if (p !== '/robots.txt' && BOTS.test(req.headers.get('user-agent') || '')) return new Response('Forbidden', { status: 403, headers: { 'cache-control': 'public, max-age=86400' } });
     if (env.INDEXNOW_KEY && p === `/${env.INDEXNOW_KEY}.txt`) return new Response(env.INDEXNOW_KEY, { headers: { 'content-type': 'text/plain' } });
     if (p === '/api/contact') return contact(req, env, S.id);
     if (p === '/api/err') return clientError(req, env, S.id);
