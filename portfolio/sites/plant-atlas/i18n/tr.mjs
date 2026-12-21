@@ -8,7 +8,7 @@ export default {
     legal: { about: 'Hakkında', methodology: 'Kaynaklar ve yöntem', privacy: 'Gizlilik', terms: 'Koşullar', contact: 'İletişim' },
     notFound: 'Yaprak bulunamadı', notFoundText: 'Bu bitki henüz herbaryumda yok. Bilimsel adıyla aramayı deneyin.',
     faq: 'Sorular', prev: 'Önceki', next: 'Sonraki', page: 'Sayfa {n}', none: 'Sonuç yok', home: 'Herbaria',
-    photo: 'Fotoğraf', license: 'Lisans',
+    photo: 'Fotoğraf', illustration: 'Çizim', license: 'Lisans',
   },
   home: {
     title: 'Herbaria — fotoğraflar, familyalar ve yayılış alanlarıyla bitki atlası',
@@ -37,6 +37,7 @@ export default {
     trees: ['Ağaçlar ve çalılar', 'Meşeler, okaliptüsler, akçaağaçlar, defneler, incirler, fundalar ve kahve akrabaları.'],
     wildflowers: ['Yaban çiçekleri', 'Düğünçiçekleri, sütleğenler, ayıpençeleri ve zencefiller.'],
     mosses: ['Yosunlar', 'Ormanları, turbalıkları ve taşları kaplayan gerçek yosunlar.'],
+    more: ['Diğer bitkiler', 'Diğer çekmecelere girmeyen bitki familyaları.'],
   },
   plant: {
     title: '{name}: familya, boy ve yayılış alanı', h1note: 'Herbaryum yaprağı',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}): fotoğraf, bilimsel sınıflandırma, yayılış alanı ve koruma durumu.',
     hPart: ' Yaklaşık {h} boya ulaşır.', rangePart: ' Doğal yayılışı: {range}.',
     tn: 'Bilimsel ad', family: 'Familya', genus: 'Cins', order: 'Takım', group: 'Grup', height: 'Boy', status: 'Koruma durumu', native: 'Doğal yayılışı', habitat: 'Yaşam alanı',
-    s: { LC: 'Asgari endişe', NT: 'Tehdide açık', VU: 'Hassas', EN: 'Tehlikede', CR: 'Kritik tehlikede', EW: 'Doğada tükenmiş', DD: 'Yetersiz veri', NE: 'Değerlendirilmemiş' },
-    sNote: { LC: 'Yaygın ve risk altında değil.', NT: 'Tehdit kategorisine girmeye yakın.', VU: 'Doğada yüksek tükenme riski.', EN: 'Doğada çok yüksek tükenme riski.', CR: 'Doğada son derece yüksek tükenme riski.', EW: 'Yalnızca kültürde yaşıyor.', DD: 'Riski değerlendirmek için çok az şey biliniyor.', NE: 'IUCN henüz değerlendirmedi.' },
+    s: { LC: 'Asgari endişe', NT: 'Tehdide açık', VU: 'Hassas', EN: 'Tehlikede', CR: 'Kritik tehlikede', EW: 'Doğada tükenmiş', DD: 'Yetersiz veri', NE: 'Değerlendirilmemiş', EX: 'Tükenmiş' },
+    sNote: { LC: 'Yaygın ve risk altında değil.', NT: 'Tehdit kategorisine girmeye yakın.', VU: 'Doğada yüksek tükenme riski.', EN: 'Doğada çok yüksek tükenme riski.', CR: 'Doğada son derece yüksek tükenme riski.', EW: 'Yalnızca kültürde yaşıyor.', DD: 'Riski değerlendirmek için çok az şey biliniyor.', NE: 'IUCN henüz değerlendirmedi.', EX: 'Bilinen yaşayan bireyi kalmadı.' },
     ct: { af: 'Afrika', as: 'Asya', eu: 'Avrupa', na: 'Kuzey Amerika', sa: 'Güney Amerika', oc: 'Okyanusya', an: 'Antarktika' },
     names: 'Diğer dillerdeki adları',
     related: 'Aynı familyada', about: 'Bu bitki hakkında', wikidata: 'Wikidata kaydı', wikipedia: 'Vikipedi’de oku',

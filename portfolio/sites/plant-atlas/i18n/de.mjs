@@ -8,7 +8,7 @@ export default {
     legal: { about: 'Über uns', methodology: 'Quellen und Methode', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', contact: 'Kontakt' },
     notFound: 'Bogen nicht gefunden', notFoundText: 'Diese Pflanze ist noch nicht im Herbarium. Versuche den wissenschaftlichen Namen.',
     faq: 'Fragen', prev: 'Zurück', next: 'Weiter', page: 'Seite {n}', none: 'Nichts gefunden', home: 'Herbaria',
-    photo: 'Foto', license: 'Lizenz',
+    photo: 'Foto', illustration: 'Illustration', license: 'Lizenz',
   },
   home: {
     title: 'Herbaria – Pflanzenatlas mit Fotos, Familien und Verbreitung',
@@ -37,6 +37,7 @@ export default {
     trees: ['Bäume und Sträucher', 'Eichen, Eukalypten, Ahorne, Lorbeeren, Feigen, Heidekraut und Kaffeeverwandte.'],
     wildflowers: ['Wildblumen', 'Hahnenfüße, Wolfsmilch, Akanthus und Ingwer.'],
     mosses: ['Moose', 'Echte Moose, die Wälder, Moore und Steine bedecken.'],
+    more: ['Weitere Pflanzen', 'Pflanzenfamilien, die in keine andere Schublade passen.'],
   },
   plant: {
     title: '{name}: Familie, Wuchshöhe und Verbreitung', h1note: 'Herbarbogen',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}): Foto, Systematik, Verbreitung und Schutzstatus.',
     hPart: ' Wird etwa {h} hoch.', rangePart: ' Heimisch in: {range}.',
     tn: 'Wissenschaftlicher Name', family: 'Familie', genus: 'Gattung', order: 'Ordnung', group: 'Gruppe', height: 'Wuchshöhe', status: 'Schutzstatus', native: 'Heimisch in', habitat: 'Lebensraum',
-    s: { LC: 'Nicht gefährdet', NT: 'Potenziell gefährdet', VU: 'Gefährdet', EN: 'Stark gefährdet', CR: 'Vom Aussterben bedroht', EW: 'In der Natur ausgestorben', DD: 'Unzureichende Datenlage', NE: 'Nicht bewertet' },
-    sNote: { LC: 'Weit verbreitet und nicht bedroht.', NT: 'Nahe an einer Gefährdungskategorie.', VU: 'Hohes Risiko, in der Natur auszusterben.', EN: 'Sehr hohes Risiko, in der Natur auszusterben.', CR: 'Extrem hohes Risiko, in der Natur auszusterben.', EW: 'Überlebt nur in Kultur.', DD: 'Zu wenig bekannt, um das Risiko zu bewerten.', NE: 'Von der IUCN noch nicht bewertet.' },
+    s: { LC: 'Nicht gefährdet', NT: 'Potenziell gefährdet', VU: 'Gefährdet', EN: 'Stark gefährdet', CR: 'Vom Aussterben bedroht', EW: 'In der Natur ausgestorben', DD: 'Unzureichende Datenlage', NE: 'Nicht bewertet', EX: 'Ausgestorben' },
+    sNote: { LC: 'Weit verbreitet und nicht bedroht.', NT: 'Nahe an einer Gefährdungskategorie.', VU: 'Hohes Risiko, in der Natur auszusterben.', EN: 'Sehr hohes Risiko, in der Natur auszusterben.', CR: 'Extrem hohes Risiko, in der Natur auszusterben.', EW: 'Überlebt nur in Kultur.', DD: 'Zu wenig bekannt, um das Risiko zu bewerten.', NE: 'Von der IUCN noch nicht bewertet.', EX: 'Es sind keine lebenden Exemplare bekannt.' },
     ct: { af: 'Afrika', as: 'Asien', eu: 'Europa', na: 'Nordamerika', sa: 'Südamerika', oc: 'Ozeanien', an: 'Antarktis' },
     names: 'Namen in anderen Sprachen',
     related: 'In derselben Familie', about: 'Über diese Pflanze', wikidata: 'Wikidata-Eintrag', wikipedia: 'Auf Wikipedia lesen',

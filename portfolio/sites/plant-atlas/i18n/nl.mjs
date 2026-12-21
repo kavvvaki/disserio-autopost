@@ -8,7 +8,7 @@ export default {
     legal: { about: 'Over ons', methodology: 'Bronnen en methode', privacy: 'Privacy', terms: 'Voorwaarden', contact: 'Contact' },
     notFound: 'Vel niet gevonden', notFoundText: 'Deze plant staat nog niet in het herbarium. Probeer de wetenschappelijke naam.',
     faq: 'Vragen', prev: 'Vorige', next: 'Volgende', page: 'Pagina {n}', none: 'Niets gevonden', home: 'Herbaria',
-    photo: 'Foto', license: 'Licentie',
+    photo: 'Foto', illustration: 'Illustratie', license: 'Licentie',
   },
   home: {
     title: 'Herbaria — plantenatlas met foto’s, families en herkomst',
@@ -37,6 +37,7 @@ export default {
     trees: ['Bomen en struiken', 'Eiken, eucalyptussen, esdoorns, laurieren, vijgen, heide en koffieverwanten.'],
     wildflowers: ['Wilde bloemen', 'Boterbloemen, wolfsmelk, acanthus en gember.'],
     mosses: ['Mossen', 'Echte mossen die bossen, venen en stenen bedekken.'],
+    more: ['Overige planten', 'Plantenfamilies die in geen andere la passen.'],
   },
   plant: {
     title: '{name}: familie, hoogte en herkomst', h1note: 'Herbariumvel',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}): foto, wetenschappelijke indeling, herkomst en beschermingsstatus.',
     hPart: ' Wordt ongeveer {h} hoog.', rangePart: ' Inheems in: {range}.',
     tn: 'Wetenschappelijke naam', family: 'Familie', genus: 'Geslacht', order: 'Orde', group: 'Groep', height: 'Hoogte', status: 'Beschermingsstatus', native: 'Inheems in', habitat: 'Leefgebied',
-    s: { LC: 'Niet bedreigd', NT: 'Gevoelig', VU: 'Kwetsbaar', EN: 'Bedreigd', CR: 'Ernstig bedreigd', EW: 'Uitgestorven in het wild', DD: 'Onvoldoende gegevens', NE: 'Niet beoordeeld' },
-    sNote: { LC: 'Wijdverbreid en niet bedreigd.', NT: 'Dicht bij een bedreigde categorie.', VU: 'Hoog risico om in het wild uit te sterven.', EN: 'Zeer hoog risico om in het wild uit te sterven.', CR: 'Extreem hoog risico om in het wild uit te sterven.', EW: 'Overleeft alleen in cultuur.', DD: 'Te weinig bekend om het risico te beoordelen.', NE: 'Nog niet beoordeeld door de IUCN.' },
+    s: { LC: 'Niet bedreigd', NT: 'Gevoelig', VU: 'Kwetsbaar', EN: 'Bedreigd', CR: 'Ernstig bedreigd', EW: 'Uitgestorven in het wild', DD: 'Onvoldoende gegevens', NE: 'Niet beoordeeld', EX: 'Uitgestorven' },
+    sNote: { LC: 'Wijdverbreid en niet bedreigd.', NT: 'Dicht bij een bedreigde categorie.', VU: 'Hoog risico om in het wild uit te sterven.', EN: 'Zeer hoog risico om in het wild uit te sterven.', CR: 'Extreem hoog risico om in het wild uit te sterven.', EW: 'Overleeft alleen in cultuur.', DD: 'Te weinig bekend om het risico te beoordelen.', NE: 'Nog niet beoordeeld door de IUCN.', EX: 'Er zijn geen levende exemplaren meer bekend.' },
     ct: { af: 'Afrika', as: 'Azië', eu: 'Europa', na: 'Noord-Amerika', sa: 'Zuid-Amerika', oc: 'Oceanië', an: 'Antarctica' },
     names: 'Namen in andere talen',
     related: 'In dezelfde familie', about: 'Over deze plant', wikidata: 'Wikidata-item', wikipedia: 'Lees op Wikipedia',

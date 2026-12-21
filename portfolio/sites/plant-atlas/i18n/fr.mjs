@@ -8,7 +8,7 @@ export default {
     legal: { about: 'À propos', methodology: 'Sources et méthode', privacy: 'Confidentialité', terms: 'Conditions', contact: 'Contact' },
     notFound: 'Planche introuvable', notFoundText: 'Cette plante n’est pas encore dans l’herbier. Essayez son nom scientifique.',
     faq: 'Questions', prev: 'Précédent', next: 'Suivant', page: 'Page {n}', none: 'Aucun résultat', home: 'Herbaria',
-    photo: 'Photo', license: 'Licence',
+    photo: 'Photo', illustration: 'Illustration', license: 'Licence',
   },
   home: {
     title: 'Herbaria — atlas des plantes avec photos, familles et aires d’origine',
@@ -37,6 +37,7 @@ export default {
     trees: ['Arbres et arbustes', 'Chênes, eucalyptus, érables, lauriers, figuiers, bruyères et parents du caféier.'],
     wildflowers: ['Fleurs sauvages', 'Renoncules, euphorbes, acanthes et gingembres.'],
     mosses: ['Mousses', 'Vraies mousses qui tapissent forêts, tourbières et rochers.'],
+    more: ['Autres plantes', 'Familles de plantes qui n’entrent dans aucun autre tiroir.'],
   },
   plant: {
     title: '{name} : famille, taille et aire d’origine', h1note: 'Planche d’herbier',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}) : photo, classification, aire d’origine et statut de conservation.',
     hPart: ' Atteint environ {h}.', rangePart: ' Originaire de : {range}.',
     tn: 'Nom scientifique', family: 'Famille', genus: 'Genre', order: 'Ordre', group: 'Groupe', height: 'Taille', status: 'Statut de conservation', native: 'Originaire de', habitat: 'Habitat',
-    s: { LC: 'Préoccupation mineure', NT: 'Quasi menacée', VU: 'Vulnérable', EN: 'En danger', CR: 'En danger critique', EW: 'Éteinte à l’état sauvage', DD: 'Données insuffisantes', NE: 'Non évaluée' },
-    sNote: { LC: 'Répandue et sans risque.', NT: 'Proche d’une catégorie de menace.', VU: 'Risque élevé d’extinction à l’état sauvage.', EN: 'Risque très élevé d’extinction à l’état sauvage.', CR: 'Risque extrêmement élevé d’extinction à l’état sauvage.', EW: 'Ne survit qu’en culture.', DD: 'Trop peu connue pour évaluer le risque.', NE: 'Pas encore évaluée par l’UICN.' },
+    s: { LC: 'Préoccupation mineure', NT: 'Quasi menacée', VU: 'Vulnérable', EN: 'En danger', CR: 'En danger critique', EW: 'Éteinte à l’état sauvage', DD: 'Données insuffisantes', NE: 'Non évaluée', EX: 'Éteinte' },
+    sNote: { LC: 'Répandue et sans risque.', NT: 'Proche d’une catégorie de menace.', VU: 'Risque élevé d’extinction à l’état sauvage.', EN: 'Risque très élevé d’extinction à l’état sauvage.', CR: 'Risque extrêmement élevé d’extinction à l’état sauvage.', EW: 'Ne survit qu’en culture.', DD: 'Trop peu connue pour évaluer le risque.', NE: 'Pas encore évaluée par l’UICN.', EX: 'Aucun individu vivant n’est connu.' },
     ct: { af: 'Afrique', as: 'Asie', eu: 'Europe', na: 'Amérique du Nord', sa: 'Amérique du Sud', oc: 'Océanie', an: 'Antarctique' },
     names: 'Noms dans d’autres langues',
     related: 'Dans la même famille', about: 'À propos de cette plante', wikidata: 'Fiche Wikidata', wikipedia: 'Lire sur Wikipédia',

@@ -5,7 +5,7 @@ const cfg = JSON.parse(document.getElementById('hb-config')?.textContent || '{}'
 const loc = cfg.loc || document.documentElement.lang;
 const d = document.documentElement;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const thumb = (img, ih, w) => { const e = encodeURIComponent(img).replace(/%2C/g, ',').replace(/%28/g, '(').replace(/%29/g, ')'); return `https://upload.wikimedia.org/wikipedia/commons/thumb/${ih[0]}/${ih}/${e}/${w}px-${e}`; };
+const thumb = (img, ih, w) => { if (/^https?:/.test(img)) return img.replace('{s}', /inaturalist/.test(img) ? (w <= 75 ? 'square' : w <= 240 ? 'small' : 'medium') : String(w)); const e = encodeURIComponent(img).replace(/%2C/g, ',').replace(/%28/g, '(').replace(/%29/g, ')'); return `https://upload.wikimedia.org/wikipedia/commons/thumb/${ih[0]}/${ih}/${e}/${w}px-${e}`; };
 const plantUrl = (name, id) => `/${loc}/plant/${slugify(name)}-${id}/`;
 
 document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => { const t = d.dataset.theme === 'light' ? 'dark' : 'light'; d.dataset.theme = t; try { localStorage.setItem('hb.theme', t); } catch (e) {} });
@@ -14,7 +14,7 @@ addEventListener('error', (e) => { try { navigator.sendBeacon('/api/err', JSON.s
 // ---------- search: one bucket per first letter, matching local and latin names ----------
 const cache = new Map();
 const fold = (s) => slugify(s).replace(/-/g, ' ');
-const bucket = (q) => { const c = slugify(q)[0] || '_'; const k = /[a-z0-9]/.test(c) ? c : '_'; if (!cache.has(k)) cache.set(k, fetch(`/s/${loc}/${k}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => [])); return cache.get(k); };
+const bucket = (q) => { const c = slugify(q).replace(/-/g, '').slice(0, 2); const k = /^[a-z0-9]{2}$/.test(c) ? c : '_'; if (!cache.has(k)) cache.set(k, fetch(`/s/${loc}/${k}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => [])); return cache.get(k); };
 function wire(input, list) {
   let seq = 0, active = -1;
   const paint = (rows, q) => {
@@ -23,7 +23,7 @@ function wire(input, list) {
   };
   input.addEventListener('input', async () => {
     const q = input.value.trim(); const my = ++seq;
-    if (!q) return paint([], '');
+    if (slugify(q).replace(/-/g, '').length < 2) return paint([], '');
     const rows = await bucket(q); if (my !== seq) return;
     const f = fold(q);
     const score = (r) => { const a = fold(r[1]), b = fold(r[2]); return a === f || b === f ? 0 : a.startsWith(f) || b.startsWith(f) ? 1 : a.includes(` ${f}`) || b.includes(` ${f}`) ? 2 : 9; };

@@ -8,7 +8,7 @@ export default {
     legal: { about: 'Tentang', methodology: 'Sumber dan metode', privacy: 'Privasi', terms: 'Ketentuan', contact: 'Kontak' },
     notFound: 'Lembar tidak ditemukan', notFoundText: 'Tumbuhan ini belum ada di herbarium. Coba nama ilmiahnya.',
     faq: 'Pertanyaan', prev: 'Sebelumnya', next: 'Berikutnya', page: 'Halaman {n}', none: 'Tidak ada hasil', home: 'Herbaria',
-    photo: 'Foto', license: 'Lisensi',
+    photo: 'Foto', illustration: 'Ilustrasi', license: 'Lisensi',
   },
   home: {
     title: 'Herbaria — atlas tumbuhan dengan foto, suku, dan daerah asal',
@@ -37,6 +37,7 @@ export default {
     trees: ['Pohon dan semak', 'Ek, ekaliptus, maple, salam-salaman, ara, erika, dan kerabat kopi.'],
     wildflowers: ['Bunga liar', 'Ranunkulus, euforbia, akantus, dan jahe-jahean.'],
     mosses: ['Lumut', 'Lumut sejati yang menutupi hutan, rawa gambut, dan batu.'],
+    more: ['Tumbuhan lain', 'Suku tumbuhan yang tidak masuk laci lainnya.'],
   },
   plant: {
     title: '{name}: suku, tinggi, dan daerah asal', h1note: 'Lembar herbarium',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}): foto, klasifikasi ilmiah, daerah asal, dan status konservasi.',
     hPart: ' Tingginya bisa mencapai sekitar {h}.', rangePart: ' Asli dari: {range}.',
     tn: 'Nama ilmiah', family: 'Suku', genus: 'Genus', order: 'Bangsa', group: 'Kelompok', height: 'Tinggi', status: 'Status konservasi', native: 'Asli dari', habitat: 'Habitat',
-    s: { LC: 'Risiko rendah', NT: 'Hampir terancam', VU: 'Rentan', EN: 'Genting', CR: 'Kritis', EW: 'Punah di alam liar', DD: 'Data kurang', NE: 'Belum dievaluasi' },
-    sNote: { LC: 'Tersebar luas dan tidak terancam.', NT: 'Mendekati kategori terancam.', VU: 'Risiko tinggi punah di alam liar.', EN: 'Risiko sangat tinggi punah di alam liar.', CR: 'Risiko amat sangat tinggi punah di alam liar.', EW: 'Hanya bertahan dalam budidaya.', DD: 'Terlalu sedikit yang diketahui untuk menilai risikonya.', NE: 'Belum dinilai oleh IUCN.' },
+    s: { LC: 'Risiko rendah', NT: 'Hampir terancam', VU: 'Rentan', EN: 'Genting', CR: 'Kritis', EW: 'Punah di alam liar', DD: 'Data kurang', NE: 'Belum dievaluasi', EX: 'Punah' },
+    sNote: { LC: 'Tersebar luas dan tidak terancam.', NT: 'Mendekati kategori terancam.', VU: 'Risiko tinggi punah di alam liar.', EN: 'Risiko sangat tinggi punah di alam liar.', CR: 'Risiko amat sangat tinggi punah di alam liar.', EW: 'Hanya bertahan dalam budidaya.', DD: 'Terlalu sedikit yang diketahui untuk menilai risikonya.', NE: 'Belum dinilai oleh IUCN.', EX: 'Tidak ada lagi individu hidup yang diketahui.' },
     ct: { af: 'Afrika', as: 'Asia', eu: 'Eropa', na: 'Amerika Utara', sa: 'Amerika Selatan', oc: 'Oseania', an: 'Antarktika' },
     names: 'Nama dalam bahasa lain',
     related: 'Dalam suku yang sama', about: 'Tentang tumbuhan ini', wikidata: 'Entri Wikidata', wikipedia: 'Baca di Wikipedia',

@@ -8,7 +8,7 @@ export default {
     legal: { about: 'Giới thiệu', methodology: 'Nguồn và phương pháp', privacy: 'Quyền riêng tư', terms: 'Điều khoản', contact: 'Liên hệ' },
     notFound: 'Không tìm thấy tờ tiêu bản', notFoundText: 'Loài cây này chưa có trong phòng tiêu bản. Hãy thử tên khoa học.',
     faq: 'Câu hỏi', prev: 'Trước', next: 'Sau', page: 'Trang {n}', none: 'Không có kết quả', home: 'Herbaria',
-    photo: 'Ảnh', license: 'Giấy phép',
+    photo: 'Ảnh', illustration: 'Hình minh họa', license: 'Giấy phép',
   },
   home: {
     title: 'Herbaria — tập bản đồ thực vật có ảnh, họ và vùng bản địa',
@@ -37,6 +37,7 @@ export default {
     trees: ['Cây gỗ và cây bụi', 'Sồi, bạch đàn, phong, nguyệt quế, sung vả, đỗ quyên và họ hàng cà phê.'],
     wildflowers: ['Hoa dại', 'Mao lương, thầu dầu, ô rô và gừng.'],
     mosses: ['Rêu', 'Rêu thật phủ khắp rừng, đầm lầy và đá.'],
+    more: ['Thực vật khác', 'Các họ thực vật không thuộc những ngăn khác.'],
   },
   plant: {
     title: '{name}: họ, chiều cao và vùng bản địa', h1note: 'Tờ tiêu bản',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}): ảnh, phân loại khoa học, vùng bản địa và tình trạng bảo tồn.',
     hPart: ' Cao khoảng {h}.', rangePart: ' Bản địa: {range}.',
     tn: 'Tên khoa học', family: 'Họ', genus: 'Chi', order: 'Bộ', group: 'Nhóm', height: 'Chiều cao', status: 'Tình trạng bảo tồn', native: 'Bản địa', habitat: 'Môi trường sống',
-    s: { LC: 'Ít quan tâm', NT: 'Sắp bị đe dọa', VU: 'Sẽ nguy cấp', EN: 'Nguy cấp', CR: 'Cực kỳ nguy cấp', EW: 'Tuyệt chủng trong tự nhiên', DD: 'Thiếu dữ liệu', NE: 'Chưa đánh giá' },
-    sNote: { LC: 'Phổ biến và không bị đe dọa.', NT: 'Gần với một hạng bị đe dọa.', VU: 'Nguy cơ cao bị tuyệt chủng trong tự nhiên.', EN: 'Nguy cơ rất cao bị tuyệt chủng trong tự nhiên.', CR: 'Nguy cơ cực kỳ cao bị tuyệt chủng trong tự nhiên.', EW: 'Chỉ còn sống trong trồng trọt.', DD: 'Biết quá ít để đánh giá nguy cơ.', NE: 'IUCN chưa đánh giá.' },
+    s: { LC: 'Ít quan tâm', NT: 'Sắp bị đe dọa', VU: 'Sẽ nguy cấp', EN: 'Nguy cấp', CR: 'Cực kỳ nguy cấp', EW: 'Tuyệt chủng trong tự nhiên', DD: 'Thiếu dữ liệu', NE: 'Chưa đánh giá', EX: 'Tuyệt chủng' },
+    sNote: { LC: 'Phổ biến và không bị đe dọa.', NT: 'Gần với một hạng bị đe dọa.', VU: 'Nguy cơ cao bị tuyệt chủng trong tự nhiên.', EN: 'Nguy cơ rất cao bị tuyệt chủng trong tự nhiên.', CR: 'Nguy cơ cực kỳ cao bị tuyệt chủng trong tự nhiên.', EW: 'Chỉ còn sống trong trồng trọt.', DD: 'Biết quá ít để đánh giá nguy cơ.', NE: 'IUCN chưa đánh giá.', EX: 'Không còn cá thể sống nào được biết đến.' },
     ct: { af: 'Châu Phi', as: 'Châu Á', eu: 'Châu Âu', na: 'Bắc Mỹ', sa: 'Nam Mỹ', oc: 'Châu Đại Dương', an: 'Châu Nam Cực' },
     names: 'Tên trong các ngôn ngữ khác',
     related: 'Cùng họ', about: 'Về loài cây này', wikidata: 'Mục Wikidata', wikipedia: 'Đọc trên Wikipedia',

@@ -8,7 +8,7 @@ export default {
     legal: { about: 'O projekcie', methodology: 'Źródła i metoda', privacy: 'Prywatność', terms: 'Regulamin', contact: 'Kontakt' },
     notFound: 'Nie znaleziono karty', notFoundText: 'Tej rośliny nie ma jeszcze w zielniku. Spróbuj nazwy łacińskiej.',
     faq: 'Pytania', prev: 'Wstecz', next: 'Dalej', page: 'Strona {n}', none: 'Nic nie znaleziono', home: 'Herbaria',
-    photo: 'Zdjęcie', license: 'Licencja',
+    photo: 'Zdjęcie', illustration: 'Ilustracja', license: 'Licencja',
   },
   home: {
     title: 'Herbaria — atlas roślin ze zdjęciami, rodzinami i zasięgami',
@@ -37,6 +37,7 @@ export default {
     trees: ['Drzewa i krzewy', 'Dęby, eukaliptusy, klony, wawrzyny, figowce, wrzosowate i marzanowate.'],
     wildflowers: ['Dzikie kwiaty', 'Jaskry, wilczomlecze, akantowate i imbirowate.'],
     mosses: ['Mchy', 'Prawdziwe mchy pokrywające lasy, torfowiska i kamienie.'],
+    more: ['Inne rośliny', 'Rodziny roślin, które nie pasują do innych szuflad.'],
   },
   plant: {
     title: '{name}: rodzina, wysokość i zasięg', h1note: 'Karta zielnikowa',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}): zdjęcie, systematyka, zasięg i status ochronny.',
     hPart: ' Dorasta do około {h}.', rangePart: ' Pochodzi z: {range}.',
     tn: 'Nazwa łacińska', family: 'Rodzina', genus: 'Rodzaj', order: 'Rząd', group: 'Grupa', height: 'Wysokość', status: 'Status ochronny', native: 'Pochodzi z', habitat: 'Siedlisko',
-    s: { LC: 'Najmniejszej troski', NT: 'Bliski zagrożenia', VU: 'Narażony', EN: 'Zagrożony', CR: 'Krytycznie zagrożony', EW: 'Wymarły na wolności', DD: 'Brak danych', NE: 'Nieoceniony' },
-    sNote: { LC: 'Szeroko rozpowszechniony i niezagrożony.', NT: 'Bliski kategorii zagrożenia.', VU: 'Wysokie ryzyko wymarcia na wolności.', EN: 'Bardzo wysokie ryzyko wymarcia na wolności.', CR: 'Skrajnie wysokie ryzyko wymarcia na wolności.', EW: 'Przetrwał tylko w uprawie.', DD: 'Za mało wiadomo, by ocenić ryzyko.', NE: 'Jeszcze nie oceniony przez IUCN.' },
+    s: { LC: 'Najmniejszej troski', NT: 'Bliski zagrożenia', VU: 'Narażony', EN: 'Zagrożony', CR: 'Krytycznie zagrożony', EW: 'Wymarły na wolności', DD: 'Brak danych', NE: 'Nieoceniony', EX: 'Wymarły' },
+    sNote: { LC: 'Szeroko rozpowszechniony i niezagrożony.', NT: 'Bliski kategorii zagrożenia.', VU: 'Wysokie ryzyko wymarcia na wolności.', EN: 'Bardzo wysokie ryzyko wymarcia na wolności.', CR: 'Skrajnie wysokie ryzyko wymarcia na wolności.', EW: 'Przetrwał tylko w uprawie.', DD: 'Za mało wiadomo, by ocenić ryzyko.', NE: 'Jeszcze nie oceniony przez IUCN.', EX: 'Nie są znane żadne żywe okazy.' },
     ct: { af: 'Afryka', as: 'Azja', eu: 'Europa', na: 'Ameryka Północna', sa: 'Ameryka Południowa', oc: 'Oceania', an: 'Antarktyda' },
     names: 'Nazwy w innych językach',
     related: 'W tej samej rodzinie', about: 'O tej roślinie', wikidata: 'Wpis w Wikidata', wikipedia: 'Czytaj w Wikipedii',

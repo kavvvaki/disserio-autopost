@@ -8,7 +8,7 @@ export default {
     legal: { about: 'Chi siamo', methodology: 'Fonti e metodo', privacy: 'Privacy', terms: 'Termini', contact: 'Contatti' },
     notFound: 'Foglio non trovato', notFoundText: 'Questa pianta non è ancora nell’erbario. Prova il nome scientifico.',
     faq: 'Domande', prev: 'Precedente', next: 'Successiva', page: 'Pagina {n}', none: 'Nessun risultato', home: 'Herbaria',
-    photo: 'Foto', license: 'Licenza',
+    photo: 'Foto', illustration: 'Illustrazione', license: 'Licenza',
   },
   home: {
     title: 'Herbaria — atlante delle piante con foto, famiglie e areali',
@@ -37,6 +37,7 @@ export default {
     trees: ['Alberi e arbusti', 'Querce, eucalipti, aceri, allori, fichi, eriche e parenti del caffè.'],
     wildflowers: ['Fiori spontanei', 'Ranuncoli, euforbie, acanti e zenzeri.'],
     mosses: ['Muschi', 'Veri muschi che ricoprono boschi, torbiere e rocce.'],
+    more: ['Altre piante', 'Famiglie di piante che non rientrano negli altri cassetti.'],
   },
   plant: {
     title: '{name}: famiglia, altezza e areale', h1note: 'Foglio d’erbario',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}): foto, classificazione scientifica, areale e stato di conservazione.',
     hPart: ' Raggiunge circa {h}.', rangePart: ' Originaria di: {range}.',
     tn: 'Nome scientifico', family: 'Famiglia', genus: 'Genere', order: 'Ordine', group: 'Gruppo', height: 'Altezza', status: 'Stato di conservazione', native: 'Originaria di', habitat: 'Habitat',
-    s: { LC: 'Minor preoccupazione', NT: 'Quasi minacciata', VU: 'Vulnerabile', EN: 'In pericolo', CR: 'In pericolo critico', EW: 'Estinta in natura', DD: 'Dati insufficienti', NE: 'Non valutata' },
-    sNote: { LC: 'Diffusa e non a rischio.', NT: 'Vicina a una categoria di minaccia.', VU: 'Alto rischio di estinzione in natura.', EN: 'Rischio molto alto di estinzione in natura.', CR: 'Rischio estremamente alto di estinzione in natura.', EW: 'Sopravvive solo in coltivazione.', DD: 'Troppo poco nota per valutare il rischio.', NE: 'Non ancora valutata dalla IUCN.' },
+    s: { LC: 'Minor preoccupazione', NT: 'Quasi minacciata', VU: 'Vulnerabile', EN: 'In pericolo', CR: 'In pericolo critico', EW: 'Estinta in natura', DD: 'Dati insufficienti', NE: 'Non valutata', EX: 'Estinta' },
+    sNote: { LC: 'Diffusa e non a rischio.', NT: 'Vicina a una categoria di minaccia.', VU: 'Alto rischio di estinzione in natura.', EN: 'Rischio molto alto di estinzione in natura.', CR: 'Rischio estremamente alto di estinzione in natura.', EW: 'Sopravvive solo in coltivazione.', DD: 'Troppo poco nota per valutare il rischio.', NE: 'Non ancora valutata dalla IUCN.', EX: 'Non sono noti esemplari viventi.' },
     ct: { af: 'Africa', as: 'Asia', eu: 'Europa', na: 'Nord America', sa: 'Sud America', oc: 'Oceania', an: 'Antartide' },
     names: 'Nomi in altre lingue',
     related: 'Nella stessa famiglia', about: 'Su questa pianta', wikidata: 'Scheda Wikidata', wikipedia: 'Leggi su Wikipedia',

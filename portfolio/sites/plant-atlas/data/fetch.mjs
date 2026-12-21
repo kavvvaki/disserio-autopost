@@ -1,6 +1,7 @@
 // Herbaria data fetcher (from the Faunary pipeline): Wikidata (CC0) → raw/*.json. node fetch.mjs [stage]
 // Stages: ids → props → labels → taxa. Resumable: each stage skips work already on disk.
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const OUT = new URL('./raw/', import.meta.url); mkdirSync(OUT, { recursive: true });
 const UA = 'HerbariaBot/1.0 (https://herbaria.disserio.com; info@soavtor.org)';
 const LANGS = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
@@ -191,6 +192,106 @@ async function stageCredits() {
   save('credits.json', cr);
 }
 
+// Real photos for species whose Wikidata image is a botanical plate or scan: iNaturalist (CC0/BY/BY-SA), then GBIF.
+// Result per species: [urlTemplate with {s} size, author, licence, sourcePage] or null.
+const FREE = new Set(['cc0', 'cc-by', 'cc-by-sa']);
+async function getJson(u, tries = 4) { for (let i = 0; i < tries; i++) { try { const r = await fetch(u, { headers: { 'user-agent': UA, accept: 'application/json' } }); if (r.status === 429 || r.status >= 500) { await sleep(5000 * (i + 1)); continue; } if (!r.ok) return null; return await r.json(); } catch { await sleep(3000 * (i + 1)); } } return null; }
+const inatTpl = (u) => u.replace(/\/(square|small|medium|large|original)\.(jpe?g|png)$/i, '/{s}.$2');
+async function stagePhotos() {
+  const { BAD_IMG } = await import('../slug.mjs');
+  const props = load('props.json', {}); const ids = load('ids.json', {}); const out = load('photos.json', {});
+  const want = [...new Set(Object.values(ids).flat().map(([q]) => q))].filter((q) => (!props[q]?.img || BAD_IMG.test(props[q].img)) && !(q in out));
+  console.log('photos: need', want.length);
+  const ext = load('photos-ids.json', {});
+  const todo = want.filter((q) => !(q in ext)); const batches = []; for (let i = 0; i < todo.length; i += 300) batches.push(todo.slice(i, i + 300));
+  for (const b of batches) {
+    const rows = await sparql(`SELECT ?s ?inat ?gbif WHERE { VALUES ?s { ${b.map((q) => `wd:${q}`).join(' ')} } OPTIONAL { ?s wdt:P3151 ?inat } OPTIONAL { ?s wdt:P846 ?gbif } }`);
+    for (const q of b) ext[q] = ext[q] || {};
+    for (const r of rows) { const o = ext[qid(r.s.value)]; if (r.inat && !o.i) o.i = r.inat.value; if (r.gbif && !o.g) o.g = r.gbif.value; }
+  }
+  // iNaturalist id by exact scientific name where Wikidata has none
+  for (const q of want.filter((x) => !ext[x].i && !ext[x].n && props[x]?.tn)) {
+    const j = await getJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(props[q].tn)}&is_active=true&per_page=5`); await sleep(1100);
+    const t = (j?.results || []).find((x) => x.name === props[q].tn && x.iconic_taxon_name === 'Plantae');
+    ext[q].n = 1; if (t) ext[q].i = String(t.id);
+    if (Math.random() < 0.02) save('photos-ids.json', ext);
+  }
+  save('photos-ids.json', ext);
+  // 1) iNaturalist taxon photos, 30 taxa per request
+  const byInat = {}; for (const q of want) if (ext[q]?.i) byInat[ext[q].i] = q;
+  const iids = Object.keys(byInat);
+  for (let i = 0; i < iids.length; i += 30) {
+    const j = await getJson(`https://api.inaturalist.org/v1/taxa/${iids.slice(i, i + 30).join(',')}`); await sleep(1100);
+    for (const t of j?.results || []) {
+      const q = byInat[t.id]; if (!q) continue;
+      const ph = (t.taxon_photos || []).map((x) => x.photo).find((p) => FREE.has(p.license_code) && /inaturalist-open-data/.test(p.medium_url || p.url || ''));
+      if (ph) out[q] = [inatTpl(ph.medium_url || ph.url), ph.attribution_name || '', ph.license_code.toUpperCase().replace('CC-', 'CC '), `https://www.inaturalist.org/photos/${ph.id}`];
+    }
+    if (i % 600 === 0) { save('photos.json', out); console.log('inat taxa', i, '/', iids.length, 'found', Object.keys(out).length); }
+  }
+  save('photos.json', out);
+  // 2) iNaturalist research-grade observation photos, 40 taxa per request (a few rounds), then one by one
+  const obsPick = (o) => { const ph = o?.photos?.find((p) => FREE.has(p.license_code)); return ph ? [inatTpl(ph.url.replace('/square.', '/medium.')), (ph.attribution || '').replace(/^\(c\)\s*/i, '').replace(/,.*$/, ''), ph.license_code.toUpperCase().replace('CC-', 'CC '), `https://www.inaturalist.org/observations/${o.id}`] : null; };
+  const inatOf = {}; for (const q of want) if (ext[q]?.i) inatOf[ext[q].i] = q;
+  let left = want.filter((x) => !out[x] && ext[x]?.i);
+  for (let round = 0; round < 3 && left.length; round++) {
+    for (let i = 0; i < left.length; i += 40) {
+      const b = left.slice(i, i + 40).filter((q) => !out[q]); if (!b.length) continue;
+      const j = await getJson(`https://api.inaturalist.org/v1/observations?taxon_id=${b.map((q) => ext[q].i).join(',')}&photo_license=cc0,cc-by,cc-by-sa&quality_grade=research&per_page=200&photos=true&order_by=votes`); await sleep(1100);
+      for (const o of j?.results || []) { const q = inatOf[o.taxon?.id]; if (q && !out[q]) { const h = obsPick(o); if (h) out[q] = h; } }
+      if ((i / 40) % 50 === 0) { save('photos.json', out); console.log('inat obs round', round, i, '/', left.length, 'found', Object.values(out).filter(Boolean).length); }
+    }
+    left = left.filter((q) => !out[q]);
+  }
+  for (const q of left.slice(0, 3000)) {
+    const j = await getJson(`https://api.inaturalist.org/v1/observations?taxon_id=${ext[q].i}&photo_license=cc0,cc-by,cc-by-sa&quality_grade=research&order_by=votes&per_page=1&photos=true`); await sleep(1100);
+    out[q] = obsPick(j?.results?.[0]);
+  }
+  save('photos.json', out);
+  // 3) GBIF occurrence images under open licences
+  for (const q of want.filter((x) => !out[x] && ext[x]?.g)) {
+    let hit = null;
+    for (const lic of ['CC0_1_0', 'CC_BY_4_0']) {
+      const j = await getJson(`https://api.gbif.org/v1/occurrence/search?taxonKey=${ext[q].g}&mediaType=StillImage&license=${lic}&basisOfRecord=HUMAN_OBSERVATION&limit=5`); await sleep(300);
+      for (const occ of j?.results || []) { const m = (occ.media || []).find((x) => x.type === 'StillImage' && /^https?:/.test(x.identifier || '') && !/herbari|specimen/i.test(`${x.identifier} ${x.title || ''}`)); if (m) { hit = [`https://api.gbif.org/v1/image/cache/{s}x/occurrence/${occ.key}/media/${createHash('md5').update(m.identifier).digest('hex')}`, m.rightsHolder || m.creator || occ.recordedBy || '', lic === 'CC0_1_0' ? 'CC0' : 'CC BY', `https://www.gbif.org/occurrence/${occ.key}`]; break; } }
+      if (hit) break;
+    }
+    out[q] = hit;
+    if (Object.keys(out).length % 100 === 0) save('photos.json', out);
+  }
+  save('photos.json', out);
+  const got = want.filter((q) => out[q]).length; console.log('photos: found', got, 'of', want.length);
+}
+
+// Every plant species with a research-grade, openly licensed iNaturalist photo → Wikidata items (ids.json key "more").
+async function stageExpand() {
+  const ids = load('ids.json', {}); const inat = load('inat-species.json', {});
+  if (!inat._done) {
+    for (let page = (inat._page || 0) + 1; ; page++) {
+      const j = await getJson(`https://api.inaturalist.org/v1/observations/species_counts?taxon_id=47126&quality_grade=research&photo_license=cc0,cc-by,cc-by-sa&per_page=500&page=${page}`); await sleep(1500);
+      const rs = j?.results || []; for (const r of rs) if (r.taxon?.rank === 'species') inat[r.taxon.id] = r.count;
+      inat._page = page; if (page % 10 === 0) { save('inat-species.json', inat); console.log('inat species page', page, Object.keys(inat).length); }
+      if (rs.length < 500) break;
+    }
+    inat._done = 1; save('inat-species.json', inat);
+  }
+  const known = new Set(Object.entries(ids).filter(([k]) => k !== 'more').flatMap(([, v]) => v.map(([q]) => q)));
+  const all = Object.keys(inat).filter((k) => !k.startsWith('_'));
+  const more = new Map((ids.more || []).map((x) => [x[0], x]));
+  const seen = load('inat-q.json', {});
+  const todo = all.filter((i) => !(i in seen)); console.log('expand: inat species', all.length, 'to map', todo.length);
+  const batches = []; for (let i = 0; i < todo.length; i += 400) batches.push(todo.slice(i, i + 400));
+  let n = 0;
+  await pool(batches, 2, async (b) => {
+    const rows = await sparql(`SELECT ?s ?i ?sl WHERE { VALUES ?i { ${b.map((x) => `"${x}"`).join(' ')} } ?s wdt:P3151 ?i; wikibase:sitelinks ?sl . }`);
+    for (const x of b) seen[x] = seen[x] || null;
+    for (const r of rows) { const q = qid(r.s.value); seen[r.i.value] = q; if (!known.has(q) && !more.has(q)) more.set(q, [q, +r.sl.value]); }
+    if (++n % 20 === 0) { save('inat-q.json', seen); ids.more = [...more.values()]; save('ids.json', ids); console.log('expand mapped', n * 400, '/', todo.length, 'new', more.size); }
+  });
+  save('inat-q.json', seen); ids.more = [...more.values()]; save('ids.json', ids);
+  console.log('expand: new species', more.size);
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
 const stage = process.argv[2] || 'all';
 if (stage === 'ids' || stage === 'all') await stageIds();
@@ -201,5 +302,7 @@ if (stage === 'refs' || stage === 'all') await stageRefs();
 if (stage === 'credits' || stage === 'all') await stageCredits();
 if (stage === 'quant' || stage === 'all') await stageQuant();
 if (stage === 'extra' || stage === 'all') await stageExtra();
+if (stage === 'expand') await stageExpand();
+if (stage === 'photos' || stage === 'all') await stagePhotos();
 console.log('done', stage);
 }

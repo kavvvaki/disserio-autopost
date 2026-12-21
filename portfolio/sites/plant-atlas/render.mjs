@@ -4,9 +4,9 @@ import { slugify, entitySlug, idFromSlug, shardOf } from './slug.mjs';
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
 const PAGE_SLUGS = ['about', 'methodology', 'privacy', 'terms', 'contact'];
-export const GROUPS = ['orchids', 'roses', 'cacti', 'succulents', 'carnivorous', 'ferns', 'conifers', 'grasses', 'legumes', 'daisies', 'mints', 'palms', 'bulbs', 'tropicals', 'edibles', 'trees', 'wildflowers', 'mosses'];
+export const GROUPS = ['orchids', 'roses', 'cacti', 'succulents', 'carnivorous', 'ferns', 'conifers', 'grasses', 'legumes', 'daisies', 'mints', 'palms', 'bulbs', 'tropicals', 'edibles', 'trees', 'wildflowers', 'mosses', 'more'];
 const CONTS = ['eu', 'as', 'af', 'na', 'sa', 'oc'];
-const SEV = { VU: 1, EN: 2, CR: 3, EW: 4 };
+const SEV = { VU: 1, EN: 2, CR: 3, EW: 4, EX: 5 };
 const MAIL = 'info@soavtor.org';
 export const PER = 60;
 
@@ -21,10 +21,15 @@ export function fmtHeight(loc, cm) {
   const [v, unit] = cm >= 100 ? [Math.round(cm / 10) / 10, 'meter'] : [Math.round(cm), 'centimeter'];
   try { return new Intl.NumberFormat(loc, { style: 'unit', unit, maximumFractionDigits: 1 }).format(v); } catch { return `${v} ${unit === 'meter' ? 'm' : 'cm'}`; }
 }
+// Commons file (img + md5 prefix ih) or an external template with {s}: iNaturalist named sizes, GBIF pixel widths.
 export function thumb(img, ih, w = 330) {
-  if (!img || !ih) return '';
+  if (!img) return '';
+  if (/^https?:/.test(img)) return img.replace('{s}', /inaturalist/.test(img) ? (w <= 75 ? 'square' : w <= 240 ? 'small' : w <= 500 ? 'medium' : 'large') : String(w));
+  if (!ih) return '';
   const e = encodeURIComponent(img).replace(/%2C/g, ',').replace(/%28/g, '(').replace(/%29/g, ')');
-  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${ih[0]}/${ih}/${e}/${w}px-${e}`;
+  const ext = img.split('.').pop().toLowerCase();
+  if (ext === 'tif' || ext === 'tiff') return `https://upload.wikimedia.org/wikipedia/commons/thumb/${ih[0]}/${ih}/${e}/lossy-page1-${w}px-${e}.jpg`;
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${ih[0]}/${ih}/${e}/${w}px-${e}${ext === 'svg' ? '.png' : ''}`;
 }
 const filePage = (img) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img)}`;
 const famName = (f, loc) => f.l?.[loc] || f.tn;
@@ -105,9 +110,9 @@ const stamp = (L, s, cls = '') => (SEV[s] ? `<span class="stamp s-${s} ${cls}" t
 function mini(ctx, r, { eager = false } = {}) {
   const { loc, L } = ctx;
   const name = nameOf(r, loc); const latin = r.tn && r.tn !== name ? r.tn : '';
-  return `<li class="mini"><a href="${pUrl(loc, r)}"><figure><img src="${thumb(r.img, r.ih, 330)}" srcset="${thumb(r.img, r.ih, 330)} 330w, ${thumb(r.img, r.ih, 500)} 500w" sizes="(max-width:600px) 46vw, 240px" alt="${esc(name)}" width="330" height="440" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer"></figure><span class="tag"><span class="nm">${esc(name)}</span>${latin ? `<i lang="la">${esc(latin)}</i>` : ''}${r.fa ? `<small lang="la">${esc(r.fa)}</small>` : ''}</span>${stamp(L, r.s, 'sm')}</a></li>`;
+  return `<li class="mini${r.il ? ' is-plate' : ''}"><a href="${pUrl(loc, r)}"><figure><img src="${thumb(r.img, r.ih, 330)}" srcset="${thumb(r.img, r.ih, 330)} 330w, ${thumb(r.img, r.ih, 500)} 500w" sizes="(max-width:600px) 46vw, 240px" alt="${esc(name)}" width="330" height="440" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer"></figure><span class="tag"><span class="nm">${esc(name)}</span>${latin ? `<i lang="la">${esc(latin)}</i>` : ''}${r.fa ? `<small lang="la">${esc(r.fa)}</small>` : ''}</span>${stamp(L, r.s, 'sm')}</a></li>`;
 }
-const rowRec = (x) => ({ id: x[0], l: {}, n: x[1], tn: x[2], s: x[3], img: x[4], ih: x[5], fa: x[6] });
+const rowRec = (x) => ({ id: x[0], l: {}, n: x[1], tn: x[2], s: x[3], img: x[4], ih: x[5], fa: x[6], il: x[7] });
 function miniRow(ctx, x) { const r = rowRec(x); r.l[ctx.loc] = x[1] !== x[2] ? x[1] : ''; return mini(ctx, r); }
 function pager(ctx, page, pages, mk) {
   if (pages <= 1) return '';
@@ -157,7 +162,8 @@ async function plantPage(ctx, slug) {
   const statusWord = P.s[r.s] || P.s.NE;
   const desc = fam ? fill(P.desc, { name, tn, family: famLabel, h: h ? fill(P.hPart, { h }) : '', range: range ? fill(P.rangePart, { range }) : '' }) : fill(P.descNoFam, { name, tn });
   const items = [[L.site.home, urls.home(loc)], [gName, urls.group(loc, r.g)], ...(fam ? [[famLabel, urls.family(loc, fam)]] : []), [name, canonical]];
-  const credit = r.cr ? `${r.cr[0] ? esc(r.cr[0]) : ''}${r.cr[0] && r.cr[1] ? ', ' : ''}${r.cr[1] ? esc(r.cr[1]) : ''}` : '';
+  const credit = r.cr ? `${r.cr[0] ? esc(r.cr[0]) : ''}${r.cr[0] && r.cr[1] ? ', ' : ''}${r.cr[1] ? esc(r.cr[1]) : ''}` : r.src ? '' : '';
+  const srcName = r.src ? (/gbif/.test(r.src) ? 'GBIF' : 'iNaturalist') : 'Wikimedia Commons';
   const facts = [
     fam && [P.family, `<a href="${urls.family(loc, fam)}"><i lang="la">${esc(fam.tn)}</i></a>${fam.l?.[loc] ? ` <span class="soft">${esc(fam.l[loc])}</span>` : ''}`],
     r.tax?.genus && [P.genus, `<i lang="la">${esc(r.tax.genus[1])}</i>${r.gn > 1 ? ` <span class="soft">${esc(fill(L.list.count, { n: nf(loc, r.gn) }))}</span>` : ''}`],
@@ -181,9 +187,9 @@ async function plantPage(ctx, slug) {
   const img = thumb(r.img, r.ih, 960);
   const body = `<div class="wrap">${crumbs(items)}</div>
 <article class="specimen"><div class="wrap spec-grid">
-<figure class="sheet sheet-big"><span class="tape t1"></span><span class="tape t2"></span><span class="tape t3"></span>
+<figure class="sheet sheet-big${r.il ? ' is-plate' : ''}"><span class="tape t1"></span><span class="tape t2"></span><span class="tape t3"></span>
 <img src="${img}" srcset="${thumb(r.img, r.ih, 500)} 500w, ${img} 960w, ${thumb(r.img, r.ih, 1280)} 1280w" sizes="(max-width:900px) 92vw, 560px" alt="${esc(`${name} (${tn})`)}" width="960" height="1200" fetchpriority="high" referrerpolicy="no-referrer">
-<figcaption class="label"><span class="lab-h">Herbaria · ${esc(P.h1note)}</span><i lang="la" class="lab-tn">${esc(tn)}</i>${latinDiff ? `<span class="lab-n">${esc(name)}</span>` : ''}${fam ? `<span class="lab-f" lang="la">${esc(fam.tn)}</span>` : ''}<span class="lab-row"><span>${esc(L.site.photo)}: <a href="${filePage(r.img)}" rel="noopener nofollow">${credit || 'Wikimedia Commons'}</a></span><span class="acc">Q${r.id}</span></span></figcaption>
+<figcaption class="label"><span class="lab-h">Herbaria · ${esc(P.h1note)}</span><i lang="la" class="lab-tn">${esc(tn)}</i>${latinDiff ? `<span class="lab-n">${esc(name)}</span>` : ''}${fam ? `<span class="lab-f" lang="la">${esc(fam.tn)}</span>` : ''}<span class="lab-row"><span>${esc(r.il ? L.site.illustration : L.site.photo)}: <a href="${r.src || filePage(r.img)}" rel="noopener nofollow">${credit || srcName}</a>${credit && r.src ? ` · ${srcName}` : ''}</span><span class="acc">Q${r.id}</span></span></figcaption>
 ${stamp(L, r.s, 'big')}</figure>
 <div class="spec-text">
 <p class="kicker">${esc(gName)}</p>

@@ -60,7 +60,7 @@ i[lang='la'], .latin { font-style: italic; }
 .tape { position: absolute; width: 74px; height: 22px; background: rgba(240, 236, 220, .62); box-shadow: 0 1px 1px rgba(0, 0, 0, .08); z-index: 2; }
 .tape.t1 { left: 4px; top: 22px; transform: rotate(-38deg); }
 .tape.t2 { right: 4px; top: 22px; transform: rotate(38deg); }
-.tape.t3 { left: 50%; bottom: 128px; transform: translateX(-50%) rotate(-2deg); width: 90px; }
+.tape.t3 { display: none; }
 .label { display: grid; gap: 2px; margin: 12px 0 14px auto; width: min(100%, 300px); border: 1px solid rgba(32, 37, 31, .45); padding: 8px 10px 9px; font: 400 .78rem/1.45 var(--mono); color: var(--ink); background: rgba(255, 255, 255, .25); }
 .label .lab-h { color: var(--ink-soft); border-bottom: 1px solid rgba(32, 37, 31, .3); padding-bottom: 3px; margin-bottom: 3px; }
 .label b, .label .lab-n { font: 600 1rem/1.25 var(--serif); }
@@ -253,3 +253,7 @@ i[lang='la'], .latin { font-style: italic; }
   .tape.t3 { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* botanical plates (no free photo exists): shown whole, never cropped */
+.is-plate img { object-fit: contain; background: #f4f0e3; }
+.stamp.s-EX { color: #6b6b6b; border-color: #6b6b6b; }

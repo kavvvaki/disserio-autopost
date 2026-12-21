@@ -8,7 +8,7 @@ export default {
     legal: { about: 'About', methodology: 'Sources and method', privacy: 'Privacy', terms: 'Terms', contact: 'Contact' },
     notFound: 'Sheet not found', notFoundText: 'This plant is not in the herbarium yet. Try its Latin name.',
     faq: 'Questions', prev: 'Previous', next: 'Next', page: 'Page {n}', none: 'Nothing found', home: 'Herbaria',
-    photo: 'Photo', license: 'License',
+    photo: 'Photo', illustration: 'Illustration', license: 'License',
   },
   home: {
     title: 'Herbaria — a plant atlas with photos, families and native ranges',
@@ -37,6 +37,7 @@ export default {
     trees: ['Trees and shrubs', 'Oaks, eucalypts, maples, laurels, figs, heathers and coffee relatives.'],
     wildflowers: ['Wildflowers', 'Buttercups, spurges, acanthus and gingers.'],
     mosses: ['Mosses', 'True mosses that carpet forests, bogs and stones.'],
+    more: ['Other plants', 'Plant families that do not fit the other drawers.'],
   },
   plant: {
     title: '{name}: family, size and native range', h1note: 'Herbarium sheet',
@@ -44,8 +45,8 @@ export default {
     descNoFam: '{name} ({tn}): photo, scientific classification, native range and conservation status.',
     hPart: ' It grows to about {h}.', rangePart: ' Native to {range}.',
     tn: 'Scientific name', family: 'Family', genus: 'Genus', order: 'Order', group: 'Group', height: 'Height', status: 'Conservation status', native: 'Native to', habitat: 'Habitat',
-    s: { LC: 'Least concern', NT: 'Near threatened', VU: 'Vulnerable', EN: 'Endangered', CR: 'Critically endangered', EW: 'Extinct in the wild', DD: 'Data deficient', NE: 'Not evaluated' },
-    sNote: { LC: 'Widespread and not at risk.', NT: 'Close to qualifying for a threatened category.', VU: 'Faces a high risk of extinction in the wild.', EN: 'Faces a very high risk of extinction in the wild.', CR: 'Faces an extremely high risk of extinction in the wild.', EW: 'Survives only in cultivation.', DD: 'Too little is known to assess the risk.', NE: 'Not yet assessed by the IUCN.' },
+    s: { LC: 'Least concern', NT: 'Near threatened', VU: 'Vulnerable', EN: 'Endangered', CR: 'Critically endangered', EW: 'Extinct in the wild', DD: 'Data deficient', NE: 'Not evaluated', EX: 'Extinct' },
+    sNote: { LC: 'Widespread and not at risk.', NT: 'Close to qualifying for a threatened category.', VU: 'Faces a high risk of extinction in the wild.', EN: 'Faces a very high risk of extinction in the wild.', CR: 'Faces an extremely high risk of extinction in the wild.', EW: 'Survives only in cultivation.', DD: 'Too little is known to assess the risk.', NE: 'Not yet assessed by the IUCN.', EX: 'No known living individuals remain.' },
     ct: { af: 'Africa', as: 'Asia', eu: 'Europe', na: 'North America', sa: 'South America', oc: 'Oceania', an: 'Antarctica' },
     names: 'Names in other languages',
     related: 'In the same family', about: 'About this plant', wikidata: 'Wikidata record', wikipedia: 'Read on Wikipedia',
