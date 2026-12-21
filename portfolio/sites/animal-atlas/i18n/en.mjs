@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Mammal', 'Mammals'], birds: ['Bird', 'Birds'], reptiles: ['Reptile', 'Reptiles'], amphibians: ['Amphibian', 'Amphibians'], fish: ['Fish', 'Fish'], sharks: ['Shark or ray', 'Sharks & rays'],
     arachnids: ['Arachnid', 'Spiders & scorpions'], molluscs: ['Mollusc', 'Molluscs'], butterflies: ['Butterfly or moth', 'Butterflies & moths'], beetles: ['Beetle', 'Beetles'], hymenoptera: ['Bee, wasp or ant', 'Bees, wasps & ants'], dragonflies: ['Dragonfly', 'Dragonflies'], crustaceans: ['Crustacean', 'Crustaceans'],
+    insects: ['Insect', 'Other insects'], echinoderms: ['Echinoderm', 'Starfish & urchins'], cnidarians: ['Cnidarian', 'Jellyfish & corals'], myriapods: ['Myriapod', 'Centipedes & millipedes'],
     dog: ['Dog breed', 'Dog breeds'], cat: ['Cat breed', 'Cat breeds'], horse: ['Horse breed', 'Horse breeds'], cattle: ['Cattle breed', 'Cattle breeds'], sheep: ['Sheep breed', 'Sheep breeds'], goat: ['Goat breed', 'Goat breeds'], pig: ['Pig breed', 'Pig breeds'], rabbit: ['Rabbit breed', 'Rabbit breeds'],
     chicken: ['Chicken breed', 'Chicken breeds'], pigeon: ['Pigeon breed', 'Pigeon breeds'], duck: ['Duck breed', 'Duck breeds'], goose: ['Goose breed', 'Goose breeds'], turkey: ['Turkey breed', 'Turkey breeds'], donkey: ['Donkey breed', 'Donkey breeds'], buffalo: ['Water buffalo breed', 'Water buffalo breeds'], canary: ['Canary breed', 'Canary breeds'], cavy: ['Guinea pig breed', 'Guinea pig breeds'],
   },

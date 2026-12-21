@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Ssak', 'Ssaki'], birds: ['Ptak', 'Ptaki'], reptiles: ['Gad', 'Gady'], amphibians: ['Płaz', 'Płazy'], fish: ['Ryba', 'Ryby'], sharks: ['Rekin lub płaszczka', 'Rekiny i płaszczki'],
     arachnids: ['Pajęczak', 'Pająki i skorpiony'], molluscs: ['Mięczak', 'Mięczaki'], butterflies: ['Motyl', 'Motyle i ćmy'], beetles: ['Chrząszcz', 'Chrząszcze'], hymenoptera: ['Błonkówka', 'Pszczoły, osy i mrówki'], dragonflies: ['Ważka', 'Ważki'], crustaceans: ['Skorupiak', 'Skorupiaki'],
+    insects: ['Owad', 'Inne owady'], echinoderms: ['Szkarłupień', 'Rozgwiazdy i jeżowce'], cnidarians: ['Parzydełkowiec', 'Meduzy i koralowce'], myriapods: ['Wij', 'Wije'],
     dog: ['Rasa psa', 'Rasy psów'], cat: ['Rasa kota', 'Rasy kotów'], horse: ['Rasa konia', 'Rasy koni'], cattle: ['Rasa bydła', 'Rasy bydła'], sheep: ['Rasa owcy', 'Rasy owiec'], goat: ['Rasa kozy', 'Rasy kóz'], pig: ['Rasa świni', 'Rasy świń'], rabbit: ['Rasa królika', 'Rasy królików'],
     chicken: ['Rasa kury', 'Rasy kur'], pigeon: ['Rasa gołębia', 'Rasy gołębi'], duck: ['Rasa kaczki', 'Rasy kaczek'], goose: ['Rasa gęsi', 'Rasy gęsi'], turkey: ['Rasa indyka', 'Rasy indyków'], donkey: ['Rasa osła', 'Rasy osłów'], buffalo: ['Rasa bawołu', 'Rasy bawołów'], canary: ['Rasa kanarka', 'Rasy kanarków'], cavy: ['Rasa świnki morskiej', 'Rasy świnek morskich'],
   },

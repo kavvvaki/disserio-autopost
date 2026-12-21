@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Säugetier', 'Säugetiere'], birds: ['Vogel', 'Vögel'], reptiles: ['Reptil', 'Reptilien'], amphibians: ['Amphibie', 'Amphibien'], fish: ['Fisch', 'Fische'], sharks: ['Hai oder Rochen', 'Haie & Rochen'],
     arachnids: ['Spinnentier', 'Spinnen & Skorpione'], molluscs: ['Weichtier', 'Weichtiere'], butterflies: ['Schmetterling', 'Schmetterlinge & Motten'], beetles: ['Käfer', 'Käfer'], hymenoptera: ['Hautflügler', 'Bienen, Wespen & Ameisen'], dragonflies: ['Libelle', 'Libellen'], crustaceans: ['Krebstier', 'Krebstiere'],
+    insects: ['Insekt', 'Weitere Insekten'], echinoderms: ['Stachelhäuter', 'Seesterne & Seeigel'], cnidarians: ['Nesseltier', 'Quallen & Korallen'], myriapods: ['Tausendfüßer', 'Hundert- & Tausendfüßer'],
     dog: ['Hunderasse', 'Hunderassen'], cat: ['Katzenrasse', 'Katzenrassen'], horse: ['Pferderasse', 'Pferderassen'], cattle: ['Rinderrasse', 'Rinderrassen'], sheep: ['Schafrasse', 'Schafrassen'], goat: ['Ziegenrasse', 'Ziegenrassen'], pig: ['Schweinerasse', 'Schweinerassen'], rabbit: ['Kaninchenrasse', 'Kaninchenrassen'],
     chicken: ['Hühnerrasse', 'Hühnerrassen'], pigeon: ['Taubenrasse', 'Taubenrassen'], duck: ['Entenrasse', 'Entenrassen'], goose: ['Gänserasse', 'Gänserassen'], turkey: ['Putenrasse', 'Putenrassen'], donkey: ['Eselrasse', 'Eselrassen'], buffalo: ['Wasserbüffelrasse', 'Wasserbüffelrassen'], canary: ['Kanarienrasse', 'Kanarienrassen'], cavy: ['Meerschweinchenrasse', 'Meerschweinchenrassen'],
   },

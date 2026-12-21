@@ -1,28 +1,32 @@
 // Faunary server-side renderer (Worker; importable in Node for tests). Async: entity data comes from static shards.
 import { entitySlug, idFromSlug, shardOf, RANK } from './slug.mjs';
+import { profilePage } from './profile-render.mjs';
+import PROFILES from './profiles/index.mjs';
+import X18 from './i18n/extra.mjs';
+import { EMBLEM, EMBLEMS } from './themes.mjs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
 const OG = { en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', nl: 'nl_NL', pl: 'pl_PL', tr: 'tr_TR', ru: 'ru_RU', uk: 'uk_UA', kk: 'kk_KZ', vi: 'vi_VN', id: 'id_ID' };
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
-export const SPECIES = ['mammals', 'birds', 'reptiles', 'amphibians', 'fish', 'sharks', 'arachnids', 'molluscs', 'butterflies', 'beetles', 'hymenoptera', 'dragonflies', 'crustaceans'];
+export const SPECIES = ['mammals', 'birds', 'reptiles', 'amphibians', 'fish', 'sharks', 'arachnids', 'molluscs', 'butterflies', 'beetles', 'hymenoptera', 'dragonflies', 'insects', 'crustaceans', 'echinoderms', 'cnidarians', 'myriapods'];
 export const BREEDS = ['dog', 'cat', 'horse', 'cattle', 'sheep', 'goat', 'pig', 'rabbit', 'chicken', 'pigeon', 'duck', 'goose', 'turkey', 'donkey', 'buffalo', 'canary', 'cavy'];
 const GROUPS = [...SPECIES, ...BREEDS];
-export const ACC = { mammals: '#e8a95b', birds: '#7cc6f5', reptiles: '#9bd06f', amphibians: '#3fdc9a', fish: '#4cc9f0', sharks: '#6c9fe0', arachnids: '#c58bff', molluscs: '#f59c8f', butterflies: '#ff8fb4', beetles: '#d9a86c', hymenoptera: '#ffcf5a', dragonflies: '#57d3e6', crustaceans: '#ff7f5c' };
-const accOf = (g) => ACC[g] || '#e9c46a';
+export const ACC = { mammals: '#e8a95b', birds: '#7cc6f5', reptiles: '#9bd06f', amphibians: '#3fdc9a', fish: '#4cc9f0', sharks: '#6c9fe0', arachnids: '#c58bff', molluscs: '#f59c8f', butterflies: '#ff8fb4', beetles: '#d9a86c', hymenoptera: '#ffcf5a', dragonflies: '#57d3e6', crustaceans: '#ff7f5c', insects: '#a8d65c', echinoderms: '#ff9a3c', cnidarians: '#ff6fd8', myriapods: '#c9a27a' };
+export const accOf = (g) => ACC[g] || '#e9c46a';
 const PAGE_SLUGS = ['about', 'methodology', 'privacy', 'terms', 'contact'];
 const PER = 48, CHUNK = 480;
 
-const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
-const strip = (s) => String(s).replace(/<[^>]+>/g, '');
-const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
-const cap = (s, loc) => (s ? s.charAt(0).toLocaleUpperCase(loc) + s.slice(1) : s);
+export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
+export const strip = (s) => String(s).replace(/<[^>]+>/g, '');
+export const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+export const cap = (s, loc) => (s ? s.charAt(0).toLocaleUpperCase(loc) + s.slice(1) : s);
 export const nameOf = (r, loc) => cap(r.l?.[loc] || r.l?.en || r.tn || '', loc);
-const low = (L, loc, s) => (L.meta.noLower ? s : String(s).toLocaleLowerCase(loc));
+export const low = (L, loc, s) => (L.meta.noLower ? s : String(s).toLocaleLowerCase(loc));
 const hasName = (r, loc) => !!(r.l?.[loc] || (loc === 'en' && r.tn));
 
 // ---------- numbers & units ----------
-const nf = (loc, v, d = 1) => { try { return new Intl.NumberFormat(loc, { maximumFractionDigits: d }).format(v); } catch { return String(Math.round(v * 10 ** d) / 10 ** d); } };
+export const nf = (loc, v, d = 1) => { try { return new Intl.NumberFormat(loc, { maximumFractionDigits: d }).format(v); } catch { return String(Math.round(v * 10 ** d) / 10 ** d); } };
 const sig = (v) => (v >= 100 ? 0 : v >= 10 ? 1 : v >= 1 ? 1 : 2);
 export function fmtMass(loc, L, kg) {
   if (!kg) return null; const f = L.f;
@@ -64,22 +68,26 @@ export const urls = {
   group: (loc, g, page = 1) => `/${loc}/${g}/${page > 1 ? `page/${page}/` : ''}`,
   end: (loc, page = 1) => `/${loc}/endangered/${page > 1 ? `page/${page}/` : ''}`,
   compare: (loc) => `/${loc}/compare/`,
+  pack: (loc) => `/${loc}/pack/`,
+  collection: (loc) => `/${loc}/collection/`,
+  quiz: (loc) => `/${loc}/quiz/`,
   entity: (loc, g, name, id) => `/${loc}/${g}/${entitySlug(name, id)}/`,
   page: (loc, p) => `/${loc}/${p}/`,
 };
-const eUrl = (loc, r) => urls.entity(loc, r.g, nameOf(r, loc), r.id);
+export const eUrl = (loc, r) => urls.entity(loc, r.g, nameOf(r, loc), r.id);
 
 // ---------- shell ----------
 const LOGO = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d58b"/><stop offset=".5" stop-color="#e8a95b"/><stop offset="1" stop-color="#b06ab3"/></linearGradient></defs><rect x="7" y="3" width="17" height="24" rx="3" transform="rotate(-12 16 16)" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".55"/><rect x="8" y="4" width="17" height="24" rx="3" fill="#0f1714" stroke="url(#lg)" stroke-width="1.8"/><path d="M16.5 10.5c2.6 0 4.5 2.2 4.5 4.8 0 3.9-4.5 7.2-4.5 7.2s-4.5-3.3-4.5-7.2c0-2.6 1.9-4.8 4.5-4.8z" fill="url(#lg)"/><circle cx="16.5" cy="15.2" r="1.6" fill="#0f1714"/></svg>';
 
-function shell(ctx, { title, description, path, alts, body, ld = [], robots, ogImage, bodyClass = '', preloadImg }) {
+export function shell(ctx, { title, description, path, alts, body, ld = [], robots, ogImage, bodyClass = '', preloadImg, extraHead = '', extraScripts = '' }) {
   const { loc, L, origin, assets, site } = ctx;
   const S = L.site;
   const canon = `${origin}${path}`;
   const altLinks = alts && alts.length > 1 ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${(alts.find(([l]) => l === 'en') || alts[0])[1]}">` : '';
   const langMenu = (alts && alts.length > 1 ? alts : ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}><b>${l.toUpperCase()}</b> ${NATIVE[l]}</a>`).join('');
   const sub = ['ru', 'uk', 'kk'].includes(loc) ? 'cyrillic' : loc === 'vi' ? 'vietnamese' : 'latin';
-  const cfg = { loc, s: S.search, none: S.notFoundText.split('.')[0], g: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])) };
+  const X = X18[loc] || X18.en;
+  const cfg = { loc, s: S.search, none: S.notFoundText.split('.')[0], g: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), gp: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][1]])), st: Object.fromEntries(Object.entries(L.status).map(([k, v]) => [k, v])), x: X, em: EMBLEM, f: { weight: L.f.weight, length: L.f.length, lifespan: L.f.lifespan, kg: L.f.kg, g: L.f.g, t: L.f.t, cm: L.f.cm, m: L.f.m, yr: L.f.yr, mo: L.f.mo, lb: L.f.lb, ft: L.f.ft, in: L.f.in }, units: L.meta.units, open: L.site.open };
   return `<!doctype html>
 <html lang="${loc}" data-theme="dark">
 <head>
@@ -94,7 +102,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, ogI
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant-${sub}-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-${preloadImg ? `<link rel="preload" as="image" href="${preloadImg}" fetchpriority="high">` : ''}
+${preloadImg ? `<link rel="preload" as="image" href="${preloadImg}" fetchpriority="high">` : ''}${extraHead}
 <script>try{var t=localStorage.getItem('fy.theme');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
@@ -102,11 +110,11 @@ ${site.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${s
 ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}" crossorigin="anonymous"></script>` : ''}
 </head>
 <body class="${bodyClass}">
-<a class="skip" href="#main">${esc(S.skip)}</a>
-<div class="bg-topo" aria-hidden="true"></div><div class="bg-grain" aria-hidden="true"></div>
+<a class="skip" href="#main">${esc(S.skip)}</a>${EMBLEMS.replace('</defs>', '<symbol id="e-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></defs>')}
+<div class="bg-topo" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="${urls.home(loc)}" aria-label="Faunary">${LOGO}<span>Faun<i>ary</i></span></a>
-<nav class="nav" aria-label="main"><a href="${urls.animals(loc)}">${esc(S.nav.explore)}</a><a href="${urls.breeds(loc)}">${esc(S.nav.breeds)}</a><a href="${urls.end(loc)}">${esc(S.nav.endangered)}</a><a href="${urls.compare(loc)}">${esc(S.nav.compare)}</a></nav>
+<nav class="nav" aria-label="main"><a href="${urls.animals(loc)}">${esc(S.nav.explore)}</a><a href="${urls.breeds(loc)}">${esc(S.nav.breeds)}</a><a href="${urls.end(loc)}">${esc(S.nav.endangered)}</a><a href="${urls.pack(loc)}">${esc(X.packTitle)}</a><a href="${urls.quiz(loc)}">${esc(X.quiz)}</a><a href="${urls.compare(loc)}">${esc(S.nav.compare)}</a></nav>
 <div class="tools">
 <button class="search-btn" type="button" data-search aria-label="${esc(S.searchShort)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(S.searchShort)}</span><kbd>/</kbd></button>
 <details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div class="lang-menu">${langMenu}</div></details>
@@ -116,51 +124,61 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 <footer class="foot"><div class="wrap">
 <div class="foot-brand"><a class="logo" href="${urls.home(loc)}">${LOGO}<span>Faun<i>ary</i></span></a><p>${esc(S.tagline)}</p></div>
 <nav class="foot-groups">${SPECIES.map((g) => `<a href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${esc(L.groups[g][1])}</a>`).join('')}</nav>
-<nav class="foot-legal">${PAGE_SLUGS.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.legal[p])}</a>`).join('')}</nav>
+<nav class="foot-legal"><a href="${urls.pack(loc)}">${esc(X.packTitle)}</a><a href="${urls.collection(loc)}">${esc(X.collection)}</a><a href="${urls.quiz(loc)}">${esc(X.quiz)}</a>${PAGE_SLUGS.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.legal[p])}</a>`).join('')}</nav>
 <p class="foot-note">${esc(S.footer)}</p>
 </div></footer>
 <dialog class="search" id="search"><form method="dialog" class="search-box"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" autocomplete="off" spellcheck="false" placeholder="${esc(S.search)}" aria-label="${esc(S.search)}"><button value="close" aria-label="Esc">Esc</button></form><ul class="search-res" role="listbox"></ul></dialog>
 <script type="application/json" id="fy-config">${json(cfg)}</script>
 <script src="${assets['site.js']}" defer></script>
-<script type="module" src="${assets['app.js']}"></script>
+<script type="module" src="${assets['app.js']}"></script>${extraScripts}
 </body></html>`;
 }
 
 // ---------- components ----------
 function stat(L, label, val, v) { return val ? `<div><dt>${esc(label)}</dt><dd>${esc(val)}</dd><b style="--v:${v.toFixed(2)}"></b></div>` : ''; }
 export function card(ctx, r, { big = false, eager = false, href = true, flip = false } = {}) {
-  const { loc, L } = ctx; const f = L.f;
+  const { loc, L } = ctx; const f = L.f; const X = X18[loc] || X18.en;
   const name = nameOf(r, loc); const s = r.s || (r.b ? 'BR' : 'NE');
   const rar = s === 'BR' ? L.groups[r.g][0] : L.status[s][1];
   const kind = L.groups[r.g]?.[0] || '';
-  const img = thumb(r.img, r.ih, big ? 500 : 330);
+  const th = r.th || (r.b ? 'breed' : 'carn');
+  const w = big ? 500 : 330;
+  const img = thumb(r.img, r.ih, w), img2 = thumb(r.img, r.ih, big ? 960 : 500), bg = thumb(r.img, r.ih, 60);
   const stats = [stat(L, f.weight, fmtMass(loc, L, r.m), statV.m(r.m)), stat(L, f.length, fmtLen(loc, L, r.len || r.h), statV.len(r.len || r.h)), stat(L, f.lifespan, fmtLife(loc, L, r.life), statV.life(r.life))].filter(Boolean);
+  const ct = (Array.isArray(r.ct) ? r.ct : String(r.ct || '').split(',')).filter(Boolean);
+  const geo = ct.length ? `<p class="c-geo"><svg aria-hidden="true"><use href="#e-globe"/></svg>${esc(ct.slice(0, 2).map((c) => X[c]).join(' · '))}${ct.length > 2 ? ` +${ct.length - 2}` : ''}</p>` : '';
   const tag = href ? 'a' : 'div';
   const front = `<div class="c-face c-front">
-<div class="c-top"><span class="c-name">${esc(name)}</span><span class="c-gem" title="${esc(s === 'BR' ? kind : L.status[s][0])}">${s === 'BR' ? '★' : s}</span></div>
-<div class="c-art">${img ? `<img src="${img}" alt="${esc(name)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''} referrerpolicy="no-referrer-when-downgrade">` : `<span class="c-noimg">${esc(name.charAt(0))}</span>`}</div>
+<div class="c-top"><svg class="c-emb" aria-hidden="true"><use href="#e-${EMBLEM[th] || 'paw'}"/></svg><span class="c-name">${esc(name)}</span><span class="c-gem" title="${esc(s === 'BR' ? kind : L.status[s][0])}">${s === 'BR' ? '★' : s}</span></div>
+<div class="c-art"${bg && big ? ` style="--bg:url('${bg}')"` : ''}>${img ? `<img src="${img}" srcset="${img} ${w}w, ${img2} ${big ? 960 : 500}w" sizes="${big ? '(max-width: 600px) 86vw, 380px' : '(max-width: 600px) 46vw, 240px'}" alt="${esc(name)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}>` : `<span class="c-noimg">${esc(name.charAt(0))}</span>`}</div>
 <div class="c-type">${r.tn && !r.b ? `<i>${esc(r.tn)}</i>` : esc(kind)}</div>
-${stats.length ? `<dl class="c-stats">${stats.join('')}</dl>` : `<p class="c-blank">${(r.fa || r.tax?.family?.[1]) && !r.b ? `<span>${esc(f.family)}</span> <i>${esc(r.fa || r.tax.family[1])}</i>` : esc(kind)}</p>`}
+${geo}${stats.length ? `<dl class="c-stats">${stats.slice(0, big ? 3 : 2).join('')}</dl>` : ''}
 <div class="c-foot"><span>№ ${r.id}</span><span class="c-rar">${esc(rar)}</span></div>
 <span class="c-foil" aria-hidden="true"></span><span class="c-glare" aria-hidden="true"></span></div>`;
-  const back = flip ? backFace(ctx, r) : '';
-  return `<${tag} class="card r-${s}${big ? ' big' : ''}${flip ? ' flippable' : ''}"${href ? ` href="${eUrl(loc, r)}"` : ''} data-g="${r.g}" style="--acc:${accOf(r.g)}"><div class="card-in">${front}${back}</div></${tag}>`;
+  const back = flip ? backFace(ctx, r, X, ct) : '';
+  return `<${tag} class="card th-${th} r-${s}${big ? ' big' : ''}${flip ? ' flippable' : ''}"${href ? ` href="${eUrl(loc, r)}"` : ''} data-g="${r.g}"><div class="card-in">${front}${back}</div></${tag}>`;
 }
-function backFace(ctx, r) {
-  const { loc, L } = ctx; const f = L.f;
+function backFace(ctx, r, X, ct) {
+  const { loc, L } = ctx; const f = L.f; const T = L.t;
+  const s = r.s || (r.b ? null : 'NE');
   const rows = [];
-  const t = r.tax || {};
-  for (const k of ['order', 'family', 'genus']) if (t[k]) rows.push([f[k], `${cap(t[k][2]?.[loc] || '', loc) ? `${esc(cap(t[k][2][loc], loc))} · ` : ''}<i>${esc(t[k][1])}</i>`]);
-  if (r.tn && !r.b) rows.push([f.latin, `<i>${esc(r.tn)}</i>`]);
-  if (r.o) rows.push([f.origin, esc(r.o[loc] || r.o.en || '')]);
-  return `<div class="c-face c-back"><div class="c-top"><span class="c-name">${esc(f.taxonomy)}</span></div><ol class="c-tree">${rows.map(([k, v]) => `<li><span>${esc(k)}</span><b>${v}</b></li>`).join('')}</ol><div class="c-foot"><span>№ ${r.id}</span><span class="c-rar">${esc(L.groups[r.g][0])}</span></div><span class="c-foil" aria-hidden="true"></span></div>`;
+  if (s && s !== 'NE' && s !== 'DD') rows.push([f.status, `<b class="st r-${s}">${esc(L.status[s][0])}</b> <span>${esc(T.statusExpl[s])}</span>`]);
+  if (ct.length) rows.push([X.where, esc(ct.map((c) => X[c]).join(', '))]);
+  if (r.hb?.[loc]) rows.push([X.habitat, esc(cap(r.hb[loc], loc))]);
+  if (r.fd?.[loc]) rows.push([X.diet, esc(cap(r.fd[loc], loc))]);
+  const size = [fmtMass(loc, L, r.m), fmtLen(loc, L, r.len || r.h), fmtLife(loc, L, r.life)].filter(Boolean);
+  if (size.length) rows.push([X.size, esc(size.join(' · '))]);
+  if (r.o && (r.o[loc] || r.o.en)) rows.push([f.origin, esc(r.o[loc] || r.o.en)]);
+  if (r.tax?.family) rows.push([f.family, `${r.tax.family[2]?.[loc] ? `${esc(cap(r.tax.family[2][loc], loc))} · ` : ''}<i>${esc(r.tax.family[1])}</i>`]);
+  const d = cap(r.d?.[loc] || '', loc);
+  return `<div class="c-face c-back"><div class="c-top"><span class="c-name">${esc(nameOf(r, loc))}</span></div>${d ? `<p class="c-desc">${esc(d)}</p>` : ''}<dl class="c-facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="c-foot"><span>№ ${r.id}</span><span class="c-rar">${esc(X.tapFlip)}</span></div></div>`;
 }
-const fromRow = ([id, name, tn, s, img, ih, m], g) => ({ id, g, tn, s: s || undefined, img, ih, m, l: { _: name }, _n: name });
+const fromRow = ([id, name, tn, s, img, ih, m, g2, th, ct], g) => ({ id, g: g2 || g, tn, s: s || undefined, img, ih, m, th, ct, l: { _: name }, _n: name });
 function rowCard(ctx, row, g, eager) {
   const r = fromRow(row, g); r.l = { [ctx.loc]: row[1] }; r.b = BREEDS.includes(g) ? 1 : 0;
   return card(ctx, r, { eager });
 }
-const deck = (cards, cls = '') => `<div class="deck ${cls}">${cards.join('')}</div>`;
+export const deck = (cards, cls = '') => `<div class="deck ${cls}">${cards.join('')}</div>`;
 function pager(ctx, n, pages, mk) {
   if (pages <= 1) return '';
   const S = ctx.L.site; const out = [];
@@ -169,39 +187,53 @@ function pager(ctx, n, pages, mk) {
   for (const x of [...show].sort((a, b) => a - b)) { if (x - last > 1) out.push('<span class="gap">…</span>'); out.push(x === n ? `<span aria-current="page">${x}</span>` : `<a href="${mk(x)}">${x}</a>`); last = x; }
   return `<nav class="pager" aria-label="pages">${n > 1 ? `<a rel="prev" href="${mk(n - 1)}">← ${esc(S.prev)}</a>` : ''}${out.join('')}${n < pages ? `<a rel="next" href="${mk(n + 1)}">${esc(S.next)} →</a>` : ''}</nav>`;
 }
-const crumbs = (ctx, items) => `<nav class="crumbs" aria-label="breadcrumb">${items.map(([n, h], i) => (h && i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span>${esc(n)}</span>`)).join('<i>/</i>')}</nav>`;
-const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
-const faqLd = (qa) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
-const faqHtml = (S, qa) => `<section class="faq"><h2>${esc(S.faq)}</h2>${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>`;
+export const crumbs = (ctx, items) => `<nav class="crumbs" aria-label="breadcrumb">${items.map(([n, h], i) => (h && i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span>${esc(n)}</span>`)).join('<i>/</i>')}</nav>`;
+export const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
+export const faqLd = (qa) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+export const faqHtml = (S, qa) => `<section class="faq"><h2>${esc(S.faq)}</h2>${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>`;
 const altsAll = (ctx, fn) => ctx.locales.map((l) => [l, fn(l)]);
 const count = (ctx, g) => ctx.data.counts?.[g]?.[ctx.loc] || 0;
 
 // ---------- pages ----------
 function dayPick(ctx) {
-  const d = Math.floor(Date.now() / 864e5);
+  const pool = ctx.dayPool; const d = Math.floor(Date.now() / 864e5);
+  if (pool?.length) { const [id, name, tn, g, st, img, ih, th, desc, m, len, life, ct] = pool[d % pool.length]; return { id, g, tn, s: st || undefined, img, ih, th, m, len, life, ct: ct ? ct.split(',') : [], l: { [ctx.loc]: name }, d: { [ctx.loc]: desc } }; }
   return ctx.data.top.length ? ctx.data.top[d % ctx.data.top.length] : null;
 }
 
 function home(ctx) {
-  const { loc, L, data } = ctx; const H = L.home; const S = L.site;
+  const { loc, L, data } = ctx; const H = L.home; const S = L.site; const X = X18[loc] || X18.en;
   const top = data.top.filter((r) => hasName(r, loc));
-  const fan = top.slice(0, 5);
+  const ring = top.slice(0, 10);
   const day = dayPick(ctx);
   const dayName = day ? nameOf(day, loc) : '';
-  const tiles = SPECIES.filter((g) => count(ctx, g) > 0).map((g) => { const t = (data.groupTop[g] || [])[0]; return `<a class="tile" href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${t ? `<img src="${thumb(t.img, t.ih, 500)}" alt="" loading="lazy" decoding="async">` : ''}<span class="tile-n">${nf(loc, count(ctx, g), 0)}</span><b>${esc(L.groups[g][1])}</b></a>`; }).join('');
-  const btiles = BREEDS.filter((g) => count(ctx, g) > 0).map((g) => { const t = (data.breedsTop[g] || [])[0]; return `<a class="btile" href="${urls.group(loc, g)}">${t ? `<img src="${thumb(t.img, t.ih, 330)}" alt="" loading="lazy" decoding="async">` : ''}<b>${esc(L.groups[g][1])}</b><span>${nf(loc, count(ctx, g), 0)}</span></a>`; }).join('');
-  const legend = ['LC', 'NT', 'VU', 'EN', 'CR', 'EW', 'EX'].map((s) => `<li class="r-${s}"><span class="gem">${s}</span><b>${esc(L.status[s][1])}</b><small>${esc(L.status[s][0])}</small></li>`).join('');
+  const tiles = SPECIES.filter((g) => count(ctx, g) > 0).map((g) => { const t = (data.groupTop[g] || [])[0]; return `<a class="tile th-${t?.th || 'carn'}" href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${t ? `<img src="${thumb(t.img, t.ih, 500)}" alt="" loading="lazy" decoding="async">` : ''}<span class="tile-n">${nf(loc, count(ctx, g), 0)}</span><b>${esc(L.groups[g][1])}</b></a>`; }).join('');
+  const btiles = BREEDS.filter((g) => count(ctx, g) > 0).map((g) => { const t = (data.breedsTop[g] || [])[0]; return `<a class="btile" href="${urls.group(loc, g)}">${t ? `<span class="btile-img" style="--bg:url('${thumb(t.img, t.ih, 60)}')"><img src="${thumb(t.img, t.ih, 330)}" alt="" loading="lazy" decoding="async"></span>` : ''}<b>${esc(L.groups[g][1])}</b><span>${nf(loc, count(ctx, g), 0)}</span></a>`; }).join('');
+  const legend = ['LC', 'NT', 'VU', 'EN', 'CR', 'EW'].map((s) => `<li class="r-${s}"><span class="gem">${s}</span><b>${esc(L.status[s][1])}</b><small>${esc(L.status[s][0])}</small></li>`).join('');
   const total = nf(loc, data.total || 0, 0);
+  const facts = day ? [[L.f.weight, fmtMass(loc, L, day.m)], [L.f.length, fmtLen(loc, L, day.len || day.h)], [L.f.lifespan, fmtLife(loc, L, day.life)], [X.where, (day.ct || []).map((c) => X[c]).join(', ')]].filter(([, v]) => v) : [];
   const body = `
-<section class="hero">${day && day.img ? `<div class="hero-bg" style="background-image:url('${thumb(day.img, day.ih, 960)}')" aria-hidden="true"></div>` : ''}
-<div class="wrap hero-grid">
-<div class="hero-copy"><p class="kicker">${esc(H.kicker)}</p><h1>${H.h1}</h1><p class="lead">${esc(H.lead)}</p>
-<button class="hero-search" type="button" data-search><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(fill(S.search, { n: total }))}</span><kbd>/</kbd></button>
-<div class="cta"><a class="btn" href="${urls.animals(loc)}">${esc(H.cta)}</a><a class="btn ghost" href="${urls.compare(loc)}">${esc(H.cta2)}</a></div>
-<p class="counter"><b>${total}</b> ${esc(fill(S.count, { n: '' }).trim())}</p></div>
-<div class="fan" aria-label="${esc(H.dayTitle)}">${fan.map((r, i) => card(ctx, r, { eager: i < 2 })).join('')}</div>
+<section class="hero2">
+<div class="wrap hero2-grid">
+<div class="hero2-copy">
+<p class="kicker">${esc(H.kicker)}</p><h1>${H.h1}</h1><p class="lead">${esc(H.lead)}</p>
+<button class="hero-search" type="button" data-search><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(S.search)}</span><kbd>/</kbd></button>
+<div class="cta"><a class="btn" href="${urls.pack(loc)}">${esc(X.packOpen)} <span aria-hidden="true">✦</span></a><a class="btn ghost" href="${urls.quiz(loc)}">${esc(X.quiz)}</a></div>
+<p class="counter"><b>${total}</b> ${esc(fill(S.count, { n: '' }).trim())}</p>
+</div>
+<div class="ring-wrap"><div class="ring" data-ring aria-label="${esc(X.deckHint)}">${ring.map((r, i) => `<div class="ring-slot" style="--i:${i};--n:${ring.length}">${card(ctx, r, { eager: i < 3 })}</div>`).join('')}</div><p class="ring-hint">${esc(X.deckHint)}</p></div>
 </div></section>
-${day ? `<section class="wrap day"><div class="day-card">${card(ctx, day, { big: true })}</div><div class="day-copy"><p class="kicker">${esc(H.dayTitle)}</p><h2>${esc(dayName)}</h2>${day.tn ? `<p class="latin"><i>${esc(day.tn)}</i></p>` : ''}<p>${esc(cap(day.d?.[loc] || '', loc))}</p><a class="btn" href="${eUrl(loc, day)}">${esc(S.open)} →</a></div></section>` : ''}
+${day ? `<section class="wrap day2" data-day>
+<div class="day2-card">${card(ctx, day, { big: true })}</div>
+<div class="day2-copy"><p class="kicker"><span class="pulse"></span>${esc(X.dayTitle)} · <time data-today></time></p><h2 data-day-name>${esc(dayName)}</h2>${day.tn ? `<p class="latin"><i data-day-latin>${esc(day.tn)}</i></p>` : ''}<p class="day2-desc" data-day-desc>${esc(cap(day.d?.[loc] || '', loc))}</p>
+<dl class="day2-facts" data-day-facts>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<div class="day2-act"><a class="btn" href="${eUrl(loc, day)}" data-day-link>${esc(X.open)} →</a><button class="btn ghost" type="button" data-share>${esc(X.share)}</button></div>
+<p class="day2-next">${esc(X.dayNext)} <b data-countdown>--:--:--</b></p></div></section>` : ''}
+<section class="wrap play">
+<a class="play-tile play-pack" href="${urls.pack(loc)}"><span class="play-cards" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(X.packTitle)}</b><p>${esc(X.packLead)}</p><span class="btn">${esc(X.packOpen)}</span></a>
+<a class="play-tile play-quiz" href="${urls.quiz(loc)}"><span class="play-q" aria-hidden="true">?</span><b>${esc(X.quiz)}</b><p>${esc(X.quizLead)}</p><span class="btn ghost">${esc(X.play)}</span></a>
+<a class="play-tile play-col" href="${urls.collection(loc)}"><span class="play-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" data-col-ring/></svg><em data-col-n>0</em></span><b>${esc(X.collection)}</b><p>${esc(X.collLead)}</p><span class="btn ghost">${esc(X.collection)} →</span></a>
+</section>
 <section class="wrap block"><div class="block-h"><h2>${esc(H.groupsTitle)}</h2><a href="${urls.animals(loc)}">${esc(S.more)} →</a></div><div class="tiles">${tiles}</div></section>
 <section class="block legendary"><div class="wrap"><div class="block-h"><h2>${esc(H.endTitle)}</h2><a href="${urls.end(loc)}">${esc(S.more)} →</a></div><p class="sub">${esc(H.endLead)}</p></div><div class="rail">${data.cr.filter((r) => hasName(r, loc)).slice(0, 16).map((r) => card(ctx, r)).join('')}</div></section>
 <section class="wrap block"><div class="block-h"><h2>${esc(H.breedsTitle)}</h2><a href="${urls.breeds(loc)}">${esc(S.more)} →</a></div><div class="btiles">${btiles}</div></section>
@@ -209,7 +241,18 @@ ${day ? `<section class="wrap day"><div class="day-card">${card(ctx, day, { big:
 <section class="wrap block cmp-teaser"><div><h2>${esc(H.compareTitle)}</h2><p class="sub">${esc(H.compareLead)}</p><a class="btn" href="${urls.compare(loc)}">${esc(H.cta2)} →</a></div>${sizeSvg(ctx, top.find((r) => r.len || r.h) || top[0], 'teaser')}</section>
 <div class="wrap">${faqHtml(S, H.faq)}</div>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Faunary', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc, description: H.description, publisher: { '@type': 'Organization', name: 'Disserio', url: 'https://disserio.com' }, potentialAction: { '@type': 'SearchAction', target: `${ctx.origin}${urls.animals(loc)}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, faqLd(H.faq)];
-  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: altsAll(ctx, urls.home), body, ld, bodyClass: 'is-home', preloadImg: fan[0] ? thumb(fan[0].img, fan[0].ih, 330) : null });
+  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: altsAll(ctx, urls.home), body, ld, bodyClass: 'is-home', preloadImg: ring[0] ? thumb(ring[0].img, ring[0].ih, 330) : null });
+}
+
+function playPage(ctx, kind) {
+  const { loc, L } = ctx; const S = L.site; const X = X18[loc] || X18.en;
+  const T = { pack: [X.packTitle, X.packLead], collection: [X.collection, X.collLead], quiz: [X.quiz, X.quizLead] }[kind];
+  const items = [['Faunary', urls.home(loc)], [T[0], urls[kind](loc)]];
+  const inner = kind === 'pack' ? `<div class="pack" data-pack><div class="pack-stage"><button class="pack-box" type="button" data-pack-open><span class="pack-glow"></span><span class="pack-logo">Faun<i>ary</i></span><span class="pack-cta">${esc(X.packOpen)}</span></button><div class="pack-cards" hidden></div></div><p class="pack-msg" data-pack-msg></p><p class="pack-links"><a href="${urls.collection(loc)}">${esc(X.collection)} →</a> · <a href="${urls.quiz(loc)}">${esc(X.quiz)} →</a></p></div>`
+    : kind === 'collection' ? `<div class="coll" data-coll><p class="coll-sum" data-coll-sum></p><div class="coll-groups" data-coll-groups></div><div class="deck grid" data-coll-grid></div><p class="coll-empty" hidden>${esc(X.collEmpty)} <a class="btn" href="${urls.pack(loc)}">${esc(X.packOpen)}</a></p></div>`
+    : `<div class="quiz" data-quiz><div class="quiz-head"><span data-quiz-step></span><span>${esc(X.quizScore)}: <b data-quiz-score>0</b></span><span>${esc(X.quizBest)}: <b data-quiz-best>0</b></span></div><div class="quiz-photo"><img alt="" data-quiz-img><div class="quiz-fb" data-quiz-fb></div></div><div class="quiz-opts" data-quiz-opts></div><div class="quiz-end" hidden><button class="btn" type="button" data-quiz-again>${esc(X.quizAgain)}</button></div><button class="btn quiz-start" type="button" data-quiz-start>${esc(X.quizStart)}</button></div>`;
+  const body = `<section class="wrap page-h">${crumbs(ctx, items)}<h1>${esc(T[0])}</h1><p class="lead">${esc(T[1])}</p></section><section class="wrap play-page">${inner}</section>`;
+  return shell(ctx, { title: `${T[0]} | Faunary`, description: T[1], path: urls[kind](loc), alts: altsAll(ctx, urls[kind]), body, ld: [crumbLd(ctx, items)], robots: kind === 'collection' ? 'noindex,follow' : null });
 }
 
 function hub(ctx, kind) {
@@ -240,8 +283,7 @@ async function listing(ctx, g, page) {
   const off = (page - 1) * PER - chunk * CHUNK;
   const slice = rows.slice(off, off + PER);
   const ctxCards = slice.map((row, i) => {
-    const r = fromRow(row, isEnd ? null : g); r.l = { [loc]: row[1] };
-    if (isEnd) { r.g = row[7] || 'mammals'; }
+    const r = fromRow(row, isEnd ? 'mammals' : g); r.l = { [loc]: row[1] };
     r.b = BREEDS.includes(r.g) ? 1 : 0;
     return { r, html: card(ctx, r, { eager: i < 4 }) };
   });
@@ -262,7 +304,7 @@ async function listing(ctx, g, page) {
 }
 
 // size next to a person (170 cm)
-function sizeSvg(ctx, r, cls = '') {
+export function sizeSvg(ctx, r, cls = '') {
   if (!r) return '';
   const { loc, L } = ctx; const f = L.f;
   const len = r.len || 0, hgt = r.h || (r.len ? r.len * 0.55 : 0);
@@ -307,7 +349,7 @@ async function cmpFragment(ctx, ids) {
   return `<h2 class="cmp-verdict">${esc(fill(C.h1, { a: na, b: nb }))}</h2>${verdict ? `<p class="cmp-verdict sub">${esc(verdict)}</p>` : ''}<div class="cmp-cards">${card(ctx, a)}${card(ctx, b)}</div>${sizeMulti(ctx, [a, b])}`;
 }
 
-function iucnScale(L, s) {
+export function iucnScale(L, s) {
   return `<ol class="iucn">${RANK.concat([]).map((k) => `<li class="r-${k}${k === s ? ' on' : ''}" title="${esc(L.status[k][0])}"><span>${k}</span></li>`).join('')}</ol>`;
 }
 
@@ -319,7 +361,8 @@ async function entity(ctx, g, slug) {
   if (!r || r.g !== g) return r ? { redirect: eUrl(loc, r) } : null;
   const canonical = eUrl(loc, r);
   if (canonical !== `/${loc}/${g}/${slug}/`) return { redirect: canonical };
-  const name = nameOf(r, loc); const breed = !!r.b;
+  if (PROFILES[id] && ctx.data.profiles?.includes(id)) { const pd = await ctx.load(`/p/${id}.json`); if (pd) return profilePage(ctx, r, PROFILES[id], pd, canonical); }
+  const name = nameOf(r, loc); const breed = !!r.b; const X = X18[loc] || X18.en;
   const kind = low(L, loc, L.groups[g][0]);
   const s = r.s || (breed ? null : 'NE');
   const statusName = s ? L.status[s][0] : '';
@@ -330,7 +373,7 @@ async function entity(ctx, g, slug) {
   const descr = cap(r.d?.[loc] || '', loc);
   const lead = [breed ? fill(T.leadBreed, { name, kind }) : family ? fill(T.leadSpecies, { name, family }) : '', origin ? fill(T.leadOrigin, { origin }) : '', ...facts, s && !breed ? fill(T.statusLine, { status: low(L, loc, statusName) }) : ''].filter(Boolean).join(' ');
   const ratio = r.m ? (r.m >= 70 ? fill(T.heavier, { x: nf(loc, r.m / 70, r.m / 70 < 10 ? 1 : 0) }) : fill(T.lighter, { x: nf(loc, 70 / r.m, 70 / r.m < 10 ? 1 : 0) })) : '';
-  const rows = [[f.latin, r.tn && !breed ? `<i>${esc(r.tn)}</i>` : ''], [f.class, `<a href="${urls.group(loc, g)}">${esc(L.groups[g][0])}</a>`], [f.order, r.tax?.order ? `<i>${esc(r.tax.order[1])}</i>` : ''], [f.family, family ? esc(family) : ''], [f.genus, r.tax?.genus ? `<i>${esc(r.tax.genus[1])}</i>` : ''], [f.origin, esc(origin)], [f.weight, esc(mass || '')], [f.length, esc(len || '')], [f.height, esc(hgt || '')], [f.lifespan, esc(life || '')], [f.status, s && !breed ? `${esc(statusName)} <span class="gem-s r-${s}">${s}</span>` : '']].filter(([, v]) => v);
+  const rows = [[f.latin, r.tn && !breed ? `<i>${esc(r.tn)}</i>` : ''], [f.class, `<a href="${urls.group(loc, g)}">${esc(L.groups[g][0])}</a>`], [f.order, r.tax?.order ? `<i>${esc(r.tax.order[1])}</i>` : ''], [f.family, family ? esc(family) : ''], [f.genus, r.tax?.genus ? `<i>${esc(r.tax.genus[1])}</i>` : ''], [f.origin, esc(origin)], [f.weight, esc(mass || '')], [f.length, esc(len || '')], [f.height, esc(hgt || '')], [f.lifespan, esc(life || '')], [f.status, s && !breed ? `${esc(statusName)} <span class="gem-s r-${s}">${s}</span>` : ''], [X.where, esc((r.ct || []).map((c) => X[c]).join(', '))], [X.habitat, esc(cap(r.hb?.[loc] || '', loc))], [X.diet, esc(cap(r.fd?.[loc] || '', loc))]].filter(([, v]) => v);
   const qa = [];
   if (mass) qa.push([fill(T.faqWeight, { name }), fill(T.faqWeightA, { name, v: mass })]);
   if (life) qa.push([fill(T.faqLife, { name }), fill(T.faqLifeA, { name, v: life })]);
@@ -345,7 +388,7 @@ async function entity(ctx, g, slug) {
 ${r.img ? `<div class="entity-bg" style="background-image:url('${thumb(r.img, r.ih, 960)}')" aria-hidden="true"></div>` : ''}
 <div class="wrap">${crumbs(ctx, items)}
 <div class="entity-grid">
-<figure class="entity-card">${card(ctx, r, { big: true, eager: true, href: false, flip: !breed || !!r.o })}${!breed || r.o ? `<button class="flip-btn" type="button" data-flip>↻ ${esc(f.flip)}</button>` : ''}${credit}</figure>
+<figure class="entity-card">${card(ctx, r, { big: true, eager: true, href: false, flip: true })}${true ? `<button class="flip-btn" type="button" data-flip>↻ ${esc(f.flip)}</button>` : ''}${credit}</figure>
 <div class="entity-copy">
 <p class="kicker">${esc(L.groups[g][0])}${s && !breed ? ` · <span class="rar r-${s}">${esc(L.status[s][1])}</span>` : ''}</p>
 <h1>${esc(name)}</h1>${r.tn && !breed && r.tn.toLowerCase() !== name.toLowerCase() ? `<p class="latin"><i>${esc(r.tn)}</i></p>` : ''}
@@ -397,12 +440,13 @@ export async function route(ctx, path) {
   const parts = path.split('/').filter(Boolean).slice(1);
   const ok = (html) => ({ html });
   const nf404 = () => ({ html: notFound(ctx), status: 404 });
-  if (!parts.length) return ok(home(ctx));
+  if (!parts.length) { ctx.dayPool = await ctx.load(`/s/day-${ctx.loc}.json`); return ok(home(ctx)); }
   const [a, b, c, d] = parts;
   if (parts.length === 1) {
     if (a === 'animals') return ok(hub(ctx, 'animals'));
     if (a === 'breeds') return ok(hub(ctx, 'breeds'));
     if (a === 'compare') return ok(compare(ctx));
+    if (a === 'pack' || a === 'collection' || a === 'quiz') return ok(playPage(ctx, a));
     if (PAGE_SLUGS.includes(a)) return ok(simplePage(ctx, a));
     if (a === 'endangered' || GROUPS.includes(a)) { const h = await listing(ctx, a, 1); return h ? ok(h) : nf404(); }
     return nf404();
@@ -423,7 +467,7 @@ export function sitemapIndex(origin, locales, data) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...core, ...ent].join('\n')}\n</sitemapindex>`;
 }
 export function coreUrls(loc, data) {
-  const out = [urls.home(loc), urls.animals(loc), urls.breeds(loc), urls.compare(loc), ...PAGE_SLUGS.map((p) => urls.page(loc, p))];
+  const out = [urls.home(loc), urls.animals(loc), urls.breeds(loc), urls.compare(loc), urls.pack(loc), urls.quiz(loc), ...PAGE_SLUGS.map((p) => urls.page(loc, p))];
   for (const g of GROUPS) { const n = data?.counts?.[g]?.[loc] || 0; for (let p = 1; p <= Math.ceil(n / PER); p++) out.push(urls.group(loc, g, p)); }
   const e = data?.endCounts?.[loc] || 0; for (let p = 1; p <= Math.max(1, Math.ceil(e / PER)); p++) out.push(urls.end(loc, p));
   return out;

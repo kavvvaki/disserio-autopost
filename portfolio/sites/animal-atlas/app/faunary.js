@@ -53,3 +53,5 @@ if (cmp) {
   res.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); pick[active] = +a.dataset.id; cmp.querySelector(`[data-cmp="${active}"]`).value = a.querySelector('b').textContent; res.innerHTML = ''; if (active === 'a') active = 'b'; history.replaceState(null, '', `#${pick.a || ''}${pick.b ? `-${pick.b}` : ''}`); show(); });
   const h = location.hash.slice(1).split('-').map(Number).filter(Boolean); if (h[0]) { pick.a = h[0]; active = 'b'; } if (h[1]) { pick.b = h[1]; show(); }
 }
+import { initPlay } from './play.js';
+initPlay(cfg);

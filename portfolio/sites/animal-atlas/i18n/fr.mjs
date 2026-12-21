@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Mammifère', 'Mammifères'], birds: ['Oiseau', 'Oiseaux'], reptiles: ['Reptile', 'Reptiles'], amphibians: ['Amphibien', 'Amphibiens'], fish: ['Poisson', 'Poissons'], sharks: ['Requin ou raie', 'Requins et raies'],
     arachnids: ['Arachnide', 'Araignées et scorpions'], molluscs: ['Mollusque', 'Mollusques'], butterflies: ['Papillon', 'Papillons et mites'], beetles: ['Coléoptère', 'Coléoptères'], hymenoptera: ['Hyménoptère', 'Abeilles, guêpes et fourmis'], dragonflies: ['Libellule', 'Libellules'], crustaceans: ['Crustacé', 'Crustacés'],
+    insects: ['Insecte', 'Autres insectes'], echinoderms: ['Échinoderme', 'Étoiles et oursins'], cnidarians: ['Cnidaire', 'Méduses et coraux'], myriapods: ['Myriapode', 'Mille-pattes'],
     dog: ['Race de chien', 'Races de chien'], cat: ['Race de chat', 'Races de chat'], horse: ['Race de cheval', 'Races de cheval'], cattle: ['Race bovine', 'Races bovines'], sheep: ['Race ovine', 'Races ovines'], goat: ['Race caprine', 'Races caprines'], pig: ['Race porcine', 'Races porcines'], rabbit: ['Race de lapin', 'Races de lapin'],
     chicken: ['Race de poule', 'Races de poule'], pigeon: ['Race de pigeon', 'Races de pigeon'], duck: ['Race de canard', 'Races de canard'], goose: ['Race d’oie', 'Races d’oie'], turkey: ['Race de dinde', 'Races de dinde'], donkey: ['Race d’âne', 'Races d’âne'], buffalo: ['Race de buffle', 'Races de buffle'], canary: ['Race de canari', 'Races de canari'], cavy: ['Race de cochon d’Inde', 'Races de cochon d’Inde'],
   },

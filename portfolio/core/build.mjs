@@ -25,6 +25,11 @@ async function buildSite(id) {
   await put('app.js', Buffer.from(js.outputFiles[0].contents));
   await put('site.js', await readFile(join(dir, cfg.siteJs)));
   await cp(join(dir, 'brand/fonts'), join(out, 'assets/fonts'), { recursive: true });
+  for (const d of ['media', 'geo']) if (await stat(join(dir, d)).catch(() => null)) await cp(join(dir, d), join(out, 'assets', d), { recursive: true });
+  for (const [name, entry] of Object.entries(cfg.bundles || {})) {
+    const b = await esbuild({ entryPoints: [join(dir, entry)], bundle: true, minify: true, format: 'esm', target: 'es2020', write: false });
+    await put(name, Buffer.from(b.outputFiles[0].contents));
+  }
   for (const f of ['favicon.svg']) await writeFile(join(out, f), await readFile(join(dir, 'brand', f)));
   await writeFile(join(out, 'site.webmanifest'), JSON.stringify({ name: cfg.brand.name, short_name: cfg.brand.name, start_url: '/', display: 'standalone', background_color: '#0a0e13', theme_color: '#0a0e13', icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }));
   await writeFile(join(out, 'robots.txt'), cfg.indexable ? `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://${cfg.host}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');

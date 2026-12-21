@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Thú', 'Thú có vú'], birds: ['Chim', 'Chim'], reptiles: ['Bò sát', 'Bò sát'], amphibians: ['Lưỡng cư', 'Lưỡng cư'], fish: ['Cá', 'Cá'], sharks: ['Cá mập hoặc cá đuối', 'Cá mập & cá đuối'],
     arachnids: ['Động vật hình nhện', 'Nhện & bọ cạp'], molluscs: ['Thân mềm', 'Thân mềm'], butterflies: ['Bướm hoặc ngài', 'Bướm & ngài'], beetles: ['Bọ cánh cứng', 'Bọ cánh cứng'], hymenoptera: ['Côn trùng cánh màng', 'Ong & kiến'], dragonflies: ['Chuồn chuồn', 'Chuồn chuồn'], crustaceans: ['Giáp xác', 'Giáp xác'],
+    insects: ['Côn trùng', 'Côn trùng khác'], echinoderms: ['Da gai', 'Sao biển & cầu gai'], cnidarians: ['Thích ty bào', 'Sứa & san hô'], myriapods: ['Nhiều chân', 'Rết & cuốn chiếu'],
     dog: ['Giống chó', 'Các giống chó'], cat: ['Giống mèo', 'Các giống mèo'], horse: ['Giống ngựa', 'Các giống ngựa'], cattle: ['Giống bò', 'Các giống bò'], sheep: ['Giống cừu', 'Các giống cừu'], goat: ['Giống dê', 'Các giống dê'], pig: ['Giống lợn', 'Các giống lợn'], rabbit: ['Giống thỏ', 'Các giống thỏ'],
     chicken: ['Giống gà', 'Các giống gà'], pigeon: ['Giống bồ câu', 'Các giống bồ câu'], duck: ['Giống vịt', 'Các giống vịt'], goose: ['Giống ngỗng', 'Các giống ngỗng'], turkey: ['Giống gà tây', 'Các giống gà tây'], donkey: ['Giống lừa', 'Các giống lừa'], buffalo: ['Giống trâu', 'Các giống trâu'], canary: ['Giống hoàng yến', 'Các giống hoàng yến'], cavy: ['Giống chuột lang', 'Các giống chuột lang'],
   },

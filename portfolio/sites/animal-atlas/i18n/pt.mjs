@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Mamífero', 'Mamíferos'], birds: ['Ave', 'Aves'], reptiles: ['Réptil', 'Répteis'], amphibians: ['Anfíbio', 'Anfíbios'], fish: ['Peixe', 'Peixes'], sharks: ['Tubarão ou raia', 'Tubarões e raias'],
     arachnids: ['Aracnídeo', 'Aranhas e escorpiões'], molluscs: ['Molusco', 'Moluscos'], butterflies: ['Borboleta ou mariposa', 'Borboletas e mariposas'], beetles: ['Besouro', 'Besouros'], hymenoptera: ['Himenóptero', 'Abelhas, vespas e formigas'], dragonflies: ['Libélula', 'Libélulas'], crustaceans: ['Crustáceo', 'Crustáceos'],
+    insects: ['Inseto', 'Outros insetos'], echinoderms: ['Equinodermo', 'Estrelas e ouriços-do-mar'], cnidarians: ['Cnidário', 'Águas-vivas e corais'], myriapods: ['Miriápode', 'Centopeias e piolhos-de-cobra'],
     dog: ['Raça de cão', 'Raças de cães'], cat: ['Raça de gato', 'Raças de gatos'], horse: ['Raça de cavalo', 'Raças de cavalos'], cattle: ['Raça bovina', 'Raças bovinas'], sheep: ['Raça ovina', 'Raças ovinas'], goat: ['Raça caprina', 'Raças caprinas'], pig: ['Raça suína', 'Raças suínas'], rabbit: ['Raça de coelho', 'Raças de coelhos'],
     chicken: ['Raça de galinha', 'Raças de galinhas'], pigeon: ['Raça de pombo', 'Raças de pombos'], duck: ['Raça de pato', 'Raças de patos'], goose: ['Raça de ganso', 'Raças de gansos'], turkey: ['Raça de peru', 'Raças de perus'], donkey: ['Raça de jumento', 'Raças de jumentos'], buffalo: ['Raça de búfalo', 'Raças de búfalos'], canary: ['Raça de canário', 'Raças de canários'], cavy: ['Raça de porquinho-da-índia', 'Raças de porquinho-da-índia'],
   },

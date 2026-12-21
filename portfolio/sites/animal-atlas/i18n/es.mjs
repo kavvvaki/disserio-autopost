@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Mamífero', 'Mamíferos'], birds: ['Ave', 'Aves'], reptiles: ['Reptil', 'Reptiles'], amphibians: ['Anfibio', 'Anfibios'], fish: ['Pez', 'Peces'], sharks: ['Tiburón o raya', 'Tiburones y rayas'],
     arachnids: ['Arácnido', 'Arañas y escorpiones'], molluscs: ['Molusco', 'Moluscos'], butterflies: ['Mariposa o polilla', 'Mariposas y polillas'], beetles: ['Escarabajo', 'Escarabajos'], hymenoptera: ['Himenóptero', 'Abejas, avispas y hormigas'], dragonflies: ['Libélula', 'Libélulas'], crustaceans: ['Crustáceo', 'Crustáceos'],
+    insects: ['Insecto', 'Otros insectos'], echinoderms: ['Equinodermo', 'Estrellas y erizos de mar'], cnidarians: ['Cnidario', 'Medusas y corales'], myriapods: ['Miriápodo', 'Ciempiés y milpiés'],
     dog: ['Raza de perro', 'Razas de perro'], cat: ['Raza de gato', 'Razas de gato'], horse: ['Raza de caballo', 'Razas de caballo'], cattle: ['Raza bovina', 'Razas bovinas'], sheep: ['Raza ovina', 'Razas ovinas'], goat: ['Raza caprina', 'Razas caprinas'], pig: ['Raza porcina', 'Razas porcinas'], rabbit: ['Raza de conejo', 'Razas de conejo'],
     chicken: ['Raza de gallina', 'Razas de gallina'], pigeon: ['Raza de paloma', 'Razas de paloma'], duck: ['Raza de pato', 'Razas de pato'], goose: ['Raza de ganso', 'Razas de ganso'], turkey: ['Raza de pavo', 'Razas de pavo'], donkey: ['Raza de asno', 'Razas de asno'], buffalo: ['Raza de búfalo', 'Razas de búfalo'], canary: ['Raza de canario', 'Razas de canario'], cavy: ['Raza de cobaya', 'Razas de cobaya'],
   },

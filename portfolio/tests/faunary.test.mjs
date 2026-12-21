@@ -39,6 +39,22 @@ test('units format per locale', () => {
 });
 
 const built = existsSync('dist/_data/animal-atlas.json');
+test('lion profile page', { skip: !built }, async () => {
+  const data = JSON.parse(readFileSync('dist/_data/animal-atlas.json'));
+  const assets = JSON.parse(readFileSync('dist/_data/animal-atlas.assets.json'));
+  const load = async (p) => { try { return JSON.parse(readFileSync(`dist/faunary.disserio.com${p}`)); } catch { return null; } };
+  assert.ok(data.profiles.includes(140));
+  for (const loc of R.ALL_LOCALES) {
+    const ctx = { locales: R.ALL_LOCALES, loc, L: Ls[loc], data, assets, origin: 'https://faunary.disserio.com', site: { indexable: true }, built: '2026-12-21', load };
+    const first = await R.route(ctx, `/${loc}/mammals/x-140/`); const r = await R.route(ctx, first.redirect);
+    assert.equal(r.status || 200, 200, loc);
+    assert.match(r.html, /class="pf-hero"/); assert.match(r.html, /id="range-data"/); assert.match(r.html, /id="family-data"/);
+    assert.doesNotMatch(r.html.replace(/<script type="application\/json" id="fy-config">[\s\S]*?<\/script>/, ''), /\{[a-zA-Z]+\}|undefined|NaN|null kg|>null</, loc);
+    for (const m of r.html.matchAll(/\/assets\/media\/lion\/([\w-]+\.webp)/g)) assert.ok(existsSync(`dist/faunary.disserio.com/assets/media/lion/${m[1]}`), m[1]);
+    if (loc === 'en' || loc === 'ru') assert.match(r.html, /id="natural"/);
+  }
+});
+
 test('render routes', { skip: !built }, async () => {
   const data = JSON.parse(readFileSync('dist/_data/animal-atlas.json'));
   const assets = JSON.parse(readFileSync('dist/_data/animal-atlas.assets.json'));
@@ -46,10 +62,10 @@ test('render routes', { skip: !built }, async () => {
   for (const loc of ['en', 'ru', 'de', 'vi']) {
     const ctx = { locales: R.ALL_LOCALES, loc, L: Ls[loc], data, assets, origin: 'https://faunary.disserio.com', site: { indexable: true }, built: '2026-12-21', load };
     for (const p of [`/${loc}/`, `/${loc}/animals/`, `/${loc}/breeds/`, `/${loc}/mammals/`, `/${loc}/endangered/`, `/${loc}/dog/`, `/${loc}/compare/`, `/${loc}/about/`]) {
-      const r = await R.route(ctx, p); assert.equal(r.status || 200, 200, p); assert.doesNotMatch(r.html, /\{[a-zA-Z]+\}|undefined|NaN/, p);
+      const r = await R.route(ctx, p); assert.equal(r.status || 200, 200, p); assert.doesNotMatch(r.html.replace(/<script type="application\/json" id="fy-config">[\s\S]*?<\/script>/, ''), /\{[a-zA-Z]+\}|undefined|NaN/, p);
     }
     const r = await R.route(ctx, `/${loc}/mammals/x-140/`); assert.ok(r.redirect, 'slug redirect');
-    const e = await R.route(ctx, r.redirect); assert.equal(e.status || 200, 200); assert.doesNotMatch(e.html, /\{[a-zA-Z]+\}|undefined|NaN/);
+    const e = await R.route(ctx, r.redirect); assert.equal(e.status || 200, 200); assert.doesNotMatch(e.html.replace(/<script type="application\/json" id="fy-config">[\s\S]*?<\/script>/, ''), /\{[a-zA-Z]+\}|undefined|NaN/);
     assert.equal((await R.route(ctx, `/${loc}/nope/`)).status, 404);
     assert.equal((await R.route(ctx, `/${loc}/mammals/page/99999/`)).status, 404);
   }

@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Mamalia', 'Mamalia'], birds: ['Burung', 'Burung'], reptiles: ['Reptil', 'Reptil'], amphibians: ['Amfibi', 'Amfibi'], fish: ['Ikan', 'Ikan'], sharks: ['Hiu atau pari', 'Hiu & pari'],
     arachnids: ['Araknida', 'Laba-laba & kalajengking'], molluscs: ['Moluska', 'Moluska'], butterflies: ['Kupu-kupu atau ngengat', 'Kupu-kupu & ngengat'], beetles: ['Kumbang', 'Kumbang'], hymenoptera: ['Himenoptera', 'Lebah, tawon & semut'], dragonflies: ['Capung', 'Capung'], crustaceans: ['Krustasea', 'Krustasea'],
+    insects: ['Serangga', 'Serangga lain'], echinoderms: ['Ekinodermata', 'Bintang & bulu babi'], cnidarians: ['Cnidaria', 'Ubur-ubur & karang'], myriapods: ['Miriapoda', 'Lipan & kaki seribu'],
     dog: ['Ras anjing', 'Ras anjing'], cat: ['Ras kucing', 'Ras kucing'], horse: ['Ras kuda', 'Ras kuda'], cattle: ['Ras sapi', 'Ras sapi'], sheep: ['Ras domba', 'Ras domba'], goat: ['Ras kambing', 'Ras kambing'], pig: ['Ras babi', 'Ras babi'], rabbit: ['Ras kelinci', 'Ras kelinci'],
     chicken: ['Ras ayam', 'Ras ayam'], pigeon: ['Ras merpati', 'Ras merpati'], duck: ['Ras bebek', 'Ras bebek'], goose: ['Ras angsa', 'Ras angsa'], turkey: ['Ras kalkun', 'Ras kalkun'], donkey: ['Ras keledai', 'Ras keledai'], buffalo: ['Ras kerbau', 'Ras kerbau'], canary: ['Ras kenari', 'Ras kenari'], cavy: ['Ras marmot', 'Ras marmot'],
   },
