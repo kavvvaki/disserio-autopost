@@ -3,5 +3,5 @@
   "main": "index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "r2_buckets": [{ "binding": "SITE_ONOMIA", "bucket_name": "site-onomia" }]
+  "r2_buckets": [{ "binding": "SITE_ONOMIA", "bucket_name": "site-onomia" }, { "binding": "SITE_HERBARIA", "bucket_name": "site-herbaria" }]
 }

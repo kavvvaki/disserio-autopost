@@ -50,10 +50,28 @@ import L2_uk from '../sites/name-atlas/i18n/uk.mjs';
 import L2_kk from '../sites/name-atlas/i18n/kk.mjs';
 import L2_vi from '../sites/name-atlas/i18n/vi.mjs';
 import L2_id from '../sites/name-atlas/i18n/id.mjs';
+import * as R3 from '../sites/plant-atlas/render.mjs';
+import D3 from '../dist/_data/plant-atlas.json';
+import A3 from '../dist/_data/plant-atlas.assets.json';
+import L3_en from '../sites/plant-atlas/i18n/en.mjs';
+import L3_es from '../sites/plant-atlas/i18n/es.mjs';
+import L3_de from '../sites/plant-atlas/i18n/de.mjs';
+import L3_fr from '../sites/plant-atlas/i18n/fr.mjs';
+import L3_pt from '../sites/plant-atlas/i18n/pt.mjs';
+import L3_it from '../sites/plant-atlas/i18n/it.mjs';
+import L3_nl from '../sites/plant-atlas/i18n/nl.mjs';
+import L3_pl from '../sites/plant-atlas/i18n/pl.mjs';
+import L3_tr from '../sites/plant-atlas/i18n/tr.mjs';
+import L3_ru from '../sites/plant-atlas/i18n/ru.mjs';
+import L3_uk from '../sites/plant-atlas/i18n/uk.mjs';
+import L3_kk from '../sites/plant-atlas/i18n/kk.mjs';
+import L3_vi from '../sites/plant-atlas/i18n/vi.mjs';
+import L3_id from '../sites/plant-atlas/i18n/id.mjs';
 export const BUILT = '2026-12-21';
-export const BUILD_ID = 'mxx1jla3';
+export const BUILD_ID = 'mxxknhom';
 export default {
   'faunary.disserio.com': { id: 'animal-atlas', render: R0, data: D0, assets: A0, locales: { en: L0_en, es: L0_es, de: L0_de, fr: L0_fr, pt: L0_pt, it: L0_it, nl: L0_nl, pl: L0_pl, tr: L0_tr, ru: L0_ru, uk: L0_uk, kk: L0_kk, vi: L0_vi, id: L0_id }, site: {"indexable":true,"ga4":null,"cfBeacon":null,"adsense":null,"defaultLocale":"en"} },
   'planner.disserio.com': { id: 'home-planner', render: R1, data: D1, assets: A1, locales: { en: L1_en, es: L1_es, de: L1_de, fr: L1_fr, pt: L1_pt, it: L1_it, nl: L1_nl, pl: L1_pl, tr: L1_tr, ru: L1_ru, uk: L1_uk, kk: L1_kk, vi: L1_vi, id: L1_id }, site: {"indexable":true,"ga4":null,"cfBeacon":null,"adsense":null,"defaultLocale":"en"} },
   'onomia.disserio.com': { id: 'name-atlas', render: R2, data: D2, assets: A2, locales: { en: L2_en, es: L2_es, de: L2_de, fr: L2_fr, pt: L2_pt, it: L2_it, nl: L2_nl, pl: L2_pl, tr: L2_tr, ru: L2_ru, uk: L2_uk, kk: L2_kk, vi: L2_vi, id: L2_id }, site: {"indexable":true,"ga4":null,"cfBeacon":null,"adsense":null,"defaultLocale":"en"} },
+  'herbaria.disserio.com': { id: 'plant-atlas', render: R3, data: D3, assets: A3, locales: { en: L3_en, es: L3_es, de: L3_de, fr: L3_fr, pt: L3_pt, it: L3_it, nl: L3_nl, pl: L3_pl, tr: L3_tr, ru: L3_ru, uk: L3_uk, kk: L3_kk, vi: L3_vi, id: L3_id }, site: {"indexable":true,"ga4":null,"cfBeacon":null,"adsense":null,"defaultLocale":"en"} },
 };

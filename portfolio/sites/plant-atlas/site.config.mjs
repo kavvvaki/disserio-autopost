@@ -1,0 +1,16 @@
+export default {
+  id: 'plant-atlas',
+  host: 'herbaria.disserio.com',
+  brand: { name: 'Herbaria' },
+  locales: ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'],
+  defaultLocale: 'en',
+  indexable: true,
+  delivery: 'r2',
+  bucket: 'site-herbaria',
+  css: ['brand/fonts.css', 'brand/site.css'],
+  app: 'app/herbaria.js',
+  siteJs: 'brand/site.js',
+  data: 'data.mjs',
+  analytics: { ga4: null, cfBeacon: null },
+  ads: { adsense: null },
+};
