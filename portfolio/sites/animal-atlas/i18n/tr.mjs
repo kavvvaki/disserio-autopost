@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Memeli', 'Memeliler'], birds: ['Kuş', 'Kuşlar'], reptiles: ['Sürüngen', 'Sürüngenler'], amphibians: ['Amfibi', 'Amfibiler'], fish: ['Balık', 'Balıklar'], sharks: ['Köpek balığı ya da vatoz', 'Köpek balıkları ve vatozlar'],
     arachnids: ['Örümceksi', 'Örümcekler ve akrepler'], molluscs: ['Yumuşakça', 'Yumuşakçalar'], butterflies: ['Kelebek ya da güve', 'Kelebekler ve güveler'], beetles: ['Böcek (kın kanatlı)', 'Kın kanatlılar'], hymenoptera: ['Zar kanatlı', 'Arılar, eşek arıları ve karıncalar'], dragonflies: ['Yusufçuk', 'Yusufçuklar'], crustaceans: ['Kabuklu', 'Kabuklular'],
+    insects: ['Böcek', 'Diğer böcekler'], echinoderms: ['Derisidikenli', 'Deniz yıldızları ve kestaneleri'], cnidarians: ['Sölenter', 'Denizanaları ve mercanlar'], myriapods: ['Çokayaklı', 'Çokayaklılar'],
     dog: ['Köpek ırkı', 'Köpek ırkları'], cat: ['Kedi ırkı', 'Kedi ırkları'], horse: ['At ırkı', 'At ırkları'], cattle: ['Sığır ırkı', 'Sığır ırkları'], sheep: ['Koyun ırkı', 'Koyun ırkları'], goat: ['Keçi ırkı', 'Keçi ırkları'], pig: ['Domuz ırkı', 'Domuz ırkları'], rabbit: ['Tavşan ırkı', 'Tavşan ırkları'],
     chicken: ['Tavuk ırkı', 'Tavuk ırkları'], pigeon: ['Güvercin ırkı', 'Güvercin ırkları'], duck: ['Ördek ırkı', 'Ördek ırkları'], goose: ['Kaz ırkı', 'Kaz ırkları'], turkey: ['Hindi ırkı', 'Hindi ırkları'], donkey: ['Eşek ırkı', 'Eşek ırkları'], buffalo: ['Manda ırkı', 'Manda ırkları'], canary: ['Kanarya ırkı', 'Kanarya ırkları'], cavy: ['Kobay ırkı', 'Kobay ırkları'],
   },

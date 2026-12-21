@@ -31,12 +31,16 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
 export const GROUPS = [
   ['mammals', 'Q7377', 4], ['birds', 'Q5113', 4], ['reptiles', 'Q10811', 6], ['amphibians', 'Q10908', 4], ['fish', 'Q127282', 6], ['sharks', 'Q25371', 4],
   ['arachnids', 'Q1358', 6], ['molluscs', 'Q25349', 4], ['butterflies', 'Q28319', 8], ['beetles', 'Q22671', 14], ['hymenoptera', 'Q22651', 10], ['dragonflies', 'Q25375', 6], ['crustaceans', 'Q25364', 6],
+  ['insects', 'Q25312', 8], ['insects', 'Q167810', 6], ['insects', 'Q26371', 8], ['insects', 'Q131250', 5], ['insects', 'Q188029', 5], ['insects', 'Q25309', 6], ['insects', 'Q156438', 6],
+  ['echinoderms', 'Q44631', 5], ['cnidarians', 'Q25441', 5], ['myriapods', 'Q25823', 5],
 ];
+// storage key in ids.json: the group name, or name~QID for further roots of the same group
+export const gkey = ([g, q]) => (GROUPS.find((x) => x[0] === g)[1] === q ? g : `${g}~${q}`);
 export const BREEDS = [['dog', 'Q39367'], ['horse', 'Q1160573'], ['sheep', 'Q15622363'], ['cattle', 'Q12045585'], ['pigeon', 'Q15623573'], ['chicken', 'Q15304943'], ['goat', 'Q15622387'], ['pig', 'Q18786396'], ['rabbit', 'Q12045584'], ['cat', 'Q43577'], ['goose', 'Q59453852'], ['donkey', 'Q61901018'], ['duck', 'Q110536225'], ['turkey', 'Q110529992'], ['buffalo', 'Q110532675'], ['canary', 'Q20011823'], ['cavy', 'Q110529959']];
 
 async function stageIds() {
   const ids = load('ids.json', {});
-  for (const [g, q, minSl] of GROUPS) {
+  for (const entry of GROUPS) { const [, q, minSl] = entry; const g = gkey(entry);
     if (ids[g]) continue;
     let rows; try { rows = await sparql(`SELECT DISTINCT ?s ?sl WHERE { ?s wdt:P105 wd:Q7432; wdt:P171+ wd:${q}; wdt:P18 ?img; wikibase:sitelinks ?sl . FILTER(?sl >= ${minSl}) }`, 2); } catch { console.log('skip', g); continue; }
     ids[g] = rows.map((r) => [qid(r.s.value), +r.sl.value]); save('ids.json', ids); console.log(g, ids[g].length);
@@ -135,6 +139,29 @@ async function stageQuant() {
   save('quant.json', qv);
 }
 
+// Extra facts: instance-of (fossil/extinct), habitat, main food, taxon range → continents.
+async function stageExtra() {
+  const ids = load('ids.json', {}); const ex = process.env.FRESH ? {} : load('extra.json', {});
+  const all = [...new Set(Object.values(ids).flat().map(([q]) => q))].filter((q) => !ex[q]);
+  const batches = []; for (let i = 0; i < all.length; i += 250) batches.push(all.slice(i, i + 250));
+  let done = 0;
+  await pool(batches, 3, async (b) => {
+    const rows = await sparql(`SELECT ?s ?p ?v WHERE { VALUES ?s { ${b.map((q) => `wd:${q}`).join(' ')} } VALUES (?p ?pp) { ("i" wdt:P31) ("h" wdt:P2974) ("f" wdt:P1034) ("c" wdt:P9714) } ?s ?pp ?v . }`);
+    for (const q of b) ex[q] = ex[q] || {};
+    for (const r of rows) { if (r.v.type !== 'uri') continue; const o = ex[qid(r.s.value)]; const k = r.p.value; (o[k] = o[k] || []).push(qid(r.v.value)); }
+    done += b.length; if (done % 5000 < 250) { save('extra.json', ex); console.log('extra', done, '/', all.length); }
+  });
+  save('extra.json', ex);
+  // country → continent, habitat/food labels
+  const countries = [...new Set(Object.values(ex).flatMap((o) => o.c || []))];
+  const cont = load('continents.json', {});
+  const todo = countries.filter((c) => !(c in cont)); const cb = []; for (let i = 0; i < todo.length; i += 300) cb.push(todo.slice(i, i + 300));
+  for (const b of cb) { const rows = await sparql(`SELECT ?c ?k WHERE { VALUES ?c { ${b.map((q) => `wd:${q}`).join(' ')} } ?c wdt:P30 ?k . }`); for (const q of b) cont[q] = cont[q] || []; for (const r of rows) cont[qid(r.c.value)].push(qid(r.k.value)); }
+  save('continents.json', cont);
+  const refs = [...new Set(Object.values(ex).flatMap((o) => [...(o.h || []), ...(o.f || [])]))];
+  await stageLabels('extra-labels.json', refs);
+}
+
 // Photo credits from Commons: author + licence for every card photo.
 async function stageCredits() {
   const props = load('props.json', {}); const cr = load('credits.json', {});
@@ -166,5 +193,6 @@ if (stage === 'taxa' || stage === 'all') await stageTaxa();
 if (stage === 'refs' || stage === 'all') await stageRefs();
 if (stage === 'credits' || stage === 'all') await stageCredits();
 if (stage === 'quant' || stage === 'all') await stageQuant();
+if (stage === 'extra' || stage === 'all') await stageExtra();
 console.log('done', stage);
 }

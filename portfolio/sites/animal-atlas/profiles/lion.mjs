@@ -44,12 +44,12 @@ export default {
     focus: { world: [[-20, -38], [100, 48]], africa: [[-20, -36], [52, 30]], india: [[66, 18], [76, 26]] },
   },
   refs: [
-    { t: 'Wikipedia — “Lion” (and the studies it cites)', u: 'https://en.wikipedia.org/wiki/Lion' },
-    { t: 'Wikidata — Panthera leo (Q140): mass with sex and life-stage qualifiers, taxon range', u: 'https://www.wikidata.org/wiki/Q140' },
-    { t: 'IUCN Red List — Panthera leo (Vulnerable)', u: 'https://www.iucnredlist.org/species/15951/115130419' },
-    { t: 'GBIF — Panthera leo occurrence records', u: 'https://www.gbif.org/species/5219404' },
-    { t: 'Natural Earth — Admin 0 countries 1:50m (public domain)', u: 'https://www.naturalearthdata.com/' },
-    { t: 'World Athletics — 100 m world record, Berlin 2009 (human sprint reference)', u: 'https://worldathletics.org/' },
+    { t: 'Wikipedia: Lion', u: 'https://en.wikipedia.org/wiki/Lion' },
+    { t: 'Wikidata: Panthera leo (Q140)', u: 'https://www.wikidata.org/wiki/Q140' },
+    { t: 'IUCN Red List: Panthera leo', u: 'https://www.iucnredlist.org/species/15951/115130419' },
+    { t: 'GBIF: Panthera leo', u: 'https://www.gbif.org/species/5219404' },
+    { t: 'Natural Earth: Admin 0, 1:50m', u: 'https://www.naturalearthdata.com/' },
+    { t: 'World Athletics: 100 m, Berlin 2009', u: 'https://worldathletics.org/' },
   ],
   text: {
     en: {

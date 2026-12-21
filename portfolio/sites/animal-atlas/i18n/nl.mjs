@@ -13,6 +13,7 @@ export default {
   groups: {
     mammals: ['Zoogdier', 'Zoogdieren'], birds: ['Vogel', 'Vogels'], reptiles: ['Reptiel', 'Reptielen'], amphibians: ['Amfibie', 'Amfibieën'], fish: ['Vis', 'Vissen'], sharks: ['Haai of rog', 'Haaien & roggen'],
     arachnids: ['Spinachtige', 'Spinnen & schorpioenen'], molluscs: ['Weekdier', 'Weekdieren'], butterflies: ['Vlinder of mot', 'Vlinders & motten'], beetles: ['Kever', 'Kevers'], hymenoptera: ['Vliesvleugelige', 'Bijen, wespen & mieren'], dragonflies: ['Libel', 'Libellen'], crustaceans: ['Schaaldier', 'Schaaldieren'],
+    insects: ['Insect', 'Overige insecten'], echinoderms: ['Stekelhuidige', 'Zeesterren & zee-egels'], cnidarians: ['Neteldier', 'Kwallen & koralen'], myriapods: ['Duizendpoot', 'Duizendpoten'],
     dog: ['Hondenras', 'Hondenrassen'], cat: ['Kattenras', 'Kattenrassen'], horse: ['Paardenras', 'Paardenrassen'], cattle: ['Runderras', 'Runderrassen'], sheep: ['Schapenras', 'Schapenrassen'], goat: ['Geitenras', 'Geitenrassen'], pig: ['Varkensras', 'Varkensrassen'], rabbit: ['Konijnenras', 'Konijnenrassen'],
     chicken: ['Kippenras', 'Kippenrassen'], pigeon: ['Duivenras', 'Duivenrassen'], duck: ['Eendenras', 'Eendenrassen'], goose: ['Ganzenras', 'Ganzenrassen'], turkey: ['Kalkoenras', 'Kalkoenrassen'], donkey: ['Ezelras', 'Ezelrassen'], buffalo: ['Waterbuffelras', 'Waterbuffelrassen'], canary: ['Kanarieras', 'Kanarierassen'], cavy: ['Caviaras', 'Caviarassen'],
   },
