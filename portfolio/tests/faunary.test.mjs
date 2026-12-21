@@ -50,7 +50,7 @@ test('lion profile page', { skip: !built }, async () => {
     assert.equal(r.status || 200, 200, loc);
     assert.match(r.html, /class="pf-hero"/); assert.match(r.html, /id="range-data"/); assert.match(r.html, /id="family-data"/);
     assert.doesNotMatch(r.html.replace(/<script type="application\/json" id="fy-config">[\s\S]*?<\/script>/, ''), /\{[a-zA-Z]+\}|undefined|NaN|null kg|>null</, loc);
-    for (const m of r.html.matchAll(/\/assets\/media\/lion\/([\w-]+\.webp)/g)) assert.ok(existsSync(`dist/faunary.disserio.com/assets/media/lion/${m[1]}`), m[1]);
+    for (const m of r.html.matchAll(/\/assets\/media\/lion\/([\w-]+\.webp)/g)) assert.ok(existsSync(`dist/assets/media/lion/${m[1]}`), m[1]);
     if (loc === 'en' || loc === 'ru') assert.match(r.html, /id="natural"/);
   }
 });
