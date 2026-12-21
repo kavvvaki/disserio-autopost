@@ -1993,6 +1993,48 @@
    "palette": "lime",
    "service": "oformlenie-gost",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-21T22:46+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Антиплагиат не сдается",
+   "palette": "magenta",
+   "service": "povyshenie-originalnosti",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-21T22:46+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Опубликуйте статью в Scopus вовремя",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "podbor-zhurnala",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-21T22:47+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Сдайте технический проект вовремя",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "red",
+   "service": "chertezhi",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2187,7 +2229,10 @@
   "преподаватель завалил правками",
   "сдайте диплом с блеском",
   "цифрлық модельдер мен егіздер",
-  "оформим работу по госту"
+  "оформим работу по госту",
+  "антиплагиат не сдается",
+  "опубликуйте статью в scopus вовремя",
+  "сдайте технический проект вовремя"
  ],
  "cf_budget": {
   "day": "2026-12-22",
@@ -3262,6 +3307,39 @@
    "palette": "lime",
    "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные страницы дипломной или курсовой работы в иде",
    "headline": "Оформим работу по ГОСТу"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "povyshenie-originalnosti",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "magenta",
+   "idea": "motion",
+   "headline": "Антиплагиат не сдается"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "podbor-zhurnala",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные научные черновики в точный фокус для публика",
+   "headline": "Опубликуйте статью в Scopus вовремя"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "chertezhi",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Метафора безупречной архитектурной линейки-трансформера, которая мгновенно выстраивает сложные чертежи и схемы по строги",
+   "headline": "Сдайте технический проект вовремя"
   }
  ],
  "music": [
@@ -3274,6 +3352,7 @@
   "028518d8-106c-46c5-acd6-a4bde5dc6bb7",
   "82f65b1b-8ef0-481a-b176-0d0dea4f0b81",
   "f9873958-d5cc-414e-83e9-b96578b026fe",
-  "13d24edc-17b4-4400-8890-c34aba8ed9cc"
+  "13d24edc-17b4-4400-8890-c34aba8ed9cc",
+  "981ea7db-ec13-4691-b0f1-fb74d8afaeaf"
  ]
 }
