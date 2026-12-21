@@ -1,0 +1,86 @@
+// Publish a portfolio site as static files to R2 (served by an R2 custom domain + CDN, no Worker per request).
+// Renders every path with the site's own renderer, uploads only what changed (sha1 manifest), deletes stale keys.
+// Usage: node tools/static/publish.mjs onomia.disserio.com site-onomia [--dry] [--limit N]
+// Env: PUBLISH_URL (r2-publisher endpoint), PUBLISH_KEY (per-run secret). With --dry nothing is sent.
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, dirname, extname, relative } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
+import { gzipSync, gunzipSync } from 'node:zlib';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const [host, bucket] = process.argv.slice(2);
+const DRY = process.argv.includes('--dry');
+const LIMIT = +(process.argv[process.argv.indexOf('--limit') + 1] || 0) || Infinity;
+if (!host || !bucket) { console.error('usage: publish.mjs <host> <bucket> [--dry] [--limit N]'); process.exit(2); }
+const { PUBLISH_URL, PUBLISH_KEY } = process.env;
+if (!DRY && (!PUBLISH_URL || !PUBLISH_KEY)) { console.error('PUBLISH_URL / PUBLISH_KEY missing'); process.exit(2); }
+
+// ---- site modules, the same ones the Worker uses ----
+const siteDir = readdirSync(join(ROOT, 'sites')).find((d) => existsSync(join(ROOT, 'sites', d, 'site.config.mjs')) && readFileSync(join(ROOT, 'sites', d, 'site.config.mjs'), 'utf8').includes(`'${host}'`));
+if (!siteDir) throw new Error(`no site for ${host}`);
+const cfg = (await import(pathToFileURL(join(ROOT, 'sites', siteDir, 'site.config.mjs')))).default;
+const R = await import(pathToFileURL(join(ROOT, 'sites', siteDir, 'render.mjs')));
+const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(pathToFileURL(join(ROOT, 'sites', siteDir, 'i18n', `${l}.mjs`)))).default;
+const data = JSON.parse(readFileSync(join(ROOT, 'dist/_data', `${cfg.id}.json`)));
+const assets = JSON.parse(readFileSync(join(ROOT, 'dist/_data', `${cfg.id}.assets.json`)));
+const DIST = join(ROOT, 'dist', host);
+const MEM = new Map();
+const load = async (p) => { if (MEM.has(p)) return MEM.get(p); let v = null; try { v = JSON.parse(readFileSync(join(DIST, p))); } catch {} if (MEM.size > 3000) MEM.delete(MEM.keys().next().value); MEM.set(p, v); return v; };
+const site = { indexable: cfg.indexable, ga4: cfg.analytics?.ga4 || null, cfBeacon: cfg.analytics?.cfBeacon || null, adsense: cfg.ads?.adsense || null, defaultLocale: cfg.defaultLocale };
+const origin = `https://${host}`; const built = new Date().toISOString().slice(0, 10);
+const key = /"INDEXNOW_KEY":\s*"([a-f0-9]+)"/.exec(readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8'))?.[1];
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const TEXT = /^(text\/|application\/(json|xml|manifest)|image\/svg)/;
+const HTML_CC = 'public, max-age=600, s-maxage=86400, stale-while-revalidate=604800';
+
+// ---- everything the site serves, as [key, bytes, type, cacheControl] ----
+async function* items() {
+  const paths = await R.staticPaths(data, cfg.locales, load);
+  let n = 0;
+  for (const p of paths) {
+    if (n++ >= LIMIT) break;
+    const loc = p.split('/')[1];
+    const ctx = { locales: cfg.locales, loc, L: Ls[loc], data, assets, origin, site, built, load, Ls };
+    const r = await R.route(ctx, p);
+    if (!r?.html || r.status) { console.warn('skip', p, r?.status || (r?.redirect ? `→ ${r.redirect}` : '')); continue; }
+    yield [decodeURIComponent(p.slice(1)), Buffer.from(r.html), TYPES['.html'], HTML_CC];
+  }
+  yield ['sitemap.xml', Buffer.from(R.sitemapIndex(origin, cfg.locales, data)), TYPES['.xml'], 'public, max-age=3600'];
+  for (const l of cfg.locales) yield [`sitemaps/${l}.xml`, Buffer.from(R.sitemap(origin, l, built, data)), TYPES['.xml'], 'public, max-age=3600'];
+  if (key) yield [`${key}.txt`, Buffer.from(key), TYPES['.txt'], 'public, max-age=86400'];
+  const walk = function* (dir, base) { for (const f of readdirSync(dir)) { const fp = join(dir, f); if (statSync(fp).isDirectory()) yield* walk(fp, base); else yield [relative(base, fp).split('\\').join('/'), fp]; } };
+  // Client-facing static files only (render-time data d/, g/, r.json stay out of the bucket).
+  for (const [rel, fp] of walk(DIST, DIST)) if (/^(og\/|s\/|sitemaps\/[a-z]{2}-\d+\.xml$|favicon\.svg$|robots\.txt$|site\.webmanifest$|ads\.txt$)/.test(rel)) yield [rel, readFileSync(fp), TYPES[extname(rel)] || 'application/octet-stream', 'public, max-age=86400'];
+  for (const [rel, fp] of walk(join(ROOT, 'dist/assets'), join(ROOT, 'dist'))) yield [rel, readFileSync(fp), TYPES[extname(rel)] || 'application/octet-stream', 'public, max-age=31536000, immutable'];
+}
+
+// ---- transport ----
+const api = async (path, init = {}) => { for (let i = 0; i < 5; i++) { try { const r = await fetch(`${PUBLISH_URL}${path}${path.includes('?') ? '&' : '?'}bucket=${bucket}`, { ...init, headers: { authorization: `Bearer ${PUBLISH_KEY}`, ...(init.headers || {}) } }); if (r.status === 404 && path.startsWith('/get')) return null; if (r.ok) return r; if (r.status === 403) throw new Error('publisher: forbidden'); } catch (e) { if (String(e).includes('forbidden')) throw e; } await new Promise((s) => setTimeout(s, 1500 * (i + 1))); } throw new Error(`publisher ${path} failed`); };
+function frame(batch) {
+  const head = Buffer.from(JSON.stringify(batch.map(([k, b, t, cc, enc]) => [k, b.length, t, cc, enc])));
+  const len = Buffer.alloc(4); len.writeUInt32BE(head.length);
+  return Buffer.concat([len, head, ...batch.map((x) => x[1])]);
+}
+
+const t0 = Date.now();
+const old = DRY ? {} : await (async () => { const r = await api('/get?key=_meta/manifest.json.gz'); return r ? JSON.parse(gunzipSync(Buffer.from(await r.arrayBuffer()))) : {}; })();
+const next = {}; let batch = [], bytes = 0, sent = 0, same = 0, total = 0, rawBytes = 0, storedBytes = 0; const inflight = new Set();
+const flush = async () => { if (!batch.length) return; const b = batch; batch = []; bytes = 0; if (DRY) return; const p = api('/put', { method: 'POST', body: frame(b) }).then(() => { sent += b.length; inflight.delete(p); }); inflight.add(p); if (inflight.size >= 12) await Promise.race(inflight); };
+for await (const [k, body, type, cc] of items()) {
+  total++; rawBytes += body.length;
+  const h = createHash('sha1').update(body).update(type).update(cc).digest('hex').slice(0, 16);
+  next[k] = h;
+  if (old[k] === h) { same++; continue; }
+  const z = TEXT.test(type) && body.length > 512 ? gzipSync(body, { level: 6 }) : null;
+  const out = z || body; storedBytes += out.length;
+  batch.push([k, out, type, cc, z ? 'gzip' : '']); bytes += out.length;
+  if (batch.length >= 100 || bytes > 3_000_000) await flush();
+  if (total % 50000 === 0) console.log(`${total} items, ${Math.round((Date.now() - t0) / 1000)}s`);
+}
+await flush(); await Promise.all(inflight);
+const stale = Object.keys(old).filter((k) => !(k in next));
+if (!DRY && stale.length) await api('/del', { method: 'POST', body: JSON.stringify(stale), headers: { 'content-type': 'application/json' } });
+if (!DRY) await api('/put', { method: 'POST', body: frame([['_meta/manifest.json.gz', gzipSync(JSON.stringify(next)), 'application/octet-stream', 'no-store', '']]) });
+console.log(JSON.stringify({ host, bucket, total, changed: total - same, uploaded: sent, unchanged: same, deleted: stale.length, rawMB: Math.round(rawBytes / 1e6), storedMB: Math.round(storedBytes / 1e6), seconds: Math.round((Date.now() - t0) / 1000), dry: DRY }));

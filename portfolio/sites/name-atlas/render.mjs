@@ -313,3 +313,20 @@ export function coreUrls(loc, data) {
 export function sitemap(origin, loc, built, data) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${coreUrls(loc, data).map((u) => `<url><loc>${origin}${u}</loc><lastmod>${built}</lastmod></url>`).join('\n')}\n</urlset>`;
 }
+
+// ---------- static export: every HTML path the site serves (for R2 publishing) ----------
+export async function staticPaths(data, locales, load) {
+  const out = [];
+  const pages = (n) => Math.max(1, Math.ceil(n / PER));
+  const names = [];
+  for (let i = 0; i * data.chunk < data.lists.all; i++) for (const r of (await load(`/g/all.${i}.json`)) || []) names.push(r);
+  for (const loc of locales) {
+    out.push(urls.home(loc), urls.origins(loc), ...PAGE_SLUGS.map((p) => urls.page(loc, p)));
+    for (let p = 1; p <= pages(data.lists.all); p++) out.push(urls.all(loc, p));
+    for (const g of ['m', 'f', 'u']) for (let p = 1; p <= pages(data.lists[g]); p++) out.push(urls.gender(loc, g, p));
+    for (const [id, n, ol] of data.origins) for (let p = 1; p <= pages(n); p++) out.push(urls.origin(loc, labelOf(ol, loc), id, p));
+    for (const [l, n] of Object.entries(data.letters[loc] || {})) for (let p = 1; p <= pages(n); p++) out.push(urls.letter(loc, l, p));
+    for (const [id, , , l] of names) out.push(urls.name(loc, labelOf(l, loc), id));
+  }
+  return out;
+}

@@ -1,0 +1,61 @@
+name: publish-static
+# Publishes a portfolio site as static files to its R2 bucket (no Worker per page view).
+# Only changed files are uploaded; a one-off key protects the r2-publisher Worker for this run only.
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_run:
+    workflows: [deploy-portfolio]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      host: { description: "site host", default: "onomia.disserio.com" }
+      bucket: { description: "R2 bucket", default: "site-onomia" }
+permissions:
+  contents: read
+concurrency: publish-static-${{ github.event.inputs.host || 'onomia.disserio.com' }}
+jobs:
+  publish:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 120
+    env:
+      HOST: ${{ github.event.inputs.host || 'onomia.disserio.com' }}
+      BUCKET: ${{ github.event.inputs.bucket || 'site-onomia' }}
+    environment: production
+    defaults: { run: { working-directory: portfolio } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: "22" }
+      - run: npm ci
+      - name: Build
+        run: node core/build.mjs
+      - name: Unit tests
+        run: node --test tests/*.test.mjs
+      - name: Deploy publisher with a one-off key
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          KEY=$(openssl rand -hex 32); echo "::add-mask::$KEY"; echo "PUBLISH_KEY=$KEY" >> "$GITHUB_ENV"
+          npx wrangler deploy --config tools/static/publisher/wrangler.jsonc
+          printf '%s' "$KEY" | npx wrangler secret put PUBLISH_KEY --config tools/static/publisher/wrangler.jsonc
+          sleep 10
+      - name: Publish
+        env:
+          PUBLISH_URL: https://r2-publisher.soavtorapp.workers.dev
+        run: node tools/static/publish.mjs "$HOST" "$BUCKET"
+      - name: Purge CDN cache for the host
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          curl -s -X POST "https://api.cloudflare.com/client/v4/zones/45f40fe63e124db388c01e98c8193824/purge_cache" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+            --data "{\"hosts\":[\"$HOST\"]}" | head -c 300; echo
+      - name: Revoke the one-off key
+        if: always()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: printf '%s' "$(openssl rand -hex 32)" | npx wrangler secret put PUBLISH_KEY --config tools/static/publisher/wrangler.jsonc || true
