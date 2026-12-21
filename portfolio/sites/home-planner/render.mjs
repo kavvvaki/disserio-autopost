@@ -86,7 +86,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 <main id="main">${body}</main>
 <footer class="foot"><div class="wrap">
 <div class="foot-brand">${LOGO}<div><b>Roomtrace</b><p>${esc(S.footer)}</p></div></div>
-<nav>${Object.entries(S.legal).map(([k, v]) => `<a href="${urls.page(loc, k)}">${esc(v)}</a>`).join('')}<a href="${urls.rooms(loc)}">${esc(S.nav.rooms)}</a></nav>
+<nav>${Object.entries(S.legal).map(([k, v]) => `<a href="${urls.page(loc, k)}">${esc(v)}</a>`).join('')}<a href="${urls.rooms(loc)}">${esc(S.nav.rooms)}</a><a href="mailto:info@soavtor.org">info@soavtor.org</a></nav>
 <p class="copy">© ${new Date().getUTCFullYear()} <a href="https://disserio.com/">Disserio</a> · ${esc(S.tagline)}</p>
 </div></footer>
 ${config ? `<script type="application/json" id="rt-config">${json(config)}</script><script type="module" src="${assets['app.js']}"></script>` : ''}
@@ -257,7 +257,7 @@ function guide(ctx, g) {
 
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p];
-  const form = P.form ? `<form class="contact" data-ok="${esc(P.form.ok)}" data-err="${esc(P.form.err)}"><input type="hidden" name="site" value="home-planner"><input type="hidden" name="locale" value="${loc}"><label>${esc(P.form.name)}<input name="name" maxlength="80" autocomplete="name"></label><label>${esc(P.form.email)}<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label>${esc(P.form.topic)}<select name="topic">${P.form.topics.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label>${esc(P.form.message)}<textarea name="message" required rows="6" maxlength="4000"></textarea></label><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn primary" type="submit">${esc(P.form.send)}</button><p class="form-status" role="status"></p></form>` : '';
+  const form = P.form ? `<p class="contact-mail"><a href="mailto:info@soavtor.org">info@soavtor.org</a></p><form class="contact" data-ok="${esc(P.form.ok)}" data-err="${esc(P.form.err)}"><input type="hidden" name="site" value="home-planner"><input type="hidden" name="locale" value="${loc}"><label>${esc(P.form.name)}<input name="name" maxlength="80" autocomplete="name"></label><label>${esc(P.form.email)}<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label>${esc(P.form.topic)}<select name="topic">${P.form.topics.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label>${esc(P.form.message)}<textarea name="message" required rows="6" maxlength="4000"></textarea></label><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn primary" type="submit">${esc(P.form.send)}</button><p class="form-status" role="status"></p></form>` : '';
   const body = `<section class="page-hero wrap">${crumbs([['Roomtrace', urls.home(loc)], [P.h1]])}<h1>${esc(P.h1)}</h1></section><article class="prose wrap">${P.body}${form}</article>`;
   return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: ctx.locales.map((l) => [l, urls.page(l, p)]), body });
 }
