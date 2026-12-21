@@ -108,7 +108,7 @@ export default {
       const loc = pickLocale(req, locales, S.site.defaultLocale);
       return new Response(null, { status: 302, headers: { location: `/${loc}/`, vary: 'accept-language, cookie', 'cache-control': 'private, no-store' } });
     }
-    if (/^\/(assets\/|og\/|s\/[a-z]{2}\/[a-z0-9_]\.json$|s\/(day|pack)-[a-z]{2}\.json$|sitemaps\/[a-z]{2}-\d+\.xml$|favicon\.svg$|robots\.txt$|ads\.txt$|site\.webmanifest$)/.test(p)) return (await staticAsset(env, req, host, p)) || new Response('Not found', { status: 404 });
+    if (/^\/(assets\/|og\/|s\/[a-z]{2}\/[a-z0-9_]{1,8}\.json$|s\/(day|pack)-[a-z]{2}\.json$|sitemaps\/[a-z]{2}-\d+\.xml$|favicon\.svg$|robots\.txt$|ads\.txt$|site\.webmanifest$)/.test(p)) return (await staticAsset(env, req, host, p)) || new Response('Not found', { status: 404 });
     const origin = `https://${host}`;
     if (p === '/sitemap.xml') return new Response(S.render.sitemapIndex(origin, locales, S.data), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
     const sm = /^\/sitemaps\/([a-z]{2})\.xml$/.exec(p);

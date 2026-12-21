@@ -33,9 +33,27 @@ import L1_uk from '../sites/home-planner/i18n/uk.mjs';
 import L1_kk from '../sites/home-planner/i18n/kk.mjs';
 import L1_vi from '../sites/home-planner/i18n/vi.mjs';
 import L1_id from '../sites/home-planner/i18n/id.mjs';
+import * as R2 from '../sites/name-atlas/render.mjs';
+import D2 from '../dist/_data/name-atlas.json';
+import A2 from '../dist/_data/name-atlas.assets.json';
+import L2_en from '../sites/name-atlas/i18n/en.mjs';
+import L2_es from '../sites/name-atlas/i18n/es.mjs';
+import L2_de from '../sites/name-atlas/i18n/de.mjs';
+import L2_fr from '../sites/name-atlas/i18n/fr.mjs';
+import L2_pt from '../sites/name-atlas/i18n/pt.mjs';
+import L2_it from '../sites/name-atlas/i18n/it.mjs';
+import L2_nl from '../sites/name-atlas/i18n/nl.mjs';
+import L2_pl from '../sites/name-atlas/i18n/pl.mjs';
+import L2_tr from '../sites/name-atlas/i18n/tr.mjs';
+import L2_ru from '../sites/name-atlas/i18n/ru.mjs';
+import L2_uk from '../sites/name-atlas/i18n/uk.mjs';
+import L2_kk from '../sites/name-atlas/i18n/kk.mjs';
+import L2_vi from '../sites/name-atlas/i18n/vi.mjs';
+import L2_id from '../sites/name-atlas/i18n/id.mjs';
 export const BUILT = '2026-12-21';
-export const BUILD_ID = 'mxwy3w47';
+export const BUILD_ID = 'mxx1jla3';
 export default {
   'faunary.disserio.com': { id: 'animal-atlas', render: R0, data: D0, assets: A0, locales: { en: L0_en, es: L0_es, de: L0_de, fr: L0_fr, pt: L0_pt, it: L0_it, nl: L0_nl, pl: L0_pl, tr: L0_tr, ru: L0_ru, uk: L0_uk, kk: L0_kk, vi: L0_vi, id: L0_id }, site: {"indexable":true,"ga4":null,"cfBeacon":null,"adsense":null,"defaultLocale":"en"} },
   'planner.disserio.com': { id: 'home-planner', render: R1, data: D1, assets: A1, locales: { en: L1_en, es: L1_es, de: L1_de, fr: L1_fr, pt: L1_pt, it: L1_it, nl: L1_nl, pl: L1_pl, tr: L1_tr, ru: L1_ru, uk: L1_uk, kk: L1_kk, vi: L1_vi, id: L1_id }, site: {"indexable":true,"ga4":null,"cfBeacon":null,"adsense":null,"defaultLocale":"en"} },
+  'onomia.disserio.com': { id: 'name-atlas', render: R2, data: D2, assets: A2, locales: { en: L2_en, es: L2_es, de: L2_de, fr: L2_fr, pt: L2_pt, it: L2_it, nl: L2_nl, pl: L2_pl, tr: L2_tr, ru: L2_ru, uk: L2_uk, kk: L2_kk, vi: L2_vi, id: L2_id }, site: {"indexable":true,"ga4":null,"cfBeacon":null,"adsense":null,"defaultLocale":"en"} },
 };

@@ -6,5 +6,5 @@
   "d1_databases": [{ "binding": "DB", "database_name": "disserio-portfolio", "database_id": "90f3925b-a6af-4f87-a342-1ec1478908f2" }],
   "observability": { "enabled": true },
   "vars": { "INDEXNOW_KEY": "7283de5e64ab4456aae820d4d8931785", "SENTRY_DSN": "https://a2ad4dbf1d598d0265f694229fab0a94@o4512503697113088.ingest.us.sentry.io/4512633850822656" },
-  "routes": [{ "pattern": "planner.disserio.com", "custom_domain": true }, { "pattern": "planner.disserio.com/*", "zone_name": "disserio.com" }, { "pattern": "faunary.disserio.com", "custom_domain": true }, { "pattern": "faunary.disserio.com/*", "zone_name": "disserio.com" }]
+  "routes": [{ "pattern": "planner.disserio.com", "custom_domain": true }, { "pattern": "planner.disserio.com/*", "zone_name": "disserio.com" }, { "pattern": "faunary.disserio.com", "custom_domain": true }, { "pattern": "faunary.disserio.com/*", "zone_name": "disserio.com" }, { "pattern": "onomia.disserio.com", "custom_domain": true }, { "pattern": "onomia.disserio.com/*", "zone_name": "disserio.com" }]
 }
