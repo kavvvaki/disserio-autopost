@@ -3988,5 +3988,249 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "nauchnyy-perevod-na-angliyskiy-khoroshiy-i-slabyy-rezultat",
+  "svc": "perevod-redaktura",
+  "topic": "научный перевод на английский: чем отличается хороший результат от слабого",
+  "ai": "gemini/gemini-3.5-flash-lite",
+  "ru": {
+   "slug": "nauchnyy-perevod-na-angliyskiy-khoroshiy-i-slabyy-rezultat",
+   "svc": "perevod-redaktura",
+   "title": "Научный перевод на английский: хороший и слабый результат",
+   "desc": "Разбираем отличия качественного научного перевода от слабого. Критерии оценки, частые ошибки исследователей и финальный чек-лист проверки текста.",
+   "sec": [
+    [
+     "Специфика задачи: перевод научной статьи",
+     [
+      "Когда студент или аспирант завершает исследование, перед ним встает задача выйти на международный уровень. Перевод научной статьи на английский язык существенно отличается от художественного или бытового перевода. Здесь важна не просто передача смысла, а строгое соблюдение академического стиля, принятого в зарубежных рецензируемых журналах.",
+      "Главная цель текста — быть понятным профильным экспертам и соответствовать стандартам Scopus, Web of Science или зарубежных конференций. Любая неточность в терминологии может вызвать вопросы у рецензентов еще до того, как они начнут оценивать методику и результаты работы."
+     ],
+     [
+      "Академический стиль и отсутствие разговорных конструкций",
+      "Точное сохранение авторской логики и причинно-следственных связей",
+      "Использование актуальной терминологии конкретной научной дисциплины"
+     ]
+    ],
+    [
+     "Главные ошибки машинного перевода и буквального подхода",
+     [
+      "Распространенная ошибка начинающих исследователей — использование бесплатных онлайн-переводчиков для всего текста без последующей вычитки. Автоматические системы часто выдают калькрость: дословный перенос русских синтаксических конструкций в английский язык. Это делает текст чужеродным и затрудняет чтение.",
+      "Еще одна проблема — игнорирование устойчивых выражений. То, что звучит логично на русском, в англоязычной научной среде может трактоваться иначе. В результате страдает научный перевод и редактура, а статья получает отказ на этапе предварительного скрининга редактором журнала."
+     ],
+     [
+      "Прямой перевод терминов без учета их реального употребления в базе Scopus",
+      "Нарушение порядка слов в предложении и избыточное использование пассивного залога",
+      "Ошибки в согласовании времен и артиклях, меняющие смысл утверждений"
+     ]
+    ],
+    [
+     "Как отличить сильный результат от слабого",
+     [
+      "Слабый перевод выглядит как набор правильных по отдельности слов, между которыми отсутствует единый ритм. Такой текст пестрит русизмами, длинными громоздкими конструкциями и неоправданными повторениями. Читать его тяжело, а смысл выводов размывается.",
+      "Качественный научный перевод на английский язык сразу выдает уверенное владение академическим письмом. Предложения структурированы лаконично, термины соответствуют принятым стандартам дисциплины, а переходы между абзацами логичны и плавны. Рецензент оценивает содержание, а не борется с языковым барьером."
+     ],
+     [
+      "Естественность формулировок для носителя языка (Native speaker standard)",
+      "Единообразие аббревиатур и условных обозначений во всем документе",
+      "Соответствие объема и структуры аннотации (Abstract) международным требованиям"
+     ]
+    ],
+    [
+     "Оформление сопутствующих материалов: тезисы и доклады",
+     [
+      "Помимо крупных статей, исследователям часто требуются рефераты, эссе, доклады для зарубежных конференций. Каждый из этих жанров имеет свои жесткие рамки объема и структуры. Например, доклады требуют более динамичной подачи материала, в то время как эссе опираются на аргументированную позицию автора.",
+      "Важно следить, чтобы терминологическое единство сохранялось во всех сопутствующих материалах. Если в статье термин переведен одним способом, а в тезисах или презентации другим, это вызывает путаницу у организаторов мероприятий и экспертного совета."
+     ],
+     [
+      "Сжатие текста в тезисах без потери ключевых результатов исследования",
+      "Адаптация структуры доклада под регламент выступлений на зарубежных конференциях"
+     ]
+    ],
+    [
+     "Когда разумно обратиться к специалистам",
+     [
+      "Самостоятельная работа над текстом полезна для развития языковых навыков, однако объемные междисциплинарные исследования или тексты с высокой плотностью узкоспециализированных терминов требуют профессионального подхода. Ошибки в грамматике и стиле могут стать причиной затягивания публикации на месяцы.",
+      "Если сроки горят, а требования к оформлению жесткие, целесообразно передать задачу профильным редакторам. Это позволяет минимизировать риски отклонения рукописи и сосредоточиться на содержательной части исследования, не отвлекаясь на языковые нюансы."
+     ],
+     [
+      "Сложная междисциплинарная тематика с редким сочетанием терминов",
+      "Сжатые сроки подготовки материалов к международным научным симпозиумам",
+      "Необходимость прохождения жесткого языкового аудита перед отправкой в журнал"
+     ]
+    ],
+    [
+     "Четкие шаги для самостоятельной проверки текста",
+     [
+      "Перед тем как отправлять работу в редакцию или заказывать финальную вычитку, проведите первичный аудит своими силами. Это поможет убрать грубые огрехи и сократить время на последующую доработку."
+     ],
+     [
+      "Проверьте правильность написания фамилий авторов, названий вузов и грантов на английском языке",
+      "Убедитесь, что все списки литературы оформлены по международным стандартам (APA, Harvard, IEEE)",
+      "Используйте специализированные сервисы проверки орфографии, ориентированные на академический английский",
+      "Зачитайте ключевые абзацы вслух, чтобы оценить логику и ритмику предложений"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "slug": "nauchnyy-perevod-na-angliyskiy-khoroshiy-i-slabyy-rezultat",
+   "svc": "perevod-redaktura",
+   "title": "Scientific Translation into English: Strong vs. Weak Results",
+   "desc": "Analyzing the differences between high-quality scientific translation and poor translation. Assessment criteria, common researcher errors, and a final text verification checklist.",
+   "sec": [
+    [
+     "Task Specifics: Translating a Research Article",
+     [
+      "When a student or PhD candidate completes a study, they face the challenge of reaching an international level. Translating a research article into English differs significantly from literary or everyday translation. What matters here is not merely conveying the meaning, but strictly adhering to the academic style adopted in foreign peer-reviewed journals.",
+      "The primary goal of the text is to be comprehensible to domain experts and compliant with the standards of Scopus, Web of Science, or international conferences. Any inaccuracy in terminology may raise questions from reviewers even before they begin evaluating the methodology and results of the work."
+     ],
+     [
+      "Academic style and the absence of colloquial structures",
+      "Precise preservation of the author's logic and cause-and-effect relationships",
+      "Use of up-to-date terminology specific to the scientific discipline"
+     ]
+    ],
+    [
+     "Main Errors of Machine Translation and Literal Approaches",
+     [
+      "A common mistake among novice researchers is using free online translators for the entire text without subsequent proofreading. Automated systems often produce calques: the literal transfer of Russian syntactic structures into English. This makes the text unnatural and difficult to read.",
+      "Another issue is ignoring set expressions. What sounds logical in Russian may be interpreted differently in the English-speaking academic environment. As a result, scientific translation and editing suffer, and the article receives a rejection at the preliminary editor screening stage."
+     ],
+     [
+      "Direct translation of terms without considering their actual usage in the Scopus database",
+      "Violation of word order in sentences and excessive use of the passive voice",
+      "Errors in tense agreement and articles that alter the meaning of statements"
+     ]
+    ],
+    [
+     "How to Distinguish a Strong Result from a Weak One",
+     [
+      "A weak translation looks like a collection of individually correct words lacking a unified rhythm. Such text is dotted with Russisms, long cumbersome structures, and unjustified repetitions. It is hard to read, and the meaning of the conclusions becomes blurred.",
+      "A high-quality scientific translation into English immediately reveals confident command of academic writing. Sentences are structured concisely, terms correspond to accepted disciplinary standards, and transitions between paragraphs are logical and smooth. The reviewer evaluates the content rather than fighting the language barrier."
+     ],
+     [
+      "Naturalness of phrasing for a native speaker (Native speaker standard)",
+      "Uniformity of abbreviations and notations throughout the document",
+      "Compliance of the abstract volume and structure with international requirements"
+     ]
+    ],
+    [
+     "Formatting Supporting Materials: Abstracts and Reports",
+     [
+      "In addition to major articles, researchers frequently need abstracts, essays, and reports for international conferences. Each of these genres has its own strict limits on volume and structure. For example, reports require a more dynamic presentation of material, whereas essays rely on the author's argued position.",
+      "It is important to ensure that terminological consistency is maintained across all supporting materials. If a term is translated one way in the article and differently in the abstracts or presentation, it causes confusion among event organizers and the expert council."
+     ],
+     [
+      "Condensing text in abstracts without losing key research findings",
+      "Adapting the report structure to the time limits of presentations at international conferences"
+     ]
+    ],
+    [
+     "When It Is Reasonable to Consult Specialists",
+     [
+      "Independent work on a text is useful for developing language skills; however, extensive interdisciplinary studies or texts with a high density of highly specialized terms require a professional approach. Errors in grammar and style can delay publication by months.",
+      "If deadlines are tight and formatting requirements are strict, it is advisable to delegate the task to professional editors. This helps minimize the risks of manuscript rejection and allows you to focus on the content of the study without being distracted by linguistic nuances."
+     ],
+     [
+      "Complex interdisciplinary topics with rare combinations of terms",
+      "Tight deadlines for preparing materials for international scientific symposia",
+      "The need to pass a rigorous language audit before submission to a journal"
+     ]
+    ],
+    [
+     "Clear Steps for Self-Checking the Text",
+     [
+      "Before submitting your work to the editorial office or ordering final proofreading, perform an initial audit on your own. This will help remove gross flaws and reduce the time required for subsequent revision."
+     ],
+     [
+      "Check the correct spelling of authors' names, university names, and grants in English",
+      "Ensure that all reference lists are formatted according to international standards (APA, Harvard, IEEE)",
+      "Use specialized spell-checking services focused on academic English",
+      "Read key paragraphs aloud to evaluate the logic and rhythm of sentences"
+     ]
+    ]
+   ]
+  },
+  "kk": {
+   "slug": "nauchnyy-perevod-na-angliyskiy-khoroshiy-i-slabyy-rezultat",
+   "svc": "perevod-redaktura",
+   "title": "Ағылшын тіліндегі ғылыми аударма: сапалы және әлсіз нәтиже",
+   "desc": "Сапалы ғылыми аударманың әлсіз аудармадан айырмашылығын талдаймыз. Бағалау критерийлері, зерттеушілердің жиі жіберетін қателері және мәтінді тексеруге арналған соңғы чек-парақ.",
+   "sec": [
+    [
+     "Міндеттің ерекшелігі: ғылыми мақаланы аудару",
+     [
+      "Студент немесе магистрант/докторант зерттеуін аяқтаған кезде, оның алдында халықаралық деңгейге шығу міндеті тұрады. Ғылыми мақаланы ағылшын тіліне аудару көркем немесе тұрмыстық аудармадан айтарлықтай ерекшеленеді. Мұнда тек мағынаны жеткізу ғана емес, шетелдік рецензияланатын журналдарда қабылданған академиялық стилді қатаң сақтау маңызды.",
+      "Мәтіннің басты мақсаты — бейінді сарапшыларға түсінікті болу және Scopus, Web of Science немесе шетелдік конференциялардың стандарттарына сай келу. Терминологиядағы кез келген дәлсіздік рецензенттердің жұмыстың әдістемесі мен нәтижелерін бағалауды бастамай тұрып-ақ сұрақтар туындатуына әкелуі мүмкін."
+     ],
+     [
+      "Академиялық стиль және сөйлесу конструкцияларының болмауы",
+      "Авторлық логика мен себеп-салдарлық байланыстардың дәл сақталуы",
+      "Нақты ғылыми пәннің өзекті терминологиясын қолдану"
+     ]
+    ],
+    [
+     "Машиналық аударма мен тура тәсілдің басты қателері",
+     [
+      "Жаңадан бастаған зерттеушілердің жиі жіберетін қатесі — кейіннен қайта қараусыз, барлық мәтін үшін тегін онлайн аудармашыларды пайдалану. Автоматты жүйелер жиі калька жасауға жол береді: орыс тіліндегі синтаксистік конструкцияларды ағылшын тіліне сөзбе-сөз көшіру. Бұл мәтінді бөтен етіп көрсетеді және оқуды қиындатады.",
+      "Тағы бір мәселе — тұрақты тіркестерді елемеу. Орыс тілінде логикалық болып көрінетін нәрсе, ағылшын тілді ғылыми ортада басқаша түсіндірілуі мүмкін. Нәтижесінде ғылыми аударма мен редакциялау зардап шегеді, ал мақала журнал редакторының алдын ала скрининг кезеңінде бас тартуға ұшырайды."
+     ],
+     [
+      "Scopus базасындағы нақты қолданысын ескерместен терминдерді тікелей аудару",
+      "Сөйлемдегі сөздердің орын тәртібін бұзу және ырықсыз етісті шамадан тыс қолдану",
+      "Тұжырымдардың мағынасын өзгертетін шақтар мен артикльдерді үйлестірудегі қателер"
+     ]
+    ],
+    [
+     "Сапалы нәтижені әлсіз нәтижеден қалай ажыратуға болады",
+     [
+      "Әлсіз аударма бөлек алынған дұрыс сөздердің жиынтығы сияқты көрінеді, олардың арасында бірыңғай ырғақ жоқ. Мұндай мәтін русизмдерге, ұзын көлемді құрылымдар мен негізсіз қайталауларға толы. Оны оқу қиын, ал қорытындылардың мағынасы бұлдырайды.",
+      "Ағылшын тіліндегі сапалы ғылыми аударма академиялық жазуды сенімді меңгергенін бірден көрсетеді. Сөйлемдер қысқаша құрылымдалған, терминдер пәннің қабылданған стандарттарына сәйкес келеді, ал абзацтар арасындағы ауысулар логикалық және бірқалыпты. Рецензент тілдік барьермен күреспейді, мазмұнын бағалайды."
+     ],
+     [
+      "Тілді носитель үшін тұжырымдардың табиғилығы (Native speaker standard)",
+      "Бүкіл құжатта аббревиатуралар мен шартты белгілердің біркелкілігі",
+      "Аңдатпаның (Abstract) көлемі мен құрылымының халықаралық талаптарға сәйкестігі"
+     ]
+    ],
+    [
+     "Ілеспе материалдарды рәсімдеу: тезистер мен баяндамалар",
+     [
+      "Көлемді мақалалардан бөлек, зерттеушілерге жиі рефераттар, эсселер, шетелдік конференцияларға арналған баяндамалар қажет болады. Бұл жанрлардың әрқайсысының көлем мен құрылымның өз қатаң шеңбері бар. Мысалы, баяндамалар материалды неғұрлым динамикалық беруді талап етсе, ал эсселер автордың дәлелді ұстанымына сүйенеді.",
+      "Барлық ілеспе материалдарда терминологиялық бірліктің сақталуын қадағалау маңызды. Егер мақалада термин бір тәсілмен аударылса, ал тезистерде немесе презентацияда басқаша болса, бұл іс-шараларды ұйымдастырушылар мен сараптамалық кеңесте шатасу тудырады."
+     ],
+     [
+      "Зерттеудің негізгі нәтижелерін жоғалтпай, тезистердегі мәтінді қысқарту",
+      "Баяндама құрылымын шетелдік конференциялардағы сөйлеу регламентіне бейімдеу"
+     ]
+    ],
+    [
+     "Мамандарға жүгіну қашан орынды",
+     [
+      "Мәтінмен өз бетінше жұмыс істеу тілдік дағдыларды дамыту үшін пайдалы, алайда көлемді пәнаралық зерттеулер немесе тар мамандырылған терминдердің жоғары тығыздығы бар мәтіндер кәсіби тәсілді талап етеді. Грамматика мен стилизациядағы қателер жариялаудың айларға созылуына себеп болуы мүмкін.",
+      "Егер мерзімдер тығыз, ал рәсімдеу талаптары қатаң болса, міндетті бейінді редакторларға тапсырған жөн. Бұл қолжазбаның қабылданбау қаупін барынша азайтуға және тілдік нюанстарға алаңдамай, зерттеудің мазмүндік бөлігіне назар аударуға мүмкіндік береді."
+     ],
+     [
+      "Терминдердің сирек үйлесімі бар күрделі пәнаралық тақырып",
+      "Халықаралық ғылыми симпозиумдарға материалдарды дайындаудың тығыз мерзімдері",
+      "Журналға жіберер алдында қатаң тілдік аудиттен өту қажеттілігі"
+     ]
+    ],
+    [
+     "Мәтінді өз бетінше тексеруге арналған нақты қадамдар",
+     [
+      "Жұмысты редакцияға жіберер немесе соңғы түзетуге тапсырыс берер алдында, өз бетіңізше бастапқы аудит жүргізіңіз. Бұл өрескел қателерді жоюға және кейінгі пысықтау уақытын қысқартуға көмектеседі."
+     ],
+     [
+      "Авторлардың аты-жөнін, жоғары оқу орындарының атауларын және гранттардың ағылшын тілінде дұрыс жазылғанын тексеріңіз",
+      "Барлық әдебиеттер тізімінің халықаралық стандарттарға (APA, Harvard, IEEE) сай рәсімделгеніне көз жеткізіңіз",
+      "Академиялық ағылшын тіліне бағытталған мамандандырылған емле тексеру сервистерін пайдаланыңыз",
+      "Сөйлемдердің логикасы мен ырғағын бағалау үшін негізгі абзацтарды дауыстап оқыңыз"
+     ]
+    ]
+   ]
+  }
  }
 ]
