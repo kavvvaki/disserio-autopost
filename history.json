@@ -1866,6 +1866,47 @@
    "topic": "Практика есебін жазу сырлары",
    "mode": "image",
    "style": "poster:callout"
+  },
+  {
+   "at": "2026-12-21T12:56+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Запусти маяк роста",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "red",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-21T12:58+00:00",
+   "task": "ig_post",
+   "lang": "kk",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Бизнеске арналған жарық маяк",
+   "kind": "single",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-21T12:59+00:00",
+   "task": "fb",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Брендіңізді жарқыратыңыз автоматты түрде",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -2050,13 +2091,16 @@
   "сдайте сложные расчеты вовремя",
   "соцсети на автопилоте",
   "эта ошибка во введении стоит вам баллов",
-  "включите бизнесу цифровой автопилот"
+  "включите бизнесу цифровой автопилот",
+  "запусти маяк роста",
+  "бизнеске арналған жарық маяк",
+  "брендіңізді жарқыратыңыз автоматты түрде"
  ],
  "cf_budget": {
   "day": "2026-12-21",
   "lucid": 2,
   "cheap": 0,
-  "dead": false
+  "dead": true
  },
  "creative": [
   {
@@ -3026,6 +3070,39 @@
    "palette": "blue",
    "idea": "Метафора кинетического многоуровневого гироскопа из матового титана и жидкого стекла, который плавно и непрерывно вращае",
    "headline": "Включите бизнесу цифровой автопилот"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-21",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Бизнес‑компас‑маяк, который светит путь к постоянным заявкам.",
+   "headline": "Запусти маяк роста"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-21",
+   "lang": "kk",
+   "service": "biz",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Клиенттерді күнделікті жұмыссыз автоматты түрде тартып тұратын маяк-бизнес метафорасы.",
+   "headline": "Бизнеске арналған жарық маяк"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-21",
+   "lang": "kk",
+   "service": "biz",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Бизнес‑компас‑маяк, который светит путь к постоянным заявкам.",
+   "headline": "Брендіңізді жарқыратыңыз автоматты түрде"
   }
  ],
  "music": [
