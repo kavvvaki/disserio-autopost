@@ -1935,6 +1935,36 @@
    "palette": "magenta",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-21T19:56+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "format": "pain_offer",
+   "hook": "pain_q",
+   "service": "dorabotka",
+   "title": "Преподаватель *завалил* правками?",
+   "poster": {
+    "pal": "black",
+    "pair": "oswald",
+    "layout": "quote",
+    "render": 1
+   }
+  },
+  {
+   "at": "2026-12-21T19:57+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Сдайте диплом с блеском",
+   "direction": "editorial",
+   "layout": "series4",
+   "palette": "coral",
+   "service": "podgotovka-k-zashchite",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2124,11 +2154,14 @@
   "бизнеске арналған жарық маяк",
   "брендіңізді жарқыратыңыз автоматты түрде",
   "запустите цифровой гироскоп продаж",
-  "запустите непрерывный конвейер заявок"
+  "запустите непрерывный конвейер заявок",
+  "антиплагиат не пройти",
+  "преподаватель завалил правками",
+  "сдайте диплом с блеском"
  ],
  "cf_budget": {
-  "day": "2026-12-21",
-  "lucid": 2,
+  "day": "2026-12-22",
+  "lucid": 0,
   "cheap": 0,
   "dead": true
  },
@@ -3155,6 +3188,28 @@
    "palette": "magenta",
    "idea": "Метафора многослойной бумажной турбины-конвейера, непрерывно создающей и публикующей цифровой контент и управляющей серв",
    "headline": "Запустите непрерывный конвейер заявок"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "antiplagiat",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "mint",
+   "idea": "motion",
+   "headline": "Антиплагиат не пройти?"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "podgotovka-k-zashchite",
+   "direction": "editorial",
+   "layout": "series4",
+   "palette": "coral",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные черновики, вопросы комиссии и презентацию в ",
+   "headline": "Сдайте диплом с блеском"
   }
  ],
  "music": [
@@ -3166,6 +3221,7 @@
   "5047b986-9f80-4859-a780-b16e7c16a5a6",
   "028518d8-106c-46c5-acd6-a4bde5dc6bb7",
   "82f65b1b-8ef0-481a-b176-0d0dea4f0b81",
-  "f9873958-d5cc-414e-83e9-b96578b026fe"
+  "f9873958-d5cc-414e-83e9-b96578b026fe",
+  "13d24edc-17b4-4400-8890-c34aba8ed9cc"
  ]
 }
