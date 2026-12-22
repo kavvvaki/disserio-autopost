@@ -231,3 +231,6 @@ table.list{width:100%;border-collapse:collapse;font-size:.92rem}
   .moon-cal li{min-height:72px;padding:.3rem}.moon-cal canvas{width:28px;height:28px}
   .lang-menu{width:280px}
 }
+
+.starfield { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+body { position: relative; z-index: 0; }

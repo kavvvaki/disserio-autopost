@@ -152,7 +152,7 @@ onPlace(() => {
     sky.addColorStop(0, mix(night[0], dayc[0])); sky.addColorStop(1, mix(night[1], dayc[1]));
     g.fillStyle = sky; g.beginPath(); g.arc(c, c, R, 0, Math.PI * 2); g.fill();
     g.save(); g.beginPath(); g.arc(c, c, R, 0, Math.PI * 2); g.clip();
-    hits = [];
+    hits = []; const labels = [];
     // altitude rings
     g.strokeStyle = R_ ? 'rgba(255,80,60,.15)' : 'rgba(159,179,255,.13)'; g.lineWidth = 1; for (const a of [30, 60]) { g.beginPath(); g.arc(c, c, R * (90 - a) / 90, 0, Math.PI * 2); g.stroke(); }
     if (data) {
@@ -166,9 +166,9 @@ onPlace(() => {
       g.globalAlpha = 1;
       // labels: constellations, bright named stars
       g.font = `italic 11px Literata, Georgia, serif`; g.fillStyle = mute; g.textAlign = 'center';
-      for (const [ab, [ra, dec]] of Object.entries(data.centers)) { const h = hz(ra, dec); if (h.alt < 12) continue; const [x, y] = P(h.alt, h.az); const n = C.cons[ab]; if (!n) continue; g.fillText(n[0], x, y); hits.push([x, y, `/${loc}/constellation/${n[1]}/`, 26]); }
+      for (const [ab, [ra, dec]] of Object.entries(data.centers)) { const h = hz(ra, dec); if (h.alt < 12) continue; const [x, y] = P(h.alt, h.az); const n = C.cons[ab]; if (!n) continue; labels.push([3, n[0], x, y, `italic 11px Literata, Georgia, serif`, mute, 'center']); hits.push([x, y, `/${loc}/constellation/${n[1]}/`, 26]); }
       g.font = `12px 'IBM Plex Sans', system-ui, sans-serif`; g.textAlign = 'left'; g.fillStyle = txt;
-      for (const [hr, ra, dec, mag, slug] of data.named) { const h = hz(ra, dec); if (h.alt < 0) continue; const [x, y] = P(h.alt, h.az); hits.push([x, y, `/${loc}/star/${slug}/`, 9]); if (mag < 1.3 && C.names?.[hr]) g.fillText(C.names[hr], x + 6, y - 5); }
+      for (const [hr, ra, dec, mag, slug] of data.named) { const h = hz(ra, dec); if (h.alt < 0) continue; const [x, y] = P(h.alt, h.az); hits.push([x, y, `/${loc}/star/${slug}/`, 9]); if (mag < 1.3 && C.names?.[hr]) labels.push([2 + mag / 10, C.names[hr], x + 6, y - 5, `12px 'IBM Plex Sans', system-ui, sans-serif`, txt, 'left']); }
     }
     // Moon, Sun, planets
     const bodies = [['sun', sun], ['moon', moon(j)], ...PLANETS.map((b) => [b, planet(b, j)])];
@@ -176,7 +176,18 @@ onPlace(() => {
       if (b === 'sun') { g.fillStyle = R_ ? '#ff4936' : '#ffd25a'; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill(); }
       else if (b === 'moon') { const s = document.createElement('canvas'); s.width = s.height = 40; drawMoon(s, p.phase, p.waxing); g.drawImage(s, x - 10, y - 10, 20, 20); }
       else { g.fillStyle = R_ ? '#ff8a70' : { mercury: '#cfc7ba', venus: '#fff1c9', mars: '#ff8a5c', jupiter: '#f1dcb6', saturn: '#e8cf8d', uranus: '#a6e3ea', neptune: '#7f9cf0' }[b]; g.beginPath(); g.arc(x, y, b === 'uranus' || b === 'neptune' ? 2.5 : 4, 0, Math.PI * 2); g.fill(); }
-      g.fillStyle = brass; g.font = `600 12px 'IBM Plex Sans', system-ui, sans-serif`; g.fillText(L.planets.names[b], x + 8, y + 4); hits.push([x, y, `/${loc}/planets/${b}/`, 12]);
+      labels.push([b === 'moon' || b === 'sun' ? 0 : 1, L.planets.names[b], x + 12, y + 4, `600 12px 'IBM Plex Sans', system-ui, sans-serif`, brass, 'left']); hits.push([x, y, `/${loc}/planets/${b}/`, 12]);
+    }
+    // Labels by priority (Sun/Moon, planets, bright stars, constellations); one that would overlap a placed label tries
+    // a few other spots around its point and is skipped if none is free.
+    const boxes = [];
+    for (const [, t, x, y, font, color, align] of labels.sort((a, b) => a[0] - b[0])) {
+      g.font = font; const w = g.measureText(t).width, h = 13;
+      for (const [dx, dy] of [[0, 0], [0, 14], [0, -14], [align === 'left' ? -w - 16 : 0, 0]]) {
+        const x0 = (align === 'center' ? x - w / 2 : x) + dx, y0 = y + dy - h + 2;
+        if (boxes.some(([a, b, c2, d]) => x0 < c2 && x0 + w > a && y0 < d && y0 + h > b)) continue;
+        boxes.push([x0 - 2, y0 - 1, x0 + w + 2, y0 + h + 1]); g.fillStyle = color; g.textAlign = 'left'; g.fillText(t, x0, y0 + h - 2); break;
+      }
     }
     g.restore();
     // horizon ring and directions
@@ -186,6 +197,7 @@ onPlace(() => {
     g.textBaseline = 'alphabetic';
   }
   cv.addEventListener('click', (e) => { const r = cv.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 1e9; for (const [hx, hy, href, rad] of hits) { const d = Math.hypot(hx - x, hy - y); if (d < rad && d < bd) { bd = d; best = href; } } if (best) location.href = best; });
+  cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top; cv.style.cursor = hits.some(([hx, hy, , rad]) => Math.hypot(hx - x, hy - y) < rad) ? 'pointer' : 'grab'; });
   slider.addEventListener('input', draw); $('[data-sky-now]', box).addEventListener('click', () => { slider.value = 0; draw(); });
   window.addEventListener('resize', resize); window.addEventListener('st-theme', draw); onPlace(draw);
   setInterval(() => { if (+slider.value === 0) draw(); }, 60000);
@@ -193,3 +205,16 @@ onPlace(() => {
   resize();
 })();
 export { fromHorizon };
+
+// Behind every page: a quiet field of stars that twinkle and drift a little with scrolling.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; const cv = document.createElement('canvas'); cv.className = 'starfield'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
+  const g = cv.getContext('2d'); let W = 0, H = 0, stars = [];
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; stars = Array.from({ length: Math.round((innerWidth * innerHeight) / 7000) }, () => ({ x: Math.random() * W, y: Math.random() * H * 1.6, r: (Math.random() ** 3 * 1.4 + 0.35) * d, p: Math.random() * 6.3, s: 0.6 + Math.random() * 1.8, z: 0.15 + Math.random() * 0.6 })); };
+  const frame = (t) => {
+    g.clearRect(0, 0, W, H); const sy = scrollY * (devicePixelRatio || 1); const red = document.documentElement.dataset.theme === 'red', paper = document.documentElement.dataset.theme === 'paper';
+    if (!paper) for (const s of stars) { const y = ((s.y - sy * s.z) % (H * 1.6) + H * 1.6) % (H * 1.6); if (y > H) continue; const a = still ? 0.6 : 0.28 + 0.24 * Math.sin(t / 1000 * s.s + s.p); g.globalAlpha = a; g.fillStyle = red ? '#ff5a46' : '#dfe6ff'; g.beginPath(); g.arc(s.x, y, s.r, 0, 6.3); g.fill(); }
+    g.globalAlpha = 1; if (!still) requestAnimationFrame(frame);
+  };
+  size(); addEventListener('resize', size); addEventListener('scroll', () => still && frame(0), { passive: true }); addEventListener('st-theme', () => still && frame(0)); requestAnimationFrame(frame);
+})();
