@@ -7,6 +7,9 @@ on:
   workflow_run:
     workflows: [deploy-portfolio]
     types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-static.yml', 'portfolio/tools/static/**']
   workflow_dispatch:
     inputs:
       host: { description: "site host", default: "onomia.disserio.com" }
