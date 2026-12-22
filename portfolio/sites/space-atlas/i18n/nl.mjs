@@ -15,7 +15,7 @@ export default {
     description: 'Een live hemelkaart voor jouw plek, 1050 heldere sterren, 88 sterrenbeelden, de Messier-catalogus, de Maan en de planeten. Gratis, zonder account.',
     h1: 'De hemel boven je, op dit moment',
     lead: 'Kies je locatie en zie welke sterren, planeten en sterrenbeelden er boven de horizon staan. Elk object heeft een eigen pagina: hoe ver weg het is, waar het van gemaakt is en wanneer je moet kijken.',
-    locate: 'Mijn locatie gebruiken', located: 'Jouw locatie', default: 'De hemel vanuit {place}. Sta je locatie toe om je eigen hemel te zien.',
+    locate: 'Mijn locatie gebruiken', located: 'Jouw locatie', default: 'De hemel wordt ongeveer voor jouw tijdzone getoond. Sta je locatie toe voor je precieze hemel.',
     time: 'Tijd', now: 'Nu', hint: 'Sleep de tijdschuif om de hemel te zien draaien. Tik op een ster om hem te openen.',
     tonight: 'Vanavond', moon: 'Maan', planetsUp: 'Planeten aan de hemel', noPlanets: 'Er staan nu geen heldere planeten boven de horizon.',
     brightest: 'De helderste sterren', cons: 'Alle 88 sterrenbeelden', messier: 'De Messier-catalogus', planets: 'Zon, Maan en planeten',

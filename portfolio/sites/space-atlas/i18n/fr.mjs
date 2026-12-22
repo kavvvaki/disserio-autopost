@@ -15,7 +15,7 @@ export default {
     description: 'Une carte du ciel en direct pour votre lieu, 1 050 étoiles brillantes, 88 constellations, le catalogue de Messier, la Lune et les planètes. Gratuit, sans inscription.',
     h1: 'Le ciel au-dessus de vous, en ce moment',
     lead: 'Indiquez votre lieu et voyez quelles étoiles, planètes et constellations sont levées. Chaque objet a sa propre page : sa distance, sa nature et le meilleur moment pour l’observer.',
-    locate: 'Utiliser ma position', located: 'Votre position', default: 'Ciel affiché depuis {place}. Autorisez la localisation pour voir votre ciel.',
+    locate: 'Utiliser ma position', located: 'Votre position', default: 'Le ciel est affiché approximativement pour votre fuseau horaire. Autorisez la localisation pour voir votre ciel exact.',
     time: 'Heure', now: 'Maintenant', hint: 'Faites glisser le curseur de l’heure pour voir le ciel tourner. Touchez une étoile pour l’ouvrir.',
     tonight: 'Ce soir', moon: 'Lune', planetsUp: 'Planètes dans le ciel', noPlanets: 'Aucune planète brillante au-dessus de l’horizon en ce moment.',
     brightest: 'Les étoiles les plus brillantes', cons: 'Les 88 constellations', messier: 'Le catalogue de Messier', planets: 'Soleil, Lune et planètes',

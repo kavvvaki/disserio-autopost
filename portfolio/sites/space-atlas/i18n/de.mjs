@@ -15,7 +15,7 @@ export default {
     description: 'Eine Live-Himmelskarte für deinen Standort, 1.050 helle Sterne, 88 Sternbilder, der Messier-Katalog, Mond und Planeten. Kostenlos, ohne Anmeldung.',
     h1: 'Der Himmel über dir, genau jetzt',
     lead: 'Richte die Karte auf deinen Standort und sieh, welche Sterne, Planeten und Sternbilder gerade aufgegangen sind. Jedes Objekt hat eine eigene Seite: wie weit es entfernt ist, woraus es besteht und wann man es sieht.',
-    locate: 'Meinen Standort nutzen', located: 'Dein Standort', default: 'Der Himmel wird für {place} gezeigt. Erlaube den Standort für deinen eigenen Himmel.',
+    locate: 'Meinen Standort nutzen', located: 'Dein Standort', default: 'Der Himmel wird ungefähr für deine Zeitzone gezeigt. Erlaube den Standort für deinen genauen Himmel.',
     time: 'Zeit', now: 'Jetzt', hint: 'Zieh am Zeitregler, um den Himmel zu drehen. Tippe auf einen Stern, um ihn zu öffnen.',
     tonight: 'Heute Nacht', moon: 'Mond', planetsUp: 'Planeten am Himmel', noPlanets: 'Gerade steht kein heller Planet über dem Horizont.',
     brightest: 'Die hellsten Sterne', cons: 'Alle 88 Sternbilder', messier: 'Der Messier-Katalog', planets: 'Sonne, Mond und Planeten',

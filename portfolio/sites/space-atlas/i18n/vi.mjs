@@ -15,7 +15,7 @@ export default {
     description: 'Bản đồ bầu trời trực tiếp cho vị trí của bạn, 1.050 ngôi sao sáng, 88 chòm sao, danh mục Messier, Mặt Trăng và các hành tinh. Miễn phí, không cần đăng ký.',
     h1: 'Bầu trời trên đầu bạn, ngay lúc này',
     lead: 'Chọn vị trí của bạn để xem những ngôi sao, hành tinh và chòm sao nào đang ở trên đường chân trời. Mỗi thiên thể có trang riêng: cách bao xa, được tạo nên từ gì và khi nào nên ngắm.',
-    locate: 'Dùng vị trí của tôi', located: 'Vị trí của bạn', default: 'Đang hiển thị bầu trời từ {place}. Cho phép truy cập vị trí để xem bầu trời của bạn.',
+    locate: 'Dùng vị trí của tôi', located: 'Vị trí của bạn', default: 'Bầu trời đang hiển thị gần đúng theo múi giờ của bạn. Cho phép truy cập vị trí để xem chính xác bầu trời của bạn.',
     time: 'Giờ', now: 'Bây giờ', hint: 'Kéo thanh thời gian để xem bầu trời xoay. Chạm vào một ngôi sao để mở trang của nó.',
     tonight: 'Đêm nay', moon: 'Mặt Trăng', planetsUp: 'Hành tinh trên bầu trời', noPlanets: 'Lúc này không có hành tinh sáng nào trên đường chân trời.',
     brightest: 'Những ngôi sao sáng nhất', cons: 'Cả 88 chòm sao', messier: 'Danh mục Messier', planets: 'Mặt Trời, Mặt Trăng và các hành tinh',

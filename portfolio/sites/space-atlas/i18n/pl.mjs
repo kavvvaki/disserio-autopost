@@ -15,7 +15,7 @@ export default {
     description: 'Mapa nieba na żywo dla Twojego miejsca, 1050 jasnych gwiazd, 88 gwiazdozbiorów, katalog Messiera, Księżyc i planety. Za darmo, bez rejestracji.',
     h1: 'Niebo nad Tobą, w tej chwili',
     lead: 'Wskaż swoje miejsce i zobacz, które gwiazdy, planety i gwiazdozbiory są nad horyzontem. Każdy obiekt ma własną stronę: jak daleko jest, z czego się składa i kiedy na niego patrzeć.',
-    locate: 'Użyj mojej lokalizacji', located: 'Twoje miejsce', default: 'Niebo widziane z miejsca: {place}. Zezwól na lokalizację, by zobaczyć swoje niebo.',
+    locate: 'Użyj mojej lokalizacji', located: 'Twoje miejsce', default: 'Niebo jest pokazane w przybliżeniu dla Twojej strefy czasowej. Zezwól na lokalizację, by zobaczyć dokładnie swoje niebo.',
     time: 'Czas', now: 'Teraz', hint: 'Przesuń suwak czasu, aby obrócić niebo. Dotknij gwiazdy, aby ją otworzyć.',
     tonight: 'Dziś w nocy', moon: 'Księżyc', planetsUp: 'Planety na niebie', noPlanets: 'Teraz nad horyzontem nie ma jasnych planet.',
     brightest: 'Najjaśniejsze gwiazdy', cons: 'Wszystkie 88 gwiazdozbiorów', messier: 'Katalog Messiera', planets: 'Słońce, Księżyc i planety',

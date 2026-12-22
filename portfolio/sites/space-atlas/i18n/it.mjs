@@ -15,7 +15,7 @@ export default {
     description: 'Una mappa del cielo dal vivo per la tua posizione, 1050 stelle luminose, 88 costellazioni, il catalogo di Messier, la Luna e i pianeti. Gratis, senza registrazione.',
     h1: 'Il cielo sopra di te, adesso',
     lead: 'Indica la tua posizione e scopri quali stelle, pianeti e costellazioni sono sopra l’orizzonte. Ogni oggetto ha la sua pagina: quanto è lontano, di cosa è fatto e quando guardarlo.',
-    locate: 'Usa la mia posizione', located: 'La tua posizione', default: 'Cielo mostrato da {place}. Consenti la posizione per vedere il tuo cielo.',
+    locate: 'Usa la mia posizione', located: 'La tua posizione', default: 'Il cielo è mostrato in modo approssimativo per il tuo fuso orario. Consenti la posizione per vedere il tuo cielo esatto.',
     time: 'Ora', now: 'Adesso', hint: 'Trascina il cursore dell’ora per far ruotare il cielo. Tocca una stella per aprirla.',
     tonight: 'Stanotte', moon: 'Luna', planetsUp: 'Pianeti in cielo', noPlanets: 'In questo momento non ci sono pianeti luminosi sopra l’orizzonte.',
     brightest: 'Le stelle più luminose', cons: 'Tutte le 88 costellazioni', messier: 'Il catalogo di Messier', planets: 'Sole, Luna e pianeti',

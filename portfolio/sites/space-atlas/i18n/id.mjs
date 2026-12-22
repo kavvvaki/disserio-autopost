@@ -15,7 +15,7 @@ export default {
     description: 'Peta langit langsung untuk lokasi Anda, 1.050 bintang terang, 88 rasi bintang, katalog Messier, Bulan, dan planet. Gratis, tanpa daftar.',
     h1: 'Langit di atas Anda, saat ini',
     lead: 'Pilih lokasi Anda dan lihat bintang, planet, dan rasi mana yang sedang di atas cakrawala. Setiap objek punya halamannya sendiri: seberapa jauh, terbuat dari apa, dan kapan melihatnya.',
-    locate: 'Gunakan lokasi saya', located: 'Lokasi Anda', default: 'Menampilkan langit dari {place}. Izinkan lokasi untuk melihat langit Anda sendiri.',
+    locate: 'Gunakan lokasi saya', located: 'Lokasi Anda', default: 'Langit ditampilkan kira-kira menurut zona waktu Anda. Izinkan lokasi untuk melihat langit Anda dengan tepat.',
     time: 'Waktu', now: 'Sekarang', hint: 'Geser penggeser waktu untuk melihat langit berputar. Ketuk bintang untuk membukanya.',
     tonight: 'Malam ini', moon: 'Bulan', planetsUp: 'Planet di langit', noPlanets: 'Saat ini tidak ada planet terang di atas cakrawala.',
     brightest: 'Bintang paling terang', cons: 'Semua 88 rasi bintang', messier: 'Katalog Messier', planets: 'Matahari, Bulan, dan planet',

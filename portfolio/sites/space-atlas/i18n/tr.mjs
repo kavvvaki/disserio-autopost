@@ -15,7 +15,7 @@ export default {
     description: 'Konumunuz için canlı gökyüzü haritası, 1.050 parlak yıldız, 88 takımyıldız, Messier kataloğu, Ay ve gezegenler. Ücretsiz, üyelik gerekmez.',
     h1: 'Tam şu anda başınızın üstündeki gökyüzü',
     lead: 'Konumunuzu seçin; hangi yıldızların, gezegenlerin ve takımyıldızların ufkun üstünde olduğunu görün. Her gök cisminin kendi sayfası var: ne kadar uzakta, nelerden oluşuyor ve ne zaman bakmalı.',
-    locate: 'Konumumu kullan', located: 'Konumunuz', default: 'Gökyüzü {place} için gösteriliyor. Kendi gökyüzünüzü görmek için konuma izin verin.',
+    locate: 'Konumumu kullan', located: 'Konumunuz', default: 'Gökyüzü saat diliminize göre yaklaşık olarak gösteriliyor. Tam gökyüzünüz için konuma izin verin.',
     time: 'Saat', now: 'Şimdi', hint: 'Gökyüzünün dönüşünü izlemek için saat kaydırıcısını sürükleyin. Açmak için bir yıldıza dokunun.',
     tonight: 'Bu gece', moon: 'Ay', planetsUp: 'Gökyüzündeki gezegenler', noPlanets: 'Şu anda ufkun üstünde parlak gezegen yok.',
     brightest: 'En parlak yıldızlar', cons: '88 takımyıldızın tümü', messier: 'Messier kataloğu', planets: 'Güneş, Ay ve gezegenler',

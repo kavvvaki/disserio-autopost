@@ -15,7 +15,7 @@ export default {
     description: 'A live sky map for your location, 1,050 bright stars, 88 constellations, the Messier catalogue, the Moon and planets. Free, no sign-up.',
     h1: 'The sky above you, right now',
     lead: 'Point the map at your location and see which stars, planets and constellations are up. Every object links to its own page: how far it is, what it is made of and when to look.',
-    locate: 'Use my location', located: 'Your location', default: 'Showing the sky from {place}. Allow location for your own sky.',
+    locate: 'Use my location', located: 'Your location', default: 'Showing the sky for your time zone, roughly. Allow location for your exact sky.',
     time: 'Time', now: 'Now', hint: 'Drag the time slider to watch the sky turn. Tap a star to open it.',
     tonight: 'Tonight', moon: 'Moon', planetsUp: 'Planets in the sky', noPlanets: 'No bright planets above the horizon at this moment.',
     brightest: 'The brightest stars', cons: 'All 88 constellations', messier: 'The Messier catalogue', planets: 'Sun, Moon and planets',

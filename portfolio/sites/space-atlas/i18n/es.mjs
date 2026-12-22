@@ -15,7 +15,7 @@ export default {
     description: 'Un mapa del cielo en vivo para tu ubicación, 1050 estrellas brillantes, 88 constelaciones, el catálogo Messier, la Luna y los planetas. Gratis y sin registro.',
     h1: 'El cielo sobre ti, ahora mismo',
     lead: 'Indica tu ubicación y mira qué estrellas, planetas y constelaciones están sobre el horizonte. Cada objeto tiene su propia página: a qué distancia está, de qué está hecho y cuándo mirarlo.',
-    locate: 'Usar mi ubicación', located: 'Tu ubicación', default: 'Mostrando el cielo desde {place}. Permite la ubicación para ver tu propio cielo.',
+    locate: 'Usar mi ubicación', located: 'Tu ubicación', default: 'El cielo se muestra de forma aproximada según tu zona horaria. Permite la ubicación para ver tu cielo exacto.',
     time: 'Hora', now: 'Ahora', hint: 'Mueve el control de la hora para ver girar el cielo. Toca una estrella para abrirla.',
     tonight: 'Esta noche', moon: 'Luna', planetsUp: 'Planetas en el cielo', noPlanets: 'Ahora no hay planetas brillantes sobre el horizonte.',
     brightest: 'Las estrellas más brillantes', cons: 'Las 88 constelaciones', messier: 'El catálogo Messier', planets: 'Sol, Luna y planetas',

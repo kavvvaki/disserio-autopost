@@ -339,13 +339,16 @@ function sizeMulti(ctx, list) {
   return `<figure class="size"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.size)}"><line x1="0" x2="${W}" y1="${base}" y2="${base}" class="ground"/>${person}<text x="${30 + 25 * hh / 170}" y="${base + 22}" text-anchor="middle">${esc(f.person)}</text>${parts}</svg></figure>`;
 }
 
+// "2.5 times" with the right plural word where the language needs one (ru/uk: раз/раза/разів)
+function timesStr(loc, W, v) { const d = v < 10 ? 1 : 0; const n = nf(loc, v, d); if (!W) return n; const r = Number(v.toFixed(d)); return `${n} ${W[Number.isInteger(r) ? new Intl.PluralRules(loc).select(r) : 'other'] || W.other}`; }
+
 async function cmpFragment(ctx, ids) {
   const { loc, L } = ctx; const C = L.cmp;
   const rs = (await Promise.all(ids.map(async (id) => { const sh = await ctx.load(`/d/${shardOf(id)}.json`); return sh && sh[id]; }))).filter(Boolean);
   if (rs.length !== 2) return null;
   const [a, b] = rs; const na = nameOf(a, loc), nb = nameOf(b, loc);
   let verdict = '';
-  if (a.m && b.m) { const hi = a.m >= b.m ? [na, nb, a.m / b.m] : [nb, na, b.m / a.m]; verdict = hi[2] < 1.15 ? C.same : fill(C.bigger, { a: hi[0], b: hi[1], x: nf(loc, hi[2], hi[2] < 10 ? 1 : 0) }); }
+  if (a.m && b.m) { const hi = a.m >= b.m ? [na, nb, a.m / b.m] : [nb, na, b.m / a.m]; verdict = hi[2] < 1.15 ? C.same : fill(C.bigger, { a: hi[0], b: hi[1], x: timesStr(loc, L.t.times, hi[2]) }); }
   return `<h2 class="cmp-verdict">${esc(fill(C.h1, { a: na, b: nb }))}</h2>${verdict ? `<p class="cmp-verdict sub">${esc(verdict)}</p>` : ''}<div class="cmp-cards">${card(ctx, a)}${card(ctx, b)}</div>${sizeMulti(ctx, [a, b])}`;
 }
 
@@ -372,7 +375,8 @@ async function entity(ctx, g, slug) {
   const facts = [mass && fill(T.factMass, { v: mass }), len && fill(T.factLen, { v: len }), hgt && fill(T.factHgt, { v: hgt }), life && fill(T.factLife, { v: life })].filter(Boolean);
   const descr = cap(r.d?.[loc] || '', loc);
   const lead = [breed ? fill(T.leadBreed, { name, kind }) : family ? fill(T.leadSpecies, { name, family }) : '', origin ? fill(T.leadOrigin, { origin }) : '', ...facts, s && !breed ? fill(T.statusLine, { status: low(L, loc, statusName) }) : ''].filter(Boolean).join(' ');
-  const ratio = r.m ? (r.m >= 70 ? fill(T.heavier, { x: nf(loc, r.m / 70, r.m / 70 < 10 ? 1 : 0) }) : fill(T.lighter, { x: nf(loc, 70 / r.m, 70 / r.m < 10 ? 1 : 0) })) : '';
+  const times = (v) => timesStr(loc, T.times, v);
+  const ratio = r.m ? (r.m >= 70 ? fill(T.heavier, { x: times(r.m / 70) }) : fill(T.lighter, { x: times(70 / r.m) })) : '';
   const rows = [[f.latin, r.tn && !breed ? `<i>${esc(r.tn)}</i>` : ''], [f.class, `<a href="${urls.group(loc, g)}">${esc(L.groups[g][0])}</a>`], [f.order, r.tax?.order ? `<i>${esc(r.tax.order[1])}</i>` : ''], [f.family, family ? esc(family) : ''], [f.genus, r.tax?.genus ? `<i>${esc(r.tax.genus[1])}</i>` : ''], [f.origin, esc(origin)], [f.weight, esc(mass || '')], [f.length, esc(len || '')], [f.height, esc(hgt || '')], [f.lifespan, esc(life || '')], [f.status, s && !breed ? `${esc(statusName)} <span class="gem-s r-${s}">${s}</span>` : ''], [X.where, esc((r.ct || []).map((c) => X[c]).join(', '))], [X.habitat, esc(cap(r.hb?.[loc] || '', loc))], [X.diet, esc(cap(r.fd?.[loc] || '', loc))]].filter(([, v]) => v);
   const qa = [];
   if (mass) qa.push([fill(T.faqWeight, { name }), fill(T.faqWeightA, { name, v: mass })]);

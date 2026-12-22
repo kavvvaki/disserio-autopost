@@ -25,7 +25,7 @@ const TZ = { 'Europe/Moscow': [55.75, 37.62, 'Moscow'], 'Europe/Kiev': [50.45, 3
 let place = store.get('st.place') || (() => { let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {} const g = TZ[tz]; return g ? { lat: g[0], lon: g[1], name: g[2], guess: true } : { lat: 45, lon: Math.round(-new Date().getTimezoneOffset() / 4) , name: `45°, ${Math.round(-new Date().getTimezoneOffset() / 4)}°`, guess: true }; })();
 const listeners = [];
 const onPlace = (f) => { listeners.push(f); f(); };
-function setWhere() { $$('[data-where]').forEach((el) => { el.textContent = place.guess ? fill(L.home.default, { place: place.name }) : `${L.home.located}: ${place.lat.toFixed(2)}°, ${place.lon.toFixed(2)}°`; }); }
+function setWhere() { $$('[data-where]').forEach((el) => { el.textContent = place.guess ? L.home.default : `${L.home.located}: ${place.lat.toFixed(2)}°, ${place.lon.toFixed(2)}°`; }); }
 $$('[data-locate]').forEach((b) => b.addEventListener('click', () => {
   navigator.geolocation?.getCurrentPosition((p) => { place = { lat: p.coords.latitude, lon: p.coords.longitude, name: '' }; store.set('st.place', place); setWhere(); listeners.forEach((f) => f()); }, () => {}, { timeout: 10000, maximumAge: 3600000 });
 }));

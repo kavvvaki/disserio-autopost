@@ -13,6 +13,8 @@ const slugify = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLow
 const catalogish = (s) => !s || /^(HD|HR|HIP|BD|SAO|GJ|Gliese|TYC|2MASS|NGC|IC)\b/i.test(s) || /^\d+$/.test(s);
 const lon = (raDeg) => (raDeg > 180 ? raDeg - 360 : raDeg);
 
+// Kazakh names where Wikidata has none (it would otherwise fall back to Russian)
+const KK = { Aps: 'Жұмақ Құсы', Aql: 'Бүркіт', Ara: 'Құрбандық Орны', Ari: 'Тоқты', Aur: 'Арбакеш', Boo: 'Өгізші', Cam: 'Керік', Cnc: 'Шаян', CVn: 'Тазылар', CMi: 'Кіші Ит', Cap: 'Тауешкі', Car: 'Кіл', Cen: 'Кентавр', Cet: 'Кит', Cha: 'Хамелеон', Cir: 'Циркуль', Col: 'Көгершін', CrA: 'Оңтүстік Тәж', CrB: 'Солтүстік Тәж', Crv: 'Қарға', Crt: 'Тостаған', Cru: 'Оңтүстік Айқыш', Del: 'Дельфин', Dor: 'Алтын Балық', Eri: 'Эридан', Gru: 'Тырна', Hor: 'Сағат', Hya: 'Гидра', Ind: 'Үндіс', Lac: 'Кесіртке', Lyn: 'Сілеусін', Lyr: 'Лира', Men: 'Үстел Тауы', Mon: 'Жалғызмүйіз', Mus: 'Шыбын', Nor: 'Бұрыштама', Oct: 'Октант', Oph: 'Жыланшы', Pav: 'Тауыс', Peg: 'Пегас', Phe: 'Феникс', Pic: 'Суретші', PsA: 'Оңтүстік Балық', Pup: 'Кеме Құйрығы', Pyx: 'Компас', Ret: 'Тор', Sge: 'Жебе', Scl: 'Мүсінші', Sct: 'Қалқан', Ser: 'Жылан', Sex: 'Секстант', Tel: 'Телескоп', Tri: 'Үшбұрыш', TrA: 'Оңтүстік Үшбұрыш', Tuc: 'Тукан', Vel: 'Желкен', Vol: 'Ұшатын Балық', Vul: 'Түлкішек' };
 // Constellations
 const d3c = J('d3-constellations.json').features; const wdc = J('wd-constellations.json');
 const lines = Object.fromEntries(J('d3-constellations.lines.json').features.map((f) => [f.id, f.geometry.coordinates.map((l) => l.map(([a, b]) => [r2(a), r2(b)]))]));
@@ -21,7 +23,7 @@ for (const f of d3c) {
   if (seen.has(f.id)) continue; seen.add(f.id);
   const p = f.properties; const w = wdc[f.id] || {};
   const n = {}; for (const l of ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id']) {
-    let v = w[l] || p[l] || (l === 'kk' ? w.ru || p.ru : null) || p.name;
+    let v = (l === 'kk' && !w.kk && KK[f.id]) || w[l] || p[l] || p.name;
     v = v.replace(/\s*\((созвездие|сузір'я|сузір’я|constellation|constelación|Sternbild|constellation)\)$/i, '').replace(/\s+шоқжұлдызы$/, '').replace(/^(chòm sao|Rasi)\s+/i, '');
     n[l] = v.charAt(0).toUpperCase() + v.slice(1);
   }
