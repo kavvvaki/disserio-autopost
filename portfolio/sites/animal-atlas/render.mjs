@@ -91,7 +91,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
   return `<!doctype html>
 <html lang="${loc}" data-theme="dark">
 <head>
-<script>addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest('.c-art,.ent-photo,.gallery'))return;if(!i.dataset.retry){i.dataset.retry='1';var u=(i.currentSrc||i.src).replace(/\/(\d+)px-/,function(m,n){return '/'+(n==='500'?330:500)+'px-'});i.removeAttribute('srcset');setTimeout(function(){i.src=u},400);return}i.classList.add('gone');i.alt=''},true)</script>
+<script>addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest('.c-art,.ent-photo,.gallery'))return;if(!i.dataset.retry){i.dataset.retry='1';var u=(i.currentSrc||i.src).replace(/\\/(\\d+)px-/,function(m,n){return '/'+(n==='500'?330:500)+'px-'});i.removeAttribute('srcset');setTimeout(function(){i.src=u},400);return}i.classList.add('gone');i.alt=''},true)</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
