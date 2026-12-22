@@ -38,10 +38,3 @@
   addEventListener('unhandledrejection', (e) => rep((e.reason && e.reason.message) || e.reason, e.reason && e.reason.stack));
 })();
 
-// Card photos from Wikimedia sometimes fail (rate limits, removed files): try the next thumbnail size once,
-// then hide the broken image so the card shows its themed background instead of a broken icon and alt text.
-addEventListener('error', (e) => {
-  const img = e.target; if (!(img instanceof HTMLImageElement) || !img.closest('.c-art, .ent-photo, .gallery')) return;
-  if (!img.dataset.retry) { img.dataset.retry = '1'; const alt = (img.currentSrc || img.src).replace(/\/(\d+)px-/, (m, n) => `/${n === '500' ? 330 : 500}px-`); img.removeAttribute('srcset'); setTimeout(() => { img.src = alt; }, 400); return; }
-  img.classList.add('gone'); img.alt = '';
-}, true);
