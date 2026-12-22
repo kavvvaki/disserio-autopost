@@ -9,7 +9,7 @@ export function bucket() {
   const API = `https://api.cloudflare.com/client/v4/accounts/${ACC}/r2/buckets/${process.env.R2_BUCKET || "disserio-pages"}/objects/`;
   const url = (key) => API + key.split("/").map(encodeURIComponent).join("/");
   async function req(method, key, body, type, okMissing = false) {
-    const r = await fetch(url(key), { method, body, headers: { Authorization: `Bearer ${TOKEN}`, ...(type ? { "Content-Type": type } : {}) } });
+    const r = await fetch(url(key), { method, body, signal: AbortSignal.timeout(120000), headers: { Authorization: `Bearer ${TOKEN}`, ...(type ? { "Content-Type": type } : {}) } });
     if (r.status === 404 && okMissing) return null;
     if (!r.ok) throw new Error(`${method} ${key}: ${r.status}`);
     return r;

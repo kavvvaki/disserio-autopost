@@ -68,7 +68,7 @@ async function put(f) {
   let last = "";
   for (let a = 1; a <= 10; a++) {
     try {
-      const r = await fetch(B.url(key), { method: "PUT", body, headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, "Content-Type": TYPES[extname(f)] || "application/octet-stream" } });
+      const r = await fetch(B.url(key), { method: "PUT", body, signal: AbortSignal.timeout(60000), headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, "Content-Type": TYPES[extname(f)] || "application/octet-stream" } });
       if (r.ok) { fresh[key] = hashes[key]; return; }
       if (r.status === 401 || r.status === 403) { console.error(`ОШИБКА ${r.status} на ${key}`); process.exit(3); }
       last = String(r.status);
