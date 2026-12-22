@@ -24,7 +24,9 @@ for (const [key, entry] of Object.entries(cfg.scripts)) {
   const r = await build({ entryPoints: [join(SD, entry)], bundle: true, minify: true, format: 'esm', write: false, target: 'es2020' });
   const code = r.outputFiles[0].text; assets[key] = `/assets/${key.replace('.js', '')}.${h8(code)}.js`; write(assets[key], code);
 }
-const idx = JSON.stringify(R.searchIndex()); assets['colors.json'] = `/assets/index.${h8(idx)}.json`; write(assets['colors.json'], idx);
+const idx = JSON.stringify(R.searchIndex()); assets['index.json'] = assets['colors.json'] = `/assets/index.${h8(idx)}.json`; write(assets['index.json'], idx);
+// Language-neutral files from the renderer (charts, datasets); files under data/ get a version query for caching.
+if (R.extraFiles) for (const [rel, body] of Object.entries(R.extraFiles())) { write(rel, body); if (rel.startsWith('data/')) assets[rel.slice(5)] = `/${rel}?v=${h8(body)}`; }
 // Locales and pages
 const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(pathToFileURL(join(SD, 'i18n', `${l}.mjs`)))).default;
 const origin = `https://${cfg.host}`; const built = new Date().toISOString().slice(0, 10);
@@ -38,7 +40,7 @@ for (const p of R.staticPaths(null, cfg.locales)) {
 write('404.html', R.notFound(ctxFor(cfg.defaultLocale)));
 // Root: language from the browser, English otherwise (search engines follow hreflang x-default).
 const homes = cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpperCase()}</a>`).join(' ');
-write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>(function(){var L=${JSON.stringify(cfg.locales)},s=(navigator.languages||[navigator.language||'en']);for(var i=0;i<s.length;i++){var c=String(s[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>-1){location.replace('/'+c+'/');return}}location.replace('/en/')})()</script><style>body{background:#17181d;color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
+write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>(function(){var L=${JSON.stringify(cfg.locales)},s=(navigator.languages||[navigator.language||'en']);for(var i=0;i<s.length;i++){var c=String(s[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>-1){location.replace('/'+c+'/');return}}location.replace('/en/')})()</script><style>body{background:${cfg.rootBg || '#17181d'};color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
 for (const [rel, body] of Object.entries(R.sitemapFiles(origin, cfg.locales, built))) write(rel, body);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 if (cfg.ads?.adsense) write('ads.txt', `google.com, ${cfg.ads.adsense.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
