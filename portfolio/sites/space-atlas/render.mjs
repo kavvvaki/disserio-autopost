@@ -1,6 +1,7 @@
 // Stellary renderer: static pages for stars, constellations, Messier objects, planets and tools.
 // Charts are language-neutral SVG files (one per constellation) shared by every page; markers and labels are HTML on top.
 import SKY from './data/sky.json' with { type: 'json' };
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import CHART from './data/chart.json' with { type: 'json' };
 import { project, visibility, midnightDay, tempFromBV, starColor, separation, PLANETS } from './sky.mjs';
 
@@ -8,7 +9,11 @@ export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr'
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
 const PAGE_SLUGS = ['about', 'privacy', 'terms', 'contact'];
 export const TOOLS = { sky: 'sky-map', moon: 'moon-calendar', planets: 'planets-tonight' };
-const BODIES = ['sun', 'moon', ...PLANETS];
+const BODIES = ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+const PDIR = new URL('./brand/planets/', import.meta.url);
+const PHOTO = new Set(existsSync(PDIR) ? readdirSync(PDIR).filter((f) => f.endsWith('-200.webp')).map((f) => f.split('-')[0]) : []);
+// A body as a photo (NASA, public domain) on black, or the drawn disc where no photo is kept.
+const orb = (b, size = 200, cls = '') => (PHOTO.has(b) ? `<img class="orb-img ${cls}" src="/img/planets/${b}-${size}.webp" width="${size}" height="${size}" alt="" loading="${size > 200 ? 'eager' : 'lazy'}" decoding="async">` : `<span class="planet p-${b} ${cls}" aria-hidden="true"></span>`);
 const MAIL = 'info@soavtor.org';
 const W = 1000, H = 680;
 
@@ -32,6 +37,7 @@ const BODY = {
   moon: { kind: 'moon', diam: 3474.8, au: null, year: 27.32, day: 655.7 },
   mercury: { kind: 'rocky', diam: 4879, au: 0.387, year: 88, day: 1407.6 },
   venus: { kind: 'rocky', diam: 12104, au: 0.723, year: 224.7, day: 5832.5 },
+  earth: { kind: 'rocky', diam: 12742, au: 1, year: 365.26, day: 23.93 },
   mars: { kind: 'rocky', diam: 6779, au: 1.524, year: 687, day: 24.6 },
   jupiter: { kind: 'gas', diam: 139820, au: 5.203, year: 4333, day: 9.9 },
   saturn: { kind: 'gas', diam: 116460, au: 9.537, year: 10759, day: 10.7 },
@@ -156,7 +162,7 @@ ${body}
 <footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="${urls.home(loc)}">${MARK}<span>Stellary</span></a><p>${esc(S.footer)} ${esc(S.tagline)}.</p></div>
 <nav aria-label="footer">${PAGE_SLUGS.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}${Object.keys(TOOLS).map((t) => `<a href="${urls.tool(loc, t)}">${esc(L.tools[t].h1)}</a>`).join('')}</nav>
-<p class="credits">${esc(S.credits)}</p>
+<p class="credits">${esc(S.credits)} Planet photos: NASA/JPL, NASA/SDO, NASA/GSFC (public domain); Mars: ESA &amp; MPS for OSIRIS Team, CC BY-SA 3.0 IGO.</p>
 </div></footer>
 <script type="application/json" id="st-config">${json(cfg)}</script>
 <script type="module" src="${assets['app.js']}"></script>
@@ -264,23 +270,27 @@ const mesCard = (ctx, m) => `<li><a class="card" href="${urls.mes(ctx.loc, m)}">
 // Constellation along the ecliptic for each degree of longitude (nearest bright star), used by the live planet box.
 const ECL = (() => { const out = []; const e = 23.4393 * Math.PI / 180; for (let l = 0; l < 360; l++) { const lr = l * Math.PI / 180; const ra = ((Math.atan2(Math.sin(lr) * Math.cos(e), Math.cos(lr)) * 12 / Math.PI) + 24) % 24; const dec = Math.asin(Math.sin(e) * Math.sin(lr)) * 180 / Math.PI; let best = null, bd = 1e9; for (const s of STARS) { const d = separation(ra, dec, s.ra, s.dec); if (d < bd) { bd = d; best = s.con; } } out.push(best); } return out; })();
 function bodyPage(ctx, b) {
-  const { loc, L } = ctx; const T = L.planets; const name = T.names[b]; const F = BODY[b];
-  const facts = rows([[T.rows.type, esc(T.kinds[F.kind])], [T.rows.diam, `${nf(loc, F.diam)} ${L.units.km}`], [T.rows.sunDist, F.au ? `${nf(loc, F.au, 3)} ${L.units.au}` : null], [T.rows.year, F.year ? `${nf(loc, F.year, 1)} ${L.units.d}` : null], [T.rows.day, `${nf(loc, F.day, 1)} ${L.units.h}`]]);
+  const { loc, L } = ctx; const T = L.planets; const name = T.names[b]; const F = BODY[b]; const Y = T.sys;
+  const facts = rows([[T.rows.type, esc(T.kinds[F.kind])], [T.rows.diam, `${nf(loc, F.diam)} ${L.units.km}`], [T.rows.sunDist, F.au ? `${nf(loc, F.au, 3)} ${L.units.au}` : null], [T.rows.year, F.year ? `${nf(loc, F.year, F.year < 1000 ? 1 : 0)} ${L.units.d}` : null], [T.rows.day, `${nf(loc, F.day, 1)} ${L.units.h}`]]);
   const moonExtra = b === 'moon' ? `<section class="phases" data-phases><h2>${esc(T.nextPhases)}</h2><ol class="phase-list" data-phase-list></ol></section>` : '';
   const others = BODIES.filter((x) => x !== b);
   const items = [[L.site.nav.planets, urls.planets(loc)], [name, urls.body(loc, b)]];
-  const body = `<article class="obj">
-<header class="obj-head wrap body-head body-${b}">${crumbs(items)}<div class="obj-title"><span class="planet p-${b}" aria-hidden="true"></span><div><h1>${esc(name)}</h1><p class="sub">${esc(T.kinds[F.kind])}</p></div></div></header>
+  const now = b === 'earth' ? `<section class="now here-now" data-earth data-tpl="${esc(Y.sunDist.replace('{d}', '%d'))}"><h2>${esc(Y.here)}</h2><p class="big-stat" data-earth-dist>—</p></section>`
+    : `<section class="now" data-body="${b}"><h2>${esc(T.now)}</h2><p data-body-text>—</p><dl class="live-grid"><div><dt>${esc(L.live.rise)}</dt><dd data-rise>—</dd></div><div><dt>${esc(L.live.transit)}</dt><dd data-transit>—</dd></div><div><dt>${esc(L.live.set)}</dt><dd data-set>—</dd></div><div><dt>${esc(L.live.alt)}</dt><dd data-alt>—</dd></div></dl>${b === 'moon' ? `<div class="moon-now"><canvas width="160" height="160" data-moon-disc aria-hidden="true"></canvas><dl class="facts"><div><dt>${esc(T.phase)}</dt><dd data-phase>—</dd></div><div><dt>${esc(T.age)}</dt><dd data-age>—</dd></div></dl></div>` : ''}<p class="live-where" data-where></p><button class="btn ghost" type="button" data-locate>${esc(L.home.locate)}</button></section>`;
+  const body = `<article class="obj body-obj">
+<header class="body-hero body-${b}"><div class="wrap body-hero-in"><div class="body-copy">${crumbs(items)}<p class="eyebrow">${esc(T.kinds[F.kind])}</p><h1>${esc(name)}</h1><p class="lead">${esc(T.about[b])}</p></div><div class="body-photo">${orb(b, 480, 'xl')}</div></div></header>
 <div class="wrap obj-grid">
-<div class="obj-main"><div class="prose"><p class="lead">${esc(T.about[b])}</p></div>
-<section class="now" data-body="${b}"><h2>${esc(T.now)}</h2><p data-body-text>—</p><dl class="live-grid"><div><dt>${esc(L.live.rise)}</dt><dd data-rise>—</dd></div><div><dt>${esc(L.live.transit)}</dt><dd data-transit>—</dd></div><div><dt>${esc(L.live.set)}</dt><dd data-set>—</dd></div><div><dt>${esc(L.live.alt)}</dt><dd data-alt>—</dd></div></dl>${b === 'moon' ? `<div class="moon-now"><canvas width="160" height="160" data-moon-disc aria-hidden="true"></canvas><dl class="facts"><div><dt>${esc(T.phase)}</dt><dd data-phase>—</dd></div><div><dt>${esc(T.age)}</dt><dd data-age>—</dd></div></dl></div>` : ''}<p class="live-where" data-where></p><button class="btn ghost" type="button" data-locate>${esc(L.home.locate)}</button></section>
-${moonExtra}</div>
-<aside class="obj-side"><section><h2>${esc(T.facts)}</h2>${facts}</section></aside>
+<div class="obj-main">${now}
+${moonExtra}${PLANET_SET.has(b) || b === 'earth' ? orrery(ctx, b) : ''}</div>
+<aside class="obj-side"><section class="glass"><h2>${esc(T.facts)}</h2>${facts}</section></aside>
 </div>
-<section class="wrap"><ul class="bodies">${others.map((x) => bodyTile(ctx, x)).join('')}</ul></section></article>`;
+<section class="wrap band"><h2>${esc(Y.grid)}</h2><ul class="bodies">${others.map((x) => bodyTile(ctx, x)).join('')}</ul></section></article>`;
   return shell(ctx, { title: fill(T.title, { name }), description: fill(T.description, { name }), path: urls.body(loc, b), alts: alt(ctx, (l) => urls.body(l, b)), body, ld: [crumbLd(ctx, items)], live: { ecl: ECL } });
 }
-const bodyTile = (ctx, b) => `<li><a class="body-tile" href="${urls.body(ctx.loc, b)}"><span class="planet p-${b} sm" aria-hidden="true"></span><b>${esc(ctx.L.planets.names[b])}</b></a></li>`;
+const PLANET_SET = new Set(PLANETS);
+const bodyTile = (ctx, b) => { const F = BODY[b]; return `<li><a class="body-tile${b === 'earth' ? ' home' : ''}" href="${urls.body(ctx.loc, b)}">${orb(b, 200, 'sm')}<b>${esc(ctx.L.planets.names[b])}</b><small>${nf(ctx.loc, F.diam)} ${esc(ctx.L.units.km)}</small></a></li>`; };
+// The Solar System seen from above: every planet at its true heliocentric longitude for the chosen day (drawn by app.js).
+const orrery = (ctx, focus = '') => { const Y = ctx.L.planets.sys; return `<section class="orrery" data-orrery data-focus="${focus}" data-photos="${[...PHOTO].join(' ')}" data-here="${esc(Y.here)}"><div class="orrery-head"><h2>${esc(Y.orbit)}</h2><p>${esc(Y.olead)}</p></div><canvas data-orrery-canvas aria-label="${esc(Y.orbit)}"></canvas><div class="orrery-ui"><button class="btn ghost" type="button" data-orrery-play aria-pressed="false" data-play="${esc(Y.play)}" data-pause="${esc(Y.pause)}">${esc(Y.play)}</button><label><span>${esc(Y.days)}</span><input type="range" min="-730" max="730" step="1" value="0" data-orrery-days></label><output data-orrery-date></output><button class="btn ghost" type="button" data-orrery-today>${esc(Y.today)}</button></div><p class="note">${esc(Y.scale)}</p></section>`; };
 
 // ---------- indexes ----------
 function starsIndex(ctx) {
@@ -303,7 +313,7 @@ function mesIndex(ctx) {
 }
 function planetsIndex(ctx) {
   const { loc, L } = ctx; const T = L.planets; const items = [[T.indexH1, urls.planets(loc)]];
-  const body = `<div class="wrap">${crumbs(items)}<header class="list-head"><h1>${esc(T.indexH1)}</h1><p class="lead">${esc(T.indexDesc)}</p></header><ul class="bodies big">${BODIES.map((b) => bodyTile(ctx, b)).join('')}</ul><div class="tool" data-tool="planets"><table class="list" data-planet-table></table></div></div>`;
+  const body = `<div class="wrap">${crumbs(items)}<header class="list-head"><h1>${esc(T.indexH1)}</h1><p class="lead">${esc(T.indexDesc)}</p></header><ul class="bodies big">${BODIES.map((b) => bodyTile(ctx, b)).join('')}</ul>${orrery(ctx)}<div class="tool" data-tool="planets"><table class="list" data-planet-table></table></div></div>`;
   return shell(ctx, { title: T.indexTitle, description: T.indexDesc, path: urls.planets(loc), alts: alt(ctx, urls.planets), body, ld: [crumbLd(ctx, items)], live: { ecl: ECL } });
 }
 
@@ -313,11 +323,12 @@ const skyBox = (ctx, big) => { const { L } = ctx; return `<div class="skybox${bi
 function home(ctx) {
   const { loc, L } = ctx; const T = L.home;
   const highlights = MES.filter((m) => m.n.en && m.mag != null && m.mag < 7).slice(0, 12);
-  const body = `<section class="hero"><div class="wrap hero-in"><div class="hero-text"><h1>${esc(T.h1)}</h1><p class="lead">${esc(T.lead)}</p><div class="tonight" data-tonight><h2>${esc(T.tonight)}</h2><div class="tn-moon"><canvas width="72" height="72" data-moon-disc aria-hidden="true"></canvas><div><b><a href="${urls.body(loc, 'moon')}">${esc(T.moon)}</a></b><p data-moon-text>—</p></div></div><h3>${esc(T.planetsUp)}</h3><ul class="tn-planets" data-tn-planets data-empty="${esc(T.noPlanets)}"></ul></div></div>${skyBox(ctx)}</div></section>
+  const body = `<section class="hero"><div class="nebula" aria-hidden="true"></div><div class="wrap hero-in"><div class="hero-text"><h1>${esc(T.h1)}</h1><p class="lead">${esc(T.lead)}</p><div class="tonight glass" data-tonight><h2>${esc(T.tonight)}</h2><div class="tn-moon"><canvas width="72" height="72" data-moon-disc aria-hidden="true"></canvas><div><b><a href="${urls.body(loc, 'moon')}">${esc(T.moon)}</a></b><p data-moon-text>—</p></div></div><h3>${esc(T.planetsUp)}</h3><ul class="tn-planets" data-tn-planets data-empty="${esc(T.noPlanets)}"></ul></div></div>${skyBox(ctx)}</div></section>
+<section class="wrap band">${orrery(ctx)}</section>
+<section class="wrap band"><div class="band-head"><h2>${esc(T.planets)}</h2><a href="${urls.planets(loc)}">${esc(T.all)}</a></div><ul class="bodies rail">${BODIES.map((b) => bodyTile(ctx, b)).join('')}</ul></section>
 <section class="wrap band"><div class="band-head"><h2>${esc(T.brightest)}</h2><a href="${urls.stars(loc)}">${esc(T.all)}</a></div><ul class="cards">${STARS.slice(0, 16).map((s) => starCard(ctx, s)).join('')}</ul></section>
 <section class="wrap band"><div class="band-head"><h2>${esc(T.cons)}</h2><a href="${urls.cons(loc)}">${esc(T.all)}</a></div><ul class="tiles">${[...CONS].sort((a, b) => a.n[loc].localeCompare(b.n[loc], loc)).map((c) => conTile(ctx, c)).join('')}</ul></section>
 <section class="wrap band"><div class="band-head"><h2>${esc(T.messier)}</h2><a href="${urls.messier(loc)}">${esc(T.all)}</a></div><ul class="cards">${highlights.map((m) => mesCard(ctx, m)).join('')}</ul></section>
-<section class="wrap band"><div class="band-head"><h2>${esc(T.planets)}</h2><a href="${urls.planets(loc)}">${esc(T.all)}</a></div><ul class="bodies">${BODIES.map((b) => bodyTile(ctx, b)).join('')}</ul></section>
 <section class="wrap band"><h2>${esc(T.tools)}</h2><ul class="tools-list">${Object.keys(TOOLS).map((t) => `<li><a href="${urls.tool(loc, t)}"><b>${esc(L.tools[t].h1)}</b><span>${esc(L.tools[t].lead)}</span></a></li>`).join('')}</ul></section>`;
   return shell(ctx, { title: T.title, description: T.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Stellary', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }], live: { names: skyNames(loc), ecl: ECL } });
 }
@@ -371,6 +382,7 @@ export const searchIndex = () => [
 // Language-neutral files: charts and the sky-map dataset.
 export function extraFiles() {
   const files = {}; for (const c of CONS) files[`charts/${c.ab}.svg`] = chartSvg(c.ab);
+  if (existsSync(PDIR)) for (const f of readdirSync(PDIR)) if (f.endsWith('.webp')) files[`img/planets/${f}`] = readFileSync(new URL(f, PDIR));
   const slugs = Object.fromEntries(STARS.map((s) => [s.hr, s.slug]));
   files['data/sky.json'] = JSON.stringify({
     stars: CHART.field.filter((f) => f[2] <= 5.6), lines: Object.fromEntries(CONS.map((c) => [c.ab, c.lines])), centers: Object.fromEntries(CONS.map((c) => [c.ab, [c.ra, c.dec]])),

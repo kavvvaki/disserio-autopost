@@ -1,5 +1,5 @@
 // Stellary client: theme, search, location, live times, the sky map, Moon and planets. Location never leaves the browser.
-import { jd, lst, toHorizon, fromHorizon, planet, moon, nextPhase, riseSet, PLANETS, tempFromBV, starColor } from '../sky.mjs';
+import { jd, lst, toHorizon, fromHorizon, planet, moon, nextPhase, riseSet, PLANETS, tempFromBV, starColor, helio } from '../sky.mjs';
 
 const C = JSON.parse(document.getElementById('st-config').textContent);
 const L = C.L; const loc = C.loc; const $ = (s, r = document) => r.querySelector(s); const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -218,3 +218,49 @@ export { fromHorizon };
   };
   size(); addEventListener('resize', size); addEventListener('scroll', () => still && frame(0), { passive: true }); addEventListener('st-theme', () => still && frame(0)); requestAnimationFrame(frame);
 })();
+
+// The Solar System from above. Angles are true heliocentric longitudes for the chosen day; distances are compressed
+// (log scale) so Neptune and Mercury fit on one screen. Tap a planet to open its page.
+$$('[data-orrery]').forEach((box) => {
+  const cv = $('[data-orrery-canvas]', box), g = cv.getContext('2d'), slider = $('[data-orrery-days]', box), out = $('[data-orrery-date]', box), play = $('[data-orrery-play]', box);
+  const focus = box.dataset.focus, here = box.dataset.here, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ORB = [['mercury', 0.387, 7], ['venus', 0.723, 10], ['earth', 1, 10.5], ['mars', 1.524, 8], ['jupiter', 5.203, 19], ['saturn', 9.537, 24], ['uranus', 19.19, 13], ['neptune', 30.07, 13]];
+  const TINT = { mercury: '#b9b2a7', venus: '#f3e3bd', earth: '#6fa8ff', mars: '#e07a4d', jupiter: '#e5cfa8', saturn: '#e8d39a', uranus: '#a6e3ea', neptune: '#6f8df0' };
+  const have = new Set((box.dataset.photos || '').split(' ')); const img = {}; for (const b of ['sun', ...ORB.map((o) => o[0])]) { if (!have.has(b)) { img[b] = {}; continue; } const i = new Image(); i.src = `/img/planets/${b}-200.webp`; i.onload = () => draw(); img[b] = i; }
+  const bg = Array.from({ length: 160 }, () => [Math.random(), Math.random(), Math.random() * 0.9 + 0.2, Math.random()]);
+  let W = 0, H = 0, d = 1, hits = [], playing = false;
+  const size = () => { d = Math.min(devicePixelRatio || 1, 2); const r = cv.getBoundingClientRect(); W = r.width; H = Math.round(W * (W < 640 ? 1 : 0.56)); cv.style.height = `${H}px`; cv.width = W * d; cv.height = H * d; draw(); };
+  const rad = (a, R) => R * (0.13 + 0.87 * Math.log1p(a * 2.4) / Math.log1p(30.07 * 2.4));
+  function draw() {
+    if (!W) return; const day = +slider.value, j = jd(new Date()) + day;
+    g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#070918'; g.fillRect(0, 0, W, H);
+    for (const [x, y, r, a] of bg) { g.globalAlpha = 0.25 + a * 0.5; g.fillStyle = '#dfe6ff'; g.fillRect(x * W, y * H, r, r); } g.globalAlpha = 1;
+    const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 18, squash = W < 640 ? 1 : 0.62; hits = [];
+    const glow = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.5); glow.addColorStop(0, 'rgba(255,190,90,.22)'); glow.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+    for (const [b, a] of ORB) { const r = rad(a, R); g.beginPath(); g.ellipse(cx, cy, r * (W < 640 ? 1 : 1.55), r * squash * (W < 640 ? 1 : 1.55), 0, 0, Math.PI * 2); g.strokeStyle = b === focus || b === 'earth' ? 'rgba(244,181,106,.42)' : 'rgba(170,190,255,.14)'; g.lineWidth = b === focus ? 1.6 : 1; g.stroke(); }
+    const sun = img.sun; const ss = 30; if (sun && sun.complete && sun.naturalWidth) { g.globalCompositeOperation = 'screen'; g.drawImage(sun, cx - ss, cy - ss, ss * 2, ss * 2); g.globalCompositeOperation = 'source-over'; }
+    hits.push([cx, cy, ss, 'sun']);
+    const kx = W < 640 ? 1 : 1.55, ky = squash * kx;
+    const placed = ORB.map(([b, a, s]) => { const p = helio(b, j); const ang = Math.atan2(p[1], p[0]); const r = rad(a, R); return [b, cx + Math.cos(ang) * r * kx, cy - Math.sin(ang) * r * ky, s * (W < 640 ? 0.8 : 1)]; }).sort((p, q) => p[2] - q[2]);
+    for (const [b, x, y, s] of placed) {
+      const i = img[b]; const big = b === 'saturn' ? s * 1.9 : s;
+      if (i.complete && i.naturalWidth) { g.globalCompositeOperation = 'screen'; g.drawImage(i, x - big, y - big, big * 2, big * 2); g.globalCompositeOperation = 'source-over'; }
+      else { const gr = g.createRadialGradient(x - s / 3, y - s / 3, 1, x, y, s); gr.addColorStop(0, '#fff'); gr.addColorStop(0.25, TINT[b]); gr.addColorStop(1, '#1a0f0a'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }
+      if (b === focus || b === 'earth') { g.strokeStyle = b === 'earth' ? '#7fb2ff' : '#f4b56a'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, s + 6, 0, 7); g.stroke(); }
+      g.font = `${b === 'earth' || b === focus ? 600 : 500} 12px 'IBM Plex Sans', system-ui, sans-serif`; g.textAlign = 'center'; g.fillStyle = b === 'earth' ? '#cfe0ff' : 'rgba(236,230,218,.85)';
+      g.fillText(L.planets.names[b], x, y + s + 17); if (b === 'earth' && here) { g.fillStyle = '#7fb2ff'; g.font = `600 11px 'IBM Plex Sans', system-ui, sans-serif`; g.fillText(here, x, y - s - 10); }
+      hits.push([x, y, Math.max(s + 6, 16), b]);
+    }
+    out.textContent = fmtD(new Date(Date.now() + day * 86400000), { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  cv.addEventListener('click', (e) => { const r = cv.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top; const h = hits.filter(([hx, hy, rr]) => Math.hypot(hx - x, hy - y) < rr).sort((a, b) => a[2] - b[2])[0]; if (h) location.href = `/${loc}/planets/${h[3]}/`; });
+  cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top; cv.style.cursor = hits.some(([hx, hy, rr]) => Math.hypot(hx - x, hy - y) < rr) ? 'pointer' : 'default'; });
+  slider.addEventListener('input', draw); $('[data-orrery-today]', box).addEventListener('click', () => { slider.value = 0; draw(); });
+  const tick = () => { if (!playing) return; let v = +slider.value + 3; if (v > +slider.max) v = +slider.min; slider.value = v; draw(); requestAnimationFrame(tick); };
+  play.addEventListener('click', () => { playing = !playing; play.setAttribute('aria-pressed', playing); play.textContent = playing ? play.dataset.pause : play.dataset.play; if (playing) requestAnimationFrame(tick); });
+  if (still) play.hidden = true;
+  new ResizeObserver(size).observe(cv);
+});
+
+// Earth page: today's distance from the Sun (it swings between 0.983 AU in early January and 1.017 AU in early July).
+$$('[data-earth]').forEach((el) => { const p = helio('earth', jd(new Date())); $('[data-earth-dist]', el).textContent = el.dataset.tpl.replace('%d', nfmt(Math.hypot(...p), 4)); });

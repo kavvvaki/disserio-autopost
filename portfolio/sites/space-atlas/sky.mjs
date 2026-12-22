@@ -40,7 +40,7 @@ const EL = {
   neptune: [30.06992276, 0.00859048, 1.77004347, -55.12002969, 44.96476227, 131.78422574, 0.00026291, 0.00005105, 0.00035372, 218.45945325, -0.32241464, -0.00508664],
 };
 export const PLANETS = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
-function helio(name, j) {
+export function helio(name, j) {
   const T = (j - 2451545) / 36525; const p = EL[name].slice(0, 6).map((v, i) => v + EL[name][i + 6] * T);
   const [a, e, I, L, w, O] = p; const M = norm(L - w + 180) - 180; const om = w - O;
   let E = M + (e / K) * Math.sin(M * K); for (let i = 0; i < 8; i++) E -= (E - (e / K) * Math.sin(E * K) - M) / (1 - e * Math.cos(E * K));
