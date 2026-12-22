@@ -9,6 +9,6 @@ export default {
   css: ['brand/fonts.css', 'brand/site.css'],
   scripts: { 'app.js': 'app/app.js' },
   rootBg: '#08201a',
-  ads: { adsense: 'ca-pub-6333627116855311', adsterra: null },
+  ads: { adsense: 'ca-pub-6333627116855311', adsterra: { native: 'd0e2e9b7ab58018a2140ac0d1d216df1', b300: '46659e337d95019afa41c4cca1c19457', b728: 'e3537a30e78b7ea2ee45e78bcbea47f2', b320: '6179dfc4e87cc07292428ce5b8c53c6c' } },
   indexnow: true,
 };
