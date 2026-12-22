@@ -57,7 +57,9 @@ async function* items() {
 }
 
 // ---- transport ----
-const api = async (path, init = {}) => { for (let i = 0; i < 5; i++) { try { const r = await fetch(`${PUBLISH_URL}${path}${path.includes('?') ? '&' : '?'}bucket=${bucket}`, { ...init, headers: { authorization: `Bearer ${PUBLISH_KEY}`, ...(init.headers || {}) } }); if (r.status === 404 && path.startsWith('/get')) return null; if (r.ok) return r; if (r.status === 403) throw new Error('publisher: forbidden'); } catch (e) { if (String(e).includes('forbidden')) throw e; } await new Promise((s) => setTimeout(s, 1500 * (i + 1))); } throw new Error(`publisher ${path} failed`); };
+// A freshly set Worker secret can take a little while to reach every edge: allow 403 for the first minute only.
+let authOk = false; const tAuth = Date.now();
+const api = async (path, init = {}) => { for (let i = 0; i < 8; i++) { try { const r = await fetch(`${PUBLISH_URL}${path}${path.includes('?') ? '&' : '?'}bucket=${bucket}`, { ...init, headers: { authorization: `Bearer ${PUBLISH_KEY}`, ...(init.headers || {}) } }); if (r.status !== 403) authOk = true; if (r.status === 404 && path.startsWith('/get')) return null; if (r.ok) return r; if (r.status === 403 && (authOk || Date.now() - tAuth > 90000)) throw new Error('publisher: forbidden'); } catch (e) { if (String(e).includes('forbidden')) throw e; } await new Promise((s) => setTimeout(s, 1500 * (i + 1))); } throw new Error(`publisher ${path} failed`); };
 function frame(batch) {
   const head = Buffer.from(JSON.stringify(batch.map(([k, b, t, cc, enc]) => [k, b.length, t, cc, enc])));
   const len = Buffer.alloc(4); len.writeUInt32BE(head.length);
