@@ -1,4 +1,5 @@
 // Mycora renderer: a field guide to 1,100 mushrooms and lichens. Static pages; photos are hotlinked from iNaturalist open data.
+import { adxBlock } from '../../tools/adx.mjs';
 import DATA from './data/fungi.json' with { type: 'json' };
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
@@ -113,6 +114,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <main id="main">
 ${body}
 </main>
+${adxBlock(ctx.adsterra, ctx.loc)}
 <footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="${urls.home(loc)}">${MARK}<span>Mycora</span></a><p>${esc(S.footer)} ${esc(S.tagline)}.</p><p class="warn-line">${esc(S.warn)}</p></div>
 <nav aria-label="footer">${PAGE_SLUGS.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}</nav>

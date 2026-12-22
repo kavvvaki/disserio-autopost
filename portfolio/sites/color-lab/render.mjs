@@ -1,4 +1,5 @@
 // Tintory renderer: static pages for every color, family lists and client-side tools.
+import { adxBlock } from '../../tools/adx.mjs';
 import COLORS from './data/colors.json' with { type: 'json' };
 import { hexToRgb, rgbToHex, rgbToHsl, oklch, contrast, tints, shades, harmonies, simulate, CVD_TYPES, FAMILIES, textOn, fmt, distance, oklabToRgb } from './color.mjs';
 
@@ -71,6 +72,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <button class="theme" type="button" data-theme-toggle aria-label="${esc(S.theme)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg></button>
 </div><div class="spectrum" aria-hidden="true"></div></header>
 <main id="main">${body}</main>
+${adxBlock(ctx.adsterra, ctx.loc)}
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="${urls.home(loc)}">${MARK}<span>Tintory</span></a><p>${esc(S.tagline)}</p></div>
 <nav aria-label="footer"><ul>${FAMILIES.map((f) => `<li><a href="${urls.family(loc, f)}">${esc(L.fam[f])}</a></li>`).join('')}</ul><ul>${Object.keys(TOOLS).map((t) => `<li><a href="${urls.tool(loc, t)}">${esc(L.tools[t][0])}</a></li>`).join('')}</ul><ul>${PAGE_SLUGS.map((p) => `<li><a href="${urls.page(loc, p)}">${esc(S.legal[p])}</a></li>`).join('')}<li><a href="mailto:${MAIL}">${MAIL}</a></li></ul></nav>

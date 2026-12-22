@@ -30,7 +30,7 @@ if (R.extraFiles) for (const [rel, body] of Object.entries(R.extraFiles())) { wr
 // Locales and pages
 const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(pathToFileURL(join(SD, 'i18n', `${l}.mjs`)))).default;
 const origin = `https://${cfg.host}`; const built = new Date().toISOString().slice(0, 10);
-const ctxFor = (loc) => ({ locales: cfg.locales, loc, L: Ls[loc], assets, origin, built, adsense: cfg.ads?.adsense || null });
+const ctxFor = (loc) => ({ locales: cfg.locales, loc, L: Ls[loc], assets, origin, built, adsense: cfg.ads?.adsense || null, adsterra: cfg.ads?.adsterra || null });
 let n = 0;
 for (const p of R.staticPaths(null, cfg.locales)) {
   const loc = p.split('/')[1]; const r = await R.route(ctxFor(loc), p);

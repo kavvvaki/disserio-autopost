@@ -1,5 +1,6 @@
 // Stellary renderer: static pages for stars, constellations, Messier objects, planets and tools.
 // Charts are language-neutral SVG files (one per constellation) shared by every page; markers and labels are HTML on top.
+import { adxBlock } from '../../tools/adx.mjs';
 import SKY from './data/sky.json' with { type: 'json' };
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import CHART from './data/chart.json' with { type: 'json' };
@@ -159,6 +160,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <main id="main">
 ${body}
 </main>
+${adxBlock(ctx.adsterra, ctx.loc)}
 <footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="${urls.home(loc)}">${MARK}<span>Stellary</span></a><p>${esc(S.footer)} ${esc(S.tagline)}.</p></div>
 <nav aria-label="footer">${PAGE_SLUGS.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}${Object.keys(TOOLS).map((t) => `<a href="${urls.tool(loc, t)}">${esc(L.tools[t].h1)}</a>`).join('')}</nav>

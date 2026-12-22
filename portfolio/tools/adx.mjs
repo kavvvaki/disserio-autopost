@@ -1,0 +1,11 @@
+// Adsterra slots shared by every portfolio site: a labelled block above the footer with one display banner
+// (728x90 on wide screens, 300x250 on phones) and one native banner. Both load only when scrolled near,
+// so they never slow the first screen. Keys are public embed keys from the Adsterra publisher panel.
+const LABEL = { en: 'Advertisement', ru: 'Реклама', uk: 'Реклама', kk: 'Жарнама', de: 'Anzeige', es: 'Publicidad', fr: 'Publicité', pt: 'Publicidade', it: 'Pubblicità', nl: 'Advertentie', pl: 'Reklama', tr: 'Reklam', vi: 'Quảng cáo', id: 'Iklan' };
+const HOST = 'https://bauval.org';
+export function adxBlock(keys, loc) {
+  if (!keys) return '';
+  const cfg = JSON.stringify({ h: HOST, n: keys.native, b: keys.b728, m: keys.b300 });
+  return `<aside class="adx" aria-label="${LABEL[loc] || LABEL.en}" data-adx='${cfg}' style="max-width:1180px;margin:32px auto 8px;padding:0 20px;text-align:center"><small style="display:block;font:500 11px/1.4 system-ui,sans-serif;opacity:.55;margin-bottom:6px">${LABEL[loc] || LABEL.en}</small><div data-adx-banner style="min-height:90px;display:flex;justify-content:center"></div><div data-adx-native style="margin-top:16px"></div></aside>
+<script>(function(){var a=document.querySelector('[data-adx]');if(!a||navigator.webdriver)return;var c=JSON.parse(a.getAttribute('data-adx'));var go=function(){var w=a.clientWidth,wide=w>=760,k=wide?c.b:c.m,W=wide?728:300,H=wide?90:250,b=a.querySelector('[data-adx-banner]');if(k){var f=document.createElement('iframe');f.width=W;f.height=H;f.setAttribute('scrolling','no');f.setAttribute('title','ad');f.style.cssText='border:0;max-width:100%;overflow:hidden';f.srcdoc='<!doctype html><body style="margin:0"><script>atOptions={key:"'+k+'",format:"iframe",height:'+H+',width:'+W+',params:{}}<\\/script><script src="'+c.h+'/22/'+k+'"><\\/script></body>';b.appendChild(f);b.style.minHeight=H+'px';}if(c.n){var n=a.querySelector('[data-adx-native]'),d=document.createElement('div');d.id='container-'+c.n;n.appendChild(d);var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src=c.h+'/21/'+c.n;n.appendChild(s);}};if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'400px'});o.observe(a);}else go();})();</script>`;
+}
