@@ -2035,6 +2035,51 @@
    "palette": "red",
    "service": "chertezhi",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-22T12:38+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Создай реальность в 3D",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "3d-modeli",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-22T12:43+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "format": "objection",
+   "hook": "urgent",
+   "service": "kursovaya",
+   "style": "poster:bottom",
+   "title": "Курсовая в панике? *Помощь* за 24 ч",
+   "kind": "carousel",
+   "poster": {
+    "pal": "white",
+    "pair": "condensed",
+    "layout": "bottom",
+    "render": 3
+   }
+  },
+  {
+   "at": "2026-12-22T12:46+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Освети исследование данными",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "statistika",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2232,7 +2277,10 @@
   "оформим работу по госту",
   "антиплагиат не сдается",
   "опубликуйте статью в scopus вовремя",
-  "сдайте технический проект вовремя"
+  "сдайте технический проект вовремя",
+  "создай реальность в 3d",
+  "курсовая в панике помощь за 24ч",
+  "освети исследование данными"
  ],
  "cf_budget": {
   "day": "2026-12-22",
@@ -3340,6 +3388,28 @@
    "palette": "red",
    "idea": "Метафора безупречной архитектурной линейки-трансформера, которая мгновенно выстраивает сложные чертежи и схемы по строги",
    "headline": "Сдайте технический проект вовремя"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "3d-modeli",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "3D‑модель как ключ, открывающая дверь к успеху вашего проекта",
+   "headline": "Создай реальность в 3D"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "statistika",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Ваши данные собираются в яркий луч, освещающий путь к научному результату.",
+   "headline": "Освети исследование данными"
   }
  ],
  "music": [
