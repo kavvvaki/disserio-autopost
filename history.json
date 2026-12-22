@@ -2080,6 +2080,34 @@
    "palette": "coral",
    "service": "statistika",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-22T15:17+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Сдайте точный бизнес-план вовремя",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "mint",
+   "service": "biznes-plan",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-22T15:18+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Ваша диссертация под надежным контролем",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "dissertatsiya",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2280,7 +2308,9 @@
   "сдайте технический проект вовремя",
   "создай реальность в 3d",
   "курсовая в панике помощь за 24ч",
-  "освети исследование данными"
+  "освети исследование данными",
+  "сдайте точный бизнесплан вовремя",
+  "ваша диссертация под надежным контролем"
  ],
  "cf_budget": {
   "day": "2026-12-22",
@@ -3410,6 +3440,28 @@
    "palette": "coral",
    "idea": "Ваши данные собираются в яркий луч, освещающий путь к научному результату.",
    "headline": "Освети исследование данными"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "biznes-plan",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "mint",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные цифры и графики в чёткий и готовый финансовы",
+   "headline": "Сдайте точный бизнес-план вовремя"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "dissertatsiya",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные черновики диссертации в сфокусированный и че",
+   "headline": "Ваша диссертация под надежным контролем"
   }
  ],
  "music": [
