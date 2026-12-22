@@ -2164,6 +2164,48 @@
    "palette": "olive",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-22T21:02+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "script",
+   "engine": "v8",
+   "title": "Реклама, которая выходит сама",
+   "palette": "coral",
+   "service": "biz",
+   "theme": "biz",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-22T21:07+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Кристалл продаж",
+   "direction": "surreal",
+   "layout": "series4",
+   "palette": "red",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-22T21:10+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Запустите турбо‑рост бизнеса",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "mint",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -2370,13 +2412,15 @@
   "ji төмендетіледі",
   "сдайте срс и рефераты вовремя",
   "автоматты түрде жұмыс істейтін сайт пен желілер",
-  "ваш бизнес работает без рутины"
+  "ваш бизнес работает без рутины",
+  "кристалл продаж",
+  "запустите турборост бизнеса"
  ],
  "cf_budget": {
   "day": "2026-12-23",
-  "lucid": 0,
+  "lucid": 2,
   "cheap": 2,
-  "dead": false
+  "dead": true
  },
  "creative": [
   {
@@ -3566,6 +3610,39 @@
    "palette": "olive",
    "idea": "Метафора самозаводящегося кинетического хронометра из матового титана и жидкого стекла, который безупречно генерирует не",
    "headline": "Ваш бизнес работает без рутины"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "coral",
+   "idea": "motion",
+   "headline": "Реклама, которая выходит сама"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "surreal",
+   "layout": "series4",
+   "palette": "red",
+   "idea": "Кинетический магнит, притягивающий клиентов в бесконечный поток",
+   "headline": "Кристалл продаж"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "mint",
+   "idea": "Цифровой турбонаддув, который поднимает ваш бизнес в режим постоянного роста",
+   "headline": "Запустите турбо‑рост бизнеса"
   }
  ],
  "music": [
@@ -3580,6 +3657,7 @@
   "f9873958-d5cc-414e-83e9-b96578b026fe",
   "13d24edc-17b4-4400-8890-c34aba8ed9cc",
   "981ea7db-ec13-4691-b0f1-fb74d8afaeaf",
-  "784e04b6-c23e-4d23-bebc-b801c07aa3d0"
+  "784e04b6-c23e-4d23-bebc-b801c07aa3d0",
+  "a2168275-c353-4df4-a501-93a8f1b25d0c"
  ]
 }
