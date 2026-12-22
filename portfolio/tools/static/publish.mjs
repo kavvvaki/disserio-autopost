@@ -59,9 +59,23 @@ async function* items() {
 // ---- transport ----
 // A freshly set Worker secret can take a little while to reach every edge: allow 403 for the first minute only.
 let authOk = false; const tAuth = Date.now();
-const api = async (path, init = {}) => { for (let i = 0; i < 8; i++) { try { const r = await fetch(`${PUBLISH_URL}${path}${path.includes('?') ? '&' : '?'}bucket=${bucket}`, { ...init, headers: { authorization: `Bearer ${PUBLISH_KEY}`, ...(init.headers || {}) } }); if (r.status !== 403) authOk = true; if (r.status === 404 && path.startsWith('/get')) return null; if (r.ok) return r; if (r.status === 403 && (authOk || Date.now() - tAuth > 90000)) throw new Error('publisher: forbidden'); } catch (e) { if (String(e).includes('forbidden')) throw e; } await new Promise((s) => setTimeout(s, 1500 * (i + 1))); } throw new Error(`publisher ${path} failed`); };
+const api = async (path, init = {}) => {
+  let last = '';
+  for (let i = 0; i < 10; i++) {
+    try {
+      const r = await fetch(`${PUBLISH_URL}${path}${path.includes('?') ? '&' : '?'}bucket=${bucket}`, { ...init, headers: { authorization: `Bearer ${PUBLISH_KEY}`, ...(init.headers || {}) } });
+      if (r.status !== 403) authOk = true;
+      if (r.status === 404 && path.startsWith('/get')) return null;
+      if (r.ok) return r;
+      if (r.status === 403 && (authOk || Date.now() - tAuth > 90000)) throw new Error('publisher: forbidden');
+      last = `HTTP ${r.status} ${(await r.text()).slice(0, 120)}`;
+    } catch (e) { if (String(e).includes('forbidden')) throw e; last = String(e).slice(0, 120); }
+    await new Promise((s) => setTimeout(s, Math.min(20000, 1500 * 2 ** i)));
+  }
+  throw new Error(`publisher ${path} failed: ${last}`);
+};
 function frame(batch) {
-  const head = Buffer.from(JSON.stringify(batch.map(([k, b, t, cc, enc]) => [k, b.length, t, cc, enc])));
+  const head = Buffer.from(JSON.stringify(batch.map(([k, b, t, cc, enc]) => [k, b.length, t, cc, enc || ''])));
   const len = Buffer.alloc(4); len.writeUInt32BE(head.length);
   return Buffer.concat([len, head, ...batch.map((x) => x[1])]);
 }
@@ -69,7 +83,16 @@ function frame(batch) {
 const t0 = Date.now();
 const old = DRY ? {} : await (async () => { const r = await api('/get?key=_meta/manifest.json.gz'); return r ? JSON.parse(gunzipSync(Buffer.from(await r.arrayBuffer()))) : {}; })();
 const next = {}; let batch = [], bytes = 0, sent = 0, same = 0, total = 0, rawBytes = 0, storedBytes = 0; const inflight = new Set();
-const flush = async () => { if (!batch.length) return; const b = batch; batch = []; bytes = 0; if (DRY) return; const p = api('/put', { method: 'POST', body: frame(b) }).then(() => { sent += b.length; inflight.delete(p); }); inflight.add(p); if (inflight.size >= 12) await Promise.race(inflight); };
+// Progress is checkpointed into the manifest, so a failed run resumes where it stopped instead of re-uploading.
+const done = {}; let failed = null; let lastCk = 0;
+const putManifest = (m) => api('/put', { method: 'POST', body: frame([['_meta/manifest.json.gz', gzipSync(JSON.stringify(m)), 'application/octet-stream', 'no-store', '']]) });
+const flush = async () => {
+  if (!batch.length) return; const b = batch; batch = []; bytes = 0; if (DRY) return;
+  const p = api('/put', { method: 'POST', body: frame(b) }).then(() => { sent += b.length; for (const x of b) done[x[0]] = x[5]; }, (e) => { failed = failed || e; }).finally(() => inflight.delete(p));
+  inflight.add(p); if (inflight.size >= 8) await Promise.race(inflight);
+  if (failed) { await Promise.allSettled(inflight); await putManifest({ ...old, ...done }).catch(() => {}); throw failed; }
+  if (sent - lastCk >= 25000) { lastCk = sent; await putManifest({ ...old, ...done }); }
+};
 for await (const [k, body, type, cc] of items()) {
   total++; rawBytes += body.length;
   const h = createHash('sha1').update(body).update(type).update(cc).digest('hex').slice(0, 16);
@@ -77,12 +100,12 @@ for await (const [k, body, type, cc] of items()) {
   if (old[k] === h) { same++; continue; }
   const z = TEXT.test(type) && body.length > 512 ? gzipSync(body, { level: 6 }) : null;
   const out = z || body; storedBytes += out.length;
-  batch.push([k, out, type, cc, z ? 'gzip' : '']); bytes += out.length;
+  batch.push([k, out, type, cc, z ? 'gzip' : '', h]); bytes += out.length;
   if (batch.length >= 100 || bytes > 3_000_000) await flush();
   if (total % 50000 === 0) console.log(`${total} items, ${Math.round((Date.now() - t0) / 1000)}s`);
 }
-await flush(); await Promise.all(inflight);
+await flush(); await Promise.allSettled(inflight); if (failed) { await putManifest({ ...old, ...done }).catch(() => {}); throw failed; }
 const stale = Object.keys(old).filter((k) => !(k in next));
 if (!DRY && stale.length) await api('/del', { method: 'POST', body: JSON.stringify(stale), headers: { 'content-type': 'application/json' } });
-if (!DRY) await api('/put', { method: 'POST', body: frame([['_meta/manifest.json.gz', gzipSync(JSON.stringify(next)), 'application/octet-stream', 'no-store', '']]) });
+if (!DRY) await putManifest(next);
 console.log(JSON.stringify({ host, bucket, total, changed: total - same, uploaded: sent, unchanged: same, deleted: stale.length, rawMB: Math.round(rawBytes / 1e6), storedMB: Math.round(storedBytes / 1e6), seconds: Math.round((Date.now() - t0) / 1000), dry: DRY }));
