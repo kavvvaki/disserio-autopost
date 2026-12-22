@@ -12,5 +12,5 @@ export default {
   siteJs: 'brand/site.js',
   data: 'data.mjs',
   analytics: { ga4: null, cfBeacon: null },
-  ads: { adsense: null },
+  ads: { adsense: 'ca-pub-6333627116855311' },
 };

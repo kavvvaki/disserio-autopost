@@ -11,5 +11,5 @@ export default {
   bundles: { 'profile.js': 'app/profile.js', 'map.js': 'app/map.js' },
   data: 'data.mjs',
   analytics: { ga4: null, cfBeacon: null },
-  ads: { adsense: null },
+  ads: { adsense: 'ca-pub-6333627116855311' },
 };

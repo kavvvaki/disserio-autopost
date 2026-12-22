@@ -28,7 +28,7 @@ const idx = JSON.stringify(R.searchIndex()); assets['colors.json'] = `/assets/in
 // Locales and pages
 const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(pathToFileURL(join(SD, 'i18n', `${l}.mjs`)))).default;
 const origin = `https://${cfg.host}`; const built = new Date().toISOString().slice(0, 10);
-const ctxFor = (loc) => ({ locales: cfg.locales, loc, L: Ls[loc], assets, origin, built });
+const ctxFor = (loc) => ({ locales: cfg.locales, loc, L: Ls[loc], assets, origin, built, adsense: cfg.ads?.adsense || null });
 let n = 0;
 for (const p of R.staticPaths(null, cfg.locales)) {
   const loc = p.split('/')[1]; const r = await R.route(ctxFor(loc), p);
@@ -41,6 +41,7 @@ const homes = cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpp
 write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>(function(){var L=${JSON.stringify(cfg.locales)},s=(navigator.languages||[navigator.language||'en']);for(var i=0;i<s.length;i++){var c=String(s[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>-1){location.replace('/'+c+'/');return}}location.replace('/en/')})()</script><style>body{background:#17181d;color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
 for (const [rel, body] of Object.entries(R.sitemapFiles(origin, cfg.locales, built))) write(rel, body);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+if (cfg.ads?.adsense) write('ads.txt', `google.com, ${cfg.ads.adsense.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 copyFileSync(join(SD, 'brand/favicon.svg'), join(OUT, 'favicon.svg'));
 if (cfg.indexnow) { const k = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8').match(/"INDEXNOW_KEY":\s*"([a-f0-9]+)"/)?.[1]; if (k) write(`${k}.txt`, k); }
 write('_headers', `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
