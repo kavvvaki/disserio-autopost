@@ -487,6 +487,31 @@ def showcase(lang, r):
     return f'<section class="wrap sec" id="napravleniya"><p class="kicker">{k}</p><h2 class="h2">{h}</h2><div class="show-grid">{c}</div></section>'
 
 
+# Бесплатные атласы и инструменты Disserio (отдельные сайты на поддоменах). Показываются на главной и на /servisy/.
+PORTFOLIO = [
+    ('planner.disserio.com', 'Roomtrace', '#6fd0c0',
+     {'ru': 'Планировщик комнат: расставьте мебель и проверьте проходы', 'kk': 'Бөлме жоспарлағышы: жиһазды орналастырып, өтетін жолдарды тексеріңіз', 'en': 'Room planner: place furniture and check walkways'}),
+    ('faunary.disserio.com', 'Faunary', '#e2a45a',
+     {'ru': 'Атлас животных: виды, породы, ареалы и фото', 'kk': 'Жануарлар атласы: түрлер, тұқымдар, мекендері және суреттер', 'en': 'Animal atlas: species, breeds, ranges and photos'}),
+    ('onomia.disserio.com', 'Onomia', '#c58cf0',
+     {'ru': 'Атлас имён: происхождение, написание на разных языках, известные люди', 'kk': 'Есімдер атласы: шығу тегі, әр тілде жазылуы, белгілі адамдар', 'en': 'Name atlas: origins, spellings in other languages, famous people'}),
+    ('tintory.disserio.com', 'Tintory', '#f2c14e',
+     {'ru': 'Цвета и палитры: коды, контраст, генератор палитр и градиентов', 'kk': 'Түстер мен палитралар: кодтар, контраст, палитра және градиент генераторы', 'en': 'Colors and palettes: codes, contrast, palette and gradient makers'}),
+    ('stellary.disserio.com', 'Stellary', '#9fb3ff',
+     {'ru': 'Атлас звёздного неба: живая карта, звёзды, созвездия, планеты и Луна', 'kk': 'Аспан атласы: тірі карта, жұлдыздар, шоқжұлдыздар, ғаламшарлар және Ай', 'en': 'Night-sky atlas: live map, stars, constellations, planets and the Moon'}),
+]
+PF_T = {'ru': ('Бесплатные атласы и инструменты', 'Наши отдельные сайты на 14 языках: без регистрации, работают на телефоне и компьютере.', 'Открыть'),
+        'kk': ('Тегін атластар мен құралдар', 'Біздің 14 тілдегі жеке сайттарымыз: тіркелусіз, телефонда да, компьютерде де жұмыс істейді.', 'Ашу'),
+        'en': ('Free atlases and tools', 'Our standalone sites in 14 languages: no sign-up, work on phone and desktop.', 'Open')}
+
+
+def portfolio_block(lang, h='h2'):
+    t = PF_T[lang]
+    cards = ''.join(f'<a class="card pf" href="https://{host}/" style="--pf:{col}"><span class="pf-dot" aria-hidden="true"></span><h3>{E(name)}</h3><p>{E(d[lang])}</p><span class="sgo">{E(t[2])} &rarr; <span class="muted">{E(host)}</span></span></a>'
+                    for host, name, col, d in PORTFOLIO)
+    return f'<section class="wrap sec" id="atlasy"><{h} class="h2">{E(t[0])}</{h}><p class="lead">{E(t[1])}</p><div class="grid pf-grid">{cards}</div></section>'
+
+
 def _catalog():
     fp = os.path.join(HERE, '..', 'ecosystem', 'catalog.json')
     return json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else []
@@ -550,7 +575,7 @@ def servisy_page(lang='ru'):
             bits.append(v['dev'])
         return (f'<a class="card svc" href="https://{E(x["host"])}/"><h3>{E(txt(x, "title"))}</h3><p>{E(txt(x, "lead"))}</p>'
                 f'<p class="muted">{E(x["host"])} · {E("; ".join(bits))}</p></a>')
-    sec = ''.join(f'<section class="wrap sec"><h2 class="h2">{E(h)}</h2><p class="muted">{E(d)}</p><div class="grid">{"".join(card(x) for x in cat if x["group"] == g)}</div></section>' for g, h, d in v['g'])
+    sec = portfolio_block(lang) + ''.join(f'<section class="wrap sec"><h2 class="h2">{E(h)}</h2><p class="muted">{E(d)}</p><div class="grid">{"".join(card(x) for x in cat if x["group"] == g)}</div></section>' for g, h, d in v['g'])
     sec += (f'<section class="wrap sec"><h2 class="h2">{E(v["ph"])}</h2><p class="muted">{E(v["pd"])}</p>'
             f'<div class="grid"><a class="card svc" href="{SOAVTOR_URL}" target="_blank" rel="noopener"><h3>{E(v["sv"])}</h3><p>{E(v["sd"])}</p></a></div></section>')
     body = f'<section class="page-hero"><div class="wrap"><h1>{E(v["h1"])}</h1><p class="lead">{E(v["lead"])}</p></div></section>' + sec
@@ -589,6 +614,7 @@ def home(lang):
 {works_block(lang, ['shaft', 'scheme', 'toc', 'article'])}
 {reviews_block(lang, r)}
 {soavtor_block(lang)}
+{portfolio_block(lang)}
 {ecosystem_block() if lang == 'ru' else ''}
 {specs}
 {disc}

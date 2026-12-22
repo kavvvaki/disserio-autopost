@@ -437,3 +437,14 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .hero-calc details[open] summary span{color:var(--muted)}
 .hero-calc summary::after{content:"Рассчитать ▾";font:700 14px var(--fh);background:var(--acc,#f97316);color:#fff;padding:8px 16px;border-radius:999px}
 .hero-calc details[open] summary::after{content:"Свернуть ▴";transform:none}
+/* Free atlases and tools (portfolio sites) */
+#atlasy{background:radial-gradient(900px 380px at 85% 0%,#1d3a5f 0,transparent 70%),var(--navy);color:#eef2f6;border-radius:28px;padding:44px clamp(20px,4vw,48px);margin-top:36px;margin-bottom:36px}
+#atlasy .h2{color:#fff}#atlasy .lead{color:#b9c6d3;max-width:62ch}
+.pf-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:18px}
+.card.pf{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);box-shadow:none;color:#eef2f6;position:relative;overflow:hidden}
+.card.pf::after{content:'';position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--pf);opacity:.12;filter:blur(30px);transition:opacity .3s}
+.card.pf:hover{transform:translateY(-3px);border-color:var(--pf)}.card.pf:hover::after{opacity:.3}
+.card.pf h3{color:#fff;margin:0}.card.pf p{color:#b9c6d3;margin:0;font-size:.95rem}
+.card.pf .sgo{color:var(--pf);margin-top:auto}.card.pf .sgo .muted{color:#7f90a2;font-weight:400;font-size:.85rem}
+.pf-dot{width:14px;height:14px;border-radius:50%;background:var(--pf);box-shadow:0 0 14px var(--pf)}
+@media (prefers-reduced-motion:reduce){.card.pf{transition:none}}
