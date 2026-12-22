@@ -1,0 +1,175 @@
+// Normal Life Office in the browser: the ticket kiosk, forms, stamped decisions, appeals, certificates, the queue
+// and hold music. Nothing typed here leaves the browser except through a link the visitor chooses to share.
+import { APPS, DEPTS, CERTS, REASONS, CLAUSES, NEXT, APPEAL_LEVELS, STEPS } from '../data.mjs';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const cfg = JSON.parse($('#nlo-config').textContent); const { loc, L } = cfg; const D = L.doc;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tr = (o) => (o && (o[loc] ?? o.en)) || '';
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(`nlo.${k}`)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(`nlo.${k}`, JSON.stringify(v)); } catch {} } };
+const APP = new Map(APPS.map((a) => [a.slug, a])); const DEPT = new Map(DEPTS.map((d) => [d.slug, d])); const CERT = new Map(CERTS.map((c) => [c.slug, c]));
+// Seeded randomness: a reference number always gives the same decision, so shared links show what the visitor saw.
+const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const pick = (r, list) => list[Math.floor(r() * list.length)];
+const fmtDate = (d) => d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+const pad = (n, w) => String(n).padStart(w, '0');
+
+// ---------- sound: a tiny synth, nothing downloaded ----------
+let ac = null; const audio = () => (ac ||= new (window.AudioContext || window.webkitAudioContext)());
+function thud() { try { const a = audio(), t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.18); g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25); o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.26); } catch {} }
+function printer() { try { const a = audio(), t = a.currentTime, n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * 0.5, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (0.5 + 0.5 * Math.sin(i / 90)) * 0.12; n.buffer = b; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2400; n.connect(f).connect(a.destination); n.start(t); } catch {} }
+// Hold music: an endless, slightly out-of-tune bossa loop. Original melody.
+let music = null;
+function toggleMusic(btn) {
+  if (music) { music.stop(); music = null; btn.setAttribute('aria-pressed', 'false'); btn.title = L.music[0]; return; }
+  const a = audio(); const out = a.createGain(); out.gain.value = 0.07; out.connect(a.destination);
+  const notes = [0, 4, 7, 11, 9, 7, 4, 2, 0, 4, 7, 12, 11, 7, 9, 5]; const bass = [0, 0, -3, -3, -7, -7, -5, -5]; let step = 0, alive = true;
+  const tone = (semi, t, len, type, vol) => { const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = 261.6 * 2 ** (semi / 12) * (1 + (Math.random() - 0.5) * 0.004); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + 0.05); };
+  const tick = () => { if (!alive) return; const t = a.currentTime + 0.05; tone(notes[step % 16], t, 0.32, 'triangle', 0.9); if (step % 2 === 0) tone(bass[(step / 2) % 8] - 12, t, 0.5, 'sine', 1); step++; music.timer = setTimeout(tick, 280); };
+  music = { stop: () => { alive = false; clearTimeout(music?.timer); out.disconnect(); } }; tick();
+  btn.setAttribute('aria-pressed', 'true'); btn.title = L.music[1];
+}
+$('[data-music]')?.addEventListener('click', (e) => toggleMusic(e.currentTarget));
+
+// ---------- the kiosk on the home page and the board in the queue ----------
+const servingEls = $$('[data-serving]');
+let serving = store.get('serving', 3);
+const showServing = () => servingEls.forEach((el) => { el.textContent = `A-${pad(serving, 4)}`; el.classList.remove('flipping'); void el.offsetWidth; el.classList.add('flipping'); });
+if (servingEls.length) { showServing(); setInterval(() => { const r = Math.random(); serving = Math.max(1, serving + (r < 0.6 ? 1 : r < 0.85 ? 0 : -1)); store.set('serving', serving); showServing(); }, 6500); }
+const waitEl = $('[data-wait]');
+if (waitEl) { let s = 14 * 365 * 86400 + 3 * 86400 + 27 * 3600; const draw = () => { const y = Math.floor(s / 31536000), d = Math.floor((s % 31536000) / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; waitEl.textContent = `${y}${loc === 'ru' ? 'г' : 'y'} ${pad(d, 3)}${loc === 'ru' ? 'д' : 'd'} ${pad(h, 2)}:${pad(m, 2)}:${pad(x, 2)}`; }; draw(); setInterval(() => { s += 1 + Math.floor(Math.random() * 3); draw(); }, 1000); }
+$('[data-take]')?.addEventListener('click', () => {
+  const t = $('[data-ticket]'); const no = `B-${pad(40000 + Math.floor(Math.random() * 59999), 5)}`; store.set('ticket', no);
+  $('[data-ticket-no]').textContent = no; t.hidden = false; t.classList.remove('printing'); void t.offsetWidth; t.classList.add('printing'); printer();
+});
+const todayEl = $('[data-stat="today"]');
+if (todayEl) { const base = () => { const n = new Date(); return 1200000 + Math.floor((n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds()) * 17.3); }; const draw = () => { todayEl.textContent = base().toLocaleString(loc); }; draw(); setInterval(draw, 1000); }
+
+// ---------- forms → decision ----------
+function decide(app, ref) {
+  const r = rng(hash(ref)); const roll = r();
+  const kind = app.slug === 'monday-cancellation' ? 'rejected' : roll < 0.86 ? 'rejected' : roll < 0.97 ? 'pending' : 'approved';
+  return { kind, year: 2041 + Math.floor(r() * 59), reason: pick(r, REASONS[loc]), clause: pick(r, CLAUSES[loc]), next: pick(r, NEXT[loc]), officer: pick(r, D.officers) };
+}
+const verdictText = (v) => (v.kind === 'rejected' ? D.rejected : v.kind === 'pending' ? fill(D.pending, { y: v.year }) : D.approved);
+const newRef = (form) => `NLO-${new Date().getFullYear()}-${form.replace('-', '')}-${pad(Math.floor(Math.random() * 1e6), 6)}`;
+const sealSvg = (size = 150) => `<svg class="doc-seal" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><defs><path id="dsp" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="2.5"/><text font-family="Oswald,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="currentColor"><textPath href="#dsp" textLength="268" lengthAdjust="spacingAndGlyphs">${esc(D.stampText)} ★ ${esc(D.stampText)} ★</textPath></text><path d="M60 41l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L60 69.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="currentColor"/></svg>`;
+// A barcode made from the reference number: decorative, but every document gets its own.
+const barcode = (ref) => { const r = rng(hash(ref)); let x = 0, bars = ''; while (x < 200) { const w = 1 + Math.floor(r() * 3); if (r() > 0.4) bars += `<rect x="${x}" y="0" width="${w}" height="34"/>`; x += w + 1; } return `<svg class="barcode" viewBox="0 0 200 34" width="200" height="34" aria-hidden="true" fill="currentColor">${bars}</svg>`; };
+
+function docHtml(s) {
+  const app = APP.get(s.a); const dept = DEPT.get(app.dept); const v = decide(app, s.r);
+  const appeals = (s.p || 0) > 0 ? `<section class="doc-appeals">${Array.from({ length: s.p }, (_, i) => { const rr = rng(hash(`${s.r}#${i}`)); return `<p><b>${esc(fill(D.appealed, { level: APPEAL_LEVELS[loc][Math.min(i, APPEAL_LEVELS[loc].length - 1)] }))}</b><br>${esc(fill(D.appealResult, { reason: pick(rr, REASONS[loc]) }))}</p>`; }).join('')}</section>` : '';
+  return `<article class="paper doc doc-${v.kind}" data-doc>
+<header class="doc-head"><div>${sealSvg(64)}</div><div><p class="paper-kicker">${esc(tr(dept.t))}</p><h2>${esc(D.heading)}</h2></div><div class="doc-ref"><small>${esc(D.ref)}</small><b>${esc(s.r)}</b><small>${esc(D.date)}</small><b>${esc(fmtDate(new Date(s.d || Date.now())))}</b></div></header>
+<dl class="doc-grid"><div><dt>${esc(D.applicant)}</dt><dd>${esc(s.n)}</dd></div><div><dt>${esc(D.request)}</dt><dd>${esc(tr(app.t))} (${app.form})</dd></div></dl>
+<p class="doc-lead">${esc(D.rejectedLead)}</p>
+<p class="verdict">${esc(verdictText(v))}</p>
+${v.kind === 'approved' ? `<p class="doc-note">${esc(D.approvedNote)}</p>` : v.kind === 'pending' ? `<p class="doc-note">${esc(D.pendingNote)}</p>` : ''}
+<dl class="doc-list"><div><dt>${esc(D.reason)}</dt><dd>${esc(v.reason.charAt(0).toUpperCase() + v.reason.slice(1))}.</dd></div><div><dt>${esc(D.basis)}</dt><dd>${esc(v.clause)}</dd></div><div><dt>${esc(D.next)}</dt><dd>${esc(v.next)}</dd></div></dl>
+${appeals}
+<footer class="doc-foot"><div><small>${esc(D.officer)}</small><b>${esc(v.officer)}</b><svg class="signature" viewBox="0 0 220 60" width="180" height="50" aria-hidden="true"><path d="M5 40c18-28 30-30 26-6-3 18 12-30 24-22 9 6-8 26 4 22s20-30 30-24c8 5-6 22 6 20 14-3 18-22 32-18 10 3-2 18 10 16s22-12 40-10 30 6 38 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><small>${esc(D.sign)}</small></div>${barcode(s.r)}</footer>
+<div class="stamp stamp-${v.kind}" aria-hidden="true"><span>${esc(verdictText(v))}</span>${sealSvg(0).replace('width="0" height="0"', '')}</div>
+</article>`;
+}
+const shareUrl = (s) => `${location.origin}/${loc}/decision/#${btoa(unescape(encodeURIComponent(JSON.stringify(s))))}`;
+async function shareLink(url, title) { try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch { return; } try { await navigator.clipboard.writeText(url); toast(L.form.copied); } catch { prompt('', url); } }
+function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.append(el); setTimeout(() => el.remove(), 2200); }
+
+// Render any document element to a PNG through a canvas: we draw the text again rather than screenshotting the DOM.
+async function docPng(s) {
+  const app = APP.get(s.a); const dept = DEPT.get(app.dept); const v = decide(app, s.r);
+  await document.fonts?.ready; const W = 1240, H = 1754, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#e9eee2'; g.fillRect(0, 0, W, H); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(60,80,60,${Math.random() * 0.05})`; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
+  g.strokeStyle = '#2b3a7a'; g.lineWidth = 4; g.strokeRect(60, 60, W - 120, H - 120); g.lineWidth = 1; g.strokeRect(74, 74, W - 148, H - 148);
+  g.fillStyle = '#2b3a7a'; g.font = '600 30px Oswald, sans-serif'; g.fillText(tr(dept.t).toUpperCase(), 120, 170); g.font = '600 76px Oswald, sans-serif'; g.fillText(D.heading.toUpperCase(), 120, 260);
+  g.font = '500 26px "IBM Plex Mono", monospace'; g.fillText(`${D.ref}: ${s.r}`, 120, 320); g.fillText(`${D.date}: ${fmtDate(new Date(s.d || Date.now()))}`, 120, 360);
+  const wrap = (text, x, y, max, lh) => { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? `${line} ${w}` : w; if (g.measureText(t).width > max) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } g.fillText(line, x, y); return y + lh; };
+  let y = 450; const row = (k, val) => { g.font = '600 24px Oswald, sans-serif'; g.fillStyle = '#5b6a5e'; g.fillText(k.toUpperCase(), 120, y); y += 40; g.font = '400 32px "IBM Plex Sans", sans-serif'; g.fillStyle = '#1b2440'; y = wrap(val, 120, y, W - 240, 44) + 18; };
+  row(D.applicant, s.n); row(D.request, `${tr(app.t)} (${app.form})`); g.font = '400 30px "IBM Plex Sans", sans-serif'; g.fillStyle = '#1b2440'; y = wrap(D.rejectedLead, 120, y + 10, W - 240, 42) + 10;
+  g.font = '700 92px Oswald, sans-serif'; g.fillStyle = v.kind === 'approved' ? '#1f6b3a' : '#c4232c'; g.fillText(verdictText(v), 120, y + 70); y += 150;
+  row(D.reason, `${v.reason.charAt(0).toUpperCase()}${v.reason.slice(1)}.`); row(D.basis, v.clause); row(D.next, v.next);
+  if (v.kind === 'approved') { g.font = 'italic 400 24px "IBM Plex Sans", sans-serif'; g.fillStyle = '#5b6a5e'; y = wrap(D.approvedNote, 120, y, W - 240, 34); }
+  for (let i = 0; i < Math.min(s.p || 0, 3); i++) { const rr = rng(hash(`${s.r}#${i}`)); g.font = '600 22px Oswald, sans-serif'; g.fillStyle = '#c4232c'; y = wrap(fill(D.appealed, { level: APPEAL_LEVELS[loc][Math.min(i, APPEAL_LEVELS[loc].length - 1)] }), 120, y, W - 240, 32); g.font = '400 24px "IBM Plex Sans", sans-serif'; g.fillStyle = '#1b2440'; y = wrap(fill(D.appealResult, { reason: pick(rr, REASONS[loc]) }), 120, y, W - 520, 32) + 8; }
+  g.font = '600 24px Oswald, sans-serif'; g.fillStyle = '#5b6a5e'; g.fillText(D.officer.toUpperCase(), 120, H - 260); g.font = '400 32px "IBM Plex Sans", sans-serif'; g.fillStyle = '#1b2440'; g.fillText(v.officer, 120, H - 215);
+  g.strokeStyle = '#2b3a7a'; g.lineWidth = 3; g.beginPath(); g.moveTo(120, H - 150); for (let i = 0; i < 18; i++) g.quadraticCurveTo(140 + i * 22, H - 190 + (i % 2) * 60, 150 + i * 22, H - 150 - (i % 3) * 12); g.stroke();
+  // stamp
+  g.save(); g.translate(W - 330, H - 330); g.rotate(-0.22); g.globalAlpha = 0.85; g.strokeStyle = g.fillStyle = v.kind === 'approved' ? '#1f6b3a' : '#c4232c'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 190, 0, Math.PI * 2); g.stroke(); g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 150, 0, Math.PI * 2); g.stroke();
+  g.font = '700 54px Oswald, sans-serif'; g.textAlign = 'center'; g.fillText(verdictText(v).slice(0, 14), 0, 18); g.font = '600 22px Oswald, sans-serif'; g.fillText(D.stampText, 0, -70); g.fillText(s.r.slice(-6), 0, 90); g.restore();
+  g.font = '400 20px "IBM Plex Sans", sans-serif'; g.fillStyle = '#7a867c'; g.textAlign = 'left'; g.fillText(`${location.host} · satire`, 120, H - 90);
+  return new Promise((res) => c.toBlob(res, 'image/png'));
+}
+async function download(blob, name) { const u = URL.createObjectURL(blob); const a = Object.assign(document.createElement('a'), { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+
+function showDecision(box, s, animate) {
+  box.hidden = false; box.innerHTML = `${docHtml(s)}<div class="doc-actions"><button class="btn" type="button" data-dl>${esc(L.form.download)}</button><button class="btn ghost" type="button" data-share>${esc(L.form.share)}</button><button class="btn ghost" type="button" data-appeal>${esc(L.form.appeal)}</button></div>`;
+  const [dl, sh, ap] = [$('[data-dl]', box), $('[data-share]', box), $('[data-appeal]', box)];
+  dl.onclick = async () => download(await docPng(s), `${s.r}.png`);
+  sh.onclick = () => shareLink(shareUrl(s), D.heading);
+  ap.onclick = () => { s.p = (s.p || 0) + 1; showDecision(box, s, true); $('.doc-appeals p:last-child', box)?.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); };
+  if (animate && !still) { const st = $('.stamp', box); st.classList.add('slam'); setTimeout(() => { thud(); box.querySelector('.doc').classList.add('shake'); }, 380); }
+}
+
+const deskEl = $('[data-app]');
+if (deskEl) {
+  const app = APP.get(deskEl.dataset.app); const form = $('[data-form-el]'); const result = $('[data-result]', deskEl);
+  const why = $('textarea[name=why]', form), counter = $('[data-counter]');
+  why.addEventListener('input', () => { counter.textContent = fill(L.form.fLeft, { n: Math.min(3, why.value.length) }); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); const name = form.name.value.trim(); const err = $('[data-err]', form);
+    if (!name) { err.hidden = false; form.name.focus(); return; } err.hidden = true;
+    const s = { a: app.slug, n: name, r: newRef(app.form), d: Date.now() };
+    // the "processing" overlay: steps, a progress bar that goes backwards once, then the stamp
+    const ov = document.createElement('div'); ov.className = 'processing'; ov.innerHTML = `<div class="proc-card"><p class="proc-title">${esc(L.form.processing)}</p><p class="proc-step" data-step></p><div class="proc-bar"><i data-bar></i></div><p class="proc-ref">${esc(s.r)}</p></div>`; document.body.append(ov);
+    const stepEl = $('[data-step]', ov), bar = $('[data-bar]', ov); const seq = STEPS[loc]; const pct = [8, 19, 4, 46, 71, 63, 99];
+    for (let i = 0; i < seq.length; i++) { stepEl.textContent = seq[i]; bar.style.width = `${pct[i]}%`; await new Promise((r) => setTimeout(r, still ? 120 : 650 + Math.random() * 450)); }
+    ov.remove(); form.hidden = true; showDecision(result, s, true); result.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+    const again = document.createElement('button'); again.className = 'btn ghost'; again.type = 'button'; again.textContent = L.form.again; again.onclick = () => { result.hidden = true; form.hidden = false; form.scrollIntoView({ block: 'start' }); }; $('.doc-actions', result).append(again);
+    const n = store.get('filed', 0) + 1; store.set('filed', n);
+  });
+}
+const shared = $('[data-shared]');
+if (shared && location.hash.length > 2) { try { const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))); if (APP.has(s.a) && s.r && s.n) showDecision($('[data-result]', shared), s, true); } catch {} }
+
+// ---------- certificates ----------
+const certDesk = $('[data-cert]');
+if (certDesk) {
+  const c = CERT.get(certDesk.dataset.cert); const f = $('[data-cert-form]'); const doc = $('[data-cert-doc]');
+  const setName = (name, ref) => { $('[data-cert-name]').textContent = name; $('[data-cert-ref]').textContent = ref; $('[data-cert-date]').textContent = fmtDate(new Date()); $('[data-cert-actions]').hidden = false; doc.classList.remove('granted'); void doc.offsetWidth; doc.classList.add('granted'); if (!still) setTimeout(thud, 300); };
+  let cur = null;
+  const pre = new URLSearchParams(location.hash.slice(1)).get('n'); if (pre) { f.name.value = pre; cur = { n: pre, r: new URLSearchParams(location.hash.slice(1)).get('r') || `NLO-C-${pad(hash(pre) % 1e6, 6)}` }; setName(cur.n, cur.r); }
+  f.addEventListener('submit', (e) => { e.preventDefault(); const n = f.name.value.trim(); if (!n) return; cur = { n, r: `NLO-C-${pad(Math.floor(Math.random() * 1e6), 6)}` }; setName(n, cur.r); });
+  $('[data-cert-share]').onclick = () => cur && shareLink(`${location.origin}${location.pathname}#n=${encodeURIComponent(cur.n)}&r=${cur.r}`, tr(c.t));
+  $('[data-cert-dl]').onclick = async () => {
+    if (!cur) return; await document.fonts?.ready; const W = 1754, H = 1240, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    g.fillStyle = '#eef0e6'; g.fillRect(0, 0, W, H); g.strokeStyle = '#a8893a'; g.lineWidth = 14; g.strokeRect(50, 50, W - 100, H - 100); g.lineWidth = 3; g.strokeRect(84, 84, W - 168, H - 168);
+    g.textAlign = 'center'; g.fillStyle = '#2b3a7a'; g.font = '600 34px Oswald, sans-serif'; g.fillText(cfg.L.doc.stampText, W / 2, 200); g.font = '700 74px Oswald, sans-serif';
+    const title = tr(c.t); const lines = []; let line = ''; for (const w of title.split(' ')) { const t = line ? `${line} ${w}` : w; if (g.measureText(t).width > W - 300) { lines.push(line); line = w; } else line = t; } lines.push(line); lines.forEach((l, i) => g.fillText(l, W / 2, 330 + i * 86));
+    let y = 330 + lines.length * 86 + 40; g.font = '400 34px "IBM Plex Sans", sans-serif'; g.fillStyle = '#334'; g.fillText(L.cert.certifies, W / 2, y); y += 110; g.font = '700 88px Oswald, sans-serif'; g.fillStyle = '#1b2440'; g.fillText(cur.n, W / 2, y); y += 80;
+    g.font = '400 32px "IBM Plex Sans", sans-serif'; g.fillStyle = '#334'; line = ''; for (const w of tr(c.b).split(' ')) { const t = line ? `${line} ${w}` : w; if (g.measureText(t).width > W - 420) { g.fillText(line, W / 2, y); y += 46; line = w; } else line = t; } g.fillText(line, W / 2, y);
+    g.save(); g.translate(W - 340, H - 300); g.rotate(-0.18); g.strokeStyle = g.fillStyle = '#1f6b3a'; g.globalAlpha = 0.85; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 140, 0, 7); g.stroke(); g.font = '700 50px Oswald, sans-serif'; g.fillText(L.cert.granted, 0, 18); g.restore();
+    g.font = '500 26px "IBM Plex Mono", monospace'; g.fillStyle = '#556'; g.textAlign = 'left'; g.fillText(cur.r, 150, H - 150); g.fillText(fmtDate(new Date()), 150, H - 110);
+    cv.toBlob((b) => download(b, `${c.slug}.png`), 'image/png');
+  };
+}
+
+// ---------- the queue ----------
+const q = $('[data-queue]');
+if (q) {
+  const tk = store.get('ticket', `B-${pad(48291, 5)}`); $('[data-q-ticket]').textContent = tk;
+  let ahead = store.get('ahead', 48288); const aheadEl = $('[data-q-ahead]'), estEl = $('[data-q-est]'), log = $('[data-q-log]');
+  const draw = () => { aheadEl.textContent = ahead.toLocaleString(loc); const yrs = (ahead * 4.7) / 60 / 24 / 365; estEl.textContent = loc === 'ru' ? `≈ ${yrs.toFixed(1)} г.` : `≈ ${yrs.toFixed(1)} years`; };
+  draw();
+  $('[data-q-check]').addEventListener('click', () => {
+    const r = Math.random(); const ev = L.queue; let i;
+    if (r < 0.45) { ahead -= 1; i = 6; } else if (r < 0.6) { ahead += 1; i = 0; } else if (r < 0.7) { ahead += 1200; i = 3; } else if (r < 0.8) { i = 1; } else if (r < 0.88) { ahead += 1; i = 2; } else if (r < 0.95) { i = 4; } else { ahead += 48000; i = 5; }
+    store.set('ahead', ahead); draw(); const li = document.createElement('li'); li.textContent = ev[i]; log.prepend(li); while (log.children.length > 6) log.lastChild.remove();
+  });
+}
+
+// office hours: the sign is honest
+const hs = $('[data-hours-state]'); if (hs) hs.textContent = loc === 'ru' ? 'Закрыто' : 'Closed';
