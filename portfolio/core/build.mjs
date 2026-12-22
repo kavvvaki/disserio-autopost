@@ -53,7 +53,12 @@ async function buildSite(id) {
 const sites = (await readdir(join(ROOT, 'sites'), { withFileTypes: true })).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name);
 await rm(join(DIST, 'assets'), { recursive: true, force: true });
 const built = [];
-for (const id of sites) built.push(await buildSite(id));
+for (const id of sites) {
+  // Assets-only sites are exported separately (tools/static/export.mjs) and never enter the portfolio Worker.
+  const { default: c } = await import(pathToFileURL(join(ROOT, 'sites', id, 'site.config.mjs')).href);
+  if (c.delivery === 'assets') continue;
+  built.push(await buildSite(id));
+}
 // Sites delivered from R2 keep their files out of the Worker's static assets (20k-file limit).
 await writeFile(join(DIST, '.assetsignore'), ['_data', ...built.filter((b) => b.cfg.delivery === 'r2').map((b) => b.cfg.host)].join('\n') + '\n');
 await writeFile(join(DIST, '_headers'),'/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n  X-Content-Type-Options: nosniff\n');

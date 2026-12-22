@@ -1,0 +1,50 @@
+// Exports a small site (≤ 20k files) as plain files for an assets-only Worker: no code runs per request,
+// so requests are free and unlimited. Usage: node tools/static/export.mjs <site-dir-name>
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const site = process.argv[2]; const SD = join(ROOT, 'sites', site);
+const cfg = (await import(pathToFileURL(join(SD, 'site.config.mjs')))).default;
+if (process.env.LOCALES) cfg.locales = process.env.LOCALES.split(','); // quick local preview
+const R = await import(pathToFileURL(join(SD, 'render.mjs')));
+const OUT = join(ROOT, 'dist-static', cfg.host); rmSync(OUT, { recursive: true, force: true }); mkdirSync(join(OUT, 'assets/fonts'), { recursive: true });
+const h8 = (b) => createHash('sha1').update(b).digest('hex').slice(0, 10);
+const write = (rel, body) => { const f = join(OUT, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, body); };
+const assets = {};
+// CSS: fonts + site, content-hashed
+const css = cfg.css.map((f) => readFileSync(join(SD, f), 'utf8')).join('\n');
+assets['site.css'] = `/assets/site.${h8(css)}.css`; write(assets['site.css'], css);
+for (const f of readdirSync(join(SD, 'brand/fonts'))) if (f.endsWith('.woff2')) copyFileSync(join(SD, 'brand/fonts', f), join(OUT, 'assets/fonts', f));
+// JS bundles
+for (const [key, entry] of Object.entries(cfg.scripts)) {
+  const r = await build({ entryPoints: [join(SD, entry)], bundle: true, minify: true, format: 'esm', write: false, target: 'es2020' });
+  const code = r.outputFiles[0].text; assets[key] = `/assets/${key.replace('.js', '')}.${h8(code)}.js`; write(assets[key], code);
+}
+const idx = JSON.stringify(R.searchIndex()); assets['colors.json'] = `/assets/index.${h8(idx)}.json`; write(assets['colors.json'], idx);
+// Locales and pages
+const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(pathToFileURL(join(SD, 'i18n', `${l}.mjs`)))).default;
+const origin = `https://${cfg.host}`; const built = new Date().toISOString().slice(0, 10);
+const ctxFor = (loc) => ({ locales: cfg.locales, loc, L: Ls[loc], assets, origin, built });
+let n = 0;
+for (const p of R.staticPaths(null, cfg.locales)) {
+  const loc = p.split('/')[1]; const r = await R.route(ctxFor(loc), p);
+  if (r.status) throw new Error(`static path ${p} returned ${r.status}`);
+  write(`${p.slice(1)}index.html`, r.html); n++;
+}
+write('404.html', R.notFound(ctxFor(cfg.defaultLocale)));
+// Root: language from the browser, English otherwise (search engines follow hreflang x-default).
+const homes = cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpperCase()}</a>`).join(' ');
+write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>(function(){var L=${JSON.stringify(cfg.locales)},s=(navigator.languages||[navigator.language||'en']);for(var i=0;i<s.length;i++){var c=String(s[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>-1){location.replace('/'+c+'/');return}}location.replace('/en/')})()</script><style>body{background:#17181d;color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
+for (const [rel, body] of Object.entries(R.sitemapFiles(origin, cfg.locales, built))) write(rel, body);
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+copyFileSync(join(SD, 'brand/favicon.svg'), join(OUT, 'favicon.svg'));
+if (cfg.indexnow) { const k = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8').match(/"INDEXNOW_KEY":\s*"([a-f0-9]+)"/)?.[1]; if (k) write(`${k}.txt`, k); }
+write('_headers', `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+const count = (d) => readdirSync(d, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? count(join(d, e.name)) : 1), 0);
+const files = count(OUT);
+console.log(JSON.stringify({ host: cfg.host, pages: n, files }));
+if (files > 19500) { console.error('too many files for an assets-only Worker (limit 20000)'); process.exit(1); }

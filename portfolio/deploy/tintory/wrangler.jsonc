@@ -1,0 +1,12 @@
+// Tintory: assets-only Worker. No script runs per request, so requests are free and unlimited.
+{
+  "name": "site-tintory",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "../../dist-static/tintory.disserio.com",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "tintory.disserio.com", "custom_domain": true }],
+  "workers_dev": false
+}
