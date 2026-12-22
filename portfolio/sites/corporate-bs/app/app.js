@@ -139,3 +139,18 @@ $$('[data-crisis]').forEach((box) => {
   $('[data-crisis-text]', box).textContent = text; $('[data-crisis-date]', box).textContent = d.toLocaleDateString(loc, { day: 'numeric', month: 'long' });
   const sh = $('[data-crisis-share]', box); if (sh) sh.addEventListener('click', async () => { const url = location.href; try { if (navigator.share) return await navigator.share({ title: L.crisis.h1, text, url }); await navigator.clipboard.writeText(`${text} ${url}`); sh.textContent = '✓'; } catch {} });
 });
+
+// ---------- LinkedIn post generator: any small event becomes a leadership lesson ----------
+const li = document.querySelector('[data-li]');
+if (li) {
+  const X = L.fx; const pick = (a) => a[Math.floor(Math.random() * a.length)]; const post = document.querySelector('[data-li-post]'); const out = document.querySelector('[data-li-text]'); const likes = document.querySelector('[data-li-likes]');
+  const go = () => {
+    const x = (li.querySelector('[data-li-in]').value.trim() || X.liPh.replace(/^[^:]*:\s*/, '')).replace(/[.!]+$/, '');
+    const text = [pick(X.liOpen), '', fill(pick(X.liMid), { x }), '', pick(X.liLesson), '', pick(X.liEnd), '', X.liTags].join('\n');
+    post.hidden = false; out.textContent = ''; let k = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const type = () => { k += 3; out.textContent = text.slice(0, k); if (k < text.length && !still) requestAnimationFrame(type); else out.textContent = text; }; type();
+    let n = 0; const target = 900 + Math.floor(Math.random() * 9000); const t0 = performance.now(); const tick = (t) => { const p = Math.min(1, (t - t0) / 2200); n = Math.round(target * (1 - (1 - p) ** 3)); likes.textContent = n.toLocaleString(loc); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  };
+  li.querySelector('[data-li-go]').addEventListener('click', go); li.querySelector('[data-li-in]').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  document.querySelector('[data-li-copy]')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(out.textContent); } catch {} });
+}

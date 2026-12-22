@@ -69,7 +69,7 @@ function docHtml(s) {
 <dl class="doc-grid"><div><dt>${esc(D.applicant)}</dt><dd>${esc(s.n)}</dd></div><div><dt>${esc(D.request)}</dt><dd>${esc(tr(app.t))} (${app.form})</dd></div></dl>
 <p class="doc-lead">${esc(D.rejectedLead)}</p>
 <p class="verdict">${esc(verdictText(v))}</p>
-${v.kind === 'approved' ? `<p class="doc-note">${esc(D.approvedNote)}</p>` : v.kind === 'pending' ? `<p class="doc-note">${esc(D.pendingNote)}</p>` : ''}
+${v.kind === 'approved' ? `<img class="miracle" src="/img/approved.webp" alt="" width="896" height="896" onerror="this.remove()"><p class="doc-note">${esc(L.fx?.approvedRare || D.approvedNote)}</p>` : v.kind === 'pending' ? `<p class="doc-note">${esc(D.pendingNote)}</p>` : ''}
 <dl class="doc-list"><div><dt>${esc(D.reason)}</dt><dd>${esc(v.reason.charAt(0).toUpperCase() + v.reason.slice(1))}.</dd></div><div><dt>${esc(D.basis)}</dt><dd>${esc(v.clause)}</dd></div><div><dt>${esc(D.next)}</dt><dd>${esc(v.next)}</dd></div></dl>
 ${appeals}
 <footer class="doc-foot"><div><small>${esc(D.officer)}</small><b>${esc(v.officer)}</b><svg class="signature" viewBox="0 0 220 60" width="180" height="50" aria-hidden="true"><path d="M5 40c18-28 30-30 26-6-3 18 12-30 24-22 9 6-8 26 4 22s20-30 30-24c8 5-6 22 6 20 14-3 18-22 32-18 10 3-2 18 10 16s22-12 40-10 30 6 38 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><small>${esc(D.sign)}</small></div>${barcode(s.r)}</footer>
@@ -124,7 +124,7 @@ if (deskEl) {
     if (!name) { err.hidden = false; form.name.focus(); return; } err.hidden = true;
     const s = { a: app.slug, n: name, r: newRef(app.form), d: Date.now() };
     // the "processing" overlay: steps, a progress bar that goes backwards once, then the stamp
-    const ov = document.createElement('div'); ov.className = 'processing'; ov.innerHTML = `<div class="proc-card"><p class="proc-title">${esc(L.form.processing)}</p><p class="proc-step" data-step></p><div class="proc-bar"><i data-bar></i></div><p class="proc-ref">${esc(s.r)}</p></div>`; document.body.append(ov);
+    const ov = document.createElement('div'); ov.className = 'processing'; ov.innerHTML = `<div class="proc-card"><img class="proc-ph" src="/img/clerk.webp" alt="" width="896" height="896" onerror="this.remove()"><p class="proc-title">${esc(L.form.processing)}</p><p class="proc-step" data-step></p><div class="proc-bar"><i data-bar></i></div><p class="proc-ref">${esc(s.r)}</p></div>`; document.body.append(ov);
     const stepEl = $('[data-step]', ov), bar = $('[data-bar]', ov); const seq = STEPS[loc]; const pct = [8, 19, 4, 46, 71, 63, 99];
     for (let i = 0; i < seq.length; i++) { stepEl.textContent = seq[i]; bar.style.width = `${pct[i]}%`; await new Promise((r) => setTimeout(r, still ? 120 : 650 + Math.random() * 450)); }
     ov.remove(); form.hidden = true; showDecision(result, s, true); result.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
@@ -173,3 +173,23 @@ if (q) {
 
 // office hours: the sign is honest
 const hs = $('[data-hours-state]'); if (hs) hs.textContent = loc === 'ru' ? 'Закрыто' : 'Closed';
+
+// ---------- complaint book: every complaint is stamped NOTED and flies into the archive ----------
+const cf = document.querySelector('[data-complaint]');
+if (cf) {
+  const X = L.fx; const box = document.querySelector('[data-filed]'); const cnt = document.querySelector('[data-archive]');
+  let n = 0; try { n = +localStorage.getItem('nlo.complaints') || 0; } catch {}
+  const base = 48213 + Math.floor((Date.now() / 864e5) % 1000) * 17;
+  const show = () => { cnt.textContent = fill(X.archive, { n: (base + n).toLocaleString(loc) }); }; show();
+  cf.addEventListener('submit', (e) => {
+    e.preventDefault(); const ta = cf.querySelector('textarea'); if (!ta.value.trim()) { ta.focus(); return; }
+    const sheet = document.createElement('div'); sheet.className = 'c-sheet'; sheet.innerHTML = `<p>${esc(ta.value.trim().slice(0, 200))}</p><span class="c-stamp">${esc(X.filedStamp)}</span>`; cf.after(sheet);
+    try { thud(); } catch {}
+    setTimeout(() => sheet.classList.add('stamped'), 350); setTimeout(() => sheet.classList.add('gone'), 1500); setTimeout(() => sheet.remove(), 2400);
+    n++; try { localStorage.setItem('nlo.complaints', n); } catch {}
+    box.textContent = fill(X.filed, { n: (base + n).toLocaleString(loc) }); show(); ta.value = '';
+  });
+}
+// notices: one paper flutters now and then, as if someone opened the door
+const notes = [...document.querySelectorAll('[data-notes] li')];
+if (notes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (document.hidden) return; const el = notes[Math.floor(Math.random() * notes.length)]; el.classList.remove('flutter'); void el.offsetWidth; el.classList.add('flutter'); }, 3200);

@@ -1,7 +1,7 @@
 // Normal Life Office: a satirical ministry. Static pages; the forms, queue and documents run in app/app.js.
 import { adxBlock } from '../../tools/adx.mjs';
 import { DEPTS, APPS, CERTS } from './data.mjs';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
@@ -29,13 +29,14 @@ const icon = (k, s = 28) => `<svg class="ico" viewBox="0 0 24 24" width="${s}" h
 // The office seal: double ring, text on a circle, star. Used as logo, favicon and on every document.
 export const seal = (text, size = 120, cls = 'seal') => { const id = `s${Math.abs([...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}`; return `<svg class="${cls}" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><defs><path id="${id}" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="2"/><text font-family="Oswald,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="currentColor"><textPath href="#${id}" textLength="268" lengthAdjust="spacingAndGlyphs">${esc(text)} ★ ${esc(text)} ★</textPath></text><path d="M60 41l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L60 69.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="currentColor"/></svg>`; };
 
+const pic = (name, cls = '', w = 896, h = 896, eager = false) => `<img class="${cls}" src="/img/${name}.webp" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="this.remove()">`;
 function shell(ctx, { title, description, path, alts, body, ld = [], robots, page = '' }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
   const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
   const nav = [['apply', urls.apply(loc)], ['depts', urls.depts(loc)], ['certs', urls.certs(loc)], ['queue', urls.queue(loc)]];
-  const cfg = { loc, page, L: { doc: L.doc, form: { copied: L.form.copied, processing: L.form.processing, needName: L.form.needName, fLeft: L.form.fLeft, download: L.form.download, share: L.form.share, appeal: L.form.appeal, again: L.form.again }, queue: L.queue.events, music: [S.music, S.musicOff], cert: { granted: L.cert.granted, certifies: L.cert.certifies } } };
+  const cfg = { loc, page, L: { doc: L.doc, form: { copied: L.form.copied, processing: L.form.processing, needName: L.form.needName, fLeft: L.form.fLeft, download: L.form.download, share: L.form.share, appeal: L.form.appeal, again: L.form.again }, queue: L.queue.events, music: [S.music, S.musicOff], cert: { granted: L.cert.granted, certifies: L.cert.certifies }, fx: L.fx } };
   const sub = loc === 'ru' ? 'cyrillic' : 'latin';
   return `<!doctype html>
 <html lang="${loc}" data-theme="dark">
@@ -48,7 +49,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(S.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${L.meta.og}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1713">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/oswald-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ruslan-display-${sub}-400-normal.woff2" as="font" type="font/woff2" crossorigin>${page === 'home' ? '<link rel="preload" href="/img/hero.webp" as="image">' : ''}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
@@ -79,13 +80,14 @@ const alt = (ctx, fn) => ctx.locales.map((l) => [l, fn(l)]);
 const crumbs = (items) => `<nav class="crumbs" aria-label="breadcrumbs">${items.map(([n, h], i) => (i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`)).join('<span aria-hidden="true">›</span>')}</nav>`;
 const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
 const appCard = (loc, a) => { const d = DEPT.get(a.dept); return `<li><a class="form-slip d-${a.dept}" href="${urls.app(loc, a)}"><span class="slip-no">${a.form}</span>${icon(a.dept, 22)}<b>${esc(tr(a.t, loc))}</b><small>${esc(tr(a.d, loc))}</small><span class="slip-dept">${esc(tr(d.t, loc))}</span></a></li>`; };
-const door = (loc, d, L) => `<li><a class="door d-${d.slug}" href="${urls.dept(loc, d)}"><span class="door-plate"><span class="door-no">${d.no}</span>${icon(d.slug, 30)}</span><b>${esc(tr(d.t, loc))}</b><small>${esc(L.dept.room)} ${d.room} · ${esc(tr(d.wait, loc))}</small></a></li>`;
+const door = (loc, d, L) => `<li><a class="door d-${d.slug}" href="${urls.dept(loc, d)}">${pic(`dept-${d.slug}`, 'door-ph')}<span class="door-plate"><span class="door-no">${d.no}</span>${icon(d.slug, 30)}</span><b>${esc(tr(d.t, loc))}</b><small>${esc(L.dept.room)} ${d.room} · ${esc(tr(d.wait, loc))}</small></a></li>`;
 const certCard = (loc, c) => `<li><a class="cert-card" href="${urls.cert(loc, c)}"><span class="ribbon" aria-hidden="true"></span><b>${esc(tr(c.t, loc))}</b></a></li>`;
 
 function home(ctx) {
   const { loc, L } = ctx; const H = L.home;
   const popular = ['affordable-housing', 'weekend-permit', 'doctor-before-2040', 'monday-cancellation', 'livable-salary', 'stop-subscription', 'stable-internet', 'human-on-support'].map((s) => appCard(loc, APP.get(s))).join('');
-  const body = `<section class="hall">
+  const X = L.fx;
+  const body = `<section class="hall">${pic('hero', 'hall-ph', 1280, 896, true)}<div class="hall-veil" aria-hidden="true"></div>
 <div class="wrap hall-in">
 <div class="hall-copy"><p class="kicker">${esc(H.kicker)}</p><h1>${esc(H.h1)}<span>${esc(H.h1b)}</span></h1><p class="lead">${esc(H.lead)}</p>
 <div class="hall-cta"><a class="btn stamp-btn" href="${urls.apply(loc)}">${esc(H.start)}</a><a class="btn ghost" href="${urls.queue(loc)}">${esc(L.site.nav.queue)}</a></div></div>
@@ -98,6 +100,9 @@ function home(ctx) {
 <section class="wrap band stats" aria-label="stats">${H.stats.map(([n, k]) => `<div><dt>${esc(n)}</dt><dd data-stat="${k}">${k === 'avg' ? esc(H.statAvg) : k === 'approved' ? '0' : '—'}</dd></div>`).join('')}</section>
 <section class="wrap band"><h2>${esc(H.popular)}</h2><ul class="slips">${popular}</ul></section>
 <section class="wrap band"><h2>${esc(H.how)}</h2><ol class="steps">${H.steps.map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('')}</ol></section>
+<section class="wrap band hall2"><figure class="window-pic">${pic('window', '', 896, 896)}<figcaption><b>${esc(X.window)}</b><span>${esc(X.windowLead)}</span></figcaption></figure>
+<div class="notices"><h2>${esc(X.notices)}</h2><p class="sub">${esc(X.noticesLead)}</p><ul class="board-pins" data-notes>${X.notes.map((n, i) => `<li style="--r:${[-3, 2, -1.5, 3.5, -2.5, 1, -4, 2.5][i]}deg">${esc(n)}</li>`).join('')}</ul></div></section>
+<section class="archive-sec">${pic('archive', 'archive-ph', 1280, 896)}<div class="wrap band complaint"><div class="complaint-in"><h2>${esc(X.complaint)}</h2><p>${esc(X.complaintLead)}</p><form data-complaint><textarea name="c" rows="3" maxlength="400" placeholder="${esc(X.complaintPh)}" required></textarea><button class="btn stamp-btn" type="submit">${esc(X.complaintBtn)}</button></form><p class="filed" data-filed aria-live="polite"></p><p class="archive-count" data-archive></p></div></div></section>
 <section class="corridor"><div class="wrap band"><h2>${esc(H.depts)}</h2><p class="sub">${esc(H.deptsLead)}</p><ul class="doors">${DEPTS.map((d) => door(loc, d, L)).join('')}</ul></div></section>
 <section class="wrap band"><h2>${esc(H.certs)}</h2><p class="sub">${esc(H.certsLead)}</p><ul class="certs">${CERTS.slice(0, 8).map((c) => certCard(loc, c)).join('')}</ul></section>`;
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: L.site.name, url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
@@ -143,7 +148,7 @@ function deptsIndex(ctx) {
 function deptPage(ctx, d) {
   const { loc, L } = ctx; const name = tr(d.t, loc);
   const items = [[L.site.name, urls.home(loc)], [L.depts.h1, urls.depts(loc)], [name, urls.dept(loc, d)]];
-  const body = `<section class="dept-hero d-${d.slug}"><div class="wrap">${crumbs(items)}<div class="dept-hero-in"><span class="door-plate big"><span class="door-no">${d.no}</span>${icon(d.slug, 54)}</span><div><h1>${esc(name)}</h1><p class="lead">${esc(tr(d.d, loc))}</p><p class="dept-meta"><span>${esc(L.dept.room)} ${d.room}</span><span>${esc(L.dept.wait)}: <b>${esc(tr(d.wait, loc))}</b></span></p></div></div></div></section>
+  const body = `<section class="dept-hero d-${d.slug}">${pic(`dept-${d.slug}`, 'dept-ph', 896, 896, true)}<div class="wrap">${crumbs(items)}<div class="dept-hero-in"><span class="door-plate big"><span class="door-no">${d.no}</span>${icon(d.slug, 54)}</span><div><h1>${esc(name)}</h1><p class="lead">${esc(tr(d.d, loc))}</p><p class="dept-meta"><span>${esc(L.dept.room)} ${d.room}</span><span>${esc(L.dept.wait)}: <b>${esc(tr(d.wait, loc))}</b></span></p></div></div></div></section>
 <section class="wrap band"><h2>${esc(L.dept.forms)}</h2><ul class="slips">${APPS.filter((a) => a.dept === d.slug).map((a) => appCard(loc, a)).join('')}</ul></section>
 <section class="corridor"><div class="wrap band"><h2>${esc(L.home.depts)}</h2><ul class="doors">${DEPTS.filter((x) => x !== d).map((x) => door(loc, x, L)).join('')}</ul></div></section>`;
   return shell(ctx, { title: fill(L.dept.title, { name }), description: fill(L.dept.description, { desc: tr(d.d, loc) }), path: urls.dept(loc, d), alts: alt(ctx, (l) => urls.dept(l, d)), body, ld: [crumbLd(ctx, items)] });
@@ -218,4 +223,7 @@ export function sitemapFiles(origin, locales, built) {
   files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((f) => `<sitemap><loc>${origin}/${f}</loc></sitemap>`).join('\n')}\n</sitemapindex>`;
   return files;
 }
-export const extraFiles = () => ({ 'og.png': readFileSync(new URL('./brand/og.png', import.meta.url)) });
+
+const IMG = new URL('./brand/img/', import.meta.url);
+const OGP = new URL('./brand/og.png', import.meta.url);
+export const extraFiles = () => { const out = {}; try { out['og.png'] = readFileSync(OGP); } catch {} try { for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) out[`img/${f}`] = readFileSync(new URL(f, IMG)); } catch {} return out; };

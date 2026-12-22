@@ -1,5 +1,5 @@
 // Corporate BS: the office as a never-ending quarterly deck. Static pages; tools run in app/app.js.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { PHRASES, CATS } from './phrases.mjs';
 import { REPLIES, TONES } from './tools.mjs';
@@ -30,7 +30,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
   const nav = [['translator', urls.tool(loc, 'translator')], ['tools', `${urls.home(loc)}#tools`], ['phrases', urls.phrases(loc)], ['crisis', urls.tool(loc, 'crisis')]];
-  const cfg = { loc, page, L: { tr: L.tr, jobs: L.jobs, rep: L.rep, bingo: L.bingo, cost: L.cost, kpi: L.kpi, review: L.review, interview: L.interview, crisis: L.crisis } };
+  const cfg = { loc, page, L: { tr: L.tr, jobs: L.jobs, rep: L.rep, bingo: L.bingo, cost: L.cost, kpi: L.kpi, review: L.review, interview: L.interview, crisis: L.crisis, fx: L.fx } };
   const sub = loc === 'ru' ? 'cyrillic' : 'latin';
   const tick = PHRASES.slice(0, 24).map((p, i) => { const up = (p.tox * 7 + i * 13) % 5 !== 0; return `<span>${esc(p[loc].p.replace(/[.…!?]+$/, '').toUpperCase().slice(0, 34))} <b class="${up ? 'up' : 'dn'}">${up ? '▲' : '▼'} ${((p.tox * 37 + i * 11) % 97 / 10 + 0.3).toFixed(1)}%</b></span>`; }).join('');
   return `<!doctype html>
@@ -74,7 +74,8 @@ ${adxBlock(ctx.adsterra, loc)}
 const alt = (ctx, fn) => ctx.locales.map((l) => [l, fn(l)]);
 const crumbs = (items) => `<nav class="crumbs" aria-label="breadcrumbs">${items.map(([n, h], i) => (i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`)).join('<span aria-hidden="true">/</span>')}</nav>`;
 const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
-const toolCard = (loc, L, slug, i) => { const k = TOOLS[slug]; return `<li><a class="tool-card c${i % 4}" href="${urls.tool(loc, slug)}">${icon(k, 30)}<b>${esc(L.tools[k][0])}</b><span>${esc(L.tools[k][1])}</span></a></li>`; };
+const pic = (name, cls = '', w = 960, h = 800, eager = false) => `<img class="${cls}" src="/img/${name}.webp" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="this.remove()">`;
+const toolCard = (loc, L, slug, i) => { const k = TOOLS[slug]; return `<li><a class="tool-card c${i % 4}" href="${urls.tool(loc, slug)}">${pic(slug, 'tool-ph')}${icon(k, 30)}<b>${esc(L.tools[k][0])}</b><span>${esc(L.tools[k][1])}</span></a></li>`; };
 const phraseRow = (loc, p) => `<li><a class="phrase ${toxClass(p.tox)}" href="${urls.phrase(loc, p)}"><q>${esc(p[loc].p)}</q><span>${esc(p[loc].m)}</span><i style="--t:${p.tox}%" aria-hidden="true"></i></a></li>`;
 // The translator widget: on the home page and on its own page.
 const translator = (L, big) => { const T = L.tr; return `<div class="tr-box${big ? ' big' : ''}" data-translator>
@@ -91,10 +92,12 @@ function home(ctx) {
   const { loc, L } = ctx; const H = L.home;
   const top = ['we-are-a-family', 'lets-circle-back', 'per-my-last-email', 'exposure', 'quick-sync', 'rockstar', 'synergy', 'pizza-party'].map((s) => phraseRow(loc, BY.get(s))).join('');
   const body = `<section class="deck"><div class="wrap deck-in">
-<div class="slide hero-slide"><p class="slide-bar">${esc(H.slide)}<span>1 / 87</span></p><h1>${esc(H.h1)}</h1><p class="lead">${esc(H.lead)}</p>${upChart()}<span class="note n1" aria-hidden="true">${loc === 'ru' ? 'вовлечённость ↑' : 'engagement ↑'}</span><span class="note n2" aria-hidden="true">${loc === 'ru' ? 'а люди где?' : 'where is the team?'}</span></div>
+<div class="slide hero-slide"><p class="slide-bar">${esc(H.slide)}<span>1 / 87</span></p><figure class="stock">${pic('hero', '', 1280, 800, true)}<figcaption>${esc(L.fx.stock)}</figcaption></figure><h1>${esc(H.h1)}</h1><p class="lead">${esc(H.lead)}</p>${upChart()}<span class="note n1" aria-hidden="true">${loc === 'ru' ? 'вовлечённость ↑' : 'engagement ↑'}</span><span class="note n2" aria-hidden="true">${loc === 'ru' ? 'а люди где?' : 'where is the team?'}</span></div>
 ${translator(L, false)}
 </div></section>
 <section class="wrap band" id="tools"><h2>${esc(H.tools)}</h2><p class="sub">${esc(H.toolsLead)}</p><ul class="tools">${Object.keys(TOOLS).filter((t) => t !== 'translator').map((t, i) => toolCard(loc, L, t, i)).join('')}</ul></section>
+<section class="wrap band li-sec"><div class="li-copy"><h2>${esc(L.fx.li)}</h2><p class="sub">${esc(L.fx.liLead)}</p><div class="li-form" data-li><input maxlength="80" placeholder="${esc(L.fx.liPh)}" data-li-in><button class="btn primary" type="button" data-li-go>${esc(L.fx.liGo)}</button></div></div><article class="li-post" data-li-post hidden><header><span class="li-ava" aria-hidden="true"></span><div><b>${loc === 'ru' ? 'Вы, Visionary Thought Leader' : 'You, Visionary Thought Leader'}</b><small>${loc === 'ru' ? 'Только что · 🌐' : 'Just now · 🌐'}</small></div></header><p data-li-text></p><footer><span data-li-likes>0</span> 👍 ❤️ 👏<button class="btn small ghost" type="button" data-li-copy>${esc(L.fx.liCopy)}</button></footer></article></section>
+<section class="wrap band culture"><h2>${esc(L.fx.culture)}</h2><p class="sub">${esc(L.fx.cultureLead)}</p><ul class="culture-grid">${Object.entries(L.fx.caps).map(([k, c]) => `<li><figure>${pic(k)}<figcaption>${esc(c)}</figcaption></figure></li>`).join('')}</ul></section>
 <section class="wrap band"><h2>${esc(H.popular)}</h2><ul class="phrases">${top}</ul><p><a class="btn ghost" href="${urls.phrases(loc)}">${esc(L.site.nav.phrases)} →</a></p></section>
 <section class="wrap band"><div class="crisis-card" data-crisis><p class="slide-bar">${esc(H.crisis)}<span data-crisis-date></span></p><p class="crisis-text" data-crisis-text>…</p><a class="btn small" href="${urls.tool(loc, 'crisis')}">${esc(L.crisis.share)}</a></div></section>`;
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Corporate BS', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
@@ -117,7 +120,7 @@ function toolPage(ctx, slug) {
     interview: `<div class="tool-ui" data-interview><div class="iv" data-iv><button class="btn primary" type="button" data-iv-start>${esc(L.interview.start)}</button></div></div>`,
     crisis: `<div class="crisis-card big" data-crisis><p class="slide-bar">${esc(L.crisis.date)}<span data-crisis-date></span></p><p class="crisis-text" data-crisis-text>…</p><div class="tr-row"><button class="btn primary" type="button" data-crisis-share>${esc(L.crisis.share)}</button></div><p class="note-small">${esc(L.crisis.tomorrow)}</p></div>`,
   }[k];
-  const body = `<div class="wrap page-head">${crumbs(items)}<h1>${esc(k === 'tr' ? L.tr.h1 : k === 'crisis' ? L.crisis.h1 : name)}</h1><p class="lead">${esc(blurb)}</p></div>
+  const body = `<div class="wrap page-head tool-head"><div>${crumbs(items)}<h1>${esc(k === 'tr' ? L.tr.h1 : k === 'crisis' ? L.crisis.h1 : name)}</h1><p class="lead">${esc(blurb)}</p></div><figure class="stock">${pic(slug, '', 960, 800, true)}<figcaption>${esc(L.fx.stock)}</figcaption></figure></div>
 <section class="wrap tool-wrap" data-tool="${k}">${ui}</section>
 <section class="wrap band"><h2>${esc(L.home.tools)}</h2><ul class="tools">${Object.keys(TOOLS).filter((t) => t !== slug).map((t, i) => toolCard(loc, L, t, i)).join('')}</ul></section>`;
   return shell(ctx, { title: meta.title, description: meta.description, path: urls.tool(loc, slug), alts: alt(ctx, (l) => urls.tool(l, slug)), body, page: k, ld: [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'WebApplication', name, applicationCategory: 'EntertainmentApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: `${ctx.origin}${urls.tool(loc, slug)}` }] });
@@ -174,4 +177,6 @@ export function sitemapFiles(origin, locales, built) {
   return files;
 }
 const OG = new URL('./brand/og.png', import.meta.url);
-export const extraFiles = () => { try { return { 'og.png': readFileSync(OG) }; } catch { return {}; } };
+
+const IMG = new URL('./brand/img/', import.meta.url);
+export const extraFiles = () => { const out = {}; try { out['og.png'] = readFileSync(new URL('./brand/og.png', import.meta.url)); } catch {} try { for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) out[`img/${f}`] = readFileSync(new URL(f, IMG)); } catch {} return out; };
