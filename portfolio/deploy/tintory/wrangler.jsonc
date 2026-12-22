@@ -7,6 +7,7 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [{ "pattern": "tintory.disserio.com", "custom_domain": true }],
+  // The route keeps the zone-wide *.disserio.com/* route (26 services) from catching this host.
+  "routes": [{ "pattern": "tintory.disserio.com", "custom_domain": true }, { "pattern": "tintory.disserio.com/*", "zone_name": "disserio.com" }],
   "workers_dev": false
 }
