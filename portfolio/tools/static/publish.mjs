@@ -101,7 +101,7 @@ for await (const [k, body, type, cc] of items()) {
   const z = TEXT.test(type) && body.length > 512 ? gzipSync(body, { level: 6 }) : null;
   const out = z || body; storedBytes += out.length;
   batch.push([k, out, type, cc, z ? 'gzip' : '', h]); bytes += out.length;
-  if (batch.length >= 100 || bytes > 3_000_000) await flush();
+  if (batch.length >= 25 || bytes > 1_000_000) await flush(); // small batches: the Free plan allows ~10 ms CPU per publisher request
   if (total % 50000 === 0) console.log(`${total} items, ${Math.round((Date.now() - t0) / 1000)}s`);
 }
 await flush(); await Promise.allSettled(inflight); if (failed) { await putManifest({ ...old, ...done }).catch(() => {}); throw failed; }
