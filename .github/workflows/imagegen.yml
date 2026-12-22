@@ -1,0 +1,28 @@
+name: imagegen
+# Manual: generates site illustrations through the free Pollinations endpoint, one image at a time within its
+# published free limit (1 image per ~45 s), and commits them. Already generated files are skipped on rerun.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: imagegen, cancel-in-progress: false }
+jobs:
+  gen:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q pillow
+      - name: Generate
+        run: |
+          for s in spend-it-all normal-office corporate-bs; do PYTHONPATH=tools/imagegen python tools/imagegen/gen.py $s || true; done
+      - name: Commit images
+        if: always()
+        run: |
+          git config user.name "imagegen-bot"; git config user.email "noreply@anthropic.com"
+          git add portfolio/sites/*/brand/img || true
+          git diff --cached --quiet && exit 0
+          git commit -m "images for satirical sites"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done
