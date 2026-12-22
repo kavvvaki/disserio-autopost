@@ -499,6 +499,8 @@ PORTFOLIO = [
      {'ru': 'Цвета и палитры: коды, контраст, генератор палитр и градиентов', 'kk': 'Түстер мен палитралар: кодтар, контраст, палитра және градиент генераторы', 'en': 'Colors and palettes: codes, contrast, palette and gradient makers'}),
     ('stellary.disserio.com', 'Stellary', '#9fb3ff',
      {'ru': 'Атлас звёздного неба: живая карта, звёзды, созвездия, планеты и Луна', 'kk': 'Аспан атласы: тірі карта, жұлдыздар, шоқжұлдыздар, ғаламшарлар және Ай', 'en': 'Night-sky atlas: live map, stars, constellations, planets and the Moon'}),
+    ('mycora.disserio.com', 'Mycora', '#d39a5c',
+     {'ru': 'Определитель грибов: 1100 видов, споровые отпечатки, съедобность и опасные двойники', 'kk': 'Саңырауқұлақ анықтағышы: 1100 түр, спора іздері, жеуге жарамдылығы және қауіпті егіздер', 'en': 'Mushroom field guide: 1,100 species, spore prints, edibility and dangerous lookalikes'}),
 ]
 PF_T = {'ru': ('Бесплатные атласы и инструменты', 'Наши отдельные сайты на 14 языках: без регистрации, работают на телефоне и компьютере.', 'Открыть'),
         'kk': ('Тегін атластар мен құралдар', 'Біздің 14 тілдегі жеке сайттарымыз: тіркелусіз, телефонда да, компьютерде де жұмыс істейді.', 'Ашу'),
@@ -961,7 +963,7 @@ def main():
         f"- [Услуги]({BASE}/uslugi/)\n- [Чертежи, 3D и моделирование]({BASE}/uslugi/chertezhi/)\n- [3D-модели]({BASE}/3d/)\n- [Города]({BASE}/goroda/)\n- [Блог]({BASE}/blog/)\n- [English]({BASE}/en/)\n- [Қазақша]({BASE}/kk/)\n"
         f"- Контакты: soavtorapp@gmail.com\n- Карта сайта: {BASE}/sitemap.xml\n")
     # Google AdSense: publisher ID is public. Subdomain sites carry their own ads.txt too.
-    open(os.path.join(OUT, 'ads.txt'), 'w').write('google.com, pub-6333627116855311, DIRECT, f08c47fec0942fa0\n' + ''.join(f'subdomain={h}.disserio.com\n' for h in ('planner', 'faunary', 'onomia', 'tintory', 'herbaria')))
+    open(os.path.join(OUT, 'ads.txt'), 'w').write('google.com, pub-6333627116855311, DIRECT, f08c47fec0942fa0\n' + ''.join(f'subdomain={h}.disserio.com\n' for h in ('planner', 'faunary', 'onomia', 'tintory', 'stellary', 'mycora', 'herbaria')))
     open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /poisk/\nDisallow: /kk/poisk/\nDisallow: /en/poisk/\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: YandexAdditional\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
     open(os.path.join(OUT, '_headers'), 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n  Content-Security-Policy: frame-ancestors \'self\' https://metrika.yandex.ru https://metrika.yandex.kz https://metrica.yandex.com https://webvisor.com https://*.webvisor.com\n')
     nf = f'''<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 — {BRAND}</title><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css"></head>

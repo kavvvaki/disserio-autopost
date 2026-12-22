@@ -1,0 +1,43 @@
+// Mycora (fungi atlas): locales complete, edibility is conservative and explained, every page renders without leftovers.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as R from '../sites/fungi-atlas/render.mjs';
+import DATA from '../sites/fungi-atlas/data/fungi.json' with { type: 'json' };
+import cfg from '../sites/fungi-atlas/site.config.mjs';
+
+const dir = new URL('../sites/fungi-atlas/i18n/', import.meta.url);
+const paths = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? paths(v, `${p}${k}.`) : [`${p}${k}`]));
+const get = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
+const ph = (s) => new Set(String(s).match(/\{\w+\}/g) || []);
+const Ls = {}; for (const l of R.ALL_LOCALES) Ls[l] = (await import(new URL(`${l}.mjs`, dir))).default;
+
+for (const loc of R.ALL_LOCALES) test(`mycora locale ${loc}`, () => {
+  const L = Ls[loc];
+  assert.deepEqual(paths(Ls.en).filter((p) => get(L, p) == null), []);
+  for (const p of paths(Ls.en)) { const a = get(Ls.en, p); if (typeof a === 'string' && !p.startsWith('pages.')) assert.deepEqual([...ph(get(L, p))].sort(), [...ph(a)].sort(), `${loc} ${p}`); }
+  // every morphology value in the data has a translation (no raw keys shown)
+  for (const [f, vals] of Object.entries(DATA.used)) for (const v of Object.keys(vals)) if (f !== 'edib' && !/^[0-9a-f]{32}$/.test(v)) assert.ok(L.terms[f][v], `${loc} terms.${f}.${v}`);
+});
+
+test('edibility is one conservative rating per species', () => {
+  const amanita = DATA.species.find((s) => s.lat === 'Amanita phalloides'); assert.equal(amanita?.m.edib?.[0], 'deadly');
+  for (const s of DATA.species) assert.ok(!s.m.edib || s.m.edib.length === 1);
+  assert.ok(DATA.species.every((s) => s.ph.length && s.ph.every((p) => ['cc0', 'cc-by', 'cc-by-sa'].includes(p.lic))), 'only free licences');
+});
+
+test('every page renders, under the asset limit', async () => {
+  const all = R.staticPaths(null, cfg.locales);
+  assert.equal(new Set(all).size, all.length, 'unique');
+  assert.ok(all.length > 15000 && all.length < 19000, `pages ${all.length}`);
+  const assets = { 'site.css': '/a.css', 'app.js': '/a.js', 'index.json': '/i.json' };
+  const sample = all.filter((_, i) => i % 53 === 0).concat(all.filter((p) => !/\/species\/[^/]+\/$/.test(p)).filter((_, i) => i % 3 === 0));
+  for (const p of sample) {
+    const loc = p.split('/')[1];
+    const r = await R.route({ locales: cfg.locales, loc, L: Ls[loc], assets, origin: 'https://mycora.disserio.com' }, p);
+    assert.ok(!r.status, `${p} ${r.status}`);
+    const visible = r.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.ok(!/\{\w+\}|undefined|NaN|\[object|-mushroom-cap/.test(visible), `leftover in ${p}: ${visible.match(/.{40}(\{\w+\}|undefined|NaN|\[object|-mushroom-cap).{20}/)?.[0]}`);
+  }
+  const sp = await R.route({ locales: cfg.locales, loc: 'ru', L: Ls.ru, assets, origin: '' }, '/ru/species/amanita-phalloides/');
+  assert.ok(sp.html.includes(Ls.ru.terms.edib.deadly) && sp.html.includes(Ls.ru.site.warn.slice(0, 30)), 'deadly species shows rating and warning');
+});
