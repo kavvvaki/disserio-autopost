@@ -37,7 +37,13 @@ const HTML_CC = 'public, max-age=600, s-maxage=86400, stale-while-revalidate=604
 
 // ---- everything the site serves, as [key, bytes, type, cacheControl] ----
 async function* items() {
-  const paths = await R.staticPaths(data, cfg.locales, load);
+  const walk = function* (dir, base) { for (const f of readdirSync(dir)) { const fp = join(dir, f); if (statSync(fp).isDirectory()) yield* walk(fp, base); else yield [relative(base, fp).split('\\').join('/'), fp]; } };
+  // Renderers without staticPaths: core URLs per locale plus every URL listed in the built entity sitemaps.
+  const paths = R.staticPaths ? await R.staticPaths(data, cfg.locales, load) : (() => {
+    const out = new Set(cfg.locales.flatMap((l) => (R.coreUrls ? R.coreUrls(l, data) : R.localeUrls(l))));
+    if (existsSync(join(DIST, 'sitemaps'))) for (const [rel, fp] of walk(join(DIST, 'sitemaps'), DIST)) for (const m of readFileSync(fp, 'utf8').matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)) out.add(m[1]);
+    return [...out];
+  })();
   let n = 0;
   for (const p of paths) {
     if (n++ >= LIMIT) break;
@@ -50,7 +56,6 @@ async function* items() {
   yield ['sitemap.xml', Buffer.from(R.sitemapIndex(origin, cfg.locales, data)), TYPES['.xml'], 'public, max-age=3600'];
   for (const l of cfg.locales) yield [`sitemaps/${l}.xml`, Buffer.from(R.sitemap(origin, l, built, data)), TYPES['.xml'], 'public, max-age=3600'];
   if (key) yield [`${key}.txt`, Buffer.from(key), TYPES['.txt'], 'public, max-age=86400'];
-  const walk = function* (dir, base) { for (const f of readdirSync(dir)) { const fp = join(dir, f); if (statSync(fp).isDirectory()) yield* walk(fp, base); else yield [relative(base, fp).split('\\').join('/'), fp]; } };
   // Client-facing static files only (render-time data d/, g/, r.json stay out of the bucket).
   for (const [rel, fp] of walk(DIST, DIST)) if (/^(og\/|s\/|sitemaps\/[a-z]{2}-\d+\.xml$|favicon\.svg$|robots\.txt$|site\.webmanifest$|ads\.txt$)/.test(rel)) yield [rel, readFileSync(fp), TYPES[extname(rel)] || 'application/octet-stream', 'public, max-age=86400'];
   for (const [rel, fp] of walk(join(ROOT, 'dist/assets'), join(ROOT, 'dist'))) yield [rel, readFileSync(fp), TYPES[extname(rel)] || 'application/octet-stream', 'public, max-age=31536000, immutable'];
