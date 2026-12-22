@@ -15,6 +15,7 @@ export default {
     title: 'Tintory — codes couleur, palettes et vérificateur de contraste',
     description: '{n} couleurs nommées avec codes HEX, RGB, HSL, CMYK et OKLCH, accords, teintes claires et foncées, plus des outils gratuits de palettes, de contraste et de dégradés.',
     h1: 'Chaque couleur, décodée', lead: 'Choisissez une case pour voir ses codes, le texte lisible dessus, les couleurs qui vont avec et son aspect pour une personne daltonienne.',
+    field: 'Parcourez le spectre : Tintory trouve la couleur nommée la plus proche. Cliquez pour l’ouvrir.', open: 'Ouvrir',
     map: 'Les {n} couleurs, classées par teinte et luminosité', families: 'Par famille', tools: 'Outils',
   },
   color: {

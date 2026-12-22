@@ -15,6 +15,7 @@ export default {
     title: 'Tintory — color codes, palettes and contrast checker',
     description: '{n} named colors with HEX, RGB, HSL, CMYK and OKLCH codes, harmonies, tints and shades, plus free palette, contrast and gradient tools.',
     h1: 'Every color, decoded', lead: 'Pick any tile to see its codes, the text colors it can carry, the colors that go with it and how it looks with color blindness.',
+    field: 'Move across the spectrum: Tintory finds the closest named color. Click to open it.', open: 'Open',
     map: 'All {n} colors, sorted by hue and lightness', families: 'Browse by family', tools: 'Tools',
   },
   color: {

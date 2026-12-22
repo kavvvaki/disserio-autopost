@@ -1,5 +1,5 @@
 // Tintory, every page: theme, copy buttons, header search (names and hex codes).
-import { hexToRgb, distance } from '../color.mjs';
+import { hexToRgb, distance, oklabToRgb, rgbToOklab, oklch, textOn } from '../color.mjs';
 
 const cfg = JSON.parse(document.getElementById('tt-config')?.textContent || '{}');
 const loc = cfg.loc || document.documentElement.lang;
@@ -39,3 +39,46 @@ if (form) {
   });
   addEventListener('keydown', (e) => { if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement?.tagName || '')) { e.preventDefault(); input.focus(); } });
 }
+
+// Home hero: the OKLCH spectrum as a field. Hue runs left to right, lightness top to bottom, each point at the
+// strongest chroma sRGB can show. The pointer (or a slow drift when idle) picks the closest named color.
+const hero = document.querySelector('[data-field]');
+if (hero) {
+  const cv = hero.querySelector('canvas'), g = cv.getContext('2d'), pick = hero.querySelector('[data-pick]');
+  const W = 240, H = 90, L0 = 0.96, L1 = 0.28; let rows = null, pts = [], base = null, cur = null, idle = true, t0 = performance.now();
+  const ok = (rgb) => rgb.every((v) => v >= -0.5 && v <= 255.5);
+  const at = (h, L) => { let lo = 0, hi = 0.37; const r = (h * Math.PI) / 180; for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; ok(oklabToRgb(L, m * Math.cos(r), m * Math.sin(r))) ? (lo = m) : (hi = m); } return oklabToRgb(L, lo * Math.cos(r), lo * Math.sin(r)); };
+  const img = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) { const L = L0 + (L1 - L0) * (y / (H - 1)); for (let x = 0; x < W; x++) { const c = at((x / W) * 360, L); const i = (y * W + x) * 4; img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255; } }
+  const off = document.createElement('canvas'); off.width = W; off.height = H; off.getContext('2d').putImageData(img, 0, 0);
+  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); base = null; draw(); };
+  const xy = (h, L) => [(h / 360) * cv.width, ((L - L0) / (L1 - L0)) * cv.height];
+  function draw() {
+    if (!cv.width) return;
+    if (!base) { g.imageSmoothingEnabled = true; g.drawImage(off, 0, 0, cv.width, cv.height); for (const p of pts) { const [x, y] = xy(p.h, p.L); g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.arc(x, y, 1.6 * (devicePixelRatio || 1), 0, 7); g.fill(); } base = g.getImageData(0, 0, cv.width, cv.height); }
+    else g.putImageData(base, 0, 0);
+    if (cur) { const [x, y] = xy(cur.h, cur.L), d = devicePixelRatio || 1; g.lineWidth = 2.5 * d; g.strokeStyle = cur.t; g.beginPath(); g.arc(x, y, 11 * d, 0, 7); g.stroke(); g.lineWidth = 1 * d; g.beginPath(); g.moveTo(x, y - 22 * d); g.lineTo(x, y - 15 * d); g.moveTo(x, y + 15 * d); g.lineTo(x, y + 22 * d); g.stroke(); }
+  }
+  function choose(h, L) {
+    if (!rows) return; const rgb = at(h, L); let best = null, bd = 9;
+    for (const p of pts) { const dd = distance(rgb, p.rgb); if (dd < bd) { bd = dd; best = p; } }
+    if (!best) return; cur = { h: best.h, L: best.L, t: textOn(best.rgb) };
+    if (pick.dataset.id !== best.id) { pick.dataset.id = best.id; pick.href = `/${loc}/color/${best.s}/`; pick.querySelector('b').textContent = best.n; pick.querySelector('code').textContent = `#${best.id.toUpperCase()}`; hero.style.setProperty('--pick', `#${best.id}`); }
+    draw();
+  }
+  const fromEvent = (e) => { const r = cv.getBoundingClientRect(); const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 0.999), y = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1); return [x * 360, L0 + (L1 - L0) * y]; };
+  hero.addEventListener('pointermove', (e) => { if (e.target.closest('a,h1,p')) return; idle = false; choose(...fromEvent(e)); });
+  cv.addEventListener('click', () => pick.click());
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let vis = true;
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; }).observe(hero);
+  const loop = (now) => { if (idle && vis && !still && rows) { const s = (now - t0) / 1000; choose(((s * 9) % 360 + 360) % 360, 0.62 + 0.2 * Math.sin(s * 0.7)); } requestAnimationFrame(loop); };
+  (async () => {
+    rows = await (await fetch(cfg.colors)).json();
+    pts = rows.map(([n, id, s]) => { const rgb = hexToRgb(id); const [L, C, h] = oklch(...rgb); return { n, id, s, rgb, L, C, h }; }).filter((p) => p.C > 0.04 && p.L <= L0 && p.L >= L1);
+    size(); addEventListener('resize', size); if (still) choose(33, 0.7); requestAnimationFrame(loop);
+  })();
+}
+
+// Color page: a soft light follows the pointer across the swatch.
+const sh = document.querySelector('.swatch-hero');
+if (sh && !matchMedia('(prefers-reduced-motion: reduce)').matches) sh.addEventListener('pointermove', (e) => { const r = sh.getBoundingClientRect(); sh.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`); sh.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`); });

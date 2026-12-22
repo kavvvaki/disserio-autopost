@@ -15,6 +15,7 @@ export default {
     title: 'Tintory — kode warna, palet, dan pemeriksa kontras',
     description: '{n} warna bernama dengan kode HEX, RGB, HSL, CMYK, dan OKLCH, paduan, nuansa terang dan gelap, serta alat gratis untuk palet, kontras, dan gradasi.',
     h1: 'Setiap warna, terurai', lead: 'Pilih kotak mana saja untuk melihat kodenya, teks apa yang terbaca di atasnya, warna yang cocok, dan tampilannya bagi penyandang buta warna.',
+    field: 'Geser di sepanjang spektrum: Tintory menemukan warna bernama terdekat. Klik untuk membukanya.', open: 'Buka',
     map: 'Semua {n} warna, diurutkan menurut rona dan kecerahan', families: 'Menurut kelompok', tools: 'Alat',
   },
   color: {

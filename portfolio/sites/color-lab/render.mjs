@@ -1,6 +1,6 @@
 // Tintory renderer: static pages for every color, family lists and client-side tools.
 import COLORS from './data/colors.json' with { type: 'json' };
-import { hexToRgb, rgbToHex, rgbToHsl, oklch, contrast, tints, shades, harmonies, simulate, CVD_TYPES, FAMILIES, textOn, fmt, distance } from './color.mjs';
+import { hexToRgb, rgbToHex, rgbToHsl, oklch, contrast, tints, shades, harmonies, simulate, CVD_TYPES, FAMILIES, textOn, fmt, distance, oklabToRgb } from './color.mjs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
@@ -92,17 +92,32 @@ const alt = (ctx, fn) => ctx.locales.map((l) => [l, fn(l)]);
 // ---------- home ----------
 function home(ctx) {
   const { loc, L } = ctx; const H = L.home;
-  const wall = WALL.map((c) => `<a href="${urls.color(loc, c)}" style="--c:#${c.id}" title="${esc(c.n)} #${c.id.toUpperCase()}"><span class="sr">${esc(c.n)}</span></a>`).join('');
-  const fams = FAMILIES.map((f) => { const list = FAM[f]; const pick = [0, 0.25, 0.5, 0.75, 1].map((t) => list[Math.min(list.length - 1, Math.round(t * (list.length - 1)))]); return `<li><a href="${urls.family(loc, f)}"><span class="fan">${pick.map((c) => `<i style="--c:#${c.id}"></i>`).join('')}</span><b>${esc(L.fam[f])}</b><small>${list.length}</small></a></li>`; }).join('');
+  // The chart: one column per 15° hue band (lightest on top), neutrals last.
+  const bands = Array.from({ length: 24 }, () => []); const greys = [];
+  for (const c of ALL) (neutral(c) || c.C < 0.035 ? greys : bands[Math.floor(c.h / 15) % 24]).push(c);
+  const col = (list) => `<div class="col">${list.sort((a, b) => b.L - a.L).map((c) => `<a href="${urls.color(loc, c)}" style="--c:#${c.id}" title="${esc(c.n)} #${c.id.toUpperCase()}"><span class="sr">${esc(c.n)}</span></a>`).join('')}</div>`;
+  const wall = bands.filter((b) => b.length).map(col).join('') + col(greys);
+  const fams = FAMILIES.map((f) => { const list = FAM[f]; const pick = [0, 0.25, 0.5, 0.75, 1].map((t) => list[Math.min(list.length - 1, Math.round(t * (list.length - 1)))]); return `<li><a href="${urls.family(loc, f)}" style="--c:#${pick[2].id}"><span class="fan">${pick.map((c) => `<i style="--c:#${c.id}"></i>`).join('')}</span><b>${esc(L.fam[f])}</b><small>${list.length}</small></a></li>`; }).join('');
   const tools = Object.keys(TOOLS).map((t) => `<li><a href="${urls.tool(loc, t)}"><b>${esc(L.tools[t][0])}</b><span>${esc(L.tools[t][1])}</span></a></li>`).join('');
-  const body = `<section class="hero"><div class="wrap"><h1>${esc(H.h1)}</h1><p class="lead">${esc(H.lead)}</p></div></section>
-<section class="wall-wrap" id="wall" aria-label="${esc(fill(H.map, { n: ALL.length }))}"><div class="wall">${wall}</div><p class="wrap wall-cap">${esc(fill(H.map, { n: ALL.length }))}</p></section>
+  const start = BY_SLUG.get('coral-ff7f50') || ALL[0];
+  const body = `<section class="hero field-hero" data-field style="--pick:#${start.id}">
+<canvas class="field" aria-hidden="true"></canvas>
+<div class="wrap hero-in"><h1>${esc(H.h1)}</h1><p class="lead">${esc(H.lead)}</p>
+<a class="pick" href="${urls.color(loc, start)}" data-pick><i></i><span><b>${esc(start.n)}</b><code>#${start.id.toUpperCase()}</code></span><em>${esc(H.open)}</em></a>
+<p class="field-hint">${esc(H.field)}</p></div></section>
+<section class="wall-wrap" id="wall" aria-label="${esc(fill(H.map, { n: ALL.length }))}"><div class="chart">${wall}</div><p class="wrap wall-cap">${esc(fill(H.map, { n: ALL.length }))}</p></section>
 <section class="wrap block"><h2>${esc(H.families)}</h2><ul class="fams">${fams}</ul></section>
 <section class="wrap block" id="tools"><h2>${esc(H.tools)}</h2><ul class="tool-list">${tools}</ul></section>`;
   return shell(ctx, { title: H.title, description: fill(H.description, { n: ALL.length }), path: urls.home(loc), alts: alt(ctx, urls.home), body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tintory', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
 }
 
 // ---------- color ----------
+// The same hue and chroma at 13 lightness steps (chroma eased back where sRGB runs out), each mapped to its nearest named color.
+const okRgb = (L, C, h) => { const r = (h * Math.PI) / 180; for (let k = C; k >= 0; k -= 0.005) { const x = oklabToRgb(L, k * Math.cos(r), k * Math.sin(r)); if (x.every((v) => v >= -0.5 && v <= 255.5)) return x; } return oklabToRgb(L, 0, 0); };
+function ramp(c) {
+  const steps = Array.from({ length: 13 }, (_, i) => 0.96 - i * 0.06); const at = steps.reduce((b, L, i) => (Math.abs(L - c.L) < Math.abs(steps[b] - c.L) ? i : b), 0);
+  return steps.map((L, i) => (i === at ? [c, true] : [nearest(okRgb(L, c.C, c.h), 1, c)[0], false]));
+}
 function colorPage(ctx, c) {
   const { loc, L } = ctx; const P = L.color; const rgb = c.rgb; const hex = fmt.hex(rgb); const t = textOn(rgb);
   const [, s, l] = rgbToHsl(...rgb);
@@ -126,7 +141,8 @@ function colorPage(ctx, c) {
   const items = [[L.site.home, urls.home(loc)], [famName, urls.family(loc, c.f)], [c.n, urls.color(loc, c)]];
   const body = `<section class="swatch-hero" style="--c:${hex};--t:${t}"><div class="wrap">${crumbs(items)}
 <h1>${esc(c.n)}</h1><p class="big-hex"><button type="button" data-copy="${hex}">${hex}</button></p>
-<p class="traits"><span>${esc(P.tone)}: ${esc(tone)}</span><span>${esc(P.sat)}: ${esc(sat)}</span><span>${esc(P.family)}: <a href="${urls.family(loc, c.f)}">${esc(famName)}</a></span></p></div></section>
+<p class="traits"><span>${esc(P.tone)}: ${esc(tone)}</span><span>${esc(P.sat)}: ${esc(sat)}</span><span>${esc(P.family)}: <a href="${urls.family(loc, c.f)}">${esc(famName)}</a></span></p></div>
+<ol class="lramp" aria-label="${esc(P.tone)}">${ramp(c).map(([x, here]) => `<li${here ? ' aria-current="true"' : ''}><a href="${urls.color(loc, x)}" style="--c:#${x.id}" title="${esc(x.n)} #${x.id.toUpperCase()}"><span class="sr">${esc(x.n)}</span></a></li>`).join('')}</ol></section>
 <div class="wrap color-body">
 <section class="panel codes"><h2>${esc(P.codes)}</h2><dl>${codes}</dl></section>
 <section class="panel"><h2>${esc(P.text)}</h2><div class="tx-pair">${textCard(P.textWhite, '#ffffff', cw)}${textCard(P.textBlack, '#000000', cb)}</div></section>

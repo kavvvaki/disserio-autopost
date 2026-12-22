@@ -15,6 +15,7 @@ export default {
     title: 'Tintory — kleurcodes, paletten en contrastchecker',
     description: '{n} benoemde kleuren met HEX-, RGB-, HSL-, CMYK- en OKLCH-codes, combinaties, lichtere en donkere tinten, plus gratis tools voor paletten, contrast en verlopen.',
     h1: 'Elke kleur, ontcijferd', lead: 'Kies een vakje voor de codes, welke tekst erop leesbaar is, welke kleuren erbij passen en hoe hij eruitziet bij kleurenblindheid.',
+    field: 'Beweeg over het spectrum: Tintory vindt de dichtstbijzijnde kleur met een naam. Klik om hem te openen.', open: 'Openen',
     map: 'Alle {n} kleuren, op tint en lichtheid', families: 'Per familie', tools: 'Tools',
   },
   color: {

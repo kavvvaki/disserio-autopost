@@ -15,6 +15,7 @@ export default {
     title: 'Tintory — kody kolorów, palety i sprawdzanie kontrastu',
     description: 'Nazwane kolory ({n}) z kodami HEX, RGB, HSL, CMYK i OKLCH, zestawieniami, rozjaśnieniami i przyciemnieniami oraz darmowe narzędzia do palet, kontrastu i gradientów.',
     h1: 'Każdy kolor rozłożony na czynniki', lead: 'Kliknij dowolny kafelek: kody koloru, jaki tekst jest na nim czytelny, z czym się zestawia i jak wygląda przy daltonizmie.',
+    field: 'Przesuń po widmie — Tintory znajdzie najbliższy nazwany kolor. Kliknij, aby go otworzyć.', open: 'Otwórz',
     map: 'Cała kolekcja według odcienia i jasności, liczba kolorów: {n}', families: 'Według rodziny', tools: 'Narzędzia',
   },
   color: {

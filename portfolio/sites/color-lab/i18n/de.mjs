@@ -15,6 +15,7 @@ export default {
     title: 'Tintory – Farbcodes, Paletten und Kontrastprüfer',
     description: '{n} benannte Farben mit HEX-, RGB-, HSL-, CMYK- und OKLCH-Codes, Kombinationen, Aufhellungen und Abdunklungen sowie kostenlose Werkzeuge für Paletten, Kontrast und Verläufe.',
     h1: 'Jede Farbe, entschlüsselt', lead: 'Wähle ein beliebiges Feld: Codes, welcher Text darauf lesbar ist, welche Farben passen und wie sie bei Farbenblindheit aussieht.',
+    field: 'Fahre über das Spektrum: Tintory findet die nächste benannte Farbe. Klicke, um sie zu öffnen.', open: 'Öffnen',
     map: 'Alle {n} Farben, nach Farbton und Helligkeit sortiert', families: 'Nach Farbfamilie', tools: 'Werkzeuge',
   },
   color: {

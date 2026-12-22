@@ -15,6 +15,7 @@ export default {
     title: 'Tintory — mã màu, bảng màu và kiểm tra tương phản',
     description: '{n} màu có tên với mã HEX, RGB, HSL, CMYK và OKLCH, cách phối, sắc sáng và sắc tối, cùng công cụ miễn phí cho bảng màu, tương phản và chuyển sắc.',
     h1: 'Giải mã mọi màu sắc', lead: 'Chọn một ô bất kỳ để xem mã, chữ nào đọc rõ trên nền đó, màu nào phối hợp và màu trông thế nào với người mù màu.',
+    field: 'Rê qua dải phổ: Tintory tìm màu có tên gần nhất. Nhấn để mở màu đó.', open: 'Mở',
     map: 'Toàn bộ {n} màu, xếp theo sắc độ và độ sáng', families: 'Theo nhóm màu', tools: 'Công cụ',
   },
   color: {

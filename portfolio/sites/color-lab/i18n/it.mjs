@@ -15,6 +15,7 @@ export default {
     title: 'Tintory — codici colore, palette e verifica del contrasto',
     description: '{n} colori con nome e codici HEX, RGB, HSL, CMYK e OKLCH, abbinamenti, tinte e ombre, più strumenti gratuiti per palette, contrasto e sfumature.',
     h1: 'Ogni colore, svelato', lead: 'Scegli una casella per vedere i codici, quale testo si legge sopra, quali colori si abbinano e come appare a chi è daltonico.',
+    field: 'Scorri lo spettro: Tintory trova il colore con nome più vicino. Fai clic per aprirlo.', open: 'Apri',
     map: 'Tutti i {n} colori, ordinati per tinta e luminosità', families: 'Per famiglia', tools: 'Strumenti',
   },
   color: {

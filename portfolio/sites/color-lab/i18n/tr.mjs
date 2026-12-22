@@ -15,6 +15,7 @@ export default {
     title: 'Tintory — renk kodları, paletler ve kontrast denetleyici',
     description: 'HEX, RGB, HSL, CMYK ve OKLCH kodları, uyumları, açık ve koyu tonlarıyla {n} adlı renk; ayrıca ücretsiz palet, kontrast ve gradyan araçları.',
     h1: 'Her renk, çözümlenmiş', lead: 'Herhangi bir kareyi seçin: kodları, üzerinde hangi metnin okunduğu, hangi renklerle uyduğu ve renk körlüğünde nasıl göründüğü.',
+    field: 'Spektrumda gezinin: Tintory en yakın adlandırılmış rengi bulur. Açmak için tıklayın.', open: 'Aç',
     map: '{n} rengin tamamı, ton ve açıklığa göre', families: 'Ailelere göre', tools: 'Araçlar',
   },
   color: {
