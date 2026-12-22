@@ -1,0 +1,13 @@
+// Corporate BS: assets-only Worker. No script runs per request, so requests are free and unlimited.
+{
+  "name": "site-corporatebs",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "../../dist-static/corporatebs.disserio.com",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // The route keeps the zone-wide *.disserio.com/* route (26 services) from catching this host.
+  "routes": [{ "pattern": "corporatebs.disserio.com", "custom_domain": true }, { "pattern": "corporatebs.disserio.com/*", "zone_name": "disserio.com" }],
+  "workers_dev": false
+}
