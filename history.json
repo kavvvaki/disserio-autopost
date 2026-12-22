@@ -2108,6 +2108,34 @@
    "palette": "lime",
    "service": "dissertatsiya",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-22T17:36+00:00",
+   "task": "ig_reel",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "JI төмендетіледі",
+   "palette": "amber",
+   "service": "snizhenie-ii",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-22T17:36+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Сдайте СРС и рефераты вовремя",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "referat-esse",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2310,7 +2338,9 @@
   "курсовая в панике помощь за 24ч",
   "освети исследование данными",
   "сдайте точный бизнесплан вовремя",
-  "ваша диссертация под надежным контролем"
+  "ваша диссертация под надежным контролем",
+  "ji төмендетіледі",
+  "сдайте срс и рефераты вовремя"
  ],
  "cf_budget": {
   "day": "2026-12-22",
@@ -3462,6 +3492,28 @@
    "palette": "lime",
    "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные черновики диссертации в сфокусированный и че",
    "headline": "Ваша диссертация под надежным контролем"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-22",
+   "lang": "kk",
+   "service": "snizhenie-ii",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "amber",
+   "idea": "motion",
+   "headline": "JI төмендетіледі"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-22",
+   "lang": "ru",
+   "service": "referat-esse",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные материалы и черновики в готовый доклад или р",
+   "headline": "Сдайте СРС и рефераты вовремя"
   }
  ],
  "music": [
@@ -3475,6 +3527,7 @@
   "82f65b1b-8ef0-481a-b176-0d0dea4f0b81",
   "f9873958-d5cc-414e-83e9-b96578b026fe",
   "13d24edc-17b4-4400-8890-c34aba8ed9cc",
-  "981ea7db-ec13-4691-b0f1-fb74d8afaeaf"
+  "981ea7db-ec13-4691-b0f1-fb74d8afaeaf",
+  "784e04b6-c23e-4d23-bebc-b801c07aa3d0"
  ]
 }
