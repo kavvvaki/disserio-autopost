@@ -143,6 +143,11 @@ a{color:var(--lime)}
 :lang(ko) .hall.v2 h1{max-width:12em;line-height:1.15;word-break:keep-all}
 :lang(zh) .kicker,:lang(ja) .kicker,:lang(ko) .kicker{letter-spacing:0}
 /* RTL: Arabic, Hebrew, Persian — joined scripts must not be letter-spaced; numbers and codes stay LTR */
-:is(:lang(ar),:lang(fa),:lang(he)) *{letter-spacing:0!important}
+:is(:lang(ar),:lang(fa),:lang(he),:lang(hi),:lang(bn),:lang(th)) *{letter-spacing:0!important}
 [dir=rtl] :is(.flip,.board-wait,[data-wait],[data-serving],.ref,.qboard-num){direction:ltr;unicode-bidi:isolate}
 :root:is(:lang(ar),:lang(fa),:lang(he)){--mono:'Noto Sans Arabic','Noto Sans Hebrew','Segoe UI',Tahoma,system-ui,sans-serif}
+
+:root:is(:lang(hi)){--sans:'Noto Sans Devanagari','Manrope',system-ui,sans-serif;--sign:'Noto Sans Devanagari','Sora',system-ui,sans-serif;--poster:var(--sign);--mono:'Noto Sans Devanagari',system-ui,sans-serif}
+:root:is(:lang(bn)){--sans:'Noto Sans Bengali','Manrope',system-ui,sans-serif;--sign:'Noto Sans Bengali','Sora',system-ui,sans-serif;--poster:var(--sign);--mono:'Noto Sans Bengali',system-ui,sans-serif}
+:root:is(:lang(th)){--sans:'Noto Sans Thai','Manrope',system-ui,sans-serif;--sign:'Noto Sans Thai','Sora',system-ui,sans-serif;--poster:var(--sign);--mono:'Noto Sans Thai',system-ui,sans-serif}
+:root:is(:lang(hi),:lang(bn),:lang(th),:lang(ar),:lang(fa),:lang(he)) :is(.flip,.board-wait,[data-wait],[data-serving]){font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
