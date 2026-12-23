@@ -2,7 +2,7 @@ export default {
   id: 'space-atlas',
   host: 'stellary.disserio.com',
   brand: { name: 'Stellary' },
-  locales: ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id', 'zh', 'ja', 'ko', 'hi', 'th', 'cs', 'sv', 'ar', 'he', 'fa', 'ro', 'hu', 'el', 'fi', 'da', 'nb', 'sk', 'hr', 'bg'],
+  locales: ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id', 'zh', 'ja', 'ko', 'hi', 'th', 'cs', 'sv', 'ar', 'he', 'fa', 'ro', 'hu', 'el', 'fi', 'da', 'nb', 'sk', 'hr', 'bg', 'sr', 'ms', 'lt', 'lv', 'et', 'bn', 'sw'],
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets', // exported by tools/static/export.mjs, served by an assets-only Worker (free, unlimited)
