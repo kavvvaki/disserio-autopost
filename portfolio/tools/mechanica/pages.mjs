@@ -1,4 +1,4 @@
-// Every page of the sitemap in a browser. Usage: node all.mjs <chrome|firefox|webkit> <width> [locales]
+// Every page of the sitemap in a browser. Usage: node tools/mechanica/pages.mjs <chrome|firefox|webkit> <width> [locales]
 import pw from 'playwright'; import { readFileSync } from 'node:fs'; import http from 'node:http'; import { join, extname } from 'node:path';
 const [, , name, W, locs] = process.argv, D = 'dist-static/mechanica.disserio.com', TY = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png' };
 const srv = http.createServer((q, r) => { let u = q.url.split('?')[0]; if (u.endsWith('/')) u += 'index.html'; try { const b = readFileSync(join(D, u)); r.writeHead(200, { 'content-type': TY[extname(u)] || 'text/plain' }); r.end(b); } catch { r.writeHead(404); r.end(); } }); await new Promise((f) => srv.listen(0, f)); const H = `http://localhost:${srv.address().port}`;
