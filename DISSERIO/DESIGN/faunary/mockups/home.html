@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090A;--text:#F4F1EA;--muted:#B9B3A6;--gold:#E9B15A;--glass:rgba(16,18,17,.52);--line:rgba(255,255,255,.16);--ok:#5BCB7A;--vu:#E9B15A}
+*{box-sizing:border-box;margin:0}html,body{background:var(--bg);color:var(--text);font:16px/1.5 'Manrope',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;height:100svh;min-height:720px;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;background:url(img/hero-bg-2400.webp) center/cover;filter:saturate(1.15) brightness(.85);z-index:-3}
+.hero .lion{position:absolute;right:14%;bottom:20%;height:88%;z-index:-2;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,10,.92) 0%,rgba(7,9,10,.55) 38%,rgba(7,9,10,0) 62%),linear-gradient(0deg,rgba(7,9,10,.95) 0%,rgba(7,9,10,0) 38%)}
+header{display:flex;align-items:center;gap:10px;padding:22px 40px}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px 'Manrope';margin-right:28px}.logo svg{width:34px;height:34px;fill:var(--gold)}
+nav{display:flex;gap:4px}nav a{padding:9px 16px;border-radius:99px;font-weight:600;font-size:15px;color:#E6E1D6}nav a.on{background:rgba(255,255,255,.1);border:1px solid var(--line)}
+.right{margin-left:auto;display:flex;gap:10px}.pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(0,0,0,.3);backdrop-filter:blur(10px);border-radius:99px;padding:10px 16px;font-size:14px;color:#D9D3C6}
+.search{width:270px}.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.copy{position:absolute;left:64px;top:120px;max-width:700px}
+.kick{font-size:13px;letter-spacing:.24em;color:#D8D1C2;font-weight:600}
+h1{font:800 92px/0.98 'Manrope';letter-spacing:-.035em;margin:18px 0 22px}h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:20px;color:#E4DED2;max-width:500px}
+.cta{display:flex;align-items:center;gap:22px;margin-top:34px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#1A1308;font-weight:800;font-size:18px;padding:17px 30px;border-radius:99px}
+.btn2{display:inline-flex;align-items:center;gap:12px;font-weight:700}.btn2 i{display:grid;place-items:center;width:52px;height:52px;border:1px solid rgba(255,255,255,.5);border-radius:50%;font-style:normal}
+.card{position:absolute;right:40px;top:200px;width:300px;background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:26px}
+.card h3{font:800 34px/1.1 'Manrope'}.card .lat{font-style:italic;color:var(--muted);font-size:18px;margin:4px 0 14px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(233,177,90,.14);border:1px solid rgba(233,177,90,.4);color:var(--vu);padding:5px 12px;border-radius:99px;font-weight:700;font-size:14px}.badge b{width:9px;height:9px;border-radius:50%;background:var(--vu)}
+.card p{color:#DCD6CA;font-size:15px;margin:14px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.facts div{display:flex;gap:12px;align-items:center;font-weight:600;margin:9px 0}.facts svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.card .more{display:inline-block;margin-top:12px;font-weight:700;border-bottom:1px solid var(--gold)}
+.pager{position:absolute;right:44px;top:156px;display:flex;align-items:center;gap:10px;font-weight:700;color:#D9D3C6}.pager span{width:7px;height:7px;border-radius:50%;background:#7c776d}.pager span.on{background:var(--text);width:22px;border-radius:9px}
+.cats{position:absolute;left:40px;right:40px;bottom:66px;display:grid;grid-template-columns:repeat(5,1fr) 1.3fr;gap:14px}
+.cat{position:relative;height:200px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background-size:cover;background-position:center}
+.cat:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0) 60%)}
+.cat .t{position:absolute;left:16px;right:12px;bottom:16px;z-index:1}.cat small{display:block;color:#DDD6C8;font-size:13px}.cat b{font:800 19px 'Manrope'}
+.cat .go{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.35);z-index:1;width:36px;height:36px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center}
+.cat.globe{background:#06141f}.cat.globe:after{display:none}
+.planet{position:absolute;right:-30px;top:20px;width:190px;height:190px;border-radius:50%;background:url(img/earth_day-2k.webp) 30% 50%/auto 100%;box-shadow:inset -30px -10px 50px rgba(0,0,0,.85),0 0 0 1px rgba(140,190,255,.25)}
+.foot{position:absolute;left:40px;right:40px;bottom:20px;display:flex;justify-content:space-between;color:#A9A396;font-size:13px}
+.foot b{color:#D9D3C6;font-weight:600}
+/* mobile */
+@media (max-width:600px){
+ header{padding:14px 16px}.logo{font-size:22px;margin:0}nav,.search span,.lang{display:none}.search{width:auto}
+ .hero{height:auto;min-height:0;padding-bottom:20px}
+ .hero .bg{height:560px}.hero .lion{height:430px;right:-40px;bottom:auto;top:90px}
+ .hero:after{background:linear-gradient(0deg,var(--bg) 0%,rgba(7,9,10,.9) 32%,rgba(7,9,10,0) 62%);height:580px}
+ .copy{position:relative;left:auto;top:auto;padding:300px 18px 0}
+ h1{font-size:50px}h1 br{display:none}.lead{font-size:16px}.btn{font-size:16px;padding:15px 20px}.cat .t{right:50px}.btn2 i{width:44px;height:44px}
+ .pager{display:none}
+ .card{position:relative;right:auto;top:auto;width:auto;margin:26px 16px 0}
+ .cats{position:relative;left:auto;right:auto;bottom:auto;display:flex;overflow:auto;padding:22px 16px 0;gap:12px}
+ .cat{flex:0 0 150px;height:190px}.cat.globe{flex-basis:220px}
+ .foot{position:relative;left:auto;right:auto;bottom:auto;padding:18px 16px;flex-direction:column;gap:4px}
+}
+</style></head><body>
+<section class="hero">
+<div class="bg"></div><img class="lion" src="img/hero-lion-1300.webp" alt="Лев">
+<header>
+<a class="logo"><svg viewBox="0 0 32 32"><ellipse cx="8" cy="13" rx="3.2" ry="4.2"/><ellipse cx="14" cy="7.5" rx="3.2" ry="4.2"/><ellipse cx="21" cy="7.5" rx="3.2" ry="4.2"/><ellipse cx="26.5" cy="13" rx="3.2" ry="4.2"/><path d="M17 15c-5 0-9 6-9 10 0 3 3 4 5 3s3-1 4-1 2 0 4 1 5 0 5-3c0-4-4-10-9-10z"/></svg>Faunary</a>
+<nav><a class="on">Исследовать</a><a>Животные</a><a>Среды обитания</a><a>Карта</a><a>Сравнить</a><a>Угадай зверя</a></nav>
+<div class="right"><div class="pill search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Найти животное…</span></div><div class="pill lang">RU</div><div class="pill" title="Моя коллекция"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 21h11V7"/></svg></div></div>
+</header>
+<div class="copy"><div class="kick">АТЛАС ЖИВОТНЫХ</div><h1>Откройте мир <br><em>животных</em></h1>
+<p class="lead">59 095 видов и пород: как выглядят, где живут, сколько весят и насколько редки в природе.</p>
+<div class="cta"><a class="btn">Начать исследование <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn2"><i>?</i>Угадай зверя<br></a></div></div>
+<div class="pager">1 / 8 <span class="on"></span><span></span><span></span><span></span></div>
+<aside class="card"><h3>Лев</h3><div class="lat">Panthera leo</div><span class="badge"><b></b>Уязвимый вид</span>
+<p>Единственная кошка, живущая семьями-прайдами. Охотятся в основном львицы, вместе.</p>
+<div class="facts"><div><svg viewBox="0 0 24 24"><path d="M6 8h12l2 12H4zM9 8a3 3 0 016 0"/></svg>150–250 кг</div><div><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg>1,7–2,5 м в длину</div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10–14 лет в природе</div></div>
+<a class="more">Подробнее о льве</a></aside>
+<div class="cats">
+<a class="cat" style="background-image:url(img/elephant.jpg)"><div class="t"><small>189 видов</small><b>Млекопитающие</b></div><span class="go">›</span></a>
+<a class="cat" style="background-image:url(img/kingfisher.jpg)"><div class="t"><small>975 видов</small><b>Птицы</b></div><span class="go">›</span></a>
+<a class="cat" style="background-image:url(img/iguana.jpg)"><div class="t"><small>666 видов</small><b>Рептилии</b></div><span class="go">›</span></a>
+<a class="cat" style="background-image:url(img/clownfish.jpg)"><div class="t"><small>617 видов</small><b>Рыбы</b></div><span class="go">›</span></a>
+<a class="cat" style="background-image:url(img/frog.png)"><div class="t"><small>488 видов</small><b>Земноводные</b></div><span class="go">›</span></a>
+<a class="cat globe"><div class="planet"></div><div class="t"><b>Исследовать<br>по регионам</b></div></a>
+</div>
+<div class="foot"><span><b>Данные:</b> Wikidata, GBIF, Красный список МСОП, фото Wikimedia Commons</span><span>Фото: Giles Laurent, CC BY-SA 4.0</span></div>
+</section>
+</body></html>
