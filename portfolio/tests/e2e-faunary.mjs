@@ -10,7 +10,7 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   page.on('pageerror', (e) => errors.push(e.message));
   for (const loc of ['en', 'ru', 'kk', 'vi', 'de']) {
     const r = await page.goto(`${BASE}/${loc}/`, { waitUntil: 'networkidle' });
-    ok(r.status() === 200 && (await page.locator('.ring .card').count()) >= 5, `${name}/${loc}: home deck`);
+    ok(r.status() === 200 && (await page.locator('.hx-slide').count()) >= 2 && (await page.locator('.hx-tile').count()) >= 5, `${name}/${loc}: home hero slides and tiles`);
     ok((await page.locator('.tiles .tile').count()) >= 10, `${name}/${loc}: group tiles`);
   }
   await page.goto(`${BASE}/en/mammals/`, { waitUntil: 'networkidle' });
@@ -18,7 +18,7 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   const href = await page.locator('.deck.grid .card:not([href*="-140/"])').first().getAttribute('href');
   await page.goto(BASE + href, { waitUntil: 'networkidle' });
   ok((await page.locator('h1').textContent()).length > 1 && (await page.locator('.facts div').count()) >= 3, `${name}: entity page`);
-  await page.locator('[data-flip]').click(); ok(await page.locator('.entity-card .card.flipped').count() === 1, `${name}: card flips`);
+  ok((await page.locator('.ex-card dl div').count()) >= 1, `${name}: entity glass fact card`);
   // search
   await page.locator('.top [data-search]').click(); await page.locator('#search input').fill('wol');
   await page.waitForSelector('#search .search-res a', { timeout: 5000 }).catch(() => {});
