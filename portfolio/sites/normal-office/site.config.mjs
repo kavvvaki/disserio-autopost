@@ -2,7 +2,7 @@ export default {
   id: 'normal-office',
   host: 'normallife.disserio.com',
   brand: { name: 'Normal Life Office' },
-  locales: ['en', 'ru', 'de', 'es', 'fr', 'it', 'pt', 'nl', 'pl', 'tr', 'uk', 'id', 'vi', 'kk', 'zh', 'ja', 'ko', 'ar', 'hi', 'th', 'cs', 'sv', 'he', 'fa', 'ro', 'hu'],
+  locales: ['en', 'ru', 'de', 'es', 'fr', 'it', 'pt', 'nl', 'pl', 'tr', 'uk', 'id', 'vi', 'kk', 'zh', 'ja', 'ko', 'ar', 'hi', 'th', 'cs', 'sv', 'he', 'fa', 'ro', 'hu', 'el'],
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets', // exported by tools/static/export.mjs, served by an assets-only Worker
