@@ -1,14 +1,15 @@
 // Normal Life Office in the browser: the ticket kiosk, forms, stamped decisions, appeals, certificates, the queue
 // and hold music. Nothing typed here leaves the browser except through a link the visitor chooses to share.
-import { APPS, DEPTS, CERTS, REASONS, CLAUSES, NEXT, APPEAL_LEVELS, STEPS } from '../data.mjs';
-import { TEST, LEVELS, MAZE } from '../extra.mjs';
-import XS from '../i18n/x.mjs';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cfg = JSON.parse($('#nlo-config').textContent); const { loc, L } = cfg; const D = L.doc;
+// this page's language pack (render.mjs pack()): the client never downloads other languages
+const P = cfg.D; const { APPS, DEPTS, CERTS, TEST, LEVELS, MAZE } = P;
+const REASONS = { [loc]: P.reasons }, CLAUSES = { [loc]: P.clauses }, NEXT = { [loc]: P.next }, APPEAL_LEVELS = { [loc]: P.appeal }, STEPS = { [loc]: P.steps };
+const XS = { [loc]: P.x, en: P.x }; const XL0 = P.x;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tr = (o) => (o && (o[loc] ?? o.en)) || '';
+const tr = (o) => (o && (o[loc] ?? o.en ?? Object.values(o)[0])) || '';
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(`nlo.${k}`)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(`nlo.${k}`, JSON.stringify(v)); } catch {} } };
@@ -43,7 +44,7 @@ let serving = store.get('serving', 3);
 const showServing = () => servingEls.forEach((el) => { el.textContent = `A-${pad(serving, 4)}`; el.classList.remove('flipping'); void el.offsetWidth; el.classList.add('flipping'); });
 if (servingEls.length) { showServing(); setInterval(() => { const r = Math.random(); serving = Math.max(1, serving + (r < 0.6 ? 1 : r < 0.85 ? 0 : -1)); store.set('serving', serving); showServing(); }, 6500); }
 const waitEl = $('[data-wait]');
-if (waitEl) { let s = 14 * 365 * 86400 + 3 * 86400 + 27 * 3600; const draw = () => { const y = Math.floor(s / 31536000), d = Math.floor((s % 31536000) / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; waitEl.textContent = `${y}${loc === 'ru' ? 'г' : 'y'} ${pad(d, 3)}${loc === 'ru' ? 'д' : 'd'} ${pad(h, 2)}:${pad(m, 2)}:${pad(x, 2)}`; }; draw(); setInterval(() => { s += 1 + Math.floor(Math.random() * 3); draw(); }, 1000); }
+if (waitEl) { let s = 14 * 365 * 86400 + 3 * 86400 + 27 * 3600; const draw = () => { const y = Math.floor(s / 31536000), d = Math.floor((s % 31536000) / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; waitEl.textContent = `${y}${XL0.u.y} ${pad(d, 3)}${XL0.u.d} ${pad(h, 2)}:${pad(m, 2)}:${pad(x, 2)}`; }; draw(); setInterval(() => { s += 1 + Math.floor(Math.random() * 3); draw(); }, 1000); }
 $('[data-take]')?.addEventListener('click', () => {
   const t = $('[data-ticket]'); const no = `B-${pad(40000 + Math.floor(Math.random() * 59999), 5)}`; store.set('ticket', no);
   $('[data-ticket-no]').textContent = no; t.hidden = false; t.classList.remove('printing'); void t.offsetWidth; t.classList.add('printing'); printer();
@@ -163,7 +164,7 @@ const q = $('[data-queue]');
 if (q) {
   const tk = store.get('ticket', `B-${pad(48291, 5)}`); $('[data-q-ticket]').textContent = tk;
   let ahead = store.get('ahead', 48288); const aheadEl = $('[data-q-ahead]'), estEl = $('[data-q-est]'), log = $('[data-q-log]');
-  const draw = () => { aheadEl.textContent = ahead.toLocaleString(loc); const yrs = (ahead * 4.7) / 60 / 24 / 365; estEl.textContent = loc === 'ru' ? `≈ ${yrs.toFixed(1)} г.` : `≈ ${yrs.toFixed(1)} years`; };
+  const draw = () => { aheadEl.textContent = ahead.toLocaleString(loc); const yrs = (ahead * 4.7) / 60 / 24 / 365; estEl.textContent = fill(XL0.u.years, { n: yrs.toLocaleString(loc, { maximumFractionDigits: 1 }) }); };
   draw();
   $('[data-q-check]').addEventListener('click', () => {
     const r = Math.random(); const ev = L.queue; let i;
@@ -173,7 +174,7 @@ if (q) {
 }
 
 // office hours: the sign is honest
-const hs = $('[data-hours-state]'); if (hs) hs.textContent = loc === 'ru' ? 'Закрыто' : 'Closed';
+
 
 // ---------- complaint book: every complaint is stamped NOTED and flies into the archive ----------
 const cf = document.querySelector('[data-complaint]');

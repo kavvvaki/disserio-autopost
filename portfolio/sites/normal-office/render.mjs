@@ -1,19 +1,31 @@
 // Normal Life Office: a satirical ministry. Static pages; the forms, queue and documents run in app/app.js.
 import { adxBlock } from '../../tools/adx.mjs';
-import { DEPTS, APPS, CERTS } from './data.mjs';
-import { CASES } from './extra.mjs';
+import './lang.mjs';
+import { DEPTS, APPS, CERTS, REASONS, CLAUSES, NEXT, APPEAL_LEVELS, STEPS } from './data.mjs';
+import { CASES, TEST, LEVELS, MAZE } from './extra.mjs';
 import XS from './i18n/x.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
-const NATIVE = { en: 'English', ru: 'Русский' };
+const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia', zh: '中文', ja: '日本語', ko: '한국어', hi: 'हिन्दी', th: 'ไทย', cs: 'Čeština', sv: 'Svenska', ar: 'العربية', he: 'עברית', fa: 'فارسی', ro: 'Română', hu: 'Magyar', el: 'Ελληνικά', fi: 'Suomi', da: 'Dansk', nb: 'Norsk bokmål', sk: 'Slovenčina', hr: 'Hrvatski', bg: 'Български', sr: 'Српски', ms: 'Bahasa Melayu', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', bn: 'বাংলা', sw: 'Kiswahili' };
+const RTL = new Set(['ar', 'he', 'fa']); const CYR = new Set(['ru', 'uk', 'kk', 'bg', 'sr']);
 const PAGES = ['about', 'privacy', 'terms', 'contact'];
 const DEPT = new Map(DEPTS.map((d) => [d.slug, d]));
 const APP = new Map(APPS.map((a) => [a.slug, a]));
 const CERT = new Map(CERTS.map((c) => [c.slug, c]));
 const tr = (o, loc) => (o && (o[loc] ?? o.en)) || '';
+// The client gets only its own language: every {en, ru, …} leaf becomes {[loc]: text}.
+const isLeaf = (o) => o && typeof o === 'object' && !Array.isArray(o) && 'en' in o && Object.keys(o).every((k) => /^[a-z]{2,3}$/.test(k));
+const only = (o, loc) => (Array.isArray(o) ? o.map((x) => only(x, loc)) : isLeaf(o) ? { [loc]: o[loc] ?? o.en } : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, only(v, loc)])) : o);
+const PACKS = {};
+const pack = (loc) => (PACKS[loc] ||= {
+  APPS: APPS.map((a) => ({ slug: a.slug, form: a.form, dept: a.dept, t: { [loc]: tr(a.t, loc) } })), DEPTS: DEPTS.map((d) => ({ slug: d.slug, no: d.no, room: d.room, t: { [loc]: tr(d.t, loc) } })),
+  CERTS: CERTS.map((c) => ({ slug: c.slug, t: { [loc]: tr(c.t, loc) }, b: { [loc]: tr(c.b, loc) } })),
+  reasons: REASONS[loc] || REASONS.en, clauses: CLAUSES[loc] || CLAUSES.en, next: NEXT[loc] || NEXT.en, appeal: APPEAL_LEVELS[loc] || APPEAL_LEVELS.en, steps: STEPS[loc] || STEPS.en,
+  TEST: only(TEST, loc), LEVELS: only(LEVELS, loc), MAZE: only(MAZE, loc), x: XS[loc] || XS.en,
+});
 
 export const urls = {
   home: (l) => `/${l}/`, apply: (l) => `/${l}/apply/`, app: (l, a) => `/${l}/apply/${a.slug || a}/`, depts: (l) => `/${l}/departments/`, dept: (l, d) => `/${l}/department/${d.slug || d}/`,
@@ -38,10 +50,10 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
   const X = XS[loc] || XS.en; const nav = [['apply', urls.apply(loc), S.nav.apply], ['depts', urls.depts(loc), S.nav.depts], ['test', urls.test(loc), X.nav.test], ['appeal', urls.appeal(loc), X.nav.appeal], ['archive', urls.archive(loc), X.nav.archive]];
-  const cfg = { loc, page, L: { doc: L.doc, form: { copied: L.form.copied, processing: L.form.processing, needName: L.form.needName, fLeft: L.form.fLeft, download: L.form.download, share: L.form.share, appeal: L.form.appeal, again: L.form.again }, queue: L.queue.events, music: [S.music, S.musicOff], cert: { granted: L.cert.granted, certifies: L.cert.certifies }, fx: L.fx } };
+  const cfg = { loc, page, L: { doc: L.doc, form: { copied: L.form.copied, processing: L.form.processing, needName: L.form.needName, fLeft: L.form.fLeft, download: L.form.download, share: L.form.share, appeal: L.form.appeal, again: L.form.again }, queue: L.queue.events, music: [S.music, S.musicOff], cert: { granted: L.cert.granted, certifies: L.cert.certifies }, fx: L.fx }, D: pack(loc) };
   const sub = loc === 'ru' ? 'cyrillic' : 'latin';
   return `<!doctype html>
-<html lang="${loc}" data-theme="dark">
+<html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -51,7 +63,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(S.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${L.meta.og}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c1f19">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/${loc === 'ru' ? 'manrope-cyrillic' : 'sora-latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>${page === 'home' ? '<link rel="preload" href="/img/hero.webp" as="image">' : ''}
+<link rel="preload" href="/assets/fonts/${CYR.has(loc) ? 'manrope-cyrillic' : 'sora-latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>${page === 'home' ? '<link rel="preload" href="/img/hero.webp" as="image">' : ''}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}

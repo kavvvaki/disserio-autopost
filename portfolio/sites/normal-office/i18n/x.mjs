@@ -1,6 +1,7 @@
 // Strings for the second wave of pages (test, labyrinth, archive, board) and the new home blocks.
 export default {
   en: {
+    u: { y: 'y', d: 'd', years: '≈ {n} years' },
     nav: { test: 'Normality test', appeal: 'Appeals', archive: 'My archive', board: 'Queue board' },
     home: {
       terminal: 'Ticket terminal', terminalNote: 'Press the button. The terminal prints a ticket. Nothing else is promised.',
@@ -18,6 +19,7 @@ export default {
     board: { title: 'Queue board — Normal Life Office', description: 'A full-screen queue board with the "ding" sound. Put it on a second screen and wait with style.', h1: 'Queue board', lead: 'Full screen, big numbers and an optional "ding". Works offline once opened.', now: 'Now serving', window: 'Window', called: 'Recently called', sound: 'Sound on', soundOff: 'Sound off', full: 'Full screen', exit: 'Exit full screen', ticker: ['Window 4 is closed for lunch until further lunch.', 'Please keep your ticket until the end of your life.', 'Citizens with ticket B are served after citizens with ticket A, and before nobody.', 'The water cooler works as decoration.', 'Today is a normal day. Probably.'] },
   },
   ru: {
+    u: { y: 'г', d: 'д', years: '≈ {n} г.' },
     nav: { test: 'Тест на нормальность', appeal: 'Апелляции', archive: 'Мой архив', board: 'Табло очереди' },
     home: {
       terminal: 'Терминал выдачи талонов', terminalNote: 'Нажмите кнопку — терминал напечатает талон. Больше ничего не обещаем.',
