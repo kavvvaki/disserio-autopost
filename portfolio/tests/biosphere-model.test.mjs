@@ -1,0 +1,17 @@
+// The kelp forest model must reproduce the published numbers it claims to rest on.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { run, step, START, DEFAULTS, CONST, COLLAPSE, RECOVER, state, ottersFor } from '../sites/biosphere/sim/kelp.mjs';
+const hold = (kelp, u, years) => { let s = { otters: 0, urchins: u, kelp }, t = 0; const from = state(s); while (t < years) { s = { ...step(s, { ...DEFAULTS, removed: null }), urchins: u, otters: 0 }; t += 1 / 730; if (state(s) !== from && state(s) !== 'change') return t * 12; } return null; };
+test('thresholds of Ling et al. 2015: forest lost near 700, regained near 70 g/m2', () => {
+  assert.equal(hold(0.98, COLLAPSE * 0.95, 60), null, 'below the threshold the forest stays'); assert.ok(hold(0.98, COLLAPSE * 1.1, 60), 'above it the forest is lost');
+  assert.equal(hold(0.01, RECOVER * 3, 60), null, 'a barren persists between the thresholds'); assert.ok(hold(0.01, RECOVER * 0.5, 60), 'and ends below the lower one');
+});
+// Both durations were used to fit two constants: this guards the fit, it is not independent evidence.
+test('speed: 6.35 ± 1.2 months to lose a forest, 18.5 ± 2 to regain it', () => { let b = { otters: 0, urchins: COLLAPSE * 1.5, kelp: 0 }; for (let i = 0; i < 3650; i++) b = { ...step(b, DEFAULTS), urchins: COLLAPSE * 1.5, otters: 0 }; const down = hold(0.98, COLLAPSE * 1.5, 20), up = hold(b.kelp, 34, 20); console.log('months down', down, 'up', up); assert.ok(Math.abs(down - 6.35) < 1.2, `down ${down}`); assert.ok(Math.abs(up - 18.5) < 2, `up ${up}`); });
+test('with otters the system rests', () => { const e = run(START, DEFAULTS, 50).at(-1); assert.ok(Math.abs(e.otters - CONST.otterK.v) < 0.01 && Math.abs(e.urchins - 35) < 2 && e.kelp > 0.9, JSON.stringify(e)); });
+test('without otters the forest becomes a barren in years, not days', () => { const r = run(START, { ...DEFAULTS, removed: 'otters' }, 25), i = r.find((x) => state(x) === 'barren'); console.log('barren after years', i?.t); assert.ok(i.t > 4 && i.t < 12); });
+test('the 1990s decline: a quarter fewer otters a year ends in a barren', () => { const r = run(START, { ...DEFAULTS, orca: 0.25 }, 10); console.log('orca', JSON.stringify(r.filter((x, i) => i % 24 === 0).map((x) => [x.t.toFixed(0), x.otters.toFixed(2), x.urchins.toFixed(0), x.kelp.toFixed(2)]))); assert.ok(r[12].otters < START.otters * 0.8); assert.equal(state(run(START, { ...DEFAULTS, orca: 0.25 }, 15).at(-1)), 'barren'); });
+test('hysteresis: the way back needs far more otters than the way down', () => { const a = ottersFor(COLLAPSE), b = ottersFor(RECOVER); console.log('otters lost below', a.toFixed(2), 'back above', b.toFixed(2)); assert.ok(b > a * 1.5 && b < CONST.otterK.v); });
+test('nothing negative, no NaN, step size does not matter', () => { for (const p of [{ orca: 0.5 }, { hunt: 0.5, orca: 0.5 }, { cull: 3 }, { removed: 'kelp' }, { removed: 'urchins' }]) for (const x of run(START, { ...DEFAULTS, ...p }, 30)) assert.ok([x.otters, x.urchins, x.kelp].every((v) => v >= 0 && Number.isFinite(v)));
+  let a = { ...START }, b = { ...START }; const p = { ...DEFAULTS, removed: 'otters' }; for (let i = 0; i < 7300; i++) a = step(a, p); for (let i = 0; i < 14600; i++) b = step(b, p, 1 / 1460); assert.ok(Math.abs(a.kelp - b.kelp) < 0.01 && Math.abs(a.urchins - b.urchins) < 1); });
+test('every constant says where it comes from', () => { for (const [k, x] of Object.entries(CONST)) assert.ok(['source', 'derived', 'fitted', 'assumed'].includes(x.status) && (x.status === 'assumed' || x.src), k); });
