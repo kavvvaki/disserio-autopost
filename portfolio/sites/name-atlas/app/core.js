@@ -6,6 +6,7 @@ export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const fill = (s, v = {}) => String(s ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
 export const nf = new Intl.NumberFormat(C.loc);
+let _lf; export const lj = (a) => { if (!a.length) return ''; if (!_lf) { try { _lf = new Intl.ListFormat(C.loc, { style: 'long', type: 'conjunction' }); } catch { _lf = { format: (x) => x.join(', ') }; } } return _lf.format(a); };
 export const fold = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
 const cache = new Map();
 export function getJSON(url) {
@@ -23,6 +24,8 @@ export const disp = (r) => (r.L && r.L[C.loc]) || r.n;
 export const nameUrl = (k, pg) => (pg ? `/${C.loc}/name/${k}/` : `/${C.loc}/name/?n=${encodeURIComponent(k)}`);
 const DN = {}; const dn = (type) => { try { return (DN[type] ||= new Intl.DisplayNames([C.loc === 'nb' ? 'nb' : C.loc, 'en'], { type, fallback: 'code' })); } catch { return null; } };
 const cap = (s) => (s ? s.charAt(0).toLocaleUpperCase(C.loc) + s.slice(1) : s);
+export const scrs = (r) => (r.scr || []).filter((c) => C.loc === 'en' || !c.startsWith('~'));
+export const lngs = (r) => (r.lng || []).filter((c) => C.loc === 'en' || !c.startsWith('~'));
 export const langName = (c) => { if (!c) return ''; if (c.startsWith('~')) return c.slice(1); try { const v = dn('language')?.of(c); return v && v !== c ? cap(v) : c; } catch { return c; } };
 export const regionName = (c) => { try { return dn('region')?.of(c) || c; } catch { return c; } };
 export const scriptName = (c) => { if (!/^[A-Z][a-z]{3}$/.test(c)) return c; try { return cap(dn('script')?.of(c) || c); } catch { return c; } };

@@ -10,6 +10,9 @@ import { RECORDS, BY, PAGES, POPMETA, GEO, popFacts, shardOf, SHARDS, syllables,
 export const L40 = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id', 'zh', 'ja', 'ko', 'ar', 'hi', 'th', 'cs', 'sv', 'he', 'fa', 'ro', 'hu', 'el', 'fi', 'da', 'nb', 'sk', 'hr', 'sr', 'bg', 'ms', 'lt', 'lv', 'et', 'bn', 'sw'];
 export const ALL_LOCALES = L40.filter(hasUI);
 const RTL = new Set(['ar', 'he', 'fa']);
+const _lf = new Map();
+export const listJoin = (arr, loc) => { if (!arr.length) return ''; let f = _lf.get(loc); if (!f) { try { f = new Intl.ListFormat(loc, { style: 'long', type: 'conjunction' }); } catch { f = { format: (a) => a.join(', ') }; } _lf.set(loc, f); } return f.format(arr); };
+
 const MAIL = 'info@soavtor.org';
 const TOOLS = ['map', 'sound', 'trends', 'network', 'discover', 'compare', 'saved'];
 const PAGE_SLUGS = ['about', 'methodology', 'privacy', 'terms', 'contact'];
@@ -162,7 +165,7 @@ const stagePick = (() => {
 })();
 function stageItem(r, loc, U) {
   const pf = popFacts(r); const usb = pf.us?.best;
-  return { k: r.k, url: nameUrl(loc, r), name: disp(r, loc), f: forms(r).map((f) => [f.v, f.sc, f.l]), ipa: r.ipa?.[0]?.[0] || '', o: (r.lng || []).slice(0, 2).map((c) => langName(c, loc)).join(', '), peak: usb ? `${usb.y}` : '', b: r.b?.t || 0, g: r.g };
+  return { k: r.k, url: nameUrl(loc, r), name: disp(r, loc), f: forms(r).map((f) => [f.v, f.sc, f.l]), ipa: r.ipa?.[0]?.[0] || '', o: listJoin((r.lng || []).filter((c) => loc === 'en' || !c.startsWith('~')).slice(0, 2).map((c) => langName(c, loc)), loc), peak: usb ? `${usb.y}` : '', b: r.b?.t || 0, g: r.g };
 }
 function homePage(ctx) {
   const { loc } = ctx; const U = ui(loc); const H = U.home; const fmt = nf(loc);
@@ -173,7 +176,7 @@ function homePage(ctx) {
   const lastCount = (r, cc) => { const bys = r.pop?.[cc]; if (!bys) return 0; let n = 0; for (const { c } of Object.values(bys)) { const y = c[0] + c.length - 2; if (y === latest(cc)) n += c[c.length - 1] || 0; } return n; };
   const popular = PAGES.map((r) => [r, lastCount(r, 'us')]).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]);
   const hist = PAGES.map((r) => [r, popFacts(r).us?.best]).filter(([, b]) => b && b.y < 1930 && b.v > 300).sort((a, b) => b[1].v - a[1].v).slice(0, 6).map((x) => x[0]);
-  const rare = RECORDS.filter((r) => r.pop && r.sc > 9).map((r) => [r, Object.values(popFacts(r)).reduce((s, x) => s + x.total, 0)]).filter(([, t]) => t > 0 && t < 100).slice(0, 6).map((x) => x[0]);
+  const rare = RECORDS.filter((r) => r.pop).map((r) => [r, Object.values(popFacts(r)).reduce((s, x) => s + x.total, 0)]).filter(([, t]) => t > 0 && t < 100).sort((a, b) => b[0].sc - a[0].sc).slice(0, 6).map((x) => x[0]);
   const chip = (r) => `<a href="${nameUrl(loc, r)}">${esc(disp(r, loc))}</a>`;
   const endings = ['a', 'el', 'ia', 'o', 'an', 'ie', 'us', 'ar'];
   const meaningWords = H.disc.words || null;
@@ -201,7 +204,7 @@ ${searchForm(U, loc, true)}
 <section class="disc"><div class="wrap"><h2 class="vh">${esc(H.disc.h)}</h2><div class="dgrid">
 <div class="d d-mean"><b>${esc(H.disc.meaning)}</b><span>${esc(H.disc.meaningS)}</span>${meaningWords ? `<em>${meaningWords.map((w) => `<a href="${urls.tool(loc, 'discover')}?mode=meaning&amp;q=${encodeURIComponent(w)}">${esc(w)}</a>`).join('')}</em>` : ''}</div>
 <a class="d d-cty" href="${urls.tool(loc, 'map')}"><b>${esc(H.disc.country)}</b><span>${esc(H.disc.countryS)}</span><em>${topC.map((c) => `<i>${esc(regionName(c, loc))}</i>`).join('')}</em></a>
-<div class="d d-snd"><b>${esc(H.disc.sound)}</b><span>${esc(H.disc.soundS)}</span><em>${endings.map((e) => `<a href="${urls.tool(loc, 'discover')}?last=${e}">-${e}</a>`).join('')}</em></div>
+<div class="d d-snd"><b>${esc(H.disc.sound)}</b><span>${esc(H.disc.soundS)}</span><em dir="ltr">${endings.map((e) => `<a href="${urls.tool(loc, 'discover')}?last=${e}">-${e}</a>`).join('')}</em></div>
 <div class="d d-list"><b>${esc(H.disc.popular)}</b><span>${esc(H.disc.popularS)} · ${regionName('US', loc)} ${latest('us')}</span><em>${popular.map(chip).join('')}</em></div>
 <div class="d d-list"><b>${esc(H.disc.historical)}</b><span>${esc(H.disc.historicalS)}</span><em>${hist.map(chip).join('')}</em></div>
 <div class="d d-list"><b>${esc(H.disc.rare)}</b><span>${esc(fill(H.disc.rareS, { n: 100 }))}</span><em>${rare.map(chip).join('')}</em></div>
@@ -237,8 +240,8 @@ ${searchForm(U, loc, true)}
 function profilePage(ctx, r) {
   const { loc } = ctx; const U = ui(loc); const P = U.prof; const fmt = nf(loc);
   const name = disp(r, loc); const fs = forms(r); const pf = popFacts(r);
-  const lng = (r.lng || []).map((c) => langName(c, loc));
-  const scr = (r.scr || []).map((c) => scriptName(c, loc));
+  const lngC = (r.lng || []).filter((c) => loc === 'en' || !c.startsWith('~')); const lng = lngC.map((c) => langName(c, loc));
+  const scr = (r.scr || []).filter((c) => loc === 'en' || !c.startsWith('~')).map((c) => scriptName(c, loc));
   const wp = r.wp?.[loc] && r.wp[loc][1] ? r.wp[loc] : null;
   const popCCs = Object.keys(r.pop || {});
   const ccLabel = (cc) => regionName(cc === 'us' ? 'US' : cc === 'no' ? 'NO' : cc.toUpperCase(), loc);
@@ -258,7 +261,7 @@ ${lineChart(ser, { loc, label: `${name} — ${ccLabel(cc)}`, y0: m.y0, y1: m.y1 
   const best = Object.entries(pf).filter(([, f]) => f.best).sort((a, b) => b[1].total - a[1].total)[0];
   const faq = [];
   if (wp) faq.push([fill(P.faqWhat, { name }), wp[1].split(/(?<=[.!?。])\s/)[0]]);
-  if (lng.length) faq.push([fill(P.faqOrigin, { name }), fill(P.aOrigin, { name, lng: lng.join(', ') })]);
+  if (lng.length) faq.push([fill(P.faqOrigin, { name }), fill(P.aOrigin, { name, lng: listJoin(lng, loc) })]);
   if (best) { const [cc, f] = best; faq.push([fill(P.faqPop, { name }), fill(P.aPop, { cc: ccLabel(cc), name, y: f.best.y, v: fmt.format(f.best.v), sex: sexL(f.best.sex).toLocaleLowerCase(loc), y1: f.latest?.y ?? POPMETA[cc].y1, n: fmt.format(f.latest?.n ?? 0) })]); }
   const items = [[U.common.home, urls.home(loc)], [U.lists.names, urls.names(loc)], [name, null]];
   const data = { k: r.k, n: name, g: r.g, b: r.b?.c || {}, pop: Object.keys(r.pop || {}), f: fs.map((f) => [f.v, f.sc, f.l]) };
@@ -269,8 +272,8 @@ ${lineChart(ser, { loc, label: `${name} — ${ccLabel(cc)}`, y0: m.y0, y1: m.y1 
 <ul class="ribbon" aria-label="${esc(P.forms)}">${fs.map((f) => `<li data-sc="${f.sc}"><span${f.l ? ` lang="${f.l}"` : ''}>${esc(f.v)}</span><small>${esc(scriptName(f.sc, loc))}${f.l ? ` · ${esc(langName(f.l, loc))}` : ''}</small></li>`).join('')}</ul>
 <div class="pfacts">
 <div><span>${esc(P.gender)}</span><b>${esc(GL(U, r.g))}</b></div>
-<div><span>${esc(P.origin)}</span><b>${esc(lng.join(', ') || P.unknown)}</b></div>
-<div><span>${esc(P.script)}</span><b>${esc(scr.join(', ') || P.unknown)}</b></div>
+<div><span>${esc(P.origin)}</span><b>${esc(listJoin(lng, loc) || P.unknown)}</b></div>
+<div><span>${esc(P.script)}</span><b>${esc(listJoin(scr, loc) || P.unknown)}</b></div>
 <div class="pipa"><span>${esc(P.ipa)}</span><b>${r.ipa ? r.ipa.map(([v]) => `<code>/${esc(v)}/</code>`).join(' ') : `<em>${esc(P.unknown)}</em>`}</b><button type="button" class="play" data-say="${esc(r.n)}" data-lang="${(r.lng || [])[0] && /^[a-z]{2,3}$/.test(r.lng[0]) ? r.lng[0] : 'en'}" aria-label="${esc(U.home.play)}">${icon('play')}</button><small>${esc(U.home.voice)}</small></div>
 </div>
 <div class="pact"><button type="button" class="btn" data-save="${esc(r.k)}" data-label="${esc(name)}">${icon('save')}<span>${esc(P.save)}</span></button><a class="btn ghost" href="${urls.tool(loc, 'compare')}?n=${encodeURIComponent(r.k)}" data-compare="${esc(r.k)}">${icon('compare')}<span>${esc(P.compare)}</span></a><button type="button" class="btn ghost" data-share>${icon('share')}<span>${esc(P.share)}</span></button></div>
@@ -285,7 +288,7 @@ ${r.var?.length || r.dif?.length ? `<section class="pblock prel">${r.var?.length
 ${faq.length ? `<section class="pblock pfaq"><h2>FAQ</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
 <section class="pblock psrc"><h2>${esc(P.sources)}</h2><ul>${r.q.slice(0, 4).map((q) => `<li><a href="https://www.wikidata.org/wiki/${q}" rel="noopener">Wikidata ${q}</a></li>`).join('')}${wp ? `<li><a href="https://${loc === 'nb' ? 'no' : loc}.wikipedia.org/wiki/${encodeURIComponent(wp[0].replace(/ /g, '_'))}" rel="noopener">Wikipedia: ${esc(wp[0])}</a></li>` : ''}${popCCs.map((cc) => `<li><a href="${POPMETA[cc].url}" rel="noopener">${esc(POPMETA[cc].source)}</a></li>`).join('')}</ul></section>
 </div></article>`;
-  const description = fill(P.description, { name, gender: GL(U, r.g).toLocaleLowerCase(loc), origin: lng.length ? fill(P.descOrigin, { lng: lng.join(', ') }) : '', pop: popCCs.length ? fill(P.descPop, { cc: popCCs.map(ccLabel).join(', ') }) : '' });
+  const description = fill(P.description, { name, gender: GL(U, r.g).toLocaleLowerCase(loc), origin: lng.length ? fill(P.descOrigin, { lng: listJoin(lng, loc) }) : '', pop: popCCs.length ? fill(P.descPop, { cc: listJoin(popCCs.map(ccLabel), loc) }) : '' });
   const ld = [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'DefinedTerm', name, inDefinedTermSet: 'Onomia', url: ctx.origin + urls.name(loc, r.k), sameAs: r.q.slice(0, 3).map((q) => `https://www.wikidata.org/wiki/${q}`), ...(wp ? { description: wp[1].slice(0, 300) } : {}) }];
   if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   return shell(ctx, { title: fill(P.title, { name }), description, path: urls.name(loc, r.k), alts: alt(ctx, (l) => urls.name(l, r.k)), body, ld, section: 'profile' });

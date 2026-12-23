@@ -1,5 +1,5 @@
 // Tool pages: map, trends, network, sound, discover, compare, saved.
-import { $, $$, esc, fill, fold, U, C, nf, record, idx, facets, getJSON, store, disp, langName, scriptName, regionName, nameUrl, picker, speak, canSpeak, SERIES, icon } from './core.js';
+import { $, $$, lj, lngs, scrs, esc, fill, fold, U, C, nf, record, idx, facets, getJSON, store, disp, langName, scriptName, regionName, nameUrl, picker, speak, canSpeak, SERIES, icon } from './core.js';
 import { mountMap } from './map.js';
 import { drawChart } from './chart.js';
 import { mountGraph } from './graph.js';
@@ -37,7 +37,7 @@ async function trends(el) {
       series.push({ name: disp(r), color: SERIES[i], pts: [...yrs].sort((a, b) => a[0] - b[0]) });
     });
     drawChart(box, series, { y0: range[0], y1: range[1], label: U.trends.h1 });
-    if (!series.length) box.innerHTML = `<p class="muted">${esc(fill(U.trends.noData, { name: list.map((k) => (recs.get(k) ? disp(recs.get(k)) : k)).join(', '), cc: regionName(cc().toUpperCase()) }))}</p>`;
+    if (!series.length) box.innerHTML = `<p class="muted">${esc(fill(U.trends.noData, { name: lj(list.map((k) => (recs.get(k) ? disp(recs.get(k)) : k))), cc: regionName(cc().toUpperCase()) }))}</p>`;
     src.innerHTML = `${esc(U.trends.src)}: <a href="${m.url}" rel="noopener">${esc(m.src)}</a>, ${m.y0}–${m.y1}. ${esc(metric === 's' ? U.trends.share : U.trends.count)}.`;
     drawBrush();
     setQ({ n: list.join(','), cc: cc() });
@@ -147,15 +147,15 @@ async function compare(el) {
     const R = U.cmp.rows;
     const peak = (r) => { let best = null, cc0 = null; for (const [cc, bys] of Object.entries(r.pop || {})) for (const [sex, { s }] of Object.entries(bys)) for (let i = 1; i < s.length; i++) if (s[i] != null && (!best || s[i] > best.v)) { best = { v: s[i], y: s[0] + i - 1, sex }; cc0 = cc; } return best ? `${best.y} · ${regionName(cc0.toUpperCase())} · ${nf.format(best.v)} ${U.common.per100k}` : '—'; };
     const rows = [
-      [R.g, (r) => U.g[r.g] || U.g.u], [R.o, (r) => (r.lng || []).map(langName).join(', ') || '—'], [R.s, (r) => (r.scr || []).map(scriptName).join(', ') || '—'],
+      [R.g, (r) => U.g[r.g] || U.g.u], [R.o, (r) => lj(lngs(r).map(langName)) || '—'], [R.s, (r) => lj(scrs(r).map(scriptName)) || '—'],
       [R.i, (r) => (r.ipa ? r.ipa.map(([v]) => `/${v}/`).join(', ') : '—')], [R.p, peak], [R.b, (r) => nf.format(r.b?.t || 0)],
-      [R.c, (r) => Object.entries(r.b?.c || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => regionName(c)).join(', ') || '—'],
+      [R.c, (r) => lj(Object.entries(r.b?.c || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => regionName(c))) || '—'],
     ];
     box.innerHTML = `<table class="cmpt"><thead><tr><th></th>${recs.map((r) => `<th><a href="${nameUrl(r.k, r.pg)}">${esc(disp(r))}</a><button type="button" data-rm="${esc(r.k)}">${esc(U.savedP.remove)}</button></th>`).join('')}</tr></thead><tbody>${rows.map(([h, f]) => { const vals = recs.map(f); const diff = new Set(vals).size > 1; return `<tr${diff ? ' class="diff"' : ''}><th>${esc(h)}</th>${vals.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`; }).join('')}</tbody></table><div class="cmpchart"><h2>${esc(U.trends.h1)}</h2>${Object.keys(C.pop).map((cc) => `<figure class="pchart" data-cc="${cc}"><figcaption><b>${esc(regionName(cc.toUpperCase()))}</b></figcaption><div class="cbox"></div></figure>`).join('')}</div>`;
     for (const cc of Object.keys(C.pop)) {
       const m = C.pop[cc]; const ser = [];
       recs.forEach((r, i) => { const bys = r.pop?.[cc]; if (!bys) return; const yrs = new Map(); for (const v of Object.values(bys)) for (let j = 1; j < v.s.length; j++) { const y = v.s[0] + j - 1; if (v.s[j] != null) yrs.set(y, Math.max(yrs.get(y) || 0, v.s[j])); } ser.push({ name: disp(r), color: SERIES[i], pts: [...yrs].sort((a, b) => a[0] - b[0]) }); });
-      const fig = $(`figure[data-cc="${cc}"] .cbox`, box); if (ser.length) drawChart(fig, ser, { y0: m.y0, y1: m.y1 }); else fig.innerHTML = `<p class="muted">${esc(fill(U.trends.noData, { name: recs.map(disp).join(', '), cc: regionName(cc.toUpperCase()) }))}</p>`;
+      const fig = $(`figure[data-cc="${cc}"] .cbox`, box); if (ser.length) drawChart(fig, ser, { y0: m.y0, y1: m.y1 }); else fig.innerHTML = `<p class="muted">${esc(fill(U.trends.noData, { name: lj(recs.map(disp)), cc: regionName(cc.toUpperCase()) }))}</p>`;
     }
   };
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; list = list.filter((k) => k !== b.dataset.rm); draw(); });

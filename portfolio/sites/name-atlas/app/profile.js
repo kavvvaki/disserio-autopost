@@ -1,5 +1,5 @@
 // Profile pages: actions (save, compare, share), the bearers map, and the client-rendered short profile.
-import { $, $$, esc, fill, U, C, nf, record, store, disp, langName, scriptName, regionName, nameUrl, SERIES } from './core.js';
+import { $, $$, lj, lngs, scrs, esc, fill, U, C, nf, record, store, disp, langName, scriptName, regionName, nameUrl, SERIES } from './core.js';
 import { mountMap } from './map.js';
 import { drawChart } from './chart.js';
 
@@ -33,7 +33,7 @@ export async function initClientProfile(root) {
   const P = U.prof;
   body.innerHTML = `
 <section class="pblock" style="grid-column:span 12"><ul class="ribbon">${forms.map((f) => `<li><span>${esc(f)}</span></li>`).join('')}</ul>
-<div class="pfacts"><div><span>${esc(P.gender)}</span><b>${esc(U.g[r.g] || U.g.u)}</b></div><div><span>${esc(P.origin)}</span><b>${esc((r.lng || []).map(langName).join(', ') || P.unknown)}</b></div><div><span>${esc(P.script)}</span><b>${esc((r.scr || []).map(scriptName).join(', ') || P.unknown)}</b></div><div><span>${esc(P.ipa)}</span><b>${r.ipa ? r.ipa.map(([v]) => `<code>/${esc(v)}/</code>`).join(' ') : `<em>${esc(P.unknown)}</em>`}</b></div></div>
+<div class="pfacts"><div><span>${esc(P.gender)}</span><b>${esc(U.g[r.g] || U.g.u)}</b></div><div><span>${esc(P.origin)}</span><b>${esc(lj(lngs(r).map(langName)) || P.unknown)}</b></div><div><span>${esc(P.script)}</span><b>${esc(lj(scrs(r).map(scriptName)) || P.unknown)}</b></div><div><span>${esc(P.ipa)}</span><b>${r.ipa ? r.ipa.map(([v]) => `<code>/${esc(v)}/</code>`).join(' ') : `<em>${esc(P.unknown)}</em>`}</b></div></div>
 <div class="pact"><button type="button" class="btn" data-save>${esc(P.save)}<span></span></button><a class="btn ghost" href="/${C.loc}/compare/?n=${encodeURIComponent(r.k)}" data-compare>${esc(P.compare)}</a><button type="button" class="btn ghost" data-share><span>${esc(P.share)}</span></button></div></section>
 <section class="pblock ptime"><h2>${esc(P.time)}</h2><div data-cpcharts></div></section>
 ${r.b?.c && Object.keys(r.b.c).length ? `<section class="pblock pwhere" style="grid-column:span 12"><h2>${esc(fill(P.where, { name }))}</h2><div class="pmap" data-pmap></div><p class="src">${esc(P.whereSrc)}</p></section>` : ''}
