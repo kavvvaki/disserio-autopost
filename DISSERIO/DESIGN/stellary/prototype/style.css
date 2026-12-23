@@ -1,0 +1,185 @@
+/* Stellary observatory — design system (prototype). Tokens are the contract for the site build; see DESIGN_SPEC.md. */
+@font-face{font-family:'Spectral';src:url(fonts/spectral-200-cyr.woff2) format('woff2');font-weight:200;unicode-range:U+0400-04FF}
+@font-face{font-family:'Spectral';src:url(fonts/spectral-200-lat.woff2) format('woff2');font-weight:200;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:'Spectral';src:url(fonts/spectral-300-cyr.woff2) format('woff2');font-weight:300;unicode-range:U+0400-04FF}
+@font-face{font-family:'Spectral';src:url(fonts/spectral-300-lat.woff2) format('woff2');font-weight:300;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:'Geologica';src:url(fonts/geologica-cyr.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-04FF}
+@font-face{font-family:'Geologica';src:url(fonts/geologica-lat.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-024F,U+2000-206F,U+2190-21FF,U+2212,U+2318}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jb-cyr.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-04FF}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jb-lat.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-024F,U+2000-206F,U+2212,U+00B0}
+:root{
+  --void:#02030a;--night:#070b18;--indigo:#121735;--line:rgba(220,228,255,.12);--line2:rgba(220,228,255,.22);
+  --text:#f2efe8;--mute:#a7acbd;--faint:#6f7690;--sky:#9cc2ff;--violet:#a497ff;--gold:#f0c27a;--accent:#f0c27a;
+  --serif:'Spectral',Georgia,serif;--sans:'Geologica',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --ease:cubic-bezier(.22,1,.36,1);--fast:.18s;--base:.42s;--slow:1.6s;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--void);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:1.5px solid var(--sky);outline-offset:3px;border-radius:6px}
+::selection{background:var(--sky);color:var(--void)}
+.stage{position:fixed;inset:0;touch-action:none}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+[data-show]{display:none}
+[data-show][hidden]{display:none!important}
+body[data-mode=universe] [data-show~=universe],body[data-mode=overview] [data-show~=overview],body[data-mode=planet] [data-show~=planet],body[data-mode=science] [data-show~=science],body.sci [data-show~=sci],body[data-mode=sky] [data-show~=sky],body[data-mode=deep] [data-show~=deep]{display:block}
+body[data-mode=universe] .time,body[data-mode=overview] .time,body[data-mode=planet] .time,body.sci .tl,body[data-mode=science] .tl{display:flex}
+body.sci .time{display:none!important}
+
+/* labels in the scene */
+.tag{position:absolute;left:0;top:0;pointer-events:auto;font:400 12px var(--sans);color:rgba(242,239,232,.82);white-space:nowrap;background:none;border:0;padding:2px 6px;translate:-50% -100%;text-shadow:0 1px 6px #000;transition:color var(--fast)}
+button.tag:hover,.tag.on{color:var(--gold)}
+.tag.dim{color:var(--faint)}
+.tag.moon{font:400 11px var(--mono);color:#cfd6ea;translate:-50% 0}
+.tag.place{font:500 11px var(--sans);color:var(--gold);translate:-50% -120%}
+.tag.con{font:400 12px var(--serif);font-size:15px;color:rgba(156,194,255,.75)}.tag.con.on{color:var(--gold)}
+.tag.deep{font:400 10px var(--mono);color:var(--mute);translate:0 -100%}.tag.deep.on{color:var(--gold)}
+.tag.ring{font:400 10px var(--mono);color:var(--faint);translate:6px -50%}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;height:68px;display:flex;align-items:center;gap:var(--s5);padding:0 var(--s6);z-index:5;background:linear-gradient(rgba(2,3,10,.75),rgba(2,3,10,0))}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font:500 19px var(--sans);letter-spacing:-.01em}
+.logo svg{width:20px;height:20px;color:#d8e6ff}
+.modes{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(2,3,10,.45)}
+.modes button,.links button{background:none;border:0;border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--mute);transition:color var(--fast),background var(--fast)}
+.modes button[aria-pressed=true]{background:var(--text);color:var(--void);font-weight:500}
+.links{display:flex;gap:2px}.links button:hover,.modes button:hover:not([aria-pressed=true]){color:var(--text)}
+body[data-mode=sky] .links [data-mode-btn=sky],body[data-mode=deep] .links [data-mode-btn=deep]{color:var(--text);box-shadow:inset 0 -1px 0 var(--gold);border-radius:0}
+.find{position:relative;margin-left:auto;display:flex;align-items:center;gap:8px;height:38px;width:min(330px,30vw);padding:0 12px;border:1px solid var(--line);border-radius:999px;background:rgba(2,3,10,.45);color:var(--mute)}
+.find svg{width:16px;height:16px;flex:none}
+.find input{all:unset;flex:1;min-width:0;font-size:13.5px;color:var(--text)}
+.find kbd{font:400 10px var(--mono);color:var(--faint);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.find-res{position:absolute;top:44px;left:0;right:0;list-style:none;margin:0;padding:6px;background:rgba(7,11,24,.96);border:1px solid var(--line2);border-radius:14px;box-shadow:0 30px 60px -30px #000}
+.find-res button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--text);cursor:pointer}
+.find-res button:hover{background:var(--indigo)}.find-res small{color:var(--faint);font-size:12px}.find-res .none{padding:8px 10px;color:var(--mute)}
+.lang{height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:rgba(2,3,10,.45);font-size:12.5px;color:var(--mute)}
+
+/* camera */
+.cam{position:fixed;right:var(--s6);top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:10px;z-index:4}
+.cam button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(2,3,10,.4);display:grid;place-items:center;font:300 22px var(--sans);transition:border-color var(--fast),background var(--fast)}
+.cam button:hover,.cam button[aria-pressed=true]{border-color:var(--text);background:rgba(242,239,232,.08)}
+.cam svg{width:18px;height:18px}
+body[data-mode=sky] .cam{display:none}
+
+/* provenance chips */
+.pv{display:inline-block;font:400 9.5px/1 var(--mono);font-style:normal;padding:3px 5px;border-radius:4px;color:var(--faint);border:1px solid var(--line);vertical-align:1px;white-space:nowrap}
+.pv-calc{color:var(--sky);border-color:rgba(156,194,255,.35)}
+.pv-nasa,.pv-jpl{color:#d9d2c1;border-color:rgba(217,210,193,.28)}
+.pv-est{color:var(--gold);border-style:dashed;border-color:rgba(240,194,122,.45)}
+.pv-view{color:var(--violet);border-color:rgba(164,151,255,.4)}
+
+/* state 1: immersive */
+.intro{position:fixed;left:var(--s6);bottom:118px;width:min(470px,40vw);z-index:3}
+.intro-k{font-size:13px;color:var(--sky);margin:0 0 var(--s4);display:flex;align-items:center;gap:12px}.intro-k::after{content:'';width:64px;height:1px;background:rgba(156,194,255,.45)}
+.intro h1{font:200 clamp(52px,6vw,88px)/.95 var(--serif);letter-spacing:-.025em;margin:0 0 var(--s5)}
+.intro-l{font:300 17px/1.55 var(--sans);color:var(--mute);margin:0 0 var(--s5);max-width:36ch}
+.view-note{font-size:12px;line-height:1.6;color:var(--faint);margin:0;max-width:52ch}
+
+/* time controls */
+.time{position:fixed;left:50%;bottom:var(--s5);translate:-50% 0;align-items:center;gap:var(--s4);z-index:3;padding:6px 6px 6px 8px;border-radius:999px;background:rgba(2,3,10,.5);border:1px solid var(--line)}
+body[data-mode=universe] .time{left:auto;right:var(--s6);translate:none}
+body[data-mode=overview] .time{bottom:auto;top:84px}
+body[data-mode=planet] .time{left:auto;right:var(--s6);translate:none}
+.speeds{display:flex;gap:2px}
+.speeds button{background:none;border:0;border-radius:999px;padding:6px 11px;font:400 12px var(--mono);color:var(--mute)}
+.speeds button[aria-pressed=true]{background:rgba(242,239,232,.12);color:var(--text)}
+output{font:400 12.5px var(--mono);color:var(--text);min-width:15ch;text-align:center}
+.ghost{background:none;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--text);transition:border-color var(--fast)}
+.ghost:hover{border-color:var(--text)}
+
+/* state A: orbital ribbon */
+.ribbon{position:fixed;left:8%;right:8%;bottom:14px;height:128px;z-index:3}
+.ribbon svg{position:absolute;inset:0;width:100%;height:100%}
+.ribbon button{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;font-size:12px;color:var(--mute);transition:color var(--fast)}
+.ribbon img{width:34px;height:34px;border-radius:50%;outline:1px solid var(--line);outline-offset:4px;transition:transform var(--base) var(--ease),outline-color var(--fast)}
+.ribbon button:hover{color:var(--text)}.ribbon button:hover img{transform:scale(1.18);outline-color:var(--gold)}
+.ov-note{position:fixed;left:var(--s6);top:84px;font-size:12px;color:var(--faint);max-width:44ch;z-index:3}
+
+/* state 2: planet */
+.planet{position:fixed;left:var(--s6);top:92px;bottom:88px;width:min(430px,34vw);overflow:auto;z-index:3;scrollbar-width:none}
+.planet::-webkit-scrollbar{display:none}
+.back{background:none;border:0;padding:0;color:var(--mute);font-size:13px;margin-bottom:var(--s4)}.back:hover{color:var(--text)}
+.planet h1{font:200 clamp(64px,8.5vw,124px)/.86 var(--serif);letter-spacing:-.04em;margin:0 0 var(--s3)}
+.kind{color:var(--accent);font-size:13.5px;margin:0 0 var(--s4)}
+.lead{font:300 15.5px/1.6 var(--sans);color:var(--mute);margin:0 0 var(--s5);max-width:44ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s5);margin:0 0 var(--s5)}
+.stats.two{grid-template-columns:1fr 1fr}
+.stats dt{font-size:11px;color:var(--faint);line-height:1.3}
+.stats dd{margin:5px 0 5px;font:400 16px/1.25 var(--mono);font-variant-numeric:tabular-nums}
+.layers{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 var(--s5)}
+.layers button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--mute);transition:all var(--fast)}
+.layers button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--void)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);margin-bottom:var(--s5)}
+.cols h3,.side h3{font:400 11.5px var(--sans);color:var(--faint);margin:0 0 var(--s2)}
+.cols ul,.side ul{list-style:none;margin:0;padding:0}
+.cols li,.side li{font-size:13.5px;padding:3px 0;display:flex;flex-direction:column}
+.cols li small,.side li small{font:400 10.5px var(--mono);color:var(--faint)}
+.cols .none{color:var(--faint)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+
+/* state 3: science */
+.sci{position:fixed;right:96px;top:92px;width:min(420px,34vw);max-height:calc(100vh - 230px);overflow:auto;z-index:3;padding:var(--s5);background:rgba(4,6,16,.78);border:1px solid var(--line);border-radius:18px;scrollbar-width:thin}
+.sci-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3)}
+.sci-h h2{font:200 40px/1 var(--serif);margin:0;letter-spacing:-.02em}.sci-h span{font:400 11px var(--mono);color:var(--faint)}.sci-h b{font-weight:400;color:var(--mute)}
+.sci-pick{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:var(--s4)}
+.sci-pick button{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:11.5px;color:var(--mute)}
+.sci table{width:100%;border-collapse:collapse}
+.sci th{text-align:left;font-weight:400;font-size:13px;padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.sci th small{display:block;font-size:11px;color:var(--faint);line-height:1.35;margin-top:2px;max-width:30ch}
+.sci td{font:400 13px var(--mono);text-align:right;padding:9px 0 9px 10px;border-top:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.sci-src{font:400 10px/1.5 var(--mono);color:var(--faint);margin:var(--s4) 0 0}
+body.sci[data-mode=planet] .planet .stats,body.sci[data-mode=planet] .planet .cols,body.sci[data-mode=planet] .planet .lead{display:none}
+.tl{position:fixed;left:var(--s6);right:var(--s6);bottom:var(--s4);height:72px;align-items:center;gap:var(--s4);z-index:3}
+.tl-track{position:relative;flex:1;height:100%}
+.tl-track input{position:absolute;left:0;right:0;top:30px;width:100%;accent-color:var(--gold);margin:0}
+.tl-track::before{content:'';position:absolute;left:0;right:0;top:20px;height:10px;background:repeating-linear-gradient(90deg,rgba(156,194,255,.3) 0 1px,transparent 1px calc(100% / 48))}
+.tl-ev{position:absolute;inset:0;pointer-events:none}
+.tl-ev button{position:absolute;top:0;translate:-50% 0;pointer-events:auto;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;font:400 9.5px var(--mono);color:var(--mute);white-space:nowrap}
+.tl-ev button span{display:none}.tl-ev button::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);margin-bottom:3px}
+.tl-ev button small{display:none}
+.tl-legend{position:absolute;left:0;top:50px;font:400 9.5px var(--mono);color:var(--faint)}.tl-legend::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:0}
+.tl-ev button:hover span,.tl-ev button:focus-visible span{display:block;position:absolute;bottom:22px;background:var(--night);border:1px solid var(--line2);border-radius:6px;padding:4px 7px;color:var(--text);font-size:11px}
+.tl-a,.tl-b{position:absolute;top:2px;font:400 9.5px var(--mono);color:var(--faint)}.tl-a{left:0}.tl-b{right:0}
+.tl .speeds{border:1px solid var(--line);border-radius:999px;padding:2px}
+
+/* sky, deep space */
+.side{position:fixed;right:96px;top:92px;width:300px;z-index:3;padding:var(--s5);background:rgba(4,6,16,.72);border:1px solid var(--line);border-radius:18px}
+.side h2{font:200 40px/1 var(--serif);margin:0 0 6px;letter-spacing:-.02em}
+.side .src{font:400 10px var(--mono);color:var(--faint);margin:var(--s4) 0 0}
+.hint{position:fixed;left:var(--s6);bottom:var(--s5);max-width:52ch;font-size:13px;color:var(--mute);z-index:3}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  .bar{height:56px;padding:0 var(--s4);gap:var(--s3)}
+  .logo span,.links,.lang,.find kbd{display:none}
+  .modes{position:fixed;top:58px;left:var(--s4);right:var(--s4);justify-content:space-between}
+  .modes button{flex:1;padding:7px 6px;font-size:13px}
+  .find{width:auto;flex:1}
+  .cam{right:var(--s3);top:auto;bottom:46%;translate:none;gap:8px}.cam button{width:38px;height:38px}
+  .intro{left:var(--s4);right:var(--s4);bottom:96px;width:auto}
+  .intro h1{font-size:46px}.intro-l{font-size:15px;margin-bottom:var(--s3)}.view-note{font-size:11px}
+  body[data-mode=universe] .time{left:var(--s4);right:var(--s4);bottom:var(--s4);justify-content:space-between}
+  .time output,.time .ghost{display:none}
+  .ribbon{left:0;right:0;bottom:62px;height:auto;gap:18px;overflow-x:auto;padding:0 var(--s4) 8px;scrollbar-width:none}
+  body[data-mode=overview] .ribbon{display:flex}
+  .ribbon svg{display:none}.ribbon button{position:static;translate:none;flex:none}
+  body[data-mode=overview] .time{top:auto;bottom:var(--s3);left:var(--s4);right:var(--s4);translate:none;justify-content:space-between}
+  .ov-note{top:104px;left:var(--s4);right:var(--s4);font-size:11px}
+  .planet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52vh;padding:var(--s5) var(--s4) var(--s7);background:linear-gradient(rgba(2,3,10,0),var(--void) 64px);border-radius:0}
+  .planet::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto var(--s4)}
+  .planet h1{font-size:64px}.lead{display:none}.stats{gap:var(--s3)}.stats dd{font-size:14px}
+  body[data-mode=planet] .time{display:none}
+  .sci{left:0;right:0;top:auto;bottom:80px;width:auto;max-height:46vh;border-radius:18px 18px 0 0;padding:var(--s4)}
+  .sci-h h2{font-size:30px}
+  .tl{left:var(--s3);right:var(--s3);bottom:var(--s2);height:68px;gap:var(--s2)}
+  .tl output,.tl .ghost,.tl-legend{display:none}
+  body.sci[data-mode=planet] .planet{display:none}.tl .speeds button{padding:6px 7px;font-size:11px}
+  .side{left:var(--s4);right:var(--s4);top:auto;bottom:var(--s4);width:auto}
+  .hint{top:108px;bottom:auto;left:var(--s4);right:var(--s4);font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+body.surf .planet .cols,body.surf .planet .lead{display:none}
