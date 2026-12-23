@@ -11,4 +11,5 @@ export default {
   rootBg: '#101214',
   ads: { adsense: 'ca-pub-6333627116855311' }, // no Adsterra zones yet
   indexnow: true,
+  yandex: '455663ab5b0a2ae9', // Yandex Webmaster ownership code, public by design; keep it, Yandex checks it again
 };
