@@ -14,7 +14,7 @@ export default {
    "certs": "Giấy khen",
    "queue": "Hàng chờ"
   },
-  "footer": "Văn phòng Cuộc sống Bình thường là một dự án châm biếm của Disserio. Ở đây không có cơ quan, biểu mẫu hay quyết định thật nào. Dữ liệu của bạn không bao giờ rời khỏi trình duyệt.",
+  "footer": "Văn phòng Cuộc sống Bình thường là một dự án châm biếm của Disserio. Ở đây không có cơ quan, biểu mẫu hay quyết định thật nào. Tên bạn gõ không bao giờ rời khỏi trình duyệt.",
   "pages": {
    "about": "Giới thiệu",
    "privacy": "Quyền riêng tư",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Quyền riêng tư",
-   "Tên và nội dung bạn nhập chỉ được xử lý trong trình duyệt và không gửi cho chúng tôi. Nếu bạn chia sẻ một quyết định, liên kết sẽ chứa loại yêu cầu, tên bạn nhập và số hồ sơ; ai có liên kết đều xem được. Chúng tôi dùng thống kê không cookie. Đối tác quảng cáo (Google AdSense, Adsterra) có thể dùng cookie để hiển thị và đo lường quảng cáo; bạn có thể kiểm soát trong cài đặt trình duyệt."
+   "Tên bạn nhập vào biểu mẫu và giấy chứng nhận chỉ được xử lý trong trình duyệt của bạn và không gửi cho chúng tôi. Để tính Chỉ số Bình thường Toàn cầu, trang gửi các số đếm ẩn danh: phán quyết và điểm của bài kiểm tra, cùng loại biểu mẫu đã nộp (không có tên, không cookie, không lưu địa chỉ IP). Khiếu nại bạn gửi vào sổ công khai được lưu kèm ngôn ngữ và phòng ban, và chỉ được đăng sau khi có người kiểm tra. Nếu bạn chia sẻ một quyết định, đường link chứa loại yêu cầu, tên bạn nhập và số hồ sơ; ai có link đều xem được. Chúng tôi dùng thống kê không cookie. Đối tác quảng cáo (Google AdSense, Adsterra) có thể dùng cookie để hiển thị và đo lường quảng cáo; bạn có thể điều chỉnh trong cài đặt trình duyệt."
   ],
   "terms": [
    "Điều khoản",

@@ -14,7 +14,7 @@ export default {
    "certs": "Pažymėjimai",
    "queue": "Eilė"
   },
-  "footer": "Normalaus gyvenimo tarnyba – satyrinis Disserio projektas. Čia nėra tikrų įstaigų, formų ar sprendimų. Jūsų duomenys niekada nepalieka naršyklės.",
+  "footer": "Normalaus gyvenimo tarnyba – satyrinis Disserio projektas. Čia nėra tikrų įstaigų, formų ar sprendimų. Įvesti vardai niekada nepalieka naršyklės.",
   "pages": {
    "about": "Apie",
    "privacy": "Privatumas",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privatumas",
-   "Jūsų įvesti vardai ir tekstai apdorojami tik jūsų naršyklėje ir mums nesiunčiami. Pasidalijus sprendimu, nuorodoje yra prašymo tipas, įvestas vardas ir bylos numeris; juos mato kiekvienas, turintis nuorodą. Naudojame statistiką be slapukų. Reklamos partneriai (Google AdSense, Adsterra) gali naudoti slapukus reklamai rodyti ir matuoti; tai galite valdyti naršyklės nustatymuose."
+   "Vardai, kuriuos įrašote formose ir padėkose, apdorojami tik jūsų naršyklėje ir mums nesiunčiami. Pasauliniam normalumo indeksui svetainė siunčia anonimiškus skaičius: testo verdiktą ir balą bei pateiktos formos tipą (be vardo, be slapuko, IP adresas nesaugomas). Skundas, išsiųstas į viešąją knygą, saugomas su kalba ir skyriumi ir paskelbiamas tik patikrinus žmogui. Jei dalijatės sprendimu, nuorodoje yra prašymo tipas, įvestas vardas ir bylos numeris; juos mato kiekvienas, turintis nuorodą. Naudojame statistiką be slapukų. Reklamos partneriai (Google AdSense, Adsterra) gali naudoti slapukus reklamai rodyti ir matuoti; tai galite valdyti naršyklės nustatymuose."
   ],
   "terms": [
    "Sąlygos",

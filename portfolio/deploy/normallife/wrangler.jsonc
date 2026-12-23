@@ -1,12 +1,17 @@
-// Normal Life Office: assets-only Worker. No script runs per request, so requests are free and unlimited.
+// Normal Life Office: pages are static assets (free and unlimited). Only /api/* runs worker.mjs
+// (Global Normality Index, public complaint book), on the free Workers + D1 plan.
 {
   "name": "site-normallife",
+  "main": "worker.mjs",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "../../dist-static/normallife.disserio.com",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  "d1_databases": [{ "binding": "DB", "database_name": "normallife", "database_id": "46a7a66d-7470-4d68-9f14-cc415aa93321" }],
   // The route keeps the zone-wide *.disserio.com/* route (26 services) from catching this host.
   "routes": [{ "pattern": "normallife.disserio.com", "custom_domain": true }, { "pattern": "normallife.disserio.com/*", "zone_name": "disserio.com" }],
   "workers_dev": false

@@ -14,7 +14,7 @@ export default {
    "certs": "Diplomer",
    "queue": "Kø"
   },
-  "footer": "Styrelsen for Normalt Liv er et satirisk projekt fra Disserio. Her findes ingen rigtige myndigheder, blanketter eller afgørelser. Dine data forlader aldrig din browser.",
+  "footer": "Styrelsen for Normalt Liv er et satirisk projekt fra Disserio. Her findes ingen rigtige myndigheder, blanketter eller afgørelser. Navne, du skriver, forlader aldrig din browser.",
   "pages": {
    "about": "Om",
    "privacy": "Privatliv",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privatliv",
-   "Navne og tekst, du skriver, behandles kun i din browser og sendes ikke til os. Deler du en afgørelse, indeholder linket ansøgningstypen, det navn du skrev, og journalnummeret; alle med linket kan se dem. Vi bruger statistik uden cookies. Annoncepartnere (Google AdSense, Adsterra) kan bruge cookies til at vise og måle annoncer; det styrer du i browserens indstillinger."
+   "Navne, du skriver i blanketter og diplomer, behandles kun i din browser og sendes ikke til os. Til det globale normalitetsindeks sender sitet anonyme optællinger: testens dom og score samt typen af indsendt blanket (intet navn, ingen cookie, ingen gemt IP-adresse). En klage, du sender til den offentlige bog, gemmes med sprog og afdeling og offentliggøres først, når et menneske har tjekket den. Hvis du deler en afgørelse, indeholder linket ansøgningstype, det indtastede navn og et journalnummer; alle med linket kan se dem. Vi bruger statistik uden cookies. Annoncepartnere (Google AdSense, Adsterra) kan bruge cookies til at vise og måle annoncer; det kan du styre i browserens indstillinger."
   ],
   "terms": [
    "Vilkår",

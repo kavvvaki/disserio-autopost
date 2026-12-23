@@ -14,7 +14,7 @@ export default {
    "certs": "Attestati",
    "queue": "La coda"
   },
-  "footer": "L’Ufficio Vita Normale è un progetto satirico di Disserio. Non ci sono enti, moduli o provvedimenti reali. I tuoi dati non lasciano mai il tuo browser.",
+  "footer": "L’Ufficio Vita Normale è un progetto satirico di Disserio. Non ci sono enti, moduli o provvedimenti reali. I nomi che scrivi non lasciano mai il tuo browser.",
   "pages": {
    "about": "Chi siamo",
    "privacy": "Privacy",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privacy",
-   "I nomi e i testi che inserisci vengono elaborati solo nel tuo browser e non ci vengono inviati. Se condividi un provvedimento, il link contiene il tipo di richiesta, il nome inserito e un numero di protocollo; chiunque abbia il link può vederli. Usiamo statistiche senza cookie. I partner pubblicitari (Google AdSense, Adsterra) possono usare cookie per mostrare e misurare gli annunci; puoi gestirlo nelle impostazioni del browser."
+   "I nomi che inserisci nei moduli e negli attestati vengono elaborati solo nel tuo browser e non ci vengono inviati. Per l’Indice globale di normalità il sito invia conteggi anonimi: verdetto e punteggio del test e tipo di modulo presentato (senza nome, senza cookie, senza salvare l’indirizzo IP). Un reclamo inviato al libro pubblico viene conservato con lingua e servizio e pubblicato solo dopo il controllo di una persona. Se condividi un provvedimento, il link contiene il tipo di richiesta, il nome inserito e un numero di pratica; chiunque abbia il link può vederli. Usiamo statistiche senza cookie. I partner pubblicitari (Google AdSense, Adsterra) possono usare cookie per mostrare e misurare gli annunci; puoi gestirlo nelle impostazioni del browser."
   ],
   "terms": [
    "Condizioni",

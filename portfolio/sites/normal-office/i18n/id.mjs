@@ -14,7 +14,7 @@ export default {
    "certs": "Piagam",
    "queue": "Antrean"
   },
-  "footer": "Kantor Hidup Normal adalah proyek satire dari Disserio. Tidak ada instansi, formulir, atau keputusan sungguhan di sini. Data Anda tidak pernah keluar dari browser.",
+  "footer": "Kantor Hidup Normal adalah proyek satire dari Disserio. Tidak ada instansi, formulir, atau keputusan sungguhan di sini. Nama yang Anda ketik tidak pernah keluar dari browser.",
   "pages": {
    "about": "Tentang",
    "privacy": "Privasi",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privasi",
-   "Nama dan teks yang Anda masukkan hanya diproses di browser Anda dan tidak dikirim kepada kami. Jika Anda membagikan keputusan, tautannya berisi jenis permohonan, nama yang Anda masukkan, dan nomor berkas; siapa pun yang memiliki tautan dapat melihatnya. Kami memakai statistik tanpa cookie. Mitra iklan (Google AdSense, Adsterra) dapat memakai cookie untuk menampilkan dan mengukur iklan; Anda dapat mengaturnya di pengaturan browser."
+   "Nama yang Anda isi di formulir dan sertifikat hanya diproses di browser Anda dan tidak dikirim kepada kami. Untuk Indeks Normalitas Global, situs mengirim hitungan anonim: putusan dan skor tes serta jenis formulir yang diajukan (tanpa nama, tanpa cookie, tanpa menyimpan alamat IP). Keluhan yang Anda kirim ke buku publik disimpan beserta bahasa dan departemennya, dan baru diterbitkan setelah diperiksa oleh manusia. Jika Anda membagikan keputusan, tautannya berisi jenis permohonan, nama yang Anda isi, dan nomor berkas; siapa pun yang memegang tautan dapat melihatnya. Kami memakai statistik tanpa cookie. Mitra iklan (Google AdSense, Adsterra) dapat memakai cookie untuk menampilkan dan mengukur iklan; Anda bisa mengaturnya di pengaturan browser."
   ],
   "terms": [
    "Ketentuan",

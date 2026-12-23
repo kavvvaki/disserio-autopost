@@ -14,7 +14,7 @@ export default {
    "certs": "Belgeler",
    "queue": "Sıra"
   },
-  "footer": "Normal Hayat Dairesi, Disserio'nun hiciv projesidir. Burada gerçek bir kurum, form ya da karar yok. Verileriniz tarayıcınızdan hiç çıkmaz.",
+  "footer": "Normal Hayat Dairesi, Disserio'nun hiciv projesidir. Burada gerçek bir kurum, form ya da karar yok. Yazdığınız isimler tarayıcınızdan hiç çıkmaz.",
   "pages": {
    "about": "Hakkımızda",
    "privacy": "Gizlilik",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Gizlilik",
-   "Girdiğiniz isimler ve metinler yalnızca tarayıcınızda işlenir, bize gönderilmez. Bir kararı paylaşırsanız bağlantı talep türünü, girdiğiniz ismi ve bir evrak numarasını içerir; bağlantıya sahip herkes bunları görebilir. Çerezsiz istatistik kullanıyoruz. Reklam ortakları (Google AdSense, Adsterra) reklam göstermek ve ölçmek için çerez kullanabilir; bunu tarayıcı ayarlarınızdan yönetebilirsiniz."
+   "Formlara ve belgelere yazdığınız isimler yalnızca tarayıcınızda işlenir ve bize gönderilmez. Küresel Normallik Endeksi için site anonim sayımlar gönderir: testin kararı ve puanı ile doldurulan formun türü (isim, çerez ve kaydedilen IP adresi olmadan). Herkese açık deftere gönderdiğiniz şikâyet, dili ve birimiyle saklanır ve ancak bir kişi kontrol ettikten sonra yayımlanır. Bir kararı paylaşırsanız bağlantıda başvuru türü, yazdığınız isim ve dosya numarası bulunur; bağlantıya sahip herkes bunları görebilir. Çerezsiz istatistik kullanırız. Reklam ortakları (Google AdSense, Adsterra) reklam göstermek ve ölçmek için çerez kullanabilir; bunu tarayıcı ayarlarından yönetebilirsiniz."
   ],
   "terms": [
    "Koşullar",

@@ -8,3 +8,4 @@ sites/plant-atlas/data/raw/
 dist-static/
 sites/space-atlas/data/raw/
 sites/fungi-atlas/data/raw/
+deploy/*/.dev.vars

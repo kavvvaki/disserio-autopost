@@ -14,7 +14,7 @@ export default {
    "certs": "Certificados",
    "queue": "La cola"
   },
-  "footer": "La Oficina de la Vida Normal es un proyecto satírico de Disserio. Aquí no hay organismos, formularios ni resoluciones reales. Tus datos nunca salen de tu navegador.",
+  "footer": "La Oficina de la Vida Normal es un proyecto satírico de Disserio. Aquí no hay organismos, formularios ni resoluciones reales. Los nombres que escribes nunca salen de tu navegador.",
   "pages": {
    "about": "Acerca de",
    "privacy": "Privacidad",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privacidad",
-   "Los nombres y textos que escribes se procesan solo en tu navegador y no se nos envían. Si compartes una resolución, el enlace contiene el tipo de solicitud, el nombre que escribiste y un número de expediente; cualquiera con el enlace puede verlos. Usamos estadísticas sin cookies. Los socios publicitarios (Google AdSense, Adsterra) pueden usar cookies para mostrar y medir anuncios; puedes controlarlo en la configuración de tu navegador."
+   "Los nombres que escribes en formularios y diplomas se procesan solo en tu navegador y no se nos envían. Para el Índice Global de Normalidad el sitio envía recuentos anónimos: el veredicto y la puntuación del test y el tipo de formulario presentado (sin nombre, sin cookie y sin guardar la dirección IP). Una queja que envíes al libro público se guarda con su idioma y departamento y se publica solo después de que una persona la revise. Si compartes una resolución, el enlace contiene el tipo de solicitud, el nombre introducido y un número de expediente; cualquiera con el enlace puede verlos. Usamos estadísticas sin cookies. Los socios publicitarios (Google AdSense, Adsterra) pueden usar cookies para mostrar y medir anuncios; puedes controlarlo en la configuración del navegador."
   ],
   "terms": [
    "Condiciones",

@@ -51,11 +51,17 @@ $('[data-take]')?.addEventListener('click', () => {
 });
 
 // ---------- forms → decision ----------
-function decide(app, ref) {
+// g: answers from the application wizard. Every document enclosed → rejected as suspicious (reason 8);
+// waiting since birth → postponed. Same reference + same answers always give the same decision.
+function decide(app, ref, g) {
   const r = rng(hash(ref)); const roll = r();
-  const kind = app.slug === 'monday-cancellation' ? 'rejected' : roll < 0.86 ? 'rejected' : roll < 0.97 ? 'pending' : 'approved';
-  return { kind, year: 2041 + Math.floor(r() * 59), reason: pick(r, REASONS[loc]), clause: pick(r, CLAUSES[loc]), next: pick(r, NEXT[loc]), officer: pick(r, D.officers) };
+  let kind = app.slug === 'monday-cancellation' ? 'rejected' : roll < 0.86 ? 'rejected' : roll < 0.97 ? 'pending' : 'approved';
+  const v = { kind, year: 2041 + Math.floor(r() * 59), reason: pick(r, REASONS[loc]), clause: pick(r, CLAUSES[loc]), next: pick(r, NEXT[loc]), officer: pick(r, D.officers) };
+  if (g && g.d === 'all') { v.kind = 'rejected'; v.reason = REASONS[loc][7] || v.reason; } else if (g && g.w === 3) v.kind = 'pending';
+  return v;
 }
+// anonymous counters for the Global Normality Index (no name, no cookie); silent if offline
+const ping = (path, body) => { try { fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => {}); } catch {} };
 const verdictText = (v) => (v.kind === 'rejected' ? D.rejected : v.kind === 'pending' ? fill(D.pending, { y: v.year }) : D.approved);
 const newRef = (form) => `NLO-${new Date().getFullYear()}-${form.replace('-', '')}-${pad(Math.floor(Math.random() * 1e6), 6)}`;
 const sealSvg = (size = 150) => `<svg class="doc-seal" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><defs><path id="dsp" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="2.5"/><text font-family="Oswald,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="currentColor"><textPath href="#dsp" textLength="268" lengthAdjust="spacingAndGlyphs">${esc(D.stampText)} ★ ${esc(D.stampText)} ★</textPath></text><path d="M60 41l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L60 69.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="currentColor"/></svg>`;
@@ -63,7 +69,7 @@ const sealSvg = (size = 150) => `<svg class="doc-seal" viewBox="0 0 120 120" wid
 const barcode = (ref) => { const r = rng(hash(ref)); let x = 0, bars = ''; while (x < 200) { const w = 1 + Math.floor(r() * 3); if (r() > 0.4) bars += `<rect x="${x}" y="0" width="${w}" height="34"/>`; x += w + 1; } return `<svg class="barcode" viewBox="0 0 200 34" width="200" height="34" aria-hidden="true" fill="currentColor">${bars}</svg>`; };
 
 function docHtml(s) {
-  const app = APP.get(s.a); const dept = DEPT.get(app.dept); const v = decide(app, s.r);
+  const app = APP.get(s.a); const dept = DEPT.get(app.dept); const v = decide(app, s.r, s.g);
   const appeals = (s.p || 0) > 0 ? `<section class="doc-appeals">${Array.from({ length: s.p }, (_, i) => { const rr = rng(hash(`${s.r}#${i}`)); return `<p><b>${esc(fill(D.appealed, { level: APPEAL_LEVELS[loc][Math.min(i, APPEAL_LEVELS[loc].length - 1)] }))}</b><br>${esc(fill(D.appealResult, { reason: pick(rr, REASONS[loc]) }))}</p>`; }).join('')}</section>` : '';
   return `<article class="paper doc doc-${v.kind}" data-doc>
 <header class="doc-head"><div>${sealSvg(64)}</div><div><p class="paper-kicker">${esc(tr(dept.t))}</p><h2>${esc(D.heading)}</h2></div><div class="doc-ref"><small>${esc(D.ref)}</small><b>${esc(s.r)}</b><small>${esc(D.date)}</small><b>${esc(fmtDate(new Date(s.d || Date.now())))}</b></div></header>
@@ -130,12 +136,12 @@ if (deskEl) {
     for (let i = 0; i < seq.length; i++) { stepEl.textContent = seq[i]; bar.style.width = `${pct[i]}%`; await new Promise((r) => setTimeout(r, still ? 120 : 650 + Math.random() * 450)); }
     ov.remove(); form.hidden = true; showDecision(result, s, true); result.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
     const again = document.createElement('button'); again.className = 'btn ghost'; again.type = 'button'; again.textContent = L.form.again; again.onclick = () => { result.hidden = true; form.hidden = false; form.scrollIntoView({ block: 'start' }); }; $('.doc-actions', result).append(again);
-    const n = store.get('filed', 0) + 1; store.set('filed', n);
+    const n = store.get('filed', 0) + 1; store.set('filed', n); ping('/api/file', { form: app.slug });
     try { const v = decide(app, s.r); keep({ k: 'decision', id: s.r, t: tr(app.t), v: verdictText(v), d: s.d, u: shareUrl(s) }); } catch {}
   });
 }
 const shared = $('[data-shared]');
-if (shared && location.hash.length > 2) { try { const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))); if (APP.has(s.a) && s.r && s.n) showDecision($('[data-result]', shared), s, true); } catch {} }
+if (shared && location.hash.length > 2) { try { const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))); if (APP.has(s.a) && s.r && s.n) { if (s.g && typeof s.g !== 'object') delete s.g; } if (APP.has(s.a) && s.r && s.n) showDecision($('[data-result]', shared), s, true); } catch {} }
 
 // ---------- certificates ----------
 const certDesk = $('[data-cert]');
@@ -160,6 +166,11 @@ if (certDesk) {
 }
 
 // ---------- the queue ----------
+// the ticket's stages: it moves forward when the queue moves, and gets sent back when something goes wrong
+const stEl = $('[data-stages]'); let stage = Math.min(store.get('stage', 0), 5);
+const drawStages = (back) => { if (!stEl) return; $$('li', stEl).forEach((li, k) => { li.classList.toggle('on', k === stage); li.classList.toggle('done', k < stage); }); if (back) toast((XL0.stage || {}).back || ''); };
+function stageStep(ev) { if (!stEl) return; const prev = stage; if (ev === 6 && stage < 4) stage++; else if ((ev === 3 || ev === 5) && stage > 0) stage = stage - 1; store.set('stage', stage); drawStages(stage < prev); }
+drawStages();
 const q = $('[data-queue]');
 if (q) {
   const tk = store.get('ticket', `B-${pad(48291, 5)}`); $('[data-q-ticket]').textContent = tk;
@@ -169,7 +180,7 @@ if (q) {
   $('[data-q-check]').addEventListener('click', () => {
     const r = Math.random(); const ev = L.queue; let i;
     if (r < 0.45) { ahead -= 1; i = 6; } else if (r < 0.6) { ahead += 1; i = 0; } else if (r < 0.7) { ahead += 1200; i = 3; } else if (r < 0.8) { i = 1; } else if (r < 0.88) { ahead += 1; i = 2; } else if (r < 0.95) { i = 4; } else { ahead += 48000; i = 5; }
-    store.set('ahead', ahead); draw(); const li = document.createElement('li'); li.textContent = ev[i]; log.prepend(li); while (log.children.length > 6) log.lastChild.remove();
+    store.set('ahead', ahead); draw(); stageStep(i); const li = document.createElement('li'); li.textContent = ev[i]; log.prepend(li); while (log.children.length > 6) log.lastChild.remove();
   });
 }
 
@@ -223,7 +234,7 @@ if (testEl) {
     const lv = LEVELS.find((l) => score <= l.max); const ref = `NLO-T-${pad(hash(`${score}-${Date.now()}`) % 1e6, 6)}`;
     testEl.innerHTML = `<article class="paper q-result"><p class="paper-kicker">${esc(L.doc.heading)} · ${esc(ref)}</p><h2>${esc(T.cert)}</h2><p class="q-verdict">${esc(tr(lv.t))}</p><p>${esc(tr(lv.d))}</p><p class="q-score">${esc(fill(T.score, { n: score }))}</p>${sealSvg(110)}</article>
 <div class="doc-actions"><button class="btn stamp-btn" type="button" data-t-save>${esc(T.save)}</button><button class="btn ghost" type="button" data-t-share>${esc(T.share)}</button><button class="btn ghost" type="button" data-t-again>${esc(T.again)}</button></div>`;
-    if (!still) thud();
+    if (!still) thud(); ping('/api/test', { level: LEVELS.indexOf(lv), score });
     $('[data-t-save]', testEl).onclick = (e) => { keep({ k: 'test', id: ref, t: T.cert, v: tr(lv.t), d: Date.now(), u: location.pathname }); e.target.disabled = true; toast(T.saved); };
     $('[data-t-share]', testEl).onclick = () => shareLink(location.href, `${T.cert}: ${tr(lv.t)}`);
     $('[data-t-again]', testEl).onclick = () => { i = 0; score = 0; step(); };
@@ -275,4 +286,92 @@ if (qb) {
   const sb = $('[data-board-sound]'); sb.onclick = () => { sound = !sound; sb.setAttribute('aria-pressed', String(sound)); sb.textContent = sound ? B.sound : B.soundOff; if (sound) ding(); };
   const fb = $('[data-board-full]'); fb.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else qb.requestFullscreen?.(); };
   document.addEventListener('fullscreenchange', () => { fb.textContent = document.fullscreenElement ? B.exit : B.full; });
+}
+
+// ================= third wave: application wizard, Global Normality Index, public complaint book =================
+// The wizard branches: department → its forms → documents you have. All documents → "how?" (the office gets
+// suspicious); none → how long you have waited, then mood; some → straight to mood. Then a name and the letter.
+const wizEl = $('[data-wiz]');
+if (wizEl) {
+  const W = XL.wiz; const F = L.form; const st = {}; const hist = [];
+  const card = (n, q, inner) => `<div class="q-card"><p class="q-n">${esc(fill(W.step, { n }))}</p><h2>${esc(q)}</h2>${inner}${hist.length ? `<p class="wiz-nav"><button type="button" class="btn ghost" data-back>${esc(W.back)}</button></p>` : ''}</div>`;
+  const opts = (list) => `<div class="q-opts">${list.map(([v, t], k) => `<button type="button" class="q-opt" data-v="${esc(String(v))}"><span>${k < 26 ? String.fromCharCode(65 + k) : ''}</span>${esc(t)}</button>`).join('')}</div>`;
+  const go = (step) => { hist.push(step); render(); };
+  const bind = (fn) => { $$('.q-opt', wizEl).forEach((b) => b.addEventListener('click', () => { b.classList.add('picked'); setTimeout(() => fn(b.dataset.v), still ? 0 : 180); })); const bk = $('[data-back]', wizEl); if (bk) bk.onclick = () => { hist.pop(); render(); }; $('.q-opt, input, textarea', wizEl)?.focus({ preventScroll: true }); };
+  const letter = () => { const app = APP.get(st.app); const dept = DEPT.get(app.dept); const req = tr(app.req) || [];
+    const docs = (st.docs || []).map((i) => req[i]).filter(Boolean);
+    return [fill(W.to, { dept: tr(dept.t) }), fill(W.l1, { name: st.name, form: `${tr(app.t)} (${app.form})` }), docs.length ? fill(W.l2docs, { docs: docs.join('; ') }) : W.l2none, st.since != null ? fill(W.l3, { since: F.since[st.since] }) : '', st.opt4a != null ? W.q4aOpts[st.opt4a] + '.' : '', st.mood != null ? fill(W.l4, { mood: F.moods[st.mood] }) : '', W.l5].filter(Boolean); };
+  function render() {
+    const step = hist.at(-1) || 'dept'; const n = hist.length || 1;
+    if (step === 'dept') { wizEl.innerHTML = card(n, W.q1, opts(DEPTS.map((d) => [d.slug, tr(d.t)]))); bind((v) => { st.dept = v; st.mood = null; go('app'); }); }
+    else if (step === 'app') { wizEl.innerHTML = card(n, W.q2, opts(APPS.filter((a) => a.dept === st.dept).map((a) => [a.slug, tr(a.t)]))); bind((v) => { st.app = v; go('docs'); }); }
+    else if (step === 'docs') {
+      const req = tr(APP.get(st.app).req) || [];
+      wizEl.innerHTML = card(n, W.q3, `<form class="wiz-docs">${req.map((r, i) => `<label class="q-opt chk"><input type="checkbox" value="${i}"> ${esc(r)}</label>`).join('')}<div class="wiz-row"><button type="button" class="btn ghost" data-none>${esc(W.none)}</button><button type="submit" class="btn stamp-btn">${esc(W.next)}</button></div></form>`);
+      bind(() => {}); const f = $('.wiz-docs', wizEl);
+      const after = (list) => { st.docs = list; st.since = null; st.opt4a = null; go(list.length === req.length && req.length ? 'how' : list.length ? 'mood' : 'wait'); };
+      f.onsubmit = (e) => { e.preventDefault(); after($$('input:checked', f).map((x) => +x.value)); };
+      $('[data-none]', f).onclick = () => after([]);
+    }
+    else if (step === 'how') { wizEl.innerHTML = card(n, W.q4a, opts(W.q4aOpts.map((t, i) => [i, t]))); bind((v) => { st.opt4a = +v; go('name'); }); }
+    else if (step === 'wait') { wizEl.innerHTML = card(n, W.q4b, opts(F.since.map((t, i) => [i, t]))); bind((v) => { st.since = +v; go('mood'); }); }
+    else if (step === 'mood') { wizEl.innerHTML = card(n, W.q5, opts(F.moods.map((t, i) => [i, t]))); bind((v) => { st.mood = +v; go('name'); }); }
+    else if (step === 'name') {
+      wizEl.innerHTML = card(n, W.qName, `<form class="wiz-name"><input name="n" required maxlength="80" placeholder="${esc(W.namePh)}" value="${esc(st.name || '')}"><button class="btn stamp-btn" type="submit">${esc(W.next)}</button></form>`);
+      bind(() => {}); $('.wiz-name', wizEl).onsubmit = (e) => { e.preventDefault(); const v = e.target.n.value.trim(); if (!v) return; st.name = v; go('letter'); };
+    }
+    else if (step === 'letter') {
+      wizEl.innerHTML = `<article class="paper wiz-letter"><p class="paper-kicker">${esc(W.letter)}</p>${letter().map((l) => `<p>${esc(l)}</p>`).join('')}<p class="wiz-sign">${esc(st.name)} · ${esc(fmtDate(new Date()))}</p></article><div class="doc-actions"><button class="btn stamp-btn" type="button" data-send>${esc(W.submit)}</button><button class="btn ghost" type="button" data-back>${esc(W.back)}</button><button class="btn ghost" type="button" data-restart>${esc(W.restart)}</button></div>`;
+      $('[data-back]', wizEl).onclick = () => { hist.pop(); render(); };
+      $('[data-restart]', wizEl).onclick = () => { hist.length = 0; for (const k of Object.keys(st)) delete st[k]; $('[data-result]').hidden = true; render(); };
+      $('[data-send]', wizEl).onclick = async (e) => {
+        e.target.disabled = true; const app = APP.get(st.app); const req = tr(app.req) || [];
+        const g = { d: st.docs.length && st.docs.length === req.length ? 'all' : st.docs.length ? 'some' : 'none' }; if (st.since != null) g.w = st.since;
+        const s = { a: app.slug, n: st.name, r: newRef(app.form), d: Date.now(), g };
+        const ov = document.createElement('div'); ov.className = 'processing'; ov.innerHTML = `<div class="proc-card"><p class="proc-title">${esc(F.processing)}</p><p class="proc-step" data-step></p><div class="proc-bar"><i data-bar></i></div><p class="proc-ref">${esc(s.r)}</p></div>`; document.body.append(ov);
+        const seq = STEPS[loc]; const pct = [8, 19, 4, 46, 71, 63, 99];
+        for (let i = 0; i < seq.length; i++) { $('[data-step]', ov).textContent = seq[i]; $('[data-bar]', ov).style.width = `${pct[i]}%`; await new Promise((r) => setTimeout(r, still ? 80 : 520)); }
+        ov.remove(); const box = $('[data-result]'); showDecision(box, s, true); box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+        store.set('filed', store.get('filed', 0) + 1); ping('/api/file', { form: app.slug });
+        try { keep({ k: 'decision', id: s.r, t: tr(app.t), v: verdictText(decide(app, s.r, g)), d: s.d, u: shareUrl(s) }); } catch {}
+      };
+    }
+  }
+  render();
+}
+
+// Global Normality Index: real aggregates from /api/index. Below 30 test results the office shows no averages.
+const gniEl = $('[data-gni]');
+if (gniEl) {
+  const G = XL.gni; const forms = JSON.parse($('#gni-forms').textContent); const nf = (n) => Number(n).toLocaleString(loc);
+  const fillBars = (key, get) => { const lis = $$(`[data-gni-${key}] li`, gniEl); const vals = lis.map((li) => get(li.dataset.k) || 0); const max = Math.max(1, ...vals);
+    lis.forEach((li, i) => { $('i', li).style.width = `${(vals[i] / max) * 100}%`; $('b', li).textContent = nf(vals[i]); }); };
+  fetch('/api/index').then((r) => (r.ok ? r.json() : Promise.reject())).then((x) => {
+    $('[data-gni-v="tests"]', gniEl).textContent = nf(x.tests); $('[data-gni-v="filings"]', gniEl).textContent = nf(x.filings);
+    const enough = x.tests >= 30; const msg = $('[data-gni-msg]', gniEl);
+    if (enough) $('[data-gni-v="avg"]', gniEl).textContent = `${x.avg.toLocaleString(loc)} / 30`; else { msg.hidden = false; msg.textContent = fill(G.collecting, { n: nf(x.tests) }); }
+    fillBars('levels', (k) => x.levels[+k]); fillBars('depts', (k) => x.depts[k]);
+    $('[data-gni-top]', gniEl).innerHTML = x.top.filter(([f]) => forms[f]).map(([f, n]) => `<li><a href="${forms[f][1]}">${esc(forms[f][0])}</a> <b>${nf(n)}</b></li>`).join('') || '<li>—</li>';
+  }).catch(() => { const msg = $('[data-gni-msg]', gniEl); msg.hidden = false; msg.textContent = G.offline; });
+}
+
+// Public complaint book: approved complaints from every language; new ones wait for a person to check them.
+const bookForm = $('[data-book-form]');
+if (bookForm) {
+  const B = XL.book; const depts = JSON.parse($('#book-depts').textContent); const list = $('[data-book-list]'); const msg = $('[data-book-msg]'); let items = [], mode = 'mine';
+  const ta = bookForm.body, cnt = $('[data-book-count]'); ta.addEventListener('input', () => { cnt.textContent = `${ta.value.length}/280`; });
+  const draw = () => { const show = mode === 'mine' ? items.filter((c) => c.loc === loc) : items;
+    list.innerHTML = show.length ? show.map((c) => `<li class="book-item" lang="${esc(c.loc)}"><p>${esc(c.body)}</p><small>${esc(c.dept && depts[c.dept] ? depts[c.dept] : '')}${c.dept && depts[c.dept] ? ' · ' : ''}${esc(c.loc.toUpperCase())} · ${esc(c.created)}</small><button type="button" class="book-rep" data-rep="${c.id}">${esc(B.report)}</button></li>`).join('') : `<li class="book-empty">${esc(B.empty)}</li>`;
+    $$('[data-rep]', list).forEach((b) => { b.onclick = () => { ping(`/api/complaints/${b.dataset.rep}/report`, {}); b.disabled = true; b.textContent = B.reported; }; }); };
+  $$('[data-book-f]').forEach((b) => { b.onclick = () => { mode = b.dataset.bookF; $$('[data-book-f]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); draw(); }; });
+  fetch('/api/complaints').then((r) => r.json()).then((x) => { items = x.items || []; if (!items.some((c) => c.loc === loc) && items.length) $('[data-book-f="all"]').click(); else draw(); }).catch(() => { list.innerHTML = `<li class="book-empty">${esc(B.err.server)}</li>`; });
+  bookForm.addEventListener('submit', async (e) => {
+    e.preventDefault(); const btn = $('button[type=submit]', bookForm); btn.disabled = true; msg.hidden = false; msg.className = 'book-msg';
+    try {
+      const r = await fetch('/api/complaints', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loc, dept: bookForm.dept.value, body: ta.value, hp: bookForm.hp.value }) });
+      const x = await r.json().catch(() => ({}));
+      if (x.ok) { msg.textContent = B.sent; msg.classList.add('ok'); ta.value = ''; cnt.textContent = '0/280'; try { thud(); } catch {} } else { msg.textContent = B.err[x.reason] || B.err.server; msg.classList.add('no'); }
+    } catch { msg.textContent = B.err.server; msg.classList.add('no'); }
+    btn.disabled = false;
+  });
 }

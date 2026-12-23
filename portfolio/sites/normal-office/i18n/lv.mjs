@@ -14,7 +14,7 @@ export default {
    "certs": "Apliecības",
    "queue": "Rinda"
   },
-  "footer": "Normālas dzīves birojs ir Disserio satīrisks projekts. Šeit nav īstu iestāžu, veidlapu vai lēmumu. Jūsu dati nekad neatstāj pārlūku.",
+  "footer": "Normālas dzīves birojs ir Disserio satīrisks projekts. Šeit nav īstu iestāžu, veidlapu vai lēmumu. Ievadītie vārdi nekad neatstāj pārlūku.",
   "pages": {
    "about": "Par projektu",
    "privacy": "Privātums",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privātums",
-   "Jūsu ievadītie vārdi un teksti tiek apstrādāti tikai jūsu pārlūkā un netiek sūtīti mums. Ja kopīgojat lēmumu, saitē ir iesnieguma veids, ievadītais vārds un lietas numurs; tos redz ikviens, kam ir saite. Mēs izmantojam statistiku bez sīkdatnēm. Reklāmas partneri (Google AdSense, Adsterra) var izmantot sīkdatnes reklāmu rādīšanai un mērīšanai; to var pārvaldīt pārlūka iestatījumos."
+   "Vārdi, ko ievadāt veidlapās un apliecībās, tiek apstrādāti tikai jūsu pārlūkā un netiek sūtīti mums. Globālajam normalitātes indeksam vietne sūta anonīmus skaitītājus: testa spriedumu un rezultātu un iesniegtās veidlapas veidu (bez vārda, bez sīkdatnes, IP adrese netiek saglabāta). Sūdzība, ko nosūtāt publiskajai grāmatai, tiek glabāta kopā ar valodu un nodaļu un publicēta tikai pēc tam, kad to pārbaudījis cilvēks. Ja kopīgojat lēmumu, saitē ir iesnieguma veids, ievadītais vārds un lietas numurs; tos redz ikviens, kam ir saite. Mēs izmantojam statistiku bez sīkdatnēm. Reklāmas partneri (Google AdSense, Adsterra) var izmantot sīkdatnes reklāmu rādīšanai un mērīšanai; to var pārvaldīt pārlūka iestatījumos."
   ],
   "terms": [
    "Noteikumi",

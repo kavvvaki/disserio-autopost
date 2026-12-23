@@ -14,7 +14,7 @@ export default {
    "certs": "Diplomer",
    "queue": "Kø"
   },
-  "footer": "Direktoratet for normalt liv er et satirisk prosjekt fra Disserio. Her finnes ingen ekte etater, skjemaer eller vedtak. Dataene dine forlater aldri nettleseren.",
+  "footer": "Direktoratet for normalt liv er et satirisk prosjekt fra Disserio. Her finnes ingen ekte etater, skjemaer eller vedtak. Navn du skriver, forlater aldri nettleseren.",
   "pages": {
    "about": "Om",
    "privacy": "Personvern",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Personvern",
-   "Navn og tekst du skriver behandles bare i nettleseren og sendes ikke til oss. Deler du et vedtak, inneholder lenken søknadstypen, navnet du skrev og saksnummeret; alle med lenken kan se dem. Vi bruker statistikk uten informasjonskapsler. Annonsepartnere (Google AdSense, Adsterra) kan bruke informasjonskapsler for å vise og måle annonser; det styrer du i nettleserens innstillinger."
+   "Navn du skriver i skjemaer og diplomer, behandles bare i nettleseren din og sendes ikke til oss. Til det globale normalitetsindekset sender nettstedet anonyme tellinger: testens dom og score og typen innsendt skjema (uten navn, uten informasjonskapsel, uten lagret IP-adresse). En klage du sender til den offentlige boka, lagres med språk og avdeling og publiseres først når et menneske har sjekket den. Hvis du deler et vedtak, inneholder lenken søknadstype, navnet du skrev og et saksnummer; alle med lenken kan se dem. Vi bruker statistikk uten informasjonskapsler. Annonsepartnere (Google AdSense, Adsterra) kan bruke informasjonskapsler til å vise og måle annonser; dette kan du styre i nettleserinnstillingene."
   ],
   "terms": [
    "Vilkår",

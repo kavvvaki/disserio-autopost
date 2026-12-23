@@ -14,7 +14,7 @@ export default {
    "certs": "Potvrde",
    "queue": "Red"
   },
-  "footer": "Ured za normalan život satirični je projekt Disserija. Ovdje nema pravih ustanova, obrazaca ni rješenja. Vaši podaci nikad ne napuštaju preglednik.",
+  "footer": "Ured za normalan život satirični je projekt Disserija. Ovdje nema pravih ustanova, obrazaca ni rješenja. Upisana imena nikad ne napuštaju preglednik.",
   "pages": {
    "about": "O projektu",
    "privacy": "Privatnost",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privatnost",
-   "Imena i tekstovi koje upišete obrađuju se samo u vašem pregledniku i ne šalju nam se. Ako podijelite rješenje, poveznica sadrži vrstu zahtjeva, upisano ime i broj predmeta; vidi ih svatko tko ima poveznicu. Koristimo statistiku bez kolačića. Oglašivački partneri (Google AdSense, Adsterra) mogu koristiti kolačiće za prikaz i mjerenje oglasa; to možete urediti u postavkama preglednika."
+   "Imena koja upišete u obrasce i diplome obrađuju se samo u vašem pregledniku i ne šalju se nama. Za Globalni indeks normalnosti stranica šalje anonimne brojeve: presudu i rezultat testa te vrstu predanog obrasca (bez imena, bez kolačića, bez spremanja IP adrese). Žalba koju pošaljete u javnu knjigu sprema se s jezikom i odjelom i objavljuje tek nakon što je pregleda čovjek. Ako podijelite rješenje, poveznica sadrži vrstu zahtjeva, upisano ime i broj predmeta; svatko s poveznicom može ih vidjeti. Koristimo statistiku bez kolačića. Oglašivački partneri (Google AdSense, Adsterra) mogu koristiti kolačiće za prikaz i mjerenje oglasa; to možete podesiti u pregledniku."
   ],
   "terms": [
    "Uvjeti",

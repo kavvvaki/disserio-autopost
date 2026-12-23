@@ -14,7 +14,7 @@ export default {
    "certs": "Diplômes",
    "queue": "La file"
   },
-  "footer": "Le Bureau de la Vie Normale est un projet satirique de Disserio. Aucune administration, aucun formulaire, aucune décision réels. Vos données ne quittent jamais votre navigateur.",
+  "footer": "Le Bureau de la Vie Normale est un projet satirique de Disserio. Aucune administration, aucun formulaire, aucune décision réels. Les noms que vous saisissez ne quittent jamais votre navigateur.",
   "pages": {
    "about": "À propos",
    "privacy": "Confidentialité",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Confidentialité",
-   "Les noms et textes que vous saisissez sont traités uniquement dans votre navigateur et ne nous sont pas envoyés. Si vous partagez une décision, le lien contient le type de demande, le nom saisi et un numéro de dossier ; toute personne ayant le lien peut les voir. Nous utilisons des statistiques sans cookies. Les partenaires publicitaires (Google AdSense, Adsterra) peuvent utiliser des cookies pour afficher et mesurer les annonces ; vous pouvez le gérer dans les réglages de votre navigateur."
+   "Les noms saisis dans les formulaires et les certificats sont traités uniquement dans votre navigateur et ne nous sont pas envoyés. Pour l’Indice mondial de normalité, le site envoie des comptages anonymes : le verdict et le score du test, et le type de formulaire déposé (sans nom, sans cookie, sans adresse IP enregistrée). Une plainte envoyée au livre public est conservée avec sa langue et son service, et publiée seulement après vérification par une personne. Si vous partagez une décision, le lien contient le type de demande, le nom saisi et un numéro de dossier ; toute personne ayant le lien peut les voir. Nous utilisons des statistiques sans cookies. Les partenaires publicitaires (Google AdSense, Adsterra) peuvent utiliser des cookies pour afficher et mesurer les publicités ; vous pouvez le régler dans votre navigateur."
   ],
   "terms": [
    "Conditions",

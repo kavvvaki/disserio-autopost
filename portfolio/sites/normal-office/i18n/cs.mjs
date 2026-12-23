@@ -14,7 +14,7 @@ export default {
    "certs": "Osvědčení",
    "queue": "Fronta"
   },
-  "footer": "Úřad pro normální život je satirický projekt Disserio. Nejsou tu žádné skutečné úřady, formuláře ani rozhodnutí. Vaše data nikdy neopustí prohlížeč.",
+  "footer": "Úřad pro normální život je satirický projekt Disserio. Nejsou tu žádné skutečné úřady, formuláře ani rozhodnutí. Zadaná jména nikdy neopustí prohlížeč.",
   "pages": {
    "about": "O projektu",
    "privacy": "Soukromí",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Soukromí",
-   "Jména a texty, které zadáte, se zpracovávají jen ve vašem prohlížeči a neposílají se nám. Když rozhodnutí sdílíte, odkaz obsahuje typ žádosti, zadané jméno a číslo jednací; uvidí je každý, kdo má odkaz. Používáme statistiky bez cookies. Reklamní partneři (Google AdSense, Adsterra) mohou používat cookies k zobrazování a měření reklam; to lze řídit v nastavení prohlížeče."
+   "Jména zadaná do formulářů a diplomů se zpracovávají jen ve vašem prohlížeči a neposílají se nám. Pro Globální index normálnosti web posílá anonymní počty: verdikt a skóre testu a typ podaného formuláře (bez jména, bez cookie, bez uložené IP adresy). Stížnost odeslaná do veřejné knihy se ukládá s jazykem a odborem a zveřejní se až po kontrole člověkem. Pokud sdílíte rozhodnutí, odkaz obsahuje typ žádosti, zadané jméno a číslo jednací; kdokoli s odkazem je uvidí. Používáme statistiky bez cookies. Reklamní partneři (Google AdSense, Adsterra) mohou používat cookies k zobrazování a měření reklam; to lze nastavit v prohlížeči."
   ],
   "terms": [
    "Podmínky",

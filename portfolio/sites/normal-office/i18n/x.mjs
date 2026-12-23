@@ -1,5 +1,5 @@
 // Strings for the second wave of pages (test, labyrinth, archive, board) and the new home blocks.
-export default {
+const X = {
   en: {
     u: { y: 'y', d: 'd', years: '≈ {n} years' },
     nav: { test: 'Normality test', appeal: 'Appeals', archive: 'My archive', board: 'Queue board' },
@@ -37,3 +37,6 @@ export default {
     board: { title: 'Табло очереди — Бюро нормальной жизни', description: 'Табло электронной очереди на весь экран со звуком «дзынь». Выведите на второй монитор и ждите со вкусом.', h1: 'Табло очереди', lead: 'Весь экран, крупные номера и «дзынь» по желанию. После открытия работает без интернета.', now: 'Сейчас обслуживается', window: 'Окно', called: 'Недавно вызваны', sound: 'Звук включён', soundOff: 'Звук выключен', full: 'На весь экран', exit: 'Выйти из полноэкранного режима', ticker: ['Окно № 4 закрыто на обед до следующего обеда.', 'Сохраняйте талон до конца жизни.', 'Граждане с талоном Б обслуживаются после граждан с талоном А и раньше никого.', 'Кулер работает как декорация.', 'Сегодня нормальный день. Наверное.'] },
   },
 };
+import W from './x2.mjs';
+for (const k of Object.keys(W)) for (const [sub, v] of Object.entries(W[k])) X[k][sub] = X[k][sub] && typeof v === 'object' && !Array.isArray(v) ? { ...X[k][sub], ...v } : v;
+export default X;

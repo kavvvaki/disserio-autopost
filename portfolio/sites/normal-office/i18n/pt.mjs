@@ -14,7 +14,7 @@ export default {
    "certs": "Certificados",
    "queue": "A fila"
   },
-  "footer": "A Repartição da Vida Normal é um projeto satírico da Disserio. Aqui não há órgãos, formulários ou decisões reais. Seus dados nunca saem do seu navegador.",
+  "footer": "A Repartição da Vida Normal é um projeto satírico da Disserio. Aqui não há órgãos, formulários ou decisões reais. Os nomes que você digita nunca saem do seu navegador.",
   "pages": {
    "about": "Sobre",
    "privacy": "Privacidade",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privacidade",
-   "Os nomes e textos que você digita são processados apenas no seu navegador e não são enviados para nós. Se você compartilhar uma decisão, o link contém o tipo de pedido, o nome digitado e um número de protocolo; qualquer pessoa com o link pode vê-los. Usamos estatísticas sem cookies. Parceiros de publicidade (Google AdSense, Adsterra) podem usar cookies para exibir e medir anúncios; você pode controlar isso nas configurações do navegador."
+   "Os nomes que você digita em formulários e certificados são processados só no seu navegador e não nos são enviados. Para o Índice Global de Normalidade o site envia contagens anônimas: o veredicto e a pontuação do teste e o tipo de formulário enviado (sem nome, sem cookie, sem guardar o endereço IP). Uma reclamação enviada ao livro público é guardada com a língua e o departamento e só é publicada depois de uma pessoa verificá-la. Se você compartilhar uma decisão, o link contém o tipo de pedido, o nome digitado e um número de processo; qualquer pessoa com o link pode vê-los. Usamos estatísticas sem cookies. Parceiros de publicidade (Google AdSense, Adsterra) podem usar cookies para mostrar e medir anúncios; você pode controlar isso nas configurações do navegador."
   ],
   "terms": [
    "Termos",

@@ -14,7 +14,7 @@ export default {
    "certs": "Todistukset",
    "queue": "Jono"
   },
-  "footer": "Normaalin elämän virasto on Disserion satiirinen projekti. Täällä ei ole oikeita virastoja, lomakkeita tai päätöksiä. Tietosi eivät koskaan poistu selaimestasi.",
+  "footer": "Normaalin elämän virasto on Disserion satiirinen projekti. Täällä ei ole oikeita virastoja, lomakkeita tai päätöksiä. Kirjoittamasi nimet eivät koskaan poistu selaimestasi.",
   "pages": {
    "about": "Tietoa",
    "privacy": "Tietosuoja",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Tietosuoja",
-   "Kirjoittamasi nimet ja tekstit käsitellään vain selaimessasi eikä niitä lähetetä meille. Jos jaat päätöksen, linkki sisältää hakemuksen tyypin, kirjoittamasi nimen ja diaarinumeron; kuka tahansa linkin saanut näkee ne. Käytämme evästeetöntä tilastointia. Mainoskumppanit (Google AdSense, Adsterra) voivat käyttää evästeitä mainosten näyttämiseen ja mittaamiseen; voit hallita tätä selaimen asetuksista."
+   "Lomakkeisiin ja kunniakirjoihin kirjoittamasi nimet käsitellään vain selaimessasi eikä niitä lähetetä meille. Maailmanlaajuista normaaliusindeksiä varten sivusto lähettää nimettömiä laskureita: testin tuomion ja pisteet sekä jätetyn lomakkeen tyypin (ei nimeä, ei evästettä, IP-osoitetta ei tallenneta). Julkiseen kirjaan lähettämäsi valitus tallennetaan kielen ja osaston kanssa, ja se julkaistaan vasta, kun ihminen on tarkistanut sen. Jos jaat päätöksen, linkki sisältää hakemuksen tyypin, kirjoittamasi nimen ja diaarinumeron; kuka tahansa linkin saanut näkee ne. Käytämme evästeettömiä tilastoja. Mainoskumppanit (Google AdSense, Adsterra) voivat käyttää evästeitä mainosten näyttämiseen ja mittaamiseen; voit hallita tätä selaimen asetuksissa."
   ],
   "terms": [
    "Ehdot",

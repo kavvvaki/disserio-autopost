@@ -14,7 +14,7 @@ export default {
    "certs": "Vyeti",
    "queue": "Foleni"
   },
-  "footer": "Ofisi ya Maisha ya Kawaida ni mradi wa kejeli wa Disserio. Hakuna ofisi, fomu wala maamuzi halisi hapa. Data yako haiondoki kamwe kwenye kivinjari chako.",
+  "footer": "Ofisi ya Maisha ya Kawaida ni mradi wa kejeli wa Disserio. Hakuna ofisi, fomu wala maamuzi halisi hapa. Majina unayoandika hayaondoki kamwe kwenye kivinjari chako.",
   "pages": {
    "about": "Kuhusu mradi",
    "privacy": "Faragha",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Faragha",
-   "Majina na maandishi unayoandika yanashughulikiwa kwenye kivinjari chako tu na hayatumwi kwetu. Ukishiriki uamuzi, kiungo kina aina ya ombi, jina uliloandika na namba ya faili; yeyote mwenye kiungo anaweza kuviona. Tunatumia takwimu bila vidakuzi. Washirika wa matangazo (Google AdSense, Adsterra) wanaweza kutumia vidakuzi kuonyesha na kupima matangazo; unaweza kudhibiti hili kwenye mipangilio ya kivinjari."
+   "Majina unayoandika kwenye fomu na vyeti yanashughulikiwa kwenye kivinjari chako tu na hayatumwi kwetu. Kwa ajili ya Fahirisi ya Ukawaida Duniani, tovuti hutuma hesabu bila majina: hukumu na alama ya jaribio na aina ya fomu iliyowasilishwa (bila jina, bila kidakuzi, bila kuhifadhi anwani ya IP). Lalamiko unalotuma kwenye kitabu cha umma huhifadhiwa pamoja na lugha na idara yake, na huchapishwa tu baada ya mtu kulikagua. Ukishiriki uamuzi, kiungo kina aina ya ombi, jina uliloandika na namba ya faili; yeyote mwenye kiungo anaweza kuviona. Tunatumia takwimu bila vidakuzi. Washirika wa matangazo (Google AdSense, Adsterra) wanaweza kutumia vidakuzi kuonyesha na kupima matangazo; unaweza kudhibiti hili kwenye mipangilio ya kivinjari."
   ],
   "terms": [
    "Masharti",

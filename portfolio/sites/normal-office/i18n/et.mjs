@@ -14,7 +14,7 @@ export default {
    "certs": "Tunnistused",
    "queue": "Järjekord"
   },
-  "footer": "Normaalse Elu Amet on Disserio satiiriline projekt. Siin pole päris ameteid, vorme ega otsuseid. Sinu andmed ei lahku kunagi brauserist.",
+  "footer": "Normaalse Elu Amet on Disserio satiiriline projekt. Siin pole päris ameteid, vorme ega otsuseid. Sisestatud nimed ei lahku kunagi brauserist.",
   "pages": {
    "about": "Projektist",
    "privacy": "Privaatsus",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privaatsus",
-   "Sisestatud nimesid ja tekste töödeldakse ainult sinu brauseris ning neid meile ei saadeta. Kui jagad otsust, sisaldab link taotluse liiki, sisestatud nime ja menetlusnumbrit; neid näeb igaüks, kellel on link. Kasutame küpsisteta statistikat. Reklaamipartnerid (Google AdSense, Adsterra) võivad kasutada küpsiseid reklaamide näitamiseks ja mõõtmiseks; seda saad juhtida brauseri seadetes."
+   "Vormidesse ja tunnistustele sisestatud nimesid töödeldakse ainult sinu brauseris ning neid meile ei saadeta. Ülemaailmse normaalsusindeksi jaoks saadab leht anonüümseid loendeid: testi hinnangu ja skoori ning esitatud vormi liigi (ilma nimeta, küpsiseta ja IP-aadressi salvestamata). Avalikku raamatusse saadetud kaebus salvestatakse koos keele ja osakonnaga ning avaldatakse alles pärast inimese ülevaatust. Kui jagad otsust, sisaldab link taotluse liiki, sisestatud nime ja menetlusnumbrit; neid näeb igaüks, kellel on link. Kasutame küpsisteta statistikat. Reklaamipartnerid (Google AdSense, Adsterra) võivad kasutada küpsiseid reklaamide näitamiseks ja mõõtmiseks; seda saad juhtida brauseri seadetes."
   ],
   "terms": [
    "Tingimused",

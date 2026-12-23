@@ -33,3 +33,21 @@ test('every page renders with no leftovers', async () => {
   }
   assert.equal((await R.route({ locales: cfg.locales, loc: 'en', L: en, assets: {}, origin: 'https://x' }, '/en/apply/nope/')).status, 404);
 });
+test('third wave: wizard, index and complaint book pages exist in every locale and in the sitemap', async () => {
+  const all = R.staticPaths(null, cfg.locales);
+  for (const loc of cfg.locales) for (const p of ['wizard', 'index', 'complaints']) assert.ok(all.includes(`/${loc}/${p}/`), `${loc}/${p}`);
+  const r = await R.route({ locales: cfg.locales, loc: 'en', L: en, assets: {}, origin: 'https://x' }, '/en/complaints/');
+  assert.match(r.html, /data-book-form/); assert.match(r.html, /name="hp"/);
+  assert.match((await R.route({ locales: cfg.locales, loc: 'en', L: en, assets: {}, origin: 'https://x' }, '/en/queue/')).html, /data-stages/);
+});
+test('complaint screening rejects links, phone numbers, insults and accepts plain complaints', async () => {
+  const { screen } = await import('../deploy/normallife/worker.mjs');
+  assert.equal(screen('The form asks for a stamp only this form provides.'), null);
+  assert.equal(screen('Очередь к врачу на 2041 год, и это ещё повезло.'), null);
+  assert.equal(screen('short'), 'short');
+  assert.equal(screen('x'.repeat(10) + ' ' + 'y'.repeat(280)), 'long');
+  assert.equal(screen('visit example.com for answers'), 'link');
+  assert.equal(screen('write me at @someone please today'), 'link');
+  assert.equal(screen('call me +7 912 345 67 89 tonight'), 'number');
+  assert.equal(screen('this office is shit and slow'), 'words');
+});

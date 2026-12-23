@@ -14,7 +14,7 @@ export default {
    "certs": "Certificate",
    "queue": "Coadă"
   },
-  "footer": "Oficiul pentru Viață Normală este un proiect satiric Disserio. Nu există aici instituții, formulare sau decizii reale. Datele tale nu părăsesc niciodată browserul.",
+  "footer": "Oficiul pentru Viață Normală este un proiect satiric Disserio. Nu există aici instituții, formulare sau decizii reale. Numele pe care le scrii nu părăsesc niciodată browserul.",
   "pages": {
    "about": "Despre",
    "privacy": "Confidențialitate",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Confidențialitate",
-   "Numele și textele pe care le scrii sunt procesate doar în browserul tău și nu ne sunt trimise. Dacă distribui o decizie, linkul conține tipul cererii, numele scris și numărul de înregistrare; oricine are linkul le poate vedea. Folosim statistici fără cookie-uri. Partenerii de publicitate (Google AdSense, Adsterra) pot folosi cookie-uri pentru afișarea și măsurarea reclamelor; le poți controla din setările browserului."
+   "Numele scrise în formulare și diplome sunt procesate doar în browserul tău și nu ne sunt trimise. Pentru Indicele global al normalității, site-ul trimite numărători anonime: verdictul și scorul testului și tipul formularului depus (fără nume, fără cookie, fără a salva adresa IP). O reclamație trimisă în registrul public este păstrată împreună cu limba și departamentul și publicată doar după ce o verifică un om. Dacă distribui o decizie, linkul conține tipul cererii, numele introdus și un număr de dosar; oricine are linkul le poate vedea. Folosim statistici fără cookie-uri. Partenerii de publicitate (Google AdSense, Adsterra) pot folosi cookie-uri pentru afișarea și măsurarea reclamelor; poți controla asta din setările browserului."
   ],
   "terms": [
    "Termeni",

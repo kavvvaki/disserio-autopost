@@ -14,7 +14,7 @@ export default {
    "certs": "Intyg",
    "queue": "Kö"
   },
-  "footer": "Myndigheten för normalt liv är ett satiriskt projekt av Disserio. Här finns inga riktiga myndigheter, blanketter eller beslut. Dina uppgifter lämnar aldrig webbläsaren.",
+  "footer": "Myndigheten för normalt liv är ett satiriskt projekt av Disserio. Här finns inga riktiga myndigheter, blanketter eller beslut. Namn du skriver lämnar aldrig webbläsaren.",
   "pages": {
    "about": "Om",
    "privacy": "Integritet",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Integritet",
-   "Namn och text du skriver behandlas bara i din webbläsare och skickas inte till oss. Om du delar ett beslut innehåller länken typ av ansökan, namnet du skrev och diarienumret; alla med länken kan se dem. Vi använder statistik utan kakor. Annonspartner (Google AdSense, Adsterra) kan använda kakor för att visa och mäta annonser; det styr du i webbläsarens inställningar."
+   "Namn som du skriver i blanketter och diplom behandlas bara i din webbläsare och skickas inte till oss. För det globala normalitetsindexet skickar sajten anonyma räkningar: testets utlåtande och poäng samt typen av inlämnad blankett (inget namn, ingen cookie, ingen sparad IP-adress). Ett klagomål som du skickar till den offentliga boken sparas med språk och avdelning och publiceras först när en människa har granskat det. Om du delar ett beslut innehåller länken ärendetyp, det namn du skrev och ett diarienummer; alla med länken kan se dem. Vi använder statistik utan cookies. Annonspartner (Google AdSense, Adsterra) kan använda cookies för att visa och mäta annonser; det kan du styra i webbläsarens inställningar."
   ],
   "terms": [
    "Villkor",

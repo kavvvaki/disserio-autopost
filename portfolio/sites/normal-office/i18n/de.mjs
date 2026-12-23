@@ -14,7 +14,7 @@ export default {
    "certs": "Urkunden",
    "queue": "Warteschlange"
   },
-  "footer": "Das Amt für normales Leben ist ein satirisches Projekt von Disserio. Echte Behörden, Formulare oder Bescheide gibt es hier nicht. Ihre Daten verlassen Ihren Browser nicht.",
+  "footer": "Das Amt für normales Leben ist ein satirisches Projekt von Disserio. Echte Behörden, Formulare oder Bescheide gibt es hier nicht. Eingegebene Namen verlassen Ihren Browser nicht.",
   "pages": {
    "about": "Über uns",
    "privacy": "Datenschutz",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Datenschutz",
-   "Namen und Texte, die Sie eingeben, werden nur in Ihrem Browser verarbeitet und nicht an uns gesendet. Wenn Sie einen Bescheid teilen, enthält der Link die Art des Antrags, den eingegebenen Namen und ein Aktenzeichen; jeder mit dem Link kann sie sehen. Wir nutzen Statistiken ohne Cookies. Werbepartner (Google AdSense, Adsterra) können Cookies verwenden, um Anzeigen auszuspielen und zu messen; das können Sie in Ihren Browsereinstellungen steuern."
+   "Namen, die Sie in Formulare und Urkunden eingeben, werden nur in Ihrem Browser verarbeitet und nicht an uns gesendet. Für den Globalen Normalitätsindex sendet die Seite anonyme Zählungen: Urteil und Punktzahl des Tests sowie den Typ des eingereichten Formulars (ohne Namen, Cookie oder gespeicherte IP-Adresse). Eine Beschwerde, die Sie an das öffentliche Buch senden, wird mit Sprache und Abteilung gespeichert und erst nach Prüfung durch einen Menschen veröffentlicht. Wenn Sie einen Bescheid teilen, enthält der Link Antragsart, eingegebenen Namen und Aktenzeichen; jeder mit dem Link kann sie sehen. Wir nutzen Statistik ohne Cookies. Werbepartner (Google AdSense, Adsterra) können Cookies verwenden, um Werbung anzuzeigen und zu messen; das lässt sich in den Browsereinstellungen steuern."
   ],
   "terms": [
    "Nutzungsbedingungen",

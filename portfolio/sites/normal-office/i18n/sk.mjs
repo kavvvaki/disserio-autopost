@@ -14,7 +14,7 @@ export default {
    "certs": "Osvedčenia",
    "queue": "Rad"
   },
-  "footer": "Úrad pre normálny život je satirický projekt Disserio. Nie sú tu žiadne skutočné úrady, tlačivá ani rozhodnutia. Vaše údaje nikdy neopustia prehliadač.",
+  "footer": "Úrad pre normálny život je satirický projekt Disserio. Nie sú tu žiadne skutočné úrady, tlačivá ani rozhodnutia. Zadané mená nikdy neopustia prehliadač.",
   "pages": {
    "about": "O projekte",
    "privacy": "Súkromie",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Súkromie",
-   "Mená a texty, ktoré zadáte, sa spracúvajú iba vo vašom prehliadači a neposielajú sa nám. Keď rozhodnutie zdieľate, odkaz obsahuje typ žiadosti, zadané meno a číslo spisu; uvidí ich každý, kto má odkaz. Používame štatistiky bez cookies. Reklamní partneri (Google AdSense, Adsterra) môžu používať cookies na zobrazovanie a meranie reklám; to môžete riadiť v nastaveniach prehliadača."
+   "Mená zadané do tlačív a diplomov sa spracúvajú len vo vašom prehliadači a neposielajú sa nám. Pre Globálny index normálnosti stránka posiela anonymné počty: verdikt a skóre testu a typ podaného tlačiva (bez mena, bez cookie, bez uloženej IP adresy). Sťažnosť odoslaná do verejnej knihy sa ukladá s jazykom a odborom a zverejní sa až po kontrole človekom. Ak zdieľate rozhodnutie, odkaz obsahuje typ žiadosti, zadané meno a číslo spisu; ktokoľvek s odkazom ich uvidí. Používame štatistiky bez cookies. Reklamní partneri (Google AdSense, Adsterra) môžu používať cookies na zobrazovanie a meranie reklám; to môžete nastaviť v prehliadači."
   ],
   "terms": [
    "Podmienky",

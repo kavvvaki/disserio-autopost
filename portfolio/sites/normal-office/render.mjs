@@ -21,7 +21,7 @@ const isLeaf = (o) => o && typeof o === 'object' && !Array.isArray(o) && 'en' in
 const only = (o, loc) => (Array.isArray(o) ? o.map((x) => only(x, loc)) : isLeaf(o) ? { [loc]: o[loc] ?? o.en } : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, only(v, loc)])) : o);
 const PACKS = {};
 const pack = (loc) => (PACKS[loc] ||= {
-  APPS: APPS.map((a) => ({ slug: a.slug, form: a.form, dept: a.dept, t: { [loc]: tr(a.t, loc) } })), DEPTS: DEPTS.map((d) => ({ slug: d.slug, no: d.no, room: d.room, t: { [loc]: tr(d.t, loc) } })),
+  APPS: APPS.map((a) => ({ slug: a.slug, form: a.form, dept: a.dept, t: { [loc]: tr(a.t, loc) }, req: { [loc]: tr(a.req, loc) } })), DEPTS: DEPTS.map((d) => ({ slug: d.slug, no: d.no, room: d.room, t: { [loc]: tr(d.t, loc) } })),
   CERTS: CERTS.map((c) => ({ slug: c.slug, t: { [loc]: tr(c.t, loc) }, b: { [loc]: tr(c.b, loc) } })),
   reasons: REASONS[loc] || REASONS.en, clauses: CLAUSES[loc] || CLAUSES.en, next: NEXT[loc] || NEXT.en, appeal: APPEAL_LEVELS[loc] || APPEAL_LEVELS.en, steps: STEPS[loc] || STEPS.en,
   TEST: only(TEST, loc), LEVELS: only(LEVELS, loc), MAZE: only(MAZE, loc), x: XS[loc] || XS.en,
@@ -29,7 +29,7 @@ const pack = (loc) => (PACKS[loc] ||= {
 
 export const urls = {
   home: (l) => `/${l}/`, apply: (l) => `/${l}/apply/`, app: (l, a) => `/${l}/apply/${a.slug || a}/`, depts: (l) => `/${l}/departments/`, dept: (l, d) => `/${l}/department/${d.slug || d}/`,
-  certs: (l) => `/${l}/certificates/`, cert: (l, c) => `/${l}/certificate/${c.slug || c}/`, queue: (l) => `/${l}/queue/`, test: (l) => `/${l}/test/`, appeal: (l) => `/${l}/appeal/`, archive: (l) => `/${l}/archive/`, board: (l) => `/${l}/board/`, decision: (l) => `/${l}/decision/`, page: (l, p) => `/${l}/${p}/`,
+  certs: (l) => `/${l}/certificates/`, cert: (l, c) => `/${l}/certificate/${c.slug || c}/`, queue: (l) => `/${l}/queue/`, test: (l) => `/${l}/test/`, appeal: (l) => `/${l}/appeal/`, archive: (l) => `/${l}/archive/`, board: (l) => `/${l}/board/`, wizard: (l) => `/${l}/wizard/`, gni: (l) => `/${l}/index/`, book: (l) => `/${l}/complaints/`, decision: (l) => `/${l}/decision/`, page: (l, p) => `/${l}/${p}/`,
 };
 
 // Line icons for the eight departments (24px grid, stroke drawn in currentColor).
@@ -50,7 +50,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
   const X = XS[loc] || XS.en; const nav = [['apply', urls.apply(loc), S.nav.apply], ['depts', urls.depts(loc), S.nav.depts], ['test', urls.test(loc), X.nav.test], ['appeal', urls.appeal(loc), X.nav.appeal], ['archive', urls.archive(loc), X.nav.archive]];
-  const cfg = { loc, page, L: { doc: L.doc, form: { copied: L.form.copied, processing: L.form.processing, needName: L.form.needName, fLeft: L.form.fLeft, download: L.form.download, share: L.form.share, appeal: L.form.appeal, again: L.form.again }, queue: L.queue.events, music: [S.music, S.musicOff], cert: { granted: L.cert.granted, certifies: L.cert.certifies }, fx: L.fx }, D: pack(loc) };
+  const cfg = { loc, page, L: { doc: L.doc, form: { copied: L.form.copied, processing: L.form.processing, needName: L.form.needName, fLeft: L.form.fLeft, download: L.form.download, share: L.form.share, appeal: L.form.appeal, again: L.form.again, ...(page === 'wizard' ? { since: L.form.since, moods: L.form.moods } : {}) }, queue: L.queue.events, music: [S.music, S.musicOff], cert: { granted: L.cert.granted, certifies: L.cert.certifies }, fx: L.fx }, D: pack(loc) };
   const sub = loc === 'ru' ? 'cyrillic' : 'latin';
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}" data-theme="dark">
@@ -83,7 +83,7 @@ ${body}
 ${adxBlock(ctx.adsterra, loc)}
 <footer class="foot"><div class="wrap foot-in">
 <div class="foot-brand">${seal(L.doc.stampText, 64, 'foot-seal')}<p>${esc(S.footer)}</p><p class="hours" data-hours><b>${esc(S.hours)}:</b> ${esc(S.hoursText)} · <span data-hours-state>${esc(S.closed)}</span></p></div>
-<nav aria-label="footer"><a href="${urls.certs(loc)}">${esc(S.nav.certs)}</a><a href="${urls.queue(loc)}">${esc(S.nav.queue)}</a><a href="${urls.board(loc)}">${esc(X.nav.board)}</a>${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}<a href="https://disserio.com/">${esc(S.more)}</a></nav>
+<nav aria-label="footer"><a href="${urls.certs(loc)}">${esc(S.nav.certs)}</a><a href="${urls.queue(loc)}">${esc(S.nav.queue)}</a><a href="${urls.board(loc)}">${esc(X.nav.board)}</a><a href="${urls.wizard(loc)}">${esc(X.nav.wizard)}</a><a href="${urls.gni(loc)}">${esc(X.nav.gni)}</a><a href="${urls.book(loc)}">${esc(X.nav.book)}</a>${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}<a href="https://disserio.com/">${esc(S.more)}</a></nav>
 </div></footer>
 <script type="application/json" id="nlo-config">${json(cfg)}</script>
 <script type="module" src="${assets['app.js']}"></script>
@@ -101,7 +101,7 @@ function home(ctx) {
   const { loc, L } = ctx; const H = L.home; const X = XS[loc] || XS.en; const XH = X.home; const XC = X.complaint;
   const popular = ['affordable-housing', 'weekend-permit', 'doctor-before-2040', 'monday-cancellation', 'livable-salary', 'stop-subscription', 'stable-internet', 'human-on-support'].map((s) => appCard(loc, APP.get(s))).join('');
   const F = L.fx; const cases = CASES.map((c) => [c.no, tr(c.t, loc), tr(c.v, loc)]); const c0 = cases[Math.floor(Date.now() / 864e5) % cases.length];
-  const tiles = [['test', urls.test(loc), XH.testT, XH.testL, XH.testGo], ['maze', urls.appeal(loc), XH.mazeT, XH.mazeL, XH.mazeGo], ['arch', urls.archive(loc), XH.archT, XH.archL, XH.archGo], ['board', urls.board(loc), XH.boardT, XH.boardL, XH.boardGo]];
+  const tiles = [['test', urls.test(loc), XH.testT, XH.testL, XH.testGo], ['maze', urls.appeal(loc), XH.mazeT, XH.mazeL, XH.mazeGo], ['arch', urls.archive(loc), XH.archT, XH.archL, XH.archGo], ['board', urls.board(loc), XH.boardT, XH.boardL, XH.boardGo], ['wiz', urls.wizard(loc), XH.wizT, XH.wizL, XH.wizGo], ['gni', urls.gni(loc), XH.gniT, XH.gniL, XH.gniGo], ['book', urls.book(loc), XH.bookT, XH.bookL, XH.bookGo]];
   const body = `<section class="hall v2"><div class="hall-clip">${pic('hero', 'hall-ph', 1280, 896, true)}</div><div class="hall-veil" aria-hidden="true"></div>
 <div class="wrap hall-in">
 <div class="hall-copy"><p class="kicker">${esc(H.kicker)}</p><h1>${esc(H.h1)} <span>${esc(H.h1b)}</span></h1><p class="lead">${esc(H.lead)}</p>
@@ -130,6 +130,9 @@ function home(ctx) {
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: L.site.name, url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
 }
 const TILE_ICON = {
+  wiz: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/><path d="M3 20l4-4"/></svg>',
+  gni: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20h16M7 20v-6M12 20V8M17 20v-9"/><path d="M4 9l5-4 4 3 7-5"/></svg>',
+  book: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>',
   test: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>',
   maze: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3h18v18H3zM7 3v10h4M11 7h6v4M15 11v6H7M17 17h4"/></svg>',
   arch: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg>',
@@ -205,6 +208,7 @@ function queuePage(ctx) {
   const body = `<div class="wrap page-head">${crumbs([[L.site.name, urls.home(loc)], [Q.h1, urls.queue(loc)]])}<h1>${esc(Q.h1)}</h1><p class="lead">${esc(Q.lead)}</p></div>
 <section class="wrap queue" data-queue><div class="board wide"><span class="board-label">${esc(L.home.serving)}</span><span class="flip" data-serving>A-0003</span></div>
 <div class="queue-me"><div class="ticket shown"><small>${esc(L.home.taken)}</small><b data-q-ticket>B-48291</b><i>${esc(L.site.name)}</i></div><dl class="facts"><div><dt>${esc(Q.ahead)}</dt><dd data-q-ahead>48 288</dd></div><div><dt>${esc(Q.est)}</dt><dd data-q-est>—</dd></div></dl><button class="btn stamp-btn" type="button" data-q-check>${esc(Q.check)}</button></div>
+<div class="stages" data-stages><p class="board-label">${esc((XS[loc] || XS.en).stage.label)}</p><ol>${(XS[loc] || XS.en).stage.s.map((t, i) => `<li${i === 0 ? ' class="on"' : ''}><span>${i + 1}</span>${esc(t)}</li>`).join('')}</ol></div>
 <ol class="q-log" data-q-log aria-live="polite"></ol></section>`;
   return shell(ctx, { title: Q.title, description: Q.description, path: urls.queue(loc), alts: alt(ctx, urls.queue), body, page: 'queue' });
 }
@@ -230,6 +234,43 @@ function archivePage(ctx) {
   const body = `<div class="wrap page-head">${crumbs([[L.site.name, urls.home(loc)], [A.h1, urls.archive(loc)]])}<h1>${esc(A.h1)}</h1><p class="lead">${esc(A.lead)}</p></div>
 <section class="wrap band archive" data-archive-list><p class="empty">${esc(A.empty)}</p></section>`;
   return shell(ctx, { title: A.title, description: A.description, path: urls.archive(loc), alts: alt(ctx, urls.archive), body, page: 'archive', robots: 'noindex,follow' });
+}
+function wizardPage(ctx) {
+  const { loc, L } = ctx; const W = (XS[loc] || XS.en).wiz;
+  const body = `<div class="wrap narrow page-head">${crumbs([[L.site.name, urls.home(loc)], [W.h1, urls.wizard(loc)]])}<h1>${esc(W.h1)}</h1><p class="lead">${esc(W.lead)}</p></div>
+<section class="wrap narrow quiz wiz" data-wiz><noscript><p><a href="${urls.apply(loc)}">${esc(L.site.nav.apply)}</a></p></noscript></section>
+<section class="wrap desk"><div class="result" data-result hidden></div></section>`;
+  return shell(ctx, { title: W.title, description: W.description, path: urls.wizard(loc), alts: alt(ctx, urls.wizard), body, page: 'wizard' });
+}
+function gniPage(ctx) {
+  const { loc, L } = ctx; const G = (XS[loc] || XS.en).gni;
+  const bars = (key, items) => `<ul class="gni-bars" data-gni-${key}>${items.map(([k, t]) => `<li data-k="${esc(k)}"><span class="gni-t">${esc(t)}</span><span class="gni-bar"><i style="width:0"></i></span><b>—</b></li>`).join('')}</ul>`;
+  const body = `<div class="wrap page-head">${crumbs([[L.site.name, urls.home(loc)], [G.h1, urls.gni(loc)]])}<h1>${esc(G.h1)}</h1><p class="lead">${esc(G.lead)}</p></div>
+<section class="wrap band gni" data-gni>
+<dl class="gni-stats"><div><dt>${esc(G.tests)}</dt><dd data-gni-v="tests">—</dd></div><div><dt>${esc(G.avg)}</dt><dd data-gni-v="avg">—</dd></div><div><dt>${esc(G.filings)}</dt><dd data-gni-v="filings">—</dd></div></dl>
+<p class="gni-msg" data-gni-msg hidden></p>
+<div class="gni-cols"><div class="paper"><h2>${esc(G.levels)}</h2>${bars('levels', LEVELS.map((l, i) => [i, tr(l.t, loc)]))}</div>
+<div class="paper"><h2>${esc(G.depts)}</h2>${bars('depts', DEPTS.map((d) => [d.slug, tr(d.t, loc)]))}</div></div>
+<div class="paper"><h2>${esc(G.top)}</h2><ol class="gni-top" data-gni-top></ol></div>
+<p class="c-note">${esc(G.note)}</p>
+<script type="application/json" id="gni-forms">${json(Object.fromEntries(APPS.map((a) => [a.slug, [tr(a.t, loc), urls.app(loc, a)]])))}</script>
+</section>`;
+  return shell(ctx, { title: G.title, description: G.description, path: urls.gni(loc), alts: alt(ctx, urls.gni), body, page: 'gni' });
+}
+function bookPage(ctx) {
+  const { loc, L } = ctx; const B = (XS[loc] || XS.en).book;
+  const body = `<div class="wrap page-head">${crumbs([[L.site.name, urls.home(loc)], [B.h1, urls.book(loc)]])}<h1>${esc(B.h1)}</h1><p class="lead">${esc(B.lead)}</p></div>
+<section class="wrap band book">
+<form class="paper book-form" data-book-form><p class="book-rules">${esc(B.rules)}</p>
+<label class="book-dept">${esc(B.dept)} <select name="dept"><option value="">${esc(B.deptAny)}</option>${DEPTS.map((d) => `<option value="${d.slug}">${esc(tr(d.t, loc))}</option>`).join('')}</select></label>
+<textarea name="body" rows="3" minlength="10" maxlength="280" required placeholder="${esc(B.ph)}"></textarea>
+<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="book-row"><span class="book-count" data-book-count>0/280</span><button class="btn stamp-btn" type="submit">${esc(B.submit)}</button></div><p class="book-msg" data-book-msg role="status" hidden></p></form>
+<div class="book-filter" role="group"><button type="button" class="btn ghost on" data-book-f="mine" aria-pressed="true">${esc(B.mine)}</button><button type="button" class="btn ghost" data-book-f="all" aria-pressed="false">${esc(B.all)}</button></div>
+<ul class="book-list" data-book-list aria-live="polite"></ul><p class="c-note">${esc(B.note)}</p>
+<script type="application/json" id="book-depts">${json(Object.fromEntries(DEPTS.map((d) => [d.slug, tr(d.t, loc)])))}</script>
+</section>`;
+  return shell(ctx, { title: B.title, description: B.description, path: urls.book(loc), alts: alt(ctx, urls.book), body, page: 'book' });
 }
 function boardPage(ctx) {
   const { loc, L } = ctx; const B = (XS[loc] || XS.en).board;
@@ -264,12 +305,12 @@ export async function route(ctx, path) {
     return out(null);
   }
   if (parts.length !== 1) return out(null);
-  const one = { apply: applyIndex, departments: deptsIndex, certificates: certsIndex, queue: queuePage, decision: decisionPage, test: testPage, appeal: appealPage, archive: archivePage, board: boardPage }[a];
+  const one = { apply: applyIndex, departments: deptsIndex, certificates: certsIndex, queue: queuePage, decision: decisionPage, test: testPage, appeal: appealPage, archive: archivePage, board: boardPage, wizard: wizardPage, index: gniPage, complaints: bookPage }[a];
   if (one) return out(one(ctx));
   if (PAGES.includes(a)) return out(simplePage(ctx, a));
   return out(null);
 }
-const pageUrls = (loc) => [urls.home(loc), urls.apply(loc), urls.depts(loc), urls.certs(loc), urls.queue(loc), urls.test(loc), urls.appeal(loc), urls.board(loc), ...PAGES.map((p) => urls.page(loc, p)), ...APPS.map((x) => urls.app(loc, x)), ...DEPTS.map((x) => urls.dept(loc, x)), ...CERTS.map((x) => urls.cert(loc, x))];
+const pageUrls = (loc) => [urls.home(loc), urls.apply(loc), urls.depts(loc), urls.certs(loc), urls.queue(loc), urls.test(loc), urls.appeal(loc), urls.board(loc), urls.wizard(loc), urls.gni(loc), urls.book(loc), ...PAGES.map((p) => urls.page(loc, p)), ...APPS.map((x) => urls.app(loc, x)), ...DEPTS.map((x) => urls.dept(loc, x)), ...CERTS.map((x) => urls.cert(loc, x))];
 export function staticPaths(_d, locales) { return locales.flatMap((loc) => [...pageUrls(loc), urls.decision(loc), urls.archive(loc)]); }
 export const searchIndex = () => APPS.map((x) => [x.slug, x.form, x.t.en, x.t.ru]);
 export function sitemapFiles(origin, locales, built) {
@@ -302,6 +343,9 @@ Everything runs in the visitor's browser: names and text typed into forms are no
 - [Appeal maze](${u(urls.appeal(L))}): a short branching game about appealing a decision.
 - [Queue](${u(urls.queue(L))}) and [full-screen call board](${u(urls.board(L))}): a take-a-number queue simulation.
 - [Certificates](${u(urls.certs(L))}): printable certificates for small achievements (surviving Monday, answering an email the same day).
+- [Application wizard](${u(urls.wizard(L))}): a branching questionnaire that writes an application and returns a decision.
+- [Global Normality Index](${u(urls.gni(L))}): real anonymous aggregates of test verdicts and filed forms for the last 30 days.
+- [Public complaint book](${u(urls.book(L))}): visitors' complaints, published after human moderation.
 - [Departments](${u(urls.depts(L))})
 
 ## Forms

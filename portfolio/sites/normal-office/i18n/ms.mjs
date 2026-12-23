@@ -14,7 +14,7 @@ export default {
    "certs": "Sijil",
    "queue": "Giliran"
   },
-  "footer": "Pejabat Hidup Normal ialah projek satira oleh Disserio. Tiada agensi, borang atau keputusan sebenar di sini. Data anda tidak pernah meninggalkan pelayar.",
+  "footer": "Pejabat Hidup Normal ialah projek satira oleh Disserio. Tiada agensi, borang atau keputusan sebenar di sini. Nama yang anda taip tidak pernah meninggalkan pelayar.",
   "pages": {
    "about": "Perihal",
    "privacy": "Privasi",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privasi",
-   "Nama dan teks yang anda taip hanya diproses dalam pelayar anda dan tidak dihantar kepada kami. Jika anda berkongsi keputusan, pautan mengandungi jenis permohonan, nama yang ditaip dan nombor fail; sesiapa yang ada pautan boleh melihatnya. Kami menggunakan statistik tanpa kuki. Rakan pengiklanan (Google AdSense, Adsterra) mungkin menggunakan kuki untuk memaparkan dan mengukur iklan; anda boleh mengawalnya dalam tetapan pelayar."
+   "Nama yang anda masukkan dalam borang dan sijil diproses hanya dalam pelayar anda dan tidak dihantar kepada kami. Untuk Indeks Kenormalan Global, laman ini menghantar kiraan tanpa nama: keputusan dan skor ujian serta jenis borang yang dihantar (tanpa nama, tanpa kuki, tanpa menyimpan alamat IP). Aduan yang anda hantar ke buku awam disimpan bersama bahasa dan jabatannya, dan diterbitkan hanya selepas disemak oleh manusia. Jika anda berkongsi keputusan, pautan mengandungi jenis permohonan, nama yang dimasukkan dan nombor fail; sesiapa yang ada pautan boleh melihatnya. Kami menggunakan statistik tanpa kuki. Rakan pengiklanan (Google AdSense, Adsterra) mungkin menggunakan kuki untuk memaparkan dan mengukur iklan; anda boleh mengawalnya dalam tetapan pelayar."
   ],
   "terms": [
    "Terma",

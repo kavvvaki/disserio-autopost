@@ -14,7 +14,7 @@ export default {
    "certs": "Oklevelek",
    "queue": "Sor"
   },
-  "footer": "A Normális Élet Hivatala a Disserio szatirikus projektje. Nincsenek itt valódi hivatalok, nyomtatványok vagy határozatok. Az adataid soha nem hagyják el a böngésződet.",
+  "footer": "A Normális Élet Hivatala a Disserio szatirikus projektje. Nincsenek itt valódi hivatalok, nyomtatványok vagy határozatok. A beírt nevek soha nem hagyják el a böngésződet.",
   "pages": {
    "about": "Rólunk",
    "privacy": "Adatvédelem",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Adatvédelem",
-   "A beírt neveket és szövegeket csak a böngésződ dolgozza fel, nekünk nem küldjük el. Ha megosztasz egy határozatot, a link tartalmazza a kérelem típusát, a beírt nevet és az iktatószámot; bárki láthatja, akinél a link van. Süti nélküli statisztikát használunk. A hirdetési partnerek (Google AdSense, Adsterra) sütiket használhatnak a hirdetések megjelenítéséhez és méréséhez; ezt a böngésző beállításaiban szabályozhatod."
+   "A nyomtatványokba és oklevelekbe írt nevek csak a böngésződben dolgozódnak fel, nekünk nem küldjük el őket. A Globális normalitási indexhez az oldal névtelen számlálókat küld: a teszt ítéletét és pontszámát, valamint a beadott nyomtatvány típusát (név, süti és tárolt IP-cím nélkül). A nyilvános könyvbe küldött panaszt nyelvével és osztályával együtt tároljuk, és csak egy ember ellenőrzése után tesszük közzé. Ha megosztasz egy határozatot, a link tartalmazza a kérvény típusát, a beírt nevet és egy ügyszámot; bárki láthatja, akinél a link van. Sütik nélküli statisztikát használunk. Hirdetési partnereink (Google AdSense, Adsterra) sütiket használhatnak a hirdetések megjelenítéséhez és méréséhez; ezt a böngésző beállításaiban szabályozhatod."
   ],
   "terms": [
    "Feltételek",

@@ -14,7 +14,7 @@ export default {
    "certs": "Oorkondes",
    "queue": "De rij"
   },
-  "footer": "Bureau Normaal Leven is een satirisch project van Disserio. Er is geen echte instantie, geen echt formulier en geen echt besluit. Je gegevens verlaten je browser nooit.",
+  "footer": "Bureau Normaal Leven is een satirisch project van Disserio. Er is geen echte instantie, geen echt formulier en geen echt besluit. Namen die je typt verlaten je browser nooit.",
   "pages": {
    "about": "Over ons",
    "privacy": "Privacy",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Privacy",
-   "Namen en teksten die je invult, worden alleen in je browser verwerkt en niet naar ons gestuurd. Als je een besluit deelt, bevat de link het soort aanvraag, de ingevulde naam en een dossiernummer; iedereen met de link kan die zien. We gebruiken statistieken zonder cookies. Advertentiepartners (Google AdSense, Adsterra) kunnen cookies gebruiken om advertenties te tonen en te meten; dat kun je regelen in je browserinstellingen."
+   "Namen die je invult op formulieren en oorkondes worden alleen in je browser verwerkt en niet naar ons gestuurd. Voor de Wereldwijde Normaliteitsindex stuurt de site anonieme tellingen: het oordeel en de score van de test en het type ingediend formulier (geen naam, geen cookie, geen opgeslagen IP-adres). Een klacht die je naar het openbare boek stuurt, wordt bewaard met taal en afdeling en pas gepubliceerd nadat een mens haar heeft gecontroleerd. Deel je een besluit, dan bevat de link het type aanvraag, de ingevulde naam en een dossiernummer; iedereen met de link kan die zien. We gebruiken statistieken zonder cookies. Advertentiepartners (Google AdSense, Adsterra) kunnen cookies gebruiken om advertenties te tonen en te meten; dat kun je regelen in je browserinstellingen."
   ],
   "terms": [
    "Voorwaarden",

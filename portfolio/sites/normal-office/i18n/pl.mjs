@@ -14,7 +14,7 @@ export default {
    "certs": "Dyplomy",
    "queue": "Kolejka"
   },
-  "footer": "Urząd ds. Normalnego Życia to satyryczny projekt Disserio. Nie ma tu prawdziwych urzędów, formularzy ani decyzji. Twoje dane nigdy nie opuszczają przeglądarki.",
+  "footer": "Urząd ds. Normalnego Życia to satyryczny projekt Disserio. Nie ma tu prawdziwych urzędów, formularzy ani decyzji. Wpisane imiona nigdy nie opuszczają przeglądarki.",
   "pages": {
    "about": "O nas",
    "privacy": "Prywatność",
@@ -225,7 +225,7 @@ export default {
   ],
   "privacy": [
    "Prywatność",
-   "Imiona i teksty, które wpisujesz, są przetwarzane tylko w przeglądarce i nie są do nas wysyłane. Jeśli udostępnisz decyzję, link zawiera rodzaj wniosku, wpisane imię i numer sprawy; każdy, kto ma link, może je zobaczyć. Używamy statystyk bez plików cookie. Partnerzy reklamowi (Google AdSense, Adsterra) mogą używać plików cookie do wyświetlania i mierzenia reklam; możesz to kontrolować w ustawieniach przeglądarki."
+   "Imiona wpisywane w formularzach i dyplomach są przetwarzane tylko w twojej przeglądarce i nie są do nas wysyłane. Na potrzeby Globalnego Indeksu Normalności strona wysyła anonimowe liczniki: werdykt i wynik testu oraz rodzaj złożonego formularza (bez imienia, pliku cookie i zapisanego adresu IP). Skarga wysłana do publicznej księgi jest przechowywana z językiem i wydziałem i publikowana dopiero po sprawdzeniu przez człowieka. Jeśli udostępnisz decyzję, link zawiera rodzaj wniosku, wpisane imię i numer sprawy; każdy, kto ma link, może je zobaczyć. Używamy statystyk bez plików cookie. Partnerzy reklamowi (Google AdSense, Adsterra) mogą używać plików cookie do wyświetlania i pomiaru reklam; można to ustawić w przeglądarce."
   ],
   "terms": [
    "Regulamin",
