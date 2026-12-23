@@ -3,6 +3,9 @@
 // Each block: c = site strings merged over English, o = observatory strings, x = 3D page texts.
 import M2 from './more2.mjs';
 import M3 from './more3.mjs';
+import M4 from './more4.mjs';
+import M5 from './more5.mjs';
+import M6 from './more6.mjs';
 const priv = (a, b, c) => `<p>${a}</p><h2>${b}</h2><p>${c}</p>`;
 const A = {
   zh: {
@@ -51,4 +54,4 @@ const A = {
     x: { nav3d: '3D 태양계', exTitle: '3D 태양계: 오늘 행성의 실제 위치 — Stellary', exDesc: '3D로 태양계를 날아다니세요: 오늘 행성의 실제 위치, 실제 텍스처, 시간 조절, 지구와의 거리. 무료, 브라우저에서.', exH1: '3D 태양계', exLead: '모든 행성이 오늘의 실제 위치에. 드래그로 회전, 확대, 행성을 눌러 이동.', scale: '한 화면에 담기 위해 크기와 거리를 압축했습니다. 위치와 방향은 실제입니다.', exAbout: ['위치는 NASA JPL이 공개한 행성 궤도 요소로 기기에서 계산합니다. 시간을 빠르게 돌리면 목성이 거의 움직이지 않는 동안 수성이 태양을 네 바퀴 돕니다.', '텍스처는 탐사선 영상으로 만든 실제 지도입니다.'], q: [['행성 위치는 실제인가요?', '네. 표시된 날짜에 태양에서 본 실제 방향에 있습니다. 축척만 압축했습니다.'], ['행성이 왜 이렇게 크게 보이나요?', '실제 축척에서는 보이지 않는 점이 됩니다. 크기는 키웠지만 순서와 비율은 유지했습니다.']] },
   },
 };
-export default { ...A, ...M2, ...M3 };
+export default { ...A, ...M2, ...M3, ...M4, ...M5, ...M6 };
