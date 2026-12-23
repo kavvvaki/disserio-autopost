@@ -507,6 +507,8 @@ PORTFOLIO = [
      {'ru': 'Переводчик с корпоративного: что на самом деле значат «синергия» и «вернёмся к вопросу»', 'kk': 'Корпоративтік тілден аудармашы: «синергия» шын мәнінде нені білдіреді', 'en': 'Corporate-speak translator, meeting bingo and job-ad decoder'}),
     ('spenditall.disserio.com', 'Spend It All', '#d8b25a',
      {'ru': 'Потратьте виртуальный миллион: квартира, машина, медицина — и чек на память', 'kk': 'Виртуалды миллионды жұмсаңыз: пәтер, көлік, медицина және естелікке чек', 'en': 'Spend a virtual million: home, car, healthcare, and a receipt to share'}),
+    ('amoria.disserio.com', 'Amoria', '#ff6b8b',
+     {'ru': 'Плюсы отношений, брака и развода, игра-симулятор брака и совместимость знаков', 'kk': 'Қарым-қатынас, неке және ажырасудың артықшылықтары, неке симуляторы ойыны', 'en': 'Pros of relationships, marriage and divorce, a marriage simulator game and zodiac compatibility'}),
 ]
 PF_T = {'ru': ('Бесплатные атласы и инструменты', 'Наши отдельные сайты на 14 языках: без регистрации, работают на телефоне и компьютере.', 'Открыть'),
         'kk': ('Тегін атластар мен құралдар', 'Біздің 14 тілдегі жеке сайттарымыз: тіркелусіз, телефонда да, компьютерде де жұмыс істейді.', 'Ашу'),
@@ -969,7 +971,7 @@ def main():
         f"- [Услуги]({BASE}/uslugi/)\n- [Чертежи, 3D и моделирование]({BASE}/uslugi/chertezhi/)\n- [3D-модели]({BASE}/3d/)\n- [Города]({BASE}/goroda/)\n- [Блог]({BASE}/blog/)\n- [English]({BASE}/en/)\n- [Қазақша]({BASE}/kk/)\n"
         f"- Контакты: soavtorapp@gmail.com\n- Карта сайта: {BASE}/sitemap.xml\n")
     # Google AdSense: publisher ID is public. Subdomain sites carry their own ads.txt too.
-    open(os.path.join(OUT, 'ads.txt'), 'w').write('google.com, pub-6333627116855311, DIRECT, f08c47fec0942fa0\n' + ''.join(f'subdomain={h}.disserio.com\n' for h in ('planner', 'faunary', 'onomia', 'tintory', 'stellary', 'mycora', 'herbaria', 'normallife', 'corporatebs', 'spenditall')))
+    open(os.path.join(OUT, 'ads.txt'), 'w').write('google.com, pub-6333627116855311, DIRECT, f08c47fec0942fa0\n' + ''.join(f'subdomain={h}.disserio.com\n' for h in ('planner', 'faunary', 'onomia', 'tintory', 'stellary', 'mycora', 'herbaria', 'normallife', 'corporatebs', 'spenditall', 'amoria')))
     open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /poisk/\nDisallow: /kk/poisk/\nDisallow: /en/poisk/\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: YandexAdditional\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
     open(os.path.join(OUT, '_headers'), 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n  Content-Security-Policy: frame-ancestors \'self\' https://metrika.yandex.ru https://metrika.yandex.kz https://metrica.yandex.com https://webvisor.com https://*.webvisor.com\n')
     nf = f'''<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 — {BRAND}</title><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css"></head>
