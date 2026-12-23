@@ -7,8 +7,8 @@ export default {
   indexable: true,
   delivery: 'assets',
   css: ['brand/fonts.css', 'brand/site.css'],
-  scripts: { 'app.js': 'app/app.js' },
-  rootBg: '#dde4df',
+  scripts: { 'app.js': 'app/app.js', 'lab3d.js': 'app/lab3d.js' },
+  rootBg: '#101214',
   ads: { adsense: 'ca-pub-6333627116855311' }, // Adsterra zones for this host are added before launch
   indexnow: true,
 };

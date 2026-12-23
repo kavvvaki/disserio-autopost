@@ -1,7 +1,8 @@
-// MECHANICA: working 3D mechanisms. The stage is the page: the model, its controls and its numbers come first.
-import { readFileSync } from 'node:fs';
+// MECHANICA: working 3D mechanisms. The laboratory is the first page; every number works without 3D.
+import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
+import { LIMITS, DEFAULTS } from './sim/engine4.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -10,16 +11,15 @@ const RTL = new Set(['ar', 'he', 'fa']);
 const PAGES = ['about', 'privacy', 'terms', 'contact'];
 export const PARTS = ['piston', 'rod', 'crankshaft', 'flywheel', 'camshafts', 'valves', 'timing', 'plug', 'head', 'block', 'crankcase'];
 export const urls = { home: (l) => `/${l}/`, eng: (l) => `/${l}/four-stroke-engine/`, page: (l, p) => `/${l}/${p}/` };
-const MARK = '<svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 1a15 15 0 0 0 0 30z" fill="#6f8f84"/><path d="M16 1a15 15 0 0 1 0 30v-8a7 7 0 0 0 0-14z" fill="#cf3a22"/><circle cx="16" cy="16" r="3.4" fill="#17211f"/></svg>';
-const I = { play: '<path d="M7 4l13 8-13 8z"/>', cut: '<path d="M12 3a9 9 0 0 0 0 18z"/><path d="M12 3a9 9 0 0 1 0 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.6"/>', explode: '<path d="M8 10h8v4H8zM8 2h8v4H8zM8 18h8v4H8z"/>', reset: '<path d="M12 5a7 7 0 1 1-6.6 4.7M5 4v6h6" fill="none" stroke="currentColor" stroke-width="2"/>', zin: '<path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>', zout: '<path d="M5 11h14v2H5z"/>' };
-const ic = (k) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${I[k]}</svg>`;
+const MARK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 20V5l9 8 9-8v15" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.6" fill="#eceff1"/></svg>';
+const img = (k, w, h, alt = '', lazy = true) => `<img src="/img/${k}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
 
 function shell(ctx, { title, description, path, f, body, ld = [], page = '', robots }) {
   const { loc, L, origin, assets } = ctx, S = L.site;
   const alts = f ? ctx.locales.map((l) => [l, f(l)]) : null;
   const link = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${f('en')}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
-  const E = L.eng; const cfg = { loc, L: { parts: E.parts, strokes: E.strokes, warn: E.warn, u: E.u, play: E.play, pause: E.pause } };
+  const E = L.eng; const keep = ['parts', 'strokes', 'warn', 'u', 'k', 'play', 'pause', 'only', 'all', 'hide', 'show', 'saved', 'noStore', 'copied', 'copy', 'del', 'base', 'was']; const cfg = { loc, lab: assets['lab3d.js'], L: Object.fromEntries(keep.map((k) => [k, E[k]])) }; const isLab = page === 'home';
   const sub = { ru: 'cyrillic' }[loc] || 'latin';
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
@@ -28,58 +28,62 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', rob
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${origin}${path}">${link}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mechanica"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#dde4df"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/sofia-sans-extra-condensed-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101214"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 </head>
 <body class="p-${page}"><a class="skip" href="#main">${esc(S.skip)}</a>
-<header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Mechanica</b><small>${esc(S.tagline)}</small></a>
-<nav><a href="${urls.eng(loc)}"${path === urls.eng(loc) ? ' aria-current="page"' : ''}>${esc(E.name)}</a></nav>
-<details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div>${langs}</div></details></header>
+<header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Mechanica</b></a>
+<nav><a href="${urls.home(loc)}"${isLab ? ' aria-current="page"' : ''}>${esc(S.home)}</a><a href="${urls.eng(loc)}"${path === urls.eng(loc) ? ' aria-current="page"' : ''}>${esc(E.name)}</a></nav>
+<details class="lang"><summary><span class="vh">${esc(S.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details></header>
 <main id="main">${body}</main>${adxBlock(ctx.adsterra, loc)}
-<footer class="foot"><p>${esc(S.foot)}</p><nav>${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}</nav></footer>
-<script type="application/json" id="mc-config">${json(cfg)}</script><script type="module" src="${assets['app.js']}"></script>
+<footer><p>${esc(S.foot)}</p><nav>${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}</nav></footer>
+${isLab ? `<script type="application/json" id="mc-config">${json(cfg)}</script><script type="module" src="${assets['app.js']}"></script>` : ''}
 </body></html>`;
 }
-const slider = (E, k, min, max, step, label) => `<label class="sl"><span>${esc(label || E.k[k])}</span><output data-out="${k}"></output><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}"></label>`;
-function stage(L, h1, lead) {
-  const E = L.eng; const act = (k, t, on) => `<button type="button" data-act="${k}"${on == null ? '' : ` aria-pressed="${on}"`}>${ic(k)}<span>${esc(t)}</span></button>`;
-  return `<section class="stage" data-stage aria-label="${esc(E.name)}">
-<div class="view"><p class="nogl">${esc(E.noGl)}</p><div class="tip" hidden></div>
-<div class="intro"><h1>${esc(h1)}</h1><p>${esc(lead)}</p></div>
-<aside class="card" hidden aria-live="polite"><button type="button" aria-label="${esc(E.close)}">×</button><b></b><p></p><small></small></aside>
-<div class="zoom"><button type="button" data-act="zin" aria-label="${esc(E.zin)}">${ic('zin')}</button><button type="button" data-act="zout" aria-label="${esc(E.zout)}">${ic('zout')}</button></div></div>
-<div class="bar"><div class="acts">${act('play', E.play, false)}${act('cut', E.cut, true)}${act('explode', E.explode, false)}${act('reset', E.reset)}</div>
-<div class="cycle"><ol>${E.strokes.map(([n], i) => `<li><button type="button" data-stroke="${i}" class="s${i}">${esc(n)}</button></li>`).join('')}</ol><input type="range" data-k="turn" min="0" max="719" step="1" value="0" aria-label="${esc(E.turn)}"><p class="now"></p></div></div>
-<div class="desk">
-<form class="set" onsubmit="return false"><h2>${esc(E.set)}</h2>${slider(E, 'cr', 8, 13, 0.1)}${slider(E, 'stroke', 7, 11, 0.1)}${slider(E, 'timing', -60, 60, 1)}${slider(E, 'throttle', 0.1, 1, 0.01)}${slider(E, 'rpm', 800, 7000, 50)}<div class="two"><label class="sl"><span>${esc(E.explode)}</span><input type="range" data-k="explode" min="0" max="1" step="0.01" value="0"></label><label class="sl"><span>${esc(E.speed)}</span><input type="range" data-k="speed" min="0.05" max="2" step="0.05" value="0.55"></label></div></form>
-<div class="res"><h2>${esc(E.res)}</h2><dl>${Object.entries(E.r).map(([k, t]) => `<div class="r-${k}"><dt>${esc(t)}</dt><dd data-out="${k}">–</dd></div>`).join('')}</dl><p class="warn" role="status" hidden></p></div>
-<figure class="pv"><figcaption><h2>${esc(E.pv)}</h2><span>${esc(E.pvNow)} <b data-out="pnow"></b></span></figcaption><canvas role="img" aria-label="${esc(E.pvAxis)}"></canvas><small>${esc(E.pvAxis)}</small></figure></div>
-<div class="partbar"><p><b>${esc(E.partsH)}.</b> ${esc(E.partsLead)}</p><div>${PARTS.map((k) => `<button type="button" data-part="${k}" aria-pressed="false">${esc(E.parts[k][0])}</button>`).join('')}</div></div>
+const mark = (E, i) => `<span class="tag t${i}">${esc(E.marks[i])}</span>`;
+function lab(L) {
+  const E = L.eng; const bt = (act, t, x = '') => `<button type="button" class="bt" data-act="${act}"${x}>${esc(t)}</button>`; const STEP = { cr: 0.1, stroke: 0.1, timing: 1, throttle: 0.01, rpm: 50 }, KIND = { power: 1, torque: 1, clear: 0, peak: 1, eff: 1, cc: 0 };
+  const knob = (k) => { const [a, b] = LIMITS[k], at = (DEFAULTS[k] - a) / (b - a); return `<label class="sl" style="--b:${at.toFixed(4)}"><span>${esc(E.k[k])}</span><output class="m" data-out="${k}"></output><input type="range" data-k="${k}" min="${a}" max="${b}" step="${STEP[k]}" value="${DEFAULTS[k]}"></label>`; };
+  return `<section class="lab" data-lab data-mode="part" data-three="off" tabindex="-1" aria-label="${esc(E.name)}">
+<div class="view"><picture class="poster">${img('hero', 860, 760, E.name, false)}</picture><svg class="lines" aria-hidden="true"></svg><div class="tip" hidden></div>
+<div class="gate"><button type="button" class="bt o" data-act="three"><span class="g0">${esc(E.start3d)}</span><span class="g1">${esc(E.retry)}</span></button><p class="g2" role="status">${esc(E.load3d)}</p><p class="g1">${esc(E.fail3d)}</p><p class="g3">${esc(E.noGl)}</p></div>
+<div class="zoom"><button type="button" data-act="zin" aria-label="${esc(E.zin)}">+</button><button type="button" data-act="zout" aria-label="${esc(E.zout)}">−</button></div><p class="say" role="status" hidden></p></div>
+<div class="bar"><div class="acts"><button type="button" class="bt o" data-act="play" aria-pressed="false">${esc(E.play)}</button>${bt('step', E.step)}<select class="bt" data-speed aria-label="${esc(E.speedL)}">${[0.05, 0.1, 0.25, 0.5, 1].map((v) => `<option value="${v}"${v === 0.25 ? ' selected' : ''}>${v}×</option>`).join('')}</select>
+<div class="seg" role="group" aria-label="${esc(E.casing)}">${[['solid', E.solid], ['glass', E.glass], ['cut', E.cutaway]].map(([k, t]) => `<button type="button" data-case="${k}" aria-pressed="${k === 'glass'}">${esc(t)}</button>`).join('')}</div>
+${bt('open', E.open, ' aria-pressed="false"')}<input class="spread" type="range" data-open min="0" max="1" step="0.01" value="0" aria-label="${esc(E.spread)}">${bt('names', E.names, ' aria-pressed="true"')}${bt('reset', E.reset)}<span class="gap"></span><button type="button" class="bt wide" data-mode-set="exp" aria-pressed="false">${esc(E.exp)}</button>${bt('full', E.full)}</div>
+<div class="cyc"><ol>${E.strokes.map(([n], i) => `<li><button type="button" data-stroke="${i}">${esc(n)}</button></li>`).join('')}</ol><div class="ch" dir="ltr"><svg viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path class="ci"/><path class="ce"/><path class="cp"/></svg><i class="cur"></i><input type="range" min="0" max="719" step="1" value="398" aria-label="${esc(E.turn)}"></div><p><b class="m" data-out="deg"></b> <b class="m" data-out="pnow"></b> <span class="now"></span></p></div></div>
+<div class="tabs" role="group">${[['part', E.part], ['list', E.list], ['exp', E.exp]].map(([k, t]) => `<button type="button" data-mode-set="${k}" aria-pressed="${k === 'part'}">${esc(t)}</button>`).join('')}</div>
+<div class="tree"><h1>${esc(E.name)}</h1><input type="search" placeholder="${esc(E.find)}" aria-label="${esc(E.find)}">${E.groups.map(([g, ks]) => `<section><h2>${esc(g)}</h2><ul>${ks.map((k) => `<li><button type="button" data-part="${k}" aria-pressed="false">${esc(E.parts[k][0])}</button><button type="button" class="eye" data-eye="${k}" aria-pressed="false"></button></li>`).join('')}</ul></section>`).join('')}<p class="no" hidden>${esc(E.none)}</p></div>
+<aside class="card none"><p class="pick">${esc(E.pick)}</p><div class="has"><button type="button" class="x" data-act="close" aria-label="${esc(E.close)}">×</button><h2></h2><p class="d"></p><p class="f"></p><dl class="nums"><div><dt>${esc(E.bore)}</dt><dd class="m">86 ${esc(E.u.mm)}</dd></div><div><dt>${esc(E.strokeN)}</dt><dd class="m" data-out="stroke2"></dd></div><div><dt>${esc(E.pNow)} ${mark(E, 1)}</dt><dd class="m" data-out="pnow"></dd></div><div><dt>${esc(E.mps)} ${mark(E, 0)}</dt><dd class="m" data-out="mps"></dd></div></dl><div class="r">${bt('only', E.only, ' aria-pressed="false"')}${bt('hide', E.hide)}</div></div></aside>
+<form class="knobs" onsubmit="return false"><h2>${esc(E.exp)}</h2><p class="mu">${esc(E.tick)}</p>${['cr', 'stroke', 'timing', 'throttle', 'rpm'].map(knob).join('')}<div class="r">${bt('save', E.save)}${bt('share', E.share)}${bt('csv', E.csv)}</div><h3 class="runs-h" hidden>${esc(E.mine)}</h3><ul class="runs"></ul></form>
+<div class="res"><h2>${esc(E.res)}</h2><p class="warn" role="status" hidden></p><dl>${Object.entries(E.r).map(([k, t]) => `<div class="r-${k}"><dt>${esc(t)} ${mark(E, KIND[k])}</dt><dd><span class="m" data-out="${k}"></span><small data-out="${k}0"></small></dd></div>`).join('')}</dl></div>
 </section>`;
 }
 const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
+const tries = (L) => `<h2>${esc(L.eng.how)}</h2><div class="try3">${L.eng.tries.map(([h, t], i) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p>${i < 3 ? `<a class="bt" href="${TRY[i]}">${esc(L.eng.lab)}</a>` : ''}</div>`).join('')}</div>`;
+const TRY = ['#cr=13&timing=-60&deg=6', '#stroke=11&rpm=7000', '#throttle=0.1'];
 function home(ctx) {
   const { loc, L } = ctx, H = L.home;
-  const body = `${stage(L, H.h1, H.lead)}<section class="text tries">${tries(L)}<a class="go" href="${urls.eng(loc)}">${esc(H.open)}</a></section><section class="text next"><h2>${esc(H.next)}</h2><p>${esc(H.nextText)}</p></section>`;
+  const body = `${lab(L)}<div class="w"><section class="sec">${tries(L)}</section><section class="sec"><h2>${esc(L.eng.marksH)}</h2><table>${L.eng.marks.map((_, i) => `<tr><td>${mark(L.eng, i)}</td><td>${esc(L.eng.marksT[i])}</td></tr>`).join('')}</table><a class="bt" href="${urls.eng(loc)}">${esc(H.open)}</a></section></div>`;
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), f: urls.home, body, page: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mechanica', url: `${ctx.origin}/${loc}/`, inLanguage: loc }] });
 }
-const tries = (L) => `<h2>${esc(L.eng.how)}</h2><div class="try3">${L.eng.tries.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div>`;
 function engine(ctx) {
-  const { loc, L } = ctx, E = L.eng;
-  const body = `${stage(L, E.name, E.lead)}<section class="text four"><ol>${E.strokes.map(([n, t], i) => `<li class="s${i}"><h2>${esc(n)}</h2><p>${esc(t)}</p></li>`).join('')}</ol></section><section class="text tries">${tries(L)}</section>
-<section class="text plist"><h2>${esc(E.partsH)}</h2><dl>${PARTS.map((k) => `<div id="${k}"><dt>${esc(E.parts[k][0])}</dt><dd>${esc(E.parts[k][1])} <span>${esc(E.parts[k][2])}</span></dd></div>`).join('')}</dl></section>
-<section class="text honest"><h2>${esc(E.model)}</h2>${E.modelText.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`;
+  const { loc, L } = ctx, E = L.eng, home = urls.home(loc);
+  const body = `<div class="w"><p class="cr"><a href="${home}">${esc(L.site.home)}</a></p><div class="part"><div class="stand">${img('hero', 860, 760, E.name, false)}</div><div><h1>${esc(E.name)}</h1><p class="lead">${esc(E.lead)}</p><a class="bt o" href="${home}">${esc(E.lab)}</a><table>${[[E.r.cc, '500', 0], [E.bore, `86 ${E.u.mm}`, 0], [E.k.stroke, `86 ${E.u.mm}`, 0]].map(([a, b, i]) => `<tr><th scope="row">${esc(a)}</th><td class="m">${esc(b)}</td><td>${mark(E, i)}</td></tr>`).join('')}</table></div></div>
+<section class="sec"><h2>${esc(E.strokesH)}</h2><ol class="st">${E.strokes.map(([n, t], i) => `<li>${img(`stroke${i}`, 340, 460, n)}<h3>${esc(n)}</h3><p class="mu">${esc(t)}</p></li>`).join('')}</ol></section>
+<section class="sec"><h2>${esc(E.partsH)}</h2><div class="pl">${PARTS.map((k) => `<div id="${k}">${img(`p-${k}`, 520, 440, E.parts[k][0])}<div><h3>${esc(E.parts[k][0])}</h3><p>${esc(E.parts[k][1])}</p><p class="mu">${esc(E.parts[k][2])}</p><a href="${home}#part=${k}">${esc(E.lab)}</a></div></div>`).join('')}</div></section>
+<section class="sec txt"><h2>${esc(E.model)}</h2>${E.modelText.map((x) => `<p>${esc(x)}</p>`).join('')}</section></div>`;
   return shell(ctx, { title: E.title, description: E.description, path: urls.eng(loc), f: urls.eng, body, page: 'eng', ld: [crumbLd(ctx, [[L.site.home, urls.home(loc)], [E.name, urls.eng(loc)]]), { '@context': 'https://schema.org', '@type': 'LearningResource', name: E.title, description: E.description, inLanguage: loc, learningResourceType: 'Simulation', isAccessibleForFree: true, url: `${ctx.origin}${urls.eng(loc)}` }] });
 }
 function simple(ctx, p) {
   const { loc, L } = ctx, [h, ...ps] = L.pagesText[p]; let html = ps.map((x) => `<p>${esc(x)}</p>`).join('');
   if (p === 'privacy' && ctx.adsterra) html = adPrivacy(html, loc, 'Mechanica'); // names both ad networks once both are on the page
-  return shell(ctx, { title: `${h} | Mechanica`, description: ps[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<section class="text page"><h1>${esc(h)}</h1>${html}</section>`, page: 'simple' });
+  return shell(ctx, { title: `${h} | Mechanica`, description: ps[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<div class="w txt"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple' });
 }
-export function notFound(ctx) { const { loc, L } = ctx, [h, t, b] = L.nf; return shell(ctx, { title: `${h} | Mechanica`, description: t, path: `/${loc}/404/`, body: `<section class="text page"><h1>${esc(h)}</h1><p>${esc(t)}</p><a class="go" href="${urls.home(loc)}">${esc(b)}</a></section>`, robots: 'noindex' }); }
+export function notFound(ctx) { const { loc, L } = ctx, [h, t, b] = L.nf; return shell(ctx, { title: `${h} | Mechanica`, description: t, path: `/${loc}/404/`, body: `<div class="w nf"><div><h1>${esc(h)}</h1><p class="lead">${esc(t)}</p><a class="bt o" href="${urls.home(loc)}">${esc(b)}</a></div>${img('nopiston', 620, 700, '', false)}</div>`, robots: 'noindex' }); }
 const pageUrls = (l) => [urls.home(l), urls.eng(l), ...PAGES.map((p) => urls.page(l, p))];
 export async function route(ctx, path) {
   const rest = path.replace(`/${ctx.loc}/`, '').replace(/\/$/, '');
@@ -92,4 +96,4 @@ export function sitemapFiles(origin, locales) {
   const rows = pageUrls(locales[0]).map((u) => { const at = (l) => `${origin}${u.replace(`/${locales[0]}/`, `/${l}/`)}`; return locales.map((l) => `<url><loc>${at(l)}</loc>${locales.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${at(x)}"/>`).join('')}</url>`).join('\n'); }).join('\n');
   return { 'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows}\n</urlset>\n` };
 }
-export const extraFiles = () => { try { return { 'og.png': readFileSync(new URL('./brand/og.png', import.meta.url)) }; } catch { return {}; } };
+export function extraFiles() { const D = new URL('./brand/img/', import.meta.url), o = {}; for (const f of readdirSync(D)) o[f === 'og.png' ? 'og.png' : `img/${f}`] = readFileSync(new URL(f, D)); return o; }

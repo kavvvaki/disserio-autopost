@@ -1,69 +1,72 @@
-// Mechanica stage: one canvas, one mechanism. Rendering pauses when the stage is off screen or the tab is hidden.
-import * as T from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { build } from './engine4.js';
-import { solve, DEFAULTS, LIMITS, strokeOf } from '../sim/engine4.mjs';
+// Laboratory controls. The simulation, the cycle chart and every number run without 3D; lab3d.js is fetched later.
+import { solve, DEFAULTS, LIMITS, strokeOf, valveLift, VALVE } from '../sim/engine4.mjs';
 
-const el = document.querySelector('[data-stage]');
-if (el) start(el);
+const el = document.querySelector('[data-lab]'); if (el) start(el);
 function start(el) {
-  const { L, loc } = JSON.parse(document.getElementById('mc-config').textContent);
-  const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)];
-  const num = (v, d = 0) => new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
-  const view = $('.view'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let gl; try { gl = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { el.classList.add('no-gl'); return; }
-  gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.toneMapping = T.NeutralToneMapping; gl.toneMappingExposure = 0.92; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
-  view.append(gl.domElement); gl.domElement.setAttribute('aria-hidden', 'true');
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, 1, 600); const pm = new T.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.75;
-  const sun = new T.DirectionalLight('#fff8ea', 2.1); sun.position.set(26, 60, 46); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 60, bottom: -45, far: 180 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.22; scene.add(sun, sun.target); sun.target.position.y = 12;
-  const floor = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: 0.16 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const ctl = new OrbitControls(cam, gl.domElement); ctl.enableDamping = true; ctl.enablePan = false; ctl.minPolarAngle = 0.25; ctl.maxPolarAngle = 1.62; ctl.enableZoom = false;
-  // The page keeps its scroll: zoom needs Ctrl/⌘ or the buttons; touch drags rotate sideways and still scroll the page.
-  gl.domElement.style.touchAction = 'pan-y'; view.addEventListener('wheel', (ev) => { if (!ev.ctrlKey && !ev.metaKey) return; ev.preventDefault(); zoom = Math.min(1.7, Math.max(0.45, zoom * (1 + ev.deltaY * 0.002))); wake(); }, { passive: false });
-  let p = { ...DEFAULTS }, sim = solve(p), mdl, deg = 372, ex = 0, exT = 0, cut = true, run = !still, speed = 0.55, zoom = 1, sel = null, dist = 0, ty = 0, tx = 0;
-  const dir = new T.Vector3(0.42, 0.2, 1).normalize(); cam.position.copy(dir);
-  function rebuild() { if (mdl) { scene.remove(mdl.root); mdl.dispose(); } mdl = build(p); scene.add(mdl.root); mdl.cutaway(cut); mdl.explode(ex); if (sel) paint(sel, true); }
-  function frameTo(snap) { const wd = cam.aspect > 1.25, h = 47 + ex * (wd ? 21 : 48), w = 24 + ex * (wd ? 60 : 8), t = Math.tan(cam.fov * Math.PI / 360); const want = Math.max(h / 2 / t, w / 2 / t / cam.aspect) * 1.06 * zoom + 8, wy = 11.6 + ex * (wd ? 1.5 : 12), wx = wd ? ex * 11 : 0; const k = snap ? 1 : 0.14; dist += (want - dist) * k; ty += (wy - ty) * k; tx += (wx - tx) * k; const o = cam.position.clone().sub(ctl.target).setLength(dist); ctl.target.set(tx, ty, -2); cam.position.copy(ctl.target).add(o); floor.position.y = -9.9 - ex * 11; return Math.abs(want - dist) > 0.05; }
-  function paint(id, on) { mdl.parts[id]?.traverse((o) => { if (!o.isMesh || o.userData.skip) return; if (on) { if (o.userData.m0) return; o.userData.m0 = o.material; const mk = (x) => { const c = x.clone(); if (c.emissive) { c.emissive.set('#e8a100'); c.emissiveIntensity = 0.42; } return c; }; o.material = Array.isArray(o.material) ? o.material.map(mk) : mk(o.material); } else if (o.userData.m0) { o.material = o.userData.m0; delete o.userData.m0; } }); }
-  function select(id) { if (sel) paint(sel, false); sel = id === sel ? null : id; if (sel) paint(sel, true); $$('[data-part]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.part === sel)); const c = $('.card'); c.hidden = !sel; if (sel) { c.querySelector('b').textContent = L.parts[sel][0]; c.querySelector('p').textContent = L.parts[sel][1]; c.querySelector('small').textContent = L.parts[sel][2]; } wake(); }
-  const ray = new T.Raycaster(), ptr = new T.Vector2(), tip = $('.tip');
-  const pick = (ev) => { const b = gl.domElement.getBoundingClientRect(); ptr.set((ev.clientX - b.left) / b.width * 2 - 1, 1 - (ev.clientY - b.top) / b.height * 2); ray.setFromCamera(ptr, cam); return ray.intersectObject(mdl.root, true).find((h) => h.object.userData.part && h.object.visible && !h.object.userData.skip && shown(h.object))?.object.userData.part || null; };
-  const shown = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
-  let down = null, lastMove = 0; gl.domElement.addEventListener('pointerdown', (ev) => { down = [ev.clientX, ev.clientY]; tip.hidden = true; });
-  gl.domElement.addEventListener('pointerup', (ev) => { if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 6) { const id = pick(ev); if (id) select(id); else if (sel) select(sel); } down = null; });
-  gl.domElement.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || ev.buttons || performance.now() - lastMove < 50) return; lastMove = performance.now(); const id = pick(ev), b = view.getBoundingClientRect(); tip.hidden = !id; gl.domElement.style.cursor = id ? 'pointer' : 'grab'; if (id) { tip.textContent = L.parts[id][0]; tip.style.transform = `translate(${ev.clientX - b.left + 14}px,${ev.clientY - b.top + 14}px)`; } });
-  gl.domElement.addEventListener('pointerleave', () => { tip.hidden = true; });
-
-  // pressure-volume diagram
-  const pv = $('.pv canvas'), g = pv.getContext('2d'); let base = null, bw = 0, bh = 0;
-  const css = (n) => getComputedStyle(el).getPropertyValue(n).trim();
-  const XY = (d) => [30 + (sim.V[d] / (sim.Vd + sim.Vc)) * (bw - 40), bh - 20 - (sim.P[d] / Math.max(60, sim.peak * 1.06)) * (bh - 32)];
-  function drawBase() { const r = pv.getBoundingClientRect(), k = Math.min(devicePixelRatio, 2); if (!r.width) return; bw = r.width; bh = r.height; pv.width = bw * k; pv.height = bh * k; base = document.createElement('canvas'); base.width = pv.width; base.height = pv.height; const c = base.getContext('2d'); c.scale(k, k); c.strokeStyle = css('--line'); c.lineWidth = 1; c.fillStyle = css('--mute'); c.font = `500 11px ${getComputedStyle(el).fontFamily}`;
-    const top = Math.max(60, sim.peak * 1.06); for (let v = 0; v <= top; v += 20) { const y = bh - 20 - v / top * (bh - 32); c.beginPath(); c.moveTo(30, y); c.lineTo(bw - 6, y); c.stroke(); c.textAlign = 'right'; c.fillText(v, 25, y + 4); }
-    c.lineWidth = 2.4; c.lineJoin = 'round'; ['--c0', '--c1', '--c2', '--c3'].forEach((n, i) => { c.strokeStyle = css(n); c.beginPath(); for (let d = i * 180; d <= i * 180 + 180; d++) { const [x, y] = XY(d); d === i * 180 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }); }
-  function drawDot(d) { if (!base) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, pv.width, pv.height); g.drawImage(base, 0, 0); const k = pv.width / bw; g.scale(k, k); const [x, y] = XY(Math.round(d)); g.fillStyle = css('--ink'); g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.fillStyle = css('--sheet'); g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); }
-
-  const out = (k, v) => { const n = $(`[data-out="${k}"]`); if (n && n.textContent !== v) n.textContent = v; };
+  const { L, loc, lab } = JSON.parse(document.getElementById('mc-config').textContent);
+  const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], mod = (d) => ((d % 720) + 720) % 720;
+  const nf = {}; const num = (v, d = 0) => (nf[d] ||= new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d })).format(v);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 900px), (pointer: coarse)'), view = $('.view'), KEY = 'mechanica.runs';
+  const keys = Object.keys(DEFAULTS), base = solve(DEFAULTS); let p = { ...DEFAULTS }, sim = base, deg = 398, run = false, speed = 0.25, sel = null, only = null, casing = 'glass', open = false, v3 = null, loading = null, labels = true; const hidden = new Set();
+  const out = (k, t) => $$(`[data-out="${k}"]`).forEach((n) => { if (n.textContent !== t) n.textContent = t; });
   const fmt = { stroke: (v) => `${num(v * 10)} ${L.u.mm}`, cr: (v) => `${num(v, 1)} : 1`, throttle: (v) => `${num(v * 100)} %`, rpm: (v) => `${num(v)} ${L.u.rpm}`, timing: (v) => `${v > 0 ? '+' : ''}${num(v)}°` };
-  function results() { sim = solve(p); for (const k in fmt) out(k, fmt[k](p[k])); out('power', num(sim.power, 1)); out('torque', num(sim.torque)); out('eff', num(sim.eff * 100)); out('peak', num(sim.peak)); out('cc', num(sim.Vd)); out('clear', num(Math.max(0, sim.clear.min * 10), 1));
-    const w = $('.warn'); const msg = sim.crash ? L.warn.crash : sim.knock ? L.warn.knock : sim.pistonSpeed > 20 ? L.warn.speed : ''; w.hidden = !msg; w.classList.toggle('bad', sim.crash); if (msg) w.textContent = msg; el.classList.toggle('crash', sim.crash); drawBase(); }
-  let q = 0; $$('input[data-k]').forEach((i) => { const k = i.dataset.k; if (LIMITS[k]) { [i.min, i.max] = LIMITS[k]; i.value = p[k]; } i.addEventListener('input', () => { if (k === 'explode') { exT = +i.value; wake(); return; } if (k === 'speed') { speed = +i.value; wake(); return; } if (k === 'turn') { deg = +i.value; setRun(false); wake(); return; } p = { ...p, [k]: +i.value }; results(); if (k === 'stroke' || k === 'cr' || k === 'timing') { cancelAnimationFrame(q); q = requestAnimationFrame(() => { rebuild(); wake(); }); } wake(); }); });
-  const turn = $('input[data-k="turn"]'), playB = $('[data-act="play"]');
-  function setRun(v) { run = v; playB.setAttribute('aria-pressed', v); playB.querySelector('span').textContent = v ? L.pause : L.play; }
-  const acts = { play: () => setRun(!run), cut: (b) => { cut = !cut; mdl.cutaway(cut); b.setAttribute('aria-pressed', cut); }, explode: (b) => { exT = exT > 0.5 ? 0 : 1; }, zin: () => { zoom = Math.max(0.45, zoom * 0.82); }, zout: () => { zoom = Math.min(1.7, zoom / 0.82); }, reset: () => { p = { ...DEFAULTS }; $$('input[data-k]').forEach((i) => { if (p[i.dataset.k] != null) i.value = p[i.dataset.k]; }); zoom = 1; exT = 0; if (!cut) $('[data-act="cut"]').click(); cam.position.copy(ctl.target).addScaledVector(dir, dist); results(); rebuild(); } };
-  $$('[data-act]').forEach((b) => b.addEventListener('click', () => { acts[b.dataset.act](b); wake(); }));
-  $$('[data-part]').forEach((b) => b.addEventListener('click', () => select(b.dataset.part))); $('.card button').addEventListener('click', () => select(sel));
-  $$('[data-stroke]').forEach((b) => b.addEventListener('click', () => { deg = +b.dataset.stroke * 180 + (b.dataset.stroke === '2' ? 25 : 80); setRun(false); wake(); }));
-  let cur = -1;
-  function hud() { const d = ((deg % 720) + 720) % 720, s = strokeOf(d); if (s !== cur) { cur = s; $$('[data-stroke]').forEach((b, i) => b.setAttribute('aria-current', i === s ? 'step' : 'false')); $('.now').textContent = L.strokes[s][1]; } el.style.setProperty('--turn', d / 720); if (document.activeElement !== turn || run) turn.value = d; out('turn', `${num(d)}°`); out('pnow', num(sim.P[Math.round(d)], 1)); drawDot(d); const xb = $('input[data-k="explode"]'); if (Math.abs(exT - xb.value) > 0.01) xb.value = exT; $('[data-act="explode"]').setAttribute('aria-pressed', exT > 0.5); }
-  let raf = 0, last = 0, vis = true, frames = 0;
-  function wake() { if (!raf && vis && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-  function tick(t) { raf = -1; frames++; // stays busy: OrbitControls fires 'change' inside update() and must not queue a second loop
-     const dt = Math.min(0.05, (t - last) / 1000); last = t; if (run) deg = (deg + dt * speed * 360) % 720; const mv = Math.abs(exT - ex) > 0.001; ex = mv ? ex + (exT - ex) * Math.min(1, dt * 6) : exT; mdl.explode(ex < 0.002 ? 0 : ex, cam.aspect > 1.25); mdl.update(deg, sim); const f = frameTo(); const c = ctl.update(); gl.render(scene, cam); hud(); raf = (run || mv || f || c) && vis && !document.hidden ? requestAnimationFrame(tick) : 0; }
-  ctl.addEventListener('change', wake); ctl.addEventListener('start', wake);
-  const size = () => { const b = view.getBoundingClientRect(); if (!b.width) return; gl.setSize(b.width, b.height, false); cam.aspect = b.width / b.height; cam.updateProjectionMatrix(); drawBase(); wake(); };
-  results(); rebuild(); size(); frameTo(true); setRun(run); new ResizeObserver(size).observe(view);
-  new IntersectionObserver(([x]) => { vis = x.isIntersecting; wake(); }).observe(el); document.addEventListener('visibilitychange', wake);
-  document.fonts?.ready.then(() => { drawBase(); wake(); }); el.classList.add('ready'); el.__mc = { set: (d) => { deg = d; setRun(false); wake(); }, get state() { return { deg, ex, p, sel, sim, frames }; } };
+  const say = (t) => { const n = $('.say'); n.textContent = t; n.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { n.hidden = true; }, 3500); };
+
+  // Cycle chart: pressure and valve lift over 720°, also the scrubber.
+  const chart = $('.cyc svg'); const W = 1440, H = 84; const X = (d) => d / 720 * W;
+  const line = (f) => { let s = ''; for (let d = 0; d <= 720; d += 2) s += `${d ? 'L' : 'M'}${X(d)} ${(H - 1 - f(d) * (H - 6)).toFixed(1)}`; return s; };
+  function draw() { chart.querySelector('.ci').setAttribute('d', line((d) => valveLift(d, VALVE.intake + p.timing) / VALVE.lift * 0.5)); chart.querySelector('.ce').setAttribute('d', line((d) => valveLift(d, VALVE.exhaust + p.timing) / VALVE.lift * 0.5)); chart.querySelector('.cp').setAttribute('d', line((d) => sim.P[d] / Math.max(60, sim.peak))); }
+  function results() {
+    sim = solve(p); for (const k of keys) { out(k, fmt[k](p[k])); const i = $(`input[data-k="${k}"]`); i.value = p[k]; i.style.setProperty('--v', (p[k] - LIMITS[k][0]) / (LIMITS[k][1] - LIMITS[k][0])); i.closest('label').classList.toggle('mod', p[k] !== DEFAULTS[k]); }
+    const R = { power: [sim.power, base.power, 1], torque: [sim.torque, base.torque, 0], eff: [sim.eff * 100, base.eff * 100, 0], peak: [sim.peak, base.peak, 0], cc: [sim.Vd, base.Vd, 0], clear: [Math.max(0, sim.clear.min * 10), base.clear.min * 10, 1] };
+    for (const [k, [a, b, d]] of Object.entries(R)) { out(k, num(a, d)); const same = num(a, d) === num(b, d); out(`${k}0`, same ? '' : `${L.was} ${num(b, d)}`); }
+    const w = $('.warn'), k = sim.crash ? 'crash' : sim.knock ? 'knock' : sim.pistonSpeed > 20 ? 'speed' : ''; w.hidden = !k; w.textContent = k ? L.warn[k] : ''; w.classList.toggle('bad', k === 'crash'); $('.r-clear').classList.toggle('bad', sim.crash); out('stroke2', `${num(p.stroke * 10)} ${L.u.mm}`); out('mps', `${num(sim.pistonSpeed, 1)} ${L.u.ms}`); draw();
+  }
+  let q = 0; function change(n, shape) { p = { ...p, ...n }; results(); if (v3) { v3.params(p, false); if (shape) { cancelAnimationFrame(q); q = requestAnimationFrame(() => { v3.params(p, true); wake(); }); } } url(); wake(); }
+
+  // Links carry the whole experiment: #cr=13&timing=-60&deg=6
+  let ut = 0; const state = () => { const h = new URLSearchParams(); for (const k of keys) if (p[k] !== DEFAULTS[k]) h.set(k, +p[k].toFixed(2)); return h; };
+  const url = () => { clearTimeout(ut); ut = setTimeout(() => history.replaceState(null, '', location.pathname + location.search + (String(state()) ? `#${state()}` : '')), 250); };
+  const clamp = (o) => Object.fromEntries(keys.flatMap((k) => { const v = Number(o[k]); return o[k] != null && Number.isFinite(v) ? [[k, Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], v))]] : []; }));
+  function fromUrl() { const h = Object.fromEntries(new URLSearchParams(location.hash.slice(1))); const n = clamp(h); if (Object.keys(n).length) { p = { ...DEFAULTS, ...n }; mode('exp'); } if (h.deg && Number.isFinite(+h.deg)) deg = mod(+h.deg); if (L.parts[h.part]) select(h.part); return Object.keys(n).length; }
+
+  function mode(m) { el.dataset.mode = m; $$('[data-mode-set]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modeSet === m)); if (v3) wake(); }
+  function select(k) { sel = k === sel ? null : k; if (!sel && only) isolate(null); v3?.select(sel); $$('[data-part]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.part === sel)); const c = $('.card'); c.classList.toggle('none', !sel); if (sel) { c.querySelector('h2').textContent = L.parts[sel][0]; c.querySelector('.d').textContent = L.parts[sel][1]; c.querySelector('.f').textContent = L.parts[sel][2]; c.querySelector('.nums').hidden = sel !== 'piston'; if (el.dataset.mode !== 'exp' || small.matches) mode('part'); } marks(); wake(); }
+  function marks() { $$('[data-eye]').forEach((b) => { const off = hidden.has(b.dataset.eye); b.setAttribute('aria-pressed', off); b.setAttribute('aria-label', `${off ? L.show : L.hide}: ${L.parts[b.dataset.eye][0]}`); }); const i = $('[data-act="only"]'), h = $('[data-act="hide"]'); i.setAttribute('aria-pressed', !!only); i.textContent = only ? L.all : L.only; h.textContent = sel && hidden.has(sel) ? L.show : L.hide; }
+  function isolate(k) { only = k; v3?.isolate(k); marks(); wake(); } function hide(k) { const on = !hidden.has(k); on ? hidden.add(k) : hidden.delete(k); v3?.hide(k, on); marks(); wake(); }
+  function setRun(v) { run = v; const b = $('[data-act="play"]'); b.textContent = v ? L.pause : L.play; b.setAttribute('aria-pressed', v); wake(); }
+  const setCase = (m) => { casing = m; v3?.casing(m); $$('[data-case]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.case === m)); wake(); };
+  const setOpen = (v) => { open = v > 0; v3?.explode(v); $('[data-act="open"]').setAttribute('aria-pressed', open); $('input[data-open]').value = v; wake(); };
+
+  // Saved experiments live in this browser only.
+  const runs = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }; const store = (r) => { try { localStorage.setItem(KEY, JSON.stringify(r.slice(0, 50))); return true; } catch { return false; } };
+  function list() { const u = $('.runs'), r = runs(); u.replaceChildren(...r.map((x) => { const li = document.createElement('li'), a = document.createElement('button'), d = document.createElement('button'), n = clamp(x.p || {}); a.type = d.type = 'button'; a.textContent = keys.filter((k) => n[k] !== DEFAULTS[k]).map((k) => `${L.k[k]} ${fmt[k](n[k] ?? DEFAULTS[k])}`).join(', ') || L.base; a.onclick = () => change({ ...DEFAULTS, ...n }, true); d.textContent = '×'; d.setAttribute('aria-label', `${L.del}: ${a.textContent}`); d.onclick = () => { store(runs().filter((y) => y.t !== x.t)); list(); }; li.append(a, d); return li; })); $('.runs-h').hidden = !r.length; }
+  const csv = () => { const rows = [['deg', 'volume_cm3', 'pressure_bar', 'torque_Nm']]; for (let d = 0; d <= 720; d++) rows.push([d, sim.V[d].toFixed(2), sim.P[d].toFixed(3), sim.T[d].toFixed(2)]); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`# ${keys.map((k) => `${k}=${p[k]}`).join(' ')}\n${rows.map((r) => r.join(',')).join('\n')}`], { type: 'text/csv' })); a.download = 'mechanica-four-stroke.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+  const acts = {
+    play: () => { setRun(!run); if (run && el.dataset.three !== 'none') load(false); }, step: () => { setRun(false); deg = mod(Math.round(deg) + 1); }, open: () => setOpen(open ? 0 : 1), only: () => sel && isolate(only ? null : sel), hide: () => sel && hide(sel), close: () => sel && select(sel), zin: () => v3?.zoom(0.82), zout: () => v3?.zoom(1.22), three: () => load(true),
+    reset: () => { hidden.clear(); only = null; v3?.home(); setOpen(0); setCase('glass'); if (sel) select(sel); marks(); change(DEFAULTS, true); }, names: (b) => { labels = !labels; b.setAttribute('aria-pressed', labels); },
+    full: () => (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen?.()?.catch(() => {})), save: () => { say(store([{ t: Date.now(), p }, ...runs()]) ? L.saved : L.noStore); list(); }, csv,
+    share: async () => { const u = `${location.origin}${location.pathname}${String(state()) ? `#${state()}` : ''}`; try { await navigator.clipboard.writeText(u); say(L.copied); } catch { prompt(L.copy, u); } },
+  };
+  $$('[data-act]').forEach((b) => b.addEventListener('click', () => { acts[b.dataset.act](b); wake(); })); $$('[data-part]').forEach((b) => b.addEventListener('click', () => select(b.dataset.part))); $$('[data-eye]').forEach((b) => b.addEventListener('click', () => hide(b.dataset.eye)));
+  $$('[data-case]').forEach((b) => b.addEventListener('click', () => setCase(b.dataset.case))); $$('[data-mode-set]').forEach((b) => b.addEventListener('click', () => mode(b.dataset.modeSet === el.dataset.mode && !small.matches ? 'part' : b.dataset.modeSet)));
+  $$('input[data-k]').forEach((i) => { [i.min, i.max] = LIMITS[i.dataset.k]; i.addEventListener('input', () => change({ [i.dataset.k]: +i.value }, ['stroke', 'cr', 'timing'].includes(i.dataset.k))); });
+  const scrub = $('.cyc input'); scrub.addEventListener('input', () => { setRun(false); deg = +scrub.value; wake(); }); $('select[data-speed]').addEventListener('change', (e) => { speed = +e.target.value; }); $('input[data-open]').addEventListener('input', (e) => setOpen(+e.target.value)); $$('[data-stroke]').forEach((b) => b.addEventListener('click', () => { setRun(false); deg = b.dataset.stroke * 180 + (b.dataset.stroke === '2' ? 38 : 80); wake(); }));
+  $('.tree input').addEventListener('input', (e) => { const s = e.target.value.trim().toLocaleLowerCase(loc); let n = 0; $$('.tree li').forEach((li) => { const hit = li.textContent.toLocaleLowerCase(loc).includes(s); li.hidden = !hit; n += hit; }); $$('.tree section').forEach((g) => { g.hidden = !g.querySelector('li:not([hidden])'); }); $('.tree .no').hidden = n > 0; });
+  el.addEventListener('keydown', (e) => { if (e.target.closest('input,select,button,a')) return; if (e.key === ' ') { e.preventDefault(); setRun(!run); } if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { setRun(false); deg = mod(Math.round(deg) + (e.key === 'ArrowRight' ? 1 : -1)); wake(); } if (e.key === 'Escape' && sel) select(sel); });
+
+  // Callouts: labels stay in two columns, lines follow the moving parts.
+  const svg = $('.lines'), tip = $('.tip'); const SIDE = { camshafts: -1, rod: -1, crankshaft: -1, plug: 1, valves: 1, piston: 1, flywheel: 1 }; const CL = Object.fromEntries(Object.keys(SIDE).map((k) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = '<path/><circle r="3.4"/><text/>'; g.lastChild.textContent = L.parts[k][0]; svg.append(g); return [k, g]; }));
+  function callouts() { const w = view.clientWidth, on = labels && !only && !open && w > 620; svg.style.display = on ? '' : 'none'; if (!on) return; const got = v3.pins(Object.keys(SIDE)); for (const g of Object.values(CL)) g.style.display = 'none'; for (const s of [-1, 1]) { let y0 = 0; const ex = s < 0 ? w * 0.2 : w * 0.8; for (const [k, x, y] of got.filter((g) => SIDE[g[0]] === s).sort((a, b) => a[2] - b[2])) { const g = CL[k], ty = Math.max(y0 + 30, y); y0 = ty; g.style.display = ''; g.setAttribute('class', k === sel ? 'on' : ''); const [a, c, t] = g.children; a.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}L${ex - s * 24} ${ty.toFixed(1)}H${ex}`); c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); t.setAttribute('x', ex + s * 6); t.setAttribute('y', (ty + 4).toFixed(1)); t.setAttribute('text-anchor', s < 0 ? 'end' : 'start'); } } }
+
+  let cur = -1; function hud() { const d = Math.round(deg) % 720, s = strokeOf(d); if (s !== cur) { cur = s; $$('[data-stroke]').forEach((b, i) => b.setAttribute('aria-current', i === s ? 'step' : 'false')); $('.now').textContent = L.strokes[s][1]; } if (+scrub.value !== d) scrub.value = d; scrub.setAttribute('aria-valuetext', `${d}°, ${L.strokes[s][0]}`); out('deg', `${num(d)}°`); out('pnow', `${num(sim.P[d], 1)} ${L.u.bar}`); $('.cur').style.insetInlineStart = `${d / 7.2}%`; }
+  let raf = 0, last = 0, vis = true, frames = 0; function wake() { if (!raf && vis && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function tick(t) { raf = -1; frames++; const dt = Math.min(0.05, (t - last) / 1000); last = t; if (run) deg = mod(deg + dt * speed * 720); let more = run; if (v3) { more = v3.frame(deg, sim, dt) || more; callouts(); } hud(); raf = more && vis && !document.hidden ? requestAnimationFrame(tick) : 0; } // raf = -1 while busy: camera events inside frame() must not queue a second loop
+
+  // The poster is on screen first. Desktops fetch 3D once the page is idle, phones when the visitor asks.
+  function load(user) { return loading ||= (async () => { el.dataset.three = 'load'; try { const m = await import(lab); v3 = await m.mount(view, { wake, params: p, casing, onPick: (k) => (k ? select(k) : sel && select(sel)), onHover: (k, e) => { tip.hidden = !k; if (k) { const b = view.getBoundingClientRect(); tip.textContent = L.parts[k][0]; tip.style.transform = `translate(${e.clientX - b.left + 14}px,${e.clientY - b.top + 14}px)`; } } }); v3.params(p, true); v3.select(sel); hidden.forEach((k) => v3.hide(k, true)); if (only) v3.isolate(only); if (open) v3.explode(1); el.dataset.three = 'on'; if (user && !still) setRun(true); wake(); } catch (e) { console.warn('3D view unavailable:', e.message); const gl = document.createElement('canvas').getContext('webgl2'); el.dataset.three = gl ? 'fail' : 'none'; if (gl) loading = null; } })(); }
+  mode('part'); const linked = fromUrl(); results(); hud(); marks(); list(); setCase('glass'); if (!sel) $('.card').classList.add('none'); addEventListener('hashchange', () => { if (fromUrl()) change({}, true); });
+  new IntersectionObserver(([x]) => { vis = x.isIntersecting; wake(); }).observe(el); document.addEventListener('visibilitychange', wake); view.addEventListener('pointerdown', () => { if (!loading && el.dataset.three !== 'none') load(true); });
+  if (!small.matches || linked) { const go = () => (window.requestIdleCallback || setTimeout)(() => load(false), { timeout: 2500 }); document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true }); }
+  el.__mc = { set: (d) => { setRun(false); deg = mod(d); wake(); }, get state() { return { deg, p, sel, only, hidden: [...hidden], casing, open, run, frames, three: el.dataset.three, sim, info: v3?.info() }; } };
 }

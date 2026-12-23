@@ -1,13 +1,14 @@
 // Procedural four-stroke engine. The rear half of every casing stays; the front half is removed so the cut faces
-// (painted red, as in museum teaching models) lie in the plane z = 0. All sizes come from sim/engine4.mjs.
+// (orange) lie in the plane z = 0. All sizes come from sim/engine4.mjs.
 import * as T from 'three';
 import { BORE, ROD, ROOF, VALVE, pinHeight, valveLift, deckGap } from '../sim/engine4.mjs';
 
 const R = BORE / 2, CH = 3, RB = 1.9, rad = Math.PI / 180, CAM_Y = 8 + RB;
 const std = (color, metalness, roughness, extra) => new T.MeshStandardMaterial({ color, metalness, roughness, ...extra });
 const M = () => ({
-  steel: std('#c9ced1', 0.95, 0.28), dark: std('#565e61', 0.85, 0.42), iron: std('#7f8a86', 0.55, 0.55), alu: std('#e3e6e4', 0.8, 0.38),
-  paint: std('#6f8f84', 0.05, 0.5), cut: std('#a22f1e', 0, 0.7), water: std('#2f7db8', 0, 0.35), brass: std('#dca53c', 0.9, 0.3), belt: std('#22292a', 0, 0.85),
+  steel: std('#c9ced1', 0.95, 0.28), dark: std('#7d878d', 0.85, 0.42), iron: std('#8d969b', 0.9, 0.35), alu: std('#e3e6e4', 0.8, 0.38),
+  paint: std('#6b757c', 0.8, 0.45), cut: std('#c9480a', 0.1, 0.6), water: std('#0f66ad', 0, 0.35), brass: std('#d69a3a', 0.9, 0.3), belt: std('#4b545a', 0, 0.7),
+  glass: new T.MeshPhysicalMaterial({ color: '#3f5f73', metalness: 0, roughness: 0.05, transparent: true, opacity: 0.1, depthWrite: false, side: T.DoubleSide }),
   white: std('#f7f5ee', 0, 0.3), intake: std('#3f93cf', 0, 0.6), exhaust: std('#5a4a44', 0, 0.7),
   gas: new T.MeshBasicMaterial({ color: '#4aa3dd', transparent: true, opacity: 0.45, depthWrite: false }),
 });
@@ -81,7 +82,8 @@ export function build(params) {
   return {
     root, parts, deck, materials: m,
     explode(v, w = wide) { e = v; wide = w; for (const g of Object.values(parts)) if (!['crankshaft', 'rod', 'piston'].includes(g.userData.id)) g.position.copy(g.userData.home).addScaledVector(wide ? new T.Vector3(...WIDE[g.userData.id]) : g.userData.dir, v); gas.visible = roof.visible = v < 0.02; },
-    cutaway(on) { for (const f of front) f.visible = !on; },
+    // Casing: 'solid' (closed), 'glass' (front half transparent) or 'cut' (front half removed).
+    casing(mode) { for (const f of front) { f.visible = mode !== 'cut'; f.traverse((x) => { if (!x.isMesh) return; x.userData.front = true; x.userData.own ||= x.material; x.material = mode === 'glass' ? m.glass : x.userData.own; x.castShadow = mode === 'solid'; }); } },
     update(deg, sim) {
       const d = ((deg % 720) + 720) % 720, a = d * rad, y = pinHeight(d, params.stroke), tm = params.timing;
       cr.rotation.z = fw.rotation.z = pc.rotation.z = -a; rd.position.set(r * Math.sin(a), r * Math.cos(a), 0); rd.rotation.z = Math.atan2(r * Math.sin(a), y - r * Math.cos(a)); ps.position.set(0, y, 0);
@@ -93,6 +95,6 @@ export function build(params) {
       m.gas.opacity = op; const lit = d > 344 && d < 372; spark.visible = lit; flash.intensity = d > 344 && d < 450 ? 900 * (1 - (d - 344) / 106) * (e < 0.05 ? 1 : 0.2) : 0;
       m.intake.emissive.set('#3f93cf').multiplyScalar(valveLift(d, VALVE.intake + tm) * 0.7); m.exhaust.emissive.set('#d9622b').multiplyScalar(valveLift(d, VALVE.exhaust + tm) * 0.9);
     },
-    dispose() { root.traverse((o) => { o.geometry?.dispose(); }); for (const x of Object.values(m)) x.dispose(); },
+    dispose() { const all = new Set(Object.values(m)); root.traverse((o) => { o.geometry?.dispose(); for (const x of [o.material, o.userData.own, o.userData.m0].flat()) if (x) all.add(x); }); for (const x of all) x.dispose(); },
   };
 }
