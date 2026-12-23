@@ -11,6 +11,8 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // Cloudflare Access (owner e-mail login) for /api/admin: team domain and application audience, both public.
+  "vars": { "ACCESS_TEAM": "disserio.cloudflareaccess.com", "ACCESS_AUD": "c5342e8958fb28260cbecf35702bae3fe21775ae74f329077fad9d786361ad2e" },
   "d1_databases": [{ "binding": "DB", "database_name": "normallife", "database_id": "46a7a66d-7470-4d68-9f14-cc415aa93321" }],
   // The route keeps the zone-wide *.disserio.com/* route (26 services) from catching this host.
   "routes": [{ "pattern": "normallife.disserio.com", "custom_domain": true }, { "pattern": "normallife.disserio.com/*", "zone_name": "disserio.com" }],
