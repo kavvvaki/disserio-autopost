@@ -69,7 +69,9 @@ for (const sh of cfg.shards || []) {
   const dir = join(ROOT, 'dist-static', '_shards', sh.worker); mkdirSync(dir, { recursive: true });
   for (const l of sh.locales) renameSync(join(OUT, l), join(dir, l));
   copyFileSync(join(OUT, '404.html'), join(dir, '404.html'));
-  const routes = sh.locales.flatMap((l) => [{ pattern: `${cfg.host}/${l}/*`, zone_name: cfg.host.split('.').slice(-2).join('.') }]);
+  const zone = cfg.host.split('.').slice(-2).join('.');
+  // `/<loc>` too, so the bare locale path redirects to `/<loc>/` inside its shard instead of hitting the main Worker's 404.
+  const routes = sh.locales.flatMap((l) => [{ pattern: `${cfg.host}/${l}/*`, zone_name: zone }, { pattern: `${cfg.host}/${l}`, zone_name: zone }]);
   writeFileSync(join(ROOT, 'dist-static', '_shards', `${sh.worker}.jsonc`), JSON.stringify({ name: sh.worker, compatibility_date: '2025-09-01', assets: { directory: `./${sh.worker}`, not_found_handling: '404-page', html_handling: 'auto-trailing-slash' }, routes, workers_dev: false }, null, 1));
 }
 const count = (d) => readdirSync(d, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? count(join(d, e.name)) : 1), 0);
