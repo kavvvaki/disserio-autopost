@@ -472,3 +472,7 @@ table.list{width:100%;border-collapse:collapse;font-size:.92rem}
   .obs[data-mode=planet] .obs-more,.obs.sci .obs-more,.obs[data-mode=overview] .obs-more{display:none}
   .obs .ov-note,.obs .hint{top:140px}
 }
+
+/* Right-to-left languages: the 3D scene keeps its layout; text blocks read right to left. */
+.rtl .intro,.rtl .opanel,.rtl .sci,.rtl .ov-note,.rtl .ofind,.rtl main .wrap,.rtl .foot,.rtl .body-head,.rtl .obs-more{direction:rtl;unicode-bidi:isolate}
+.rtl .intro,.rtl .opanel,.rtl main .wrap,.rtl .foot{text-align:right}

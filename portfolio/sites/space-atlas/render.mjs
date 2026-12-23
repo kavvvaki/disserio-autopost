@@ -152,7 +152,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
   const nav = [['x3d', urls.explore(loc), XS.nav3d], ['sky', urls.tool(loc, 'sky')], ['planets', urls.planets(loc)], ['stars', urls.stars(loc)], ['cons', urls.cons(loc)], ['messier', urls.messier(loc)], ['moon', urls.body(loc, 'moon')]];
   const sub = SUB(loc);
   return `<!doctype html>
-<html lang="${loc}" data-theme="dark" style="--dest:${accent || ACCENT.earth}">
+<html lang="${loc}"${MORE[loc]?.rtl ? ' class="rtl"' : ''} data-theme="dark" style="--dest:${accent || ACCENT.earth}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
