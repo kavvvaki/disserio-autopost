@@ -12,7 +12,8 @@ for name, prompt, w, h in jobs(site):
         try:
             data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "disserio-imagegen"}), timeout=240).read()
             if data[:1] == b"{": raise ValueError(data[:200].decode(errors="ignore"))
-            im = Image.open(io.BytesIO(data)).convert("RGB"); im.thumbnail((1280, 1280))
+            im = Image.open(io.BytesIO(data)).convert("RGB"); im = im.crop((0, 0, im.width, int(im.height * 0.93)))  # drop the watermark strip
+            im.thumbnail((1280, 1280))
             im.save(dst, "WEBP", quality=80, method=6); print("ok", name, im.size, flush=True); break
         except Exception as e:
             print("retry", name, attempt, str(e)[:120], flush=True); time.sleep(50)

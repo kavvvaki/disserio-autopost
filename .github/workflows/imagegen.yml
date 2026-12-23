@@ -3,6 +3,9 @@ name: imagegen
 # published free limit (1 image per ~45 s), and commits them. Already generated files are skipped on rerun.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/imagegen/prompts.py']
 permissions:
   contents: write
 concurrency: { group: imagegen, cancel-in-progress: false }
@@ -17,7 +20,7 @@ jobs:
       - run: pip install -q pillow
       - name: Generate
         run: |
-          for s in spend-it-all normal-office corporate-bs; do PYTHONPATH=tools/imagegen python tools/imagegen/gen.py $s || true; done
+          for s in amoria spend-it-all normal-office corporate-bs; do PYTHONPATH=tools/imagegen python tools/imagegen/gen.py $s || true; done
       - name: Commit images
         if: always()
         run: |

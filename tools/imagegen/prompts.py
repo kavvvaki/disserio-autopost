@@ -75,7 +75,6 @@ SPEND = {
  "tip-everyone": ("good", "a small jar overflowing with coins and paper banknotes, a thank you heart"),
 }
 SPEND_EXTRA = {
- "hero": "glossy studio product photograph of a chrome supermarket shopping cart overflowing with a tiny luxury yacht, a miniature house, a gold toilet and stacks of banknotes, on a seamless deep emerald paper backdrop, dramatic top light, playful premium advertising, wide composition, no text",
  "receipt": "glossy studio photograph of an extremely long curling paper shopping receipt spilling out of a cash register onto the floor, seamless magenta backdrop, playful, no readable text",
  "wallet-empty": "glossy studio photograph of an open empty leather wallet with a single moth flying out, seamless champagne backdrop, comedic, no text",
 }
@@ -99,7 +98,6 @@ OFFICE = {
 }
 CORP_STYLE = "parody corporate stock photograph, overly cheerful, bright glass office, oversaturated colors, cheesy forced smiles, shallow depth of field, commercial lighting, absurd and funny, no text, no logos"
 CORP = {
- "hero": "a team of business people in suits high-fiving in front of a giant arrow made of sticky notes shooting through the ceiling",
  "translator": "a businessman holding a megaphone shouting at a confused colleague who holds a dictionary",
  "job-ad-decoder": "a recruiter holding a magnifying glass over a job advert while a candidate sweats",
  "reply-generator": "a woman typing furiously on a laptop with a halo and a tiny devil on her shoulders",
@@ -114,7 +112,24 @@ CORP = {
  "burnout": "a smiling employee wearing a party hat surrounded by a mountain of paperwork",
  "pivot": "a businessman doing a ballet pirouette in the middle of an open space office",
 }
+AMORIA_WARM = "cinematic film photograph, warm candlelight and rose tones, soft grain, tender and romantic, shallow depth of field, no text, no logos, faces not in focus"
+AMORIA_COLD = "cinematic film photograph, cold blue window light, quiet and calm, soft grain, melancholic but hopeful, no text, no logos, faces not in focus"
+AMORIA = {
+ "hero-together": ("two coffee cups and two pairs of hands touching on a kitchen table at night, fairy lights", AMORIA_WARM),
+ "hero-apart": ("a single coffee cup by a rainy window, a suitcase by the door, morning light", AMORIA_COLD),
+ "topics/relationships": ("a couple sharing an umbrella on a city street at dusk, seen from behind", AMORIA_WARM),
+ "topics/marriage": ("two wedding rings on an open old book with dried flowers", AMORIA_WARM),
+ "topics/living-together": ("two toothbrushes in one glass, cosy bathroom, morning", AMORIA_WARM),
+ "topics/long-distance": ("an airport arrivals gate with a hand-drawn welcome sign and balloons", AMORIA_WARM),
+ "topics/second-marriage": ("an older couple laughing while dancing in a living room, blurred motion", AMORIA_WARM),
+ "topics/single-life": ("a person reading alone in a huge bed with coffee and a cat, sunny morning", AMORIA_COLD),
+ "topics/divorce": ("a key ring with two keys separated on a wooden table, soft window light", AMORIA_COLD),
+ "topics/breakup": ("a tub of ice cream, tissues and a sad film on a laptop on a sofa at night", AMORIA_COLD),
+}
 def jobs(site):
+    if site == "amoria":
+        for k, (d, s) in AMORIA.items(): yield k, d + ", " + s, 1280 if k.startswith("hero") else 896, 832
+        return
     if site == "spend-it-all":
         for slug, (cat, d) in SPEND.items(): yield f"items/{slug}", SPEND_STYLE.format(bg=SPEND_BG[cat]) + ", " + d, 768, 768
         for k, p in SPEND_EXTRA.items(): yield f"{k}", p, 1280, 896
