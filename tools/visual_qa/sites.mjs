@@ -1,0 +1,14 @@
+// The live portfolio: host, source folder and the pages every check visits.
+export const SITES = [
+  { name: 'Amoria', host: 'amoria.disserio.com', dir: 'amoria', pages: ['/ru/', '/en/', '/ru/pros/divorce/', '/ru/game/', '/ru/zodiac/leo-and-scorpio/', '/ru/love-calculator/'] },
+  { name: 'Spend It All', host: 'spenditall.disserio.com', dir: 'spend-it-all', pages: ['/ru/', '/en/', '/ru/item/dog-lifetime/', '/ru/live-on-a-million/', '/ru/60-second-spree/'] },
+  { name: 'Normal Life Office', host: 'normallife.disserio.com', dir: 'normal-office', pages: ['/ru/', '/en/', '/ru/departments/', '/ru/certificates/', '/ru/queue/'] },
+  { name: 'Corporate BS', host: 'corporatebs.disserio.com', dir: 'corporate-bs', pages: ['/ru/', '/en/', '/ru/phrases/', '/ru/meeting-bingo/'] },
+  { name: 'Stellary', host: 'stellary.disserio.com', dir: 'space-atlas', pages: ['/ru/', '/en/', '/ru/planets/'] },
+  { name: 'Tintory', host: 'tintory.disserio.com', dir: 'color-lab', pages: ['/ru/', '/en/'] },
+  { name: 'Mycora', host: 'mycora.disserio.com', dir: 'fungi-atlas', pages: ['/ru/', '/en/'] },
+  { name: 'Faunary', host: 'faunary.disserio.com', dir: 'animal-atlas', pages: ['/ru/', '/en/'] },
+  { name: 'Roomtrace', host: 'planner.disserio.com', dir: 'home-planner', pages: ['/ru/', '/en/'] },
+  { name: 'Onomia', host: 'onomia.disserio.com', dir: 'name-atlas', pages: ['/ru/', '/en/'] },
+];
+export const WIDTHS = [[1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [360, 780]];
