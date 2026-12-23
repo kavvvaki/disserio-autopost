@@ -41,3 +41,23 @@ test('every page renders, under the asset limit', async () => {
   const sp = await R.route({ locales: cfg.locales, loc: 'ru', L: Ls.ru, assets, origin: '' }, '/ru/species/amanita-phalloides/');
   assert.ok(sp.html.includes(Ls.ru.terms.edib.deadly) && sp.html.includes(Ls.ru.site.warn.slice(0, 30)), 'deadly species shows rating and warning');
 });
+
+// v3: interface strings, tools, client data
+import { UI_SOURCES } from '../sites/fungi-atlas/i18n/ui.mjs';
+test('mycora v3 interface strings complete in every source locale', () => {
+  for (const [loc, L] of Object.entries(UI_SOURCES)) {
+    assert.deepEqual(paths(UI_SOURCES.en).filter((p) => get(L, p) == null), [], loc);
+    for (const p of paths(UI_SOURCES.en)) { const a = get(UI_SOURCES.en, p); if (typeof a === 'string') assert.deepEqual([...ph(get(L, p))].sort(), [...ph(a)].sort(), `${loc} ${p}`); }
+  }
+});
+test('mycora v3 tools render and client data is consistent', async () => {
+  const assets = { 'site.css': '/a.css', 'app.js': '/a.js', 'index.json': '/i.json' };
+  for (const loc of ['en', 'ru']) for (const t of ['identify', 'spore-print', 'map', 'season', 'mycelium', 'anatomy', 'compare', 'journal', 'safety', 'methodology', 'species', 'lichens']) {
+    const r = await R.route({ locales: cfg.locales, loc, L: Ls[loc], assets, origin: '' }, `/${loc}/${t}/`); assert.ok(!r.status, t);
+    assert.ok(!/\{\w+\}|undefined|NaN/.test(r.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ')), `${loc} ${t}`);
+  }
+  const f = R.extraFiles(); const cat = JSON.parse(f['data/cat.json']);
+  assert.equal(cat.rows.length, DATA.species.length);
+  for (const r of cat.rows) assert.ok(/^\d+\.\w*$/.test(r[2]), `photo id ${r[0]} ${r[2]}`);
+  assert.ok(f['data/names-ru.json'].includes('Мухомор'));
+});

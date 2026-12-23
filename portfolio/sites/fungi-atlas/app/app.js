@@ -1,71 +1,91 @@
-// Mycora client: theme, search, identification key and the living spore print on the home page.
-const C = JSON.parse(document.getElementById('my-config').textContent);
-const $ = (s, r = document) => r.querySelector(s); const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Mycora client: search, menu, and the tools of each page. Everything runs in the browser; nothing is sent anywhere
+// except read-only requests to GBIF (maps, season radar) and iNaturalist open-data photos.
+import { $, $$, C, esc, fill, nf, loadCat, reduce } from './core.js';
+import { initMycelium } from './mycelium.js';
+import { initCatalogue } from './catalogue.js';
+import { initIdk } from './idk.js';
+import { initMaps } from './map.js';
+import { initSporeLab, initCompare, initJournal, initRadar, initAnatomy, initSpecies, store } from './tools.js';
 
-$('[data-theme-toggle]')?.addEventListener('click', () => {
-  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = t; try { localStorage.setItem('my.theme2', t); } catch {}
-});
+// ---------- menu ----------
+const top = $('[data-top]'); const mb = $('[data-menu]');
+mb?.addEventListener('click', () => { const o = top.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top?.classList.contains('open')) { top.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus(); } });
+document.addEventListener('click', (e) => { const d = $('.lang[open]'); if (d && !d.contains(e.target)) d.open = false; });
 
 // ---------- search ----------
+let idx = null;
+const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+const loadIdx = () => idx || (idx = fetch(C.index).then((r) => r.json()).then((d) => d.map((r) => ({ s: r[0], o: r[1], img: r[2], lat: r[3], n: r.slice(3), k: r.slice(3).map(norm) }))));
+export async function searchIdx(q, max = 8) {
+  const list = await loadIdx(); q = norm(q.trim()); if (q.length < 2) return [];
+  const hits = []; for (const r of list) { let b = 9, hit = null; r.k.forEach((k, i) => { const p = k.startsWith(q) ? 0 : k.includes(' ' + q) ? 1 : k.includes(q) ? 2 : 9; if (p < b) { b = p; hit = r.n[i]; } }); if (b < 9) hits.push([b, -r.o, r, hit]); }
+  return hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, max).map(([, , r, hit]) => ({ ...r, hit }));
+}
 $$('[data-find]').forEach((form) => {
-  const input = $('input', form), out = $('.find-res', form); let idx = null, sel = -1;
-  const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-  const load = () => idx || fetch(C.index).then((r) => r.json()).then((d) => (idx = d.map((r) => ({ s: r[0], o: r[1], img: r[2], lat: r[3], n: r.slice(3), k: r.slice(3).map(norm) }))));
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  input.addEventListener('focus', load, { once: true });
+  const input = $('input', form), out = $('.find-res', form); let sel = -1; let res = [];
+  const pickMode = form.hasAttribute('data-cmp-find');
+  input.addEventListener('focus', loadIdx, { once: true });
   input.addEventListener('input', async () => {
-    const q = norm(input.value.trim()); if (q.length < 2) { out.classList.remove('open'); return; } await load();
-    const hits = []; for (const r of idx) { let b = 9, hit = null; r.k.forEach((k, i) => { const p = k.startsWith(q) ? 0 : k.includes(' ' + q) ? 1 : k.includes(q) ? 2 : 9; if (p < b) { b = p; hit = r.n[i]; } }); if (b < 9) hits.push([b, -r.o, r, hit]); }
-    hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]); sel = -1;
-    out.innerHTML = hits.length ? hits.slice(0, 8).map(([, , r, hit]) => `<li><a href="/${C.loc}/species/${r.s}/"><img src="${r.img}" alt="" loading="lazy"><span>${esc(hit)}${hit !== r.lat ? `<small>${esc(r.lat)}</small>` : ''}</span></a></li>`).join('') : `<li><a>${esc(C.none)}</a></li>`;
-    out.classList.add('open');
+    res = await searchIdx(input.value); sel = -1;
+    if (input.value.trim().length < 2) { out.classList.remove('open'); return; }
+    out.innerHTML = res.length ? res.map((r, i) => `<li><a href="/${C.loc}/species/${r.s}/" data-i="${i}" role="option"><img src="${r.img}" alt="" loading="lazy"><span><b>${esc(r.hit)}</b>${r.hit !== r.lat ? `<i class="lat">${esc(r.lat)}</i>` : ''}</span></a></li>`).join('') : `<li class="none">${esc(C.none)}</li>`;
+    out.classList.add('open'); input.setAttribute('aria-expanded', 'true');
   });
-  input.addEventListener('keydown', (e) => { const a = $$('a[href]', out); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!a.length) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.setAttribute('aria-selected', i === sel)); } if (e.key === 'Enter') { e.preventDefault(); const t = a[sel] || a[0]; if (t) location.href = t.href; } if (e.key === 'Escape') out.classList.remove('open'); });
+  out.addEventListener('click', (e) => { const a = e.target.closest('a[data-i]'); if (a && pickMode) { e.preventDefault(); form.dispatchEvent(new CustomEvent('pick', { detail: res[+a.dataset.i].s })); input.value = ''; out.classList.remove('open'); } });
+  input.addEventListener('keydown', (e) => {
+    const a = $$('a[data-i]', out);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!a.length) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.setAttribute('aria-selected', i === sel)); }
+    if (e.key === 'Escape') out.classList.remove('open');
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const a = $$('a[data-i]', out); const t = a[Math.max(0, sel)]; if (t) t.click(); else if (input.value.trim() && !pickMode) location.href = `/${C.loc}/species/?q=${encodeURIComponent(input.value.trim())}`; });
   document.addEventListener('click', (e) => { if (!form.contains(e.target)) out.classList.remove('open'); });
 });
 
-// ---------- identification key ----------
+// ---------- home: specimen of the day, season strip ----------
 (() => {
-  const form = $('[data-key]'); if (!form) return; const items = $$('[data-key-list] > li'); const found = $('[data-found]', form);
-  const nf = new Intl.NumberFormat(C.loc);
-  const apply = () => {
-    const want = [...new FormData(form)].filter(([, v]) => v).map(([k, v]) => `${k}:${v}`); let n = 0;
-    for (const li of items) { const f = li.dataset.f.split(' '); const ok = want.every((w) => f.includes(w)); li.hidden = !ok; if (ok) n++; }
-    found.textContent = found.dataset.tpl.replace('{n}', nf.format(n));
-  };
-  form.addEventListener('change', apply); form.addEventListener('reset', () => setTimeout(apply));
+  const st = $('[data-day]'); if (!st) return; const D = JSON.parse(st.dataset.day); if (!D.length) return;
+  const day = Math.floor(Date.now() / 864e5); const d = D[day % D.length]; if (d.s === D[0].s) return;
+  const set = (k, v) => $$(`[data-d="${k}"]`, st).forEach((el) => { el.textContent = v; });
+  const im = $('[data-d="i"]', st); const pre = new Image(); pre.onload = () => { im.src = d.i; im.alt = d.n; }; pre.src = d.i;
+  $('[data-d="u"]', st).href = d.u; set('n', d.n); set('l', d.l); set('f', d.f); set('h', d.h || '—'); set('o', d.o); set('c', d.c);
+  const sp = $('[data-d="sp"]', st); if (sp) sp.textContent = sp.textContent.replace(/:.*$/, `: ${d.sp || '—'}`);
+  if (d.col) $$('[data-d="print"] [stroke]:not(rect), [data-d="print"] g[fill]', st).forEach((el) => { if (el.getAttribute('stroke') && el.tagName !== 'rect') el.setAttribute('stroke', d.col); if (el.tagName === 'g') el.setAttribute('fill', d.col); });
+})();
+(() => {
+  const box = $('[data-season]'); if (!box) return; const S = JSON.parse(box.dataset.season); const h = $('[data-season-h]', box); const ul = $('[data-season-list]', box);
+  const show = (m) => { $$('[data-m]', box).forEach((b) => b.setAttribute('aria-pressed', +b.dataset.m === m)); h.textContent = fill(h.dataset.tpl, { month: C.U.months[m] }); ul.innerHTML = S.d[m].slice(0, 8).map(([n, i, u, p]) => `<li><a href="${u}"><img src="${i}" alt="" loading="lazy" width="240" height="240"><span>${esc(n)}<i>${p}%</i></span></a></li>`).join(''); };
+  const now = new Date().getMonth(); if (now !== S.m) show(now);
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) show(+b.dataset.m); });
 })();
 
-// ---------- the living spore print ----------
+// ---------- hero mycelium: hyphae grow from the base of the specimen once, then stay still ----------
 (() => {
-  const cv = $('[data-hero]'); if (!cv) return; const g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, t = 0, run = true, px = 0.5, py = 0.5;
-  const N = 150; const gills = Array.from({ length: N }, (_, i) => ({ a: (i / N) * Math.PI * 2, r0: 0.09 + (i % 3) * 0.045 + Math.random() * 0.02, w: 0.6 + Math.random() * 0.9 }));
-  const spores = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, v: 0.00015 + Math.random() * 0.0004, ph: Math.random() * 6.28 }));
-  const light = () => document.documentElement.dataset.theme === 'light';
-  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  function frame() {
-    t += 1; g.clearRect(0, 0, W, H);
-    const small = W < 760; const cx = small ? W * 0.75 : W * 0.72, cy = small ? H * 0.2 : H * 0.5, R = small ? W * 0.55 : Math.min(W * 0.36, H * 0.62);
-    const ink = light() ? '42,31,23' : '239,229,211', ochre = light() ? '154,95,38' : '211,154,92';
-    const halo = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.05); halo.addColorStop(0, `rgba(${ochre},.22)`); halo.addColorStop(0.75, `rgba(${ochre},.06)`); halo.addColorStop(1, `rgba(${ochre},0)`);
-    g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, R * 1.05, 0, Math.PI * 2); g.fill();
-    // gills bend towards the pointer, breathing slowly
-    const pa = Math.atan2(py * H - cy, px * W - cx);
-    for (const k of gills) {
-      const pull = Math.sin(k.a - pa) * -0.06 * (reduce ? 0 : 1); const breathe = reduce ? 0 : Math.sin(t * 0.01 + k.a * 3) * 0.012;
-      const a1 = k.a + pull + breathe; const x0 = cx + Math.cos(k.a) * R * k.r0, y0 = cy + Math.sin(k.a) * R * k.r0;
-      const xm = cx + Math.cos((k.a + a1) / 2) * R * 0.55, ym = cy + Math.sin((k.a + a1) / 2) * R * 0.55, x1 = cx + Math.cos(a1) * R, y1 = cy + Math.sin(a1) * R;
-      g.strokeStyle = `rgba(${ink},${0.12 + k.w * 0.14})`; g.lineWidth = k.w; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(xm, ym, x1, y1); g.stroke();
-    }
-    g.fillStyle = `rgba(${ink},.08)`; g.beginPath(); g.arc(cx, cy, R * 0.06, 0, Math.PI * 2); g.fill();
-    // drifting spores
-    for (const s of spores) { if (!reduce) { s.y -= s.v; s.x += Math.sin(t * 0.01 + s.ph) * 0.0003; if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); } } g.fillStyle = `rgba(${ochre},${0.25 + 0.35 * Math.abs(Math.sin(t * 0.02 + s.ph))})`; g.beginPath(); g.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); g.fill(); }
-    if (run && !reduce) requestAnimationFrame(frame);
-  }
-  addEventListener('resize', () => { size(); if (reduce) frame(); });
-  addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); px = (e.clientX - b.left) / b.width; py = (e.clientY - b.top) / b.height; }, { passive: true });
-  new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was && !reduce) requestAnimationFrame(frame); }).observe(cv);
-  size(); frame();
+  const c = $('[data-myc]'); if (!c) return; const h = c.parentElement; const x = c.getContext('2d'); const dpr = Math.min(2, devicePixelRatio || 1);
+  const size = () => { c.width = h.clientWidth * dpr; c.height = h.clientHeight * dpr; }; size();
+  const small = innerWidth < 900; const ox = c.width * (small ? 0.5 : 0.62), oy = c.height * (small ? 0.99 : 0.97);
+  let tips = Array.from({ length: 6 }, (_, i) => ({ x: ox, y: oy, a: Math.PI + (-0.6 + Math.random() * 1.4) + (i % 2 ? 0 : -0.4), l: 0, w: 1.4 * dpr, g: 0 }));
+  let n = 0; x.lineCap = 'round';
+  const step = () => {
+    for (let k = 0; k < 6; k++) { const nt = []; for (const t of tips) { const s = 2.2 * dpr; t.a += (Math.random() - 0.5) * 0.35; const nx = t.x + Math.cos(t.a) * s, ny = t.y + Math.sin(t.a) * s * 0.7;
+      x.strokeStyle = t.g < 2 ? 'rgba(24,58,50,.15)' : 'rgba(24,58,50,.07)'; x.lineWidth = Math.max(0.5 * dpr, t.w); x.beginPath(); x.moveTo(t.x, t.y); x.lineTo(nx, ny); x.stroke(); t.x = nx; t.y = ny; t.l++;
+      if (Math.random() < 0.012 && tips.length + nt.length < 110) nt.push({ x: t.x, y: t.y, a: t.a + (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.6), l: 0, w: t.w * 0.75, g: t.g + 1 });
+      if (Math.random() < 0.002) { x.fillStyle = '#B9E64A'; x.beginPath(); x.arc(t.x, t.y, 2.4 * dpr, 0, 7); x.fill(); } }
+    tips = tips.concat(nt).filter((t) => t.x > 0 && t.x < c.width && t.y > 0 && t.y < c.height && t.l < 520); }
+    if (++n < 150 && tips.length && !document.hidden) requestAnimationFrame(step);
+  };
+  if (reduce) for (let i = 0; i < 160; i++) step(); else step();
 })();
+
+// ---------- per page ----------
+initMycelium();
+initCatalogue();
+initIdk();
+initMaps();
+initSpecies();
+initSporeLab();
+initCompare();
+initJournal();
+initRadar();
+initAnatomy();
+void loadCat; void nf; void store;
