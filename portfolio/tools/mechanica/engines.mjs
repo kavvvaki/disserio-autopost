@@ -1,0 +1,9 @@
+// The laboratory in another browser engine: opens 3D, moves a slider, reads the results. Usage: node tools/mechanica/engines.mjs <webkit|firefox|chrome> [base]
+import pw from 'playwright'; const [, , n, base = 'https://mechanica.disserio.com'] = process.argv, OUT = process.env.OUT || 'shots';
+const b = n === 'chrome' ? await pw.chromium.launch({ channel: 'chrome' }) : await pw[n].launch(); let bad = 0;
+for (const [u, w, h] of [['en/', 1280, 800], ['ru/', 390, 844], ['en/differential/', 1280, 800]]) { const p = await b.newPage({ viewport: { width: w, height: h } }), er = []; p.on('pageerror', (e) => er.push(e.message)); await p.route(/googlesyndication/, (r) => r.abort());
+  await p.goto(`${base}/${u}`); await p.locator('[data-act=three]').click({ timeout: 4000 }).catch(() => {}); await p.waitForFunction(() => document.querySelector('.lab')?.dataset.three === 'on', null, { timeout: 15000 }).catch(() => {});
+  await p.evaluate(() => document.querySelector('[data-mode-set=exp]')?.click()); await p.waitForTimeout(800); const read = () => p.evaluate(() => [...document.querySelectorAll('.res [data-out]')].map((e) => e.textContent).join('|')), a = await read();
+  await p.evaluate(() => { const i = document.querySelector('.knobs input[type=range]'); i.value = i.max; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(800); const c = await read(), three = await p.evaluate(() => document.querySelector('.lab').dataset.three);
+  const ok = three === 'on' && a !== c && !er.length; if (!ok) bad++; console.log(n, u, w, '3D:', three, 'results change:', a !== c, er.join(' | ').slice(0, 200)); await p.screenshot({ path: `${OUT}/eng-${n}-${w}-${u.replace(/\W/g, '')}.png` }); await p.close(); }
+await b.close(); console.log(n, 'faults', bad);
