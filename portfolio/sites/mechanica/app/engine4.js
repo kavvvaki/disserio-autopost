@@ -91,8 +91,9 @@ export function build(params) {
       pi.rotation.z = pe.rotation.z = -(d - tm) * rad / 2;
       const top = y + CH, h = Math.max(0.02, deck - top); gas.scale.y = h; gas.position.y = top + h / 2;
       const c = m.gas.color; let op = 0.4;
-      if (d < 180) c.copy(cold); else if (d < 345) { const t = (d - 180) / 165; c.copy(cold).lerp(warm, t); op = 0.4 + 0.3 * t; } else if (d < 540) { const t = Math.max(0, (d - 380) / 160); c.copy(fire).lerp(smoke, t); op = 0.85 - 0.4 * t; } else c.copy(smoke);
-      m.gas.opacity = op; const lit = d > 344 && d < 372; spark.visible = lit; flash.intensity = d > 344 && d < 450 ? 900 * (1 - (d - 344) / 106) * (e < 0.05 ? 1 : 0.2) : 0;
+      const hot = sim.Tg[Math.floor(d)], s0 = sim.spark; // colour follows the calculated gas temperature
+      if (d < 180) c.copy(cold); else if (d < s0 + 4 || !sim.fires) { const t = Math.min(1, Math.max(0, (hot - 60) / 450)); c.copy(cold).lerp(warm, t); op = 0.4 + 0.3 * t; } else if (d < 540) { const t = Math.min(1, Math.max(0, (hot - 900) / 1300)); c.copy(smoke).lerp(fire, t); op = 0.45 + 0.4 * t; } else c.copy(smoke);
+      m.gas.opacity = op; const lit = sim.fires && d > s0 && d < s0 + 24; spark.visible = lit; flash.intensity = sim.fires && d > s0 && d < s0 + 105 ? 900 * (1 - (d - s0) / 105) * Math.min(1, sim.peak / 45) * (e < 0.05 ? 1 : 0.2) : 0;
       m.intake.emissive.set('#3f93cf').multiplyScalar(valveLift(d, VALVE.intake + tm) * 0.7); m.exhaust.emissive.set('#d9622b').multiplyScalar(valveLift(d, VALVE.exhaust + tm) * 0.9);
     },
     dispose() { const all = new Set(Object.values(m)); root.traverse((o) => { o.geometry?.dispose(); for (const x of [o.material, o.userData.own, o.userData.m0].flat()) if (x) all.add(x); }); for (const x of all) x.dispose(); },

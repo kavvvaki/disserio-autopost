@@ -33,7 +33,7 @@ const jobs = {
     const p = await open('/en/'), R = {}, w = (t) => p.waitForTimeout(t); await on(p);
     const click = (s) => p.click(s, { timeout: 4000 });
     const ok = async (n, f) => { try { R[n] = !!(await f()); } catch (e) { R[n] = String(e).slice(0, 160); } };
-    const dd = () => p.$$eval('.res dd', (e) => e.map((x) => x.textContent).join());
+    const dd = () => p.$$eval('.res dd, .res figcaption b', (e) => e.map((x) => x.textContent).join());
     await ok('play', async () => { const a = (await st(p)).deg; await click('[data-act=play]'); await w(300); return (await st(p)).deg !== a; });
     await ok('pause', async () => { await click('[data-act=play]'); const a = (await st(p)).deg; await w(200); return (await st(p)).deg === a; });
     await ok('step', async () => { const a = Math.round((await st(p)).deg); await click('[data-act=step]'); return (await st(p)).deg === (a + 1) % 720; });
@@ -53,6 +53,8 @@ const jobs = {
     await ok('labelsBtn', async () => { await click('[data-act=names]'); const a = await p.getAttribute('[data-act=names]', 'aria-pressed'); await click('[data-act=names]'); return a === 'false'; });
     await ok('exp', async () => { await click('.bar [data-mode-set=exp]'); return p.isVisible('.knobs'); });
     for (const k of ['cr', 'stroke', 'timing', 'throttle', 'rpm']) await ok(`k_${k}`, async () => { const a = await dd(); await set(p, `[data-k=${k}]`, await p.$eval(`[data-k=${k}]`, (e) => e.min)); await w(60); return a !== await dd(); });
+    await ok('curves', async () => { await w(900); return p.$$eval('.cv .c1', (e) => e.length === 2 && e.every((x) => (x.getAttribute('d') || '').length > 60)); });
+    await ok('stall', async () => { await set(p, '[data-k=throttle]', 0.1); await set(p, '[data-k=rpm]', 3000); const a = await p.isVisible('.warn.bad'), b = await p.isHidden('.share'); await set(p, '[data-k=throttle]', 1); return a && b && await p.isVisible('.share'); });
     await ok('sliderReach', () => p.evaluate(() => [...document.querySelectorAll('input[data-k]')].every((i) => { i.scrollIntoView({ block: 'nearest' }); const r = i.getBoundingClientRect(); return r.height > 20 && r.height < 40 && getComputedStyle(i).opacity === '1' && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === i; })));
     await ok('save', async () => { await click('[data-act=save]'); return (await p.$$('.runs li')).length === 1; });
     await ok('url', async () => { await w(350); return (await p.evaluate(() => location.hash)).includes('cr=8'); });
