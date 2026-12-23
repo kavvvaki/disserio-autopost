@@ -1,4 +1,5 @@
 // MECHANICA: working 3D mechanisms. The laboratory is the first page; every number works without 3D.
+import EN from './i18n/en.mjs';
 import { numLoc } from './sim/numbers.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
@@ -119,7 +120,7 @@ export function sitemapFiles(origin, locales) {
 export function extraFiles() { const D = new URL('./brand/img/', import.meta.url), o = {}; for (const f of readdirSync(D)) o[f === 'og.png' ? 'og.png' : `img/${f}`] = readFileSync(new URL(f, D)); return o; }
 
 // A plain-text map of the site for AI assistants.
-export const llmsTxt = (origin, _locales, Ls) => { const L = Ls.en, u = (p) => origin + p; return `# Mechanica
+export const llmsTxt = (origin) => { const L = EN, u = (p) => origin + p; return `# Mechanica
 
 > ${L.site.foot} The calculations run in the browser; every number is marked as exact, simplified or illustrative.
 

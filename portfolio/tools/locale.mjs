@@ -1,7 +1,7 @@
 // Disserio locale engine, shared by static sites (root page script) and the Worker.
-// Order: the visitor's saved choice (cookie "lang") → the language of the visitor's country → English.
-// Where a country has several of our languages the browser chooses among them. If the country is unknown the
-// browser's languages are used. Only the root address redirects, and every page keeps a language switcher.
+// Order: the visitor's saved choice (cookie "lang") → the browser's languages → the country's languages → English.
+// The country is only a hint: it never overrides a language the browser asked for, and every page keeps a
+// language switcher, so nobody is locked into a version.
 export const COUNTRY_LANGS = {
   US: ['en', 'es'], GB: ['en'], IE: ['en', 'ga'], CA: ['en', 'fr'], AU: ['en'], NZ: ['en'], ZA: ['en', 'af', 'zu'], NG: ['en'], KE: ['en', 'sw'], GH: ['en'], IN: ['hi', 'en', 'bn', 'te', 'mr', 'ta', 'ur', 'gu', 'kn', 'ml', 'pa'], PK: ['ur', 'en'], BD: ['bn'], LK: ['si', 'ta', 'en'], NP: ['ne'],
   RU: ['ru'], BY: ['be', 'ru'], UA: ['uk', 'ru'], KZ: ['kk', 'ru'], UZ: ['uz', 'ru'], KG: ['ky', 'ru'], TJ: ['tg', 'ru'], TM: ['tk', 'ru'], AZ: ['az', 'ru'], AM: ['hy', 'ru'], GE: ['ka', 'ru'], MD: ['ro', 'ru'], MN: ['mn'],
@@ -20,19 +20,19 @@ const short = (s) => { const c = String(s || '').toLowerCase().split(/[-_]/)[0];
 export function pickLocale({ cookie = '', acceptLanguage = '', country = '' }, locales, def = 'en') {
   const saved = /(?:^|;\s*)lang=([a-z]{2,3})/.exec(cookie)?.[1];
   if (saved && locales.includes(saved)) return saved;
-  const browser = acceptLanguage.toLowerCase().split(',').map((p) => short(p.trim().split(';')[0])).filter(Boolean), en = locales.includes(def) ? def : locales[0];
-  if (!/^[A-Z]{2}$/.test(country) || country === 'XX') return browser.find((l) => locales.includes(l)) || en; // XX: Cloudflare does not know
-  const here = countryLocales(country, locales); return browser.find((l) => here.includes(l)) || here[0] || en;
+  const browser = acceptLanguage.toLowerCase().split(',').map((p) => short(p.trim().split(';')[0])).filter(Boolean);
+  const fromBrowser = browser.find((l) => locales.includes(l)); if (fromBrowser) return fromBrowser;
+  const fromCountry = (COUNTRY_LANGS[country] || []).map((l) => ALIASES[l] || l).find((l) => locales.includes(l)); if (fromCountry) return fromCountry;
+  return locales.includes(def) ? def : locales[0];
 }
-export const countryLocales = (country, locales) => (COUNTRY_LANGS[country] || []).map((l) => ALIASES[l] || l).filter((l) => locales.includes(l));
-// Client side (static root page): the same order, as an inline script. The country comes from Cloudflare's
-// /cdn-cgi/trace; if it does not answer in 1.5 s the browser's languages decide.
+// Client side (static root page): the same order, as an inline script. Country comes from Cloudflare's
+// /cdn-cgi/trace, only when the browser languages match nothing.
 export function rootScript(locales, def = 'en') {
-  const map = {}; for (const c of Object.keys(COUNTRY_LANGS)) { const here = countryLocales(c, locales); if (here.length) map[c] = here; }
-  return `(function(){var L=${JSON.stringify(locales)},M=${JSON.stringify(map)},A=${JSON.stringify(ALIASES)},done=0,go=function(l){if(done)return;done=1;location.replace('/'+l+'/'+location.search)};
+  const map = {}; for (const [c, ls] of Object.entries(COUNTRY_LANGS)) { const hit = ls.map((l) => ALIASES[l] || l).find((l) => locales.includes(l)); if (hit) map[c] = hit; }
+  return `(function(){var L=${JSON.stringify(locales)},M=${JSON.stringify(map)},A=${JSON.stringify(ALIASES)},go=function(l){location.replace('/'+l+'/'+location.search)};
 var m=/(?:^|;\\s*)lang=([a-z]{2,3})/.exec(document.cookie);if(m&&L.indexOf(m[1])>-1)return go(m[1]);
-var s=navigator.languages||[navigator.language||''],pick=function(W){for(var i=0;i<s.length;i++){var c=String(s[i]).toLowerCase().split(/[-_]/)[0];c=A[c]||c;if(W.indexOf(c)>-1)return c}},own=function(){go(pick(L)||'${def}')};
-setTimeout(own,1500);fetch('/cdn-cgi/trace').then(function(r){return r.text()}).then(function(x){var k=(/loc=([A-Z]{2})/.exec(x)||[])[1];if(!k||k==='XX')return own();var W=M[k]||[];go(pick(W)||W[0]||'${def}')}).catch(own)})()`;
+var s=navigator.languages||[navigator.language||''];for(var i=0;i<s.length;i++){var c=String(s[i]).toLowerCase().split(/[-_]/)[0];c=A[c]||c;if(L.indexOf(c)>-1)return go(c)}
+var t=setTimeout(function(){go('${def}')},1500);fetch('/cdn-cgi/trace').then(function(r){return r.text()}).then(function(x){var k=(/loc=([A-Z]{2})/.exec(x)||[])[1];clearTimeout(t);go(M[k]||'${def}')}).catch(function(){clearTimeout(t);go('${def}')})})()`;
 }
 // Remembers a language the visitor picks in any switcher (links carry hreflang), for a year.
 export const rememberScript = `document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a&&a.hreflang&&a.hreflang!=='x-default')document.cookie='lang='+a.hreflang.split('-')[0]+';path=/;max-age=31536000;samesite=lax'});`;

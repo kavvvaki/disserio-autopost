@@ -2275,6 +2275,36 @@
    "palette": "olive",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-23T17:21+00:00",
+   "task": "ig_reel",
+   "lang": "kk",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "format": "service",
+   "hook": "pain_q",
+   "service": "kursovaya",
+   "title": "Курстық жұмыс мазаңызды *алды* ма?",
+   "poster": {
+    "pal": "red",
+    "pair": "condensed",
+    "layout": "left",
+    "render": 1
+   }
+  },
+  {
+   "at": "2026-12-23T17:26+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Бизнес в постоянном Пульсе",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "mint",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -2488,7 +2518,10 @@
   "запустите автопилот продаж",
   "пульс роста бизнеса",
   "запустите магнит заявок",
-  "запустите энергополе роста продаж"
+  "запустите энергополе роста продаж",
+  "аударма керек көмектесеміз",
+  "курстық жұмыс мазаңызды алды ма",
+  "бизнес в постоянном пульсе"
  ],
  "cf_budget": {
   "day": "2026-12-23",
@@ -3772,6 +3805,28 @@
    "palette": "olive",
    "idea": "Энерго-поле роста: ваш бренд излучает заявки в сеть без вашего участия.",
    "headline": "Запустите энергополе роста продаж"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-23",
+   "lang": "kk",
+   "service": "perevod-redaktura",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "lime",
+   "idea": "motion",
+   "headline": "Аударма керек? Көмектесеміз"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "mint",
+   "idea": "Многослойный кристалл, собравший данные из соцсетей и сайта в один непрерывный поток заявок",
+   "headline": "Бизнес в постоянном Пульсе"
   }
  ],
  "music": [
@@ -3787,6 +3842,7 @@
   "13d24edc-17b4-4400-8890-c34aba8ed9cc",
   "981ea7db-ec13-4691-b0f1-fb74d8afaeaf",
   "784e04b6-c23e-4d23-bebc-b801c07aa3d0",
-  "a2168275-c353-4df4-a501-93a8f1b25d0c"
+  "a2168275-c353-4df4-a501-93a8f1b25d0c",
+  "5cc87ace-2110-406f-8e65-eff572057e84"
  ]
 }
