@@ -2206,6 +2206,47 @@
    "palette": "mint",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-23T12:14+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Включите автопилот для ваших продаж",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-23T12:18+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Запустите автопилот продаж",
+   "kind": "carousel7",
+   "direction": "lifestyle",
+   "layout": "bottom",
+   "palette": "amber",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-23T12:22+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "title": "Пульс роста бизнеса",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -2414,7 +2455,10 @@
   "автоматты түрде жұмыс істейтін сайт пен желілер",
   "ваш бизнес работает без рутины",
   "кристалл продаж",
-  "запустите турборост бизнеса"
+  "запустите турборост бизнеса",
+  "включите автопилот для ваших продаж",
+  "запустите автопилот продаж",
+  "пульс роста бизнеса"
  ],
  "cf_budget": {
   "day": "2026-12-23",
@@ -3643,6 +3687,39 @@
    "palette": "mint",
    "idea": "Цифровой турбонаддув, который поднимает ваш бизнес в режим постоянного роста",
    "headline": "Запустите турбо‑рост бизнеса"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Метафора самозаводящегося кинетического хронометра из матового титана, который заводит ваш бизнес на год вперед.",
+   "headline": "Включите автопилот для ваших продаж"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "lifestyle",
+   "layout": "bottom",
+   "palette": "amber",
+   "idea": "Автономный бизнес‑пульс: каждое утро новые заявки без вашего участия",
+   "headline": "Запустите автопилот продаж"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Мультимедийный кристалл привлечения: ваши соцсети как бесконечный поток света, который сам притягивает клиентов.",
+   "headline": "Пульс роста бизнеса"
   }
  ],
  "music": [
