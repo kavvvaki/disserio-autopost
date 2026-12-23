@@ -4,7 +4,7 @@ export const PAY = {
   on: false,
   publicKey: null, // public half of the signing key, printed by tools/mechanica/paykeys.mjs
   api: '/pay', // the payment Worker, on the same host
-  paddle: { env: 'production', token: '', prices: { month: '', year: '', school: '' } }, // client-side token and price ids from Paddle: both are public
+  paddle: { env: 'production', token: '', prices: { month: 'pri_01maj3dwjfhegacpycth7ne8x4', year: 'pri_01maj3ecp883qc4rn4hhzvwmrp', school: 'pri_01maj3ep1kqpj7yn5em3kmapck' } }, // client-side token and price ids from Paddle: both are public
   ways: { card: false, kz: false, crypto: false }, // Paddle, Robokassa.kz, NOWPayments; each turns on when its account is approved
 };
 export const PLANS = { month: { usd: 5, kzt: 2500, days: 31 }, year: { usd: 29, kzt: 14500, days: 366 }, school: { usd: 79, kzt: 39500, days: 366 } };
