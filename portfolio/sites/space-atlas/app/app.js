@@ -214,9 +214,13 @@ export { fromHorizon };
   const frame = (t) => {
     g.clearRect(0, 0, W, H); const sy = scrollY * (devicePixelRatio || 1); const red = document.documentElement.dataset.theme === 'red', paper = document.documentElement.dataset.theme === 'paper';
     if (!paper) for (const s of stars) { const y = ((s.y - sy * s.z) % (H * 1.6) + H * 1.6) % (H * 1.6); if (y > H) continue; const a = still ? 0.6 : 0.28 + 0.24 * Math.sin(t / 1000 * s.s + s.p); g.globalAlpha = a; g.fillStyle = red ? '#ff5a46' : '#dfe6ff'; g.beginPath(); g.arc(s.x, y, s.r, 0, 6.3); g.fill(); }
-    g.globalAlpha = 1; if (!still) requestAnimationFrame(frame);
+    g.globalAlpha = 1;
   };
-  size(); addEventListener('resize', size); addEventListener('scroll', () => still && frame(0), { passive: true }); addEventListener('st-theme', () => still && frame(0)); requestAnimationFrame(frame);
+  // Twinkling is cheap but not free: about 24 frames a second, and none at all while the tab is hidden.
+  let last = 0, raf = 0; const loop = (t) => { raf = 0; if (document.hidden) return; if (t - last > 41) { last = t; frame(t); } raf = requestAnimationFrame(loop); };
+  const wake = () => { if (!still && !raf && !document.hidden) raf = requestAnimationFrame(loop); };
+  size(); addEventListener('resize', () => { size(); frame(performance.now()); }); addEventListener('scroll', () => still && frame(0), { passive: true }); addEventListener('st-theme', () => frame(performance.now()));
+  document.addEventListener('visibilitychange', wake); frame(0); wake();
 })();
 
 // The Solar System from above. Angles are true heliocentric longitudes for the chosen day; distances are compressed

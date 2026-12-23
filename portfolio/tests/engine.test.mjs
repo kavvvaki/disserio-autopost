@@ -15,7 +15,9 @@ test('overlap and outside are errors', () => {
 test('units parse and format', () => { assert.equal(Math.round(parseLen("6'4\"", 'metric')), 193); assert.equal(parseLen('1,9 м', 'metric'), 190); assert.equal(fmt(193, 'imperial'), '6′ 4″'); });
 test('share link roundtrip', async () => { const s = solve(standardRoom(400, 450), 'studio'); const d = await decodePlan(await encodePlan(s)); assert.equal(d.items.length, s.items.length); });
 test('render: room page, 404 and sitemap', async () => {
-  const data = JSON.parse((await import('node:fs')).readFileSync(new URL('../dist/_data/home-planner.json', import.meta.url)));
+  // the layouts come from the build; on a clean checkout build them here instead of failing
+  const fs = await import('node:fs'); const file = new URL('../dist/_data/home-planner.json', import.meta.url);
+  let data; if (fs.existsSync(file)) data = JSON.parse(fs.readFileSync(file)); else { const cfg = (await import('../sites/home-planner/site.config.mjs')).default; const { buildData } = await import(new URL(`../sites/home-planner/${cfg.data}`, import.meta.url)); data = await buildData(() => {}); }
   const L = (await import('../sites/home-planner/i18n/ru.mjs')).default;
   const ctx = { locales: ['en', 'ru'], loc: 'ru', L, data, assets: { 'site.css': '/a.css', 'app.js': '/a.js', 'site.js': '/s.js' }, origin: 'https://x', site: { indexable: true }, built: '2026-12-20' };
   const r = route(ctx, '/ru/spalnya/340x400-cm/'); assert.equal(r.status ?? 200, 200); assert.match(r.html, /hreflang="en"/); assert.doesNotMatch(r.html, /\{(type|size|area|best|free)\}/);
