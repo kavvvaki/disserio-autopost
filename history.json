@@ -2247,6 +2247,34 @@
    "palette": "magenta",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-23T15:21+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Запустите магнит заявок",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "blue",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-23T15:24+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Запустите энергополе роста продаж",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -2458,7 +2486,9 @@
   "запустите турборост бизнеса",
   "включите автопилот для ваших продаж",
   "запустите автопилот продаж",
-  "пульс роста бизнеса"
+  "пульс роста бизнеса",
+  "запустите магнит заявок",
+  "запустите энергополе роста продаж"
  ],
  "cf_budget": {
   "day": "2026-12-23",
@@ -3720,6 +3750,28 @@
    "palette": "magenta",
    "idea": "Мультимедийный кристалл привлечения: ваши соцсети как бесконечный поток света, который сам притягивает клиентов.",
    "headline": "Пульс роста бизнеса"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "blue",
+   "idea": "Энерго‑поле роста: ваш бренд излучает заявки в сеть без вашего участия.",
+   "headline": "Запустите магнит заявок"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-23",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Энерго-поле роста: ваш бренд излучает заявки в сеть без вашего участия.",
+   "headline": "Запустите энергополе роста продаж"
   }
  ],
  "music": [
