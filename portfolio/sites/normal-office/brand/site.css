@@ -294,3 +294,6 @@ h1,h2{font-family:var(--poster);font-weight:400;letter-spacing:.01em;text-transf
 .miracle{width:100%;max-width:360px;border-radius:14px;display:block;margin:10px 0}
 @media (max-width:900px){.hall2{grid-template-columns:1fr}.hall-veil{background:linear-gradient(180deg,rgba(9,14,11,.6),rgba(9,14,11,.94) 55%)}}
 @media (prefers-reduced-motion:reduce){.hall-ph,.tube{animation:none}}
+/* a picture that failed to load keeps its place; the frame's own colour or icon shows through */
+.img-off{visibility:hidden}
+.sim-note{grid-column:1/-1;margin:6px 0 0;color:var(--mute);font-size:.82rem}

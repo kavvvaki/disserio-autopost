@@ -218,3 +218,5 @@ h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
 @keyframes vin{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0)}}
 .stage-art{aspect-ratio:auto}
 @media (max-width:560px){.vitrine{gap:8px;transform:none}.v1,.v4{transform:none}}
+/* a picture that failed to load keeps its place; the frame's own colour or icon shows through */
+.img-off{visibility:hidden}

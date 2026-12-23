@@ -165,3 +165,5 @@ h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
 @media (max-width:960px){.nav{display:none}.play,.calc-band,.sides,.pair-body{grid-template-columns:1fr}.foot-in{grid-template-columns:1fr 1fr}.side-in{display:none}.logo small{display:none}.lang{margin-left:auto}}
 @media (max-width:560px){.seam-knob{top:auto;bottom:70px;margin-top:0}.split{min-height:84vh}.split-copy{padding-bottom:96px}.g-scales{gap:8px}.game{padding:20px}.topic{grid-template-columns:90px 1fr}.topic-ph{width:90px;height:80px}.calc{grid-template-columns:1fr}.calc-heart{display:none}.pairs a{grid-template-columns:32px 1fr 60px 42px}.foot-in{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* a picture that failed to load keeps its place; the frame's own colour or icon shows through */
+.img-off{visibility:hidden}

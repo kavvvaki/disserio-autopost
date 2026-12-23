@@ -166,3 +166,7 @@ mark{background:rgba(229,72,77,.25);color:#ffd0d0;border-bottom:2px solid var(--
 .culture-grid li:nth-child(odd){transform:rotate(-1deg)}.culture-grid li:nth-child(even){transform:rotate(1.2deg) translateY(10px)}
 @media (max-width:900px){.tool-head,.li-sec{grid-template-columns:1fr}.culture-grid{grid-template-columns:1fr 1fr}}
 .culture-grid img,.tool-ph{height:auto}
+/* a picture that failed to load keeps its place; the frame's own colour or icon shows through */
+.img-off{visibility:hidden}
+.fine{color:var(--mute,#9aa);font-size:.82rem;margin-top:8px}.li-demo{display:block;width:100%;color:#888;font-size:.75rem}
+.li-post footer{flex-wrap:wrap}

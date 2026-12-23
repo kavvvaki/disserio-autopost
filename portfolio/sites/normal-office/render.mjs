@@ -29,7 +29,7 @@ const icon = (k, s = 28) => `<svg class="ico" viewBox="0 0 24 24" width="${s}" h
 // The office seal: double ring, text on a circle, star. Used as logo, favicon and on every document.
 export const seal = (text, size = 120, cls = 'seal') => { const id = `s${Math.abs([...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}`; return `<svg class="${cls}" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><defs><path id="${id}" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="2"/><text font-family="Oswald,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="currentColor"><textPath href="#${id}" textLength="268" lengthAdjust="spacingAndGlyphs">${esc(text)} ★ ${esc(text)} ★</textPath></text><path d="M60 41l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L60 69.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="currentColor"/></svg>`; };
 
-const pic = (name, cls = '', w = 896, h = 896, eager = false) => `<img class="${cls}" src="/img/${name}.webp" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="this.remove()">`;
+const pic = (name, cls = '', w = 896, h = 896, eager = false) => `<img class="${cls}" src="/img/${name}.webp" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="this.classList.add('img-off')">`;
 function shell(ctx, { title, description, path, alts, body, ld = [], robots, page = '' }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
   const canon = `${origin}${path}`;
@@ -97,7 +97,7 @@ function home(ctx) {
 <div class="slot"><div class="ticket" data-ticket hidden><small>${esc(H.taken)}</small><b data-ticket-no>B-48291</b><i>${esc(L.site.name)}</i></div></div>
 </div>
 </div></section>
-<section class="wrap band stats" aria-label="stats">${H.stats.map(([n, k]) => `<div><dt>${esc(n)}</dt><dd data-stat="${k}">${k === 'avg' ? esc(H.statAvg) : k === 'approved' ? '0' : '—'}</dd></div>`).join('')}</section>
+<section class="wrap band stats" aria-label="stats">${H.stats.map(([n, k]) => `<div><dt>${esc(n)}</dt><dd data-stat="${k}">${k === 'avg' ? esc(H.statAvg) : k === 'approved' ? '0' : '—'}</dd></div>`).join('')}<p class="sim-note">${esc(L.fx.simNote)}</p></section>
 <section class="wrap band"><h2>${esc(H.popular)}</h2><ul class="slips">${popular}</ul></section>
 <section class="wrap band"><h2>${esc(H.how)}</h2><ol class="steps">${H.steps.map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('')}</ol></section>
 <section class="wrap band hall2"><figure class="window-pic">${pic('window', '', 896, 896)}<figcaption><b>${esc(X.window)}</b><span>${esc(X.windowLead)}</span></figcaption></figure>

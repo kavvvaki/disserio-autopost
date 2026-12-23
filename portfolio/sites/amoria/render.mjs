@@ -17,7 +17,7 @@ export const urls = {
   home: (l) => `/${l}/`, topic: (l, t) => `/${l}/pros/${t.slug || t}/`, game: (l) => `/${l}/game/`, calc: (l) => `/${l}/love-calculator/`,
   zodiac: (l) => `/${l}/zodiac/`, sign: (l, s) => `/${l}/zodiac/${s.slug || s}/`, pair: (l, a, b) => `/${l}/zodiac/${a.slug || a}-and-${b.slug || b}/`, page: (l, p) => `/${l}/${p}/`,
 };
-const pic = (name, cls = '', w = 896, h = 832, eager = false) => `<img class="${cls}" src="/img/${name}.webp" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="this.remove()">`;
+const pic = (name, cls = '', w = 896, h = 832, eager = false) => `<img class="${cls}" src="/img/${name}.webp" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="this.classList.add('img-off')">`;
 const RINGS = '<svg class="mark" viewBox="0 0 44 32" width="40" height="30" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="#ff6b8b" stroke-width="3"/><circle cx="28" cy="16" r="10" fill="none" stroke="#9cc4ec" stroke-width="3"/></svg>';
 
 function shell(ctx, { title, description, path, alts, body, ld = [], page = '', ogImage = '/og.png', robots }) {
