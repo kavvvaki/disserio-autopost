@@ -137,3 +137,8 @@ a{color:var(--lime)}
   .top .nav::-webkit-scrollbar{display:none}
   .top .nav a{flex:none;white-space:nowrap;font-size:.92rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
 }
+/* CJK: no negative tracking, width measured in characters of that script */
+:lang(zh) h1,:lang(zh) h2,:lang(ja) h1,:lang(ja) h2,:lang(ko) h1,:lang(ko) h2{letter-spacing:0}
+:lang(zh) .hall.v2 h1,:lang(ja) .hall.v2 h1{max-width:9.5em;line-height:1.15}
+:lang(ko) .hall.v2 h1{max-width:12em;line-height:1.15;word-break:keep-all}
+:lang(zh) .kicker,:lang(ja) .kicker,:lang(ko) .kicker{letter-spacing:0}
