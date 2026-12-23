@@ -1,7 +1,7 @@
+import { pickLocale as pickShared } from '../tools/locale.mjs';
 // disserio-portfolio Worker: renders every portfolio site on the edge.
 // Host → site; "/" → visitor language by country (tie-break: Accept-Language); pages cached at the edge.
 import REG, { BUILT, BUILD_ID } from './registry.gen.mjs';
-import { COUNTRY_LANGS } from '../sites/home-planner/rooms.mjs';
 
 const VERSION = BUILD_ID;
 const BOTS = /ClaudeBot|anthropic-ai|GPTBot|CCBot|Bytespider|Amazonbot|meta-externalagent|FacebookBot|Diffbot|ImagesiftBot|Omgilibot|Timpibot|PetalBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|l9scan/i;
@@ -29,12 +29,7 @@ function loader(env, origin, host) {
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
 export function pickLocale(req, locales, def) {
-  const cookie = /(?:^|;\s*)lang=([a-z]{2})/.exec(req.headers.get('cookie') || '')?.[1];
-  if (cookie && locales.includes(cookie)) return cookie;
-  const al = (req.headers.get('accept-language') || '').toLowerCase().split(',').map((p) => p.trim().split(';')[0].slice(0, 2)).filter(Boolean);
-  const cand = (COUNTRY_LANGS[req.cf?.country] || []).filter((l) => locales.includes(l));
-  if (cand.length) return cand.find((l) => al.includes(l)) || cand[0];
-  return al.find((l) => locales.includes(l)) || def;
+  return pickShared({ cookie: req.headers.get('cookie') || '', acceptLanguage: req.headers.get('accept-language') || '', country: req.cf?.country || '' }, locales, def);
 }
 
 async function staticAsset(env, req, host, path) {
