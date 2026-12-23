@@ -23,5 +23,15 @@ for n in NAMES + ['saturn_ring_alpha']:
         ok += 1; print('ok', n, im.size)
     except Exception as e:
         print('fail', n, e, file=sys.stderr)
+# 4k versions for close-up exploration (downscaled from the 8k maps)
+for n in ['mars', 'jupiter', 'saturn', 'moon', 'mercury', 'venus_surface']:
+    dst = OUT / f'{n}-4k.webp'
+    if dst.exists(): continue
+    try:
+        req = urllib.request.Request(f'{BASE}8k_{n}.jpg', headers={'User-Agent': 'Mozilla/5.0 (stellary texture fetch; +https://stellary.disserio.com)'})
+        im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=120).read())).convert('RGB')
+        im.resize((4096, 2048), Image.LANCZOS).save(dst, 'WEBP', quality=80, method=6); print('ok 4k', n, im.size)
+    except Exception as e:
+        print('fail 4k', n, e, file=sys.stderr)
 (OUT / 'CREDITS.txt').write_text('Planet textures: Solar System Scope (https://www.solarsystemscope.com/textures/), CC BY 4.0, based on NASA imagery.\nEarth and Moon: three.js examples (MIT), based on NASA Blue Marble / Black Marble.\n')
 print(f'{ok} textures ready')
