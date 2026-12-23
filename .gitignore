@@ -8,3 +8,4 @@ ecosystem/dist/
 ecosystem/admin/data.json
 ecosystem/dist-workers/
 tests/e2e/out/
+tools/visual_qa/node_modules/
