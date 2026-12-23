@@ -44,7 +44,7 @@ let serving = store.get('serving', 3);
 const showServing = () => servingEls.forEach((el) => { el.textContent = `A-${pad(serving, 4)}`; el.classList.remove('flipping'); void el.offsetWidth; el.classList.add('flipping'); });
 if (servingEls.length) { showServing(); setInterval(() => { const r = Math.random(); serving = Math.max(1, serving + (r < 0.6 ? 1 : r < 0.85 ? 0 : -1)); store.set('serving', serving); showServing(); }, 6500); }
 const waitEl = $('[data-wait]');
-if (waitEl) { let s = 14 * 365 * 86400 + 3 * 86400 + 27 * 3600; const draw = () => { const y = Math.floor(s / 31536000), d = Math.floor((s % 31536000) / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; waitEl.textContent = `${y}${XL0.u.y} ${pad(d, 3)}${XL0.u.d} ${pad(h, 2)}:${pad(m, 2)}:${pad(x, 2)}`; }; draw(); setInterval(() => { s += 1 + Math.floor(Math.random() * 3); draw(); }, 1000); }
+if (waitEl) { let s = 14 * 365 * 86400 + 3 * 86400 + 27 * 3600; const draw = () => { const y = Math.floor(s / 31536000), d = Math.floor((s % 31536000) / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; waitEl.textContent = `\u2068${y}${XL0.u.y}\u2069 \u2068${pad(d, 3)}${XL0.u.d}\u2069 ${pad(h, 2)}:${pad(m, 2)}:${pad(x, 2)}`; }; draw(); setInterval(() => { s += 1 + Math.floor(Math.random() * 3); draw(); }, 1000); }
 $('[data-take]')?.addEventListener('click', () => {
   const t = $('[data-ticket]'); const no = `B-${pad(40000 + Math.floor(Math.random() * 59999), 5)}`; store.set('ticket', no);
   $('[data-ticket-no]').textContent = no; t.hidden = false; t.classList.remove('printing'); void t.offsetWidth; t.classList.add('printing'); printer();
