@@ -1,0 +1,95 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mycora · направление A · Образец и грибница</title>
+<link rel="stylesheet" href="_fonts.css">
+<style>
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:28px 40px 56px;align-items:center;overflow:hidden}
+#myc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.copy,.stage{position:relative;z-index:1}
+.stage{height:640px;position:relative}
+.photo{position:absolute;right:0;top:0;width:86%;height:100%;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(24,58,50,.6)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.label{position:absolute;left:0;bottom:56px;background:#fff;border-radius:16px;padding:16px 18px;width:290px;box-shadow:0 24px 50px -24px rgba(24,58,50,.45)}
+.label .lat{font:600 20px var(--h);font-style:italic;letter-spacing:-.01em}
+.label .row{display:flex;justify-content:space-between;border-top:1px dashed rgba(24,58,50,.2);padding-top:8px;margin-top:8px}
+.print{position:absolute;left:0;top:40px;width:150px;height:150px;border-radius:50%;background:#20302b;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);display:grid;place-items:center}
+.print svg{width:132px;height:132px}
+.print small{position:absolute;bottom:-26px;left:-30px;right:0;text-align:left;white-space:nowrap}
+.idbar{display:flex;gap:12px;align-items:center;margin-top:22px;font-size:14px}
+.idbar .warn{display:flex;gap:8px;align-items:center;color:var(--forest2)}
+.band{padding:24px 40px 64px}
+.band h2{font:700 30px var(--h);letter-spacing:-.02em;margin:0 0 18px}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:230px 230px;gap:16px}
+.tile{position:relative;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;background:var(--forest)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .t{position:absolute;left:18px;bottom:16px;right:18px}
+.tile .t b{display:block;font:700 24px var(--h);letter-spacing:-.01em}
+.tile .t span{font:400 13px var(--m);opacity:.9}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,25,20,.72))}
+.tile .t{z-index:1}
+.big{grid-row:span 2}
+.lich{background:var(--teal);color:var(--forest)}.lich::after{display:none}
+.lich svg{position:absolute;inset:0;width:100%;height:100%}
+.map{grid-column:2 / span 2;background:#fff;color:var(--forest);border:1px solid rgba(24,58,50,.12)}.map::after{display:none}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.map .t span{opacity:.7}
+.demo{position:absolute;right:14px;top:12px;font:400 11px var(--m);background:var(--min);padding:3px 8px;border-radius:6px;z-index:1}
+@media (max-width:760px){
+ .hero{grid-template-columns:1fr;padding:12px 18px 32px;gap:24px}
+ .stage{height:460px}.photo{width:100%}.label{left:12px;bottom:12px;width:auto;right:12px}
+ .print{width:96px;height:96px;left:auto;right:12px;top:12px}.print svg{width:84px;height:84px}.print small{display:none}
+ .band{padding:8px 18px 40px}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:190px 160px 160px}.big{grid-row:auto;grid-column:span 2}.map{grid-column:span 2}
+ .search .go{display:none}
+}
+</style></head><body>
+<nav class="nav"><a class="logo" href="#"><svg width="28" height="28" viewBox="0 0 32 32"><path d="M3 16c0-7 6-11 13-11s13 4 13 11H3z" fill="#F17845"/><rect x="12" y="16" width="8" height="11" rx="3" fill="#183A32"/></svg>Mycora</a>
+<div class="links"><a href="#">Виды</a><a href="#">Определитель</a><a href="#">Карта</a><a href="#">Сезоны</a><a href="#">Грибница</a><a href="#">Споровая лаборатория</a></div>
+<div class="tools"><span class="pill s">⌕ Поиск</span><span class="pill">RU</span></div></nav>
+
+<section class="hero"><canvas id="myc"></canvas>
+<div class="copy">
+<h1>Мир грибов — гораздо больше, чем кажется.</h1>
+<p class="lead">1100 видов с фотографиями, признаками и происхождением данных. Найдите гриб, сравните двойников, загляните под землю.</p>
+<form class="search" onsubmit="return false"><span aria-hidden="true">⌕</span><input placeholder="Название — русское или латинское"><button class="cam" type="button">◎ По фото</button><button class="go">Найти</button></form>
+<div class="chips"><a class="chip" href="#"><i class="dot" style="background:#E74F4F"></i>Смертельно ядовитые <b>5</b></a><a class="chip" href="#"><i class="dot" style="background:#F17845"></i>Ядовитые <b>40</b></a><a class="chip" href="#"><i class="dot" style="background:#B9E64A"></i>Ценные съедобные <b>35</b></a><a class="chip" href="#"><i class="dot" style="background:#45B9AC"></i>Лишайники <b>204</b></a><a class="chip" href="#">Споровые отпечатки</a></div>
+<div class="idbar"><span class="warn"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l7 13H1z" fill="none" stroke="#E74F4F" stroke-width="1.6"/><path d="M8 6v4M8 12v.5" stroke="#E74F4F" stroke-width="1.6"/></svg>Определитель подсказывает кандидатов, но не говорит, можно ли есть.</span></div>
+</div>
+<div class="stage">
+<div class="photo"><img src="img/mycena-interrupta.jpg" alt="Mycena interrupta, мелкие голубые грибы на гнилой древесине"></div>
+<div class="print"><svg viewBox="-50 -50 100 100" id="sp"></svg><small class="mono">отпечаток: белый</small></div>
+<div class="label"><div class="mono" style="opacity:.6">Образец дня · Mycenaceae</div><div class="lat">Mycena interrupta</div>
+<div class="row mono"><span>наблюдений iNaturalist</span><span>5 244</span></div><div class="row mono"><span>гименофор</span><span>пластинки</span></div>
+<div class="credit" style="margin-top:8px">фото Alan Rockefeller · CC BY</div></div>
+</div>
+</section>
+
+<section class="band"><h2>Исследуйте</h2>
+<div class="mosaic">
+<a class="tile big" href="#"><img src="img/amanita-muscaria.jpg" alt=""><div class="t"><b>Ядовитые и их двойники</b><span>45 видов с источником · сравнение бок о бок</span></div></a>
+<a class="tile" href="#"><img src="img/clathrus-ruber.jpg" alt=""><div class="t"><b>Необычные формы</b><span>решётки, звёзды, кораллы</span></div></a>
+<a class="tile lich" href="#"><svg viewBox="0 0 300 230" id="lsvg"></svg><div class="t"><b>Лишайники</b><span>204 вида · гриб + водоросль</span></div></a>
+<a class="tile map" href="#"><canvas id="map"></canvas><span class="demo">пример слоя, данные GBIF при запуске</span><div class="t"><b>Где растут</b><span>наблюдения GBIF с датой и источником</span></div></a>
+</div></section>
+
+<script>
+// mycelium: branching hyphae grow from the photo base across the hero, once, then stay still
+(function(){const c=document.getElementById('myc'),h=c.parentElement,x=c.getContext('2d');const dpr=Math.min(2,devicePixelRatio||1);
+function size(){c.width=h.clientWidth*dpr;c.height=h.clientHeight*dpr}size();
+const W=()=>c.width,H=()=>c.height;let tips=[];const ox=W()*(innerWidth<760?.5:.62),oy=H()*.96;
+for(let i=0;i<6;i++)tips.push({x:ox,y:oy,a:Math.PI+(-.6+Math.random()*1.4)+(i%2?0:-.4)*(innerWidth<760?0:1),l:0,w:1.4*dpr,g:0});
+let n=0;x.lineCap='round';
+function step(){for(let k=0;k<6;k++){const nt=[];for(const t of tips){const s=2.2*dpr;t.a+=(Math.random()-.5)*.35;const nx=t.x+Math.cos(t.a)*s,ny=t.y+Math.sin(t.a)*s*.7;
+x.strokeStyle=t.g<2?'rgba(24,58,50,.16)':'rgba(24,58,50,.08)';x.lineWidth=Math.max(.5*dpr,t.w);x.beginPath();x.moveTo(t.x,t.y);x.lineTo(nx,ny);x.stroke();t.x=nx;t.y=ny;t.l++;
+if(Math.random()<.012&&tips.length+nt.length<120)nt.push({x:t.x,y:t.y,a:t.a+(Math.random()<.5?-1:1)*(.5+Math.random()*.6),l:0,w:t.w*.75,g:t.g+1});
+if(Math.random()<.002){x.fillStyle='#B9E64A';x.beginPath();x.arc(t.x,t.y,2.4*dpr,0,7);x.fill()}}
+tips=tips.concat(nt).filter(t=>t.x>0&&t.x<W()&&t.y>0&&t.y<H()&&t.l<520)}
+if(++n<150&&tips.length)requestAnimationFrame(step)}
+matchMedia('(prefers-reduced-motion: reduce)').matches?(()=>{for(let i=0;i<170;i++)step()})():step()})();
+// spore print: radial gill lines in white, as a real print looks
+(function(){const s=document.getElementById('sp');let p='';for(let i=0;i<180;i++){const a=i/180*Math.PI*2,r1=6+Math.random()*3,r2=40+Math.random()*6;p+=`<line x1="${Math.cos(a)*r1}" y1="${Math.sin(a)*r1}" x2="${Math.cos(a)*r2}" y2="${Math.sin(a)*r2}" stroke="rgba(245,245,235,${.35+Math.random()*.5})" stroke-width=".6"/>`}s.innerHTML=p+'<circle r="5" fill="#20302b"/>'})();
+// lichen tile: thallus rosettes
+(function(){const s=document.getElementById('lsvg');let p='';for(let k=0;k<5;k++){const cx=40+Math.random()*240,cy=30+Math.random()*150,R=22+Math.random()*36;for(let i=0;i<14;i++){const a=i/14*Math.PI*2+Math.random()*.2;p+=`<ellipse cx="${cx+Math.cos(a)*R*.55}" cy="${cy+Math.sin(a)*R*.55}" rx="${R*.42}" ry="${R*.2}" transform="rotate(${a*57.3} ${cx+Math.cos(a)*R*.55} ${cy+Math.sin(a)*R*.55})" fill="rgba(241,245,237,${.18+Math.random()*.2})"/>`}}s.innerHTML=p})();
+// map tile: clustered observation dots (illustrative layer)
+(function(){const c=document.getElementById('map'),x=c.getContext('2d');const r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;
+const C=[[.48,.3],[.52,.35],[.2,.36],[.25,.42],[.78,.4],[.82,.68],[.3,.7],[.56,.55],[.67,.33]];x.fillStyle='rgba(24,58,50,.08)';
+for(let i=0;i<1600;i++){x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height,1.2,0,7);x.fill()}
+for(const [u,v] of C)for(let i=0;i<90;i++){const g=()=>(Math.random()+Math.random()+Math.random()-1.5)*.09;x.fillStyle=Math.random()<.15?'#F17845':'#45B9AC';x.globalAlpha=.75;x.beginPath();x.arc((u+g())*c.width,(v+g()*.7)*c.height,2.6,0,7);x.fill()}})();
+</script></body></html>

@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mycora · направление B · Под шляпкой</title>
+<link rel="stylesheet" href="_fonts.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:700px}
+.left{padding:40px 56px 48px 40px;display:flex;flex-direction:column;justify-content:center}
+.right{position:relative;overflow:hidden;border-radius:0 0 0 40px}
+.right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.disc{position:absolute;left:-90px;bottom:70px;width:260px;height:260px;border-radius:50%;background:#f7f3df;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);display:grid;place-items:center;z-index:2}
+.disc svg{width:236px;height:236px}
+.cap{position:absolute;right:28px;top:28px;background:rgba(255,255,255,.94);border-radius:14px;padding:12px 14px;max-width:260px}
+.cap .lat{font:600 18px var(--h);font-style:italic}
+.prints{margin-top:26px}
+.prints p{margin:0 0 8px;font:500 14px var(--b)}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(24,58,50,.14);border-radius:999px;padding:5px 12px 5px 5px;font:500 13px var(--b)}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.sw b{font:400 11px var(--m);opacity:.6}
+.band{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:40px}
+.card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid rgba(24,58,50,.1)}
+.card .im{height:200px;position:relative}.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im .mini{position:absolute;right:10px;bottom:-22px;width:54px;height:54px;border-radius:50%;border:3px solid #fff}
+.card .tx{padding:16px}
+.card .tx b{font:600 18px var(--h);display:block}
+.card .tx i{font:400 13px var(--m);font-style:normal;opacity:.65}
+.tag{display:inline-block;margin-top:10px;font:500 12px var(--b);padding:3px 9px;border-radius:6px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.right{height:420px;border-radius:28px;margin:0 14px;order:-1;min-width:0}.left{padding:22px 18px}.disc{left:auto;right:14px;bottom:-40px;width:150px;height:150px}.disc svg{width:136px;height:136px}.cap{left:14px;right:auto;top:14px;max-width:200px}.band{grid-template-columns:1fr 1fr;padding:18px}.search .go{display:none}}
+html,body{overflow-x:clip}</style></head><body>
+<nav class="nav"><a class="logo" href="#"><svg width="28" height="28" viewBox="0 0 32 32"><path d="M3 16c0-7 6-11 13-11s13 4 13 11H3z" fill="#F17845"/><rect x="12" y="16" width="8" height="11" rx="3" fill="#183A32"/></svg>Mycora</a>
+<div class="links"><a href="#">Виды</a><a href="#">Определитель</a><a href="#">Карта</a><a href="#">Сезоны</a><a href="#">Грибница</a></div><div class="tools"><span class="pill">RU</span></div></nav>
+<section class="hero">
+<div class="left">
+<h1>Мир грибов — гораздо больше, чем кажется.</h1>
+<p class="lead">Под каждой шляпкой своя архитектура: пластинки, поры, шипы. По ним и по цвету спор вид отличают от двойника.</p>
+<form class="search" onsubmit="return false"><span>⌕</span><input placeholder="Найти гриб по названию"><button class="cam" type="button">◎ Определить</button><button class="go">Найти</button></form>
+<div class="prints"><p>Цвет спорового отпечатка — с чего начинает микролог</p>
+<div class="swatches"><span class="sw"><i style="background:#f6f3ea"></i>белый <b>104</b></span><span class="sw"><i style="background:#7b5236"></i>коричневый <b>46</b></span><span class="sw"><i style="background:#7a7440"></i>оливково-бурый <b>20</b></span><span class="sw"><i style="background:#e8d79a"></i>кремовый <b>12</b></span><span class="sw"><i style="background:#e2b23c"></i>жёлтый <b>12</b></span><span class="sw"><i style="background:#1e1b1a"></i>чёрный <b>11</b></span><span class="sw"><i style="background:#e7a9a0"></i>розовый <b>8</b></span></div></div>
+</div>
+<div class="right"><img src="img/lactarius-indigo-gills.jpg" alt="Пластинки Lactarius indigo крупным планом">
+<div class="cap"><div class="mono" style="opacity:.6">под шляпкой · Russulaceae</div><div class="lat">Lactarius indigo</div><div style="font-size:14px">Млечник голубой · пластинки · микориза</div><div class="credit">фото Dan Molter · CC BY-SA</div></div>
+<div class="disc"><svg viewBox="-50 -50 100 100" id="sp"></svg></div>
+</div></section>
+<section class="band">
+<div class="card"><div class="im"><img src="img/cantharellus-gills.jpg" alt=""><i class="mini" style="background:#e2b23c"></i></div><div class="tx"><b>Лисичка обыкновенная</b><i>Cantharellus cibarius · складки</i><br><span class="tag" style="background:#E9F6CC">ценный съедобный · источник Wikidata</span></div></div>
+<div class="card"><div class="im"><img src="img/amanita-muscaria.jpg" alt=""><i class="mini" style="background:#f6f3ea"></i></div><div class="tx"><b>Мухомор красный</b><i>Amanita muscaria · пластинки</i><br><span class="tag" style="background:#FCE0DD;color:#9b2a2a">ядовитый</span></div></div>
+<div class="card"><div class="im"><img src="img/hericium-erinaceus.jpg" alt=""><i class="mini" style="background:#f6f3ea"></i></div><div class="tx"><b>Ежовик гребенчатый</b><i>Hericium erinaceus · шипы</i><br><span class="tag" style="background:#E9F6CC">ценный съедобный · источник Wikidata</span></div></div>
+<div class="card"><div class="im"><img src="img/clathrus-ruber.jpg" alt=""><i class="mini" style="background:#7b5236"></i></div><div class="tx"><b>Решёточник красный</b><i>Clathrus ruber · глеба</i><br><span class="tag" style="background:#EDEDE4">несъедобный</span></div></div>
+</section>
+<script>
+(function(){const s=document.getElementById('sp');let p='';for(let i=0;i<220;i++){const a=i/220*Math.PI*2,r1=7+Math.random()*2,r2=38+Math.random()*9,o=.25+Math.random()*.55;p+=`<line x1="${Math.cos(a)*r1}" y1="${Math.sin(a)*r1}" x2="${Math.cos(a)*r2}" y2="${Math.sin(a)*r2}" stroke="rgba(214,170,60,${o})" stroke-width="${.4+Math.random()*.6}"/>`}
+s.innerHTML=p+'<circle r="6" fill="#f7f3df"/><text y="47" text-anchor="middle" font-size="4.2" font-family="monospace" fill="#5a4a20">отпечаток · жёлтый (Wikidata)</text>'})();
+</script></body></html>

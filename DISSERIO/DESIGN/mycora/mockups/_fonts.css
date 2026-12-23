@@ -1,0 +1,26 @@
+@font-face{font-family:'Space Grotesk';font-weight:300 700;src:url(../../../../portfolio/sites/fungi-atlas/brand/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Inter';font-weight:100 900;src:url(../../../../portfolio/sites/fungi-atlas/brand/fonts/inter-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-weight:100 900;src:url(../../../../portfolio/sites/fungi-atlas/brand/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(../../../../portfolio/sites/fungi-atlas/brand/fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(../../../../portfolio/sites/fungi-atlas/brand/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--min:#F1F5ED;--min2:#E4EBDD;--forest:#183A32;--forest2:#2C5247;--lime:#B9E64A;--orange:#F17845;--teal:#45B9AC;--coral:#E74F4F;--h:'Space Grotesk','Inter',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;--m:'Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--min);color:var(--forest);font:16px/1.55 var(--b)}
+a{color:inherit}img{display:block;max-width:100%}
+.nav{display:flex;align-items:center;gap:28px;padding:18px 40px;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px var(--h);text-decoration:none;letter-spacing:-.02em}
+.nav .links{display:flex;gap:22px}.nav .links a{text-decoration:none;opacity:.8}
+.nav .tools{margin-left:auto;display:flex;gap:10px;align-items:center}
+.pill{border:1px solid rgba(24,58,50,.18);border-radius:999px;padding:8px 14px;font-size:14px;background:#fff}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--forest);border-radius:16px;padding:6px 6px 6px 18px;box-shadow:0 10px 30px -18px rgba(24,58,50,.5)}
+.search input{flex:1;border:0;outline:0;font:500 17px var(--b);color:var(--forest);background:none;min-width:0;padding:10px 0}
+.search .go{border:0;background:var(--forest);color:var(--lime);border-radius:11px;padding:12px 16px;font:600 15px var(--b)}
+.search .cam{border:0;background:var(--lime);color:var(--forest);border-radius:11px;padding:12px 14px;font:600 15px var(--b);display:flex;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font:500 14px var(--b);background:#fff;border:1px solid rgba(24,58,50,.14);text-decoration:none}
+.chip b{font:500 12px var(--m);opacity:.65}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mono{font:400 12px/1.4 var(--m);letter-spacing:.01em}
+.credit{font:400 11px var(--m);opacity:.7}
+h1{font:700 clamp(36px,4.2vw,58px)/1.02 var(--h);letter-spacing:-.03em;margin:0}
+.lead{font-size:18px;max-width:34ch;opacity:.82;margin:18px 0 24px}
+@media (max-width:760px){.nav{padding:14px 18px;gap:12px}.nav .links{display:none}.nav .tools .pill.s{display:none}}
