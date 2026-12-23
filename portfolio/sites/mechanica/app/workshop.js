@@ -1,8 +1,9 @@
 // Gear workshop: numbers in, meshing gears on screen, files out.
+import { numLoc } from '../sim/numbers.mjs';
 import { BASE, LIM, design, place, outline, holeLine, lines, mesh, stl, dxf, svg, zip, pathOf } from '../sim/gears.mjs';
 import { access, save, copyLink } from './pro.js';
 const el = document.querySelector('[data-ws]'), { L, loc, pay, ui } = JSON.parse(document.getElementById('mc-page').textContent), $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)];
-const nf = (v, d = 2) => new Intl.NumberFormat(loc, { maximumFractionDigits: d }).format(v), num = (k) => k in LIM; let p = { ...BASE }, d, t = 0, run = false, raf = 0, last = 0; const WHOLE = new Set(['z1', 'z2', 'n']), SETS = [[18, 36], [18, 54], [18, 18]];
+const nf = (v, d = 2) => new Intl.NumberFormat(numLoc(loc), { maximumFractionDigits: d }).format(v), num = (k) => k in LIM; let p = { ...BASE }, d, t = 0, run = false, raf = 0, last = 0; const WHOLE = new Set(['z1', 'z2', 'n']), SETS = [[18, 36], [18, 54], [18, 18]];
 function fix(k, v) { v = Number(v); if (!Number.isFinite(v)) return BASE[k]; if (!num(k)) return k === 'angle' ? ([14.5, 20, 25].includes(v) ? v : 20) : Math.min(2, Math.max(0, Math.round(v))); v = Math.min(LIM[k][1], Math.max(LIM[k][0], v)); return WHOLE.has(k) ? Math.round(v) : +v.toFixed(3); }
 const names = () => (p.kind === 2 ? [L.names[3], L.names[4], L.names[2]] : p.kind === 1 ? [L.names[0], L.names[2]] : [L.names[0], L.names[1]]);
 function build() {

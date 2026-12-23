@@ -1,11 +1,12 @@
 // Laboratory controls, shared by every mechanism. A mechanism is described by its sim/<name>.def.mjs; the
 // simulation, the chart and every number run without 3D; lab3d.js is fetched later.
+import { numLoc } from '../sim/numbers.mjs';
 import { access, save } from './pro.js';
 export function start(M) {
   const el = document.querySelector('[data-lab]'), LIMITS = M.limits, DEFAULTS = M.defaults, solve = M.solve;
   const { L, loc, lab, pay, M: MW } = JSON.parse(document.getElementById('mc-config').textContent);
   const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], mod = (d, n = M.wrap(sim)) => ((d % n) + n) % n;
-  const nf = {}; const num = (v, d = 0) => (nf[d] ||= new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d })).format(v);
+  const nf = {}; const num = (v, d = 0) => (nf[d] ||= new Intl.NumberFormat(numLoc(loc), { minimumFractionDigits: d, maximumFractionDigits: d })).format(v);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 900px), (pointer: coarse)'), view = $('.view'), KEY = `mechanica.runs${M.id === 'engine' ? '' : `.${M.id}`}`;
   const keys = Object.keys(DEFAULTS), base = solve(DEFAULTS); let p = { ...DEFAULTS }, sim = base, deg = M.start, run = false, speed = 0.25, sel = null, only = null, casing = 'glass', open = false, v3 = null, loading = null, labels = true; const hidden = new Set();
   const out = (k, t) => $$(`[data-out="${k}"]`).forEach((n) => { if (n.textContent !== t) n.textContent = t; });

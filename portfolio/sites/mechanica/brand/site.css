@@ -60,3 +60,4 @@ footer a:hover{color:var(--tx)}
 @media(max-width:900px){.menu+.lang{margin-inline-start:0}}
 .cyc ol,.view svg{direction:ltr}.m{direction:ltr;unicode-bidi:isolate}.lang:not(.menu) div:has(a:nth-child(12)){grid-template-columns:1fr 1fr;width:320px}
 .cyc p>*,.cyc .key>*{unicode-bidi:isolate}
+.cyc li{min-width:0}.cyc li button{max-width:100%;overflow:hidden;text-overflow:ellipsis}@media(max-width:560px){.cyc li button{font-size:12.5px;padding-inline:2px}}

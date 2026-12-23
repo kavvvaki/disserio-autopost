@@ -1,4 +1,5 @@
 // MECHANICA: working 3D mechanisms. The laboratory is the first page; every number works without 3D.
+import { numLoc } from './sim/numbers.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
@@ -76,7 +77,7 @@ export const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@ty
 const tries = (L, M, l) => { const E = words(L, M), at = labUrl(M, l); return `<h2>${esc(E.how)}</h2><div class="try3">${E.tries.map(([h, t], i) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p><a class="bt" href="${at}${M.tries[i]}">${esc(E.lab)}</a></div>`).join('')}</div>`; };
 const other = (ctx, M) => `<section class="sec"><h2>${esc(ctx.L.home.next)}</h2><div class="cards sm">${MECHS.filter((x) => x !== M).map((x) => `<article><a href="${labUrl(x, ctx.loc)}" tabindex="-1" aria-hidden="true">${img(`${x.img}hero`, 860, 760)}</a><h3><a href="${labUrl(x, ctx.loc)}">${esc(ctx.L[x.tx].name)}</a></h3></article>`).join('')}</div></section>`;
 export const marksTable = (L) => `<section class="sec"><h2>${esc(L.ui.marksH)}</h2><table>${L.ui.marks.map((_, i) => `<tr><td>${mark(L.ui, i)}</td><td>${esc(L.ui.marksT[i])}</td></tr>`).join('')}</table>`;
-const facts = (E, M, loc) => `<table class="fx">${M.table.map(([k, v, u]) => `<tr><th scope="row">${esc(k === 'cc' ? E.r.cc : k.startsWith('k.') ? E.k[k.slice(2)] : E[k])}</th><td class="m">${v.map((x) => new Intl.NumberFormat(loc, { maximumFractionDigits: 2 }).format(x)).join('–')}${u ? ` ${esc(E.u[u])}` : ''}</td><td>${mark(E, 0)}</td></tr>`).join('')}</table>`;
+const facts = (E, M, loc) => `<table class="fx">${M.table.map(([k, v, u]) => `<tr><th scope="row">${esc(k === 'cc' ? E.r.cc : k.startsWith('k.') ? E.k[k.slice(2)] : E[k])}</th><td class="m">${v.map((x) => new Intl.NumberFormat(numLoc(loc), { maximumFractionDigits: 2 }).format(x)).join('–')}${u ? ` ${esc(E.u[u])}` : ''}</td><td>${mark(E, 0)}</td></tr>`).join('')}</table>`;
 const anatomy = (L, M, l) => { const E = words(L, M); return `<section class="sec"><h2>${esc(E.strokesH)}</h2><ol class="st n${M.stages.length}">${E.strokes.map(([n, t], i) => `<li>${img(M.stages[i], 340, 460, n)}<h3>${esc(n)}</h3><p class="mu">${esc(t)}</p></li>`).join('')}</ol></section>
 <section class="sec"><h2>${esc(E.partsH)}</h2><div class="pl">${M.parts.map((k) => `<div id="${k}">${img(`${M.img}p-${k}`, 520, 440, E.parts[k][0])}<div><h3>${esc(E.parts[k][0])}</h3><p>${esc(E.parts[k][1])}</p><p class="mu">${esc(E.parts[k][2])}</p><a href="${labUrl(M, l)}#part=${k}">${esc(E.lab)}</a></div></div>`).join('')}</div></section>
 <section class="sec txt"><h2>${esc(E.model)}</h2>${E.modelText.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`; };

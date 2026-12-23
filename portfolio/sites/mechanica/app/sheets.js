@@ -1,7 +1,8 @@
 // Worksheets: the same problems with different numbers for every variant, answers on their own page.
+import { numLoc } from '../sim/numbers.mjs';
 import { sheet, TASKS } from '../sim/tasks.mjs';
 import { access, copyLink } from './pro.js';
-const el = document.querySelector('[data-sheets]'), { L, loc, pay, ui, heads } = JSON.parse(document.getElementById('mc-page').textContent), $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], N = (v, d = 0) => new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+const el = document.querySelector('[data-sheets]'), { L, loc, pay, ui, heads } = JSON.parse(document.getElementById('mc-page').textContent), $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], N = (v, d = 0) => new Intl.NumberFormat(numLoc(loc), { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 const make = (t, cls, text) => { const e = document.createElement(t); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }, clamp = (v, a, b) => Math.min(b, Math.max(a, Math.round(+v) || a)); const h = new URLSearchParams(location.hash.slice(1)), fresh = () => 1 + Math.floor(Math.random() * 99999); let seed = clamp(h.get('s') || fresh(), 1, 99999), ok = false;
 if (h.get('t')) $$('[name=t]').forEach((i) => { i.checked = h.get('t').split('.').includes(i.value); }); if (h.get('c')) $('[name=c]').value = clamp(h.get('c'), 1, 13); if (h.get('v')) $('[name=v]').value = clamp(h.get('v'), 1, 30); if (h.get('a')) $('[name=a]').checked = true;
 function draw() {
