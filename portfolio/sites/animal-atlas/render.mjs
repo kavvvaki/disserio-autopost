@@ -208,14 +208,15 @@ function dayPick(ctx) {
 // Cinematic home hero: full-height photo slides, glass fact card, category tiles (owner-approved design, 23.12.2026).
 const HERO_IDS = [140, 23907, 41960, 18498, 34706, 17592];
 const TILE_IDS = { mammals: 19939, birds: 25307, reptiles: 168745, fish: 123141, amphibians: 26395 };
-const HERO_LOCAL = { 140: { src: '/assets/media/lion/portrait-1280.webp', author: 'Giles Laurent', lic: 'CC BY-SA 4.0', pos: '50% 22%' } };
+const HERO_LOCAL = { 140: { src: '/assets/media/lion/appearance-1280.webp', author: 'Giles Laurent', lic: 'CC BY-SA 4.0', pos: '62% 50%' } };
 const ARROW = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function heroX(ctx, total) {
   const { loc, L, data } = ctx; const T = HERO[loc] || HERO.en; const X = X18[loc] || X18.en;
   const pool = [...data.top, ...Object.values(data.groupTop || {}).flat()];
   const slides = HERO_IDS.map((id) => pool.find((r) => r.id === id)).filter((r) => r && hasName(r, loc) && r.img);
   const pic = (r, i) => { const lo = HERO_LOCAL[r.id]; const src = lo ? lo.src : thumb(r.img, r.ih, 1280); const set = lo ? '' : ` srcset="${thumb(r.img, r.ih, 960)} 960w, ${src} 1280w" sizes="(max-width:700px) 100vw, 62vw"`;
-    return `<figure class="hx-slide${i ? '' : ' on'}" data-slide="${i}"><img src="${src}"${set} alt="${esc(nameOf(r, loc))}" style="object-position:${lo?.pos || '50% 35%'}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`; };
+    const a = i ? `data-src="${src}"${set.replace(' srcset=', ' data-srcset=')}` : `src="${src}"${set} fetchpriority="high"`;
+    return `<figure class="hx-slide${i ? '' : ' on'}" data-slide="${i}"><img ${a} alt="${esc(nameOf(r, loc))}"${lo ? ` style="object-position:${lo.pos}"` : ''} decoding="async"></figure>`; };
   const credit = (r) => { const lo = HERO_LOCAL[r.id]; return lo ? `${esc(T.photo)}: ${esc(lo.author)}, ${esc(lo.lic)}` : `${esc(T.photo)}: <a href="${filePage(r.img)}" rel="noopener">Wikimedia Commons</a>`; };
   const cardOf = (r, i) => { const st = r.s && L.status[r.s]; const facts = [[L.f.weight, fmtMass(loc, L, r.m)], [X.where, (r.ct || []).map((c) => X[c]).filter(Boolean).join(', ')], [L.f.family, r.fa]].filter(([, v]) => v);
     return `<div class="hx-card-i${i ? '' : ' on'}" data-card="${i}"><h2>${esc(nameOf(r, loc))}</h2>${r.tn ? `<p class="hx-lat">${esc(r.tn)}</p>` : ''}${st ? `<span class="hx-badge r-${r.s}"><b></b>${esc(st[0])}</span>` : ''}${r.d?.[loc] ? `<p class="hx-desc">${esc(cap(r.d[loc], loc))}</p>` : ''}<dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><a class="hx-more" href="${eUrl(loc, r)}">${esc(T.more)}</a><p class="hx-credit">${credit(r)}</p></div>`; };
@@ -266,7 +267,7 @@ ${day ? `<section class="wrap day2" data-day>
 <section class="wrap block cmp-teaser"><div><h2>${esc(H.compareTitle)}</h2><p class="sub">${esc(H.compareLead)}</p><a class="btn" href="${urls.compare(loc)}">${esc(H.cta2)} →</a></div>${sizeSvg(ctx, top.find((r) => r.len || r.h) || top[0], 'teaser')}</section>
 <div class="wrap">${faqHtml(S, H.faq)}</div>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Faunary', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc, description: H.description, publisher: { '@type': 'Organization', name: 'Disserio', url: 'https://disserio.com' }, potentialAction: { '@type': 'SearchAction', target: `${ctx.origin}${urls.animals(loc)}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, faqLd(H.faq)];
-  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: altsAll(ctx, urls.home), body, ld, bodyClass: 'is-home', preloadImg: '/assets/media/lion/portrait-1280.webp' });
+  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: altsAll(ctx, urls.home), body, ld, bodyClass: 'is-home', preloadImg: '/assets/media/lion/appearance-1280.webp' });
 }
 
 function playPage(ctx, kind) {

@@ -43,7 +43,9 @@
   var h = document.querySelector('[data-hero]'); if (!h) return;
   var S = h.querySelectorAll('[data-slide]'), C = h.querySelectorAll('[data-card]'), D = h.querySelectorAll('[data-dot]'), P = h.querySelector('[data-pos]'), n = S.length, i = 0, t = null, vis = true;
   if (n < 2) return;
-  function go(k) { i = (k + n) % n; [S, C, D].forEach(function (L) { L.forEach(function (e, j) { e.classList.toggle('on', j === i); }); }); var im = S[i].querySelector('img'); if (im && im.loading === 'lazy') im.loading = 'eager'; if (P) P.textContent = (i + 1) + ' / ' + n; }
+  function load(k) { var im = S[(k + n) % n].querySelector('img'); if (im && im.dataset.src) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } }
+  setTimeout(function () { load(1); }, 2500);
+  function go(k) { i = (k + n) % n; [S, C, D].forEach(function (L) { L.forEach(function (e, j) { e.classList.toggle('on', j === i); }); }); load(i); load(i + 1); if (P) P.textContent = (i + 1) + ' / ' + n; }
   function run() { clearInterval(t); if (vis && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(function () { go(i + 1); }, 7000); }
   h.querySelector('[data-next]').onclick = function () { go(i + 1); run(); };
   h.querySelector('[data-prev]').onclick = function () { go(i - 1); run(); };
