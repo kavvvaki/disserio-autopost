@@ -1,35 +1,26 @@
 // Procedural four-stroke engine. The rear half of every casing stays; the front half is removed so the cut faces
 // (orange) lie in the plane z = 0. All sizes come from sim/engine4.mjs.
 import * as T from 'three';
+import { std, poly, ring, ext, cylZ, lathe, halfTurn, gear, circle, hull, glassMat, setCasing, freeAll } from './shapes.js';
 import { BORE, ROD, ROOF, VALVE, pinHeight, valveLift, deckGap } from '../sim/engine4.mjs';
 
 const R = BORE / 2, CH = 3, RB = 1.9, rad = Math.PI / 180, CAM_Y = 8 + RB;
-const std = (color, metalness, roughness, extra) => new T.MeshStandardMaterial({ color, metalness, roughness, ...extra });
 const M = () => ({
   steel: std('#c9ced1', 0.95, 0.28), dark: std('#7d878d', 0.85, 0.42), iron: std('#8d969b', 0.9, 0.35), alu: std('#e3e6e4', 0.8, 0.38),
   paint: std('#6b757c', 0.8, 0.45), cut: std('#c9480a', 0.1, 0.6), water: std('#0f66ad', 0, 0.35), brass: std('#d69a3a', 0.9, 0.3), belt: std('#4b545a', 0, 0.7),
-  glass: new T.MeshPhysicalMaterial({ color: '#3f5f73', metalness: 0, roughness: 0.05, transparent: true, opacity: 0.1, depthWrite: false, side: T.DoubleSide }),
+  glass: glassMat(),
   white: std('#f7f5ee', 0, 0.3), intake: std('#3f93cf', 0, 0.6), exhaust: std('#5a4a44', 0, 0.7),
   gas: new T.MeshBasicMaterial({ color: '#4aa3dd', transparent: true, opacity: 0.45, depthWrite: false }),
 });
-const poly = (pts, holes = []) => { const s = new T.Shape(pts.map(([x, y]) => new T.Vector2(x, y))); for (const h of holes) s.holes.push(new T.Path(h.map(([x, y]) => new T.Vector2(x, y)))); return s; };
-const ring = (r1, r2) => { const s = new T.Shape(); s.absarc(0, 0, r2, 0, Math.PI * 2); const h = new T.Path(); h.absarc(0, 0, r1, 0, Math.PI * 2, true); s.holes.push(h); return s; };
-const ext = (shape, z0, z1, mats, bevel = 0) => { const g = new T.ExtrudeGeometry(shape, { depth: z1 - z0 - 2 * bevel, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 40 }); g.translate(0, 0, z0 + bevel); return new T.Mesh(g, mats); };
-const cylZ = (r, z0, z1, mat, seg = 40) => { const g = new T.CylinderGeometry(r, r, z1 - z0, seg); g.rotateX(Math.PI / 2); g.translate(0, 0, (z0 + z1) / 2); return new T.Mesh(g, mat); };
-const lathe = (pts, mat, a = 0, len = Math.PI * 2) => new T.Mesh(new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), 56, a, len), mat);
-// Half of a turned part (z < 0) with its two cut faces in the plane z = 0.
-function halfTurn(outline, holes, skin, cut, front = false) {
-  const g = new T.Group(); const a0 = front ? -Math.PI / 2 : Math.PI / 2;
-  for (const c of [outline, ...holes]) { const m = lathe([...c, c[0]], skin, a0, Math.PI); m.material = skin.clone(); m.material.side = T.DoubleSide; g.add(m); }
-  if (!front) for (const s of [1, -1]) { const f = new T.Mesh(new T.ShapeGeometry(poly(outline, holes)), cut.clone()); f.material.side = T.DoubleSide; f.scale.x = s; g.add(f); }
-  return g;
-}
-const gear = (r, n, d) => { const p = []; for (let i = 0; i < n; i++) for (const [f, q] of [[0, r - d], [0.2, r], [0.5, r], [0.7, r - d]]) { const a = (i + f) / n * Math.PI * 2; p.push([Math.cos(a) * q, Math.sin(a) * q]); } return p; };
-const circle = (x, y, r, n = 24) => Array.from({ length: n }, (_, i) => [x + r * Math.cos(i / n * 2 * Math.PI), y + r * Math.sin(i / n * 2 * Math.PI)]);
-function hull(pts) { const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const half = (l) => { const h = []; for (const p of l) { while (h.length > 1 && x(h.at(-2), h.at(-1), p) <= 0) h.pop(); h.push(p); } h.pop(); return h; }; return [...half(s), ...half([...s].reverse())]; }
 // Flat-follower cam: the contour is the envelope of the follower face, so the drawn contact is exact.
 function camShape(centre) { const h = (a) => RB + valveLift(centre + 2 * a / rad, centre), p = []; for (let i = 0; i < 180; i++) { const a = i / 180 * Math.PI * 2 - Math.PI, e = 0.002, q = h(a), d = (h(a + e) - h(a - e)) / (2 * e); p.push([q * Math.cos(a) - d * Math.sin(a), q * Math.sin(a) + d * Math.cos(a)]); } return poly(p); }
 function spring(r, len, turns, mat) { const c = new T.Curve(); c.getPoint = (t) => { const a = t * turns * Math.PI * 2; return new T.Vector3(r * Math.cos(a), t * len, r * Math.sin(a)); }; return new T.Mesh(new T.TubeGeometry(c, turns * 22, 0.13, 7), mat); }
+
+// Points the callout lines lead to, in each part's own coordinates.
+export const PIN = { piston: [3.6, 1, 0], rod: [0.4, 8, 0.4], crankshaft: [-3.4, -4, 2.5], flywheel: [7, 5, -11], camshafts: [-5, 8.6, 0.8], valves: [2.4, 2.4, 0], timing: [6, 24, -8], plug: [0.5, 3, 0.5], head: [6.5, 2, 0], block: [6.6, 20, 0], crankcase: [-8.6, -3, 0] };
+export const HOME = [0.5, 0.22, 1];
+// What the camera has to fit: height, width and centre, whole (ex = 0) and taken apart (ex = 1).
+export const frame = (ex, wide) => ({ h: 46 + ex * (wide ? 21 : 46), w: 25 + ex * (wide ? 40 : 8), x: wide ? ex * 13 : 0, y: 12.4 + ex * (wide ? 1.5 : 11), z: -2 });
 
 export function build(params) {
   const m = M(), root = new T.Group(), parts = {}; const r = params.stroke / 2, deck = r + ROD + CH + deckGap(params);
@@ -82,8 +73,7 @@ export function build(params) {
   return {
     root, parts, deck, materials: m,
     explode(v, w = wide) { e = v; wide = w; for (const g of Object.values(parts)) if (!['crankshaft', 'rod', 'piston'].includes(g.userData.id)) g.position.copy(g.userData.home).addScaledVector(wide ? new T.Vector3(...WIDE[g.userData.id]) : g.userData.dir, v); gas.visible = roof.visible = v < 0.02; },
-    // Casing: 'solid' (closed), 'glass' (front half transparent) or 'cut' (front half removed).
-    casing(mode) { for (const f of front) { f.visible = mode !== 'cut'; f.traverse((x) => { if (!x.isMesh) return; x.userData.front = true; x.userData.own ||= x.material; x.material = mode === 'glass' ? m.glass : x.userData.own; x.castShadow = mode === 'solid'; }); } },
+    casing: (mode) => setCasing(front, m.glass, mode),
     update(deg, sim) {
       const d = ((deg % 720) + 720) % 720, a = d * rad, y = pinHeight(d, params.stroke), tm = params.timing;
       cr.rotation.z = fw.rotation.z = pc.rotation.z = -a; rd.position.set(r * Math.sin(a), r * Math.cos(a), 0); rd.rotation.z = Math.atan2(r * Math.sin(a), y - r * Math.cos(a)); ps.position.set(0, y, 0);
@@ -96,6 +86,6 @@ export function build(params) {
       m.gas.opacity = op; const lit = sim.fires && d > s0 && d < s0 + 24; spark.visible = lit; flash.intensity = sim.fires && d > s0 && d < s0 + 105 ? 900 * (1 - (d - s0) / 105) * Math.min(1, sim.peak / 45) * (e < 0.05 ? 1 : 0.2) : 0;
       m.intake.emissive.set('#3f93cf').multiplyScalar(valveLift(d, VALVE.intake + tm) * 0.7); m.exhaust.emissive.set('#d9622b').multiplyScalar(valveLift(d, VALVE.exhaust + tm) * 0.9);
     },
-    dispose() { const all = new Set(Object.values(m)); root.traverse((o) => { o.geometry?.dispose(); for (const x of [o.material, o.userData.own, o.userData.m0].flat()) if (x) all.add(x); }); for (const x of all) x.dispose(); },
+    dispose: () => freeAll(root, m),
   };
 }

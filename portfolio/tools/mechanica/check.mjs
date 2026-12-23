@@ -1,4 +1,4 @@
-// Mechanica laboratory check: every control, then screenshots at several widths. Usage: OUT=folder node tools/mechanica/check.mjs [fn,lab,exp,eng,mob,tab]
+// Mechanica laboratory check: every control, then screenshots at several widths. Usage: OUT=folder node tools/mechanica/check.mjs [fn,lab,exp,eng,mob,tab,gfn,glab,gmob]
 import { chromium } from 'playwright';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -76,6 +76,43 @@ const jobs = {
   async eng() { const p = await open('/ru/four-stroke-engine/'); await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); }); await shot(p, 'eng', true); const q = await open('/404.html'); await shot(q, '404'); },
   async mob() { const p = await open('/ru/', 390, 844, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await shot(p, 'mob0'); await p.tap('.gate [data-act=three]'); await on(p); await p.tap('[data-act=play]'); await p.tap('.tabs [data-mode-set=list]'); await p.tap('.tree [data-part=valves]'); await shot(p, 'mob1'); await p.tap('.tabs [data-mode-set=exp]'); await shot(p, 'mob2', true); },
   async tab() { const p = await open('/en/', 768, 1024); await p.click('.gate [data-act=three]'); await on(p); await shot(p, 'tab'); },
+  // planetary gear set
+  async gfn() {
+    const p = await open('/en/planetary-gear/'), R = {}, w = (t) => p.waitForTimeout(t); await on(p); const click = (s) => p.click(s, { timeout: 4000 });
+    const ok = async (n, f) => { try { R[n] = !!(await f()); } catch (e) { R[n] = String(e).slice(0, 160); } }; const val = (k) => p.$eval(`.res [data-out=${k}]`, (e) => e.textContent);
+    await ok('play', async () => { const a = (await st(p)).deg; await click('[data-act=play]'); await w(300); const b = (await st(p)).deg; await click('[data-act=play]'); return b > a; });
+    await ok('step', async () => { const a = Math.round((await st(p)).deg); await click('[data-act=step]'); return (await st(p)).deg === a + 1; });
+    await ok('idleStops', async () => { await w(700); const a = (await st(p)).frames; await w(500); return (await st(p)).frames === a; });
+    for (const c of ['solid', 'cut', 'glass']) await ok(`case_${c}`, async () => { await click(`[data-case=${c}]`); return (await st(p)).casing === c; });
+    const ks = await p.$$eval('.tree [data-part]', (e) => e.map((x) => x.dataset.part)); for (const k of ks) await ok(`part_${k}`, async () => { await click(`.tree [data-part=${k}]`); const r = await p.$eval('.card', (e) => { const b = e.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight; }); return (await st(p)).sel === k && await p.isVisible('.card h2') && r; });
+    await ok('nums', async () => { await click('.tree [data-part=planets]'); return (await p.$$eval('.nums:not([hidden]) dd', (e) => e.map((x) => x.textContent))).join() === '30,45.0 mm,933 rpm,1,111 N'; });
+    await ok('only', async () => { await click('[data-act=only]'); const a = (await st(p)).only; await click('[data-act=only]'); return a === 'planets'; });
+    await ok('hide', async () => { await click('.card [data-act=hide]'); const a = (await st(p)).hidden[0]; await click('.card [data-act=hide]'); return a === 'planets'; });
+    await ok('open', async () => { await click('[data-act=open]'); await w(900); const a = (await st(p)).open; await click('[data-act=open]'); return a; });
+    await click('.bar [data-mode-set=exp]');
+    for (const [i, r] of [[1, '-3.50'], [2, '1.29'], [0, '4.50']]) await ok(`hold_${i}`, async () => { await click(`[data-stroke="${i}"]`); return (await st(p)).p.fixed === i && await val('ratio') === r && await p.getAttribute(`[data-stroke="${i}"]`, 'aria-current') === 'step'; });
+    await ok('misfit', async () => { await click('[data-pick=n][data-v="4"]'); await set(p, '[data-k=zs]', 26); const a = await p.isVisible('.warn.bad'), b = await val('out'); await click('[data-act=play]'); await w(200); const d = (await st(p)).deg; await w(200); const e = (await st(p)).deg; await click('[data-act=play]'); return a && b === '–' && d === e; });
+    await ok('touch', async () => { await click('[data-pick=n][data-v="6"]'); await set(p, '[data-k=zs]', 30); return (await p.textContent('.warn')).includes('touch'); });
+    await ok('fits', async () => { await set(p, '[data-k=zs]', 36); return await p.isHidden('.warn') && await val('out') !== '–'; });
+    await ok('overload', async () => { await set(p, '[data-k=torque]', 250); await click('[data-pick=n][data-v="3"]'); await set(p, '[data-k=zs]', 18); return (await p.textContent('.warn')).includes('Overload'); });
+    await ok('rpm', async () => { const a = await val('rpmOut'); await set(p, '[data-k=rpm]', 3000); return a !== await val('rpmOut'); });
+    await ok('curves', async () => { await w(700); return p.$$eval('.cv .c1', (e) => e.length === 2 && e.every((x) => (x.getAttribute('d') || '').length > 60)); });
+    await ok('scrub', async () => { await set(p, '.cyc input', 90); return Math.round((await st(p)).deg) % 2040 === 90; });
+    await ok('save', async () => { await click('[data-act=save]'); return (await p.$$('.runs li')).length === 1; });
+    await ok('csv', async () => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 4000 }), click('[data-act=csv]')]); return d.suggestedFilename() === 'mechanica-planetary-gear.csv'; });
+    await ok('reset', async () => { await click('[data-act=reset]'); await w(60); const a = (await st(p)).p; return a.zs === 24 && a.n === 3 && a.torque === 60; });
+    await ok('loadSaved', async () => { await click('.runs li button'); return (await st(p)).p.zs === 18; });
+    await ok('persist', async () => { await w(350); await p.reload(); const n = (await p.$$('.runs li')).length, z = (await st(p)).p.zs; return (n === 1 && z === 18) || Promise.reject([n, z, p.url()].join()); });
+    await ok('separateStore', async () => { const q = await p.context().newPage(); await q.goto(`${O}/en/`); const n = (await q.$$('.runs li')).length; await q.close(); return !n; });
+    await on(p); await click('[data-act=reset]'); const m0 = (await st(p)).info; for (let i = 0; i < 30; i++) { await set(p, '[data-k=zs]', 18 + 2 * (i % 16)); await w(20); } await set(p, '[data-k=zs]', 24); await w(200); const m1 = (await st(p)).info;
+    console.log('planetary', Object.keys(R).length, 'failed', JSON.stringify(Object.entries(R).filter(([, v]) => v !== true)), 'gpu geometries', m0.geometries, '->', m1.geometries, 'errors', p.er.length ? p.er : 'none');
+  },
+  async glab() {
+    const p = await open('/ru/planetary-gear/'); await on(p); await shot(p, 'g-lab'); await p.click('.tree [data-part=planets]'); await p.click('[data-act=close]'); await p.click('[data-act=open]'); await p.waitForTimeout(1200); await shot(p, 'g-open');
+    const q = await open('/ru/planetary-gear/#zs=26', 1280, 800); await on(q); await shot(q, 'g-misfit'); await q.click('[data-act=reset]'); await q.click('[data-stroke="1"]'); await q.click('[data-case=cut]'); await q.waitForTimeout(900); await shot(q, 'g-reverse');
+    const r = await open('/ru/planetary-gear/'); await r.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((f) => setTimeout(f, 40)); } scrollTo(0, 0); }); await r.waitForLoadState('networkidle'); const no = await r.$$eval('img', (e) => e.filter((x) => !x.naturalWidth).map((x) => x.src)); console.log('pictures not loaded:', no.length); await shot(r, 'g-page', true);
+  },
+  async gmob() { const p = await open('/ru/planetary-gear/', 390, 844, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await p.tap('.gate [data-act=three]'); await on(p); await shot(p, 'g-mob1'); await p.tap('.tabs [data-mode-set=exp]'); await shot(p, 'g-mob2', true); const q = await open('/en/planetary-gear/', 768, 1024); await q.click('.gate [data-act=three]'); await on(q); await shot(q, 'g-tab'); },
 };
 const want = process.argv[2] ? process.argv[2].split(',') : Object.keys(jobs);
 await Promise.all(want.map((k) => jobs[k]().catch((e) => console.log(k, 'FAIL', String(e).slice(0, 300)))));

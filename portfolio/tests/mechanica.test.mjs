@@ -5,6 +5,8 @@ import * as R from '../sites/mechanica/render.mjs';
 import cfg from '../sites/mechanica/site.config.mjs';
 import { solve, pinHeight, valveLift, deckGap, LIMITS, VALVE, ROD } from '../sites/mechanica/sim/engine4.mjs';
 
+import * as G from '../sites/mechanica/sim/planetary.mjs';
+
 const Ls = Object.fromEntries(await Promise.all(cfg.locales.map(async (l) => [l, (await import(`../sites/mechanica/i18n/${l}.mjs`)).default])));
 const shape = (v) => (Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v);
 test('slider-crank and valve timing', () => {
@@ -38,10 +40,29 @@ test('each promise in the texts holds', () => {
 test('sliders move the results without jumps', () => {
   for (const [k, d, lim] of [['cr', 0.1, 0.5], ['stroke', 0.1, 0.8], ['throttle', 0.01, 2.2], ['rpm', 100, 1]]) { let last = null; for (let v = LIMITS[k][0]; v <= LIMITS[k][1]; v += d) { const { torque } = solve({ [k]: v }); if (last !== null) assert.ok(Math.abs(torque - last) < lim, `${k} ${v}: ${last} -> ${torque}`); last = torque; } }
 });
+test('planetary: speeds follow the Willis equation and the power balance closes', () => {
+  for (const zs of [18, 24, 36, 48]) for (const fixed of [0, 1, 2]) for (const torque of G.LIMITS.torque) for (const rpm of G.LIMITS.rpm) {
+    const s = G.solve({ zs, fixed, torque, rpm }), t = G.turns(s.p, 1), out = [t.c, t.r, t.c][fixed]; assert.ok(Math.abs((t.s - t.c) / (t.r - t.c) + G.ZR / zs) < 1e-9, 'Willis'); assert.ok(Math.abs(1 / out - s.ratio) < 1e-9);
+    assert.ok(Math.abs(s.pin * 1000 - s.loss - s.out * Math.abs(s.rpmOut) * Math.PI / 30) < 1e-6 * s.pin * 1000, 'power in = out + heat'); assert.ok(s.eff > 0.95 && s.eff < 1 && s.stress > 0 && Number.isFinite(s.safety)); assert.ok(Math.abs(s.parts.useful + s.parts.sun + s.parts.ring - 1) < 1e-12);
+  }
+});
+test('planetary: the loss factor equals the sliding integrated along the path of contact', () => {
+  const P = Math.PI * G.MOD * Math.cos(G.ALPHA), sweep = (z1, z2, inner) => { // one tooth pair followed through the mesh, pairs share the force equally
+    const rb = (z) => G.MOD * z / 2 * Math.cos(G.ALPHA), e1 = (Math.sqrt(G.tip(z1) ** 2 - rb(z1) ** 2) - rb(z1) * Math.tan(G.ALPHA)) / P, e2 = (inner ? rb(z2) * Math.tan(G.ALPHA) - Math.sqrt(G.RING_TIP ** 2 - rb(z2) ** 2) : Math.sqrt(G.tip(z2) ** 2 - rb(z2) ** 2) - rb(z2) * Math.tan(G.ALPHA)) / P; let sum = 0; const N = 20000;
+    for (let i = 0; i < N; i++) { const x = (i + 0.5) / N, at = []; for (let k = -3; k <= 3; k++) if (x + k <= e1 && x + k >= -e2) at.push(Math.abs(x + k)); sum += at.reduce((a, b) => a + b, 0) / at.length / N; } return sum * P * (1 / rb(z1) + (inner ? -1 : 1) / rb(z2)); };
+  for (const [a, b, inner] of [[24, 30], [18, 33], [18, 48], [30, 84, true], [18, 84, true]]) { const want = sweep(a, b, inner), got = G.lossFactor(a, b, inner).hv; assert.ok(Math.abs(got / want - 1) < 0.12, `${a}/${b} formula ${got} integral ${want}`); }
+});
+test('planetary: assembly rule and the promises in the texts', () => {
+  const tooth = (zs, i, n) => { const f = (zs + G.ZR) * i / n % 1; return Math.min(f, 1 - f); };
+  for (let zs = 18; zs <= 48; zs += 2) for (let n = 3; n <= 6; n++) { const s = G.solve({ zs, n }); assert.equal(s.whole, [...Array(n).keys()].every((i) => tooth(zs, i, n) < 1e-9)); assert.ok(G.planetTeeth(zs) >= 18, 'no undercut teeth'); }
+  assert.ok(!G.solve({ zs: 26 }).ok && !G.solve({ zs: 26 }).whole); assert.ok(G.solve({ zs: 30, n: 6 }).gap < 0); assert.ok(G.solve().ok && G.solve().safety > 1.2); assert.equal(G.solve({ fixed: 1 }).ratio, -3.5);
+  const three = G.solve({ zs: 36 }), six = G.solve({ zs: 36, n: 6 }); assert.ok(six.ok && three.ok && six.top / three.top > 0.6 && six.top / three.top < 0.7); assert.ok(G.solve({ torque: 170 }).safety < 1 && G.solve({ torque: 170, zs: 36 }).safety > 1);
+  assert.ok(G.solve().eff > 0.985 && G.solve().eff < 0.995, 'the text says about 99 %');
+});
 test('locales match and every page renders', async () => {
   for (const l of cfg.locales) assert.deepEqual(shape(Ls[l]), shape(Ls.en), l);
   for (const p of R.staticPaths(null, cfg.locales)) {
-    const loc = p.split('/')[1]; const r = await R.route({ locales: cfg.locales, loc, L: Ls[loc], assets: { 'site.css': '/a.css', 'app.js': '/a.js' }, origin: 'https://x' }, p);
+    const loc = p.split('/')[1]; const r = await R.route({ locales: cfg.locales, loc, L: Ls[loc], assets: { 'site.css': '/a.css', 'app.js': '/a.js', 'planetary.js': '/p.js' }, origin: 'https://x' }, p);
     assert.ok(!r.status, p); assert.equal((r.html.match(/<h1[ >]/g) || []).length, 1, `${p} one h1`);
     assert.doesNotMatch(r.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '), /\{\w+\}|undefined|NaN|\[object/, p);
   }
