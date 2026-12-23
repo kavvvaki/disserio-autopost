@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mycora · направление C · Разрез леса</title>
+<link rel="stylesheet" href="_fonts.css">
+<style>
+.hero{position:relative;height:900px;overflow:hidden}
+.sky{position:absolute;inset:0 0 36% 0}
+.soil{position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(180deg,#d9e2d2,#c9d4c0)}
+.ground{position:absolute;left:0;right:0;bottom:36%;height:3px;background:var(--forest);opacity:.6}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.copy{position:relative;z-index:3;max-width:720px;margin:0 auto;text-align:center;padding:26px 20px 0}
+.copy .lead{margin:14px auto 22px}
+.copy .chips{justify-content:center}
+.node{position:absolute;z-index:2;transform:translate(-50%,-100%);text-align:center;text-decoration:none}
+.node img{width:118px;height:118px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 16px 30px -16px rgba(24,58,50,.7);transition:transform .25s}
+.node:hover img{transform:scale(1.07)}
+.node span{display:block;margin-top:6px;font:600 13px var(--h);background:#fff;border-radius:8px;padding:3px 8px}
+.node em{display:block;font:400 11px var(--m);font-style:normal;opacity:.7}
+.tree{position:absolute;bottom:36%;z-index:1;transform:translateX(-50%)}
+.legend{position:absolute;z-index:3;left:40px;bottom:24px;display:flex;gap:18px;font:400 12px var(--m)}
+.legend i{display:inline-block;width:22px;height:2px;vertical-align:middle;margin-right:6px}
+.note{position:absolute;z-index:3;right:40px;bottom:24px;font:400 12px var(--m);opacity:.7}
+@media (max-width:760px){.hero{height:980px}.node img{width:74px;height:74px}.node span{font-size:11px}.node em{display:none}.legend{left:14px;flex-direction:column;gap:4px;bottom:44px}.note{left:14px;right:auto;bottom:16px}.search .go{display:none}}
+</style></head><body>
+<nav class="nav"><a class="logo" href="#"><svg width="28" height="28" viewBox="0 0 32 32"><path d="M3 16c0-7 6-11 13-11s13 4 13 11H3z" fill="#F17845"/><rect x="12" y="16" width="8" height="11" rx="3" fill="#183A32"/></svg>Mycora</a>
+<div class="links"><a href="#">Виды</a><a href="#">Определитель</a><a href="#">Карта</a><a href="#">Сезоны</a><a href="#">Грибница</a></div><div class="tools"><span class="pill">RU</span></div></nav>
+<section class="hero">
+<div class="sky"></div><div class="soil"></div><div class="ground"></div><canvas id="net"></canvas>
+<div class="copy"><h1>Мир грибов — гораздо больше, чем кажется.</h1>
+<p class="lead">То, что мы видим, — только плодовое тело. Под землёй грибница связывает деревья, перерабатывает листья и кормит лес.</p>
+<form class="search" onsubmit="return false"><span>⌕</span><input placeholder="Найти гриб по названию"><button class="cam" type="button">◎ По фото</button><button class="go">Найти</button></form>
+<div class="chips"><a class="chip" href="#"><i class="dot" style="background:#45B9AC"></i>Микориза</a><a class="chip" href="#"><i class="dot" style="background:#F17845"></i>Разлагают древесину</a><a class="chip" href="#"><i class="dot" style="background:#E74F4F"></i>Паразиты</a><a class="chip" href="#">Лишайники <b>204</b></a></div></div>
+<div id="nodes"></div>
+<div class="legend"><span><i style="background:#45B9AC"></i>микориза с корнями</span><span><i style="background:#F17845"></i>сапротрофы</span><span><i style="background:#E74F4F"></i>паразиты</span></div>
+<div class="note">учебная модель, не карта реальной грибницы · фото iNaturalist, CC</div>
+</section>
+<script>
+const N=[
+ {f:'amanita-muscaria',n:'Мухомор красный',e:'микориза',c:'#45B9AC',x:.14,y:.64},
+ {f:'cantharellus-gills',n:'Лисичка',e:'микориза',c:'#45B9AC',x:.31,y:.64},
+ {f:'lactarius-indigo-gills',n:'Млечник голубой',e:'микориза',c:'#45B9AC',x:.5,y:.64},
+ {f:'clathrus-ruber',n:'Решёточник красный',e:'сапротроф',c:'#F17845',x:.67,y:.64},
+ {f:'hericium-erinaceus',n:'Ежовик гребенчатый',e:'паразит',c:'#E74F4F',x:.84,y:.64}];
+const T=[.22,.58,.92];
+const host=document.getElementById('nodes');const hero=host.parentElement;const mob=innerWidth<760;
+for(const t of T){const d=document.createElement('div');d.className='tree';d.style.left=t*100+'%';d.innerHTML=`<svg width="${mob?60:110}" height="${mob?90:170}" viewBox="0 0 110 170"><rect x="49" y="90" width="12" height="80" fill="#2C5247"/><circle cx="55" cy="60" r="48" fill="#B9E64A" opacity=".85"/><circle cx="30" cy="80" r="26" fill="#9fcf3a" opacity=".85"/><circle cx="80" cy="78" r="28" fill="#a9d842" opacity=".85"/></svg>`;hero.appendChild(d)}
+for(const p of N){const a=document.createElement('a');a.className='node';a.href='#';a.style.left=p.x*100+'%';a.style.top=(mob?p.y+.02:p.y)*100+'%';a.innerHTML=`<img src="img/${p.f}.jpg" alt=""><span>${p.n}</span><em>${p.e}</em>`;host.appendChild(a)}
+(function(){const c=document.getElementById('net'),x=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1);c.width=hero.clientWidth*d;c.height=hero.clientHeight*d;const W=c.width,H=c.height,G=H*.64;x.lineCap='round';
+function hy(x0,y0,x1,y1,col,w){let px=x0,py=y0;const st=140;for(let i=1;i<=st;i++){const t=i/st;const nx=x0+(x1-x0)*t+(Math.random()-.5)*5*d,ny=y0+(y1-y0)*t+Math.sin(t*Math.PI)*H*.08+(Math.random()-.5)*4*d;x.strokeStyle=col;x.globalAlpha=.42;x.lineWidth=w;x.beginPath();x.moveTo(px,py);x.lineTo(nx,ny);x.stroke();px=nx;py=ny}}
+// roots of trees
+for(const t of T){for(let k=0;k<7;k++){hy(t*W,G,t*W+(Math.random()-.5)*W*.16,G+H*(.12+Math.random()*.22),'#2C5247',2*d)}}
+// mycelium from each mushroom to roots and to neighbours
+for(const p of N){const px=p.x*W,py=G+4*d;for(let k=0;k<26;k++){const tx=px+(Math.random()-.5)*W*.3,ty=G+H*(.05+Math.random()*.36);hy(px,py,tx,ty,p.c,.9*d)}
+ if(p.c==='#45B9AC'){const t=T.reduce((a,b)=>Math.abs(b-p.x)<Math.abs(a-p.x)?b:a);for(let k=0;k<5;k++)hy(px,py,t*W+(Math.random()-.5)*40*d,G+H*(.15+Math.random()*.15),'#45B9AC',1.6*d)}}
+for(let i=0;i<70;i++){x.globalAlpha=.9;x.fillStyle=['#B9E64A','#F17845','#45B9AC'][i%3];x.beginPath();x.arc(Math.random()*W,G+Math.random()*H*.42,2*d,0,7);x.fill()}})();
+</script></body></html>

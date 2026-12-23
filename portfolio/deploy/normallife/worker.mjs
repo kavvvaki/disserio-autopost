@@ -61,15 +61,33 @@ async function index(env) {
 const ADMIN_HTML = `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Модерация — Normal Life Office</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:#f3f1ea;color:#1c241f}input,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #9aa}button{cursor:pointer;background:#fff}li{background:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;list-style:none}ul{padding:0}small{color:#667}.ok{background:#cfe9c9}.no{background:#f3d0c9}</style>
 <h1>Книга жалоб: модерация</h1><p>Публикуйте только жалобы на абсурд быта. Не публикуйте имена людей, адреса, обвинения конкретных компаний и чужие данные.</p>
-<form id=f><input id=t type=password placeholder="Токен (GitHub Secret NLO_ADMIN_TOKEN)" size=40 autocomplete=off> <button>Показать</button></form><p id=m></p><ul id=l></ul>
-<script>const $=s=>document.querySelector(s);let T=sessionStorage.getItem('t')||'';const api=(p,o={})=>fetch('/api/admin'+p,{...o,headers:{authorization:'Bearer '+T,'content-type':'application/json'}}).then(r=>r.json());
-async function load(){const r=await api('/pending');if(!r.ok){$('#m').textContent='Нет доступа или токен не задан';return}$('#m').textContent='Ждут проверки: '+r.items.length;$('#l').innerHTML='';for(const c of r.items){const li=document.createElement('li');li.innerHTML='<small>#'+c.id+' · '+c.loc+' · '+(c.dept||'—')+' · '+new Date(c.created).toLocaleString()+(c.status!=='pending'?' · '+c.status:'')+'</small><p></p><button data-a=approve class=ok>Опубликовать</button> <button data-a=reject class=no>Отклонить</button>';li.querySelector('p').textContent=c.body;li.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;await api('/'+c.id,{method:'POST',body:JSON.stringify({action:a})});li.remove();};$('#l').append(li)}}
-$('#f').onsubmit=e=>{e.preventDefault();T=$('#t').value.trim();sessionStorage.setItem('t',T);load()};if(T)load();</script></html>`;
+<p id=m>Загрузка…</p><ul id=l></ul>
+<script>const $=s=>document.querySelector(s);const api=(p,o={})=>fetch('/api/admin'+p,{...o,credentials:'same-origin',headers:{'content-type':'application/json'}}).then(r=>r.json());
+async function load(){const r=await api('/pending');if(!r.ok){$('#m').textContent='Нет доступа. Войдите через код на почту владельца.';return}$('#m').textContent='Ждут проверки: '+r.items.length;$('#l').innerHTML='';for(const c of r.items){const li=document.createElement('li');li.innerHTML='<small>#'+c.id+' · '+c.loc+' · '+(c.dept||'—')+' · '+new Date(c.created).toLocaleString()+(c.status!=='pending'?' · '+c.status:'')+'</small><p></p><button data-a=approve class=ok>Опубликовать</button> <button data-a=reject class=no>Отклонить</button>';li.querySelector('p').textContent=c.body;li.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;await api('/'+c.id,{method:'POST',body:JSON.stringify({action:a})});li.remove();};$('#l').append(li)}}
+load();</script></html>`;
+
+// Owner login: Cloudflare Access (one-time code to the owner's e-mail) protects /api/admin*. Its signed JWT is
+// verified here (RS256, audience, issuer, expiry), so a forged header gets nowhere. ADMIN_TOKEN stays as a fallback.
+let CERTS = null, CERTS_AT = 0;
+const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+async function accessEmail(req, env) {
+  const jwt = req.headers.get('cf-access-jwt-assertion'); if (!jwt || !env.ACCESS_AUD || !env.ACCESS_TEAM) return null;
+  const [h, p, sig] = jwt.split('.'); if (!sig) return null;
+  const head = JSON.parse(new TextDecoder().decode(b64u(h))); const body = JSON.parse(new TextDecoder().decode(b64u(p)));
+  if (!(Array.isArray(body.aud) ? body.aud : [body.aud]).includes(env.ACCESS_AUD)) return null;
+  if (body.iss !== `https://${env.ACCESS_TEAM}` || !(body.exp > Date.now() / 1000)) return null;
+  if (!CERTS || Date.now() - CERTS_AT > 36e5) { CERTS = (await (await fetch(`https://${env.ACCESS_TEAM}/cdn-cgi/access/certs`)).json()).keys; CERTS_AT = Date.now(); }
+  const jwk = CERTS.find((k) => k.kid === head.kid); if (!jwk) return null;
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sig), new TextEncoder().encode(`${h}.${p}`));
+  return ok ? body.email || 'owner' : null;
+}
 
 async function admin(req, env, rest) {
   if (rest === '' && req.method === 'GET') return new Response(ADMIN_HTML, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex', 'cache-control': 'no-store' } });
   const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/, '');
-  if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 16 || tok !== env.ADMIN_TOKEN) return bad('auth', 401);
+  const byToken = env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 16 && tok === env.ADMIN_TOKEN;
+  if (!byToken && !(await accessEmail(req, env).catch(() => null))) return bad('auth', 401);
   if (rest === '/pending') {
     const r = await env.DB.prepare("SELECT id, created, loc, dept, body, status FROM complaints WHERE status IN ('pending','hidden') ORDER BY created LIMIT 100").all();
     return json({ ok: true, items: r.results });
