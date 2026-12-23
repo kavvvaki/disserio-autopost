@@ -2,7 +2,7 @@
 export const SITES = [
   { name: 'Amoria', host: 'amoria.disserio.com', dir: 'amoria', pages: ['/ru/', '/en/', '/ru/pros/divorce/', '/ru/game/', '/ru/zodiac/leo-and-scorpio/', '/ru/love-calculator/'] },
   { name: 'Spend It All', host: 'spenditall.disserio.com', dir: 'spend-it-all', pages: ['/ru/', '/en/', '/ru/item/dog-lifetime/', '/ru/live-on-a-million/', '/ru/60-second-spree/'] },
-  { name: 'Normal Life Office', host: 'normallife.disserio.com', dir: 'normal-office', pages: ['/ru/', '/en/', '/ru/departments/', '/ru/certificates/', '/ru/queue/'] },
+  { name: 'Normal Life Office', host: 'normallife.disserio.com', dir: 'normal-office', pages: ['/ru/', '/en/', '/ru/departments/', '/ru/certificates/', '/ru/queue/', '/ar/', '/bn/', '/sw/test/', '/he/appeal/'] },
   { name: 'Corporate BS', host: 'corporatebs.disserio.com', dir: 'corporate-bs', pages: ['/ru/', '/en/', '/ru/phrases/', '/ru/meeting-bingo/'] },
   { name: 'Stellary', host: 'stellary.disserio.com', dir: 'space-atlas', pages: ['/ru/', '/en/', '/ru/planets/'] },
   { name: 'Tintory', host: 'tintory.disserio.com', dir: 'color-lab', pages: ['/ru/', '/en/'] },
