@@ -4,7 +4,8 @@ import { pickLocale as pickShared } from '../tools/locale.mjs';
 import REG, { BUILT, BUILD_ID } from './registry.gen.mjs';
 
 const VERSION = BUILD_ID;
-const BOTS = /ClaudeBot|anthropic-ai|GPTBot|CCBot|Bytespider|Amazonbot|meta-externalagent|FacebookBot|Diffbot|ImagesiftBot|Omgilibot|Timpibot|PetalBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|l9scan/i;
+// Only mass SEO scrapers are refused; AI assistants (ChatGPT, Claude, Perplexity, Gemini) and search engines are welcome.
+const BOTS = /Bytespider|ImagesiftBot|Omgilibot|Timpibot|PetalBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|l9scan/i;
 const SEC = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',

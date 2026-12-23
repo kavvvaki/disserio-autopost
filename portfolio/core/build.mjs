@@ -35,8 +35,11 @@ async function buildSite(id) {
   }
   for (const f of ['favicon.svg']) await writeFile(join(out, f), await readFile(join(dir, 'brand', f)));
   await writeFile(join(out, 'site.webmanifest'), JSON.stringify({ name: cfg.brand.name, short_name: cfg.brand.name, start_url: '/', display: 'standalone', background_color: '#0a0e13', theme_color: '#0a0e13', icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }));
-  const noAI = ['ClaudeBot', 'anthropic-ai', 'GPTBot', 'CCBot', 'Bytespider', 'Amazonbot', 'meta-externalagent', 'FacebookBot', 'Google-Extended', 'Applebot-Extended', 'cohere-ai', 'Diffbot', 'ImagesiftBot', 'Omgilibot', 'Timpibot', 'PetalBot', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'BLEXBot'].map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n');
+  // AI assistants and search engines are welcome (ChatGPT, Claude, Perplexity, Gemini, Copilot, Yandex, Apple);
+  // only mass SEO scrapers that bring no visitors are turned away.
+  const noAI = ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'BLEXBot', 'Bytespider', 'PetalBot', 'ImagesiftBot', 'Timpibot', 'Omgilibot'].map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n');
   await writeFile(join(out, 'robots.txt'), cfg.indexable ? `${noAI}\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://${cfg.host}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
+  if (cfg.indexable) await writeFile(join(out, 'llms.txt'), `# ${cfg.brand?.name || id}\n\n> ${cfg.brand?.tagline || cfg.brand?.name || id}\n\n## Main pages\n\n${(cfg.locales || ['en']).map((l) => `- [${cfg.brand?.name || id} (${l})](https://${cfg.host}/${l}/)`).join('\n')}\n\n## Full list\n\n- [Sitemap](https://${cfg.host}/sitemap.xml)\n`);
   if (cfg.ads?.adsense) await writeFile(join(out, 'ads.txt'), `google.com, ${cfg.ads.adsense.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
   await mkdir(join(DIST, '_data'), { recursive: true });
   const dataFile = join(DIST, '_data', `${id}.json`);

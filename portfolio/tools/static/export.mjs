@@ -48,7 +48,11 @@ write('404.html', R.notFound(ctxFor(cfg.defaultLocale)));
 const homes = cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpperCase()}</a>`).join(' ');
 write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>${rootScript(cfg.locales, cfg.defaultLocale || 'en')}</script><style>body{background:${cfg.rootBg || '#17181d'};color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
 for (const [rel, body] of Object.entries(R.sitemapFiles(origin, cfg.locales, built))) write(rel, body);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+const scrapers = ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'BLEXBot', 'Bytespider', 'PetalBot'];
+write('robots.txt', `${scrapers.map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\n# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+// llms.txt: a short map of the site for AI assistants (llmstxt.org).
+{ const E = Ls.en || Ls[cfg.defaultLocale]; const S = E.site || {}; const tag = S.tagline || E.home?.description || '';
+  write('llms.txt', `# ${cfg.brand.name}\n\n> ${tag}\n\n${E.home?.description ? `${E.home.description}\n\n` : ''}## Main pages\n\n${cfg.locales.map((l) => `- [${cfg.brand.name} (${l})](${origin}/${l}/)`).join('\n')}\n\n## Full list\n\n- [Sitemap](${origin}/sitemap.xml)\n`); }
 if (cfg.ads?.adsense) write('ads.txt', `google.com, ${cfg.ads.adsense.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 copyFileSync(join(SD, 'brand/favicon.svg'), join(OUT, 'favicon.svg'));
 if (cfg.indexnow) { const k = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8').match(/"INDEXNOW_KEY":\s*"([a-f0-9]+)"/)?.[1]; if (k) write(`${k}.txt`, k); }
