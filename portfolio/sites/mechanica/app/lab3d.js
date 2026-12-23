@@ -13,7 +13,7 @@ const pause = () => new Promise((r) => setTimeout(r));
 const MODELS = { engine, planetary, differential, brake, pump, motor };
 
 export async function mount(view, { id, wake, onPick, onHover, params, casing }) {
-  const { build, PIN, HOME: DIR, frame } = MODELS[id];
+  await pause(); const { build, PIN, HOME: DIR, frame } = MODELS[id];
   const gl = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   gl.setPixelRatio(Math.min(devicePixelRatio, 2)); const el = gl.domElement; el.setAttribute('aria-hidden', 'true'); el.style.touchAction = 'pan-y';
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 1, 600); await pause(); studio(gl, scene); await pause();
@@ -39,7 +39,7 @@ export async function mount(view, { id, wake, onPick, onHover, params, casing })
   view.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom = Math.min(1.7, Math.max(0.4, zoom * (1 + e.deltaY * 0.002))); wake(); }, { passive: false });
   ctl.addEventListener('change', wake); ctl.addEventListener('start', wake);
   const size = () => { const b = view.getBoundingClientRect(); if (!b.width) return; gl.setSize(b.width, b.height, false); cam.aspect = b.width / b.height; cam.updateProjectionMatrix(); wake(); };
-  rebuild(); size(); frameTo(true); ctl.update(); await pause(); await gl.compileAsync(scene, cam); view.append(el); new ResizeObserver(size).observe(view);
+  rebuild(); await pause(); size(); frameTo(true); ctl.update(); await pause(); await gl.compileAsync(scene, cam); view.append(el); new ResizeObserver(size).observe(view);
   return {
     frame(deg, sim, dt) { const mv = Math.abs(exT - ex) > 0.001; ex = mv ? ex + (exT - ex) * Math.min(1, dt * 6) : exT; mdl.explode(ex, wide()); mdl.update(deg, sim); mdl.root.children.forEach((c) => { if (c.userData.veil) c.visible = false; else if (c.isMesh) c.visible = ex < 0.02; }); const f = frameTo(), c = ctl.update(); gl.render(scene, cam); return mv || f || c; },
     pins(ids) { const b = [el.clientWidth, el.clientHeight]; return ids.filter((k) => mdl.parts[k].visible).map((k) => { const v = mdl.parts[k].localToWorld(new T.Vector3(...(mdl.parts[k].userData.pin || PIN[k]))).project(cam); return [k, (v.x + 1) / 2 * b[0], (1 - v.y) / 2 * b[1]]; }); },

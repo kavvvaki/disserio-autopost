@@ -52,7 +52,7 @@ for (const [rel, body] of Object.entries(R.sitemapFiles(origin, cfg.locales, bui
 const scrapers = ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'BLEXBot', 'Bytespider', 'PetalBot'];
 write('robots.txt', `${scrapers.map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\n# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 // llms.txt: a short map of the site for AI assistants (llmstxt.org).
-if (R.llmsTxt) write('llms.txt', R.llmsTxt(origin, cfg.locales)); else { const E = Ls.en || Ls[cfg.defaultLocale]; const S = E.site || {}; const tag = S.tagline || E.home?.description || '';
+if (R.llmsTxt) write('llms.txt', R.llmsTxt(origin, cfg.locales, Ls)); else { const E = Ls.en || Ls[cfg.defaultLocale]; const S = E.site || {}; const tag = S.tagline || E.home?.description || '';
   write('llms.txt', `# ${cfg.brand.name}\n\n> ${tag}\n\n${E.home?.description ? `${E.home.description}\n\n` : ''}## Main pages\n\n${cfg.locales.map((l) => `- [${cfg.brand.name} (${l})](${origin}/${l}/)`).join('\n')}\n\n## Full list\n\n- [Sitemap](${origin}/sitemap.xml)\n`); }
 if (cfg.ads?.adsense) write('ads.txt', `google.com, ${cfg.ads.adsense.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 copyFileSync(join(SD, 'brand/favicon.svg'), join(OUT, 'favicon.svg'));

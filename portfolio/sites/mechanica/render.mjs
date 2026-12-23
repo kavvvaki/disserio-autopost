@@ -8,7 +8,9 @@ import { PAY } from './pay/plans.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
-const NATIVE = { en: 'English', ru: 'Русский' };
+const NATIVE = { en: 'English', ru: 'Русский', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano', pt: 'Português', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', uk: 'Українська', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', kk: 'Қазақша', zh: '简体中文', ja: '日本語', ko: '한국어', ar: 'العربية', hi: 'हिन्दी', th: 'ไทย', cs: 'Čeština', sv: 'Svenska', he: 'עברית', fa: 'فارسی', ro: 'Română', hu: 'Magyar', el: 'Ελληνικά', fi: 'Suomi', da: 'Dansk', nb: 'Norsk bokmål', sk: 'Slovenčina', hr: 'Hrvatski', sr: 'Српски', bg: 'Български', ms: 'Bahasa Melayu', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', bn: 'বাংলা', sw: 'Kiswahili' };
+// The Inter file worth loading first. Scripts that Inter does not cover use the fonts of the visitor's system.
+const SUB = { ru: 'cyrillic', uk: 'cyrillic', bg: 'cyrillic', sr: 'cyrillic', kk: 'cyrillic', el: 'greek', ...Object.fromEntries(['ar', 'he', 'fa', 'hi', 'bn', 'th', 'zh', 'ja', 'ko'].map((l) => [l, null])) };
 const RTL = new Set(['ar', 'he', 'fa']);
 const PAGES = ['about', 'privacy', 'terms', 'contact'];
 // The engine's laboratory is the home page; every other mechanism has the laboratory on its own page.
@@ -25,7 +27,7 @@ export function shell(ctx, { title, description, path, f, body, ld = [], page = 
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
   const keep = ['parts', 'strokes', 'warn', 'u', 'k', 'play', 'pause', 'only', 'all', 'hide', 'show', 'saved', 'noStore', 'copied', 'copy', 'del', 'base', 'was', 'best', 'locked'], E = mech && words(L, mech), cfg = mech && { loc, lab: assets['lab3d.js'], pay: ctx.pay || PAY, M: { ...L.media, need: L.pr.need }, L: Object.fromEntries(keep.filter((k) => E[k]).map((k) => [k, E[k]])) };
   const link2 = (p) => `<a href="${urls.page(loc, p)}"${path === urls.page(loc, p) ? ' aria-current="page"' : ''}>${esc(L.nav[SECTIONS[p][0]])}</a>`;
-  const sub = { ru: 'cyrillic' }[loc] || 'latin';
+  const sub = loc in SUB ? SUB[loc] : 'latin';
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
 <head>
@@ -34,7 +36,7 @@ export function shell(ctx, { title, description, path, f, body, ld = [], page = 
 <link rel="canonical" href="${origin}${path}">${link}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mechanica"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101214"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/inter-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${sub ? `<link rel="preload" href="/assets/fonts/inter-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>` : ''}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense && ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
@@ -114,3 +116,18 @@ export function sitemapFiles(origin, locales) {
   return { 'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows}\n</urlset>\n` };
 }
 export function extraFiles() { const D = new URL('./brand/img/', import.meta.url), o = {}; for (const f of readdirSync(D)) o[f === 'og.png' ? 'og.png' : `img/${f}`] = readFileSync(new URL(f, D)); return o; }
+
+// A plain-text map of the site for AI assistants.
+export const llmsTxt = (origin, _locales, Ls) => { const L = Ls.en, u = (p) => origin + p; return `# Mechanica
+
+> ${L.site.foot} The calculations run in the browser; every number is marked as exact, simplified or illustrative.
+
+## Mechanisms
+${MECHS.map((M) => `- [${L[M.tx].name}](${u(labUrl(M, 'en'))}): ${L[M.tx].description}`).join('\n')}
+
+## Tools and reference
+${Object.entries(SECTIONS).filter(([p]) => p !== 'saved').map(([p, [k]]) => `- [${L.nav[k]}](${u(urls.page('en', p))}): ${(L[{ mechs: 'cat', practice: 'prac', workshop: 'ws', sheets: 'sh', experiments: 'exp', glossary: 'gl', method: 'meth', pricing: 'pr' }[k]]).description}`).join('\n')}
+
+## Glossary
+${L.gl.terms.map(([a, b]) => `- ${a}: ${b}`).join('\n')}
+`; };
