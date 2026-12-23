@@ -1,0 +1,217 @@
+{
+"L": {
+"meta": {
+"og": "en_US"
+},
+"site": {
+"tagline": "A field guide to mushrooms and lichens",
+"nav": {
+"species": "Species",
+"families": "Families",
+"identify": "Identify",
+"edibility": "Edibility",
+"spores": "Spore prints"
+},
+"search": "Search by common or Latin name",
+"skip": "Skip to content",
+"lang": "Language",
+"theme": "Switch between dark and light",
+"none": "Nothing found",
+"footer": "Mycora is a free field guide by Disserio.",
+"credits": "Observations and photos: iNaturalist contributors (CC0, CC BY, CC BY-SA), credited on every photo. Names and morphology: Wikidata (CC0).",
+"pages": {
+"about": "About",
+"privacy": "Privacy",
+"terms": "Terms",
+"contact": "Contact"
+},
+"warn": "Never eat a wild mushroom identified from photos or a website. Deadly species have edible lookalikes; ask an experienced local expert."
+},
+"terms": {
+"edib": {
+"deadly": "deadly poisonous",
+"poisonous": "poisonous",
+"psychoactive": "psychoactive",
+"caution": "eat with caution",
+"inedible": "inedible",
+"cooked": "edible only when cooked",
+"edible": "edible",
+"choice": "choice edible",
+"unknown": "edibility unknown"
+},
+"cap": {
+"convex-mushroom-cap": "convex",
+"flat-mushroom-cap": "flat",
+"depressed-mushroom-cap": "depressed",
+"no-mushroom-cap": "no distinct cap",
+"conical-mushroom-cap": "conical",
+"umbonate-mushroom-cap": "umbonate (with a central bump)",
+"infundibuliform-mushroom-cap": "funnel-shaped",
+"campanulate-mushroom-cap": "bell-shaped",
+"semi-spherical-mushroom-cap": "hemispherical",
+"ovate-mushroom-cap": "egg-shaped",
+"offset-mushroom-cap": "shelf-like, attached at the side"
+},
+"hym": {
+"lamella": "gills",
+"pores": "pores (tubes)",
+"smooth": "smooth surface",
+"gleba": "gleba (spores inside)",
+"teeth": "teeth (spines)",
+"ridges": "ridges (false gills)"
+},
+"stipe": {
+"bare-stipe": "bare stem",
+"ring-stipe": "stem with a ring",
+"volva-stipe": "stem with a volva (cup at the base)",
+"ring-and-volva-stipe": "stem with a ring and a volva",
+"cortina-stipe": "stem with a cortina (cobweb veil)"
+},
+"eco": {
+"saprobiont": "saprotrophic (feeds on dead matter)",
+"mycorrhiza": "mycorrhizal (lives with tree roots)",
+"parasitism": "parasitic",
+"nematophagous-fungus": "traps tiny worms (nematodes)"
+},
+"spore": {
+"white": "white",
+"black": "black",
+"yellow": "yellow",
+"brown": "brown",
+"green": "green",
+"pink": "pink",
+"cream": "cream",
+"purple-black": "purple-black",
+"olive": "olive",
+"olive-brown": "olive-brown",
+"ochre": "ochre",
+"purple-brown": "purple-brown",
+"bordeaux": "burgundy",
+"tan": "tan",
+"blackish-brown": "blackish brown",
+"salmon": "salmon",
+"buff": "buff",
+"purple": "purple"
+}
+},
+"facets": {
+"edib": "Edibility",
+"cap": "Cap shape",
+"hym": "Under the cap",
+"stipe": "Stem",
+"eco": "Way of life",
+"spore": "Spore print"
+},
+"home": {
+"title": "Mycora — mushrooms and lichens: field guide with photos",
+"description": "1,100 mushrooms and lichens with photos, spore prints, edibility, dangerous lookalikes and an identification key by features. Free, in 40 languages.",
+"all": "See all"
+},
+"sp": {
+"title": "{name} ({lat}): photos, spore print, edibility and lookalikes",
+"description": "{name} ({lat}), family {fam}. {edib}. Field marks, spore print colour, where it grows and which species look similar.",
+"lead": "{name} is a fungus of the family {fam}, genus {gen}.",
+"obs": "Naturalists have recorded it {n} times on iNaturalist, which makes it one of the {top} most observed fungi.",
+"marks": "Field marks",
+"capIs": "The cap is {v}.",
+"hymIs": "Under the cap: {v}.",
+"stipeIs": "Stem: {v}.",
+"sporeIs": "The spore print is {v}.",
+"ecoIs": "Way of life: {v}.",
+"noMarks": "Detailed field marks for this species have not been recorded yet. Compare the photos with the species below and with a printed field guide.",
+"edibTitle": "Can you eat it?",
+"edibText": {
+"deadly": "It is deadly poisonous. A single cap can be fatal, and symptoms may appear only after the damage is done.",
+"poisonous": "It is poisonous and can cause serious illness.",
+"psychoactive": "It contains psychoactive compounds and is illegal to possess in many countries. It can also be confused with deadly species.",
+"caution": "Sources disagree: some people eat it, but it can cause poisoning or reactions. Treat it as not edible.",
+"inedible": "It is not edible: too tough, bitter or unpleasant, and some people react badly to it.",
+"cooked": "It is eaten in some regions, but only after thorough cooking; raw it is poisonous.",
+"edible": "It is considered edible.",
+"choice": "It is considered a choice edible, valued by foragers.",
+"unknown": "Its edibility is unknown. Do not eat it."
+},
+"medicinal": "It is also studied or used in traditional medicine.",
+"lookalikes": "Lookalikes in the genus {gen}",
+"danger": "Dangerous double",
+"sameFam": "More from the family {fam}",
+"faq": "Questions",
+"photos": "Photos",
+"photoBy": "Photo: {by}, {lic}",
+"taxonomy": "Classification",
+"more": "Read more on Wikipedia",
+"rows": {
+"lat": "Scientific name",
+"fam": "Family",
+"ord": "Order",
+"cls": "Class",
+"phy": "Phylum",
+"gen": "Genus",
+"obs": "Observations on iNaturalist"
+},
+"q1": "Is {name} edible?",
+"q2": "What colour is the spore print of {name}?",
+"a2": "The spore print of {name} is {v}.",
+"q3": "Which mushrooms look like {name}?",
+"a3": "Similar species in the genus {gen}: {list}."
+},
+"fam": {
+"title": "{fam}: mushrooms of this family with photos",
+"description": "{n} species of the family {fam} in Mycora: photos, spore prints and edibility.",
+"lead": "Species of the family {fam} in Mycora: {n}.",
+"indexTitle": "Fungus families — field guide",
+"indexDesc": "All fungus families in Mycora with the number of species in each.",
+"indexH1": "Families"
+},
+"facet": {
+"title": "{facet}: {value} — mushrooms with photos",
+"description": "Mushrooms whose {facetL} is {value}: {n} species with photos and field marks.",
+"lead": "{n} species in Mycora have this feature.",
+"indexTitle": "{facet} — mushroom identification",
+"indexH1": "{facet}"
+},
+"edib": {
+"indexTitle": "Mushroom edibility: deadly, poisonous and edible species",
+"indexDesc": "Mushrooms grouped by edibility, from deadly to choice edibles, with photos and lookalike warnings.",
+"indexH1": "Edibility",
+"lead": "Each species shows the most cautious rating found in the sources. Edibility alone never tells you a mushroom is safe: the danger is confusing it with a poisonous double."
+},
+"pages": {
+"about": {
+"title": "About Mycora",
+"h1": "About Mycora",
+"description": "What Mycora is and where its data comes from.",
+"body": "<p>Mycora is a free field guide to mushrooms and lichens. It covers the 1,100 species that naturalists observe most often on iNaturalist.</p><p>Photos come from iNaturalist observers under CC0, CC BY or CC BY-SA licences and are credited on every image. Common names come from iNaturalist and Wikidata; field marks and edibility come from Wikidata. Where sources disagree about edibility, Mycora shows the most cautious rating.</p><p>Mycora is built by Disserio and kept free by advertising.</p>"
+},
+"privacy": {
+"title": "Privacy — Mycora",
+"h1": "Privacy",
+"description": "What data Mycora uses.",
+"body": "<p>Mycora needs no account. Your compare list and field journal are stored only in your browser.</p><h2>Advertising</h2><p>Mycora is free thanks to ads from Google AdSense. Google and its partners may use cookies to show and measure ads and, if you allow it, to personalise them. Visitors from the EEA, the UK and Switzerland are asked for consent first. Manage ad personalisation at <a href=\"https://adssettings.google.com\" rel=\"noopener\">adssettings.google.com</a>. How Google uses data: <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">policies.google.com/technologies/partner-sites</a>.</p><h2>Hosting</h2><p>Our host, Cloudflare, processes technical data such as IP addresses to deliver pages and stop abuse.</p>"
+},
+"terms": {
+"title": "Terms — Mycora",
+"h1": "Terms of use",
+"description": "Terms of use for Mycora.",
+"body": "<p>Mycora is provided free and as is, for learning about fungi. It is not a tool for deciding whether a mushroom is safe to eat. Never eat a wild mushroom identified from photos or a website; mistakes can be fatal.</p><p>Photos remain the property of their authors and are used under the licences shown on each image.</p>"
+},
+"contact": {
+"title": "Contact — Mycora",
+"h1": "Contact",
+"description": "How to reach the Mycora team.",
+"body": "<p>Found a mistake or a wrong photo? Write to <a href=\"mailto:info@soavtor.org\">info@soavtor.org</a>.</p>"
+}
+},
+"nf": {
+"title": "Page not found",
+"h1": "Nothing grows here",
+"body": "The page you were looking for does not exist.",
+"home": "Back to Mycora"
+}
+},
+"X": {
+"lichens": "Lichens",
+"lichensLead": "A lichen is not a plant and not a single fungus: it is a fungus living together with algae or cyanobacteria. They grow on bark, stone and soil and are kept here as their own group.",
+"lichensDesc": "Lichens in the Mycora atlas: species growing on bark, rock and soil, with photos, family and observations."
+}
+}

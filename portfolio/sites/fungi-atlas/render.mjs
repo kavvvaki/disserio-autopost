@@ -8,9 +8,12 @@ import XS from './i18n/x.mjs';
 import { ui } from './i18n/ui.mjs';
 import { silhouette, icon } from './shared/sil.mjs';
 import HERO_MANIFEST from './brand/img/hero/manifest.json' with { type: 'json' };
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
-export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
+// The original 14 locales stay on the main Worker; later ones are built once their translation file exists.
+export const BASE_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
+export const MORE_LOCALES = ['zh', 'ja', 'ko', 'ar', 'hi', 'th', 'cs', 'sv', 'he', 'fa', 'ro', 'hu', 'el', 'fi', 'da', 'nb', 'sk', 'hr', 'sr', 'bg', 'ms', 'lt', 'lv', 'et', 'bn', 'sw'];
+export const ALL_LOCALES = [...BASE_LOCALES, ...MORE_LOCALES.filter((l) => existsSync(new URL(`./i18n/${l}.mjs`, import.meta.url)))];
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia', ja: '日本語', zh: '中文', ko: '한국어', ar: 'العربية', hi: 'हिन्दी', he: 'עברית', fa: 'فارسی', th: 'ไทย', bn: 'বাংলা', cs: 'Čeština', sv: 'Svenska', da: 'Dansk', nb: 'Norsk', fi: 'Suomi', hu: 'Magyar', ro: 'Română', el: 'Ελληνικά', bg: 'Български', sk: 'Slovenčina', hr: 'Hrvatski', sr: 'Српски', sl: 'Slovenščina', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', ms: 'Bahasa Melayu', sw: 'Kiswahili' };
 const RTL = new Set(['ar', 'he', 'fa']);
 const PAGE_SLUGS = ['about', 'privacy', 'terms', 'contact'];
@@ -31,7 +34,7 @@ const intl = (loc) => (loc === 'kk' ? 'kk-KZ' : loc === 'nb' ? 'nb-NO' : loc);
 const nf = (loc, v) => new Intl.NumberFormat(intl(loc)).format(v);
 const slugify = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const monthName = (loc, m, style = 'long') => new Intl.DateTimeFormat(intl(loc), { month: style, timeZone: 'UTC' }).format(new Date(Date.UTC(2024, m, 15)));
-const MONTH_STANDALONE = (loc, m) => { const f = new Intl.DateTimeFormat(intl(loc), { month: 'long', timeZone: 'UTC' }).formatToParts(new Date(Date.UTC(2024, m, 15))).find((p) => p.type === 'month')?.value || ''; return f.charAt(0).toUpperCase() + f.slice(1); };
+const MONTH_STANDALONE = (loc, m) => { const fmt = new Intl.DateTimeFormat(intl(loc), { month: 'long', timeZone: 'UTC' }); const d = new Date(Date.UTC(2024, m, 15)); let f = fmt.formatToParts(d).find((p) => p.type === 'month')?.value || ''; if (/^\d+$/.test(f)) f = fmt.format(d); return f.charAt(0).toUpperCase() + f.slice(1); };
 const region = (loc) => { try { return new Intl.DisplayNames([intl(loc)], { type: 'region' }); } catch { return { of: (c) => c }; } };
 
 // ---------- data ----------
@@ -248,7 +251,7 @@ ${HERO.map((h, i) => `<div class="fw-slide${i === 0 ? ' on' : ''}"><img src="/im
 <div class="fw-in">
 <div>
 <h1>${words}</h1>
-<p class="lead">${esc(fill(U.hero.lead, { n: nf(loc, SP.length), gbif: new Intl.NumberFormat(intl(loc), { notation: 'compact', maximumFractionDigits: 1 }).format(GBIF_TOTAL) }))}</p>
+<p class="lead">${esc(fill(U.hero.lead, { n: nf(loc, SP.length), gbif: new Intl.NumberFormat(intl(loc), { notation: 'compact', maximumSignificantDigits: 3 }).format(GBIF_TOTAL) }))}</p>
 <form class="bigfind" role="search" data-find><div class="bar"><label class="sr" for="q2">${esc(L.site.search)}</label>${ICON_SEARCH}<input id="q2" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(U.hero.placeholder)}"><button class="go" type="submit" aria-label="${esc(U.hero.go)}">${ICO.arr}</button></div><ul class="find-res" role="listbox"></ul></form>
 <nav class="pills" aria-label="${esc(U.nav.catalogue)}">${pills.map(([ic, t, h, x]) => `<a class="pill glass" href="${h}"${x}>${ic}<span>${esc(t)}</span></a>`).join('')}</nav>
 <p class="warn">${ICON_WARN}<span>${esc(U.hero.warn)} <a href="${urls.tool(loc, 'safety')}">${esc(U.common.safety)}</a></span></p>

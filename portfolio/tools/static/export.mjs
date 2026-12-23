@@ -58,7 +58,21 @@ if (cfg.ads?.adsense) write('ads.txt', `google.com, ${cfg.ads.adsense.replace('c
 copyFileSync(join(SD, 'brand/favicon.svg'), join(OUT, 'favicon.svg'));
 if (cfg.indexnow) { const k = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8').match(/"INDEXNOW_KEY":\s*"([a-f0-9]+)"/)?.[1]; if (k) write(`${k}.txt`, k); }
 write('_headers', `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+// Shards: locales listed in cfg.shards move to their own assets-only Worker, bound to /<locale>/* routes on the
+// same host. The main Worker keeps the root, shared assets, sitemaps and the base locales. Wrangler configs for the
+// shards are generated next to them (dist-static/_shards/<worker>.jsonc) so the routes always match the build.
+const renameSync = (await import('node:fs')).renameSync;
+rmSync(join(ROOT, 'dist-static', '_shards'), { recursive: true, force: true });
+for (const sh of cfg.shards || []) {
+  if (!sh.locales.length) continue;
+  const dir = join(ROOT, 'dist-static', '_shards', sh.worker); mkdirSync(dir, { recursive: true });
+  for (const l of sh.locales) renameSync(join(OUT, l), join(dir, l));
+  copyFileSync(join(OUT, '404.html'), join(dir, '404.html'));
+  const routes = sh.locales.flatMap((l) => [{ pattern: `${cfg.host}/${l}/*`, zone_name: cfg.host.split('.').slice(-2).join('.') }]);
+  writeFileSync(join(ROOT, 'dist-static', '_shards', `${sh.worker}.jsonc`), JSON.stringify({ name: sh.worker, compatibility_date: '2025-09-01', assets: { directory: `./${sh.worker}`, not_found_handling: '404-page', html_handling: 'auto-trailing-slash' }, routes, workers_dev: false }, null, 1));
+}
 const count = (d) => readdirSync(d, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? count(join(d, e.name)) : 1), 0);
 const files = count(OUT);
-console.log(JSON.stringify({ host: cfg.host, pages: n, files }));
-if (files > 19500) { console.error('too many files for an assets-only Worker (limit 20000)'); process.exit(1); }
+const shards = (cfg.shards || []).filter((sh) => sh.locales.length).map((sh) => ({ worker: sh.worker, locales: sh.locales.length, files: count(join(ROOT, 'dist-static', '_shards', sh.worker)) }));
+console.log(JSON.stringify({ host: cfg.host, pages: n, files, ...(shards.length ? { shards } : {}) }));
+if ([files, ...shards.map((x) => x.files)].some((f) => f > 19500)) { console.error('too many files for an assets-only Worker (limit 20000)'); process.exit(1); }

@@ -1,6 +1,6 @@
 // Mycora v2 strings: lichens as their own category and the new home blocks. One short dictionary per locale.
 const mk = (lichens, lead, desc, spec, print, find, idk) => ({ lichens, lichensLead: lead, lichensDesc: desc, specimen: spec, print, find, idkNote: idk });
-export default {
+const XS = {
   en: mk('Lichens', 'A lichen is not a plant and not a single fungus: it is a fungus living together with algae or cyanobacteria. They grow on bark, stone and soil and are kept here as their own group.', 'Lichens in the Mycora atlas: species growing on bark, rock and soil, with photos, family and observations.', 'Specimen', 'Spore print', 'Find a fungus by name', 'The key narrows down species by what you see. It never says whether a mushroom is safe to eat.'),
   es: mk('Líquenes', 'Un liquen no es una planta ni un solo hongo: es un hongo que vive junto con algas o cianobacterias. Crecen en corteza, piedra y suelo, y aquí forman su propio grupo.', 'Líquenes en el atlas Mycora: especies que crecen en corteza, roca y suelo, con fotos, familia y observaciones.', 'Ejemplar', 'Esporada', 'Busca un hongo por su nombre', 'La clave reduce las especies según lo que ves. Nunca dice si una seta se puede comer.'),
   de: mk('Flechten', 'Eine Flechte ist weder Pflanze noch einzelner Pilz: Sie ist ein Pilz, der mit Algen oder Cyanobakterien zusammenlebt. Sie wachsen auf Rinde, Stein und Boden und bilden hier eine eigene Gruppe.', 'Flechten im Mycora-Atlas: Arten auf Rinde, Fels und Boden, mit Fotos, Familie und Beobachtungen.', 'Exemplar', 'Sporenabdruck', 'Pilz nach Namen suchen', 'Der Schlüssel grenzt Arten nach sichtbaren Merkmalen ein. Er sagt nie, ob ein Pilz essbar ist.'),
@@ -16,3 +16,9 @@ export default {
   vi: mk('Địa y', 'Địa y không phải thực vật, cũng không chỉ là một loài nấm: đó là nấm sống cùng tảo hoặc vi khuẩn lam. Chúng mọc trên vỏ cây, đá và đất, và được xếp thành nhóm riêng ở đây.', 'Địa y trong atlas Mycora: các loài mọc trên vỏ cây, đá và đất, kèm ảnh, họ và số quan sát.', 'Mẫu vật', 'Dấu bào tử', 'Tìm nấm theo tên', 'Khóa định loại thu hẹp loài theo những gì bạn thấy. Nó không bao giờ nói nấm có ăn được hay không.'),
   id: mk('Lumut kerak', 'Lumut kerak bukan tumbuhan dan bukan sekadar jamur: ia adalah jamur yang hidup bersama alga atau sianobakteri. Tumbuh di kulit kayu, batu, dan tanah, dan di sini menjadi kelompok tersendiri.', 'Lumut kerak di atlas Mycora: spesies di kulit kayu, batu, dan tanah, dengan foto, famili, dan pengamatan.', 'Spesimen', 'Cetak spora', 'Cari jamur berdasarkan nama', 'Kunci mempersempit spesies berdasarkan apa yang Anda lihat. Kunci tidak pernah menyatakan apakah jamur aman dimakan.'),
 };
+const XS_EN = XS.en; const XS_EXT = XS;
+export default XS;
+// Locales added later ship their lichen strings in i18n/ext/<loc>.json.
+import { readdirSync as _rd, readFileSync as _rf } from 'node:fs';
+const _dir = new URL('./ext/', import.meta.url);
+for (const f of _rd(_dir)) if (/^[a-z]{2}\.json$/.test(f)) { const d = JSON.parse(_rf(new URL(f, _dir), 'utf8')); XS_EXT[f.slice(0, 2)] = { ...XS_EN, ...d.X }; }

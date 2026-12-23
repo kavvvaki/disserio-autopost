@@ -1,8 +1,18 @@
+import { ALL_LOCALES, BASE_LOCALES, MORE_LOCALES } from './render.mjs';
+// 40 languages do not fit one free assets-only Worker (20,000 files), so later locales live on two more Workers,
+// each bound to its own /<locale>/* routes on the same host (a route beats the custom domain on that path).
+const built = new Set(ALL_LOCALES);
 export default {
   id: 'fungi-atlas',
   host: 'mycora.disserio.com',
   brand: { name: 'Mycora' },
-  locales: ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'],
+  locales: ALL_LOCALES,
+  shards: [
+    { worker: 'site-mycora-s2', locales: MORE_LOCALES.slice(0, 13).filter((l) => built.has(l)) },
+    { worker: 'site-mycora-s3', locales: MORE_LOCALES.slice(13).filter((l) => built.has(l)) },
+  ],
+  shardOf: 'mycora', // deploy/<name> of the main Worker
+  baseLocales: BASE_LOCALES,
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets', // exported by tools/static/export.mjs, served by an assets-only Worker (free, unlimited)

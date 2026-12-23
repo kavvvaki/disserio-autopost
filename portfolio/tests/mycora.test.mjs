@@ -11,7 +11,7 @@ const get = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
 const ph = (s) => new Set(String(s).match(/\{\w+\}/g) || []);
 const Ls = {}; for (const l of R.ALL_LOCALES) Ls[l] = (await import(new URL(`${l}.mjs`, dir))).default;
 
-for (const loc of R.ALL_LOCALES) test(`mycora locale ${loc}`, () => {
+for (const loc of R.BASE_LOCALES) test(`mycora locale ${loc}`, () => {
   const L = Ls[loc];
   assert.deepEqual(paths(Ls.en).filter((p) => get(L, p) == null), []);
   for (const p of paths(Ls.en)) { const a = get(Ls.en, p); if (typeof a === 'string' && !p.startsWith('pages.')) assert.deepEqual([...ph(get(L, p))].sort(), [...ph(a)].sort(), `${loc} ${p}`); }
@@ -28,7 +28,9 @@ test('edibility is one conservative rating per species', () => {
 test('every page renders, under the asset limit', async () => {
   const all = R.staticPaths(null, cfg.locales);
   assert.equal(new Set(all).size, all.length, 'unique');
-  assert.ok(all.length > 15000 && all.length < 19000, `pages ${all.length}`);
+  const base = all.filter((p) => R.BASE_LOCALES.includes(p.split('/')[1]));
+  assert.ok(base.length > 15000 && base.length < 19000, `main Worker pages ${base.length}`);
+  for (const sh of cfg.shards) { const n = all.filter((p) => sh.locales.includes(p.split('/')[1])).length; assert.ok(n < 19000, `${sh.worker} pages ${n}`); }
   const assets = { 'site.css': '/a.css', 'app.js': '/a.js', 'index.json': '/i.json' };
   const sample = all.filter((_, i) => i % 53 === 0).concat(all.filter((p) => !/\/species\/[^/]+\/$/.test(p)).filter((_, i) => i % 3 === 0));
   for (const p of sample) {
@@ -60,4 +62,15 @@ test('mycora v3 tools render and client data is consistent', async () => {
   assert.equal(cat.rows.length, DATA.species.length);
   for (const r of cat.rows) assert.ok(/^\d+\.\w*$/.test(r[2]), `photo id ${r[0]} ${r[2]}`);
   assert.ok(f['data/names-ru.json'].includes('Мухомор'));
+});
+
+// later locales ship only the strings the site shows: every one of them must be present, with the same placeholders
+import { readFileSync as _rf, readdirSync as _rd } from 'node:fs';
+const SRC = JSON.parse(_rf(new URL('../sites/fungi-atlas/i18n/ext/_source.json', import.meta.url)));
+for (const f of _rd(new URL('../sites/fungi-atlas/i18n/ext/', import.meta.url)).filter((x) => /^[a-z]{2}\.json$/.test(x))) test(`mycora ext locale ${f}`, () => {
+  const D = JSON.parse(_rf(new URL(`../sites/fungi-atlas/i18n/ext/${f}`, import.meta.url)));
+  const missing = paths(SRC).filter((p) => get(D, p) == null); assert.deepEqual(missing, [], f);
+  for (const p of paths(SRC)) { const a = get(SRC, p); if (typeof a === 'string' && !p.includes('.pages.')) assert.deepEqual([...ph(get(D, p))].sort(), [...ph(a)].sort(), `${f} ${p}`); }
+  assert.ok(UI_SOURCES[f.slice(0, 2)], `ui/${f} missing`);
+  assert.ok(R.ALL_LOCALES.includes(f.slice(0, 2)), 'run i18n/make-locales.mjs');
 });
