@@ -10,7 +10,7 @@ img,svg{max-width:100%}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .narrow{width:min(760px,100% - 40px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--amber);color:#000;padding:8px 12px}
+.skip{position:absolute;top:-99px;inset-inline-start:12px}.skip:focus{top:12px;top:12px;z-index:99;background:var(--amber);color:#000;padding:8px 12px}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 h1,h2,h3{font-family:var(--sign);font-weight:600;line-height:1.08;letter-spacing:.005em;margin:0 0 .5em}
 h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}

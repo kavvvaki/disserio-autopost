@@ -142,3 +142,7 @@ a{color:var(--lime)}
 :lang(zh) .hall.v2 h1,:lang(ja) .hall.v2 h1{max-width:9.5em;line-height:1.15}
 :lang(ko) .hall.v2 h1{max-width:12em;line-height:1.15;word-break:keep-all}
 :lang(zh) .kicker,:lang(ja) .kicker,:lang(ko) .kicker{letter-spacing:0}
+/* RTL: Arabic, Hebrew, Persian — joined scripts must not be letter-spaced; numbers and codes stay LTR */
+:is(:lang(ar),:lang(fa),:lang(he)) *{letter-spacing:0!important}
+[dir=rtl] :is(.flip,.board-wait,[data-wait],[data-serving],.ref,.qboard-num){direction:ltr;unicode-bidi:isolate}
+:root:is(:lang(ar),:lang(fa),:lang(he)){--mono:'Noto Sans Arabic','Noto Sans Hebrew','Segoe UI',Tahoma,system-ui,sans-serif}
