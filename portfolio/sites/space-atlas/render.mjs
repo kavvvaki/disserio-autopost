@@ -8,8 +8,11 @@ import { project, visibility, midnightDay, tempFromBV, starColor, separation, PL
 import XL from './i18n/x.mjs';
 import OBS, { tname } from './i18n/obs.mjs';
 import { P, ORDER, MOONS, FEATURES } from './facts.mjs';
+import MORE from './i18n/more.mjs';
+import ADTXT from './i18n/ads.mjs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
+export const FULL = new Set(ALL_LOCALES);
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
 const PAGE_SLUGS = ['about', 'privacy', 'terms', 'contact'];
 export const TOOLS = { sky: 'sky-map', moon: 'moon-calendar', planets: 'planets-tonight' };
@@ -33,6 +36,12 @@ const MES = SKY.messier; const MESS = new Map(MES.map((m) => [m.slug, m]));
 const CON_SLUG = new Map(CONS.map((c) => [c.slug, c]));
 const byCon = (ab) => STARS.filter((s) => s.con === ab);
 const mesCon = (ab) => MES.filter((m) => m.con === ab);
+// Core-only languages: observatory, planets, tools and info pages are translated; star, constellation and Messier pages link to English.
+for (const [l, m] of Object.entries(MORE)) {
+  NATIVE[l] = m.native; OBS[l] = { ...OBS.en, ...m.o }; XL[l] = { ...XL.en, ...m.x };
+  for (const o of [...CONS, ...MES, ...SKY.stars]) if (o.n && !o.n[l]) o.n[l] = o.n.en || o.la || o.en || '';
+}
+const ol = (loc) => (FULL.has(loc) ? loc : 'en');
 export const counts = { stars: STARS.length, cons: CONS.length, messier: MES.length };
 
 // Physical facts of solar-system bodies (rounded, stable values)
@@ -76,16 +85,17 @@ const radiusOf = (s) => { const t = tempOf(s); return s.lum && t ? Math.sqrt(s.l
 // ---------- urls ----------
 export const urls = {
   home: (loc) => `/${loc}/`,
-  star: (loc, s) => `/${loc}/star/${s.slug}/`,
-  con: (loc, c) => `/${loc}/constellation/${c.slug}/`,
-  mes: (loc, m) => `/${loc}/messier/${m.slug}/`,
+  star: (loc, s) => `/${ol(loc)}/star/${s.slug}/`,
+  con: (loc, c) => `/${ol(loc)}/constellation/${c.slug}/`,
+  mes: (loc, m) => `/${ol(loc)}/messier/${m.slug}/`,
   body: (loc, b) => `/${loc}/planets/${b}/`,
-  stars: (loc) => `/${loc}/stars/`, cons: (loc) => `/${loc}/constellations/`, messier: (loc) => `/${loc}/messier/`, planets: (loc) => `/${loc}/planets/`,
+  stars: (loc) => `/${ol(loc)}/stars/`, cons: (loc) => `/${ol(loc)}/constellations/`, messier: (loc) => `/${ol(loc)}/messier/`, planets: (loc) => `/${loc}/planets/`,
   tool: (loc, t) => `/${loc}/${TOOLS[t]}/`,
   page: (loc, p) => `/${loc}/${p}/`,
   explore: (loc) => `/${loc}/solar-system-3d/`,
 };
-const alt = (ctx, f) => ctx.locales.map((l) => [l, f(l)]);
+// hreflang alternates only where the page exists in that language
+const alt = (ctx, f) => ctx.locales.map((l) => [l, f(l)]).filter(([l, p]) => p.startsWith(`/${l}/`));
 
 // ---------- charts ----------
 // One stereographic chart per constellation, scaled so its figure fills ~80% of the plate.
@@ -409,7 +419,8 @@ function toolPage(ctx, t) {
 }
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p]; const items = [[P.h1, urls.page(loc, p)]];
-  const body = `<div class="wrap narrow">${crumbs(items)}<h1>${esc(P.h1)}</h1><div class="prose">${P.body}${p === 'contact' ? `<p><a class="btn" href="mailto:${MAIL}">${MAIL}</a></p>` : ''}</div></div>`;
+  const pb = p === 'privacy' && ADTXT[loc] ? P.body.replace(/(<h2>[^<]*<\/h2>)<p>[\s\S]*?<\/p>/, `$1<p>${ADTXT[loc]}</p>`) : P.body;
+  const body = `<div class="wrap narrow">${crumbs(items)}<h1>${esc(P.h1)}</h1><div class="prose">${pb}${p === 'contact' ? `<p><a class="btn" href="mailto:${MAIL}">${MAIL}</a></p>` : ''}</div></div>`;
   return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: alt(ctx, (l) => urls.page(l, p)), body, ld: [crumbLd(ctx, items)] });
 }
 export function notFound(ctx) {
@@ -436,8 +447,8 @@ export async function route(ctx, path) {
   if (PAGE_SLUGS.includes(a)) return out(simplePage(ctx, a));
   return out(null);
 }
-export const coreUrls = (loc) => [urls.home(loc), urls.explore(loc), urls.stars(loc), urls.cons(loc), urls.messier(loc), urls.planets(loc), ...Object.keys(TOOLS).map((t) => urls.tool(loc, t)), ...PAGE_SLUGS.map((p) => urls.page(loc, p))];
-const objectUrls = (loc) => [...STARS.map((s) => urls.star(loc, s)), ...CONS.map((c) => urls.con(loc, c)), ...MES.map((m) => urls.mes(loc, m)), ...BODIES.map((b) => urls.body(loc, b))];
+export const coreUrls = (loc) => [urls.home(loc), urls.explore(loc), ...(FULL.has(loc) ? [urls.stars(loc), urls.cons(loc), urls.messier(loc)] : []), urls.planets(loc), ...Object.keys(TOOLS).map((t) => urls.tool(loc, t)), ...PAGE_SLUGS.map((p) => urls.page(loc, p))];
+const objectUrls = (loc) => (!FULL.has(loc) ? BODIES.map((b) => urls.body(loc, b)) : [...STARS.map((s) => urls.star(loc, s)), ...CONS.map((c) => urls.con(loc, c)), ...MES.map((m) => urls.mes(loc, m)), ...BODIES.map((b) => urls.body(loc, b))]);
 export function staticPaths(_d, locales) { return locales.flatMap((loc) => [...coreUrls(loc), ...objectUrls(loc)]); }
 // Search: [type, slug, names…] — names in every language so a visitor can type in any of them.
 export const searchIndex = () => [
@@ -457,6 +468,11 @@ export function extraFiles() {
     named: STARS.slice(0, 400).map((s) => [s.hr, s.ra, s.dec, s.mag, slugs[s.hr]]),
   });
   return files;
+}
+// llms.txt for AI assistants: what the site is, where the data comes from, key pages in every language.
+export function llmsTxt(origin, locales) {
+  const u = (x) => origin + x; const E = XL.en;
+  return `# Stellary\n\n> Free digital observatory: a 3D solar system with the planets at their real positions for today, a live sky map for any location, and pages for ${STARS.length} bright stars, all 88 constellations and the ${MES.length} Messier objects.\n\nPlanet positions are calculated in the browser from NASA JPL orbital elements (J2000). Physical data: NASA Planetary Fact Sheet. Star data: HYG Database (CC BY-SA 4.0). Constellation figures: d3-celestial. Names: Wikidata. Scenes label sizes and distances as not to scale where they are compressed. No account needed; free, funded by ads.\n\n## Key pages (English)\n\n- [3D solar system, real positions today](${u(urls.explore('en'))}): ${E.exDesc}\n- [Planets tonight](${u(urls.planets('en'))}): rise and set times for any location\n${BODIES.map((b) => `- [${b[0].toUpperCase() + b.slice(1)}](${u(urls.body('en', b))})`).join('\n')}\n- [Live sky map](${u(urls.tool('en', 'sky'))})\n- [Moon phase calendar](${u(urls.tool('en', 'moon'))})\n- [Brightest stars](${u(urls.stars('en'))})\n- [All 88 constellations](${u(urls.cons('en'))})\n- [Messier catalogue](${u(urls.messier('en'))})\n\n## Languages\n\n${locales.map((l) => `- [${NATIVE[l]}](${u(urls.home(l))}) · [3D](${u(urls.explore(l))})${FULL.has(l) ? '' : ' (core pages; star and constellation pages in English)'}`).join('\n')}\n\n## Full list\n\n- [Sitemap](${u('/sitemap.xml')})\n`;
 }
 export function sitemapFiles(origin, locales, built) {
   const files = {}; const list = [];

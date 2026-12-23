@@ -9,9 +9,9 @@ const dir = new URL('../sites/space-atlas/i18n/', import.meta.url);
 const paths = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? paths(v, `${p}${k}.`) : [`${p}${k}`]));
 const get = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
 const ph = (s) => new Set(String(s).match(/\{\w+\}/g) || []);
-const Ls = {}; for (const l of R.ALL_LOCALES) Ls[l] = (await import(new URL(`${l}.mjs`, dir))).default;
+const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(new URL(`${l}.mjs`, dir))).default;
 
-for (const loc of R.ALL_LOCALES) test(`stellary locale ${loc}`, () => {
+for (const loc of cfg.locales) test(`stellary locale ${loc}`, () => {
   const L = Ls[loc];
   assert.deepEqual(paths(Ls.en).filter((p) => get(L, p) == null), []);
   for (const p of paths(Ls.en)) { const a = get(Ls.en, p); if (typeof a === 'string' && !p.startsWith('pages.')) assert.deepEqual([...ph(get(L, p))].sort(), [...ph(a)].sort(), `${loc} ${p}`); }
