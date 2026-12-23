@@ -36,4 +36,4 @@ jobs:
       # Tell Bing, Yandex, Seznam and Naver about the fresh pages (free IndexNow API; key file is in the export).
       - name: IndexNow
         continue-on-error: true
-        run: sleep 30 && node tools/indexnow.mjs $(ls dist-static)
+        run: sleep 30 && mapfile -t hosts < <(ls dist-static) && node tools/indexnow.mjs "${hosts[@]}"
