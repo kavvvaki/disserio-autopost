@@ -49,7 +49,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
 <meta property="og:type" content="website"><meta property="og:site_name" content="Spend It All"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${L.meta.og}"><meta property="og:image" content="${origin}${ogImage}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0a0c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/dela-gothic-one-${sub}-400-normal.woff2" as="font" type="font/woff2" crossorigin>${page === 'store' && path === urls.home(loc) ? '<link rel="preload" href="/img/hero.webp" as="image">' : ''}
+<link rel="preload" href="/assets/fonts/dela-gothic-one-${sub}-400-normal.woff2" as="font" type="font/woff2" crossorigin>${page === 'store' && path === urls.home(loc) ? '<link rel="preload" href="/img/items/dog-lifetime.webp" as="image">' : ''}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
@@ -90,7 +90,7 @@ function home(ctx) {
 <div class="stage-copy"><h1><span>${esc(X.h1a)}</span><span class="h1b">${esc(X.h1b)}</span></h1><p class="lead">${esc(X.lead)}</p>
 <div class="odo" aria-hidden="true" data-odo>${digits(MILLION)}</div>
 <div class="tr-row"><a class="btn hot" href="#store">${esc(X.shopNow)}</a><button class="btn ghost" type="button" data-lucky title="${esc(X.luckyHint)}">${esc(X.lucky)}</button></div></div>
-<figure class="stage-art"><img class="hero-ph" src="/img/hero.webp" alt="" width="1280" height="896" fetchpriority="high" onerror="this.remove()">
+<figure class="stage-art"><div class="vitrine" aria-hidden="true">${['dog-lifetime', 'luxury-watch', 'electric-car', 'designer-handbag', 'surprise-party', 'vintage-wine-case'].map((s, k) => `<span class="v v${k} c-${BY.get(s).cat}">${photo(s, '', k < 2)}</span>`).join('')}</div>
 ${['yacht', 'golden-toilet', 'right-to-sleep'].map((s, k) => `<a class="float-tag f${k}" href="${urls.item(loc, s)}"><b>${esc(BY.get(s)[loc].n)}</b><span>${usd(BY.get(s).price, loc)}</span></a>`).join('')}</figure>
 </div></section>
 <section class="shelf-sec"><div class="wrap shelf-head"><h2>${esc(X.shelf)}</h2><a href="#store">${esc(X.shelfMore)}</a></div>
@@ -99,7 +99,7 @@ ${['yacht', 'golden-toilet', 'right-to-sleep'].map((s, k) => `<a class="float-ta
 <section class="wrap store" id="store"><div class="store-main"><nav class="dept-tabs" aria-label="departments"><button type="button" class="on" data-filter="all">${esc(H.all)}</button>${CATS.map((c) => { const first = ITEMS.find((i) => i.cat === c.slug); return `<button type="button" class="c-${c.slug}" data-filter="${c.slug}"><span class="chip-ph">${photo(first.slug)}</span>${esc(c[loc])}</button>`; }).join('')}</nav>
 <ul class="prods">${ITEMS.map((i) => card(loc, L, i)).join('')}</ul><p class="price-note">${esc(L.site.priceNote)}.</p></div>${basket(L)}</section>
 <section class="wrap games"><a class="game g-live" href="${urls.live(loc)}"><img src="/img/items/world-trip-1y.webp" alt="" loading="lazy" width="768" height="768" onerror="this.remove()"><b>${esc(X.live)}</b><span class="btn ghost">${esc(X.liveBtn)}</span></a><a class="game g-spree" href="${urls.speed(loc)}"><img src="/img/receipt.webp" alt="" loading="lazy" width="1280" height="896" onerror="this.remove()"><b>${esc(X.spree)}</b><span class="btn ghost">${esc(X.spreeBtn)}</span></a></section>`;
-  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'store', ld: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Spend It All', applicationCategory: 'GameApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc, image: `${ctx.origin}/img/hero.webp` }] });
+  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'store', ld: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Spend It All', applicationCategory: 'GameApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc, image: `${ctx.origin}/img/items/dog-lifetime.webp` }] });
 }
 function catPage(ctx, c) {
   const { loc, L } = ctx; const list = ITEMS.filter((i) => i.cat === c.slug); const name = c[loc]; const items = [['Spend It All', urls.home(loc)], [name, urls.cat(loc, c)]];

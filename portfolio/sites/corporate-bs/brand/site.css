@@ -165,3 +165,4 @@ mark{background:rgba(229,72,77,.25);color:#ffd0d0;border-bottom:2px solid var(--
 .culture-grid figcaption{font-size:.92rem;line-height:1.4}
 .culture-grid li:nth-child(odd){transform:rotate(-1deg)}.culture-grid li:nth-child(even){transform:rotate(1.2deg) translateY(10px)}
 @media (max-width:900px){.tool-head,.li-sec{grid-template-columns:1fr}.culture-grid{grid-template-columns:1fr 1fr}}
+.culture-grid img,.tool-ph{height:auto}

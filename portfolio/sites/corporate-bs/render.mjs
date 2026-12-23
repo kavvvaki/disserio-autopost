@@ -92,7 +92,7 @@ function home(ctx) {
   const { loc, L } = ctx; const H = L.home;
   const top = ['we-are-a-family', 'lets-circle-back', 'per-my-last-email', 'exposure', 'quick-sync', 'rockstar', 'synergy', 'pizza-party'].map((s) => phraseRow(loc, BY.get(s))).join('');
   const body = `<section class="deck"><div class="wrap deck-in">
-<div class="slide hero-slide"><p class="slide-bar">${esc(H.slide)}<span>1 / 87</span></p><figure class="stock">${pic('hero', '', 1280, 800, true)}<figcaption>${esc(L.fx.stock)}</figcaption></figure><h1>${esc(H.h1)}</h1><p class="lead">${esc(H.lead)}</p>${upChart()}<span class="note n1" aria-hidden="true">${loc === 'ru' ? 'вовлечённость ↑' : 'engagement ↑'}</span><span class="note n2" aria-hidden="true">${loc === 'ru' ? 'а люди где?' : 'where is the team?'}</span></div>
+<div class="slide hero-slide"><p class="slide-bar">${esc(H.slide)}<span>1 / 87</span></p><figure class="stock">${pic('standup', '', 1280, 800, true)}<figcaption>${esc(L.fx.stock)}</figcaption></figure><h1>${esc(H.h1)}</h1><p class="lead">${esc(H.lead)}</p>${upChart()}<span class="note n1" aria-hidden="true">${loc === 'ru' ? 'вовлечённость ↑' : 'engagement ↑'}</span><span class="note n2" aria-hidden="true">${loc === 'ru' ? 'а люди где?' : 'where is the team?'}</span></div>
 ${translator(L, false)}
 </div></section>
 <section class="wrap band" id="tools"><h2>${esc(H.tools)}</h2><p class="sub">${esc(H.toolsLead)}</p><ul class="tools">${Object.keys(TOOLS).filter((t) => t !== 'translator').map((t, i) => toolCard(loc, L, t, i)).join('')}</ul></section>
