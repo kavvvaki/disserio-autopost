@@ -1,6 +1,8 @@
 // Normal Life Office: a satirical ministry. Static pages; the forms, queue and documents run in app/app.js.
 import { adxBlock } from '../../tools/adx.mjs';
 import { DEPTS, APPS, CERTS } from './data.mjs';
+import { CASES } from './extra.mjs';
+import XS from './i18n/x.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -15,7 +17,7 @@ const tr = (o, loc) => (o && (o[loc] ?? o.en)) || '';
 
 export const urls = {
   home: (l) => `/${l}/`, apply: (l) => `/${l}/apply/`, app: (l, a) => `/${l}/apply/${a.slug || a}/`, depts: (l) => `/${l}/departments/`, dept: (l, d) => `/${l}/department/${d.slug || d}/`,
-  certs: (l) => `/${l}/certificates/`, cert: (l, c) => `/${l}/certificate/${c.slug || c}/`, queue: (l) => `/${l}/queue/`, decision: (l) => `/${l}/decision/`, page: (l, p) => `/${l}/${p}/`,
+  certs: (l) => `/${l}/certificates/`, cert: (l, c) => `/${l}/certificate/${c.slug || c}/`, queue: (l) => `/${l}/queue/`, test: (l) => `/${l}/test/`, appeal: (l) => `/${l}/appeal/`, archive: (l) => `/${l}/archive/`, board: (l) => `/${l}/board/`, decision: (l) => `/${l}/decision/`, page: (l, p) => `/${l}/${p}/`,
 };
 
 // Line icons for the eight departments (24px grid, stroke drawn in currentColor).
@@ -35,7 +37,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
   const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
-  const nav = [['apply', urls.apply(loc)], ['depts', urls.depts(loc)], ['certs', urls.certs(loc)], ['queue', urls.queue(loc)]];
+  const X = XS[loc] || XS.en; const nav = [['apply', urls.apply(loc), S.nav.apply], ['depts', urls.depts(loc), S.nav.depts], ['test', urls.test(loc), X.nav.test], ['appeal', urls.appeal(loc), X.nav.appeal], ['archive', urls.archive(loc), X.nav.archive]];
   const cfg = { loc, page, L: { doc: L.doc, form: { copied: L.form.copied, processing: L.form.processing, needName: L.form.needName, fLeft: L.form.fLeft, download: L.form.download, share: L.form.share, appeal: L.form.appeal, again: L.form.again }, queue: L.queue.events, music: [S.music, S.musicOff], cert: { granted: L.cert.granted, certifies: L.cert.certifies }, fx: L.fx } };
   const sub = loc === 'ru' ? 'cyrillic' : 'latin';
   return `<!doctype html>
@@ -47,9 +49,9 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
 <meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${canon}">${altLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(S.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${L.meta.og}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f1713">
+<meta name="theme-color" content="#0c1f19">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/ruslan-display-${sub}-400-normal.woff2" as="font" type="font/woff2" crossorigin>${page === 'home' ? '<link rel="preload" href="/img/hero.webp" as="image">' : ''}
+<link rel="preload" href="/assets/fonts/${loc === 'ru' ? 'manrope-cyrillic' : 'sora-latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>${page === 'home' ? '<link rel="preload" href="/img/hero.webp" as="image">' : ''}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
@@ -59,7 +61,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <div class="tube" aria-hidden="true"></div>
 <header class="top"><div class="wrap top-in">
 <a class="logo" href="${urls.home(loc)}">${seal('N·L·O', 34, 'logo-seal')}<span><b>${esc(S.name)}</b><small>${esc(S.tagline)}</small></span></a>
-<nav class="nav" aria-label="main">${nav.map(([k, h]) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(S.nav[k])}</a>`).join('')}</nav>
+<nav class="nav" aria-label="main">${nav.map(([k, h, t]) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
 <div class="top-tools"><button class="music" type="button" data-music aria-pressed="false" title="${esc(S.music)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span class="sr">${esc(S.music)}</span></button>
 <details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div class="lang-menu">${langs}</div></details></div>
 </div></header>
@@ -69,7 +71,7 @@ ${body}
 ${adxBlock(ctx.adsterra, loc)}
 <footer class="foot"><div class="wrap foot-in">
 <div class="foot-brand">${seal(L.doc.stampText, 64, 'foot-seal')}<p>${esc(S.footer)}</p><p class="hours" data-hours><b>${esc(S.hours)}:</b> ${esc(S.hoursText)} · <span data-hours-state>${esc(S.closed)}</span></p></div>
-<nav aria-label="footer">${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}<a href="https://disserio.com/">${esc(S.more)}</a></nav>
+<nav aria-label="footer"><a href="${urls.certs(loc)}">${esc(S.nav.certs)}</a><a href="${urls.queue(loc)}">${esc(S.nav.queue)}</a><a href="${urls.board(loc)}">${esc(X.nav.board)}</a>${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}<a href="https://disserio.com/">${esc(S.more)}</a></nav>
 </div></footer>
 <script type="application/json" id="nlo-config">${json(cfg)}</script>
 <script type="module" src="${assets['app.js']}"></script>
@@ -84,29 +86,43 @@ const door = (loc, d, L) => `<li><a class="door d-${d.slug}" href="${urls.dept(l
 const certCard = (loc, c) => `<li><a class="cert-card" href="${urls.cert(loc, c)}"><span class="ribbon" aria-hidden="true"></span><b>${esc(tr(c.t, loc))}</b></a></li>`;
 
 function home(ctx) {
-  const { loc, L } = ctx; const H = L.home;
+  const { loc, L } = ctx; const H = L.home; const X = XS[loc] || XS.en; const XH = X.home; const XC = X.complaint;
   const popular = ['affordable-housing', 'weekend-permit', 'doctor-before-2040', 'monday-cancellation', 'livable-salary', 'stop-subscription', 'stable-internet', 'human-on-support'].map((s) => appCard(loc, APP.get(s))).join('');
-  const X = L.fx;
-  const body = `<section class="hall"><div class="hall-clip">${pic('hero', 'hall-ph', 1280, 896, true)}</div><div class="hall-veil" aria-hidden="true"></div>
+  const F = L.fx; const cases = CASES.map((c) => [c.no, tr(c.t, loc), tr(c.v, loc)]); const c0 = cases[Math.floor(Date.now() / 864e5) % cases.length];
+  const tiles = [['test', urls.test(loc), XH.testT, XH.testL, XH.testGo], ['maze', urls.appeal(loc), XH.mazeT, XH.mazeL, XH.mazeGo], ['arch', urls.archive(loc), XH.archT, XH.archL, XH.archGo], ['board', urls.board(loc), XH.boardT, XH.boardL, XH.boardGo]];
+  const body = `<section class="hall v2"><div class="hall-clip">${pic('hero', 'hall-ph', 1280, 896, true)}</div><div class="hall-veil" aria-hidden="true"></div>
 <div class="wrap hall-in">
-<div class="hall-copy"><p class="kicker">${esc(H.kicker)}</p><h1>${esc(H.h1)}<span>${esc(H.h1b)}</span></h1><p class="lead">${esc(H.lead)}</p>
-<div class="hall-cta"><a class="btn stamp-btn" href="${urls.apply(loc)}">${esc(H.start)}</a><a class="btn ghost" href="${urls.queue(loc)}">${esc(L.site.nav.queue)}</a></div></div>
-<div class="kiosk" data-kiosk>
-<div class="board"><span class="board-label">${esc(H.serving)}</span><span class="flip" data-serving>A-0003</span><span class="board-label">${esc(H.wait)}</span><span class="board-wait" data-wait>14:03:27:51</span></div>
+<div class="hall-copy"><p class="kicker">${esc(H.kicker)}</p><h1>${esc(H.h1)} <span>${esc(H.h1b)}</span></h1><p class="lead">${esc(H.lead)}</p>
+<div class="hall-cta"><a class="btn stamp-btn" href="${urls.apply(loc)}">${esc(H.start)}</a><a class="btn ghost" href="${urls.test(loc)}">${esc(XH.testGo)}</a></div></div>
+<div class="term" data-kiosk aria-label="${esc(XH.terminal)}">
+<div class="term-head"><span>${esc(XH.terminal)}</span><span class="term-led" aria-hidden="true"></span></div>
+<div class="term-screen"><span class="board-label">${esc(H.serving)}</span><span class="flip" data-serving>A-0003</span><span class="board-label">${esc(H.wait)}</span><span class="board-wait" data-wait>14:03:27:51</span></div>
 <button class="ticket-btn" type="button" data-take><span>${esc(H.take)}</span></button>
+<p class="term-note">${esc(XH.terminalNote)}</p>
 <div class="slot"><div class="ticket" data-ticket hidden><small>${esc(H.taken)}</small><b data-ticket-no>B-48291</b><i>${esc(L.site.name)}</i></div></div>
 </div>
 </div></section>
-<section class="wrap band stats" aria-label="stats">${H.stats.map(([n, k]) => `<div><dt>${esc(n)}</dt><dd data-stat="${k}">${k === 'avg' ? esc(H.statAvg) : k === 'approved' ? '0' : '—'}</dd></div>`).join('')}<p class="sim-note">${esc(L.fx.simNote)}</p></section>
+<section class="wrap band dossier">
+<article class="case" data-cases="${esc(JSON.stringify(cases))}"><p class="case-k">${esc(XH.caseK)} · <span data-case-no>№ ${c0[0]}</span></p><h2 data-case-t>${esc(c0[1])}</h2><p class="case-v"><b>${esc(XH.caseV)}:</b> <span data-case-v>${esc(c0[2])}</span></p><a class="btn stamp-btn" href="${urls.apply(loc)}">${esc(XH.caseMore)}</a><span class="case-stamp" aria-hidden="true">${esc(L.doc.stampText.split(' ')[0])}</span></article>
+<aside class="mine"><p class="mine-k">${esc(XH.mine)}</p><dl><div><dt>${esc(XH.mineFiled)}</dt><dd data-mine="filed">0</dd></div><div><dt>${esc(XH.mineDocs)}</dt><dd data-mine="docs">0</dd></div><div><dt>${esc(XH.mineTicket)}</dt><dd data-mine="ticket">${esc(XH.none)}</dd></div></dl><a href="${urls.archive(loc)}">${esc(XH.archGo)}</a></aside>
+</section>
+<section class="wrap band"><ul class="tiles">${tiles.map(([k, h, t, d, go]) => `<li class="tile t-${k}"><a href="${h}"><span class="tile-ico" aria-hidden="true">${TILE_ICON[k]}</span><b>${esc(t)}</b><span>${esc(d)}</span><em>${esc(go)}</em></a></li>`).join('')}</ul></section>
 <section class="wrap band"><h2>${esc(H.popular)}</h2><ul class="slips">${popular}</ul></section>
-<section class="wrap band"><h2>${esc(H.how)}</h2><ol class="steps">${H.steps.map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('')}</ol></section>
-<section class="wrap band hall2"><figure class="window-pic">${pic('window', '', 896, 896)}<figcaption><b>${esc(X.window)}</b><span>${esc(X.windowLead)}</span></figcaption></figure>
-<div class="notices"><h2>${esc(X.notices)}</h2><p class="sub">${esc(X.noticesLead)}</p><ul class="board-pins" data-notes>${X.notes.map((n, i) => `<li style="--r:${[-3, 2, -1.5, 3.5, -2.5, 1, -4, 2.5][i]}deg">${esc(n)}</li>`).join('')}</ul></div></section>
-<section class="archive-sec">${pic('archive', 'archive-ph', 1280, 896)}<div class="wrap band complaint"><div class="complaint-in"><h2>${esc(X.complaint)}</h2><p>${esc(X.complaintLead)}</p><form data-complaint><textarea name="c" rows="3" maxlength="400" placeholder="${esc(X.complaintPh)}" required></textarea><button class="btn stamp-btn" type="submit">${esc(X.complaintBtn)}</button></form><p class="filed" data-filed aria-live="polite"></p><p class="archive-count" data-archive></p></div></div></section>
 <section class="corridor"><div class="wrap band"><h2>${esc(H.depts)}</h2><p class="sub">${esc(H.deptsLead)}</p><ul class="doors">${DEPTS.map((d) => door(loc, d, L)).join('')}</ul></div></section>
+<section class="wrap band hall2"><figure class="window-pic">${pic('window', '', 896, 896)}<figcaption><b>${esc(F.window)}</b><span>${esc(F.windowLead)}</span></figcaption></figure>
+<div class="notices"><h2>${esc(F.notices)}</h2><p class="sub">${esc(F.noticesLead)}</p><ul class="board-pins" data-notes>${F.notes.map((n, i) => `<li style="--r:${[-3, 2, -1.5, 3.5, -2.5, 1, -4, 2.5][i]}deg">${esc(n)}</li>`).join('')}</ul></div></section>
+<section class="wrap band complaint v2"><div class="complaint-in"><h2>${esc(F.complaint)}</h2><p>${esc(F.complaintLead)}</p><form data-complaint><textarea name="c" rows="3" maxlength="400" placeholder="${esc(F.complaintPh)}" required></textarea><button class="btn stamp-btn" type="submit">${esc(F.complaintBtn)}</button></form><p class="filed" data-filed aria-live="polite"></p><p class="archive-n" data-archive>${esc(XC.mine0)}</p></div>
+<div class="c-wall"><h3>${esc(XC.ed)}</h3><ul>${XC.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="c-note">${esc(XC.edNote)}</p></div></section>
+<section class="wrap band"><h2>${esc(H.how)}</h2><ol class="steps">${H.steps.map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('')}</ol></section>
 <section class="wrap band"><h2>${esc(H.certs)}</h2><p class="sub">${esc(H.certsLead)}</p><ul class="certs">${CERTS.slice(0, 8).map((c) => certCard(loc, c)).join('')}</ul></section>`;
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: L.site.name, url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
 }
+const TILE_ICON = {
+  test: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>',
+  maze: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3h18v18H3zM7 3v10h4M11 7h6v4M15 11v6H7M17 17h4"/></svg>',
+  arch: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg>',
+  board: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M8 21h8M12 17v4M6 9h4M6 12h7M15 9h3"/></svg>',
+};
 
 function applyIndex(ctx) {
   const { loc, L } = ctx; const A = L.apply;
@@ -185,6 +201,36 @@ function decisionPage(ctx) {
   const body = `<div class="wrap page-head"><h1>${esc(D.h1)}</h1></div><section class="wrap desk" data-shared><div class="result" data-result><p class="lead">${esc(D.none)}</p></div><p><a class="btn stamp-btn" href="${urls.apply(loc)}">${esc(D.yours)}</a></p></section>`;
   return shell(ctx, { title: D.title, description: D.description, path: urls.decision(loc), body, page: 'decision', robots: 'noindex,follow' });
 }
+function testPage(ctx) {
+  const { loc, L } = ctx; const T = (XS[loc] || XS.en).test;
+  const body = `<div class="wrap narrow page-head">${crumbs([[L.site.name, urls.home(loc)], [T.h1, urls.test(loc)]])}<h1>${esc(T.h1)}</h1><p class="lead">${esc(T.lead)}</p></div>
+<section class="wrap narrow quiz" data-test><noscript><p>JavaScript is required for the test.</p></noscript></section>`;
+  return shell(ctx, { title: T.title, description: T.description, path: urls.test(loc), alts: alt(ctx, urls.test), body, page: 'test' });
+}
+function appealPage(ctx) {
+  const { loc, L } = ctx; const M = (XS[loc] || XS.en).maze;
+  const body = `<div class="wrap narrow page-head">${crumbs([[L.site.name, urls.home(loc)], [M.h1, urls.appeal(loc)]])}<h1>${esc(M.h1)}</h1><p class="lead">${esc(M.lead)}</p></div>
+<section class="wrap narrow maze" data-maze><div class="maze-map" data-maze-map aria-hidden="true"></div><div class="maze-card" data-maze-card aria-live="polite"></div><p class="maze-meta" data-maze-meta></p></section>`;
+  return shell(ctx, { title: M.title, description: M.description, path: urls.appeal(loc), alts: alt(ctx, urls.appeal), body, page: 'appeal' });
+}
+function archivePage(ctx) {
+  const { loc, L } = ctx; const A = (XS[loc] || XS.en).archive;
+  const body = `<div class="wrap page-head">${crumbs([[L.site.name, urls.home(loc)], [A.h1, urls.archive(loc)]])}<h1>${esc(A.h1)}</h1><p class="lead">${esc(A.lead)}</p></div>
+<section class="wrap band archive" data-archive-list><p class="empty">${esc(A.empty)}</p></section>`;
+  return shell(ctx, { title: A.title, description: A.description, path: urls.archive(loc), alts: alt(ctx, urls.archive), body, page: 'archive', robots: 'noindex,follow' });
+}
+function boardPage(ctx) {
+  const { loc, L } = ctx; const B = (XS[loc] || XS.en).board;
+  const body = `<div class="wrap page-head">${crumbs([[L.site.name, urls.home(loc)], [B.h1, urls.board(loc)]])}<h1>${esc(B.h1)}</h1><p class="lead">${esc(B.lead)}</p></div>
+<section class="wrap band"><div class="qboard" data-board>
+<div class="qb-top"><span class="qb-name">${esc(L.site.name)}</span><span class="qb-clock" data-board-clock>--:--</span></div>
+<div class="qb-main"><div class="qb-now"><span class="board-label">${esc(B.now)}</span><b data-board-now>A-0003</b><span class="qb-win">${esc(B.window)} <i data-board-win>4</i></span></div>
+<div class="qb-list"><span class="board-label">${esc(B.called)}</span><ol data-board-list></ol></div></div>
+<div class="qb-ticker"><p data-board-ticker>${esc(B.ticker[0])}</p></div>
+<div class="qb-tools"><button class="btn ghost" type="button" data-board-sound aria-pressed="false">${esc(B.soundOff)}</button><button class="btn" type="button" data-board-full>${esc(B.full)}</button></div>
+</div></section>`;
+  return shell(ctx, { title: B.title, description: B.description, path: urls.board(loc), alts: alt(ctx, urls.board), body, page: 'board' });
+}
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const [h, t] = L.pagesText[p];
   const body = `<div class="wrap narrow page-head">${crumbs([[L.site.name, urls.home(loc)], [h, urls.page(loc, p)]])}<h1>${esc(h)}</h1><p class="prose">${esc(t)}</p></div>`;
@@ -206,13 +252,13 @@ export async function route(ctx, path) {
     return out(null);
   }
   if (parts.length !== 1) return out(null);
-  const one = { apply: applyIndex, departments: deptsIndex, certificates: certsIndex, queue: queuePage, decision: decisionPage }[a];
+  const one = { apply: applyIndex, departments: deptsIndex, certificates: certsIndex, queue: queuePage, decision: decisionPage, test: testPage, appeal: appealPage, archive: archivePage, board: boardPage }[a];
   if (one) return out(one(ctx));
   if (PAGES.includes(a)) return out(simplePage(ctx, a));
   return out(null);
 }
-const pageUrls = (loc) => [urls.home(loc), urls.apply(loc), urls.depts(loc), urls.certs(loc), urls.queue(loc), ...PAGES.map((p) => urls.page(loc, p)), ...APPS.map((x) => urls.app(loc, x)), ...DEPTS.map((x) => urls.dept(loc, x)), ...CERTS.map((x) => urls.cert(loc, x))];
-export function staticPaths(_d, locales) { return locales.flatMap((loc) => [...pageUrls(loc), urls.decision(loc)]); }
+const pageUrls = (loc) => [urls.home(loc), urls.apply(loc), urls.depts(loc), urls.certs(loc), urls.queue(loc), urls.test(loc), urls.appeal(loc), urls.board(loc), ...PAGES.map((p) => urls.page(loc, p)), ...APPS.map((x) => urls.app(loc, x)), ...DEPTS.map((x) => urls.dept(loc, x)), ...CERTS.map((x) => urls.cert(loc, x))];
+export function staticPaths(_d, locales) { return locales.flatMap((loc) => [...pageUrls(loc), urls.decision(loc), urls.archive(loc)]); }
 export const searchIndex = () => APPS.map((x) => [x.slug, x.form, x.t.en, x.t.ru]);
 export function sitemapFiles(origin, locales, built) {
   const files = {}; const list = [];

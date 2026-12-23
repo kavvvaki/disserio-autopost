@@ -1,6 +1,8 @@
 // Normal Life Office in the browser: the ticket kiosk, forms, stamped decisions, appeals, certificates, the queue
 // and hold music. Nothing typed here leaves the browser except through a link the visitor chooses to share.
 import { APPS, DEPTS, CERTS, REASONS, CLAUSES, NEXT, APPEAL_LEVELS, STEPS } from '../data.mjs';
+import { TEST, LEVELS, MAZE } from '../extra.mjs';
+import XS from '../i18n/x.mjs';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -46,8 +48,6 @@ $('[data-take]')?.addEventListener('click', () => {
   const t = $('[data-ticket]'); const no = `B-${pad(40000 + Math.floor(Math.random() * 59999), 5)}`; store.set('ticket', no);
   $('[data-ticket-no]').textContent = no; t.hidden = false; t.classList.remove('printing'); void t.offsetWidth; t.classList.add('printing'); printer();
 });
-const todayEl = $('[data-stat="today"]');
-if (todayEl) { const base = () => { const n = new Date(); return 1200000 + Math.floor((n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds()) * 17.3); }; const draw = () => { todayEl.textContent = base().toLocaleString(loc); }; draw(); setInterval(draw, 1000); }
 
 // ---------- forms → decision ----------
 function decide(app, ref) {
@@ -130,6 +130,7 @@ if (deskEl) {
     ov.remove(); form.hidden = true; showDecision(result, s, true); result.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
     const again = document.createElement('button'); again.className = 'btn ghost'; again.type = 'button'; again.textContent = L.form.again; again.onclick = () => { result.hidden = true; form.hidden = false; form.scrollIntoView({ block: 'start' }); }; $('.doc-actions', result).append(again);
     const n = store.get('filed', 0) + 1; store.set('filed', n);
+    try { const v = decide(app, s.r); keep({ k: 'decision', id: s.r, t: tr(app.t), v: verdictText(v), d: s.d, u: shareUrl(s) }); } catch {}
   });
 }
 const shared = $('[data-shared]');
@@ -179,17 +180,98 @@ const cf = document.querySelector('[data-complaint]');
 if (cf) {
   const X = L.fx; const box = document.querySelector('[data-filed]'); const cnt = document.querySelector('[data-archive]');
   let n = 0; try { n = +localStorage.getItem('nlo.complaints') || 0; } catch {}
-  const base = 48213 + Math.floor((Date.now() / 864e5) % 1000) * 17;
-  const show = () => { cnt.textContent = fill(X.archive, { n: (base + n).toLocaleString(loc) }); }; show();
+  const XC = XS[loc]?.complaint || XS.en.complaint; const show = () => { cnt.textContent = n ? fill(XC.mine, { n: n.toLocaleString(loc) }) : XC.mine0; }; show();
   cf.addEventListener('submit', (e) => {
     e.preventDefault(); const ta = cf.querySelector('textarea'); if (!ta.value.trim()) { ta.focus(); return; }
     const sheet = document.createElement('div'); sheet.className = 'c-sheet'; sheet.innerHTML = `<p>${esc(ta.value.trim().slice(0, 200))}</p><span class="c-stamp">${esc(X.filedStamp)}</span>`; cf.after(sheet);
     try { thud(); } catch {}
     setTimeout(() => sheet.classList.add('stamped'), 350); setTimeout(() => sheet.classList.add('gone'), 1500); setTimeout(() => sheet.remove(), 2400);
     n++; try { localStorage.setItem('nlo.complaints', n); } catch {}
-    box.textContent = fill(X.filed, { n: (base + n).toLocaleString(loc) }); show(); ta.value = '';
+    box.textContent = X.filedStamp; show(); ta.value = '';
   });
 }
 // notices: one paper flutters now and then, as if someone opened the door
 const notes = [...document.querySelectorAll('[data-notes] li')];
 if (notes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (document.hidden) return; const el = notes[Math.floor(Math.random() * notes.length)]; el.classList.remove('flutter'); void el.offsetWidth; el.classList.add('flutter'); }, 3200);
+
+// ================= second wave: archive, case of the day, test, labyrinth, board =================
+const XL = XS[loc] || XS.en;
+function keep(item) { const list = store.get('archive', []); if (list.some((x) => x.id === item.id)) return; list.unshift(item); store.set('archive', list.slice(0, 200)); }
+
+// certificates go to the archive too
+$('[data-cert-form]')?.addEventListener('submit', () => { setTimeout(() => { const ref = $('[data-cert-ref]')?.textContent || `C-${Date.now()}`; const name = $('[data-cert-name]')?.textContent || ''; keep({ k: 'cert', id: ref, t: $('h1')?.textContent || '', v: name, d: Date.now(), u: location.pathname }); }, 50); });
+
+// home: case of the day by local date, and the visitor's own numbers
+const caseEl = $('[data-cases]');
+if (caseEl) { try { const list = JSON.parse(caseEl.dataset.cases); const now = new Date(); const day = Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5); const [no, t, v] = list[day % list.length]; $('[data-case-no]').textContent = `№ ${no}`; $('[data-case-t]').textContent = t; $('[data-case-v]').textContent = v; } catch {} }
+const mineEl = $('[data-mine="filed"]');
+if (mineEl) { mineEl.textContent = store.get('filed', 0).toLocaleString(loc); $('[data-mine="docs"]').textContent = store.get('archive', []).length.toLocaleString(loc); const tk = store.get('ticket', null); if (tk) $('[data-mine="ticket"]').textContent = tk; $('[data-take]')?.addEventListener('click', () => setTimeout(() => { $('[data-mine="ticket"]').textContent = store.get('ticket', ''); }, 30)); }
+
+// the normality test
+const testEl = $('[data-test]');
+if (testEl) {
+  const T = XL.test; let i = 0, score = 0;
+  const step = () => {
+    if (i >= TEST.length) return result();
+    const q = TEST[i];
+    testEl.innerHTML = `<div class="q-card"><p class="q-n">${esc(fill(T.q, { n: i + 1, t: TEST.length }))}</p><div class="q-bar"><i style="width:${(i / TEST.length) * 100}%"></i></div><h2>${esc(tr(q.q))}</h2><div class="q-opts">${q.a.map(([t, v], k) => `<button type="button" class="q-opt" data-v="${v}"><span>${'ABCD'[k]}</span>${esc(tr(t))}</button>`).join('')}</div></div>`;
+    $$('.q-opt', testEl).forEach((b) => b.addEventListener('click', () => { score += +b.dataset.v; i++; b.classList.add('picked'); setTimeout(step, still ? 0 : 220); }));
+    $('.q-opt', testEl)?.focus({ preventScroll: true });
+  };
+  const result = () => {
+    const lv = LEVELS.find((l) => score <= l.max); const ref = `NLO-T-${pad(hash(`${score}-${Date.now()}`) % 1e6, 6)}`;
+    testEl.innerHTML = `<article class="paper q-result"><p class="paper-kicker">${esc(L.doc.heading)} · ${esc(ref)}</p><h2>${esc(T.cert)}</h2><p class="q-verdict">${esc(tr(lv.t))}</p><p>${esc(tr(lv.d))}</p><p class="q-score">${esc(fill(T.score, { n: score }))}</p>${sealSvg(110)}</article>
+<div class="doc-actions"><button class="btn stamp-btn" type="button" data-t-save>${esc(T.save)}</button><button class="btn ghost" type="button" data-t-share>${esc(T.share)}</button><button class="btn ghost" type="button" data-t-again>${esc(T.again)}</button></div>`;
+    if (!still) thud();
+    $('[data-t-save]', testEl).onclick = (e) => { keep({ k: 'test', id: ref, t: T.cert, v: tr(lv.t), d: Date.now(), u: location.pathname }); e.target.disabled = true; toast(T.saved); };
+    $('[data-t-share]', testEl).onclick = () => shareLink(location.href, `${T.cert}: ${tr(lv.t)}`);
+    $('[data-t-again]', testEl).onclick = () => { i = 0; score = 0; step(); };
+  };
+  step();
+}
+
+// the appeals labyrinth
+const mazeEl = $('[data-maze]');
+if (mazeEl) {
+  const M = XL.maze; let at = 'start', steps = 0, loops = 0; const seen = new Set(['start']);
+  const card = $('[data-maze-card]', mazeEl), meta = $('[data-maze-meta]', mazeEl), map = $('[data-maze-map]', mazeEl);
+  const ids = Object.keys(MAZE);
+  const draw = () => {
+    const n = MAZE[at];
+    card.innerHTML = `<p class="maze-room">${esc(at === 'start' ? '0' : String(ids.indexOf(at)).padStart(2, '0'))}</p><p class="maze-t">${esc(tr(n.t))}</p><div class="maze-opts">${n.o.map(([t, to]) => `<button type="button" class="btn${n.end ? ' stamp-btn' : ' ghost'}" data-to="${to}">${esc(tr(t))}</button>`).join('')}</div>`;
+    map.innerHTML = ids.map((id) => `<i class="${id === at ? 'here' : seen.has(id) ? 'seen' : ''}"></i>`).join('');
+    meta.textContent = `${fill(M.steps, { n: steps })} · ${fill(M.loops, { n: loops })}`;
+    if (n.end) { keep({ k: 'maze', id: `NLO-A-${Date.now()}`, t: XL.nav.appeal, v: tr(n.t), d: Date.now(), u: location.pathname }); toast(M.win); if (!still) thud(); }
+    $$('[data-to]', card).forEach((b) => b.addEventListener('click', () => { const to = b.dataset.to; if (to === 'start' && at !== 'exit') loops++; if (at === 'exit') { steps = 0; loops = 0; seen.clear(); } at = to; steps++; seen.add(to); draw(); card.classList.remove('turn'); void card.offsetWidth; card.classList.add('turn'); }));
+  };
+  draw();
+}
+
+// the citizen archive
+const archEl = $('[data-archive-list]');
+if (archEl) {
+  const A = XL.archive;
+  const draw = () => {
+    const list = store.get('archive', []);
+    if (!list.length) { archEl.innerHTML = `<p class="empty">${esc(A.empty)}</p><p><a class="btn stamp-btn" href="/${loc}/apply/">${esc(A.go)}</a></p>`; return; }
+    archEl.innerHTML = `<ul class="arch-list">${list.map((x) => `<li class="arch-item k-${esc(x.k)}"><span class="arch-kind">${esc(A.kinds[x.k] || x.k)}</span><b>${esc(x.t)}</b><span class="arch-v">${esc(x.v || '')}</span><span class="arch-meta">${esc(x.id)} · ${esc(fmtDate(new Date(x.d)))}</span>${x.u ? `<a href="${esc(x.u)}">${esc(A.open)}</a>` : ''}</li>`).join('')}</ul><p><button class="btn ghost" type="button" data-arch-clear>${esc(A.clear)}</button></p>`;
+    $('[data-arch-clear]', archEl).onclick = () => { if (confirm(A.confirm)) { store.set('archive', []); toast(A.cleared); draw(); } };
+  };
+  draw();
+}
+
+// the full-screen queue board
+const qb = $('[data-board]');
+if (qb) {
+  const B = XL.board; let sound = false; let n = store.get('serving', 3); const called = [];
+  const nowEl = $('[data-board-now]'), winEl = $('[data-board-win]'), listEl = $('[data-board-list]'), clock = $('[data-board-clock]'), tick = $('[data-board-ticker]');
+  const ding = () => { if (!sound) return; try { const a = audio(), t = a.currentTime; [[659.3, 0], [523.3, 0.42]].forEach(([f, d]) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(0.22, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + d + 1.1); o.connect(g).connect(a.destination); o.start(t + d); o.stop(t + d + 1.2); }); } catch {} };
+  const call = () => { called.unshift(`A-${pad(n, 4)} → ${B.window} ${winEl.textContent}`); called.length = Math.min(called.length, 6); n += 1; store.set('serving', n); nowEl.textContent = `A-${pad(n, 4)}`; winEl.textContent = String([1, 2, 3, 5, 6][n % 5]); listEl.innerHTML = called.map((c) => `<li>${esc(c)}</li>`).join(''); nowEl.classList.remove('flipping'); void nowEl.offsetWidth; nowEl.classList.add('flipping'); ding(); };
+  nowEl.textContent = `A-${pad(n, 4)}`; for (let k = 1; k <= 4; k++) called.push(`A-${pad(Math.max(1, n - k), 4)} → ${B.window} ${[1, 2, 3, 5, 6][(n - k + 5) % 5]}`); listEl.innerHTML = called.map((c) => `<li>${esc(c)}</li>`).join('');
+  const clk = () => { clock.textContent = new Date().toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }); }; clk(); setInterval(clk, 10000);
+  let ti = 0; setInterval(() => { if (document.hidden) return; ti = (ti + 1) % B.ticker.length; tick.textContent = B.ticker[ti]; }, 9000);
+  setInterval(() => { if (!document.hidden) call(); }, 14000 + Math.random() * 6000);
+  const sb = $('[data-board-sound]'); sb.onclick = () => { sound = !sound; sb.setAttribute('aria-pressed', String(sound)); sb.textContent = sound ? B.sound : B.soundOff; if (sound) ding(); };
+  const fb = $('[data-board-full]'); fb.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else qb.requestFullscreen?.(); };
+  document.addEventListener('fullscreenchange', () => { fb.textContent = document.fullscreenElement ? B.exit : B.full; });
+}
