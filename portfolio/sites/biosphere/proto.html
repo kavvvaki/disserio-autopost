@@ -1,0 +1,7 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Лес под водой</title><link rel="stylesheet" href="proto.css"></head>
+<body><main><canvas id="sea" tabindex="0" role="img" aria-label="Объёмный вырез моря: водоросли, морские ежи на дне и каланы на поверхности. Стрелки влево и вправо поворачивают сцену."></canvas>
+<section class="say"><h1 id="head"></h1><p id="body"></p></section>
+<section class="do" aria-label="Что изменить"><button id="gone" class="main">Убрать каланов</button><button id="orca" aria-pressed="false">Приплыли косатки</button><button id="cull" aria-pressed="false">Собирать ежей</button>
+<label class="back" for="num">Вернуть каланов<span><input id="num" type="range" min="0.2" max="4.2" step="0.1" value="4.2"><output id="numo"></output></span><button id="ret">Вернуть</button></label></section>
+<section class="time" aria-label="Ход событий"><div class="bar"><button id="play"></button><button id="reset">Сначала</button><b id="year"></b></div><svg id="plot" role="img" aria-label="Каланы, ежи и водоросли по годам"></svg></section>
+<p class="note">Одна фигурка ежа на сцене: 300 г ежей. Один калан на поверхности: один калан на км² моря. Это расчёт по опубликованным данным, а не прогноз для конкретного места.</p></main><script src="proto.js"></script></body></html>
