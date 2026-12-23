@@ -90,7 +90,7 @@ const jobs = {
     await ok('hide', async () => { await click('.card [data-act=hide]'); const a = (await st(p)).hidden[0]; await click('.card [data-act=hide]'); return a === 'planets'; });
     await ok('open', async () => { await click('[data-act=open]'); await w(900); const a = (await st(p)).open; await click('[data-act=open]'); return a; });
     await click('.bar [data-mode-set=exp]');
-    for (const [i, r] of [[1, '-3.50'], [2, '1.29'], [0, '4.50']]) await ok(`hold_${i}`, async () => { await click(`[data-stroke="${i}"]`); return (await st(p)).p.fixed === i && await val('ratio') === r && await p.getAttribute(`[data-stroke="${i}"]`, 'aria-current') === 'step'; });
+    for (const [i, r] of [[1, '-3.50'], [2, '1.29'], [0, '4.50']]) await ok(`hold_${i}`, async () => { await click(`[data-stroke="${i}"]`); const now = [(await st(p)).p.fixed, await val('ratio')].join(); await p.waitForSelector(`[data-stroke="${i}"][aria-current=step]`, { timeout: 1000 }); return now === [i, r].join() || Promise.reject(now); });
     await ok('misfit', async () => { await click('[data-pick=n][data-v="4"]'); await set(p, '[data-k=zs]', 26); const a = await p.isVisible('.warn.bad'), b = await val('out'); await click('[data-act=play]'); await w(200); const d = (await st(p)).deg; await w(200); const e = (await st(p)).deg; await click('[data-act=play]'); return a && b === '–' && d === e; });
     await ok('touch', async () => { await click('[data-pick=n][data-v="6"]'); await set(p, '[data-k=zs]', 30); return (await p.textContent('.warn')).includes('touch'); });
     await ok('fits', async () => { await set(p, '[data-k=zs]', 36); return await p.isHidden('.warn') && await val('out') !== '–'; });
