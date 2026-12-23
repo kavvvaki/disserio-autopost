@@ -82,3 +82,12 @@ if (hero) {
 // Color page: a soft light follows the pointer across the swatch.
 const sh = document.querySelector('.swatch-hero');
 if (sh && !matchMedia('(prefers-reduced-motion: reduce)').matches) sh.addEventListener('pointermove', (e) => { const r = sh.getBoundingClientRect(); sh.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`); sh.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`); });
+// Color of the day: one of the curated colors, chosen by the visitor's local date; the ramp is its tints and shades.
+(() => {
+  const d = document.querySelector('[data-day]'); if (!d) return;
+  const list = JSON.parse(d.dataset.day || '[]'); if (!list.length) return;
+  const now = new Date(); const k = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) + now.getFullYear() * 7;
+  const [id, name, href] = list[k % list.length];
+  d.querySelector('[data-day-hex]').textContent = '#' + id.toUpperCase(); d.querySelector('[data-day-n]').textContent = name;
+  d.querySelector('[data-day-go]').href = href; d.querySelector('[data-day-ramp]').style.setProperty('--c', '#' + id);
+})();

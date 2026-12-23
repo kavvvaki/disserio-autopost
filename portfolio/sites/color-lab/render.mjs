@@ -1,5 +1,6 @@
 // Tintory renderer: static pages for every color, family lists and client-side tools.
 import { adxBlock } from '../../tools/adx.mjs';
+import HX from './i18n/hero.mjs';
 import COLORS from './data/colors.json' with { type: 'json' };
 import { hexToRgb, rgbToHex, rgbToHsl, oklch, contrast, tints, shades, harmonies, simulate, CVD_TYPES, FAMILIES, textOn, fmt, distance, oklabToRgb } from './color.mjs';
 
@@ -38,7 +39,7 @@ export const urls = {
 // ---------- shell ----------
 const MARK = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="3" y="6" width="9" height="20" rx="2" fill="#e8553d"/><rect x="11.5" y="4" width="9" height="24" rx="2" fill="#f2c14e" transform="rotate(8 16 16)"/><rect x="20" y="6" width="9" height="20" rx="2" fill="#3a7bd5" transform="rotate(16 24 16)"/></svg>';
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-export function shell(ctx, { title, description, path, alts, body, ld = [], robots, accent, toolScript }) {
+export function shell(ctx, { title, description, path, alts, body, ld = [], robots, accent, toolScript, fluid }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
   const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
@@ -65,8 +66,8 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <body>
 <a class="skip" href="#main">${esc(S.skip)}</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="${urls.home(loc)}" aria-label="Tintory">${MARK}<span>Tintory</span></a>
-<nav class="nav" aria-label="main"><a href="${urls.home(loc)}#wall">${esc(S.nav.colors)}</a><a href="${urls.home(loc)}#tools">${esc(S.nav.tools)}</a></nav>
+<a class="logo" href="${urls.home(loc)}" aria-label="Tintory">${MARK}<span>Tintory</span></a><span class="logo-sub">${esc((HX[loc] || HX.en).sub)}</span>
+<nav class="nav" aria-label="main"><a href="${urls.tool(loc, 'palette')}">${esc((HX[loc] || HX.en).nav[0])}</a><a href="${urls.home(loc)}#tools">${esc((HX[loc] || HX.en).nav[1])}</a><a href="${urls.home(loc)}#wall">${esc((HX[loc] || HX.en).nav[2])}</a><a href="${urls.page(loc, 'about')}">${esc((HX[loc] || HX.en).nav[3])}</a></nav>
 <form class="find" role="search" data-find><label class="sr" for="q">${esc(S.search)}</label>${ICON_SEARCH}<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(S.search)}"><ul class="find-res" role="listbox"></ul></form>
 <details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div class="lang-menu">${langMenu}</div></details>
 <button class="theme" type="button" data-theme-toggle aria-label="${esc(S.theme)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -79,7 +80,7 @@ ${adxBlock(ctx.adsterra, ctx.loc)}
 <p class="foot-note">${esc(S.footer)}</p>
 </div></footer>
 <script type="application/json" id="tt-config">${json(cfg)}</script>
-<script type="module" src="${assets['app.js']}"></script>${toolScript ? `<script type="module" src="${assets['tools.js']}"></script>` : ''}
+<script type="module" src="${assets['app.js']}"></script>${toolScript ? `<script type="module" src="${assets['tools.js']}"></script>` : ''}${fluid ? `<script type="module" src="${assets['fluid.js']}"></script>` : ''}
 </body></html>`;
 }
 const crumbs = (items) => `<nav class="crumbs" aria-label="breadcrumb">${items.map(([n, h], i) => (i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`)).join('<i aria-hidden="true">/</i>')}</nav>`;
@@ -102,15 +103,32 @@ function home(ctx) {
   const fams = FAMILIES.map((f) => { const list = FAM[f]; const pick = [0, 0.25, 0.5, 0.75, 1].map((t) => list[Math.min(list.length - 1, Math.round(t * (list.length - 1)))]); return `<li><a href="${urls.family(loc, f)}" style="--c:#${pick[2].id}"><span class="fan">${pick.map((c) => `<i style="--c:#${c.id}"></i>`).join('')}</span><b>${esc(L.fam[f])}</b><small>${list.length}</small></a></li>`; }).join('');
   const tools = Object.keys(TOOLS).map((t) => `<li><a href="${urls.tool(loc, t)}"><b>${esc(L.tools[t][0])}</b><span>${esc(L.tools[t][1])}</span></a></li>`).join('');
   const start = BY_SLUG.get('coral-ff7f50') || ALL[0];
-  const body = `<section class="hero field-hero" data-field style="--pick:#${start.id}">
-<canvas class="field" aria-hidden="true"></canvas>
-<div class="wrap hero-in"><h1>${esc(H.h1)}</h1><p class="lead">${esc(H.lead)}</p>
-<a class="pick" href="${urls.color(loc, start)}" data-pick><i></i><span><b>${esc(start.n)}</b><code>#${start.id.toUpperCase()}</code></span><em>${esc(H.open)}</em></a>
-<p class="field-hint">${esc(H.field)}</p></div></section>
+  const X = HX[loc] || HX.en;
+  const PAL = [['F97316', 'FB923C', 'F43F5E', 'E11D48', 'BE185D'], ['BAE6FD', '7DD3FC', '38BDF8', '0284C7', '1D4ED8'], ['D9F99D', 'A3E635', '4ADE80', '16A34A', '166534'], ['E9D5FF', 'C084FC', 'A855F7', '7E22CE', '581C87']];
+  const day = ALL.filter((c) => c.C > 0.12 && c.L > 0.45 && c.L < 0.8); const dayList = day.filter((_, i) => i % Math.max(1, Math.floor(day.length / 120)) === 0).slice(0, 120).map((c) => [c.id, c.n, urls.color(loc, c)]);
+  const d0 = dayList[0];
+  const ic = { pal: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="conic-gradient(red,yellow)"/><path d="M16 3a13 13 0 0 1 11.3 6.5L16 16z" fill="#ff5b5b"/><path d="M27.3 9.5A13 13 0 0 1 27.3 22.5L16 16z" fill="#ffc93c"/><path d="M27.3 22.5A13 13 0 0 1 16 29V16z" fill="#4ade80"/><path d="M16 29a13 13 0 0 1-11.3-6.5L16 16z" fill="#38bdf8"/><path d="M4.7 22.5a13 13 0 0 1 0-13L16 16z" fill="#6366f1"/><path d="M4.7 9.5A13 13 0 0 1 16 3v13z" fill="#d946ef"/><circle cx="16" cy="16" r="5.5" fill="#15161f"/></svg>', drop: '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path d="M16 3C11 11 8 15 8 20a8 8 0 0 0 16 0c0-5-3-9-8-17z" fill="url(#dg)"/></svg>', grid: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="11" height="11" rx="2.5" fill="#f43f5e"/><rect x="17" y="4" width="11" height="11" rx="2.5" fill="#3b82f6"/><rect x="4" y="17" width="11" height="11" rx="2.5" fill="#facc15"/><rect x="17" y="17" width="11" height="11" rx="2.5" fill="#22c55e"/></svg>' };
+  const ARR = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const toolRow = (t, icon) => `<li><a href="${urls.tool(loc, t)}"><span class="tx-ic">${icon}</span><span><b>${esc(L.tools[t][0])}</b><small>${esc(L.tools[t][1])}</small></span>${ARR}</a></li>`;
+  const body = `<section class="tx">
+<div class="tx-glow" aria-hidden="true"></div><canvas class="tx-fluid" data-fluid aria-hidden="true"></canvas>
+<div class="tx-in">
+<div class="tx-copy"><p class="tx-tag"><span aria-hidden="true">✦</span>${esc(X.tag)}</p>
+<h1>${esc(X.h1[0])}<em>${esc(X.h1[1])}</em></h1><p class="tx-lead">${esc(X.lead)}</p>
+<div class="tx-cta"><a class="tx-btn" href="${urls.tool(loc, 'palette')}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z" fill="currentColor"/><circle cx="7.5" cy="11" r="1.4" fill="#f97316"/><circle cx="10" cy="7" r="1.4" fill="#a855f7"/><circle cx="14.5" cy="7" r="1.4" fill="#3b82f6"/></svg>${esc(X.go)} ${ARR}</a><a class="tx-more" href="#wall"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i>${esc(X.more)}</a></div></div>
+<aside class="tx-day" data-day='${json(dayList)}'><p class="tx-day-h"><span aria-hidden="true">☀</span>${esc(X.day)}</p><b class="tx-day-hex" data-day-hex>#${d0[0].toUpperCase()}</b><span class="tx-day-n" data-day-n>${esc(d0[1])}</span><div class="tx-day-ramp" data-day-ramp style="--c:#${d0[0]}"><i></i><i></i><i></i><i></i><i></i></div><a class="tx-day-go" href="${d0[2]}" data-day-go>${esc(X.open)} ${ARR}</a></aside>
+</div>
+<div class="tx-row">
+<a class="tx-col" href="${urls.tool(loc, 'palette')}"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/960px-Moraine_Lake_17092005.jpg" alt="" loading="lazy" decoding="async"><span class="tx-col-t"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><b>${esc(X.col)}</b><small>${esc(X.colS)}</small></span></span><span class="tx-col-go">${ARR}</span></a>
+<ul class="tx-tools">${toolRow('palette', ic.pal)}${toolRow('contrast', ic.drop)}${toolRow('converter', ic.grid)}</ul>
+<div class="tx-pop"><div class="tx-pop-h"><b>${esc(X.pop)}</b><a href="${urls.tool(loc, 'palette')}">${esc(X.all)} ${ARR}</a></div><ul>${PAL.map((p, i) => `<li><a href="${urls.tool(loc, 'palette')}#${p.join('-')}"><span class="tx-sw">${p.map((h) => `<i style="background:#${h}"></i>`).join('')}</span><b>${esc(X.p[i])}</b><code>#${p[0]}</code></a></li>`).join('')}</ul></div>
+</div>
+<p class="tx-scroll"><i aria-hidden="true"></i>${esc(X.scroll)}</p>
+</section>
 <section class="wall-wrap" id="wall" aria-label="${esc(fill(H.map, { n: ALL.length }))}"><div class="chart">${wall}</div><p class="wrap wall-cap">${esc(fill(H.map, { n: ALL.length }))}</p></section>
 <section class="wrap block"><h2>${esc(H.families)}</h2><ul class="fams">${fams}</ul></section>
 <section class="wrap block" id="tools"><h2>${esc(H.tools)}</h2><ul class="tool-list">${tools}</ul></section>`;
-  return shell(ctx, { title: H.title, description: fill(H.description, { n: ALL.length }), path: urls.home(loc), alts: alt(ctx, urls.home), body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tintory', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
+  return shell(ctx, { title: H.title, description: fill(H.description, { n: ALL.length }), path: urls.home(loc), alts: alt(ctx, urls.home), body, fluid: true, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tintory', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
 }
 
 // ---------- color ----------
