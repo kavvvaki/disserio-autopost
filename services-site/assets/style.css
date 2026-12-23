@@ -300,6 +300,7 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .ci{width:20px;height:20px;flex:none;stroke:var(--acc);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .ci.no{stroke:#c2410c}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media (max-width:760px){.two{grid-template-columns:1fr}}
 .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
 .box h3{font:700 18px var(--fh);color:var(--navy);margin-bottom:14px}
 .muted-box{background:#faf8f3}

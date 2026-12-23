@@ -406,10 +406,9 @@ def send_block(lang):
     lis = ''.join(f'<li>{svg("check", "ci")}{E(x)}</li>' for x in t['what_send'])
     yes = ''.join(f'<li>{svg("check", "ci")}{E(x)}</li>' for x in t['incl_yes'])
     no = ''.join(f'<li>{svg("x", "ci no")}{E(x)}</li>' for x in t['incl_no'])
-    return f'''<section class="wrap sec three">
+    return f'''<section class="wrap sec two">
 <div class="box"><h3>{E(t['what_send_h'])}</h3><ul class="list">{lis}</ul></div>
-<div class="box"><h3>{E(t['yes'])}</h3><ul class="list">{yes}</ul></div>
-<div class="box muted-box"><h3>{E(t['no'])}</h3><ul class="list">{no}</ul></div></section>'''
+<div class="box"><h3>{E(t['yes'])}</h3><ul class="list">{yes}</ul></div></section>'''
 
 
 def cta_band(lang, ctx=''):
