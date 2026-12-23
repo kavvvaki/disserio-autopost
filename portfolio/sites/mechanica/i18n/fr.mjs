@@ -926,6 +926,7 @@ export default {
   }
  },
  "pr": {
+  "refunds": "Achats et remboursements",
   "seller": "Vendeur",
   "title": "Tarifs",
   "description": "Le laboratoire est gratuit. Un forfait payant ajoute des fichiers d'engrenages pour l'impression 3D et la CAO, des fiches d'exercices pour toute une classe, ainsi que des images et vidéos haute résolution des modèles.",
@@ -1451,7 +1452,8 @@ export default {
   "privacy": [
    "Confidentialité",
    "Les modèles s'exécutent dans votre navigateur. Les réglages choisis et les expériences sauvegardées restent sur votre appareil et ne nous sont pas envoyés.",
-   "Aucun compte n'est requis."
+   "Aucun compte n'est requis.",
+   "Certaines pages de référence affichent des publicités de Google. Google peut utiliser des cookies pour les afficher, les mesurer et les adapter. Vous pouvez bloquer ou supprimer les cookies dans votre navigateur et désactiver la personnalisation sur adssettings.google.com."
   ],
   "terms": [
    "Conditions",

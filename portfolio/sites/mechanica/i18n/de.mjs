@@ -926,6 +926,7 @@ export default {
   }
  },
  "pr": {
+  "refunds": "Kauf und Rückerstattung",
   "seller": "Verkäufer",
   "title": "Tarife",
   "description": "Das Labor ist kostenlos. Ein kostenpflichtiger Tarif bietet Zahnraddateien für 3D-Druck und CAD, Arbeitsblätter für die ganze Klasse sowie hochauflösende Bilder und Videos der Modelle.",
@@ -1451,7 +1452,8 @@ export default {
   "privacy": [
    "Datenschutz",
    "Die Modelle laufen in deinem Browser. Die gewählten Einstellungen und gespeicherten Experimente bleiben auf deinem Gerät und werden nicht an uns gesendet.",
-   "Keine Registrierung erforderlich."
+   "Keine Registrierung erforderlich.",
+   "Einige Nachschlageseiten zeigen Werbung von Google. Google kann Cookies verwenden, um sie anzuzeigen, zu messen und anzupassen. Sie können Cookies im Browser blockieren oder löschen und personalisierte Werbung unter adssettings.google.com abschalten."
   ],
   "terms": [
    "Bedingungen",

@@ -95,5 +95,5 @@ test('prices and the refund promise are visible while payments are off', async (
   const { default: cfg } = await import('../sites/mechanica/site.config.mjs'); const { PLANS } = await import('../sites/mechanica/pay/plans.mjs'); const R = await import('../sites/mechanica/render.mjs');
   for (const loc of cfg.locales) { const L = (await import(`../sites/mechanica/i18n/${loc}.mjs`)).default, ctx = { locales: cfg.locales, loc, L, assets: {}, origin: 'https://x', built: '2026-01-01' };
     const p = (await R.route(ctx, `/${loc}/pricing/`)).html, t = (await R.route(ctx, `/${loc}/terms/`)).html;
-    for (const k in PLANS) assert.match(p, new RegExp(`class="m">[^<]*${PLANS[k].usd}`), `${loc} ${k}`); assert.ok(p.includes('14') && t.includes('14'), loc); assert.ok(t.includes(`${L.pr.seller}: <span`), loc); }
+    for (const k in PLANS) assert.match(p, new RegExp(`class="m">[^<]*${PLANS[k].usd}`), `${loc} ${k}`); assert.ok(p.includes('14') && t.includes('14'), loc); assert.ok(t.includes(`${L.pr.seller}: <span`), loc); assert.ok(t.includes('id="refunds"') && (await R.route(ctx, `/${loc}/privacy/`)).html.includes('adssettings.google.com'), `${loc}: the privacy page names Google ads`); }
 });

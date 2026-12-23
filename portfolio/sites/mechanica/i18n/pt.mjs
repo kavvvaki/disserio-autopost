@@ -926,6 +926,7 @@ export default {
   }
  },
  "pr": {
+  "refunds": "Compras e reembolsos",
   "seller": "Vendedor",
   "title": "Planos",
   "description": "O laboratório é gratuito. Um plano pago adiciona arquivos de engrenagens para impressão 3D e CAD, exercícios para a turma toda e imagens e vídeos grandes dos modelos.",
@@ -1451,7 +1452,8 @@ export default {
   "privacy": [
    "Privacidade",
    "Os modelos rodam no seu navegador. As configurações escolhidas e os experimentos salvos ficam no seu dispositivo e não são enviados para nós.",
-   "Não solicitamos cadastro."
+   "Não solicitamos cadastro.",
+   "Algumas páginas de consulta mostram anúncios do Google. O Google pode usar cookies para os exibir, medir e personalizar. Pode bloquear ou apagar os cookies no navegador e desativar a personalização em adssettings.google.com."
   ],
   "terms": [
    "Termos",

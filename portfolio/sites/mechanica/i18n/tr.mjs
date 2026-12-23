@@ -926,6 +926,7 @@ export default {
   }
  },
  "pr": {
+  "refunds": "Satın alma ve iade",
   "seller": "Satıcı",
   "title": "Planlar",
   "description": "Laboratuvar ücretsizdir. Ücretli plan; 3D baskı ve CAD için dişli dosyaları, tüm sınıf için çalışma kağıtları, modellerin büyük resimlerini ve videolarını içerir.",
@@ -1451,7 +1452,8 @@ export default {
   "privacy": [
    "Gizlilik",
    "Modeller tarayıcınızda çalışır. Seçtiğiniz ayarlar ve kaydettiğiniz deneyler cihazınızda kalır, bize gönderilmez.",
-   "Hesap oluşturmanıza gerek yoktur."
+   "Hesap oluşturmanıza gerek yoktur.",
+   "Bazı başvuru sayfalarında Google reklamları gösterilir. Google bunları göstermek, ölçmek ve kişiselleştirmek için cookie kullanabilir. Cookie dosyalarını tarayıcınızda engelleyebilir veya silebilir, kişiselleştirmeyi adssettings.google.com adresinden kapatabilirsiniz."
   ],
   "terms": [
    "Şartlar",

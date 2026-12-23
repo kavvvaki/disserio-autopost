@@ -67,7 +67,7 @@ export default {
   },
   pagesText: {
     about: ['About Mechanica', 'Mechanica is a collection of mechanisms that work in the browser. Every model is built from its own dimensions, so when you change one, the shape, the motion and the numbers change together.', 'Each model says what it calculates exactly and what it simplifies.', 'Mechanica is part of Disserio.'],
-    privacy: ['Privacy', 'The models run in your browser. The settings you choose and the experiments you save stay on your device and are not sent to us.', 'We do not ask for an account.'],
+    privacy: ['Privacy', 'The models run in your browser. The settings you choose and the experiments you save stay on your device and are not sent to us.', 'We do not ask for an account.', 'Some reference pages show ads from Google. Google may use cookies to show, measure and tailor them. You can block or delete cookies in your browser and turn off ad personalisation at adssettings.google.com.'],
     terms: ['Terms', 'The models are for learning. Do not use them to design, repair or certify machinery.', 'You may link to any page and show the models in class.'],
     contact: ['Contact', 'Found a mistake in a mechanism or want to suggest the next one? Write to info@soavtor.org.'],
   },
