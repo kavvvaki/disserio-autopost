@@ -3,10 +3,14 @@ import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import * as engine from './engine4.js';
 import * as planetary from './planetary.js';
+import * as differential from './differential.js';
+import * as brake from './brake.js';
+import * as pump from './pump.js';
+import * as motor from './motor.js';
 import { studio, paint } from './studio.js';
 
 const pause = () => new Promise((r) => setTimeout(r));
-const MODELS = { engine, planetary };
+const MODELS = { engine, planetary, differential, brake, pump, motor };
 
 export async function mount(view, { id, wake, onPick, onHover, params, casing }) {
   const { build, PIN, HOME: DIR, frame } = MODELS[id];

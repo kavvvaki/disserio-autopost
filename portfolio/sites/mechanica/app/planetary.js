@@ -1,20 +1,15 @@
 // Procedural planetary gear set with involute teeth. Sizes come from sim/planetary.mjs; one unit is a centimetre.
 import * as T from 'three';
-import { std, poly, ring, ext, cylZ, circle, glassMat, setCasing, freeAll } from './shapes.js';
-import { ZR, MOD, FACE, ALPHA, planetTeeth, turns, fits } from '../sim/planetary.mjs';
+import { std, poly, ring, ext, cylZ, circle, glassMat, setCasing, freeAll, gearOutline } from './shapes.js';
+import { ZR, MOD, FACE, planetTeeth, turns, fits } from '../sim/planetary.mjs';
 
-const m0 = MOD / 10, F = FACE / 20, PI = Math.PI, rad = PI / 180, inv = (a) => Math.tan(a) - a;
+const m0 = MOD / 10, F = FACE / 20, PI = Math.PI, rad = PI / 180;
 const M = () => ({
   sun: std('#d8a14a', 0.9, 0.3), planet: std('#ccd2d5', 0.95, 0.27), ring: std('#7f8a91', 0.9, 0.36), carrier: std('#4d6b80', 0.75, 0.4), steel: std('#c9ced1', 0.95, 0.28), dark: std('#59636a', 0.85, 0.42),
   paint: std('#6b757c', 0.8, 0.45), cut: std('#c9480a', 0.1, 0.6), lock: std('#b9423a', 0.3, 0.5), dot: std('#ffffff', 0, 0.5), bad: std('#e0453c', 0.4, 0.45), glass: glassMat(),
   input: new T.MeshBasicMaterial({ color: '#ff7a1a' }), output: new T.MeshBasicMaterial({ color: '#62b8f0' }),
 });
-// Involute outline; tooth 0 is centred on +x. add and ded are the tooth heights above and below the pitch circle.
-function outline(z, add = 1, ded = 1.25, thin = 0.03) {
-  const r = m0 * z / 2, rb = r * Math.cos(ALPHA), ra = r + add * m0, rf = r - ded * m0, half = PI / (2 * z) + inv(ALPHA) - thin * m0 / r, start = Math.max(rb, rf), side = [[rf, half - inv(Math.acos(rb / start)) + (rf < rb ? 0.12 / z : 0)]];
-  for (let i = 0; i <= 7; i++) { const q = start + (ra - start) * i / 7; side.push([q, half - inv(Math.acos(Math.min(1, rb / q)))]); }
-  const out = []; for (let k = 0; k < z; k++) { const c = k / z * 2 * PI; for (const [q, a] of side) out.push([q * Math.cos(c - a), q * Math.sin(c - a)]); for (const [q, a] of [...side].reverse()) out.push([q * Math.cos(c + a), q * Math.sin(c + a)]); } return out;
-}
+const outline = (z, add, ded, thin) => gearOutline(z, m0, add, ded, thin);
 const rot = (pts, a) => pts.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
 const arc = (r1, r2, a, b) => { const s = new T.Shape(); s.absarc(0, 0, r2, a, b, false); s.absarc(0, 0, r1, b, a, true); return s; };
 const box = (w, h, d, x, y, z, mat) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), mat); b.position.set(x, y, z); return b; };

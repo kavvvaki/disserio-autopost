@@ -4,6 +4,10 @@ import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import engine from './sim/engine.def.mjs';
 import planetary from './sim/planetary.def.mjs';
+import differential from './sim/differential.def.mjs';
+import brake from './sim/brake.def.mjs';
+import pump from './sim/pump.def.mjs';
+import motor from './sim/motor.def.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -11,7 +15,7 @@ const NATIVE = { en: 'English', ru: 'Русский' };
 const RTL = new Set(['ar', 'he', 'fa']);
 const PAGES = ['about', 'privacy', 'terms', 'contact'];
 // The engine's laboratory is the home page; every other mechanism has the laboratory on its own page.
-export const MECHS = [{ ...engine, app: 'app.js' }, { ...planetary, app: 'planetary.js' }];
+export const MECHS = [{ ...engine, app: 'app.js' }, { ...planetary, app: 'planetary.js' }, ...[differential, brake, pump, motor].map((M) => ({ ...M, app: `${M.id}.js` }))];
 const words = (L, M) => ({ ...L.ui, ...L[M.tx] }), labUrl = (M, l) => (M === MECHS[0] ? urls.home(l) : urls.mech(M, l));
 export const urls = { home: (l) => `/${l}/`, mech: (M, l) => `/${l}/${M.slug}/`, page: (l, p) => `/${l}/${p}/` };
 const MARK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 20V5l9 8 9-8v15" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.6" fill="#eceff1"/></svg>';

@@ -59,10 +59,34 @@ test('planetary: assembly rule and the promises in the texts', () => {
   const three = G.solve({ zs: 36 }), six = G.solve({ zs: 36, n: 6 }); assert.ok(six.ok && three.ok && six.top / three.top > 0.6 && six.top / three.top < 0.7); assert.ok(G.solve({ torque: 170 }).safety < 1 && G.solve({ torque: 170, zs: 36 }).safety > 1);
   assert.ok(G.solve().eff > 0.985 && G.solve().eff < 0.995, 'the text says about 99 %');
 });
+const D = Object.fromEntries(R.MECHS.map((M) => [M.id, M])), at = (id, p) => D[id].solve(p);
+test('every mechanism stays finite at the ends of every control, and its shares add up', () => {
+  const n = (v) => String(v), u = new Proxy({}, { get: () => 'u' });
+  for (const M of R.MECHS.slice(1)) { const ks = M.knobs.concat(M.phase || []), vals = (k) => M.picks?.[k] || M.limits[k]; const all = ks.reduce((a, k) => a.flatMap((o) => vals(k).map((v) => ({ ...o, [k]: v }))), [{}]);
+    for (const p of all.filter((_, i) => all.length < 400 || i % 3 === 0)) { const s = M.solve(p), m = `${M.id} ${JSON.stringify(p)}`; for (const [k, v] of Object.entries(M.results(s))) assert.ok(!v || Number.isFinite(v[0]), `${m} ${k} ${v}`); const sh = M.share(s); if (sh) assert.ok(Math.abs(Object.values(sh).reduce((a, b) => a + b) - 1) < 1e-6 && Object.values(sh).every((x) => x > -1e-9), `${m} ${JSON.stringify(sh)}`);
+      for (const [, f] of M.chart(s)) for (const d of [0, 0.3, 0.7, 1].map((q) => q * M.period(s))) assert.ok(f(d) > -0.01 && f(d) < 1.03, `${m} chart ${f(d)}`); assert.doesNotMatch(JSON.stringify([M.outs(s, n, u, Ls.en), M.live(10, s, n, u)]), /NaN|undefined|Infinity/); assert.ok(M.strokesOk ?? M.seg(0, s) >= 0); const w = M.warn(s); if (w) assert.ok(Ls.en[M.tx].warn[w[0]], `${m} ${w}`); } }
+});
+test('differential: the wheel speeds average to the cage and match the turn; torque follows the grip', () => {
+  const s = at('differential', { turn: 5 }); assert.ok(Math.abs((s.nl + s.nr) / 2 - s.cage) < 1e-9 && Math.abs(s.nr / s.nl - 5.75 / 4.25) < 1e-9 && s.tl === s.tr);
+  assert.equal(Math.round(at('differential', { left: 0.05 }).pull), 400); assert.equal(Math.round(at('differential', { turn: 100, left: 0.05, lock: 1 }).pull), 1804); assert.ok(at('differential', { turn: 5, lock: 1 }).scrub > 1000);
+});
+test('brake: heat equals the energy of motion; the promises in the texts hold', () => {
+  const a = at('brake', {}), b = at('brake', { speed: 200 }), c = at('brake', { stops: 10 }), d = at('brake', { bar: 120 }), g = at('brake', { disc: 360, stops: 10 }); assert.ok(Math.abs(a.heat - 0.2 * (100 / 3.6) ** 2) < 0.5);
+  assert.deepEqual([b, a, c, d, g].map((x) => Math.round(x.dist)), [268, 64, 95, 41, 54]); assert.ok(c.peak > 550 && c.fade && c.dist / c.firstDist > 1.45 && c.dist / c.firstDist < 1.5); assert.ok(d.slip && Math.abs(at('brake', { bar: 100 }).dist - d.dist) < 0.1); const e = D.brake.share(a); assert.ok(e.first > 0.5 && e.third < 0.13);
+});
+test('gear pump: displacement is the integral of the delivery; leakage follows the cube of the gap', async () => {
+  const P = await import('../sites/mechanica/sim/pump.mjs'); for (const z of [9, 12, 16]) { let q = 0; for (let i = 0; i < 7200; i++) q += P.flowAt(z, 20, i / 20) * Math.PI / 3600; assert.ok(Math.abs(q / 1000 / P.displacement(z, 20) - 1) < 1e-3, `${z} ${q}`); }
+  assert.equal(Math.round(at('pump', { gap: 80 }).leak / at('pump', {}).leak), 33); assert.ok(at('pump', { rpm: 200, gap: 60 }).dry); const h = at('pump', { oil: 10, gap: 50 }).ev; assert.ok(h > 0.66 && h < 0.72); assert.deepEqual([9, 12].map((z) => Math.round(at('pump', { z }).ripple * 100)), [23, 18]);
+});
+test('motor: power balance, coil order and the promises in the texts', async () => {
+  const { coil, phase } = await import('../sites/mechanica/sim/motor.mjs'); for (const n of [4, 5, 7]) { const c = Array.from({ length: 12 }, (_, i) => coil(i, n)); for (const k of [0, 1, 2]) assert.equal(c.filter((x) => x.k === k).length, 4, `${n} poles`); }
+  const s = at('motor', {}); assert.ok(Math.abs(phase(s, 33, 0) + phase(s, 33, 1) + phase(s, 33, 2)) < 1e-9, 'three currents cancel'); assert.ok(Math.abs(s.kt * s.i * s.p.rpm * Math.PI / 30 + s.copper - s.pin * 1000) < 1e-6);
+  assert.ok(at('motor', { rpm: 3500 }).none && at('motor', { turns: 6, rpm: 5000 }).torque > 1); const o = at('motor', { amp: 60 }); assert.ok(o.torque / s.torque > 2.9 && o.copper / s.copper > 8.5 && o.temp > 155); assert.ok(Math.abs(at('motor', { volt: 24 }).free / s.free - 0.5) < 1e-9 && Math.abs(at('motor', { volt: 24, rpm: 1000 }).torque / s.torque - 1) < 0.02);
+});
 test('locales match and every page renders', async () => {
   for (const l of cfg.locales) assert.deepEqual(shape(Ls[l]), shape(Ls.en), l);
   for (const p of R.staticPaths(null, cfg.locales)) {
-    const loc = p.split('/')[1]; const r = await R.route({ locales: cfg.locales, loc, L: Ls[loc], assets: { 'site.css': '/a.css', 'app.js': '/a.js', 'planetary.js': '/p.js' }, origin: 'https://x' }, p);
+    const loc = p.split('/')[1]; const r = await R.route({ locales: cfg.locales, loc, L: Ls[loc], assets: { 'site.css': '/a.css', 'app.js': '/a.js', ...Object.fromEntries(R.MECHS.map((M) => [M.app, `/${M.id}.js`])) }, origin: 'https://x' }, p);
     assert.ok(!r.status, p); assert.equal((r.html.match(/<h1[ >]/g) || []).length, 1, `${p} one h1`);
     assert.doesNotMatch(r.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '), /\{\w+\}|undefined|NaN|\[object/, p);
   }
