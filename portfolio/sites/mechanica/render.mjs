@@ -2,31 +2,29 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
-import engine from './sim/engine.def.mjs';
-import planetary from './sim/planetary.def.mjs';
-import differential from './sim/differential.def.mjs';
-import brake from './sim/brake.def.mjs';
-import pump from './sim/pump.def.mjs';
-import motor from './sim/motor.def.mjs';
+import { MECH } from './sim/index.mjs';
+import { SECTIONS, TOP, FOOT } from './sections.mjs';
+import { PAY } from './pay/plans.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+export const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const NATIVE = { en: 'English', ru: 'Русский' };
 const RTL = new Set(['ar', 'he', 'fa']);
 const PAGES = ['about', 'privacy', 'terms', 'contact'];
 // The engine's laboratory is the home page; every other mechanism has the laboratory on its own page.
-export const MECHS = [{ ...engine, app: 'app.js' }, { ...planetary, app: 'planetary.js' }, ...[differential, brake, pump, motor].map((M) => ({ ...M, app: `${M.id}.js` }))];
-const words = (L, M) => ({ ...L.ui, ...L[M.tx] }), labUrl = (M, l) => (M === MECHS[0] ? urls.home(l) : urls.mech(M, l));
+export const MECHS = Object.values(MECH).map((M) => ({ ...M, app: M.id === 'engine' ? 'app.js' : `${M.id}.js` }));
+export const words = (L, M) => ({ ...L.ui, ...L[M.tx] }), labUrl = (M, l) => (M === MECHS[0] ? urls.home(l) : urls.mech(M, l));
 export const urls = { home: (l) => `/${l}/`, mech: (M, l) => `/${l}/${M.slug}/`, page: (l, p) => `/${l}/${p}/` };
 const MARK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 20V5l9 8 9-8v15" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.6" fill="#eceff1"/></svg>';
-const img = (k, w, h, alt = '', lazy = true) => `<img src="/img/${k}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
+export const img = (k, w, h, alt = '', lazy = true) => `<img src="/img/${k}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
 
-function shell(ctx, { title, description, path, f, body, ld = [], page = '', robots, mech }) {
+export function shell(ctx, { title, description, path, f, body, ld = [], page = '', robots, mech, script, tail = '', ads = false }) {
   const { loc, L, origin, assets } = ctx, S = L.site;
   const alts = f ? ctx.locales.map((l) => [l, f(l)]) : null;
   const link = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${f('en')}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
-  const keep = ['parts', 'strokes', 'warn', 'u', 'k', 'play', 'pause', 'only', 'all', 'hide', 'show', 'saved', 'noStore', 'copied', 'copy', 'del', 'base', 'was', 'best', 'locked'], E = mech && words(L, mech), cfg = mech && { loc, lab: assets['lab3d.js'], L: Object.fromEntries(keep.filter((k) => E[k]).map((k) => [k, E[k]])) };
+  const keep = ['parts', 'strokes', 'warn', 'u', 'k', 'play', 'pause', 'only', 'all', 'hide', 'show', 'saved', 'noStore', 'copied', 'copy', 'del', 'base', 'was', 'best', 'locked'], E = mech && words(L, mech), cfg = mech && { loc, lab: assets['lab3d.js'], pay: ctx.pay || PAY, M: { ...L.media, need: L.pr.need }, L: Object.fromEntries(keep.filter((k) => E[k]).map((k) => [k, E[k]])) };
+  const link2 = (p) => `<a href="${urls.page(loc, p)}"${path === urls.page(loc, p) ? ' aria-current="page"' : ''}>${esc(L.nav[SECTIONS[p][0]])}</a>`;
   const sub = { ru: 'cyrillic' }[loc] || 'latin';
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
@@ -38,16 +36,16 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', rob
 <meta name="theme-color" content="#101214"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets['site.css']}">
-${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
+${ctx.adsense && ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 </head>
 <body class="p-${page}"><a class="skip" href="#main">${esc(S.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}" aria-label="Mechanica">${MARK}<b>Mechanica</b></a>
-<nav>${MECHS.map((M) => `<a href="${labUrl(M, loc)}"${path === labUrl(M, loc) ? ' aria-current="page"' : ''}>${esc(L[M.tx].short)}</a>`).join('')}</nav>
-<details class="lang"><summary><span class="vh">${esc(S.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details></header>
-<main id="main">${body}</main>${adxBlock(ctx.adsterra, loc)}
-<footer><p>${esc(S.foot)}</p><nav>${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}</nav></footer>
-${mech ? `<script type="application/json" id="mc-config">${json(cfg)}</script><script type="module" src="${assets[mech.app]}"></script>` : ''}
+<nav><a href="${urls.home(loc)}"${path === urls.home(loc) ? ' aria-current="page"' : ''}>${esc(S.home)}</a>${TOP.map((p) => link2(p)).join('')}</nav>
+<details class="lang menu"><summary>${esc(L.nav.menu)}</summary><div>${[...TOP, ...FOOT].map(link2).join('')}</div></details><details class="lang"><summary><span class="vh">${esc(S.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details></header>
+<main id="main">${body}</main>${ads || mech ? adxBlock(ctx.adsterra, loc) : ''}
+<footer><p>${esc(S.foot)}</p><nav>${FOOT.map(link2).join('')}${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}</nav></footer>
+${mech ? `<script type="application/json" id="mc-config">${json(cfg)}</script><script type="module" src="${assets[mech.app]}"></script>` : ''}${tail}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 </body></html>`;
 }
 const mark = (E, i) => `<span class="tag t${i}">${esc(E.marks[i])}</span>`;
@@ -65,17 +63,17 @@ ${bt('open', E.open, ' aria-pressed="false"')}<input class="spread" type="range"
 <div class="tabs" role="group">${[['part', E.part], ['list', E.list], ['exp', E.exp]].map(([k, t]) => `<button type="button" data-mode-set="${k}" aria-pressed="${k === 'part'}">${esc(t)}</button>`).join('')}</div>
 <div class="tree"><${H}>${esc(E.name)}</${H}><input type="search" placeholder="${esc(E.find)}" aria-label="${esc(E.find)}">${E.groups.map(([g, ks]) => `<section><h2>${esc(g)}</h2><ul>${ks.map((k) => `<li><button type="button" data-part="${k}" aria-pressed="false">${esc(E.parts[k][0])}</button><button type="button" class="eye" data-eye="${k}" aria-pressed="false"></button></li>`).join('')}</ul></section>`).join('')}<p class="no" hidden>${esc(E.none)}</p></div>
 <aside class="card none"><p class="pick">${esc(E.pick)}</p><div class="has"><button type="button" class="x" data-act="close" aria-label="${esc(E.close)}">×</button><h2></h2><p class="d"></p><p class="f"></p>${Object.entries(M.nums).map(([k, rows]) => `<dl class="nums" data-for="${k}" hidden>${rows.map(([t, o, i]) => `<div><dt>${esc(E[t])} ${mark(E, i)}</dt><dd class="m" data-out="${o}"></dd></div>`).join('')}</dl>`).join('')}<div class="r">${bt('only', E.only, ' aria-pressed="false"')}${bt('hide', E.hide)}</div></div></aside>
-<form class="knobs" onsubmit="return false"><h2>${esc(E.exp)}</h2><p class="mu">${esc(E.tick)}</p>${M.knobs.map(knob).join('')}<div class="r">${bt('save', E.save)}${bt('share', E.share)}${bt('csv', E.csv)}</div><h3 class="runs-h" hidden>${esc(E.mine)}</h3><ul class="runs"></ul></form>
+<form class="knobs" onsubmit="return false"><h2>${esc(E.exp)}</h2><p class="mu">${esc(E.tick)}</p>${M.knobs.map(knob).join('')}<div class="r">${bt('save', E.save)}${bt('share', E.share)}${bt('csv', E.csv)}${bt('pic', L.media.pic)}${bt('pic4', L.media.pic4)}${bt('vid', L.media.vid)}</div><h3 class="runs-h" hidden>${esc(E.mine)}</h3><ul class="runs"></ul></form>
 <div class="res"><h2>${esc(E.res)} ${mark(E, 1)}</h2><p class="warn" role="status" hidden></p>
 <div class="cvs">${M.big.map((k) => `<figure class="cv cv-${k}"><figcaption>${esc(E.r[k])}<b class="m" data-out="${k}"></b><small class="was" data-out="${k}0"></small></figcaption><div dir="ltr"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path class="c0"/><path class="c1"/></svg><i></i></div><p dir="ltr"><span>${X[0]}</span><span>${X.at(-1)}</span></p><small data-out="cv-${k}"></small></figure>`).join('')}</div>
 <div class="share"><h3>${esc(E.shareH)}</h3><div class="sb" aria-hidden="true">${Object.keys(E.energy).map((k, i) => `<i data-sh="${k}" class="b${i}"></i>`).join('')}</div><ul>${Object.entries(E.energy).map(([k, t], i) => `<li class="b${i}">${esc(t)} <b class="m" data-out="sh-${k}"></b></li>`).join('')}</ul></div>
 <dl>${Object.entries(E.r).slice(2).map(([k, t]) => `<div data-r="${k}"><dt>${esc(t)}${M.exact.includes(k) ? ` ${mark(E, 0)}` : ''}</dt><dd><small class="was" data-out="${k}0"></small><span class="m" data-out="${k}"></span></dd></div>`).join('')}</dl></div>
 </section>`;
 }
-const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
+export const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
 const tries = (L, M, l) => { const E = words(L, M), at = labUrl(M, l); return `<h2>${esc(E.how)}</h2><div class="try3">${E.tries.map(([h, t], i) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p><a class="bt" href="${at}${M.tries[i]}">${esc(E.lab)}</a></div>`).join('')}</div>`; };
-const other = (ctx, M) => MECHS.filter((x) => x !== M).map((x) => { const E = ctx.L[x.tx]; return `<section class="sec nx"><a href="${labUrl(x, ctx.loc)}" tabindex="-1" aria-hidden="true">${img(`${x.img}hero`, 860, 760)}</a><div><h2>${esc(ctx.L.home.next)}: ${esc(E.name)}</h2><p class="lead">${esc(E.lead)}</p><a class="bt o" href="${labUrl(x, ctx.loc)}">${esc(ctx.L.ui.lab)}</a></div></section>`; }).join('');
-const marksTable = (L) => `<section class="sec"><h2>${esc(L.ui.marksH)}</h2><table>${L.ui.marks.map((_, i) => `<tr><td>${mark(L.ui, i)}</td><td>${esc(L.ui.marksT[i])}</td></tr>`).join('')}</table>`;
+const other = (ctx, M) => `<section class="sec"><h2>${esc(ctx.L.home.next)}</h2><div class="cards sm">${MECHS.filter((x) => x !== M).map((x) => `<article><a href="${labUrl(x, ctx.loc)}" tabindex="-1" aria-hidden="true">${img(`${x.img}hero`, 860, 760)}</a><h3><a href="${labUrl(x, ctx.loc)}">${esc(ctx.L[x.tx].name)}</a></h3></article>`).join('')}</div></section>`;
+export const marksTable = (L) => `<section class="sec"><h2>${esc(L.ui.marksH)}</h2><table>${L.ui.marks.map((_, i) => `<tr><td>${mark(L.ui, i)}</td><td>${esc(L.ui.marksT[i])}</td></tr>`).join('')}</table>`;
 const facts = (E, M, loc) => `<table class="fx">${M.table.map(([k, v, u]) => `<tr><th scope="row">${esc(k === 'cc' ? E.r.cc : k.startsWith('k.') ? E.k[k.slice(2)] : E[k])}</th><td class="m">${v.map((x) => new Intl.NumberFormat(loc, { maximumFractionDigits: 2 }).format(x)).join('–')}${u ? ` ${esc(E.u[u])}` : ''}</td><td>${mark(E, 0)}</td></tr>`).join('')}</table>`;
 const anatomy = (L, M, l) => { const E = words(L, M); return `<section class="sec"><h2>${esc(E.strokesH)}</h2><ol class="st n${M.stages.length}">${E.strokes.map(([n, t], i) => `<li>${img(M.stages[i], 340, 460, n)}<h3>${esc(n)}</h3><p class="mu">${esc(t)}</p></li>`).join('')}</ol></section>
 <section class="sec"><h2>${esc(E.partsH)}</h2><div class="pl">${M.parts.map((k) => `<div id="${k}">${img(`${M.img}p-${k}`, 520, 440, E.parts[k][0])}<div><h3>${esc(E.parts[k][0])}</h3><p>${esc(E.parts[k][1])}</p><p class="mu">${esc(E.parts[k][2])}</p><a href="${labUrl(M, l)}#part=${k}">${esc(E.lab)}</a></div></div>`).join('')}</div></section>
@@ -89,7 +87,7 @@ function home(ctx) {
 function engineArticle(ctx, M) {
   const { loc, L } = ctx, E = words(L, M), home = urls.home(loc), path = urls.mech(M, loc);
   const body = `<div class="w"><p class="cr"><a href="${home}">${esc(L.site.home)}</a></p><div class="part"><div class="stand">${img('hero', 860, 760, E.name, false)}</div><div><h1>${esc(E.name)}</h1><p class="lead">${esc(E.lead)}</p><a class="bt o" href="${home}">${esc(E.lab)}</a>${facts(E, M, loc)}</div></div>${anatomy(L, M, loc)}</div>`;
-  return shell(ctx, { title: E.title, description: E.description, path, f: (l) => urls.mech(M, l), body, page: 'eng', ld: learnLd(ctx, E, path) });
+  return shell(ctx, { title: E.title, description: E.description, path, f: (l) => urls.mech(M, l), body, page: 'eng', ads: true, ld: learnLd(ctx, E, path) });
 }
 // A mechanism's own page: the laboratory first, then the explanation.
 function mechanism(ctx, M) {
@@ -103,16 +101,16 @@ function simple(ctx, p) {
   return shell(ctx, { title: `${h} | Mechanica`, description: ps[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<div class="w txt"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple' });
 }
 export function notFound(ctx) { const { loc, L } = ctx, [h, t, b] = L.nf; return shell(ctx, { title: `${h} | Mechanica`, description: t, path: `/${loc}/404/`, body: `<div class="w nf"><div><h1>${esc(h)}</h1><p class="lead">${esc(t)}</p><a class="bt o" href="${urls.home(loc)}">${esc(b)}</a></div>${img('nopiston', 620, 700, '', false)}</div>`, robots: 'noindex' }); }
-const pageUrls = (l) => [urls.home(l), ...MECHS.map((M) => urls.mech(M, l)), ...PAGES.map((p) => urls.page(l, p))];
+const pageUrls = (l) => [urls.home(l), ...MECHS.map((M) => urls.mech(M, l)), ...[...Object.keys(SECTIONS), ...PAGES].map((p) => urls.page(l, p))];
 export async function route(ctx, path) {
   const rest = path.replace(`/${ctx.loc}/`, '').replace(/\/$/, '');
-  if (rest === '') return { html: home(ctx) }; const M = MECHS.find((x) => x.slug === rest); if (M) return { html: M === MECHS[0] ? engineArticle(ctx, M) : mechanism(ctx, M) }; if (PAGES.includes(rest)) return { html: simple(ctx, rest) };
+  if (rest === '') return { html: home(ctx) }; const M = MECHS.find((x) => x.slug === rest); if (M) return { html: M === MECHS[0] ? engineArticle(ctx, M) : mechanism(ctx, M) }; if (Object.hasOwn(SECTIONS, rest)) return { html: SECTIONS[rest][1](ctx, rest) }; if (PAGES.includes(rest)) return { html: simple(ctx, rest) };
   return { status: 404, html: notFound(ctx) };
 }
 export const staticPaths = (_d, locales) => locales.flatMap(pageUrls);
-export const searchIndex = () => MECHS.map((M) => [M.slug]);
+export const searchIndex = () => [...MECHS.map((M) => [M.slug]), ...Object.keys(SECTIONS).map((p) => [p])];
 export function sitemapFiles(origin, locales) {
-  const rows = pageUrls(locales[0]).map((u) => { const at = (l) => `${origin}${u.replace(`/${locales[0]}/`, `/${l}/`)}`; return locales.map((l) => `<url><loc>${at(l)}</loc>${locales.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${at(x)}"/>`).join('')}</url>`).join('\n'); }).join('\n');
+  const rows = pageUrls(locales[0]).filter((u) => !u.endsWith('/saved/')).map((u) => { const at = (l) => `${origin}${u.replace(`/${locales[0]}/`, `/${l}/`)}`; return locales.map((l) => `<url><loc>${at(l)}</loc>${locales.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${at(x)}"/>`).join('')}</url>`).join('\n'); }).join('\n');
   return { 'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows}\n</urlset>\n` };
 }
 export function extraFiles() { const D = new URL('./brand/img/', import.meta.url), o = {}; for (const f of readdirSync(D)) o[f === 'og.png' ? 'og.png' : `img/${f}`] = readFileSync(new URL(f, D)); return o; }

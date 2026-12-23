@@ -1,8 +1,9 @@
 // Laboratory controls, shared by every mechanism. A mechanism is described by its sim/<name>.def.mjs; the
 // simulation, the chart and every number run without 3D; lab3d.js is fetched later.
+import { access, save } from './pro.js';
 export function start(M) {
   const el = document.querySelector('[data-lab]'), LIMITS = M.limits, DEFAULTS = M.defaults, solve = M.solve;
-  const { L, loc, lab } = JSON.parse(document.getElementById('mc-config').textContent);
+  const { L, loc, lab, pay, M: MW } = JSON.parse(document.getElementById('mc-config').textContent);
   const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)], mod = (d, n = M.wrap(sim)) => ((d % n) + n) % n;
   const nf = {}; const num = (v, d = 0) => (nf[d] ||= new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d })).format(v);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 900px), (pointer: coarse)'), view = $('.view'), KEY = `mechanica.runs${M.id === 'engine' ? '' : `.${M.id}`}`;
@@ -53,10 +54,12 @@ export function start(M) {
   const runs = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }; const store = (r) => { try { localStorage.setItem(KEY, JSON.stringify(r.slice(0, 50))); return true; } catch { return false; } };
   function list() { const u = $('.runs'), r = runs(); u.replaceChildren(...r.map((x) => { const li = document.createElement('li'), a = document.createElement('button'), d = document.createElement('button'), n = clamp(x.p || {}); a.type = d.type = 'button'; a.textContent = keys.filter((k) => n[k] !== DEFAULTS[k]).map((k) => `${L.k[k]} ${fmt[k](n[k] ?? DEFAULTS[k])}`).join(', ') || L.base; a.onclick = () => change({ ...DEFAULTS, ...n }, true); d.textContent = '×'; d.setAttribute('aria-label', `${L.del}: ${a.textContent}`); d.onclick = () => { store(runs().filter((y) => y.t !== x.t)); list(); }; li.append(a, d); return li; })); $('.runs-h').hidden = !r.length; }
   const csv = () => { const { name, head, rows } = M.csv(sim), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`# ${keys.map((k) => `${k}=${p[k]}`).join(' ')}\n${[head, ...rows].map((r) => r.join(',')).join('\n')}`], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+  const allowed = async () => { const a = await access(pay); if (!a.ok) say(MW.need); return a.ok; }, picture = async (w, big) => { if (!v3) return say(MW.no3d); if (big && !await allowed()) return; save(`mechanica-${M.slug}-${w}.png`, await v3.picture(w)); wake(); };
   const acts = {
     play: () => { setRun(!run); if (run && M.locked?.(sim)) say(L.locked); if (run && el.dataset.three !== 'none') load(false); }, step: () => { setRun(false); deg = mod(Math.round(deg) + 1); }, open: () => setOpen(open ? 0 : 1), only: () => sel && isolate(only ? null : sel), hide: () => sel && hide(sel), close: () => sel && select(sel), zin: () => v3?.zoom(0.82), zout: () => v3?.zoom(1.22), three: () => load(true),
     reset: () => { hidden.clear(); only = null; v3?.home(); setOpen(0); setCase('glass'); if (sel) select(sel); marks(); change(DEFAULTS, true); }, names: (b) => { labels = !labels; b.setAttribute('aria-pressed', labels); },
     full: () => (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen?.()?.catch(() => {})), save: () => { say(store([{ t: Date.now(), p }, ...runs()]) ? L.saved : L.noStore); list(); }, csv,
+    pic: () => picture(1600, false), pic4: () => picture(3840, true), vid: async (b) => { if (!v3) return say(MW.no3d); if (!await allowed()) return; const was = run, t = b.textContent; setRun(true); b.disabled = true; b.textContent = MW.rec; try { const v = await v3.video(6); v ? save(`mechanica-${M.slug}.webm`, v) : say(MW.noVid); } finally { b.disabled = false; b.textContent = t; setRun(was); } },
     share: async () => { const u = `${location.origin}${location.pathname}${String(state()) ? `#${state()}` : ''}`; try { await navigator.clipboard.writeText(u); say(L.copied); } catch { prompt(L.copy, u); } },
   };
   $$('[data-act]').forEach((b) => b.addEventListener('click', () => { acts[b.dataset.act](b); wake(); })); $$('[data-part]').forEach((b) => b.addEventListener('click', () => select(b.dataset.part))); $$('[data-eye]').forEach((b) => b.addEventListener('click', () => hide(b.dataset.eye)));

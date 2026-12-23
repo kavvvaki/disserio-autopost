@@ -1,7 +1,9 @@
 import mech from './en.mech.mjs';
+import more from './en.more.mjs';
 
 export default {
   ...mech,
+  ...more,
   site: { tagline: 'See through the machine', skip: 'Skip to content', home: 'Laboratory', lang: 'Language', foot: 'Working models of real mechanisms. Change a dimension and see what the machine does about it.', pages: { about: 'About', privacy: 'Privacy', terms: 'Terms', contact: 'Contact' } },
   home: { title: 'Mechanica: a running engine you can see through and change', description: 'See inside a running engine in 3D. Hide and isolate parts, change compression, stroke or valve timing and watch pressure, power and clearances respond.', open: 'All about this engine', next: 'Another mechanism' },
   ui: {
