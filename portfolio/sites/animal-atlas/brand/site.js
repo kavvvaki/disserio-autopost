@@ -38,3 +38,17 @@
   addEventListener('unhandledrejection', (e) => rep((e.reason && e.reason.message) || e.reason, e.reason && e.reason.stack));
 })();
 
+// Home hero slides: crossfade every 7 s, pause when the tab is hidden or the hero is off screen, arrows and dots.
+(function () {
+  var h = document.querySelector('[data-hero]'); if (!h) return;
+  var S = h.querySelectorAll('[data-slide]'), C = h.querySelectorAll('[data-card]'), D = h.querySelectorAll('[data-dot]'), P = h.querySelector('[data-pos]'), n = S.length, i = 0, t = null, vis = true;
+  if (n < 2) return;
+  function go(k) { i = (k + n) % n; [S, C, D].forEach(function (L) { L.forEach(function (e, j) { e.classList.toggle('on', j === i); }); }); var im = S[i].querySelector('img'); if (im && im.loading === 'lazy') im.loading = 'eager'; if (P) P.textContent = (i + 1) + ' / ' + n; }
+  function run() { clearInterval(t); if (vis && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(function () { go(i + 1); }, 7000); }
+  h.querySelector('[data-next]').onclick = function () { go(i + 1); run(); };
+  h.querySelector('[data-prev]').onclick = function () { go(i - 1); run(); };
+  D.forEach(function (d, j) { d.onclick = function () { go(j); run(); }; });
+  document.addEventListener('visibilitychange', run);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; run(); }).observe(h);
+  run();
+})();

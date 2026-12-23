@@ -54,7 +54,8 @@ export async function buildAnimalData({ out, locales, log = console.log }) {
     if (!breed) { const c = chain(q); if (Object.keys(c).length) r.tax = c; if (c.genus && /^Homo$/.test(c.genus[1])) continue; }
     r.th = theme(g, r.tax?.order?.[1], r.tax?.family?.[1]);
     const ct = [...new Set((X.c || []).flatMap((c) => cont[c] || []).map((k) => CONT[k]).filter(Boolean))]; if (ct.length) r.ct = ct;
-    const lab = (qq) => exl[qq]?.l; const hb = (X.h || []).map(lab).find(Boolean); const fd = (X.f || []).map(lab).find(Boolean);
+    const lab = (qq) => exl[qq]?.l; const join = (qs, n) => { const ls = (qs || []).map(lab).filter(Boolean).slice(0, n); if (!ls.length) return null; const o = {}; for (const l of new Set(ls.flatMap(Object.keys))) { const v = [...new Set(ls.map((x) => x[l]).filter(Boolean))]; if (v.length) o[l] = v.join(', '); } return o; };
+    const hb = join(X.h, 3); const fd = join(X.f, 4); // every listed habitat / food, not just the first one
     if (hb) r.hb = hb; if (fd) r.fd = fd;
     recs[id] = r;
   }

@@ -1,5 +1,6 @@
 // Faunary server-side renderer (Worker; importable in Node for tests). Async: entity data comes from static shards.
 import { adxBlock } from '../../tools/adx.mjs';
+import HERO from './i18n/hero.mjs';
 import { entitySlug, idFromSlug, shardOf, RANK } from './slug.mjs';
 import { profilePage } from './profile-render.mjs';
 import PROFILES from './profiles/index.mjs';
@@ -92,7 +93,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
   return `<!doctype html>
 <html lang="${loc}" data-theme="dark">
 <head>
-<script>addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest('.c-art,.ent-photo,.gallery'))return;if(!i.dataset.retry){i.dataset.retry='1';var u=(i.currentSrc||i.src).replace(/\\/(\\d+)px-/,function(m,n){return '/'+(n==='500'?330:500)+'px-'});i.removeAttribute('srcset');setTimeout(function(){i.src=u},400);return}i.classList.add('gone');i.alt=''},true)</script>
+<script>addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest('.c-art,.ent-photo,.gallery,.hx-tile,.hx-slide,.ex-photo'))return;if(!i.dataset.retry){i.dataset.retry='1';var u=(i.currentSrc||i.src).replace(/\\/(\\d+)px-/,function(m,n){return '/'+(n==='500'?330:500)+'px-'});i.removeAttribute('srcset');setTimeout(function(){i.src=u},400);return}i.classList.add('gone');i.alt=''},true)</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -204,6 +205,37 @@ function dayPick(ctx) {
   return ctx.data.top.length ? ctx.data.top[d % ctx.data.top.length] : null;
 }
 
+// Cinematic home hero: full-height photo slides, glass fact card, category tiles (owner-approved design, 23.12.2026).
+const HERO_IDS = [140, 23907, 41960, 18498, 34706, 17592];
+const TILE_IDS = { mammals: 19939, birds: 25247, reptiles: 168745, fish: 164327, amphibians: 26395 };
+const HERO_LOCAL = { 140: { src: '/assets/media/lion/portrait-1280.webp', author: 'Giles Laurent', lic: 'CC BY-SA 4.0', pos: '50% 22%' } };
+const ARROW = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function heroX(ctx, total) {
+  const { loc, L, data } = ctx; const T = HERO[loc] || HERO.en; const X = X18[loc] || X18.en;
+  const pool = [...data.top, ...Object.values(data.groupTop || {}).flat()];
+  const slides = HERO_IDS.map((id) => pool.find((r) => r.id === id)).filter((r) => r && hasName(r, loc) && r.img);
+  const pic = (r, i) => { const lo = HERO_LOCAL[r.id]; const src = lo ? lo.src : thumb(r.img, r.ih, 1280); const set = lo ? '' : ` srcset="${thumb(r.img, r.ih, 960)} 960w, ${src} 1280w" sizes="(max-width:700px) 100vw, 62vw"`;
+    return `<figure class="hx-slide${i ? '' : ' on'}" data-slide="${i}"><img src="${src}"${set} alt="${esc(nameOf(r, loc))}" style="object-position:${lo?.pos || '50% 35%'}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`; };
+  const credit = (r) => { const lo = HERO_LOCAL[r.id]; return lo ? `${esc(T.photo)}: ${esc(lo.author)}, ${esc(lo.lic)}` : `${esc(T.photo)}: <a href="${filePage(r.img)}" rel="noopener">Wikimedia Commons</a>`; };
+  const cardOf = (r, i) => { const st = r.s && L.status[r.s]; const facts = [[L.f.weight, fmtMass(loc, L, r.m)], [X.where, (r.ct || []).map((c) => X[c]).filter(Boolean).join(', ')], [L.f.family, r.fa]].filter(([, v]) => v);
+    return `<div class="hx-card-i${i ? '' : ' on'}" data-card="${i}"><h2>${esc(nameOf(r, loc))}</h2>${r.tn ? `<p class="hx-lat">${esc(r.tn)}</p>` : ''}${st ? `<span class="hx-badge r-${r.s}"><b></b>${esc(st[0])}</span>` : ''}${r.d?.[loc] ? `<p class="hx-desc">${esc(cap(r.d[loc], loc))}</p>` : ''}<dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><a class="hx-more" href="${eUrl(loc, r)}">${esc(T.more)}</a><p class="hx-credit">${credit(r)}</p></div>`; };
+  const tileG = ['mammals', 'birds', 'reptiles', 'fish', 'amphibians'].filter((g) => count(ctx, g) > 0);
+  const tile = (g, r, href, label, n) => `<a class="hx-tile" href="${href}">${r ? `<img src="${thumb(r.img, r.ih, 500)}" alt="" loading="lazy" decoding="async">` : ''}<span class="hx-go" aria-hidden="true">${ARROW}</span><span class="hx-t"><small>${nf(loc, n, 0)}</small><b>${esc(label)}</b></span></a>`;
+  const bt = (data.breedsTop?.dog || [])[0];
+  const breedsN = BREEDS.reduce((a, g) => a + count(ctx, g), 0);
+  return `<section class="hx" data-hero>
+<div class="hx-slides">${slides.map(pic).join('')}</div>
+<div class="hx-in">
+<div class="hx-copy"><p class="hx-kick">${esc(T.k)}</p><h1>${T.h1}</h1><p class="hx-lead">${esc(fill(T.lead, { n: total }))}</p>
+<div class="hx-cta"><a class="btn hx-btn" href="${urls.animals(loc)}">${esc(T.go)} ${ARROW}</a><a class="hx-quiz" href="${urls.quiz(loc)}"><i aria-hidden="true">?</i>${esc(X.quiz)}</a></div></div>
+${slides.length > 1 ? `<div class="hx-pager"><button type="button" data-prev aria-label="${esc(T.prev)}">‹</button><span data-pos>1 / ${slides.length}</span>${slides.map((_, i) => `<i class="${i ? '' : 'on'}" data-dot="${i}"></i>`).join('')}<button type="button" data-next aria-label="${esc(T.next)}">›</button></div>` : ''}
+<aside class="hx-card" aria-live="polite">${slides.map(cardOf).join('')}</aside>
+</div>
+<div class="hx-tiles">${tileG.map((g) => tile(g, (data.groupTop[g] || []).find((r) => r.id === TILE_IDS[g]) || (data.groupTop[g] || []).find((r) => !HERO_IDS.includes(r.id)), urls.group(loc, g), L.groups[g][1], count(ctx, g))).join('')}${tile('breeds', bt, urls.breeds(loc), L.site.nav.breeds, breedsN)}</div>
+<p class="hx-foot"><b>${esc(T.data)}:</b> Wikidata, GBIF, IUCN Red List, Wikimedia Commons</p>
+</section>`;
+}
+
 function home(ctx) {
   const { loc, L, data } = ctx; const H = L.home; const S = L.site; const X = X18[loc] || X18.en;
   const top = data.top.filter((r) => hasName(r, loc));
@@ -216,16 +248,7 @@ function home(ctx) {
   const total = nf(loc, data.total || 0, 0);
   const facts = day ? [[L.f.weight, fmtMass(loc, L, day.m)], [L.f.length, fmtLen(loc, L, day.len || day.h)], [L.f.lifespan, fmtLife(loc, L, day.life)], [X.where, (day.ct || []).map((c) => X[c]).join(', ')]].filter(([, v]) => v) : [];
   const body = `
-<section class="hero2">
-<div class="wrap hero2-grid">
-<div class="hero2-copy">
-<p class="kicker">${esc(H.kicker)}</p><h1>${H.h1}</h1><p class="lead">${esc(H.lead)}</p>
-<button class="hero-search" type="button" data-search><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(S.search)}</span><kbd>/</kbd></button>
-<div class="cta"><a class="btn" href="${urls.pack(loc)}">${esc(X.packOpen)} <span aria-hidden="true">✦</span></a><a class="btn ghost" href="${urls.quiz(loc)}">${esc(X.quiz)}</a></div>
-<p class="counter"><b>${total}</b> ${esc(fill(S.count, { n: '' }).trim())}</p>
-</div>
-<div class="ring-wrap"><div class="ring" data-ring aria-label="${esc(X.deckHint)}">${ring.map((r, i) => `<div class="ring-slot" style="--i:${i};--n:${ring.length}">${card(ctx, r, { eager: i < 3 })}</div>`).join('')}</div><p class="ring-hint">${esc(X.deckHint)}</p></div>
-</div></section>
+${heroX(ctx, total)}
 ${day ? `<section class="wrap day2" data-day>
 <div class="day2-card">${card(ctx, day, { big: true })}</div>
 <div class="day2-copy"><p class="kicker"><span class="pulse"></span>${esc(X.dayTitle)} · <time data-today></time></p><h2 data-day-name>${esc(dayName)}</h2>${day.tn ? `<p class="latin"><i data-day-latin>${esc(day.tn)}</i></p>` : ''}<p class="day2-desc" data-day-desc>${esc(cap(day.d?.[loc] || '', loc))}</p>
@@ -244,7 +267,7 @@ ${day ? `<section class="wrap day2" data-day>
 <section class="wrap block cmp-teaser"><div><h2>${esc(H.compareTitle)}</h2><p class="sub">${esc(H.compareLead)}</p><a class="btn" href="${urls.compare(loc)}">${esc(H.cta2)} →</a></div>${sizeSvg(ctx, top.find((r) => r.len || r.h) || top[0], 'teaser')}</section>
 <div class="wrap">${faqHtml(S, H.faq)}</div>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Faunary', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc, description: H.description, publisher: { '@type': 'Organization', name: 'Disserio', url: 'https://disserio.com' }, potentialAction: { '@type': 'SearchAction', target: `${ctx.origin}${urls.animals(loc)}?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, faqLd(H.faq)];
-  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: altsAll(ctx, urls.home), body, ld, bodyClass: 'is-home', preloadImg: ring[0] ? thumb(ring[0].img, ring[0].ih, 330) : null });
+  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: altsAll(ctx, urls.home), body, ld, bodyClass: 'is-home', preloadImg: '/assets/media/lion/portrait-1280.webp' });
 }
 
 function playPage(ctx, kind) {
@@ -391,20 +414,24 @@ async function entity(ctx, g, slug) {
   const credit = r.img ? `<figcaption class="credit">${esc(f.photo)}: <a href="${filePage(r.img)}" rel="nofollow noopener" target="_blank">${esc(r.cr?.[0] || 'Wikimedia Commons')}</a>${r.cr?.[1] ? `, ${esc(r.cr[1])}` : ''}</figcaption>` : '';
   const groupL = L.groups[g][1];
   const items = [['Faunary', urls.home(loc)], [breed ? L.home.breedsTitle : S.nav.explore, breed ? urls.breeds(loc) : urls.animals(loc)], [groupL, urls.group(loc, g)], [name, canonical]];
-  const body = `<article class="entity" style="--acc:${accOf(g)}">
-${r.img ? `<div class="entity-bg" style="background-image:url('${thumb(r.img, r.ih, 960)}')" aria-hidden="true"></div>` : ''}
-<div class="wrap">${crumbs(ctx, items)}
-<div class="entity-grid">
-<figure class="entity-card">${card(ctx, r, { big: true, eager: true, href: false, flip: true })}${true ? `<button class="flip-btn" type="button" data-flip>↻ ${esc(f.flip)}</button>` : ''}${credit}</figure>
-<div class="entity-copy">
-<p class="kicker">${esc(L.groups[g][0])}${s && !breed ? ` · <span class="rar r-${s}">${esc(L.status[s][1])}</span>` : ''}</p>
-<h1>${esc(name)}</h1>${r.tn && !breed && r.tn.toLowerCase() !== name.toLowerCase() ? `<p class="latin"><i>${esc(r.tn)}</i></p>` : ''}
-${descr ? `<p class="descr">${esc(descr)}</p>` : ''}
+  const key = [[f.weight, mass], [hgt ? f.height : f.length, hgt || len], [f.lifespan, life], [X.where, (r.ct || []).map((c) => X[c]).join(', ')], [X.habitat, cap(r.hb?.[loc] || '', loc)], [X.diet, cap(r.fd?.[loc] || '', loc)]].filter(([, v]) => v);
+  const body = `<article class="entity ex" style="--acc:${accOf(g)}">
+<section class="ex-hero${r.img ? '' : ' no-photo'}">
+${r.img ? `<figure class="ex-photo"><img src="${thumb(r.img, r.ih, 1280)}" srcset="${thumb(r.img, r.ih, 960)} 960w, ${thumb(r.img, r.ih, 1280)} 1280w" sizes="(max-width:800px) 100vw, 64vw" alt="${esc(name)}" fetchpriority="high" decoding="async"></figure>` : ''}
+<div class="ex-in">${crumbs(ctx, items)}
+<div class="ex-grid">
+<div class="ex-copy">
+<p class="ex-kick">${esc(L.groups[g][0])}</p>
+<h1>${esc(name)}</h1>${r.tn && !breed && r.tn.toLowerCase() !== name.toLowerCase() ? `<p class="ex-lat"><i>${esc(r.tn)}</i></p>` : ''}
+${descr ? `<p class="ex-descr">${esc(descr)}</p>` : ''}
+<div class="ex-act">${wikiT ? `<a class="btn" href="https://${wikiL}.wikipedia.org/wiki/${encodeURIComponent(wikiT.replace(/ /g, '_'))}" rel="noopener" target="_blank">${esc(f.wiki)}</a>` : ''}<a class="btn ghost" href="${urls.compare(loc)}#${r.id}">${esc(f.compareWith)}</a></div>
+</div>
+<aside class="ex-card">${s && !breed ? `<span class="hx-badge r-${s}"><b></b>${esc(statusName)}</span>` : ''}<dl>${key.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${credit ? credit.replace('figcaption class="credit"', 'p class="hx-credit"').replace('</figcaption>', '</p>') : ''}</aside>
+</div></div></section>
+<div class="wrap ex-body">
 <p class="lead">${esc(lead)}</p>
 <dl class="facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
 ${s && !breed ? `<div class="status-box"><h2>${esc(f.status)}</h2>${iucnScale(L, s)}<p>${esc(T.statusExpl[s])}</p></div>` : ''}
-<div class="entity-actions">${wikiT ? `<a class="btn ghost" href="https://${wikiL}.wikipedia.org/wiki/${encodeURIComponent(wikiT.replace(/ /g, '_'))}" rel="noopener" target="_blank">${esc(f.wiki)} ↗</a>` : ''}<a class="btn ghost" href="${urls.compare(loc)}#${r.id}">${esc(f.compareWith)}</a></div>
-</div></div>
 ${(r.len || r.h) ? `<section class="block"><h2>${esc(f.size)}</h2>${sizeSvg(ctx, r)}${ratio ? `<p class="sub">${esc(ratio)}</p>` : ''}</section>` : ratio ? `<p class="sub">${esc(ratio)}</p>` : ''}
 ${r.map ? `<section class="block range"><h2>${esc(f.range)}</h2><figure><img src="${thumb(r.map, mapHash(r), 960)}" alt="${esc(f.range)}: ${esc(name)}" loading="lazy" decoding="async"></figure></section>` : ''}
 ${rel.length ? `<section class="block"><h2>${esc(relTitle)}</h2>${deck(rel.map((x) => card(ctx, x)), 'rail-grid')}</section>` : ''}
@@ -416,7 +443,7 @@ ${qa.length ? faqHtml(S, qa) : ''}
   const description = fill(breed ? T.descriptionBreed : T.description, { name, latin: r.tn || name, kind, facts: facts.slice(0, 2).join(' '), status: low(L, loc, statusName), origin: origin || '—' }).replace(/\s+/g, ' ').slice(0, 300);
   const ld = [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'WebPage', name: title, inLanguage: loc, about: { '@type': 'Thing', name, alternateName: r.tn || undefined, sameAs: [`https://www.wikidata.org/wiki/Q${r.id}`] }, primaryImageOfPage: r.img ? { '@type': 'ImageObject', contentUrl: thumb(r.img, r.ih, 960), creditText: r.cr?.[0] || 'Wikimedia Commons', license: filePage(r.img), acquireLicensePage: filePage(r.img) } : undefined }];
   if (qa.length) ld.push(faqLd(qa));
-  return { html: shell(ctx, { title, description, path: canonical, alts, body, ld, robots: indexable ? null : 'noindex,follow', ogImage: r.img ? thumb(r.img, r.ih, 960) : null, preloadImg: thumb(r.img, r.ih, 500) }) };
+  return { html: shell(ctx, { title, description, path: canonical, alts, body, ld, robots: indexable ? null : 'noindex,follow', ogImage: r.img ? thumb(r.img, r.ih, 960) : null, preloadImg: r.img ? thumb(r.img, r.ih, 1280) : null, bodyClass: r.img ? 'is-ex' : '' }) };
 }
 const mapHash = (r) => r.mh;
 

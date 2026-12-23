@@ -5,7 +5,7 @@ export default {
   locales: ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'],
   defaultLocale: 'en',
   indexable: true,
-  css: ['brand/fonts.css', 'brand/site.css', 'brand/profile.css'],
+  css: ['brand/fonts.css', 'brand/site.css', 'brand/profile.css', 'brand/v2.css'],
   app: 'app/faunary.js',
   siteJs: 'brand/site.js',
   bundles: { 'profile.js': 'app/profile.js', 'map.js': 'app/map.js' },
