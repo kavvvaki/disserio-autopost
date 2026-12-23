@@ -285,3 +285,37 @@ export function sitemapFiles(origin, locales, built) {
 const IMG = new URL('./brand/img/', import.meta.url);
 const OGP = new URL('./brand/og.png', import.meta.url);
 export const extraFiles = () => { const out = {}; try { out['og.png'] = readFileSync(OGP); } catch {} try { for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) out[`img/${f}`] = readFileSync(new URL(f, IMG)); } catch {} return out; };
+// llms.txt for AI assistants: what the site is, that it is satire, and a map of its real tools (llmstxt.org).
+export function llmsTxt(origin, locales) {
+  const u = (p) => `${origin}${p}`, L = 'en';
+  const app = (a) => `- [${tr(a.t, L)} (form ${a.form})](${u(urls.app(L, a))}): ${tr(a.d, L)}`;
+  return `# Normal Life Office
+
+> A satirical "government office" where you apply for things that ought to be normal (affordable rent, a weekend, a doctor before 2040) and get an official-looking rejection with a stamp, a case number and a legal-sounding reason. Made by Disserio. Nothing here is a real agency, form or decision.
+
+Everything runs in the visitor's browser: names and text typed into forms are not sent to a server. Shared decision links carry only the form type, the typed name and the case number. Available in ${locales.length} languages; each page has a language switcher and hreflang links.
+
+## Tools
+
+- [Applications](${u(urls.apply(L))}): 32 forms across 8 departments; each returns a stamped decision document that can be downloaded or shared.
+- [Normality test](${u(urls.test(L))}): 10 questions, a verdict in 5 levels and a certificate.
+- [Appeal maze](${u(urls.appeal(L))}): a short branching game about appealing a decision.
+- [Queue](${u(urls.queue(L))}) and [full-screen call board](${u(urls.board(L))}): a take-a-number queue simulation.
+- [Certificates](${u(urls.certs(L))}): printable certificates for small achievements (surviving Monday, answering an email the same day).
+- [Departments](${u(urls.depts(L))})
+
+## Forms
+
+${APPS.map(app).join('\n')}
+
+## Languages
+
+${locales.map((l) => `- [${NATIVE[l] || l}](${u(urls.home(l))})`).join('\n')}
+
+## Notes
+
+- Wait times, queue positions and case numbers are generated for fun (simulation), not real data.
+- [About](${u(`/${L}/about/`)}), [Privacy](${u(`/${L}/privacy/`)}), [Terms](${u(`/${L}/terms/`)}), contact: info@soavtor.org
+- [Sitemap](${u('/sitemap.xml')})
+`;
+}

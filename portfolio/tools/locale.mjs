@@ -13,23 +13,25 @@ export const COUNTRY_LANGS = {
   MX: ['es'], GT: ['es'], HN: ['es'], SV: ['es'], NI: ['es'], CR: ['es'], PA: ['es'], CU: ['es'], DO: ['es'], PR: ['es', 'en'], CO: ['es'], VE: ['es'], EC: ['es'], PE: ['es'], BO: ['es'], CL: ['es'], AR: ['es'], UY: ['es'], PY: ['es', 'gn'], BR: ['pt'],
   ET: ['am'], TZ: ['sw', 'en'], UG: ['en', 'sw'], RW: ['rw', 'fr', 'en'], SN: ['fr'], CI: ['fr'], CM: ['fr', 'en'], CD: ['fr'], ML: ['fr'], BF: ['fr'], NE: ['fr'], MG: ['mg', 'fr'], AO: ['pt'], MZ: ['pt'],
 };
-const short = (s) => String(s || '').toLowerCase().split(/[-_]/)[0];
+// Old or alternative codes browsers still send: Norwegian 'no'/'nn' → 'nb', Hebrew 'iw', Indonesian 'in'.
+export const ALIASES = { no: 'nb', nn: 'nb', iw: 'he', in: 'id', ji: 'yi' };
+const short = (s) => { const c = String(s || '').toLowerCase().split(/[-_]/)[0]; return ALIASES[c] || c; };
 // Server side (Worker): request headers and Cloudflare's country.
 export function pickLocale({ cookie = '', acceptLanguage = '', country = '' }, locales, def = 'en') {
   const saved = /(?:^|;\s*)lang=([a-z]{2,3})/.exec(cookie)?.[1];
   if (saved && locales.includes(saved)) return saved;
   const browser = acceptLanguage.toLowerCase().split(',').map((p) => short(p.trim().split(';')[0])).filter(Boolean);
   const fromBrowser = browser.find((l) => locales.includes(l)); if (fromBrowser) return fromBrowser;
-  const fromCountry = (COUNTRY_LANGS[country] || []).find((l) => locales.includes(l)); if (fromCountry) return fromCountry;
+  const fromCountry = (COUNTRY_LANGS[country] || []).map((l) => ALIASES[l] || l).find((l) => locales.includes(l)); if (fromCountry) return fromCountry;
   return locales.includes(def) ? def : locales[0];
 }
 // Client side (static root page): the same order, as an inline script. Country comes from Cloudflare's
 // /cdn-cgi/trace, only when the browser languages match nothing.
 export function rootScript(locales, def = 'en') {
-  const map = {}; for (const [c, ls] of Object.entries(COUNTRY_LANGS)) { const hit = ls.find((l) => locales.includes(l)); if (hit) map[c] = hit; }
-  return `(function(){var L=${JSON.stringify(locales)},M=${JSON.stringify(map)},go=function(l){location.replace('/'+l+'/'+location.search)};
+  const map = {}; for (const [c, ls] of Object.entries(COUNTRY_LANGS)) { const hit = ls.map((l) => ALIASES[l] || l).find((l) => locales.includes(l)); if (hit) map[c] = hit; }
+  return `(function(){var L=${JSON.stringify(locales)},M=${JSON.stringify(map)},A=${JSON.stringify(ALIASES)},go=function(l){location.replace('/'+l+'/'+location.search)};
 var m=/(?:^|;\\s*)lang=([a-z]{2,3})/.exec(document.cookie);if(m&&L.indexOf(m[1])>-1)return go(m[1]);
-var s=navigator.languages||[navigator.language||''];for(var i=0;i<s.length;i++){var c=String(s[i]).toLowerCase().split(/[-_]/)[0];if(L.indexOf(c)>-1)return go(c)}
+var s=navigator.languages||[navigator.language||''];for(var i=0;i<s.length;i++){var c=String(s[i]).toLowerCase().split(/[-_]/)[0];c=A[c]||c;if(L.indexOf(c)>-1)return go(c)}
 var t=setTimeout(function(){go('${def}')},1500);fetch('/cdn-cgi/trace').then(function(r){return r.text()}).then(function(x){var k=(/loc=([A-Z]{2})/.exec(x)||[])[1];clearTimeout(t);go(M[k]||'${def}')}).catch(function(){clearTimeout(t);go('${def}')})})()`;
 }
 // Remembers a language the visitor picks in any switcher (links carry hreflang), for a year.

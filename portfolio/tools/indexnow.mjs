@@ -1,8 +1,11 @@
-// Submits every sitemap URL of each portfolio host to IndexNow (Bing, Yandex, Seznam, Naver). node tools/indexnow.mjs
+// Submits every sitemap URL of each portfolio host to IndexNow (Bing, Yandex, Seznam, Naver).
+// node tools/indexnow.mjs            → every Worker host in wrangler.jsonc
+// node tools/indexnow.mjs host ...   → only the hosts given (static sites deploy step)
 import { readFileSync } from 'node:fs';
 const cfg = readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
 const key = /"INDEXNOW_KEY":\s*"([a-f0-9]+)"/.exec(cfg)?.[1];
-const hosts = [...new Set([...cfg.matchAll(/"pattern":\s*"([a-z0-9-]+\.disserio\.com)/g)].map((m) => m[1]))];
+const args = process.argv.slice(2).filter((h) => /^[a-z0-9-]+\.disserio\.com$/.test(h));
+const hosts = args.length ? args : [...new Set([...cfg.matchAll(/"pattern":\s*"([a-z0-9-]+\.disserio\.com)/g)].map((m) => m[1]))];
 for (const host of hosts) {
   const index = await (await fetch(`https://${host}/sitemap.xml`)).text();
   const maps = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
