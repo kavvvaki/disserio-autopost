@@ -13,7 +13,8 @@
     "d3-transition": "^3.0.2",
     "d3-zoom": "^3.0.1",
     "esbuild": "^0.25.0",
-    "playwright": "^1.50.0"
+    "playwright": "^1.50.0",
+    "three": "^0.188.0"
   },
   "dependencies": {
     "motion": "^15.0.3"
