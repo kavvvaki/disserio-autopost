@@ -33,7 +33,8 @@ const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(pathToFileURL(
 const origin = `https://${cfg.host}`; const built = new Date().toISOString().slice(0, 10);
 const ctxFor = (loc) => ({ locales: cfg.locales, loc, L: Ls[loc], assets, origin, built, adsense: cfg.ads?.adsense || null, adsterra: cfg.ads?.adsterra || null });
 let n = 0; const refs = new Map(); // local image path -> first page that uses it
-for (const p of R.staticPaths(null, cfg.locales)) {
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // dev preview: render only matching paths (asset gate still runs)
+for (const p of R.staticPaths(null, cfg.locales).filter((x) => !ONLY || ONLY.test(x))) {
   const loc = p.split('/')[1]; const r = await R.route(ctxFor(loc), p);
   if (r.status) throw new Error(`static path ${p} returned ${r.status}`);
   const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string

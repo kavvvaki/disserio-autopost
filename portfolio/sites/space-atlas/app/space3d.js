@@ -23,7 +23,7 @@ export const WORLDS = {
   venus: { r: 0.949, tilt: 177.4, rot: -5832.5, atm: [1, 0.82, 0.5], map: 'venus_atmosphere', atmK: 1.4 },
   earth: { r: 1, tilt: 23.44, rot: 23.93, atm: [0.35, 0.62, 1], earth: true },
   moon: { r: 0.273, tilt: 6.68, rot: 655.7, atm: null, map: 'moon' },
-  mars: { r: 0.532, tilt: 25.19, rot: 24.62, atm: [1, 0.55, 0.38], map: 'mars', atmK: 0.6 },
+  mars: { r: 0.532, tilt: 25.19, rot: 24.62, atm: [1, 0.55, 0.38], map: 'mars', atmK: 0.6, sat: 0.72 },
   jupiter: { r: 11.21, tilt: 3.13, rot: 9.93, atm: [0.95, 0.8, 0.62], map: 'jupiter', atmK: 0.7 },
   saturn: { r: 9.45, tilt: 26.73, rot: 10.66, atm: [0.98, 0.88, 0.66], map: 'saturn', atmK: 0.6, rings: true },
   uranus: { r: 4.01, tilt: 97.77, rot: -17.24, atm: [0.6, 0.92, 0.95], map: 'uranus', atmK: 0.9 },
@@ -33,11 +33,11 @@ export const WORLDS = {
 const VERT = `varying vec3 vN; varying vec3 vW; varying vec2 vUv;
 void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`;
 // One shader for every body: day side lit by the Sun, a soft terminator, a thin rim of atmosphere; Earth adds city lights and clouds.
-const FRAG = `uniform sampler2D map; uniform sampler2D night; uniform sampler2D brc; uniform vec3 sun; uniform vec3 atm; uniform float atmK; uniform float isEarth; uniform float emissive; uniform float cloudShift; uniform float fade; uniform float amb;
+const FRAG = `uniform sampler2D map; uniform sampler2D night; uniform sampler2D brc; uniform vec3 sun; uniform vec3 atm; uniform float atmK; uniform float isEarth; uniform float emissive; uniform float cloudShift; uniform float fade; uniform float amb; uniform float sat;
 varying vec3 vN; varying vec3 vW; varying vec2 vUv;
 void main(){
   vec3 n = normalize(vN); vec3 v = normalize(cameraPosition - vW); float d = dot(n, sun);
-  vec3 day = texture2D(map, vUv).rgb;
+  vec3 day = texture2D(map, vUv).rgb; day = mix(vec3(dot(day, vec3(0.299, 0.587, 0.114))), day, sat);
   float lit = smoothstep(-0.08, 0.22, d);
   vec3 col = day * (amb + 1.06 * max(d, 0.0));
   if (isEarth > 0.5) {
@@ -69,7 +69,7 @@ export function makeBody(name, radius, sunDir) {
   const u = {
     map: { value: W.earth ? tex('earth_day') : tex(W.map) }, night: { value: W.earth ? tex('earth_night') : null }, brc: { value: W.earth ? tex('earth_brc', false) : null },
     sun: { value: sunDir }, atm: { value: new THREE.Color(...(W.atm || [0, 0, 0])) }, atmK: { value: W.atm ? (W.atmK ?? 1) : 0 },
-    isEarth: { value: W.earth ? 1 : 0 }, amb: { value: 0.055 }, emissive: { value: W.emissive ? 1 : 0 }, cloudShift: { value: 0 }, fade: { value: 1 },
+    isEarth: { value: W.earth ? 1 : 0 }, amb: { value: 0.055 }, sat: { value: W.sat ?? 1 }, emissive: { value: W.emissive ? 1 : 0 }, cloudShift: { value: 0 }, fade: { value: 1 },
   };
   const tilt = new THREE.Group(); tilt.rotation.z = THREE.MathUtils.degToRad(Math.min(W.tilt, 180 - W.tilt) * Math.sign(90 - W.tilt || 1)); g.add(tilt);
   const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, transparent: true });
