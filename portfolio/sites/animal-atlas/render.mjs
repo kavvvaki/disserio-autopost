@@ -207,7 +207,7 @@ function dayPick(ctx) {
 
 // Cinematic home hero: full-height photo slides, glass fact card, category tiles (owner-approved design, 23.12.2026).
 const HERO_IDS = [140, 23907, 41960, 18498, 34706, 17592];
-const TILE_IDS = { mammals: 19939, birds: 25247, reptiles: 168745, fish: 164327, amphibians: 26395 };
+const TILE_IDS = { mammals: 19939, birds: 25307, reptiles: 168745, fish: 123141, amphibians: 26395 };
 const HERO_LOCAL = { 140: { src: '/assets/media/lion/portrait-1280.webp', author: 'Giles Laurent', lic: 'CC BY-SA 4.0', pos: '50% 22%' } };
 const ARROW = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function heroX(ctx, total) {
@@ -228,8 +228,7 @@ function heroX(ctx, total) {
 <div class="hx-in">
 <div class="hx-copy"><p class="hx-kick">${esc(T.k)}</p><h1>${T.h1}</h1><p class="hx-lead">${esc(fill(T.lead, { n: total }))}</p>
 <div class="hx-cta"><a class="btn hx-btn" href="${urls.animals(loc)}">${esc(T.go)} ${ARROW}</a><a class="hx-quiz" href="${urls.quiz(loc)}"><i aria-hidden="true">?</i>${esc(X.quiz)}</a></div></div>
-${slides.length > 1 ? `<div class="hx-pager"><button type="button" data-prev aria-label="${esc(T.prev)}">‹</button><span data-pos>1 / ${slides.length}</span>${slides.map((_, i) => `<i class="${i ? '' : 'on'}" data-dot="${i}"></i>`).join('')}<button type="button" data-next aria-label="${esc(T.next)}">›</button></div>` : ''}
-<aside class="hx-card" aria-live="polite">${slides.map(cardOf).join('')}</aside>
+<aside class="hx-card">${slides.length > 1 ? `<div class="hx-pager"><button type="button" data-prev aria-label="${esc(T.prev)}">‹</button><span data-pos>1 / ${slides.length}</span>${slides.map((_, i) => `<i class="${i ? '' : 'on'}" data-dot="${i}"></i>`).join('')}<button type="button" data-next aria-label="${esc(T.next)}">›</button></div>` : ''}<div aria-live="polite">${slides.map(cardOf).join('')}</div></aside>
 </div>
 <div class="hx-tiles">${tileG.map((g) => tile(g, (data.groupTop[g] || []).find((r) => r.id === TILE_IDS[g]) || (data.groupTop[g] || []).find((r) => !HERO_IDS.includes(r.id)), urls.group(loc, g), L.groups[g][1], count(ctx, g))).join('')}${tile('breeds', bt, urls.breeds(loc), L.site.nav.breeds, breedsN)}</div>
 <p class="hx-foot"><b>${esc(T.data)}:</b> Wikidata, GBIF, IUCN Red List, Wikimedia Commons</p>

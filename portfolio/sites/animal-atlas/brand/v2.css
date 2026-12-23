@@ -117,3 +117,6 @@ section.block h2, .block-h h2 { font-size: clamp(28px, 3.2vw, 44px); }
   .ex h1 { font-size: clamp(38px, 11vw, 56px); }
 }
 .entity.ex { padding-top: 0; margin-top: 0; } .entity.ex .entity-bg { display: none; }
+.hx-pager { position: static; justify-content: flex-end; margin: -8px -6px 8px 0; }
+.nav a { white-space: nowrap; }
+@media (max-width: 1240px) { .nav a:nth-child(n+4) { display: none; } .search-btn span, .search-btn kbd { display: none; } }
