@@ -5,12 +5,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 $('[data-theme-toggle]')?.addEventListener('click', () => {
   const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = t; try { localStorage.setItem('my.theme', t); } catch {}
+  document.documentElement.dataset.theme = t; try { localStorage.setItem('my.theme2', t); } catch {}
 });
 
 // ---------- search ----------
-(() => {
-  const form = $('[data-find]'); if (!form) return; const input = $('input', form), out = $('.find-res', form); let idx = null, sel = -1;
+$$('[data-find]').forEach((form) => {
+  const input = $('input', form), out = $('.find-res', form); let idx = null, sel = -1;
   const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
   const load = () => idx || fetch(C.index).then((r) => r.json()).then((d) => (idx = d.map((r) => ({ s: r[0], o: r[1], img: r[2], lat: r[3], n: r.slice(3), k: r.slice(3).map(norm) }))));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -24,7 +24,7 @@ $('[data-theme-toggle]')?.addEventListener('click', () => {
   });
   input.addEventListener('keydown', (e) => { const a = $$('a[href]', out); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!a.length) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.setAttribute('aria-selected', i === sel)); } if (e.key === 'Enter') { e.preventDefault(); const t = a[sel] || a[0]; if (t) location.href = t.href; } if (e.key === 'Escape') out.classList.remove('open'); });
   document.addEventListener('click', (e) => { if (!form.contains(e.target)) out.classList.remove('open'); });
-})();
+});
 
 // ---------- identification key ----------
 (() => {

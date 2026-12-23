@@ -5,6 +5,8 @@ import DATA from './data/fungi.json' with { type: 'json' };
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
 const PAGE_SLUGS = ['about', 'privacy', 'terms', 'contact'];
+import XS from './i18n/x.mjs';
+const LICHEN_CLS = /Lecanoro|Arthonio|Lichino/;
 const MAIL = 'info@soavtor.org';
 export const FACETS = ['edib', 'hym', 'cap', 'stipe', 'spore', 'eco'];
 const EDIB = ['deadly', 'poisonous', 'psychoactive', 'caution', 'inedible', 'cooked', 'edible', 'choice'];
@@ -18,7 +20,7 @@ const nf = (loc, v) => new Intl.NumberFormat(loc === 'kk' ? 'kk-KZ' : loc).forma
 const slugify = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---------- data ----------
-const SP = DATA.species.map((s, i) => ({ ...s, rank: i + 1, ed: s.m.edib?.[0] || null }));
+const SP = DATA.species.map((s, i) => ({ ...s, rank: i + 1, ed: s.m.edib?.[0] || null, lichen: LICHEN_CLS.test(s.cls) }));
 const BY = new Map(SP.map((s) => [s.slug, s]));
 const FAMS = Object.entries(SP.reduce((a, s) => (s.fam && (a[s.fam] = (a[s.fam] || 0) + 1), a), {})).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([f]) => f);
 const FAMSET = new Set(FAMS);
@@ -39,7 +41,7 @@ const rng = (seed) => () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) /
 export const urls = {
   home: (l) => `/${l}/`, sp: (l, s) => `/${l}/species/${s.slug}/`, fam: (l, f) => `/${l}/family/${slugify(f)}/`, fams: (l) => `/${l}/families/`,
   facet: (l, f, v) => `/${l}/${f === 'edib' ? 'edibility' : f === 'spore' ? 'spore-print' : f === 'hym' ? 'under-cap' : f === 'cap' ? 'cap-shape' : f === 'stipe' ? 'stem' : 'ecology'}/${v.replace(/-mushroom-cap$|-stipe$/, '')}/`,
-  edib: (l) => `/${l}/edibility/`, spores: (l) => `/${l}/spore-print/`, list: (l) => `/${l}/species/`, idk: (l) => `/${l}/identify/`, page: (l, p) => `/${l}/${p}/`,
+  edib: (l) => `/${l}/edibility/`, spores: (l) => `/${l}/spore-print/`, list: (l) => `/${l}/species/`, idk: (l) => `/${l}/identify/`, lichens: (l) => `/${l}/lichens/`, page: (l, p) => `/${l}/${p}/`,
 };
 const FACET_PATH = { edibility: 'edib', 'spore-print': 'spore', 'under-cap': 'hym', 'cap-shape': 'cap', stem: 'stipe', ecology: 'eco' };
 const valFromSlug = (f, slug) => VALUES[f].find((v) => v.replace(/-mushroom-cap$|-stipe$/, '') === slug);
@@ -82,10 +84,10 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langMenu = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}><b>${l.toUpperCase()}</b> ${NATIVE[l]}</a>`).join('');
   const cfg = { loc, none: S.none, index: assets['index.json'], ...(live || {}) };
-  const nav = [['species', urls.list(loc)], ['identify', urls.idk(loc)], ['edibility', urls.edib(loc)], ['spores', urls.spores(loc)], ['families', urls.fams(loc)]];
+  const X = XS[loc] || XS.en; const nav = [['species', urls.list(loc), S.nav.species], ['identify', urls.idk(loc), S.nav.identify], ['edibility', urls.edib(loc), S.nav.edibility], ['spores', urls.spores(loc), S.nav.spores], ['lichens', urls.lichens(loc), X.lichens], ['families', urls.fams(loc), S.nav.families]];
   const sub = ['ru', 'uk', 'kk'].includes(loc) ? 'cyrillic' : loc === 'vi' ? 'vietnamese' : 'latin';
   return `<!doctype html>
-<html lang="${loc}" data-theme="dark">
+<html lang="${loc}" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -93,11 +95,11 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
 <meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${canon}">${altLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mycora"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${L.meta.og}">${image ? `<meta property="og:image" content="${image}">` : ''}<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
-<meta name="theme-color" content="#16110d">
+<meta name="theme-color" content="#f1f5ed">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://inaturalist-open-data.s3.amazonaws.com">
-<link rel="preload" href="/assets/fonts/alegreya-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(localStorage.getItem('my.theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/${sub === 'latin' ? 'space-grotesk-latin' : `inter-${sub}`}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('my.theme2')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
@@ -106,7 +108,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <a class="skip" href="#main">${esc(S.skip)}</a>
 <header class="top"><div class="wrap top-in">
 <a class="logo" href="${urls.home(loc)}">${MARK}<span>Mycora</span></a>
-<nav class="nav" aria-label="main">${nav.map(([k, h]) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(S.nav[k])}</a>`).join('')}</nav>
+<nav class="nav" aria-label="main">${nav.map(([k, h, t]) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
 <form class="find" role="search" data-find><label class="sr" for="q">${esc(S.search)}</label>${ICON_SEARCH}<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(S.search)}"><ul class="find-res" role="listbox"></ul></form>
 <details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div class="lang-menu">${langMenu}</div></details>
 <button class="theme" type="button" data-theme-toggle aria-label="${esc(S.theme)}" title="${esc(S.theme)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -130,9 +132,9 @@ const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'B
 const edBadge = (L, e) => (e ? `<span class="ed ed-${e}">${esc(L.terms.edib[e])}</span>` : '');
 const term = (L, f, v) => L.terms[f]?.[v] || v.replace(/-mushroom-cap$|-stipe$/, '').replace(/-/g, ' ');
 
-function card(ctx, s, extra = '') {
+function card(ctx, s, extra = '', noEd = false) {
   const { loc, L } = ctx; const nm = nameOf(s, loc);
-  return `<li><a class="card" href="${urls.sp(loc, s)}"><span class="card-img"><img src="${img(s, 'small')}" alt="${esc(nm)}" loading="lazy" decoding="async" width="240" height="240"></span><span class="card-txt"><b>${esc(nm)}</b>${hasName(s, loc) ? `<i>${esc(s.lat)}</i>` : ''}${edBadge(L, s.ed)}${extra}</span></a></li>`;
+  return `<li><a class="card" href="${urls.sp(loc, s)}"><span class="card-img"><img src="${img(s, 'small')}" alt="${esc(nm)}" loading="lazy" decoding="async" width="240" height="240"></span><span class="card-txt"><b>${esc(nm)}</b>${hasName(s, loc) ? `<i>${esc(s.lat)}</i>` : ''}${noEd ? '' : edBadge(L, s.ed)}${s.lichen ? `<span class="ed ed-lichen">${esc((XS[loc] || XS.en).lichens)}</span>` : ''}${extra}</span></a></li>`;
 }
 
 // ---------- species page ----------
@@ -213,12 +215,16 @@ function speciesIndex(ctx) {
   const body = `<div class="wrap">${crumbs(items)}<header class="list-head"><h1>${esc(T.indexH1)}</h1><p class="lead">${esc(T.lead)}</p></header><ul class="rows">${rows}</ul></div>`;
   return shell(ctx, { title: T.indexTitle, description: T.indexDesc, path: urls.list(loc), alts: alt(ctx, urls.list), body, ld: [crumbLd(ctx, items)] });
 }
+function lichensPage(ctx) {
+  const { loc } = ctx; const X = XS[loc] || XS.en; const list = SP.filter((x) => x.lichen);
+  return listPage(ctx, { title: `${X.lichens} — Mycora`, description: X.lichensDesc, path: urls.lichens(loc), alts: alt(ctx, urls.lichens), h1: X.lichens, lead: esc(X.lichensLead), list, items: [[X.lichens, urls.lichens(loc)]] });
+}
 function identify(ctx) {
   const { loc, L } = ctx; const T = L.idk; const items = [[T.h1, urls.idk(loc)]];
   const keyed = SP.filter((s) => ['cap', 'hym', 'stipe', 'spore', 'eco'].some((f) => s.m[f]));
   const groups = ['hym', 'cap', 'stipe', 'spore', 'eco'].map((f) => `<fieldset class="key-group"><legend>${esc(L.facets[f])}</legend><div class="chips">${VALUES[f].map((v) => `<label class="chip"><input type="radio" name="${f}" value="${v}"><span>${f === 'spore' ? `<i class="swatch" style="--c:${SPORE_HEX[v]}"></i>` : ''}${esc(term(L, f, v))}</span></label>`).join('')}<label class="chip"><input type="radio" name="${f}" value="" checked><span>${esc(T.any)}</span></label></div></fieldset>`).join('');
-  const list = keyed.map((s) => card(ctx, s).replace('<li>', `<li data-f="${esc(['cap', 'hym', 'stipe', 'spore', 'eco'].flatMap((f) => (s.m[f] || []).map((v) => `${f}:${v}`)).join(' '))}">`)).join('');
-  const body = `<div class="wrap">${crumbs(items)}<header class="list-head"><h1>${esc(T.h1)}</h1><p class="lead">${esc(T.lead)}</p><p class="warn">${esc(L.site.warn)}</p></header><form class="key" data-key>${groups}<p class="key-bar"><b data-found data-tpl="${esc(T.found)}">${esc(fill(T.found, { n: nf(loc, keyed.length) }))}</b><button class="btn ghost" type="reset">${esc(T.reset)}</button></p></form><ul class="cards" data-key-list>${list}</ul></div>`;
+  const list = keyed.map((s) => card(ctx, s, '', true).replace('<li>', `<li data-f="${esc(['cap', 'hym', 'stipe', 'spore', 'eco'].flatMap((f) => (s.m[f] || []).map((v) => `${f}:${v}`)).join(' '))}">`)).join('');
+  const body = `<div class="wrap">${crumbs(items)}<header class="list-head"><h1>${esc(T.h1)}</h1><p class="lead">${esc(T.lead)}</p><p class="warn">${esc((XS[loc] || XS.en).idkNote)} ${esc(L.site.warn)}</p></header><form class="key" data-key>${groups}<p class="key-bar"><b data-found data-tpl="${esc(T.found)}">${esc(fill(T.found, { n: nf(loc, keyed.length) }))}</b><button class="btn ghost" type="reset">${esc(T.reset)}</button></p></form><ul class="cards" data-key-list>${list}</ul></div>`;
   return shell(ctx, { title: T.title, description: T.description, path: urls.idk(loc), alts: alt(ctx, urls.idk), body, ld: [crumbLd(ctx, items)] });
 }
 function home(ctx) {
@@ -226,13 +232,24 @@ function home(ctx) {
   const deadly = SP.filter((s) => s.ed === 'deadly' || s.ed === 'poisonous').slice(0, 8);
   const choice = SP.filter((s) => s.ed === 'choice').slice(0, 8);
   const sporeStrip = VALUES.spore.slice(0, 10).map((v) => `<a href="${urls.facet(loc, 'spore', v)}" style="--c:${SPORE_HEX[v]}" title="${esc(term(L, 'spore', v))}"><span></span>${esc(term(L, 'spore', v))}</a>`).join('');
-  const body = `<section class="hero"><canvas class="hero-print" data-hero aria-hidden="true"></canvas><div class="wrap hero-in"><div class="hero-text"><h1>${esc(T.h1)}</h1><p class="lead">${esc(T.lead)}</p><p class="hero-cta"><a class="btn" href="${urls.idk(loc)}">${esc(T.cta)}</a><a class="btn ghost" href="${urls.list(loc)}">${esc(T.browse)}</a></p><dl class="stats"><div><dt>${esc(T.stats.species)}</dt><dd>${nf(loc, SP.length)}</dd></div><div><dt>${esc(T.stats.families)}</dt><dd>${nf(loc, FAMS.length)}</dd></div><div><dt>${esc(T.stats.photos)}</dt><dd>${nf(loc, SP.reduce((a, s) => a + s.ph.length, 0))}</dd></div></dl></div></div></section>
+  const X = XS[loc] || XS.en; const F = SP.find((x) => x.slug === 'amanita-muscaria') || SP[0]; const fn = nameOf(F, loc);
+  const chips = [[L.terms.edib.choice, urls.facet(loc, 'edib', 'choice')], [L.terms.edib.deadly, urls.facet(loc, 'edib', 'deadly')], [X.lichens, urls.lichens(loc)], [L.site.nav.spores, urls.spores(loc)], [L.site.nav.families, urls.fams(loc)]];
+  const body = `<section class="mh"><div class="wrap mh-in">
+<div class="mh-text"><h1>${esc(T.h1)}</h1><p class="lead">${esc(T.lead)}</p>
+<form class="find find-big" role="search" data-find><label class="sr" for="q2">${esc(X.find)}</label>${ICON_SEARCH}<input id="q2" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(X.find)}"><ul class="find-res" role="listbox"></ul></form>
+<nav class="mh-chips" aria-label="${esc(L.site.nav.species)}">${chips.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join('')}</nav>
+<p class="hero-cta"><a class="btn" href="${urls.idk(loc)}">${esc(T.cta)}</a><a class="btn ghost" href="${urls.list(loc)}">${esc(T.browse)}</a></p>
+<dl class="mh-stats"><div><dt>${esc(T.stats.species)}</dt><dd>${nf(loc, SP.length)}</dd></div><div><dt>${esc(T.stats.families)}</dt><dd>${nf(loc, FAMS.length)}</dd></div><div><dt>${esc(X.lichens)}</dt><dd>${nf(loc, SP.filter((x) => x.lichen).length)}</dd></div></dl></div>
+<figure class="mh-spec"><a class="mh-photo" href="${urls.sp(loc, F)}"><img src="${img(F, 'large')}" alt="${esc(fn)}" width="720" height="900" fetchpriority="high" decoding="async"></a>
+<div class="mh-print">${sporePrint(F, 150)}<span>${esc(X.print)} · ${esc(term(L, 'spore', F.m.spore?.[0] || 'white'))}</span></div>
+<figcaption class="mh-label"><span>${esc(X.specimen)} № ${String(F.id).slice(-4)}</span><b>${esc(fn)}</b><i>${esc(F.lat)}</i><span>${esc(F.fam)} · ${esc(L.terms.edib[F.ed] || '')}</span><small>${esc(F.ph[0].by)} · ${esc(F.ph[0].lic.toUpperCase())}</small></figcaption></figure>
+</div></section>
 <section class="wrap band"><div class="band-head"><h2>${esc(T.popular)}</h2><a href="${urls.list(loc)}">${esc(T.all)}</a></div><ul class="cards">${SP.slice(0, 12).map((s) => card(ctx, s)).join('')}</ul></section>
 <section class="wrap band danger-band"><div class="band-head"><h2>${esc(T.dangerous)}</h2><a href="${urls.facet(loc, 'edib', 'deadly')}">${esc(T.all)}</a></div><p class="warn">${esc(L.site.warn)}</p><ul class="cards">${deadly.map((s) => card(ctx, s)).join('')}</ul></section>
 <section class="wrap band"><div class="band-head"><h2>${esc(T.spores)}</h2><a href="${urls.spores(loc)}">${esc(T.all)}</a></div><nav class="spore-strip">${sporeStrip}</nav></section>
 <section class="wrap band"><div class="band-head"><h2>${esc(T.choice)}</h2><a href="${urls.facet(loc, 'edib', 'choice')}">${esc(T.all)}</a></div><ul class="cards">${choice.map((s) => card(ctx, s)).join('')}</ul></section>
 <section class="wrap band"><div class="band-head"><h2>${esc(T.families)}</h2><a href="${urls.fams(loc)}">${esc(T.all)}</a></div><ul class="fams">${FAMS.slice(0, 12).map((f) => { const l = famOf(f); return `<li><a href="${urls.fam(loc, f)}"><span class="fam-imgs">${l.slice(0, 3).map((s) => `<img src="${img(s, 'square')}" alt="" loading="lazy" width="75" height="75">`).join('')}</span><b>${esc(f)}</b><small>${nf(loc, l.length)}</small></a></li>`; }).join('')}</ul></section>`;
-  return shell(ctx, { title: T.title, description: T.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, image: img(SP[1], 'large'), ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mycora', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }], live: { hero: Object.values(SPORE_HEX) } });
+  return shell(ctx, { title: T.title, description: T.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, image: img(SP[1], 'large'), ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mycora', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }], });
 }
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p]; const items = [[P.h1, urls.page(loc, p)]];
@@ -257,12 +274,12 @@ export async function route(ctx, path) {
     return out(null);
   }
   if (parts.length !== 1) return out(null);
-  if (a === 'species') return out(speciesIndex(ctx)); if (a === 'families') return out(famsIndex(ctx)); if (a === 'edibility') return out(edibIndex(ctx)); if (a === 'spore-print') return out(sporesIndex(ctx)); if (a === 'identify') return out(identify(ctx));
+  if (a === 'species') return out(speciesIndex(ctx)); if (a === 'families') return out(famsIndex(ctx)); if (a === 'edibility') return out(edibIndex(ctx)); if (a === 'spore-print') return out(sporesIndex(ctx)); if (a === 'identify') return out(identify(ctx)); if (a === 'lichens') return out(lichensPage(ctx));
   if (PAGE_SLUGS.includes(a)) return out(simplePage(ctx, a));
   return out(null);
 }
 const facetUrls = (loc) => FACETS.flatMap((f) => VALUES[f].map((v) => urls.facet(loc, f, v)));
-export const coreUrls = (loc) => [urls.home(loc), urls.list(loc), urls.fams(loc), urls.edib(loc), urls.spores(loc), urls.idk(loc), ...PAGE_SLUGS.map((p) => urls.page(loc, p))];
+export const coreUrls = (loc) => [urls.home(loc), urls.list(loc), urls.fams(loc), urls.edib(loc), urls.spores(loc), urls.idk(loc), urls.lichens(loc), ...PAGE_SLUGS.map((p) => urls.page(loc, p))];
 const objectUrls = (loc) => [...SP.map((s) => urls.sp(loc, s)), ...famsOf.map((f) => urls.fam(loc, f)), ...facetUrls(loc)];
 export function staticPaths(_d, locales) { return locales.flatMap((loc) => [...coreUrls(loc), ...objectUrls(loc)]); }
 export const searchIndex = () => SP.map((s) => [s.slug, s.obs, img(s, 'square'), s.lat, ...new Set(Object.values(s.n))]);
