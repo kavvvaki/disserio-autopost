@@ -2305,6 +2305,34 @@
    "palette": "mint",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-23T19:35+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Ваша презентация — ярче за сутки",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "red",
+   "service": "prezentatsiya",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-23T19:38+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-flash-latest",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Защитите бизнес-план с уверенностью",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "biznes-plan",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2521,12 +2549,14 @@
   "запустите энергополе роста продаж",
   "аударма керек көмектесеміз",
   "курстық жұмыс мазаңызды алды ма",
-  "бизнес в постоянном пульсе"
+  "бизнес в постоянном пульсе",
+  "ваша презентация  ярче за сутки",
+  "защитите бизнесплан с уверенностью"
  ],
  "cf_budget": {
-  "day": "2026-12-23",
-  "lucid": 2,
-  "cheap": 2,
+  "day": "2026-12-24",
+  "lucid": 0,
+  "cheap": 0,
   "dead": true
  },
  "creative": [
@@ -3827,6 +3857,28 @@
    "palette": "mint",
    "idea": "Многослойный кристалл, собравший данные из соцсетей и сайта в один непрерывный поток заявок",
    "headline": "Бизнес в постоянном Пульсе"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "prezentatsiya",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Кристалл знаний превращает разрозненные данные в яркую презентацию за один день",
+   "headline": "Ваша презентация — ярче за сутки"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "biznes-plan",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Метафора динамического трамплина из светящихся финансовых графиков, заряжающего бизнес-проект мощным импульсом для стрем",
+   "headline": "Защитите бизнес-план с уверенностью"
   }
  ],
  "music": [
