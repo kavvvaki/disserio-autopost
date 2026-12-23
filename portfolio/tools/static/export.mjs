@@ -64,6 +64,7 @@ write('_headers', `/assets/*\n  Cache-Control: public, max-age=31536000, immutab
 const renameSync = (await import('node:fs')).renameSync;
 rmSync(join(ROOT, 'dist-static', '_shards'), { recursive: true, force: true });
 for (const sh of cfg.shards || []) {
+  sh.locales = sh.locales.filter((l) => existsSync(join(OUT, l))); // a partial build (LOCALES=...) moves only what it built
   if (!sh.locales.length) continue;
   const dir = join(ROOT, 'dist-static', '_shards', sh.worker); mkdirSync(dir, { recursive: true });
   for (const l of sh.locales) renameSync(join(OUT, l), join(dir, l));

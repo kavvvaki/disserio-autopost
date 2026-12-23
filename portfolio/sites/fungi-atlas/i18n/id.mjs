@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Bisa dimakan', cap: 'Bentuk tudung', hym: 'Di bawah tudung', stipe: 'Tangkai', eco: 'Cara hidup', spore: 'Cetak spora' },
   home: {
     title: 'Mycora — jamur dan lumut kerak: panduan lapangan bergambar',
-    description: '1.100 jamur dan lumut kerak dengan foto, cetak spora, keterangan bisa dimakan, kembaran berbahaya, dan kunci identifikasi menurut ciri. Gratis, dalam 14 bahasa.',
+    description: '1.100 jamur dan lumut kerak dengan foto, cetak spora, keterangan bisa dimakan, kembaran berbahaya, dan kunci identifikasi menurut ciri. Gratis, dalam 40 bahasa.',
     h1: 'Setiap jamur meninggalkan jejak',
     lead: 'Letakkan tudung jamur di atas kertas semalaman, dan ia akan menjatuhkan pola spora: putih, merah muda, cokelat, atau hitam. Inilah salah satu cara tertua membedakan jamur. Mycora menunjukkan cetak spora itu dan ciri lain dari 1.100 spesies.',
     cta: 'Identifikasi menurut ciri', browse: 'Semua spesies',

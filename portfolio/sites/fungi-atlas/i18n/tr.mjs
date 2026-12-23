@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Yenebilirlik', cap: 'Şapka biçimi', hym: 'Şapkanın altı', stipe: 'Sap', eco: 'Yaşam biçimi', spore: 'Spor izi' },
   home: {
     title: 'Mycora — mantarlar ve likenler: fotoğraflı arazi rehberi',
-    description: 'Fotoğraflar, spor izleri, yenebilirlik, tehlikeli benzerler ve özelliklere göre tanımlama anahtarıyla 1.100 mantar ve liken. Ücretsiz, 14 dilde.',
+    description: 'Fotoğraflar, spor izleri, yenebilirlik, tehlikeli benzerler ve özelliklere göre tanımlama anahtarıyla 1.100 mantar ve liken. Ücretsiz, 40 dilde.',
     h1: 'Her mantar bir iz bırakır',
     lead: 'Bir şapkayı bir gece kâğıdın üzerinde bırakın; beyaz, pembe, kahverengi ya da siyah bir spor deseni bırakır. Bu, mantarları ayırt etmenin en eski yollarından biridir. Mycora bu izi ve 1.100 türün diğer özelliklerini gösterir.',
     cta: 'Özelliklere göre tanımla', browse: 'Tüm türler',

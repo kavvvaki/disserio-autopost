@@ -223,3 +223,4 @@ body[data-page="species"] .top:not(.solid) .find .field,body[data-page="species"
 body[data-page="species"] .top:not(.solid) .find input::placeholder{color:rgba(255,255,255,.75)}
 body[data-page="species"] .top.open .nav a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.fw-slide.on img{animation:none}.marq-row{animation:none}.fw h1 .w{opacity:1;transform:none;animation:none}}
+[dir=rtl] .ar{display:inline-block;transform:scaleX(-1)}

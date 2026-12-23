@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Essbarkeit', cap: 'Hutform', hym: 'Unter dem Hut', stipe: 'Stiel', eco: 'Lebensweise', spore: 'Sporenpulver' },
   home: {
     title: 'Mycora — Pilze und Flechten: Bestimmungsführer mit Fotos',
-    description: '1.100 Pilze und Flechten mit Fotos, Sporenabdrücken, Essbarkeit, gefährlichen Doppelgängern und einem Bestimmungsschlüssel. Kostenlos, in 14 Sprachen.',
+    description: '1.100 Pilze und Flechten mit Fotos, Sporenabdrücken, Essbarkeit, gefährlichen Doppelgängern und einem Bestimmungsschlüssel. Kostenlos, in 40 Sprachen.',
     h1: 'Jeder Pilz hinterlässt einen Abdruck',
     lead: 'Leg einen Hut über Nacht auf Papier, und er hinterlässt ein Muster aus Sporen: weiß, rosa, braun oder schwarz. Das ist eine der ältesten Methoden, Pilze zu unterscheiden. Mycora zeigt diesen Abdruck und die übrigen Merkmale für 1.100 Arten.',
     cta: 'Nach Merkmalen bestimmen', browse: 'Alle Arten',
