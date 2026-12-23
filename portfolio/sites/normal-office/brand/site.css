@@ -248,8 +248,9 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 /* ===== v2: photographs of the building, poster headings, notice board, complaint book ===== */
 :root{--poster:'Ruslan Display','Oswald',serif;--ease:cubic-bezier(.22,1,.36,1)}
 h1,h2{font-family:var(--poster);font-weight:400;letter-spacing:.01em;text-transform:none}
-.hall{position:relative;isolation:isolate;overflow:hidden;min-height:min(820px,92vh);display:grid;align-items:center}
-.hall-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);animation:dolly 30s ease-out both}
+.hall{position:relative;isolation:isolate;overflow:visible;min-height:min(820px,92vh);display:grid;align-items:center;padding-bottom:120px}
+.hall-clip{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hall-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:dolly 30s ease-out both}
 @keyframes dolly{to{transform:scale(1)}}
 .hall-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,14,11,.94) 0%,rgba(9,14,11,.75) 45%,rgba(9,14,11,.25) 100%),linear-gradient(0deg,var(--desk) 0%,transparent 30%)}
 .hall h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.02}

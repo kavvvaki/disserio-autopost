@@ -87,7 +87,7 @@ function home(ctx) {
   const { loc, L } = ctx; const H = L.home;
   const popular = ['affordable-housing', 'weekend-permit', 'doctor-before-2040', 'monday-cancellation', 'livable-salary', 'stop-subscription', 'stable-internet', 'human-on-support'].map((s) => appCard(loc, APP.get(s))).join('');
   const X = L.fx;
-  const body = `<section class="hall">${pic('hero', 'hall-ph', 1280, 896, true)}<div class="hall-veil" aria-hidden="true"></div>
+  const body = `<section class="hall"><div class="hall-clip">${pic('hero', 'hall-ph', 1280, 896, true)}</div><div class="hall-veil" aria-hidden="true"></div>
 <div class="wrap hall-in">
 <div class="hall-copy"><p class="kicker">${esc(H.kicker)}</p><h1>${esc(H.h1)}<span>${esc(H.h1b)}</span></h1><p class="lead">${esc(H.lead)}</p>
 <div class="hall-cta"><a class="btn stamp-btn" href="${urls.apply(loc)}">${esc(H.start)}</a><a class="btn ghost" href="${urls.queue(loc)}">${esc(L.site.nav.queue)}</a></div></div>
