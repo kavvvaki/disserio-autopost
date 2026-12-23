@@ -9,3 +9,5 @@ get emilkowalski/skills emil 82d613b && cp -r "$T/emil/skills/"* "$D/"
 get heydamir/unslop unslop 7b01aa9 && cp -r "$T/unslop/skills/unslop" "$D/"
 get manavarya09/design-extract dx a6e4414 && cp -r "$T/dx/skills/extract-design" "$D/"
 rm -rf "$T"; ls "$D"
+# Anthropic official: claude-code-setup (automation recommender)
+git clone -q --depth 1 https://github.com/anthropics/claude-plugins-official /tmp/cpo 2>/dev/null && (cd /tmp/cpo && git checkout -q c9308d8 2>/dev/null; cp -r plugins/claude-code-setup/skills/* ~/.claude/skills/)
