@@ -11,6 +11,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# A series of deploys gives one running check and one waiting check, not a full run per push.
+concurrency: { group: site-qa, cancel-in-progress: false }
 jobs:
   qa:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}

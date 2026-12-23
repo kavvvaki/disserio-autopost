@@ -50,9 +50,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          curl -s -X POST "https://api.cloudflare.com/client/v4/zones/45f40fe63e124db388c01e98c8193824/purge_cache" \
+          R=$(curl -s -X POST "https://api.cloudflare.com/client/v4/zones/45f40fe63e124db388c01e98c8193824/purge_cache" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
-            --data "{\"hosts\":[\"$HOST\"]}" | head -c 300; echo
+            --data "{\"hosts\":[\"$HOST\"]}"); echo "$R" | head -c 300; echo
+          # A failed purge used to pass unnoticed and left an old robots.txt in the CDN for a day.
+          echo "$R" | jq -e '.success == true' >/dev/null || { echo "::error::CDN cache purge failed"; exit 1; }
       - name: Revoke the one-off key
         if: always()
         env:

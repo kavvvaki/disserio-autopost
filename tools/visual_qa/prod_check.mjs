@@ -4,6 +4,7 @@
 import { chromium } from 'playwright';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { SITES, WIDTHS } from './sites.mjs';
+import { isAd } from './ads.mjs';
 const out = process.argv[2] || 'qa-report'; const shots = process.argv.includes('--shots'); mkdirSync(out, { recursive: true });
 const only = (process.env.QA_SITES || '').split(',').filter(Boolean);
 const browser = await chromium.launch(); const res = [];
@@ -14,15 +15,18 @@ for (const s of SITES) {
   for (const p of s.pages) {
     for (const [w, h] of shots ? WIDTHS : [[1440, 900], [390, 844]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } });
-      await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+      // Never load real ads from a robot: ad networks count that as invalid traffic. navigator.webdriver stays true
+      // (portfolio/tools/adx.mjs then skips Adsterra) and every ad host is blocked as a second lock.
+      await ctx.route((u) => isAd(u.href), (r) => r.abort());
       const page = await ctx.newPage(); const bad = []; const errs = [];
+      page.on('response', (x) => { if (isAd(x.url())) errs.push(`QA loaded an ad: ${new URL(x.url()).host}`); });
       page.on('response', (x) => { const u = new URL(x.url()); if (u.host === s.host && x.status() >= 400) bad.push(`${x.status()} ${u.pathname}`); });
-      page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error' && !/bauval|adsterra|googlesyndication|ERR_BLOCKED/.test(m.text())) errs.push(m.text().slice(0, 200)); });
+      page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error' && !isAd(m.location().url)) errs.push(m.text().slice(0, 200)); });
       let status = 0; try { const resp = await page.goto(`https://${s.host}${p}`, { waitUntil: 'networkidle', timeout: 45000 }); status = resp ? resp.status() : 0; await page.waitForTimeout(1200);
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); }); await page.waitForTimeout(800);
       } catch (e) { errs.push(`load: ${e.message.slice(0, 120)}`); }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).catch(() => null);
-      const brokenImgs = await page.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src'))).catch(() => []);
+      const brokenImgs = await page.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src'))).catch(() => []);
       if (shots) await page.screenshot({ path: `${out}/${s.dir}${p.replace(/\//g, '_')}${w}.jpg`, type: 'jpeg', quality: 60 });
       r.pages.push({ path: p, width: w, status, bad: [...new Set(bad)], errors: [...new Set(errs)], overflow, brokenImgs });
       await ctx.close();

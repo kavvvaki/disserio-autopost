@@ -57,7 +57,7 @@ async function* items() {
   for (const l of cfg.locales) yield [`sitemaps/${l}.xml`, Buffer.from(R.sitemap(origin, l, built, data)), TYPES['.xml'], 'public, max-age=3600'];
   if (key) yield [`${key}.txt`, Buffer.from(key), TYPES['.txt'], 'public, max-age=86400'];
   // Client-facing static files only (render-time data d/, g/, r.json stay out of the bucket).
-  for (const [rel, fp] of walk(DIST, DIST)) if (/^(og\/|s\/|sitemaps\/[a-z]{2}-\d+\.xml$|favicon\.svg$|robots\.txt$|site\.webmanifest$|ads\.txt$)/.test(rel)) yield [rel, readFileSync(fp), TYPES[extname(rel)] || 'application/octet-stream', 'public, max-age=86400'];
+  for (const [rel, fp] of walk(DIST, DIST)) if (/^(og\/|s\/|sitemaps\/[a-z]{2}-\d+\.xml$|favicon\.svg$|robots\.txt$|llms\.txt$|site\.webmanifest$|ads\.txt$)/.test(rel)) yield [rel, readFileSync(fp), TYPES[extname(rel)] || 'application/octet-stream', 'public, max-age=86400'];
   for (const [rel, fp] of walk(join(ROOT, 'dist/assets'), join(ROOT, 'dist'))) yield [rel, readFileSync(fp), TYPES[extname(rel)] || 'application/octet-stream', 'public, max-age=31536000, immutable'];
 }
 

@@ -1,0 +1,12 @@
+# Стандартные правила gitleaks плюс одно узкое исключение.
+[extend]
+useDefault = true
+
+# Файлы переводов: слово вроде «napirendje» содержит "api", а следующая строка начинается с ключа перевода
+# (APPS.cancel-meeting.req.2) — правило generic-api-key принимает этот ключ за секрет.
+# Исключается только значение, которое само является ключом перевода, и только в этой папке.
+[allowlist]
+description = "Ключи переводов Normal Life Office"
+condition = "AND"
+paths = ['''^portfolio/sites/normal-office/i18n/.*''']
+regexes = ['''^(APPS|CERTS|LEVELS|i18n|x)\.[A-Za-z0-9._-]+$''']

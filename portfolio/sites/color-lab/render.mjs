@@ -1,5 +1,6 @@
 // Tintory renderer: static pages for every color, family lists and client-side tools.
 import { adxBlock } from '../../tools/adx.mjs';
+import { adPrivacy } from '../../tools/adtext.mjs';
 import HX from './i18n/hero.mjs';
 import COLORS from './data/colors.json' with { type: 'json' };
 import { hexToRgb, rgbToHex, rgbToHsl, oklch, contrast, tints, shades, harmonies, simulate, CVD_TYPES, FAMILIES, textOn, fmt, distance, oklabToRgb } from './color.mjs';
@@ -206,7 +207,7 @@ function toolPage(ctx, t) {
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p];
   const items = [[L.site.home, urls.home(loc)], [P.h1, urls.page(loc, p)]];
-  const body = `<div class="wrap narrow">${crumbs(items)}<h1>${esc(P.h1)}</h1><div class="prose">${P.body}${p === 'contact' ? `<p><a class="btn" href="mailto:${MAIL}">${MAIL}</a></p>` : ''}</div></div>`;
+  const body = `<div class="wrap narrow">${crumbs(items)}<h1>${esc(P.h1)}</h1><div class="prose">${p === 'privacy' ? adPrivacy(P.body, loc, 'Tintory') : P.body}${p === 'contact' ? `<p><a class="btn" href="mailto:${MAIL}">${MAIL}</a></p>` : ''}</div></div>`;
   return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: alt(ctx, (lc) => urls.page(lc, p)), body, ld: [crumbLd(ctx, items)] });
 }
 export function notFound(ctx) {

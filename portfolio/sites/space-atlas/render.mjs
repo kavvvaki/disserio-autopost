@@ -9,7 +9,7 @@ import XL from './i18n/x.mjs';
 import OBS, { tname } from './i18n/obs.mjs';
 import { P, ORDER, MOONS, FEATURES } from './facts.mjs';
 import MORE from './i18n/more.mjs';
-import ADTXT from './i18n/ads.mjs';
+import { adPrivacy } from '../../tools/adtext.mjs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
 export const FULL = new Set(ALL_LOCALES);
@@ -419,7 +419,7 @@ function toolPage(ctx, t) {
 }
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p]; const items = [[P.h1, urls.page(loc, p)]];
-  const pb = p === 'privacy' && ADTXT[loc] ? P.body.replace(/(<h2>[^<]*<\/h2>)<p>[\s\S]*?<\/p>/, `$1<p>${ADTXT[loc]}</p>`) : P.body;
+  const pb = p === 'privacy' ? adPrivacy(P.body, loc, 'Stellary') : P.body;
   const body = `<div class="wrap narrow">${crumbs(items)}<h1>${esc(P.h1)}</h1><div class="prose">${pb}${p === 'contact' ? `<p><a class="btn" href="mailto:${MAIL}">${MAIL}</a></p>` : ''}</div></div>`;
   return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: alt(ctx, (l) => urls.page(l, p)), body, ld: [crumbLd(ctx, items)] });
 }

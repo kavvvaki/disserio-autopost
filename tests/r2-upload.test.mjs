@@ -6,10 +6,11 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, copyFileSy
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { plan, deletable, nextManifest, validateRules } from "../services-site/r2plan.mjs";
 
-const SS = new URL("../services-site/", import.meta.url).pathname;
-const MOCK = new URL("./r2-mock-fetch.mjs", import.meta.url).pathname;
+const SS = fileURLToPath(new URL("../services-site/", import.meta.url));
+const MOCK = new URL("./r2-mock-fetch.mjs", import.meta.url).href;
 const PRE = JSON.parse(readFileSync(SS + "r2_prefixes.json", "utf8"));
 
 function setup(files, { state = {}, rules = null, assets = ["index.html", "blog/index.html"] } = {}) {
