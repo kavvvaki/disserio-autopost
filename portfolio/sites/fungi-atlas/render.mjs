@@ -262,7 +262,7 @@ ${HERO.map((h, i) => `<div class="fw-slide${i === 0 ? ' on' : ''}"><img src="/im
 <ul><li><span class="ic" data-s="pr">${miniPrint(S0.col)}</span><span><small>${esc(H3.print)}</small><span data-s="sp">${esc(S0.sp)}</span></span></li>
 <li><span class="ic">${ICO.cal}</span><span><small>${esc(H3.peak)}</small><span data-s="mo">${esc(S0.mo)}</span></span></li>
 <li><span class="ic">${ICO.fork}</span><span><small>${esc(H3.edib)}</small><span class="safe s-${S0.ed}" data-s="ed">${esc(S0.edT)}</span></span></li></ul>
-<a class="more" href="${S0.u}" data-s="u">${esc(H3.open)} →</a>
+<a class="more" href="${S0.u}" data-s="u">${esc(H3.open)} <span class="ar">→</span></a>
 <div class="nav2"><button class="glass" type="button" data-fw-prev aria-label="${esc(H3.prev)}">${ICO.arrL}</button><div class="bars2">${slides.map((_, i) => `<span class="${i === 0 ? 'on' : ''}"><i></i></span>`).join('')}</div><button class="glass" type="button" data-fw-next aria-label="${esc(H3.next)}">${ICO.arr}</button></div>
 <p class="credit" data-s="c">${esc(S0.c)}</p>
 </aside>
@@ -282,7 +282,7 @@ ${HERO.map((h, i) => `<div class="fw-slide${i === 0 ? ' on' : ''}"><img src="/im
 <div class="l"><h2>${esc(H3.idH)}</h2><p class="muted" style="margin-top:10px">${esc(H3.idLead)}</p>
 <div class="q2"><h3>${esc(U.idk.q.hym)}</h3><div class="opts">${idHym.map((v) => opt('hym', v)).join('')}</div></div>
 <div class="q2"><h3>${esc(U.idk.q.stipe)}</h3><div class="opts">${idStipe.map((v) => opt('stipe', v)).join('')}</div></div>
-<p style="margin-top:20px"><a class="btn" href="${urls.idk(loc)}" data-idlive-go>${esc(H3.idGo)} →</a></p></div>
+<p style="margin-top:20px"><a class="btn" href="${urls.idk(loc)}" data-idlive-go>${esc(H3.idGo)} <span class="ar">→</span></a></p></div>
 <div class="r"><div class="cnt"><b data-idlive-n>${nf(loc, SP.length)}</b><span>${esc(H3.idCount)}</span></div><div data-idlive-sil>${silhouette({}, { size: 360 })}</div><div class="thumbs" data-idlive-th></div></div>
 </div></div></section>
 
@@ -290,7 +290,7 @@ ${HERO.map((h, i) => `<div class="fw-slide${i === 0 ? ' on' : ''}"><img src="/im
 <div class="surface"></div><canvas data-under-canvas aria-hidden="true"></canvas>
 ${uNodes}
 <span class="model">${esc(U.cut.model)}</span>
-<div class="copy"><h2>${esc(U.cut.h)}</h2><p>${esc(U.cut.lead)}</p><a class="btn lime" href="${urls.tool(loc, 'mycelium')}">${esc(H3.underCta)} →</a></div>
+<div class="copy"><h2>${esc(U.cut.h)}</h2><p>${esc(U.cut.lead)}</p><a class="btn lime" href="${urls.tool(loc, 'mycelium')}">${esc(H3.underCta)} <span class="ar">→</span></a></div>
 <div class="legend" role="group">${under.map(([k, c]) => `<button type="button" data-layer="${k}" aria-pressed="true"><span class="dot" style="background:${c};color:${c}"></span>${esc(U.cut[k])}</button>`).join('')}</div>
 </section>
 

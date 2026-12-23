@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Comestibilidade', cap: 'Forma do chapéu', hym: 'Sob o chapéu', stipe: 'Estipe', eco: 'Modo de vida', spore: 'Esporada' },
   home: {
     title: 'Mycora — cogumelos e líquens: guia de campo com fotos',
-    description: '1.100 cogumelos e líquens com fotos, esporadas, comestibilidade, sósias perigosos e uma chave de identificação por características. Grátis, em 14 idiomas.',
+    description: '1.100 cogumelos e líquens com fotos, esporadas, comestibilidade, sósias perigosos e uma chave de identificação por características. Grátis, em 40 idiomas.',
     h1: 'Todo cogumelo deixa uma marca',
     lead: 'Deixe um chapéu sobre o papel durante a noite e ele solta um desenho de esporos: branco, rosa, marrom ou preto. É uma das formas mais antigas de distinguir cogumelos. A Mycora mostra essa esporada e as outras características de 1.100 espécies.',
     cta: 'Identificar por características', browse: 'Todas as espécies',

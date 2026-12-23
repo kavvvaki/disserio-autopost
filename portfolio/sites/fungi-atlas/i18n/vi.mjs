@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Khả năng ăn được', cap: 'Hình dạng mũ', hym: 'Dưới mũ', stipe: 'Cuống', eco: 'Lối sống', spore: 'Dấu bào tử' },
   home: {
     title: 'Mycora — nấm và địa y: cẩm nang thực địa có ảnh',
-    description: '1.100 loài nấm và địa y kèm ảnh, dấu bào tử, khả năng ăn được, loài giống nguy hiểm và khóa nhận dạng theo đặc điểm. Miễn phí, 14 ngôn ngữ.',
+    description: '1.100 loài nấm và địa y kèm ảnh, dấu bào tử, khả năng ăn được, loài giống nguy hiểm và khóa nhận dạng theo đặc điểm. Miễn phí, 40 ngôn ngữ.',
     h1: 'Mỗi cây nấm đều để lại dấu ấn',
     lead: 'Đặt một chiếc mũ nấm lên giấy qua đêm, nó sẽ để lại hoa văn bào tử: trắng, hồng, nâu hoặc đen. Đây là một trong những cách lâu đời nhất để phân biệt các loài nấm. Mycora cho bạn thấy dấu bào tử ấy cùng các đặc điểm khác của 1.100 loài.',
     cta: 'Nhận dạng theo đặc điểm', browse: 'Tất cả các loài',

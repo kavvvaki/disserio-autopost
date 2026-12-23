@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Jadalność', cap: 'Kształt kapelusza', hym: 'Pod kapeluszem', stipe: 'Trzon', eco: 'Tryb życia', spore: 'Wysyp zarodników' },
   home: {
     title: 'Mycora — grzyby i porosty: atlas ze zdjęciami',
-    description: '1100 grzybów i porostów ze zdjęciami, wysypem zarodników, jadalnością, groźnymi sobowtórami i kluczem do oznaczania. Za darmo, w 14 językach.',
+    description: '1100 grzybów i porostów ze zdjęciami, wysypem zarodników, jadalnością, groźnymi sobowtórami i kluczem do oznaczania. Za darmo, w 40 językach.',
     h1: 'Każdy grzyb zostawia odcisk',
     lead: 'Połóż kapelusz na papierze na noc, a zostawi wzór z zarodników: biały, różowy, brązowy lub czarny. To jeden z najstarszych sposobów rozróżniania grzybów. Mycora pokazuje ten odcisk i inne cechy 1100 gatunków.',
     cta: 'Oznacz po cechach', browse: 'Wszystkie gatunki',

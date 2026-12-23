@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Edibility', cap: 'Cap shape', hym: 'Under the cap', stipe: 'Stem', eco: 'Way of life', spore: 'Spore print' },
   home: {
     title: 'Mycora — mushrooms and lichens: field guide with photos',
-    description: '1,100 mushrooms and lichens with photos, spore prints, edibility, dangerous lookalikes and an identification key by features. Free, in 14 languages.',
+    description: '1,100 mushrooms and lichens with photos, spore prints, edibility, dangerous lookalikes and an identification key by features. Free, in 40 languages.',
     h1: 'Every mushroom leaves a print',
     lead: 'Lay a cap on paper overnight and it drops a pattern of spores: white, pink, brown or black. It is one of the oldest ways to tell mushrooms apart. Mycora shows that print and the other field marks for 1,100 species.',
     cta: 'Identify by features', browse: 'Browse all species',

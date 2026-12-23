@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Comestibilidad', cap: 'Forma del sombrero', hym: 'Bajo el sombrero', stipe: 'Pie', eco: 'Modo de vida', spore: 'Esporada' },
   home: {
     title: 'Mycora — setas y líquenes: guía de campo con fotos',
-    description: '1100 setas y líquenes con fotos, esporadas, comestibilidad, dobles peligrosos y una clave de identificación por rasgos. Gratis, en 14 idiomas.',
+    description: '1100 setas y líquenes con fotos, esporadas, comestibilidad, dobles peligrosos y una clave de identificación por rasgos. Gratis, en 40 idiomas.',
     h1: 'Cada seta deja su huella',
     lead: 'Deja un sombrero sobre un papel toda la noche y soltará un dibujo de esporas: blanco, rosa, marrón o negro. Es una de las formas más antiguas de distinguir setas. Mycora muestra esa esporada y los demás rasgos de 1100 especies.',
     cta: 'Identificar por rasgos', browse: 'Todas las especies',

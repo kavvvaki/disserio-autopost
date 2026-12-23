@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Commestibilità', cap: 'Forma del cappello', hym: 'Sotto il cappello', stipe: 'Gambo', eco: 'Modo di vita', spore: 'Sporata' },
   home: {
     title: 'Mycora — funghi e licheni: guida da campo con foto',
-    description: '1100 funghi e licheni con foto, sporate, commestibilità, sosia pericolosi e una chiave di identificazione per caratteri. Gratis, in 14 lingue.',
+    description: '1100 funghi e licheni con foto, sporate, commestibilità, sosia pericolosi e una chiave di identificazione per caratteri. Gratis, in 40 lingue.',
     h1: 'Ogni fungo lascia un’impronta',
     lead: 'Lascia un cappello su un foglio per una notte e rilascerà un disegno di spore: bianco, rosa, bruno o nero. È uno dei modi più antichi per distinguere i funghi. Mycora mostra questa sporata e gli altri caratteri di 1100 specie.',
     cta: 'Identifica per caratteri', browse: 'Tutte le specie',

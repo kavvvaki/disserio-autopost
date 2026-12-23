@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Comestibilité', cap: 'Forme du chapeau', hym: 'Sous le chapeau', stipe: 'Pied', eco: 'Mode de vie', spore: 'Sporée' },
   home: {
     title: 'Mycora — champignons et lichens : guide de terrain illustré',
-    description: '1 100 champignons et lichens avec photos, sporées, comestibilité, sosies dangereux et une clé d’identification par caractères. Gratuit, en 14 langues.',
+    description: '1 100 champignons et lichens avec photos, sporées, comestibilité, sosies dangereux et une clé d’identification par caractères. Gratuit, en 40 langues.',
     h1: 'Chaque champignon laisse une empreinte',
     lead: 'Posez un chapeau sur une feuille pendant la nuit : il dépose un motif de spores, blanc, rose, brun ou noir. C’est l’une des plus anciennes façons de distinguer les champignons. Mycora montre cette sporée et les autres caractères de 1 100 espèces.',
     cta: 'Identifier par caractères', browse: 'Toutes les espèces',

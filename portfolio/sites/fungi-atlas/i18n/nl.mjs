@@ -20,7 +20,7 @@ export default {
   facets: { edib: 'Eetbaarheid', cap: 'Hoedvorm', hym: 'Onder de hoed', stipe: 'Steel', eco: 'Levenswijze', spore: 'Sporenkleur' },
   home: {
     title: 'Mycora — paddenstoelen en korstmossen: veldgids met foto’s',
-    description: '1100 paddenstoelen en korstmossen met foto’s, sporenprints, eetbaarheid, gevaarlijke dubbelgangers en een determinatiesleutel op kenmerken. Gratis, in 14 talen.',
+    description: '1100 paddenstoelen en korstmossen met foto’s, sporenprints, eetbaarheid, gevaarlijke dubbelgangers en een determinatiesleutel op kenmerken. Gratis, in 40 talen.',
     h1: 'Elke paddenstoel laat een afdruk na',
     lead: 'Leg een hoed een nacht op papier en hij laat een patroon van sporen achter: wit, roze, bruin of zwart. Het is een van de oudste manieren om paddenstoelen uit elkaar te houden. Mycora toont die sporenprint en de andere kenmerken van 1100 soorten.',
     cta: 'Determineren op kenmerken', browse: 'Alle soorten',
