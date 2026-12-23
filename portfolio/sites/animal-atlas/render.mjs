@@ -1,5 +1,6 @@
 // Faunary server-side renderer (Worker; importable in Node for tests). Async: entity data comes from static shards.
 import { adxBlock } from '../../tools/adx.mjs';
+import { adPrivacy } from '../../tools/adtext.mjs';
 import HERO from './i18n/hero.mjs';
 import { entitySlug, idFromSlug, shardOf, RANK } from './slug.mjs';
 import { profilePage } from './profile-render.mjs';
@@ -459,7 +460,7 @@ function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p];
   const items = [['Faunary', urls.home(loc)], [P.h1, urls.page(loc, p)]];
   const form = p === 'contact' ? `<p class="contact-mail"><a href="mailto:info@soavtor.org">info@soavtor.org</a></p><form class="contact" data-contact><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label>${esc(P.form.name)}<input name="name" maxlength="80"></label><label>${esc(P.form.email)}<input name="email" type="email" required maxlength="120"></label><label>${esc(P.form.topic)}<select name="topic">${P.form.topics.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label>${esc(P.form.message)}<textarea name="message" required rows="6" maxlength="4000"></textarea></label><button class="btn" type="submit">${esc(P.form.send)}</button><p class="form-msg" data-ok="${esc(P.form.ok)}" data-err="${esc(P.form.err)}" role="status"></p></form>` : '';
-  const body = `<section class="wrap page-h">${crumbs(ctx, items)}<h1>${esc(P.h1)}</h1></section><section class="wrap prose">${P.body}${form}</section>`;
+  const body = `<section class="wrap page-h">${crumbs(ctx, items)}<h1>${esc(P.h1)}</h1></section><section class="wrap prose">${p === 'privacy' ? adPrivacy(P.body, loc, 'Faunary') : P.body}${form}</section>`;
   return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: altsAll(ctx, (l) => urls.page(l, p)), body, ld: [crumbLd(ctx, items)] });
 }
 

@@ -1,5 +1,6 @@
 // Roomtrace server-side renderer (runs in the Worker; also importable in Node for tests).
 import { adxBlock } from '../../tools/adx.mjs';
+import { adPrivacy } from '../../tools/adtext.mjs';
 import { CATALOG } from './app/catalog.js';
 import { isoSVG, tracePath } from './app/iso.js';
 import { standardRoom } from './app/solver.js';
@@ -260,7 +261,7 @@ function guide(ctx, g) {
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p];
   const form = P.form ? `<p class="contact-mail"><a href="mailto:info@soavtor.org">info@soavtor.org</a></p><form class="contact" data-ok="${esc(P.form.ok)}" data-err="${esc(P.form.err)}"><input type="hidden" name="site" value="home-planner"><input type="hidden" name="locale" value="${loc}"><label>${esc(P.form.name)}<input name="name" maxlength="80" autocomplete="name"></label><label>${esc(P.form.email)}<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label>${esc(P.form.topic)}<select name="topic">${P.form.topics.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label>${esc(P.form.message)}<textarea name="message" required rows="6" maxlength="4000"></textarea></label><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn primary" type="submit">${esc(P.form.send)}</button><p class="form-status" role="status"></p></form>` : '';
-  const body = `<section class="page-hero wrap">${crumbs([['Roomtrace', urls.home(loc)], [P.h1]])}<h1>${esc(P.h1)}</h1></section><article class="prose wrap">${P.body}${form}</article>`;
+  const body = `<section class="page-hero wrap">${crumbs([['Roomtrace', urls.home(loc)], [P.h1]])}<h1>${esc(P.h1)}</h1></section><article class="prose wrap">${p === 'privacy' ? adPrivacy(P.body, loc, 'Roomtrace') : P.body}${form}</article>`;
   return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: ctx.locales.map((l) => [l, urls.page(l, p)]), body });
 }
 

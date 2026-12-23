@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 const B = createRequire(import.meta.url)("../ecosystem/sites/bots/assets/bots-engine.js");
 const sc = { name: "Запись", start: "hi", steps: {
   hi: { text: "Здравствуйте! Что нужно?", buttons: [{ label: "Записаться", to: "name" }, { label: "Цены", to: "price" }] },
@@ -24,9 +26,9 @@ test("симулятор: кнопки, ввод, подстановка", () =>
 });
 test("раскладка", () => { const p = B.layout(sc); assert.equal(p.hi.col, 0); assert.equal(p.name.col, 1); assert.equal(p.done.col, 3); });
 test("код aiogram — корректный Python, Worker — корректный JS", () => {
-  const py = B.toAiogram(sc); writeFileSync("/tmp/bot_test.py", py);
-  execFileSync("python3", ["-c", "import ast,sys; ast.parse(open('/tmp/bot_test.py').read())"]);
+  const py = B.toAiogram(sc); const dir = mkdtempSync(join(tmpdir(), "bots-")); const pyFile = join(dir, "bot_test.py"); writeFileSync(pyFile, py);
+  execFileSync(process.platform === "win32" ? "python" : "python3", ["-c", "import ast,sys; ast.parse(open(sys.argv[1], encoding='utf-8').read())", pyFile]);
   assert.match(py, /os\.environ\["BOT_TOKEN"\]/); assert.ok(!/\d{8,}:[A-Za-z0-9_-]{30,}/.test(py));
-  const js = B.toWorker(sc); writeFileSync("/tmp/bot_worker.mjs", js); execFileSync("node", ["--check", "/tmp/bot_worker.mjs"]);
+  const js = B.toWorker(sc); const jsFile = join(dir, "bot_worker.mjs"); writeFileSync(jsFile, js); execFileSync("node", ["--check", jsFile]);
   assert.match(js, /x-telegram-bot-api-secret-token/);
 });

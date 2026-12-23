@@ -1,5 +1,6 @@
 // Mycora renderer: a field guide to 1,100 mushrooms and lichens. Static pages; photos are hotlinked from iNaturalist open data.
 import { adxBlock } from '../../tools/adx.mjs';
+import { adPrivacy } from '../../tools/adtext.mjs';
 import DATA from './data/fungi.json' with { type: 'json' };
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
@@ -253,7 +254,7 @@ function home(ctx) {
 }
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p]; const items = [[P.h1, urls.page(loc, p)]];
-  const body = `<div class="wrap narrow">${crumbs(items)}<h1>${esc(P.h1)}</h1><div class="prose">${P.body}${p === 'contact' ? `<p><a class="btn" href="mailto:${MAIL}">${MAIL}</a></p>` : ''}</div></div>`;
+  const body = `<div class="wrap narrow">${crumbs(items)}<h1>${esc(P.h1)}</h1><div class="prose">${p === 'privacy' ? adPrivacy(P.body, loc, 'Mycora') : P.body}${p === 'contact' ? `<p><a class="btn" href="mailto:${MAIL}">${MAIL}</a></p>` : ''}</div></div>`;
   return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: alt(ctx, (l) => urls.page(l, p)), body, ld: [crumbLd(ctx, items)] });
 }
 export function notFound(ctx) {

@@ -16,7 +16,10 @@ jobs:
           curl -sSLo gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz
           echo "fa0500f6b7e41d28791ebc680f5dd9899cd42b58629218a5f041efa899151a8e  gl.tgz" | sha256sum -c -
           tar xzf gl.tgz gitleaks
-          ./gitleaks detect --source . --redact --no-banner
+          rc=0; ./gitleaks detect --source . --redact --no-banner --report-format json --report-path gl.json || rc=$?
+          # Место находки (без значения) — в аннотации запуска.
+          jq -r '.[] | "::error file=\(.File),line=\(.StartLine)::\(.RuleID) \(.Fingerprint)"' gl.json || true
+          exit $rc
   semgrep:
     # SAST: бесплатные наборы правил Semgrep (OWASP Top 10, секреты, JS/Python). Только чтение, ничего не публикует.
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
@@ -39,4 +42,6 @@ jobs:
       - name: Уязвимости зависимостей Python
         run: |
           pip install -q pip-audit==2.10.1
-          pip-audit -r requirements.lock --require-hashes --disable-pip
+          # GHSA-rr9w-vmjp-9cg9 (Pillow, ImageMath): исправленной версии на 23.12.2026 нет, ImageMath в проекте
+          # не используется (tests/test_pillow_exception.py). Убрать исключение, когда выйдет Pillow новее 13.0.0.
+          pip-audit -r requirements.lock --require-hashes --disable-pip --ignore-vuln GHSA-rr9w-vmjp-9cg9
