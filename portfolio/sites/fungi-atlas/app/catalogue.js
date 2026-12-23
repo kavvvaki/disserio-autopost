@@ -4,7 +4,7 @@ const T = C.T;
 export function cardHtml(r, extra = '') {
   const sc = r.spore[0] && C.T && window.__SPORE?.[r.spore[0]];
   const badge = r.lichen && !r.ed ? `<span class="safe s-lichen">${esc(T.lichen)}</span>` : r.ed && r.ed !== 'inedible' ? `<span class="safe s-${r.ed}">${esc(T.edib[r.ed])}</span>` : '';
-  return `<li><a class="card" href="${spUrl(r.slug)}"><span class="im"><img src="${photo(r.ph, 'medium')}" alt="${esc(r.name)}" loading="lazy" decoding="async" width="400" height="500">${badge}${sc ? `<span class="sp-dot" style="--c:${sc}" title="${esc(T.spore[r.spore[0]] || '')}"></span>` : ''}</span><span class="tx"><b>${esc(r.name)}</b>${r.named ? `<i>${esc(r.lat)}</i>` : ''}<small>${esc(r.fam)}</small>${extra}</span></a></li>`;
+  return `<li><a class="card" href="${spUrl(r.slug)}"><span class="im"><img class="vt-photo" style="--vt:sp-${r.slug}" src="${photo(r.ph, 'medium')}" alt="${esc(r.name)}" loading="lazy" decoding="async" width="400" height="500">${badge}${sc ? `<span class="sp-dot" style="--c:${sc}" title="${esc(T.spore[r.spore[0]] || '')}"></span>` : ''}</span><span class="tx"><b>${esc(r.name)}</b>${r.named ? `<i>${esc(r.lat)}</i>` : ''}<small>${esc(r.fam)}</small>${extra}</span></a></li>`;
 }
 export function rowHtml(r) {
   const badge = r.ed ? `<span class="safe s-${r.ed}">${esc(T.edib[r.ed])}</span>` : r.lichen ? `<span class="safe s-lichen">${esc(T.lichen)}</span>` : '';

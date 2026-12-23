@@ -1,5 +1,10 @@
 // Mycora v3 interface strings (redesign "Living fungi intelligence"). en is the source; other locales fall back to en key by key.
 const en = {
+  h3: { random: 'Random mushroom', inSeason: 'In season', deadly: 'Deadly', photo: 'By photo', onPhoto: 'On the photo', peak: 'Most records', print: 'Spore print', edib: 'Edibility', open: 'Open profile', prev: 'Previous', next: 'Next', cats: { choice: 'Choice edibles', danger: 'Deadly and poisonous', lichens: 'Lichens', polypores: 'Bracket fungi' }, species: '{n} species',
+    wheelH: 'The year of a mushroom picker', wheelLead: 'Each month on the ring shows the species with the biggest share of their records then. Turn the wheel: the picture of the forest changes with it.', wheelHub: 'species peak now',
+    idH: 'Answer three questions, watch the mushroom take shape', idLead: 'This is MycoID in miniature. Pick what you see under the cap and the stem: the drawing and the number of matching species update at once.', idCount: 'species match', idGo: 'Continue in MycoID',
+    dblH: 'Edible or deadly?', dblLead: 'Drag the divider. Same genus, similar look, opposite outcome.', drag: 'Drag to compare',
+    printsH: 'Every mushroom leaves a print', printsLead: 'The colour of the spores falling from the cap: one of the oldest ways to tell look-alikes apart.', underCta: 'Open the mycelium explorer' },
   nav: { catalogue: 'Catalogue', id: 'MycoID', map: 'Map', season: 'Season', spores: 'Spore prints', mycelium: 'Mycelium', menu: 'Menu' },
   foot: { explore: 'Explore', tools: 'Tools', about: 'Mycora', lichens: 'Lichens', families: 'Families', edibility: 'Edibility', anatomy: 'Anatomy', compare: 'Compare', journal: 'Field journal', safety: 'Safety', method: 'How Mycora works' },
   hero: {
@@ -60,10 +65,15 @@ const en = {
   common: { warn: 'Never eat a wild mushroom identified from photos or a website.', safety: 'Safety rules', months: 'Months', lichen: 'Lichen', srcWd: 'Wikidata', srcGbif: 'GBIF', srcInat: 'iNaturalist', srcWiki: 'Wikipedia', close: 'Close', loading: 'Loading…', jsNeeded: 'This tool needs JavaScript.' },
 };
 const ru = {
+  h3: { random: 'Случайный гриб', inSeason: 'Сейчас в сезоне', deadly: 'Смертельные', photo: 'По фото', onPhoto: 'На фото', peak: 'Больше всего находок', print: 'Споровый отпечаток', edib: 'Съедобность', open: 'Открыть карточку', prev: 'Назад', next: 'Вперёд', cats: { choice: 'Ценные съедобные', danger: 'Смертельные и ядовитые', lichens: 'Лишайники', polypores: 'Трутовики' }, species: '{n} видов',
+    wheelH: 'Год грибника', wheelLead: 'Каждый месяц на кольце показывает виды, у которых тогда больше всего находок. Поверните колесо — и картина леса меняется вместе с ним.', wheelHub: 'видов на пике',
+    idH: 'Три ответа — и гриб обретает форму', idLead: 'Это MycoID в миниатюре. Выберите, что под шляпкой и какая ножка: рисунок и число подходящих видов меняются сразу.', idCount: 'видов подходит', idGo: 'Продолжить в MycoID',
+    dblH: 'Съедобный или смертельный?', dblLead: 'Двигайте разделитель. Один род, похожий вид, противоположный исход.', drag: 'Потяните, чтобы сравнить',
+    printsH: 'Каждый гриб оставляет отпечаток', printsLead: 'Цвет спор, упавших со шляпки, — один из старейших способов различить похожие грибы.', underCta: 'Открыть грибницу' },
   nav: { catalogue: 'Каталог', id: 'MycoID', map: 'Карта', season: 'Сезон', spores: 'Споровые отпечатки', mycelium: 'Грибница', menu: 'Меню' },
   foot: { explore: 'Разделы', tools: 'Инструменты', about: 'Mycora', lichens: 'Лишайники', families: 'Семейства', edibility: 'Съедобность', anatomy: 'Анатомия', compare: 'Сравнение', journal: 'Полевой дневник', safety: 'Безопасность', method: 'Как устроена Mycora' },
   hero: {
-    h1: 'Мир грибов — гораздо больше, чем кажется.',
+    h1: 'Мир грибов\u00a0— гораздо больше, чем кажется.',
     lead: '{n} грибов и лишайников: настоящие фотографии, споровые отпечатки, сезоны по {gbif} находкам и определитель, который честно показывает сомнения.',
     placeholder: 'Лисичка, Amanita muscaria, белый гриб с кольцом…', photo: 'По фото', go: 'Найти',
     warn: 'MycoID сужает круг кандидатов. Он никогда не говорит, что гриб можно есть.',

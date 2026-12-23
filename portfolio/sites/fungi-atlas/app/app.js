@@ -5,6 +5,7 @@ import { initMycelium } from './mycelium.js';
 import { initCatalogue } from './catalogue.js';
 import { initIdk } from './idk.js';
 import { initMaps } from './map.js';
+import { initHome } from './home.js';
 import { initSporeLab, initCompare, initJournal, initRadar, initAnatomy, initSpecies, store } from './tools.js';
 
 // ---------- menu ----------
@@ -78,6 +79,7 @@ $$('[data-find]').forEach((form) => {
 })();
 
 // ---------- per page ----------
+initHome();
 initMycelium();
 initCatalogue();
 initIdk();

@@ -14,7 +14,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 // ---------- species page ----------
 export function initSpecies() {
   const g = $('[data-gal]');
-  if (g) g.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; $('[data-g-main]', g).src = b.dataset.src; $('[data-g-cap]', g).textContent = b.dataset.cap; $$('[data-g]', g).forEach((x) => x.setAttribute('aria-current', x === b)); });
+  if (g) g.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; $('[data-g-main]', g).src = b.dataset.src; const bg = $('[data-g-bg]', g); if (bg) bg.src = b.dataset.src; $('[data-g-cap]', g).textContent = b.dataset.cap; $$('[data-g]', g).forEach((x) => x.setAttribute('aria-current', x === b)); });
   $$('[data-cmp-add]').forEach((b) => { if (b.closest('[data-idk]')) return; b.addEventListener('click', () => { store.cmpAdd(b.dataset.cmpAdd); location.href = `/${C.loc}/compare/`; }); });
   $$('[data-jr-add]').forEach((b) => {
     const s = b.dataset.jrAdd; if (store.jr().some((x) => x.sp === s)) b.textContent = b.dataset.done;

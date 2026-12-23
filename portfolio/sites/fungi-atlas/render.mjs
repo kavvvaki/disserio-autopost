@@ -7,6 +7,8 @@ import ENRICH from './data/enrich.json' with { type: 'json' };
 import XS from './i18n/x.mjs';
 import { ui } from './i18n/ui.mjs';
 import { silhouette, icon } from './shared/sil.mjs';
+import HERO_MANIFEST from './brand/img/hero/manifest.json' with { type: 'json' };
+import { readdirSync, readFileSync } from 'node:fs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia', ja: '日本語', zh: '中文', ko: '한국어', ar: 'العربية', hi: 'हिन्दी', he: 'עברית', fa: 'فارسی', th: 'ไทย', bn: 'বাংলা', cs: 'Čeština', sv: 'Svenska', da: 'Dansk', nb: 'Norsk', fi: 'Suomi', hu: 'Magyar', ro: 'Română', el: 'Ελληνικά', bg: 'Български', sk: 'Slovenčina', hr: 'Hrvatski', sr: 'Српски', sl: 'Slovenščina', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', ms: 'Bahasa Melayu', sw: 'Kiswahili' };
@@ -181,7 +183,7 @@ const safe = (ctx, s, src = false) => { const { L, loc } = ctx; if (s.lichen && 
 
 function card(ctx, s, extra = '') {
   const { loc } = ctx; const nm = nameOf(s, loc); const sc = SPORE_HEX[s.m.spore?.[0]];
-  return `<li><a class="card" href="${urls.sp(loc, s)}"><span class="im"><img src="${img(s, 'medium')}" alt="${esc(nm)}" loading="lazy" decoding="async" width="400" height="500">${s.ed && s.ed !== 'inedible' || s.lichen ? safe(ctx, s) : ''}${sc ? `<span class="sp-dot" style="--c:${sc}" title="${esc(term(ctx.L, 'spore', s.m.spore[0]))}"></span>` : ''}</span><span class="tx"><b>${esc(nm)}</b>${hasName(s, loc) ? `<i>${esc(s.lat)}</i>` : ''}<small>${esc(s.fam || '')}</small>${extra}</span></a></li>`;
+  return `<li><a class="card" href="${urls.sp(loc, s)}"><span class="im"><img class="vt-photo" style="--vt:sp-${s.slug}" src="${img(s, 'medium')}" alt="${esc(nm)}" loading="lazy" decoding="async" width="400" height="500">${s.ed && s.ed !== 'inedible' || s.lichen ? safe(ctx, s) : ''}${sc ? `<span class="sp-dot" style="--c:${sc}" title="${esc(term(ctx.L, 'spore', s.m.spore[0]))}"></span>` : ''}</span><span class="tx"><b>${esc(nm)}</b>${hasName(s, loc) ? `<i>${esc(s.lat)}</i>` : ''}<small>${esc(s.fam || '')}</small>${extra}</span></a></li>`;
 }
 const cards = (ctx, list, cls = '') => `<ul class="cards ${cls}">${list.map((s) => card(ctx, s)).join('')}</ul>`;
 const warnLine = (ctx) => `<p class="warn">${ICON_WARN}<span>${esc(ui(ctx.loc).common.warn)} <a href="${urls.tool(ctx.loc, 'safety')}">${esc(ui(ctx.loc).common.safety)}</a></span></p>`;
@@ -191,81 +193,128 @@ function dayData(ctx) {
   const { loc, L } = ctx; const U = ui(loc);
   return DAY.map((s) => ({ s: s.slug, n: nameOf(s, loc), l: s.lat, f: s.fam || '', i: img(s, 'large'), u: urls.sp(loc, s), sp: s.m.spore ? term(L, 'spore', s.m.spore[0]) : '', h: s.m.hym ? term(L, 'hym', s.m.hym[0]) : '', o: nf(loc, s.e.occ || s.obs), c: fill(U.hero.credit, { by: s.ph[0].by, lic: LIC[s.ph[0].lic] }), col: SPORE_HEX[s.m.spore?.[0]] || '' }));
 }
+const HERO = HERO_MANIFEST.filter((h) => !/-2$/.test(h.file) && BY.get(h.slug)).map((h) => ({ ...h, s: BY.get(h.slug) }));
+const ICO = {
+  cam: ICON_CAM,
+  dice: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>',
+  leaf: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg>',
+  skull: ICON_WARN,
+  arr: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  arrL: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  fork: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 13v8M16 3c-2 2-2 7 0 9v9"/></svg>',
+};
+const monthsRange = (loc, s) => { if (!s.share) return '—'; const on = s.share.map((p, m) => (p >= 8 ? m : -1)).filter((m) => m >= 0); if (!on.length) return MONTH_STANDALONE(loc, s.peak); const f = (m) => monthName(loc, m, 'short').replace('.', ''); return on.length === 1 ? MONTH_STANDALONE(loc, on[0]) : `${f(on[0])} – ${f(on[on.length - 1])}`; };
+function heroSlides(ctx) {
+  const { loc, L } = ctx;
+  return HERO.map((h) => { const s = h.s; return { n: nameOf(s, loc), l: s.lat, u: urls.sp(loc, s), sp: s.m.spore ? term(L, 'spore', s.m.spore[0]) : '—', col: SPORE_HEX[s.m.spore?.[0]] || '#b9a48a', mo: monthsRange(loc, s), ed: s.ed || 'unknown', edT: L.terms.edib[s.ed || 'unknown'], c: `${h.by.replace(/^\(c\)\s*/, '').replace(/,\s*some rights reserved.*$/, '').replace(/no rights reserved/, 'CC0')} · ${LIC[h.lic]} · iNaturalist`, f: h.file }; });
+}
+const miniPrint = (col) => `<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#f4f1ea"/><path d="M34 0V34H0Z" fill="#1a1d1b"/><g stroke="${col}" stroke-width=".8" opacity=".9">${Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * Math.PI * 2; return `<line x1="${(17 + Math.cos(a) * 3).toFixed(1)}" y1="${(17 + Math.sin(a) * 3).toFixed(1)}" x2="${(17 + Math.cos(a) * 13).toFixed(1)}" y2="${(17 + Math.sin(a) * 13).toFixed(1)}"/>`; }).join('')}</g></svg>`;
+function wheelSvg(loc, m0) {
+  const C = 300, R1 = 296, R0 = 232; let p = '';
+  for (let m = 0; m < 12; m++) {
+    const a0 = ((m * 30 - 90 - 14) * Math.PI) / 180, a1 = ((m * 30 - 90 + 14) * Math.PI) / 180; const pt = (r, a) => `${(C + Math.cos(a) * r).toFixed(1)} ${(C + Math.sin(a) * r).toFixed(1)}`;
+    const am = ((m * 30 - 90) * Math.PI) / 180; const tx = C + Math.cos(am) * ((R0 + R1) / 2), ty = C + Math.sin(am) * ((R0 + R1) / 2);
+    p += `<g class="mbtn${m === m0 ? ' on' : ''}" data-m="${m}" role="button" tabindex="0" aria-label="${esc(MONTH_STANDALONE(loc, m))}"><path d="M${pt(R1, a0)} A${R1} ${R1} 0 0 1 ${pt(R1, a1)} L${pt(R0, a1)} A${R0} ${R0} 0 0 0 ${pt(R0, a0)}Z" fill="${m === m0 ? '#B9E64A' : '#fff'}" stroke="rgba(24,58,50,.12)"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${m * 30} ${tx.toFixed(1)} ${ty.toFixed(1)})">${esc(monthName(loc, m, 'short').replace('.', ''))}</text></g>`;
+  }
+  return `<svg class="ring" viewBox="0 0 600 600" style="transform:rotate(${-m0 * 30}deg)">${p}<circle cx="300" cy="300" r="226" fill="none" stroke="rgba(24,58,50,.12)" stroke-dasharray="2 6"/></svg>`;
+}
 function home(ctx) {
-  const { loc, L } = ctx; const U = ui(loc); const X = X_(loc);
-  const D = DAY[0]; const dn = nameOf(D, loc); const dd = dayData(ctx)[0];
-  const chips = [[U.chips.choice, `${urls.list(loc)}?ed=choice`, withValue('edib', 'choice').length], [U.chips.deadly, `${urls.list(loc)}?ed=deadly,poisonous`, withValue('edib', 'deadly').length + withValue('edib', 'poisonous').length], [U.chips.lichens, urls.lichens(loc), LICHENS.length], [U.chips.spores, urls.spores(loc), VALUES.spore.length], [U.chips.families, urls.fams(loc), FAMS.length]];
+  const { loc, L } = ctx; const U = ui(loc); const H3 = U.h3;
+  const slides = heroSlides(ctx); const S0 = slides[0];
   const m0 = new Date().getUTCMonth();
-  const seasonData = Array.from({ length: 12 }, (_, m) => seasonTop(m, 10).map((s) => [nameOf(s, loc), img(s, 'small'), urls.sp(loc, s), s.share[m]]));
-  const sItem = ([n, i, u, p]) => `<li><a href="${u}"><img src="${i}" alt="" loading="lazy" width="240" height="240"><span>${esc(n)}<i>${esc(fill(U.season.share, { p }))}</i></span></a></li>`;
-  const demo = [{ hym: 'lamella', cap: 'convex-mushroom-cap', stipe: 'ring-and-volva-stipe' }, { hym: 'pores', cap: 'semi-spherical-mushroom-cap', stipe: 'bare-stipe' }, { hym: 'ridges', cap: 'infundibuliform-mushroom-cap' }, { hym: 'teeth', cap: 'offset-mushroom-cap' }];
-  const demoLab = [term(L, 'hym', 'lamella'), term(L, 'hym', 'pores'), term(L, 'hym', 'ridges'), term(L, 'hym', 'teeth')];
-  const top = SP.slice(0, 9);
-  const famPhoto = famOf(FAMS[1])[0];
-  const mycArt = (() => { const r = rng(7); let p = ''; for (let k = 0; k < 7; k++) { let x = 160, y = 230, a = -Math.PI / 2 + (r() - 0.5) * 2.2; p += `M${x} ${y}`; for (let i = 0; i < 26; i++) { a += (r() - 0.5) * 0.7; x += Math.cos(a) * 9; y += Math.sin(a) * 6; p += `L${x.toFixed(0)} ${y.toFixed(0)}`; } } return `<svg class="art" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#1D2B26"/><path d="${p}" stroke="#B9E64A" stroke-opacity=".55" stroke-width="1.2" fill="none"/><circle cx="160" cy="230" r="5" fill="#B9E64A"/></svg>`; })();
-  const sporeArt = (() => { const ex = withValue('spore', 'pink')[0] || SP[0]; return `<svg class="art" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#FFFFFF"/>${['white', 'pink', 'brown', 'black', 'olive-brown'].map((c, i) => `<g transform="translate(${18 + i * 58} ${70 + (i % 2) * 34}) scale(.34)">${sporePrint(withValue('spore', c)[0] || ex, 200, c).replace(/<svg[^>]*>|<\/svg>/g, '')}</g>`).join('')}</svg>`; })();
-  const mapImg = `<img src="https://tile.gbif.org/3857/omt/0/0/0@2x.png?style=gbif-light" alt="" loading="lazy" width="512" height="512" style="object-fit:cover"><img src="https://api.gbif.org/v2/map/occurrence/density/0/0/0@2x.png?taxonKey=5&amp;style=classic.point" alt="" loading="lazy" width="512" height="512" style="object-fit:cover">`;
-  const cutNodes = [['mycorrhiza', 'myco', ECO_NODES.mycorrhiza.slice(0, 2)], ['saprobiont', 'sapro', ECO_NODES.saprobiont.slice(0, 2)], ['parasitism', 'para', ECO_NODES.parasitism.slice(0, 1)]];
-  const pos = [[16, 56], [34, 56], [56, 56], [72, 56], [88, 56]];
-  let pi = 0; const nodes = cutNodes.flatMap(([eco, k, l]) => l.map((s) => { const [x, y] = pos[pi++]; return `<a class="node" data-eco="${k}" href="${urls.sp(loc, s)}" style="left:${x}%;top:${y}%"><img src="${img(s, 'small')}" alt="" loading="lazy" width="104" height="104"><span>${esc(nameOf(s, loc))}</span></a>`; })).join('');
-  const body = `<section class="hero">
-<canvas class="myc" data-myc aria-hidden="true"></canvas>
-<div class="wrap hero-in">
+  const words = U.hero.h1.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
+  const pills = [[ICO.cam, H3.photo, `${urls.idk(loc)}#photo`, ''], [ICO.dice, H3.random, urls.list(loc), ' data-random'], [ICO.leaf, H3.inSeason, `${urls.list(loc)}?now=1&sort=now`, ''], [ICO.skull, H3.deadly, `${urls.list(loc)}?ed=deadly,poisonous`, '']];
+  const poly = famOf('Polyporaceae');
+  const cats = [[H3.cats.choice, `${urls.list(loc)}?ed=choice`, withValue('edib', 'choice').length, BY.get('boletus-edulis') || withValue('edib', 'choice')[0]], [H3.cats.danger, `${urls.list(loc)}?ed=deadly,poisonous`, withValue('edib', 'deadly').length + withValue('edib', 'poisonous').length, BY.get('amanita-phalloides') || withValue('edib', 'deadly')[0]], [H3.cats.lichens, urls.lichens(loc), LICHENS.length, BY.get('cladonia-cristatella') || LICHENS[0]], [H3.cats.polypores, urls.fam(loc, 'Polyporaceae'), poly.length, BY.get('trametes-versicolor') || poly[0]]];
+  const marqA = SP.slice(0, 40).filter((_, i) => i % 2 === 0), marqB = SP.slice(0, 40).filter((_, i) => i % 2 === 1);
+  const mq = (l) => { const h = l.map((s) => `<a href="${urls.sp(loc, s)}"><i style="--c:${SPORE_HEX[s.m.spore?.[0]] || '#B9E64A'}"></i>${esc(s.lat)}</a>`).join(''); return h + h.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" '); };
+  const wheel = Array.from({ length: 12 }, (_, m) => ({ n: SP.filter((s) => s.share && s.tot >= 300 && s.share[m] >= 12).length, l: seasonTop(m, 8).map((s) => [nameOf(s, loc), img(s, 'small'), urls.sp(loc, s), s.share[m], s.lat]) }));
+  const orbs = (m) => wheel[m].l.map(([n, i, u], k) => { const a = ((k / 8) * 360 - 90) * (Math.PI / 180); return `<a class="orb on" style="--i:${k};left:${(50 + Math.cos(a) * 36).toFixed(1)}%;top:${(50 + Math.sin(a) * 36).toFixed(1)}%" href="${u}" title="${esc(n)}"><img src="${i}" alt="${esc(n)}" loading="lazy" width="64" height="64"></a>`; }).join('');
+  const slist = (m) => wheel[m].l.slice(0, 6).map(([n, i, u, p, lat], _k, arr) => `<li><a href="${u}"><img src="${i}" alt="" loading="lazy" width="44" height="44"><span><b>${esc(n)}</b>${n !== lat ? `<i>${esc(lat)}</i>` : ''}</span><span class="meter" title="${p}%"><i style="width:${Math.round((p / Math.max(...arr.map((x) => x[3]))) * 100)}%"></i></span></a></li>`).join('');
+  const idHym = ['lamella', 'pores', 'teeth', 'ridges', 'smooth', 'gleba'].filter((v) => VALUES.hym.includes(v));
+  const idStipe = VALUES.stipe;
+  const opt = (f, v) => `<button class="opt" type="button" data-f="${f}" data-v="${v}" aria-pressed="false">${icon(f, v)}<span>${esc(term(L, f, v))}</span></button>`;
+  const under = [['myco', '#45B9AC', ECO_NODES.mycorrhiza.slice(0, 2), [14, 40]], ['sapro', '#F17845', ECO_NODES.saprobiont.slice(0, 2), [52, 68]], ['para', '#B794F6', ECO_NODES.parasitism.slice(0, 1), [86]]];
+  const uNodes = under.flatMap(([k, c, l, xs]) => l.map((s, i) => `<a class="node" data-eco="${k}" href="${urls.sp(loc, s)}" style="left:${xs[i]}%;top:30%;--g:${c}"><img src="${img(s, 'small')}" alt="" loading="lazy" width="92" height="92"><span>${esc(nameOf(s, loc))}</span></a>`)).join('');
+  const dbls = DOUBLES.slice(0, 4);
+  const dblData = dbls.map(([a, b]) => { const row = (f) => [L.facets[f], a.m[f] ? term(L, f, a.m[f][0]) : '—', b.m[f] ? term(L, f, b.m[f][0]) : '—']; return { a: [nameOf(a, loc), img(a, 'large'), urls.sp(loc, a), a.ed, L.terms.edib[a.ed]], b: [nameOf(b, loc), img(b, 'large'), urls.sp(loc, b), b.ed, L.terms.edib[b.ed]], rows: ['hym', 'stipe', 'spore', 'cap'].map(row), cmp: `${urls.tool(loc, 'compare')}?s=${a.slug},${b.slug}`, g: a.gen }; });
+  const D0 = dblData[0];
+  const printCols = ['white', 'pink', 'brown', 'black', 'olive-brown', 'cream'].filter((c) => VALUES.spore.includes(c));
+  const body = `<section class="fw" data-fw data-slides="${esc(json(slides))}">
+${HERO.map((h, i) => `<div class="fw-slide${i === 0 ? ' on' : ''}"><img src="/img/hero/${h.file}-2000.webp" srcset="/img/hero/${h.file}-960.webp 960w, /img/hero/${h.file}-2000.webp 2000w" sizes="100vw" alt="${esc(nameOf(h.s, loc))}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`).join('')}
+<canvas class="spores" data-spores aria-hidden="true"></canvas>
+<div class="fw-in">
 <div>
-<h1>${esc(U.hero.h1)}</h1>
+<h1>${words}</h1>
 <p class="lead">${esc(fill(U.hero.lead, { n: nf(loc, SP.length), gbif: new Intl.NumberFormat(intl(loc), { notation: 'compact', maximumFractionDigits: 1 }).format(GBIF_TOTAL) }))}</p>
-<form class="bigfind" role="search" data-find><div class="bar"><label class="sr" for="q2">${esc(L.site.search)}</label>${ICON_SEARCH}<input id="q2" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(U.hero.placeholder)}"><a class="btn ghost small" href="${urls.idk(loc)}#photo">${ICON_CAM}<span>${esc(U.hero.photo)}</span></a><button class="btn small lbl" type="submit">${esc(U.hero.go)}</button></div><ul class="find-res" role="listbox"></ul></form>
-<nav class="chips" aria-label="${esc(U.nav.catalogue)}">${chips.map(([t, h, n]) => `<a class="chip" href="${h}">${esc(t)} <b>${nf(loc, n)}</b></a>`).join('')}</nav>
-<p class="warn">${ICON_WARN}<span>${esc(U.hero.warn)}</span></p>
+<form class="bigfind" role="search" data-find><div class="bar"><label class="sr" for="q2">${esc(L.site.search)}</label>${ICON_SEARCH}<input id="q2" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(U.hero.placeholder)}"><button class="go" type="submit" aria-label="${esc(U.hero.go)}">${ICO.arr}</button></div><ul class="find-res" role="listbox"></ul></form>
+<nav class="pills" aria-label="${esc(U.nav.catalogue)}">${pills.map(([ic, t, h, x]) => `<a class="pill glass" href="${h}"${x}>${ic}<span>${esc(t)}</span></a>`).join('')}</nav>
+<p class="warn">${ICON_WARN}<span>${esc(U.hero.warn)} <a href="${urls.tool(loc, 'safety')}">${esc(U.common.safety)}</a></span></p>
 </div>
-<div class="stage" data-day='${esc(json(dayData(ctx)))}'>
-<div class="photo"><a href="${urls.sp(loc, D)}" data-d="u" aria-label="${esc(fill(U.hero.open, { name: dn }))}"><img data-d="i" src="${img(D, 'large')}" alt="${esc(dn)}" width="1024" height="1024" fetchpriority="high" decoding="async"></a></div>
-<div class="disc" data-d="print">${sporePrint(D, 150)}</div><span class="disc-cap mono" data-d="sp">${esc(U.hero.print)}: ${esc(dd.sp)}</span>
-<div class="specimen"><span class="k mono">${esc(U.hero.today)}</span><b data-d="n">${esc(dn)}</b><i class="lat mono" data-d="l">${esc(D.lat)}</i>
-<div class="row"><span>${esc(L.sp.rows.fam)}</span><span data-d="f">${esc(D.fam)}</span></div>
-<div class="row"><span>${esc(L.facets.hym)}</span><span data-d="h">${esc(dd.h)}</span></div>
-<div class="row"><span>GBIF</span><span><span data-d="o">${esc(dd.o)}</span> ${esc(U.hero.obs)}</span></div>
-<p class="credit" data-d="c">${esc(dd.c)}</p></div>
+<aside class="spec glass" aria-live="polite">
+<span class="k"><i></i>${esc(H3.onPhoto)}</span>
+<h2 data-s="n">${esc(S0.n)}</h2><p class="lat" data-s="l">${esc(S0.l)}</p>
+<ul><li><span class="ic" data-s="pr">${miniPrint(S0.col)}</span><span><small>${esc(H3.print)}</small><span data-s="sp">${esc(S0.sp)}</span></span></li>
+<li><span class="ic">${ICO.cal}</span><span><small>${esc(H3.peak)}</small><span data-s="mo">${esc(S0.mo)}</span></span></li>
+<li><span class="ic">${ICO.fork}</span><span><small>${esc(H3.edib)}</small><span class="safe s-${S0.ed}" data-s="ed">${esc(S0.edT)}</span></span></li></ul>
+<a class="more" href="${S0.u}" data-s="u">${esc(H3.open)} →</a>
+<div class="nav2"><button class="glass" type="button" data-fw-prev aria-label="${esc(H3.prev)}">${ICO.arrL}</button><div class="bars2">${slides.map((_, i) => `<span class="${i === 0 ? 'on' : ''}"><i></i></span>`).join('')}</div><button class="glass" type="button" data-fw-next aria-label="${esc(H3.next)}">${ICO.arr}</button></div>
+<p class="credit" data-s="c">${esc(S0.c)}</p>
+</aside>
 </div>
+<a class="cue glass" href="#explore" aria-label="↓">${ICO.down}</a>
+</section>
+<nav class="cats" aria-label="${esc(U.mosaic.h)}">${cats.map(([t, h, n, s]) => `<a class="cat-t" href="${h}"><img src="${img(s, 'large')}" alt="" loading="lazy" width="600" height="300"><span class="t"><b>${esc(t)}</b><span>${esc(fill(H3.species, { n: nf(loc, n) }))}</span></span><span class="arr glass">${ICO.arr}</span></a>`).join('')}</nav>
+
+<div class="marq" id="explore" aria-label="${esc(U.popular.h)}"><div class="marq-row">${mq(marqA)}</div><div class="marq-row r2">${mq(marqB)}</div></div>
+
+<section class="band"><div class="wrap wheel-sec" data-wheel="${esc(json(wheel))}" data-m0="${m0}">
+<div class="wheel">${wheelSvg(loc, m0)}<div class="hub"><div><b data-w-month>${esc(MONTH_STANDALONE(loc, m0))}</b><span data-w-n data-tpl="${esc(H3.wheelHub)}">${nf(loc, wheel[m0].n)} ${esc(H3.wheelHub)}</span></div></div><div data-w-orbs>${orbs(m0)}</div></div>
+<div><div class="sh" style="display:block"><h2>${esc(H3.wheelH)}</h2><p>${esc(H3.wheelLead)}</p></div><ul class="season-list" data-w-list>${slist(m0)}</ul><p style="margin-top:16px"><a class="btn ghost" href="${urls.tool(loc, 'season')}">${esc(U.season.radar)}</a></p></div>
 </div></section>
 
-<section class="band"><div class="wrap season" data-season='${esc(json({ m: m0, d: seasonData }))}'>
-<div><h2 data-season-h data-tpl="${esc(U.season.h)}">${esc(fill(U.season.h, { month: MONTH_STANDALONE(loc, m0) }))}</h2><p class="muted">${esc(U.season.lead)}</p>
-<div class="months" role="group" aria-label="${esc(U.common.months)}">${Array.from({ length: 12 }, (_, m) => `<button type="button" data-m="${m}" aria-pressed="${m === m0}">${esc(monthName(loc, m, 'short').replace('.', ''))}</button>`).join('')}</div>
-<a class="link-more" href="${urls.tool(loc, 'season')}">${esc(U.season.radar)}</a></div>
-<ul class="srow" data-season-list>${seasonData[m0].slice(0, 8).map(sItem).join('')}</ul>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap"><div class="idstrip">
-<div><h2>${esc(U.idstrip.h)}</h2><p class="muted" style="margin-top:10px">${esc(U.idstrip.lead)}</p><ol><li>${esc(U.idstrip.s1)}</li><li>${esc(U.idstrip.s2)}</li><li>${esc(U.idstrip.s3)}</li></ol><a class="btn" href="${urls.idk(loc)}">${esc(U.idstrip.cta)}</a></div>
-<div class="morph-demo">${demo.map((t, i) => `<figure>${silhouette(t, { size: 140 })}<figcaption>${esc(demoLab[i])}</figcaption></figure>`).join('')}</div>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="idlive" data-idlive>
+<div class="l"><h2>${esc(H3.idH)}</h2><p class="muted" style="margin-top:10px">${esc(H3.idLead)}</p>
+<div class="q2"><h3>${esc(U.idk.q.hym)}</h3><div class="opts">${idHym.map((v) => opt('hym', v)).join('')}</div></div>
+<div class="q2"><h3>${esc(U.idk.q.stipe)}</h3><div class="opts">${idStipe.map((v) => opt('stipe', v)).join('')}</div></div>
+<p style="margin-top:20px"><a class="btn" href="${urls.idk(loc)}" data-idlive-go>${esc(H3.idGo)} →</a></p></div>
+<div class="r"><div class="cnt"><b data-idlive-n>${nf(loc, SP.length)}</b><span>${esc(H3.idCount)}</span></div><div data-idlive-sil>${silhouette({}, { size: 360 })}</div><div class="thumbs" data-idlive-th></div></div>
 </div></div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap"><div class="band-head"><h2>${esc(U.mosaic.h)}</h2></div>
-<div class="mosaic">
-<a class="tile tall" href="${urls.list(loc)}"><img src="${img(SP[3], 'large')}" alt="" loading="lazy"><span class="t"><b>${esc(U.mosaic.catalogue)}</b><span>${esc(fill(U.mosaic.catalogueS, { n: nf(loc, SP.length) }))}</span></span></a>
-<a class="tile wide paper" href="${urls.tool(loc, 'map')}">${mapImg}<span class="t label"><b>${esc(U.mosaic.map)}</b><span>${esc(U.mosaic.mapS)}</span></span></a>
-<a class="tile paper flat" href="${urls.spores(loc)}">${sporeArt}<span class="t"><b>${esc(U.mosaic.spores)}</b><span>${esc(fill(U.mosaic.sporesS, { n: VALUES.spore.length }))}</span></span></a>
-<a class="tile" href="${urls.tool(loc, 'mycelium')}">${mycArt}<span class="tag">${esc(U.mosaic.model)}</span><span class="t"><b>${esc(U.mosaic.mycelium)}</b><span>${esc(U.mosaic.myceliumS)}</span></span></a>
-<a class="tile" href="${urls.lichens(loc)}"><img src="${img(LICHENS[0], 'large')}" alt="" loading="lazy"><span class="t"><b>${esc(U.mosaic.lichens)}</b><span>${esc(fill(U.mosaic.lichensS, { n: nf(loc, LICHENS.length) }))}</span></span></a>
-<a class="tile" href="${urls.fams(loc)}"><img src="${img(famPhoto, 'large')}" alt="" loading="lazy"><span class="t"><b>${esc(U.mosaic.families)}</b><span>${esc(fill(U.mosaic.familiesS, { n: FAMS.length }))}</span></span></a>
-<a class="tile paper flat" href="${urls.tool(loc, 'anatomy')}"><span style="position:absolute;inset:8px 8px 52px;display:grid;place-items:center">${silhouette({ cap: 'convex-mushroom-cap', hym: 'lamella', stipe: 'ring-and-volva-stipe' }, { size: 150 })}</span><span class="t"><b>${esc(U.mosaic.anatomy)}</b><span>${esc(U.mosaic.anatomyS)}</span></span></a>
-</div></div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap"><div class="cut" data-cut>
-<canvas data-cut-canvas aria-hidden="true"></canvas><div class="ground"></div>
-<div class="copy"><h2>${esc(U.cut.h)}</h2><p>${esc(U.cut.lead)}</p><a class="link-more" href="${urls.tool(loc, 'mycelium')}">${esc(U.cut.open)}</a></div>
-${nodes}
-<div class="legend" role="group">${[['myco', '#45B9AC'], ['sapro', '#F17845'], ['para', '#7C5CC4']].map(([k, c]) => `<button type="button" data-layer="${k}" aria-pressed="true"><span class="dot" style="background:${c}"></span>${esc(U.cut[k])}</button>`).join('')}</div>
+<section class="under" data-under>
+<div class="surface"></div><canvas data-under-canvas aria-hidden="true"></canvas>
+${uNodes}
 <span class="model">${esc(U.cut.model)}</span>
+<div class="copy"><h2>${esc(U.cut.h)}</h2><p>${esc(U.cut.lead)}</p><a class="btn lime" href="${urls.tool(loc, 'mycelium')}">${esc(H3.underCta)} →</a></div>
+<div class="legend" role="group">${under.map(([k, c]) => `<button type="button" data-layer="${k}" aria-pressed="true"><span class="dot" style="background:${c};color:${c}"></span>${esc(U.cut[k])}</button>`).join('')}</div>
+</section>
+
+<section class="band"><div class="wrap"><div class="sh"><div><h2>${esc(H3.dblH)}</h2><p>${esc(H3.dblLead)}</p></div></div>
+<div data-dbl="${esc(json(dblData))}">
+<div class="dbl-tabs" role="tablist">${dblData.map((d, i) => `<button class="chip" type="button" role="tab" data-i="${i}" aria-pressed="${i === 0}">${esc(d.g)}</button>`).join('')}</div>
+<div class="dbl-grid">
+<div class="split2" data-split aria-label="${esc(H3.drag)}"><img class="a" data-x="a" src="${D0.a[1]}" alt="${esc(D0.a[0])}" loading="lazy"><img class="b" data-x="b" src="${D0.b[1]}" alt="${esc(D0.b[0])}" loading="lazy"><div class="bar"></div><button class="knob" type="button" aria-label="${esc(H3.drag)}">${ICO.arrL}${ICO.arr}</button>
+<div class="lab a"><b data-x="an">${esc(D0.a[0])}</b><span class="safe s-${D0.a[3]}" data-x="ae">${esc(D0.a[4])}</span></div><div class="lab b2"><b data-x="bn">${esc(D0.b[0])}</b><span class="safe s-${D0.b[3]}" data-x="be">${esc(D0.b[4])}</span></div></div>
+<div class="dbl-facts" data-dbl-facts>${D0.rows.map(([k, x, y]) => `<div><small class="mono muted">${esc(k)}</small><div class="row"><div${x !== y ? ' class="diff"' : ''}>${esc(x)}</div><div${x !== y ? ' class="diff"' : ''}>${esc(y)}</div></div></div>`).join('')}<a class="btn ghost" data-dbl-cmp href="${D0.cmp}">${esc(U.doubles.cmp)}</a></div>
+</div></div>${warnLine(ctx)}</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><div class="sh"><div><h2>${esc(H3.printsH)}</h2><p>${esc(H3.printsLead)}</p></div><a class="link-more" href="${urls.spores(loc)}">${esc(U.spl.h1)}</a></div>
+<ul class="prints" data-prints>${printCols.map((c) => { const l = withValue('spore', c); return `<li><a href="${urls.facet(loc, 'spore', c)}">${sporePrint(l[0], 200, c)}<b>${esc(term(L, 'spore', c))}</b><small>${esc(fill(H3.species, { n: nf(loc, l.length) }))}</small></a></li>`; }).join('')}</ul></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><div class="sh"><h2>${esc(U.mosaic.h)}</h2></div>
+<div class="mosaic">
+<a class="tile tall" href="${urls.list(loc)}"><img src="/img/hero/mycena-haematopus-2-960.webp" alt="" loading="lazy"><span class="t"><b>${esc(U.mosaic.catalogue)}</b><span>${esc(fill(U.mosaic.catalogueS, { n: nf(loc, SP.length) }))}</span></span></a>
+<a class="tile wide paper" href="${urls.tool(loc, 'map')}"><img src="https://tile.gbif.org/3857/omt/0/0/0@2x.png?style=gbif-light" alt="" loading="lazy" width="512" height="512"><img src="https://api.gbif.org/v2/map/occurrence/density/0/0/0@2x.png?taxonKey=5&amp;style=classic.point" alt="" loading="lazy" width="512" height="512"><span class="t label"><b>${esc(U.mosaic.map)}</b><span>${esc(U.mosaic.mapS)}</span></span></a>
+<a class="tile" href="${urls.tool(loc, 'mycelium')}"><img src="${img(ECO_NODES.mycorrhiza[0], 'large')}" alt="" loading="lazy"><span class="tag">${esc(U.mosaic.model)}</span><span class="t"><b>${esc(U.mosaic.mycelium)}</b><span>${esc(U.mosaic.myceliumS)}</span></span></a>
+<a class="tile" href="${urls.fams(loc)}"><img src="${img(famOf(FAMS[1])[0], 'large')}" alt="" loading="lazy"><span class="t"><b>${esc(U.mosaic.families)}</b><span>${esc(fill(U.mosaic.familiesS, { n: FAMS.length }))}</span></span></a>
+<a class="tile paper flat" href="${urls.tool(loc, 'anatomy')}"><span style="position:absolute;inset:8px 8px 52px;display:grid;place-items:center">${silhouette({ cap: 'convex-mushroom-cap', hym: 'lamella', stipe: 'ring-and-volva-stipe' }, { size: 150 })}</span><span class="t"><b>${esc(U.mosaic.anatomy)}</b><span>${esc(U.mosaic.anatomyS)}</span></span></a>
+<a class="tile wide" href="${urls.tool(loc, 'journal')}"><img src="/img/hero/amanita-muscaria-2-960.webp" alt="" loading="lazy"><span class="t"><b>${esc(U.foot.journal)}</b><span>${esc(U.jr.lead.split('.')[0])}</span></span></a>
 </div></div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap"><div class="band-head"><div><h2>${esc(U.doubles.h)}</h2><p>${esc(U.doubles.lead)}</p></div></div>
-<ul class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))">${DOUBLES.slice(0, 3).map(([a, b]) => `<li class="panel" style="margin:0;padding:12px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[a, b].map((s) => `<a href="${urls.sp(loc, s)}" style="text-decoration:none"><img src="${img(s, 'medium')}" alt="${esc(nameOf(s, loc))}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px"><b style="display:block;margin-top:6px;font-family:var(--h);line-height:1.2">${esc(nameOf(s, loc))}</b>${safe(ctx, s)}</a>`).join('')}</div><a class="btn ghost small" style="margin-top:10px;width:100%" href="${urls.tool(loc, 'compare')}?s=${a.slug},${b.slug}">${esc(U.doubles.cmp)}</a></li>`).join('')}</ul>
-${warnLine(ctx)}</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap"><div class="band-head"><h2>${esc(U.popular.h)}</h2><a class="link-more" href="${urls.list(loc)}">${esc(U.popular.all)}</a></div>${cards(ctx, top, 'feature')}</div></section>`;
-  return shell(ctx, { title: L.home.title, description: L.home.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, image: img(D, 'large'), section: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mycora', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc, potentialAction: { '@type': 'SearchAction', target: `${ctx.origin}${urls.list(loc)}?q={q}`, 'query-input': 'required name=q' } }] });
+<section class="band" style="padding-top:0"><div class="wrap"><div class="sh"><h2>${esc(U.popular.h)}</h2><a class="link-more" href="${urls.list(loc)}">${esc(U.popular.all)}</a></div>${cards(ctx, SP.slice(0, 9), 'feature')}</div></section>`;
+  return shell(ctx, { title: L.home.title, description: L.home.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, image: `${ctx.origin}/img/hero/${HERO[0].file}-2000.webp`, section: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mycora', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc, potentialAction: { '@type': 'SearchAction', target: `${ctx.origin}${urls.list(loc)}?q={q}`, 'query-input': 'required name=q' } }] });
 }
 
 // ---------- catalogue ----------
@@ -285,7 +334,7 @@ ${['hym', 'cap', 'stipe', 'spore', 'eco'].map((f) => `<fieldset><legend>${esc(L.
 function catalogue(ctx, { title, description, path, alts, h1, lead, items, list, preset = {}, after = '', before = '' }) {
   const { loc } = ctx; const U = ui(loc).cat;
   const body = `<div class="wrap">${crumbs(items)}<header style="margin-bottom:22px"><h1>${esc(h1)}</h1>${lead ? `<p class="lead" style="margin-top:10px">${lead}</p>` : ''}</header>${before}
-<div class="cat" data-cat='${esc(json(preset))}'>
+<div class="cat" data-cat="${esc(json(preset))}">
 ${filterForm(ctx, preset)}
 <div>
 <div class="cat-bar"><span class="count" data-count>${esc(fill(U.found, { n: nf(loc, list.length) }))}</span>
@@ -352,15 +401,17 @@ function spPage(ctx, s) {
   const tree = [s.phy, s.cls, s.ord, s.fam, s.gen].filter(Boolean).map((t, i) => `<li style="--d:${i}">${esc(t)}</li>`).join('') + `<li style="--d:5"><i>${esc(s.lat)}</i></li>`;
   const srcs = [[U.common.srcInat, `https://www.inaturalist.org/taxa/${s.id}`], ...(s.e.gbif ? [[U.common.srcGbif, `https://www.gbif.org/species/${s.e.gbif}`]] : []), ...(s.wiki ? [[U.common.srcWiki, s.wiki.replace(/ /g, '_')]] : [])];
   const danger = DANGER.has(s.ed);
-  const body = `<article class="wrap">${crumbs(items)}
-<div class="sp-hero" data-sp="${esc(s.slug)}">
-<div class="gal" data-gal><figure class="main"><img data-g-main src="${img(s, 'large')}" alt="${esc(nm)}" width="1024" height="900" fetchpriority="high" decoding="async"><figcaption data-g-cap>${esc(fill(T.photoBy, { by: s.ph[0].by, lic: LIC[s.ph[0].lic] }))}</figcaption></figure>${s.ph.length > 1 ? `<div class="thumbs">${thumbs}</div>` : ''}</div>
-<div class="idcard"><h1>${esc(nm)}</h1>${hasName(s, loc) ? `<p class="lat">${esc(s.lat)}</p>` : '<p class="lat" style="margin:6px 0 12px"></p>'}
-<p class="badges">${safe(ctx, s, true)}${s.lichen && s.ed ? `<span class="safe s-lichen">${esc(X_(loc).lichens)}</span>` : ''}${s.e.iucn ? `<span class="safe s-unknown">${esc(U.sp.iucn)}: ${esc(U.iucn[s.e.iucn] || s.e.iucn)}</span>` : ''}${s.m.med ? `<span class="safe s-unknown">${esc(T.medicinal.replace(/\.$/, ''))}</span>` : ''}</p>
-<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
-<div class="actions"><button class="btn" type="button" data-cmp-add="${esc(s.slug)}">${esc(U.sp.compare)}</button><button class="btn ghost" type="button" data-jr-add="${esc(s.slug)}" data-done="${esc(U.sp.added)}">${esc(U.sp.journal)}</button><a class="btn ghost" href="${urls.idk(loc)}">${esc(U.nav.id)}</a></div>
-${danger ? `<div class="warnbox" style="margin-top:14px">${esc(T.edibText[ed])}</div>` : ''}
-</div></div>
+  const body = `<header class="sp-cine" data-gal data-sp="${esc(s.slug)}"><img class="bg" data-g-bg src="${img(s, 'medium')}" alt="" aria-hidden="true"><div class="ph"><img class="vt-photo" style="--vt:sp-${s.slug}" data-g-main src="${img(s, 'large')}" alt="${esc(nm)}" width="1024" height="900" fetchpriority="high" decoding="async"></div>
+<p class="cap" data-g-cap>${esc(fill(T.photoBy, { by: s.ph[0].by, lic: LIC[s.ph[0].lic] }))}</p>
+<div class="in">${crumbs(items)}<h1>${esc(nm)}</h1>${hasName(s, loc) ? `<p class="lat">${esc(s.lat)}</p>` : '<p class="lat"></p>'}
+<p class="badges">${safe(ctx, s, true)}${s.lichen && s.ed ? `<span class="safe s-lichen">${esc(X_(loc).lichens)}</span>` : ''}${s.e.iucn ? `<span class="safe s-unknown">${esc(U.sp.iucn)}: ${esc(U.iucn[s.e.iucn] || s.e.iucn)}</span>` : ''}</p>
+<div class="chipline">${s.m.spore ? `<span class="glass"><i class="swatch" style="--c:${SPORE_HEX[s.m.spore[0]]}"></i><span><small>${esc(L.facets.spore)}</small>${esc(term(L, 'spore', s.m.spore[0]))}</span></span>` : ''}${s.share ? `<span class="glass"><span><small>${esc(U.h3.peak)}</small>${esc(monthsRange(loc, s))}</span></span>` : ''}${s.e.occ ? `<span class="glass"><span><small>GBIF</small>${nf(loc, s.e.occ)}</span></span>` : ''}${s.fam ? `<span class="glass"><span><small>${esc(L.sp.rows.fam)}</small>${esc(s.fam)}</span></span>` : ''}</div>
+<div class="actions"><button class="btn lime" type="button" data-cmp-add="${esc(s.slug)}">${esc(U.sp.compare)}</button><button class="btn ghost" type="button" data-jr-add="${esc(s.slug)}" data-done="${esc(U.sp.added)}">${esc(U.sp.journal)}</button><a class="btn ghost" href="${urls.idk(loc)}">${esc(U.nav.id)}</a></div></div>
+${s.ph.length > 1 ? `<div class="thumbs">${thumbs}</div>` : ''}
+</header>
+<article class="wrap" style="margin-top:28px">
+${danger ? `<div class="warnbox" style="margin-bottom:20px">${esc(T.edibText[ed])} ${esc(L.site.warn)}</div>` : ''}
+<dl class="facts" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:22px">${facts.map(([k, v]) => `<div style="border-inline-end:1px solid var(--line)"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
 <div class="sp-body"><div>
 <p class="lead" style="margin-bottom:22px">${lead}</p>
 <section class="panel"><h2>${esc(U.sp.marks)}</h2><div class="morph">${silhouette(traits(s), { size: 200 })}<div><ul class="mlist">${mlist}</ul><p class="src">${esc(U.sp.silNote)}</p></div></div></section>
@@ -413,7 +464,7 @@ function sporesIndex(ctx) {
 <section class="panel"><h2>${esc(T.how)}</h2><ol style="margin:0;padding-inline-start:1.2em;display:grid;gap:8px">${T.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
 </div>
 <section class="band" style="padding-top:20px"><div class="band-head"><div><h2>${esc(T.ref)}</h2><p>${esc(T.refLead)}</p></div></div>
-<ul class="lab" data-spl-ref='${esc(json(ref.map(({ v, hex, name, n, u }) => ({ v, hex, name, n, u }))))}'>${ref.map((r) => `<li><a href="${r.u}" style="text-decoration:none;display:block;background:var(--paper);border-radius:var(--r2);padding:12px;box-shadow:inset 0 0 0 1px var(--line)">${sporePrint(r.ex, 200, r.v)}<b>${esc(r.name)}</b><small>${esc(fill(T.species, { n: nf(loc, r.n) }))} · ${r.hex}</small></a></li>`).join('')}</ul></section>`;
+<ul class="lab" data-spl-ref="${esc(json(ref.map(({ v, hex, name, n, u }) => ({ v, hex, name, n, u }))))}">${ref.map((r) => `<li><a href="${r.u}" style="text-decoration:none;display:block;background:var(--paper);border-radius:var(--r2);padding:12px;box-shadow:inset 0 0 0 1px var(--line)">${sporePrint(r.ex, 200, r.v)}<b>${esc(r.name)}</b><small>${esc(fill(T.species, { n: nf(loc, r.n) }))} · ${r.hex}</small></a></li>`).join('')}</ul></section>`;
   return toolShell(ctx, 'spore-print', T, inner, { live: { spl: { read: T.read, closest: T.closest, species: T.species } } });
 }
 function mapPage(ctx) {
@@ -436,7 +487,7 @@ function myceliumPage(ctx) {
   const groups = [['myco', 'mycorrhiza', '#45B9AC'], ['sapro', 'saprobiont', '#F17845'], ['para', 'parasitism', '#7C5CC4']];
   const nodes = groups.map(([k, eco]) => [k, SP.filter((s) => s.m.eco?.includes(eco)).slice(0, 6)]);
   const inner = `<div class="sp-body narrow-side">
-<div><div class="cut" data-explorer style="height:min(70vh,620px);touch-action:none" data-nodes='${esc(json(nodes.map(([k, l]) => [k, l.map((s) => [nameOf(s, loc), img(s, 'small'), urls.sp(loc, s)])])))}'><canvas data-cut-canvas></canvas>
+<div><div class="cut" data-explorer style="height:min(70vh,620px);touch-action:none" data-nodes="${esc(json(nodes.map(([k, l]) => [k, l.map((s) => [nameOf(s, loc), img(s, 'small'), urls.sp(loc, s)])])))}"><canvas data-cut-canvas></canvas>
 <div class="legend" role="group" style="bottom:auto;top:16px">${groups.map(([k, , c]) => `<button type="button" data-layer="${k}" aria-pressed="true"><span class="dot" style="background:${c}"></span>${esc(U.cut[k])}</button>`).join('')}<button type="button" data-layer="roots" aria-pressed="true"><span class="dot" style="background:#7A5232"></span>${esc(T.roots)}</button></div>
 <div style="position:absolute;inset-inline-start:16px;bottom:16px;z-index:2;display:flex;gap:6px"><button class="btn ghost small" type="button" data-zoom="1" aria-label="${esc(T.zoomIn)}">+</button><button class="btn ghost small" type="button" data-zoom="-1" aria-label="${esc(T.zoomOut)}">−</button><button class="btn ghost small" type="button" data-zoom="0">${esc(T.resetView)}</button></div>
 </div><p class="src">${esc(T.model)}</p></div>
@@ -513,6 +564,7 @@ export function extraFiles() {
   const rows = SP.map((s) => [s.slug, s.lat, s.ph[0].u.replace('https://inaturalist-open-data.s3.amazonaws.com/photos/', '').replace('/{s}', ''), s.fam || '', s.ed || '', s.m.hym || [], (s.m.cap || []).map(short), (s.m.stipe || []).map(short), s.m.spore || [], s.m.eco || [], s.e.occ || 0, s.obs, s.share || 0, s.lichen ? 1 : 0, s.e.gbif || 0, s.gen]);
   const files = { 'data/cat.json': JSON.stringify({ fams: FAMS, spore: SPORE_HEX, rows }) };
   for (const loc of ALL_LOCALES_FOR_FILES) { const m = {}; for (const s of SP) { const n = nameOf(s, loc); if (n !== s.lat) m[s.slug] = n; } files[`data/names-${loc}.json`] = JSON.stringify(m); }
+  const IMG = new URL('./brand/img/hero/', import.meta.url); for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) files[`img/hero/${f}`] = readFileSync(new URL(f, IMG));
   void famIdx; return files;
 }
 const ALL_LOCALES_FOR_FILES = ALL_LOCALES;
