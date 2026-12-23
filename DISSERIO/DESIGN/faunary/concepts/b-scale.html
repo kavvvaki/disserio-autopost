@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0D1321;--s:#151D30;--t:#EEF1F6;--mam:#E0A458;--bird:#6FA8DC;--rep:#93C572;--fish:#4FB3BF;--ins:#D77FA1}
+*{box-sizing:border-box;margin:0}body{background:var(--n);color:var(--t);font:16px/1.5 'Onest',sans-serif}
+.d,.m{display:none}body[data-v=d] .d{display:block}body[data-v=m] .m{display:block}
+.ph{background-size:cover;background-position:center}
+header{display:flex;align-items:center;gap:30px;padding:22px 56px}.logo{font:800 22px 'Unbounded'}
+nav a{color:#aab3c5;margin-right:22px;font-size:15px}
+h1{font:600 64px/1.02 'Unbounded';padding:30px 56px 0;max-width:900px}
+.ask{margin:22px 56px 0;display:flex;gap:12px}.ask div{background:var(--s);border-radius:10px;padding:14px 18px;width:420px;color:#8b95a9}.ask b{background:var(--mam);color:var(--n);border-radius:10px;padding:14px 20px}
+.axis{position:relative;overflow:hidden;margin:40px 0 0;height:330px;border-top:1px solid #26304a;border-bottom:1px solid #26304a}
+.axis .g{position:absolute;bottom:40px}.axis svg{display:block}
+.axis .tick{position:absolute;bottom:8px;font:400 12px 'Onest';color:#7d879b}
+.lbl{font:500 12px 'Onest';color:#aab3c5;text-align:center;margin-top:6px}
+.pick{display:grid;grid-template-columns:420px 1fr;gap:40px;padding:34px 56px}
+.pick .ph{height:240px;border-radius:12px}
+.big{font:800 88px/1 'Unbounded';color:var(--mam)}.big small{font:400 18px 'Onest';color:#aab3c5;display:block;margin-top:8px}
+.chips span{display:inline-block;margin:14px 8px 0 0;padding:6px 12px;border-radius:99px;background:var(--s);font-size:14px}
+.m header{padding:16px 18px}.m h1{font-size:34px;padding:10px 18px 0}.m .axis{height:220px}
+.m .pick{grid-template-columns:1fr;padding:20px 18px;gap:16px}.m .big{font-size:56px}
+</style></head><body>
+<section class="d">
+<header><div class="logo">Faunary</div><nav><a>Линейка</a><a>Животные</a><a>Породы</a><a>Поставь рядом</a><a>Угадай</a></nav></header>
+<h1>Насколько он большой рядом с вами?</h1>
+<div class="ask"><div>Введите животное: слон, морж, колибри…</div><b>Поставить рядом</b></div>
+<div class="axis" id="ax"></div>
+<div class="pick"><div class="ph" data-img="elephant"></div><div><div style="color:var(--mam);font-weight:600">Африканский саванный слон · млекопитающие</div><div class="big">×1,9<small>выше человека: 3,3 м в холке против 1,75 м; весит как 60 взрослых</small></div><div class="chips"><span>6 000 кг</span><span>живёт 60–70 лет</span><span>Африка</span><span>под угрозой</span></div></div></div>
+</section>
+<section class="m">
+<header><div class="logo">Faunary</div></header>
+<h1>Насколько он большой рядом с вами?</h1>
+<div class="axis" id="axm"></div>
+<div class="pick"><div class="ph" data-img="hippo" style="height:200px"></div><div><div style="color:var(--mam);font-weight:600">Нильский бегемот</div><div class="big">×0,9<small>1,5 м в холке, весит как 25 взрослых</small></div><div class="chips"><span>1 500 кг</span><span>40 лет</span><span>Африка</span></div></div></div>
+</section>
+<script src="img.js"></script>
+<script>
+// Silhouettes drawn to a shared scale (synthetic shapes, sizes from typical heights).
+const H='<circle cx="10" cy="5" r="5"/><rect x="5" y="11" width="10" height="24" rx="4"/><rect x="5" y="33" width="4" height="27"/><rect x="11" y="33" width="4" height="27"/>';
+const Q='<path d="M8 18 Q14 2 34 6 L84 8 Q100 6 106 16 L110 28 L104 28 L100 20 L98 48 L90 48 L88 30 L40 30 L36 48 L28 48 L26 28 Q12 28 8 18Z"/>';
+const E='<path d="M10 30 Q10 6 40 4 L80 4 Q100 4 104 20 Q110 22 112 40 L106 40 Q104 30 100 30 L98 70 L86 70 L84 46 L36 46 L34 70 L22 70 L20 40 Q8 40 10 30Z"/>';
+const W='<path d="M2 20 Q40 2 120 8 Q170 10 196 4 L190 16 L198 26 Q170 24 120 30 Q40 36 2 20Z"/>';
+function draw(id,sc){const ax=document.getElementById(id);const items=[[ 'муравей','ins',.004,.02,Q],['мышь','mam',.03,.06,Q],['кошка','mam',.25,.18,Q],['человек','t',1.75,.3,H],['лев','mam',1.2,.42,Q],['бегемот','mam',1.5,.53,Q],['слон','mam',3.3,.66,E]];
+ax.innerHTML=items.map(([n,c,h,x,p])=>{const px=Math.max(6,h*sc);const w=p===W?px*5:p===H?px*.33:p===E?px*1.6:px*2.2;const col=c==='t'?'#EEF1F6':`var(--${c})`;return `<div class="g" style="left:${x*100}%"><svg width="${w}" height="${px}" viewBox="0 0 ${p===W?200:p===H?20:p===E?114:112} ${p===W?40:p===H?60:p===E?70:48}" preserveAspectRatio="none" style="fill:${col}">${p}</svg><div class="lbl">${n}</div></div>`}).join('')+`<span class="tick" style="left:30%">человек, кошка, лев, бегемот и слон в одном масштабе; муравей и мышь в нём почти не видны</span>`;}
+draw('ax',62);draw('axm',36);
+</script></body></html>

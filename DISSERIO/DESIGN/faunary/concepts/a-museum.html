@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300;7..72,500;7..72,700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wal:#1B1410;--case:#241B15;--brass:#B08D57;--label:#E8DCC4;--ink:#2A211B;--felt:#1F2A22}
+*{box-sizing:border-box;margin:0}body{background:var(--wal);color:var(--label);font:16px/1.5 'Golos Text',sans-serif}
+.d,.m{display:none}body[data-v=d] .d{display:block}body[data-v=m] .m{display:block}
+.ph{background-size:cover;background-position:center}
+header{display:flex;align-items:center;gap:36px;padding:22px 64px;border-bottom:1px solid #3a2c22}
+.logo{font:700 24px 'Literata';letter-spacing:.01em}.logo small{display:block;font:400 11px 'Golos Text';color:var(--brass)}
+nav a{color:#cdbfa6;text-decoration:none;margin-right:26px;font-size:15px}
+.find{margin-left:auto;border:1px solid #4a3a2c;border-radius:4px;padding:9px 14px;width:260px;color:#8e7f68;font-size:14px}
+.hall{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;padding:48px 64px 0}
+.vitrine{background:var(--case);border:10px solid #2e231b;outline:1px solid var(--brass);outline-offset:-14px;padding:28px;box-shadow:inset 0 60px 80px -40px rgba(232,220,196,.13)}
+.vitrine .ph{height:440px;border:1px solid #4a3a2c}
+.ruler{margin-top:22px;display:flex;align-items:flex-end;gap:28px;border-top:2px solid var(--brass);padding-top:10px;color:var(--brass);font-size:12px}
+.ruler svg{fill:var(--label);opacity:.85}
+.tag{align-self:center}
+.kicker{color:var(--brass);font-size:14px}
+h1{font:300 76px/1 'Literata';margin:6px 0 4px}
+.lat{font:italic 300 22px 'Literata';color:#b9a98f}
+.label{margin-top:26px;background:var(--label);color:var(--ink);padding:20px 24px;border-radius:2px;font-size:15px;transform:rotate(-.6deg);max-width:420px}
+.label dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}.label dt{color:#7a6a55}.label dd{font-weight:600}
+.btn{display:inline-block;margin-top:26px;background:var(--brass);color:var(--wal);padding:13px 22px;font-weight:600;border-radius:3px}
+.doors{display:flex;gap:14px;padding:44px 64px}
+.door{flex:1;border:1px solid #4a3a2c;padding:16px 18px;font:500 18px 'Literata'}.door small{display:block;font:400 13px 'Golos Text';color:#9d8d74}
+/* mobile */
+.m header{padding:14px 18px;gap:12px}.m .find{width:auto;flex:1;margin:0}
+.mcard{padding:18px}.mcard .vitrine{border-width:7px;padding:14px}.mcard .vitrine .ph{height:260px}
+.m h1{font-size:48px}.m .label{margin-top:18px}
+.m .next{display:flex;gap:10px;margin-top:18px}.m .next div{flex:1;height:86px;border:1px solid #4a3a2c}
+</style></head><body>
+<section class="d">
+<header><div class="logo">Faunary<small>ночной музей животных</small></div><nav><a>Залы</a><a>Породы</a><a>Экспонат дня</a><a>Угадай</a><a>Сравнить</a></nav><div class="find">Найти среди 59 095 экспонатов</div></header>
+<div class="hall">
+<div class="vitrine"><div class="ph" data-img="lion"></div>
+<div class="ruler"><svg width="22" height="60" viewBox="0 0 22 60"><circle cx="11" cy="6" r="5"/><rect x="6" y="12" width="10" height="26" rx="4"/><rect x="6" y="36" width="4" height="24"/><rect x="12" y="36" width="4" height="24"/></svg>
+<svg width="140" height="48" viewBox="0 0 140 48"><path d="M10 20 Q20 4 40 8 L100 10 Q120 8 128 18 L134 30 L126 30 L122 22 L120 48 L112 48 L110 30 L50 30 L46 48 L38 48 L36 28 Q20 30 10 20Z"/></svg>
+<span>человек 1,75 м · лев 1,2 м в холке, 2,5 м в длину</span></div></div>
+<div class="tag"><div class="kicker">Экспонат дня, зал «Хищные»</div><h1>Лев</h1><div class="lat">Panthera leo</div>
+<div class="label"><dl><dt>Вес</dt><dd>150–250 кг</dd><dt>Живёт</dt><dd>10–14 лет</dd><dt>Ареал</dt><dd>Африка, Индия (Гир)</dd><dt>Ест</dt><dd>копытных, буйволов</dd><dt>МСОП</dt><dd>уязвимый вид</dd></dl></div>
+<span class="btn">Открыть экспонат</span></div></div>
+<div class="doors"><div class="door">Млекопитающие<small>6 400 экспонатов</small></div><div class="door">Птицы<small>11 000</small></div><div class="door">Рептилии<small>10 900</small></div><div class="door">Рыбы<small>8 200</small></div><div class="door">Породы<small>5 100</small></div></div>
+</section>
+<section class="m">
+<header><div class="logo" style="font-size:20px">Faunary</div><div class="find">Поиск</div></header>
+<div class="mcard"><div class="kicker">Зал «Хищные», витрина 1</div>
+<div class="vitrine"><div class="ph" data-img="tiger"></div></div>
+<h1>Тигр</h1><div class="lat">Panthera tigris</div>
+<div class="label"><dl><dt>Вес</dt><dd>90–300 кг</dd><dt>Живёт</dt><dd>10–15 лет</dd><dt>Ареал</dt><dd>Азия</dd><dt>МСОП</dt><dd>под угрозой</dd></dl></div>
+<div class="next"><div class="ph" data-img="leopard"></div><div class="ph" data-img="cheetah"></div><div class="ph" data-img="lion"></div></div></div>
+</section>
+<script src="img.js"></script></body></html>
