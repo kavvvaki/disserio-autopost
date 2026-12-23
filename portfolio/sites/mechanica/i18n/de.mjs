@@ -926,6 +926,7 @@ export default {
   }
  },
  "pr": {
+  "seller": "Verkäufer",
   "title": "Tarife",
   "description": "Das Labor ist kostenlos. Ein kostenpflichtiger Tarif bietet Zahnraddateien für 3D-Druck und CAD, Arbeitsblätter für die ganze Klasse sowie hochauflösende Bilder und Videos der Modelle.",
   "lead": "Das Labor, die Übungen und das Glossar sind für alle kostenlos und bleiben es auch.",

@@ -926,6 +926,7 @@ export default {
   }
  },
  "pr": {
+  "seller": "Vendeur",
   "title": "Tarifs",
   "description": "Le laboratoire est gratuit. Un forfait payant ajoute des fichiers d'engrenages pour l'impression 3D et la CAO, des fiches d'exercices pour toute une classe, ainsi que des images et vidéos haute résolution des modèles.",
   "lead": "Le laboratoire, les exercices et le glossaire sont gratuits pour tous et le resteront.",

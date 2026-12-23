@@ -926,6 +926,7 @@ export default {
   }
  },
  "pr": {
+  "seller": "Satıcı",
   "title": "Planlar",
   "description": "Laboratuvar ücretsizdir. Ücretli plan; 3D baskı ve CAD için dişli dosyaları, tüm sınıf için çalışma kağıtları, modellerin büyük resimlerini ve videolarını içerir.",
   "lead": "Laboratuvar, uygulama ve sözlük herkes için ücretsizdir ve ücretsiz kalmaya devam edecektir.",

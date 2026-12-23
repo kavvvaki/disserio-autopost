@@ -926,6 +926,7 @@ export default {
   }
  },
  "pr": {
+  "seller": "Vendedor",
   "title": "Planes",
   "description": "El laboratorio es gratuito. Un plan de pago añade archivos de engranajes para impresión 3D y CAD, hojas de trabajo para toda la clase, y imágenes y vídeos de gran tamaño de los modelos.",
   "lead": "El laboratorio, la práctica y el glosario son gratuitos para todos y así seguirán siendo.",

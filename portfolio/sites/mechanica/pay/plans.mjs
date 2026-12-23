@@ -8,3 +8,4 @@ export const PAY = {
   ways: { card: false, kz: false, crypto: false }, // Paddle, Robokassa.kz, NOWPayments; each turns on when its account is approved
 };
 export const PLANS = { month: { usd: 5, kzt: 2500, days: 31 }, year: { usd: 29, kzt: 14500, days: 366 }, school: { usd: 79, kzt: 39500, days: 366 } };
+export const SELLER = 'Sole Proprietor AKHMETZHANOV'; // legal name as registered with Paddle; the owner agreed to show it

@@ -1,4 +1,5 @@
 // MECHANICA: working 3D mechanisms. The laboratory is the first page; every number works without 3D.
+import { SELLER } from './pay/plans.mjs';
 import EN from './i18n/en.mjs';
 import { numLoc } from './sim/numbers.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -101,7 +102,7 @@ function mechanism(ctx, M) {
 }
 function simple(ctx, p) {
   const { loc, L } = ctx, [h, ...ps] = L.pagesText[p]; let html = ps.map((x) => `<p>${esc(x)}</p>`).join('');
-  if (p === 'terms') html += `<h2><a href="${urls.page(loc, 'pricing')}">${esc(L.nav.pricing)}</a></h2><p>${esc(L.pr.once)} ${esc(L.pr.back)}</p>`; // the refund promise belongs to the terms as well
+  if (p === 'terms') html += `<h2><a href="${urls.page(loc, 'pricing')}">${esc(L.nav.pricing)}</a></h2><p>${esc(L.pr.once)} ${esc(L.pr.back)}</p><p>${esc(L.pr.seller)}: <span lang="en" dir="ltr">${esc(SELLER)}</span>, <a href="mailto:info@soavtor.org">info@soavtor.org</a></p>`; // the refund promise belongs to the terms as well
   if (p === 'privacy' && ctx.adsterra) html = adPrivacy(html, loc, 'Mechanica'); // names both ad networks once both are on the page
   return shell(ctx, { title: `${h} | Mechanica`, description: ps[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<div class="w txt"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple' });
 }
