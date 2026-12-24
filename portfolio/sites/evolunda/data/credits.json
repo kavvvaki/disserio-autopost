@@ -1,0 +1,410 @@
+{
+ "bacterium": {
+  "by": "Arcadia Science",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/27d35deb-98bb-4833-8121-8750f35cd09b",
+  "n": "Escherichia coli"
+ },
+ "moss": {
+  "by": "Guillaume Dera",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/2b8aac96-adca-45f6-9b9d-03934136d993",
+  "n": "Takakia lepidozioides"
+ },
+ "fern": {
+  "by": "Ferran Sayol",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/a8ddb1f7-64f2-4c27-b52c-7c47751ca292",
+  "n": "Blechum"
+ },
+ "pine": {
+  "by": "Guillaume Dera",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/c6f657ff-9224-4943-9f05-215d3a10dbff",
+  "n": "Pinus pinaster"
+ },
+ "wheat": {
+  "by": "Mason McNair",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/97dba9dc-2e33-4a8c-a961-52e8e7f5e6f7",
+  "n": "Triticum aestivum aestivum"
+ },
+ "banana": {
+  "by": "JBORRELL",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/8298210a-e1fe-4fb6-a709-f1199e8cd5d6",
+  "n": "Ensete ventricosum"
+ },
+ "sunflower": {
+  "by": "Mason McNair",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/40b91c6c-4ef8-4a5a-9b90-85fb50d74c5b",
+  "n": "Helianthus annuus"
+ },
+ "tomato": {
+  "by": "Aviad Perry",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/64046749-f5ee-4071-9665-e17b0c9cafe7",
+  "n": "Solanum lycopersicum"
+ },
+ "oak": {
+  "by": "zasvaz",
+  "l": "Public Domain Mark 1.0",
+  "u": "https://www.phylopic.org/images/67394c80-385c-409d-a8c7-9c2e50ae5d64",
+  "n": "Quercus suber"
+ },
+ "apple": {
+  "by": "T. Michael Keesey",
+  "l": "Public Domain Mark 1.0",
+  "u": "https://www.phylopic.org/images/d59b3e54-faa6-4c5c-9450-0c9d20db7cbd",
+  "n": "Malus pumila"
+ },
+ "mushroom": {
+  "by": "Mason McNair",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/237a0fb1-7b73-43ec-b0a5-eff95e7237df",
+  "n": "Amanita muscaria"
+ },
+ "sponge": {
+  "by": "Tree of Life App",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/31acf3d7-716a-4594-846e-f7d20f04b45a",
+  "n": "Acarnidae"
+ },
+ "jellyfish": {
+  "by": "Guillaume Dera",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/6f25228d-34f6-4a84-b52d-ce03d3fcd152",
+  "n": "Chrysaora quinquecirrha"
+ },
+ "coral": {
+  "by": "Kurtis Wothe and Giovanna Sainz",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/8d67286a-367e-4e2c-8add-8e155e342697",
+  "n": "Scleractinia"
+ },
+ "earthworm": {
+  "by": "Carlo De Rito",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/f0d839a1-5a3e-42b2-828a-c5e536f0f7b7",
+  "n": "Lumbricus terrestris"
+ },
+ "octopus": {
+  "by": "Margot Michaud",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/f060bcc7-5725-46f7-8276-14553af3707f",
+  "n": "Octopus"
+ },
+ "snail": {
+  "by": "Yan Wong from photo by Denes Emoke",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/6ee19bb9-2f22-4c45-89dc-48e82818da7f",
+  "n": "Helix aspersa"
+ },
+ "tardigrade": {
+  "by": "Fernando Carezzano",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/0957b8c0-a052-4f7d-a1ac-95f2179c6582",
+  "n": "Tardigrada"
+ },
+ "spider": {
+  "by": "Guillaume Dera",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/f9039aa6-7bd5-41e1-a484-18975f720e31",
+  "n": "Araneus diadematus"
+ },
+ "crab": {
+  "by": "H. Filhol (vectorized by T. Michael Keesey)",
+  "l": "Public Domain Mark 1.0",
+  "u": "https://www.phylopic.org/images/c80c9f0a-4370-404c-8716-38a684d52239",
+  "n": "Dicranodromia mahieuxii"
+ },
+ "dragonfly": {
+  "by": "Caleb M. Gordon",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/00415ca0-dbca-4312-b871-840fe1c7031b",
+  "n": "Megaloprepus caerulatus"
+ },
+ "bee": {
+  "by": "Kamil S. Jaron",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/d98ca79d-443e-466b-b78e-c8a6f8ecfa40",
+  "n": "Apis mellifera"
+ },
+ "butterfly": {
+  "by": "Sara Gamboa",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/d2b5452b-5e03-4513-aa69-b7f2f68b2146",
+  "n": "Papilio"
+ },
+ "fly": {
+  "by": "Andy Wilson",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/58eda733-f5dd-4a4d-8008-c85a333570b0",
+  "n": "Sophophora melanogaster"
+ },
+ "starfish": {
+  "by": "Birgit Lang",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/7e27ce06-1f4f-45d8-a359-dcba8fc54b9b",
+  "n": "Tethyaster subinermis"
+ },
+ "lamprey": {
+  "by": "Arcadia Science",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/1e04eace-cee7-4fd1-ac33-bb34c5f24fb6",
+  "n": "Petromyzon marinus"
+ },
+ "shark": {
+  "by": "Margot Michaud",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/36d54b94-35a6-4a66-a41e-b8f28534e70c",
+  "n": "Carcharodon carcharias"
+ },
+ "goldfish": {
+  "by": "Andrew Hoadley",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/de187ba5-0498-4d2e-a688-70245c354c5f",
+  "n": "Carassius auratus"
+ },
+ "tuna": {
+  "by": "Felix Vaux",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/c7b048bd-f2c0-4f46-a9b6-70da71a806c8",
+  "n": "Thunnus alalunga"
+ },
+ "seahorse": {
+  "by": "Matthew Speight",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/47badac3-c4be-407c-93f7-e7218f81321a",
+  "n": "Hippocampus hippocampus"
+ },
+ "coelacanth": {
+  "by": "Danny Anduza",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/9785c4ca-e881-4e42-b359-212dd9c38aee",
+  "n": "Latimeria chalumnae"
+ },
+ "frog": {
+  "by": "Jose Carlos Arenas-Monroy",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/c387bde8-a9de-4101-928b-e99f2a7a33e5",
+  "n": "Leiopelma archeyi"
+ },
+ "salamander": {
+  "by": "Beth Reinke",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/0a948f02-6e35-42d5-a835-b9360f450d39",
+  "n": "Salamandra salamandra"
+ },
+ "lizard": {
+  "by": "Gustav Mützel",
+  "l": "Public Domain Mark 1.0",
+  "u": "https://www.phylopic.org/images/18af6753-2f5b-49d2-a28d-4cc1b7deaf6f",
+  "n": "Lacerta agilis"
+ },
+ "snake": {
+  "by": "T. Michael Keesey",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/3ae24c5c-e831-4704-a30c-eab42fb6b246",
+  "n": "Liotyphlops beui"
+ },
+ "turtle": {
+  "by": "James R. Spotila and Ray Chatterji",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/95a56d8c-896f-44ed-bf00-5f07d64ca6f8",
+  "n": "Chelonia mydas"
+ },
+ "crocodile": {
+  "by": "Jose Carlos Arenas-Monroy",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/23acd0aa-c8b0-41d4-b625-3ddc132d1dfd",
+  "n": "Crocodylus moreletii"
+ },
+ "trex": {
+  "by": "Richard Rich",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5",
+  "n": "Tyrannosaurus rex"
+ },
+ "ostrich": {
+  "by": "Marie Attard",
+  "l": "Public Domain Mark 1.0",
+  "u": "https://www.phylopic.org/images/31789d9c-30e0-4f40-8c21-6f76cd5d339b",
+  "n": "Struthio camelus"
+ },
+ "chicken": {
+  "by": "Steven Traver",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/2de1c95c-7e1f-429b-9c08-17f0a27d176f",
+  "n": "Gallus gallus domesticus"
+ },
+ "penguin": {
+  "by": "Alexandre Vong",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/4c20cc68-1acd-4c5a-adfe-86a61609748b",
+  "n": "Aptenodytes patagonicus"
+ },
+ "sparrow": {
+  "by": "Laitche",
+  "l": "Public Domain Mark 1.0",
+  "u": "https://www.phylopic.org/images/1f13537d-6c37-4179-a127-710218b97072",
+  "n": "Passer montanus"
+ },
+ "platypus": {
+  "by": "Margot Michaud",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/3ca524e8-74c5-45ad-a267-9f599ab7d751",
+  "n": "Ornithorhynchus anatinus"
+ },
+ "kangaroo": {
+  "by": "Jiekun He",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/261c88bb-f00e-4515-99d2-4975c496a141",
+  "n": "Macropus"
+ },
+ "sloth": {
+  "by": "Cecina Babich Morrow",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/dbc172df-a4c7-4d0d-9388-c337d01aca52",
+  "n": "Bradypus"
+ },
+ "manatee": {
+  "by": "Steven Traver",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/d88fc903-0deb-4b78-b2fd-7c15d206d3f9",
+  "n": "Trichechus senegalensis"
+ },
+ "elephant": {
+  "by": "Chuanixn Yu",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/910d853a-1a15-4953-a1d3-b81208994d35",
+  "n": "Loxodonta africana"
+ },
+ "mammoth": {
+  "by": "Kamil S. Jaron",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/f39f0aa9-97f1-4982-976c-07ffb78a4682",
+  "n": "Mammuthus primigenius"
+ },
+ "hedgehog": {
+  "by": "Adriana K.",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/2af612b1-f081-4cd5-b6f2-8cae1ca2936c",
+  "n": "Erinaceus"
+ },
+ "bat": {
+  "by": "Andy Wilson",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/60d01694-35b2-43a2-88b3-9640d28043b9",
+  "n": "Pteropus medius"
+ },
+ "horse": {
+  "by": "Andy Wilson",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/9f550f9e-b8df-43c4-9f00-396548507424",
+  "n": "Equus ferus przewalskii"
+ },
+ "cat": {
+  "by": "Margot Michaud",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/9e632d6e-9251-493b-a0cf-ec90e0fbb46b",
+  "n": "Felis chaus"
+ },
+ "dog": {
+  "by": "Margot Michaud",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/6f873bee-8703-46b7-b2b2-1333960549ee",
+  "n": "Canis familiaris familiaris"
+ },
+ "bear": {
+  "by": "Kai Caspar",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/1cddcd20-9c80-4c98-9a3a-881e724ee4e7",
+  "n": "Ursus arctos beringianus"
+ },
+ "pig": {
+  "by": "Ferran Sayol",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/87047da1-b40e-4b31-8492-4db262f129f5",
+  "n": "Sus scrofa"
+ },
+ "cow": {
+  "by": "Steven Traver",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/415714b4-859c-4d1c-9ce0-9e1081613df7",
+  "n": "Bos primigenius taurus"
+ },
+ "hippo": {
+  "by": "Steven Traver",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/bab03f09-73ba-45ea-8534-ea176c82a1a0",
+  "n": "Hippopotamus amphibius"
+ },
+ "whale": {
+  "by": "T. Michael Keesey",
+  "l": "Public Domain Mark 1.0",
+  "u": "https://www.phylopic.org/images/fd8d3e5e-24a0-4aa2-9211-987ff86007dd",
+  "n": "Balaenoptera novaeangliae"
+ },
+ "dolphin": {
+  "by": "Amy Beauvois",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/4ac248c2-da47-4c20-ad5a-30c45dc38fa0",
+  "n": "Tursiops truncatus"
+ },
+ "rabbit": {
+  "by": "Steven Traver",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/1e15411c-5394-4a9d-a209-76c8ac0c331d",
+  "n": "Oryctolagus cuniculus"
+ },
+ "squirrel": {
+  "by": "Ferran Sayol",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/23c700c9-e695-404a-8d0c-146e1fc4bada",
+  "n": "Sciurus vulgaris"
+ },
+ "mouse": {
+  "by": "Arcadia Science",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/b1e0d893-a8e2-48e9-9850-4045d29ec2be",
+  "n": "Mus musculus"
+ },
+ "lemur": {
+  "by": "Ferran Sayol",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/8a187391-82a3-4d9b-a402-3a310bf7dc38",
+  "n": "Lemur catta"
+ },
+ "macaque": {
+  "by": "Ben Murrell",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/63169c26-e130-4f3b-8c34-02ec8b0862c7",
+  "n": "Macaca mulatta"
+ },
+ "orangutan": {
+  "by": "Margot Michaud",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/4a27dce0-012a-41ec-b831-a46e88108f3e",
+  "n": "Pongo pygmaeus"
+ },
+ "chimp": {
+  "by": "Jonathan Lawley",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/7133ab33-cc79-4d7c-9656-48717359abb4",
+  "n": "Pan troglodytes"
+ },
+ "neanderthal": {
+  "by": "T. Michael Keesey",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/e547cd01-7dd1-495b-8239-52cf9971a609",
+  "n": "Homo neanderthalensis"
+ },
+ "human": {
+  "by": "T. Michael Keesey",
+  "l": "CC0 1.0",
+  "u": "https://www.phylopic.org/images/a146bf1b-c94d-46e1-9cd8-a0ac52a1e0a9",
+  "n": "Homo sapiens njarasensis"
+ }
+}

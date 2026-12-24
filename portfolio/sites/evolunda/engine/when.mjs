@@ -1,0 +1,2 @@
+/** "61.6–100.5 million years ago" in any language. t = templates, nf = number format. */
+export function when([lo, hi], t, nf) { const cut = (v) => (v >= 1000 ? [nf(v / 1000, 1), t.g] : [nf(v, v < 10 ? 1 : 0), t.m]), put = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]), [b, v] = cut(hi); if (lo == null) return put(t.less, { b, u: v }); const [a, u] = cut(lo); if (lo === hi || a === b) return put(t.about, { b, u: v }); return u === v ? put(t.range, { a, b, u }) : put(t.mix, { a, u, b, v }); }

@@ -1,0 +1,3 @@
+import SH from '../data/shapes.json' with { type: 'json' };
+export const C = JSON.parse(document.getElementById('ev-config').textContent), T = C.T, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? ''), nf = (n, d = 0) => new Intl.NumberFormat(C.loc, { maximumFractionDigits: d }).format(n), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, up = (s) => s[0].toUpperCase() + s.slice(1);
+export { SH }; export const sil = (s) => `<svg class="sil" viewBox="0 0 ${SH[s].w} ${SH[s].h}" aria-hidden="true"><path d="${SH[s].d}"/></svg>`;
