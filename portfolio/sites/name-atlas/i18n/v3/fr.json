@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Prénoms A–Z",
+  "countries": "Pays",
+  "map": "Carte",
+  "finder": "Trouver un prénom",
+  "compare": "Comparer",
+  "collections": "Collections",
+  "today": "Aujourd’hui",
+  "sound": "Prononciation"
+ },
+ "home": {
+  "title": "Onomia — l’atlas vivant des prénoms : sens, origine, graphies et statistiques",
+  "description": "Une encyclopédie de {n} prénoms du monde entier : sens et origine sourcés, graphies dans de nombreuses écritures, prononciation, statistiques officielles des naissances et pays des personnes connues qui les portent.",
+  "h1": "L’atlas vivant des prénoms",
+  "lead": "Sens, origine, graphies dans différentes écritures, prononciation et statistiques officielles des prénoms du monde entier, avec une source pour chaque fait.",
+  "ph": "Par exemple : Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} prénoms · {p} articles complets · {l} langues · {s} registres officiels des naissances",
+  "how": "Ce que contient la base",
+  "alpha": "Prénoms par lettre",
+  "dayKick": "Prénom du jour",
+  "mapAria": "Carte du monde : où l’on porte le prénom {name}",
+  "mapLead": "{name} dans la graphie locale de chaque pays où des personnes connues le portent ou où les registres officiels le comptent.",
+  "legend": "Personnes connues portant ce prénom",
+  "less": "moins",
+  "more": "plus",
+  "mapOpen": "Ouvrir la carte",
+  "bearers": "Personnes connues",
+  "peakIn": "Pic : {cc}",
+  "readArticle": "Lire l’article complet",
+  "localH": "Prénoms : {cc}",
+  "bearersDec": "Personnes par décennie de naissance",
+  "bearersDecSrc": "Personnes connues portant ce prénom dans Wikidata, par année de naissance.",
+  "colH": "Collections",
+  "colAll": "Toutes les collections",
+  "ctyH": "Pays",
+  "ctyAll": "Tous les pays",
+  "storyH": "Histoires en chiffres",
+  "storyAll": "Toutes les histoires",
+  "aboutDay": "À propos du prénom {name}"
+ },
+ "foot": {
+  "explore": "Explorer",
+  "note": "Onomia ne montre que ce que disent ses sources : sens tirés de Wikipédia, prénoms et personnes connues de Wikidata, naissances des instituts nationaux de statistique. Les graphies déduites des noms des porteurs sont signalées.",
+  "data": "Données : Wikidata (CC0), Wikipédia (CC BY-SA 4.0), registres officiels des naissances des États-Unis, d’Angleterre et du pays de Galles, d’Irlande, de France, du Québec et de Norvège, enregistrements de Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "ADN du prénom",
+  "after": "En l’honneur de",
+  "spellings": "Graphies dans le monde",
+  "audio": "Prononciation enregistrée",
+  "audioAny": "Enregistrement",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Enregistrement de Wikimedia Commons",
+  "derived": "La graphie dans cette langue vient de la façon dont des personnes connues portant ce prénom l’écrivent dans Wikidata.",
+  "inEnglish": "pas encore d’article dans cette langue, affiché en anglais",
+  "noTime": "Les registres couverts par Onomia n’ont pas de série officielle de naissances pour ce prénom.",
+  "complete": "Complétude de la fiche",
+  "checked": "Données générées le {d}",
+  "report": "Signaler une erreur",
+  "toc": "Sur cette page",
+  "geo": "Géographie",
+  "faq": "Questions",
+  "parts": {
+   "meaning": "Sens (Wikipédia)",
+   "forms": "Graphies dans 5 langues ou plus",
+   "sound": "Prononciation",
+   "pop": "Statistiques officielles",
+   "bearers": "Personnes connues",
+   "variants": "Variantes"
+  },
+  "statOnly": "Ce prénom n’est connu que par les statistiques officielles des naissances : pas encore de données encyclopédiques."
+ },
+ "letters": {
+  "index": "Prénoms A–Z",
+  "indexDesc": "Les {n} prénoms d’Onomia par lettre, dans l’alphabet de votre langue.",
+  "indexLead": "{n} prénoms dans la base. Les lettres suivent l’alphabet de cette langue ; les prénoms écrits dans une autre écriture ont leurs propres groupes.",
+  "title": "Prénoms commençant par {l}",
+  "desc": "{n} prénoms commençant par {l} : sens, origine, graphies et statistiques.",
+  "count": "{n} prénoms pour cette lettre, dont {p} avec un article complet.",
+  "pagesOnly": "Prénoms avec un article complet",
+  "noPages": "Pas encore d’article complet pour cette lettre.",
+  "all": "{n} prénoms de plus",
+  "allLoad": "Afficher tous les prénoms",
+  "loading": "Chargement…",
+  "latin": "Alphabet latin",
+  "other": "Autres écritures",
+  "otherScript": "Autres caractères",
+  "byGender": "Autres listes"
+ },
+ "cty": {
+  "indexTitle": "Prénoms par pays — Onomia",
+  "indexH": "Prénoms par pays",
+  "indexLead": "Les prénoms que portent les personnes connues de chaque pays, et ce que choisissent les parents aujourd’hui là où existent des statistiques officielles.",
+  "n": "{n} prénoms",
+  "reg": "statistiques officielles",
+  "title": "Prénoms : {cc} — prénoms populaires et historiques",
+  "desc": "Prénoms ({cc}) : les plus donnés selon les statistiques officielles et ceux de {n} personnes connues du pays.",
+  "h1": "Prénoms : {cc}",
+  "lead": "{n} prénoms différents parmi {p} personnes connues ayant la nationalité {cc} dans Wikidata.",
+  "popH": "Prénoms les plus donnés en {y}",
+  "popSrc": "Source : {src}.",
+  "girls": "Filles",
+  "boys": "Garçons",
+  "bearH": "Prénoms des personnes connues ({cc})",
+  "bearSrc": "Personnes ayant la nationalité {cc} dans Wikidata, comptées par prénom.",
+  "quebec": "Québec",
+  "ew": "Angleterre et pays de Galles"
+ },
+ "col": {
+  "indexTitle": "Collections de prénoms — Onomia",
+  "indexH": "Collections",
+  "indexLead": "Des listes tirées des données, pas de suppositions : chaque prénom figure dans une liste pour une raison vérifiable.",
+  "dataH": "D’après les statistiques et les registres",
+  "meaningH": "Par sens",
+  "moreH": "Autres façons d’explorer",
+  "meaningNote": "Un prénom entre dans une liste par sens quand son article Wikipédia en anglais dit qu’il signifie ce mot ou en vient.",
+  "title": "{t} — collection de prénoms",
+  "why": {
+   "langs": "écrit dans {n} langues",
+   "rise": "{cc} : ×{x} de {y0} à {y1}",
+   "peak": "pic : {cc}, {y}",
+   "len": "{n} lettres",
+   "girls": "{p} % des naissances sont des filles",
+   "wp": "d’après son article Wikipédia"
+  },
+  "items": {
+   "international": {
+    "t": "Les prénoms les plus internationaux",
+    "d": "Prénoms ayant leur propre graphie dans 20 langues ou plus."
+   },
+   "rising": {
+    "t": "Prénoms en hausse",
+    "d": "Prénoms donnés au moins deux fois plus souvent la dernière année que dix ans plus tôt, selon les statistiques officielles."
+   },
+   "vintage": {
+    "t": "Prénoms d’autrefois",
+    "d": "Prénoms dont le pic dans les statistiques officielles se situe avant 1930."
+   },
+   "short": {
+    "t": "Prénoms courts",
+    "d": "Prénoms documentés de trois lettres ou moins."
+   },
+   "unisex": {
+    "t": "Prénoms pour filles et garçons",
+    "d": "Prénoms pour lesquels les filles représentent entre un quart et trois quarts des naissances enregistrées."
+   },
+   "biblical": {
+    "t": "Prénoms de la Bible",
+    "d": "Prénoms que leur article Wikipédia relie à la Bible."
+   },
+   "light": {
+    "t": "Prénoms qui signifient lumière",
+    "d": "Prénoms qui signifient lumière, clair ou brillant."
+   },
+   "peace": {
+    "t": "Prénoms qui signifient paix",
+    "d": "Prénoms qui signifient paix."
+   },
+   "victory": {
+    "t": "Prénoms qui signifient victoire",
+    "d": "Prénoms qui signifient victoire ou vainqueur."
+   },
+   "gift": {
+    "t": "Prénoms qui signifient cadeau",
+    "d": "Prénoms qui signifient cadeau ou don."
+   },
+   "love": {
+    "t": "Prénoms qui signifient amour",
+    "d": "Prénoms qui signifient amour, aimé ou cher."
+   },
+   "strong": {
+    "t": "Prénoms qui signifient force",
+    "d": "Prénoms qui signifient fort, brave ou puissant."
+   },
+   "flower": {
+    "t": "Prénoms de fleurs",
+    "d": "Prénoms qui signifient une fleur."
+   },
+   "star": {
+    "t": "Prénoms qui signifient étoile",
+    "d": "Prénoms qui signifient étoile."
+   },
+   "sea": {
+    "t": "Prénoms de la mer",
+    "d": "Prénoms qui signifient mer ou océan."
+   },
+   "king": {
+    "t": "Prénoms royaux",
+    "d": "Prénoms qui signifient roi, reine, prince ou souverain."
+   },
+   "life": {
+    "t": "Prénoms qui signifient vie",
+    "d": "Prénoms qui signifient vie ou vivant."
+   }
+  }
+ },
+ "story": {
+  "index": "Histoires en chiffres",
+  "indexTitle": "Histoires en chiffres sur les prénoms — Onomia",
+  "indexH": "Histoires en chiffres",
+  "indexLead": "De courts articles tirés directement des statistiques officielles et de Wikidata, mis à jour à chaque version.",
+  "all": "Toutes les histoires",
+  "srcLabels": "Compté à partir des libellés de chaque prénom par langue dans Wikidata.",
+  "srcShare": "Naissances pour 100 000 du même sexe, d’après les registres officiels.",
+  "srcRegs": "Part des filles parmi les naissances enregistrées, d’après les registres officiels.",
+  "srcVariants": "Variantes telles que liées dans Wikidata.",
+  "cols": {
+   "name": "Prénom",
+   "langs": "Langues",
+   "scripts": "Écritures",
+   "decade": "Décennie",
+   "girls": "Filles",
+   "boys": "Garçons",
+   "where": "Registre",
+   "peak": "Premier pic",
+   "low": "Minimum",
+   "now": "Dernière donnée",
+   "then": "Avant",
+   "girlsPct": "{p} de filles",
+   "members": "{n} prénoms"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Les prénoms les plus internationaux",
+    "lead": "Quels prénoms ont leur propre graphie dans le plus de langues, et combien d’écritures ils traversent."
+   },
+   "france-names-by-decade": {
+    "t": "La France de 1900 à nos jours : les prénoms phares de chaque décennie",
+    "lead": "Les trois prénoms de filles et de garçons les plus donnés à chaque décennie, d’après l’Insee."
+   },
+   "most-given-names-latest-year": {
+    "t": "Les prénoms les plus donnés de la dernière année",
+    "lead": "Les dix premiers prénoms de filles et de garçons dans chaque registre officiel couvert par Onomia."
+   },
+   "names-that-came-back": {
+    "t": "Les prénoms qui sont revenus",
+    "lead": "Des prénoms populaires avant 1940, presque disparus, qui sont de nouveau donnés."
+   },
+   "names-that-changed-sex": {
+    "t": "Prénoms passés des garçons aux filles (et inversement)",
+    "lead": "Prénoms dont la part des filles parmi les naissances a varié d’au moins la moitié entre les vingt premières et les vingt dernières années d’un registre."
+   },
+   "largest-name-families": {
+    "t": "Les plus grandes familles de prénoms",
+    "lead": "Un prénom, beaucoup de parents : les prénoms ayant le plus de variantes liées dans Wikidata."
+   }
+  }
+ },
+ "today": {
+  "title": "Aujourd’hui sur Onomia — prénom du jour et découvertes",
+  "h1": "Aujourd’hui",
+  "lead": "Chaque jour, un nouveau prénom, un prénom en hausse, une collection, un pays et une histoire, avec les mêmes sources que le reste d’Onomia.",
+  "nameH": "Prénom du jour",
+  "risingH": "Prénom en hausse",
+  "colH": "Collection du jour",
+  "ctyH": "Pays du jour",
+  "storyH": "Histoire du jour",
+  "note": "La sélection change à minuit UTC et ne se répète qu’après que chaque prénom documenté a eu son jour."
+ },
+ "search": {
+  "h1": "Rechercher des prénoms",
+  "count": "{n} prénoms trouvés",
+  "empty": "Saisissez au moins deux lettres.",
+  "none": "Aucun résultat pour « {q} ». Essayez une autre graphie : les prénoms sont cherchés en alphabet latin, cyrillique, grec et dans leur propre écriture.",
+  "full": "article complet",
+  "brief": "fiche courte"
+ },
+ "saved": {
+  "h1": "Ma liste",
+  "compareAll": "Comparer la liste"
+ },
+ "finder": {
+  "popTop": "Populaire la dernière année officielle"
+ },
+ "trendsLimits": "Seuls les registres aux données historiques ouvertes sont affichés. Les registres ne publient pas les prénoms très rares et comptent séparément les différentes graphies.",
+ "soundNote": "Les enregistrements viennent de Wikimedia Commons quand ils existent. Sinon, votre appareil lit le prénom à voix haute : cette voix est synthétique et seulement approximative.",
+ "cov": {
+  "h": "Ce que contient la base aujourd’hui",
+  "names": "Prénoms",
+  "pages": "Articles complets",
+  "meaning": "Articles avec un sens dans cette langue",
+  "ipa": "Prénoms avec une transcription API sourcée",
+  "audio": "Prénoms avec une prononciation enregistrée",
+  "pop": "Prénoms avec des statistiques officielles de naissances",
+  "statOnly": "Prénoms connus uniquement par les statistiques officielles",
+  "spelled": "Prénoms ayant une graphie en {l}",
+  "regs": "Registres officiels des naissances"
+ },
+ "meth": "<h2>Prénoms</h2><p>{n} prénoms viennent de Wikidata (CC0) et des statistiques officielles des naissances. Les éléments de même graphie forment une fiche ; les autres graphies sont des fiches distinctes liées comme variantes. Nous n’inventons jamais de graphie. Si une langue n’a pas de libellé pour un prénom, Onomia peut afficher la graphie qu’utilisent dans cette langue au moins deux personnes connues portant ce prénom dans Wikidata ; elle est signalée sur la page.</p><h2>Sens</h2><p>Le sens et l’histoire sont cités de l’introduction de l’article Wikipédia sur le prénom dans la langue de la page (CC BY-SA 4.0), avec un lien. S’il n’y a pas d’article dans cette langue, l’anglais est affiché avec une mention ; s’il n’y en a aucun, la page l’indique.</p><h2>Popularité</h2><p>Seuls les registres officiels des naissances comptent comme popularité. Les valeurs sont des naissances pour 100 000 enfants du même sexe dans l’année. Les registres ne publient pas les prénoms très rares et comptent séparément les différentes graphies.</p><h2>Personnes connues et carte</h2><p>Les nombres de personnes connues viennent de Wikidata : personnes portant ce prénom, par nationalité et décennie de naissance. Ils montrent où le prénom apparaît dans l’histoire documentée, pas sa fréquence dans une population.</p><h2>Prononciation</h2><p>L’API n’est affichée que lorsque Wikidata la fournit ({ipa} prénoms). Les enregistrements viennent de Wikimedia Commons. Sinon, le bouton Écouter utilise la voix de votre appareil, synthétique et approximative.</p>"
+}

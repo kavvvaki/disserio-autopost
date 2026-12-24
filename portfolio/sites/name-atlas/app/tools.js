@@ -1,5 +1,5 @@
 // Tool pages: map, trends, network, sound, discover, compare, saved.
-import { $, $$, lj, lngs, scrs, esc, fill, fold, U, C, nf, record, idx, facets, getJSON, store, disp, langName, scriptName, regionName, nameUrl, picker, speak, canSpeak, SERIES, icon } from './core.js';
+import { $, $$, lj, lngs, scrs, esc, fill, fold, U, C, nf, record, facets, displays, getJSON, store, disp, langName, scriptName, regionName, nameUrl, picker, speak, canSpeak, SERIES, icon } from './core.js';
 import { mountMap } from './map.js';
 import { drawChart } from './chart.js';
 import { mountGraph } from './graph.js';
@@ -75,9 +75,9 @@ async function sound(el) {
     box.innerHTML = recs.map((r) => {
       const forms = []; const seen = new Set();
       const add = (v, l) => { if (!v || seen.has(`${v}|${l}`)) return; seen.add(`${v}|${l}`); forms.push([v, l]); };
-      add(r.n, 'en'); for (const l of SAY_LANGS) add((r.L || {})[l] || (['es', 'de', 'fr', 'it', 'pt', 'nl', 'pl', 'sv'].includes(l) ? r.n : null), l);
+      add(r.n, 'en'); for (const l of SAY_LANGS) add((r.L || {})[l], l);
       return `<div class="srow"><div><h2><a href="${nameUrl(r.k, r.pg)}">${esc(disp(r))}</a></h2><p class="sipa">${esc(U.sound.ipa)}: ${r.ipa ? r.ipa.map(([v, l]) => `<code>/${esc(v)}/</code>${l ? ` <small>${esc(langName(l))}</small>` : ''}`).join(', ') + ` <small>(${esc(U.sound.ipaSrc)})</small>` : `<em>${esc(U.sound.noIpa)}</em>`}</p><button type="button" class="rm" data-rm="${esc(r.k)}">${esc(U.savedP.remove)}</button></div>
-<div><div class="sforms">${forms.slice(0, 16).map(([v, l]) => `<div class="sform"><div><span class="v" lang="${l}">${esc(v)}</span><small>${esc(langName(l))}</small></div><button type="button" class="say" data-say="${esc(v)}" data-lang="${l}" aria-label="${esc(U.sound.play)} ${esc(v)} (${esc(langName(l))})"${canSpeak(l) ? '' : ` title="${esc(U.sound.noVoice)}"`}>${icon('play')}</button></div>`).join('')}</div><p class="src">${esc(U.sound.generated)}</p></div></div>`;
+${r.au?.length ? `<ul class="audios">${r.au.map(([f, l]) => `<li><button type="button" class="play" data-audio="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}" aria-label="${esc(U.v3.prof.audio)}">${icon('play')}</button><span>${esc(l ? langName(l) : U.v3.prof.audioAny)}</span><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}" rel="noopener">${esc(U.v3.prof.audioSrc)}</a></li>`).join('')}</ul>` : ''}<div><div class="sforms">${forms.slice(0, 16).map(([v, l]) => `<div class="sform"><div><span class="v" lang="${l}">${esc(v)}</span><small>${esc(langName(l))}</small></div><button type="button" class="say" data-say="${esc(v)}" data-lang="${l}" aria-label="${esc(U.sound.play)} ${esc(v)} (${esc(langName(l))})"${canSpeak(l) ? '' : ` title="${esc(U.sound.noVoice)}"`}>${icon('play')}</button></div>`).join('')}</div><p class="src">${esc(U.sound.generated)}</p></div></div>`;
     }).join('');
     setQ({ n: list.join(',') });
   };
@@ -86,53 +86,54 @@ async function sound(el) {
   draw();
 }
 
-// ---- discover ----
+// ---- name finder ----
+// facets row: [k, g, languages, pop flag, first country, score, has article, spelling if not the key]
+const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 async function discover(el) {
   const form = $('[data-dform]', el), list = $('[data-dlist]', el), count = $('[data-dcount]', el), more = $('[data-dmore]', el);
   count.textContent = U.common.loading;
-  let F, I; try { [F, I] = await Promise.all([facets(), idx()]); } catch { count.textContent = U.common.error; return; }
-  const D = new Map(I.map((r) => [r[0], r]));
+  let F; try { F = (await facets()).map((f) => { const n = f[7] || cap1(f[0].replace(/-/g, ' ')); const lat = fold(n).replace(/[^a-z]/g, ''); return { k: f[0], g: f[1], o: f[2] ? f[2].split(' ') : [], pop: f[3], c: f[4], sc: f[5], pg: f[6], n, lat, len: lat.length || n.length, syl: Math.max(1, (lat.match(VOW) || []).length) }; }); } catch { count.textContent = U.common.error; return; }
   const p = qp(); for (const [k, v] of p) { const f = form.elements[k]; if (!f) continue; if (f instanceof RadioNodeList) { for (const x of f) x.checked = x.value === v; } else f.value = v; }
-  let shown = 60; let meanSet = null;
-  const like = (a, b) => { // similar sound: shared ending and vowel pattern on folded spelling
+  let shown = 60; let meanSet = null; let seq = 0;
+  const like = (a, b) => { // similar sound: shared ending and vowel pattern on the Latin spelling
     if (!b) return 0; const va = (a.match(VOW) || []).join(''), vb = (b.match(VOW) || []).join(''); let s = 0; if (a.slice(-2) === b.slice(-2)) s += 2; if (a[0] === b[0]) s += 1; if (va === vb) s += 2; else if (va.slice(-1) === vb.slice(-1)) s += 1; if (Math.abs(a.length - b.length) <= 1) s += 1; return s;
   };
   const run = async () => {
+    const my = ++seq;
     const v = Object.fromEntries(new FormData(form)); v.g = form.elements.g.value;
-    const first = fold(v.first || ''), last = fold(v.last || ''); const likeQ = fold(v.like || '');
+    const first = fold(v.first || '').replace(/[^a-z]/g, ''), last = fold(v.last || '').replace(/[^a-z]/g, ''); const likeQ = fold(v.like || '').replace(/[^a-z]/g, '');
     const [lmin, lmax] = (v.len || '0-99').split('-').map(Number);
     if (v.mode === 'meaning' && v.q) { const M = await getJSON(C.mean); const w = fold(v.q).split(/\s+/).filter(Boolean); meanSet = new Set(M.filter(([, t]) => { const f = fold(t); return w.every((x) => f.includes(x)); }).map(([k]) => k)); } else meanSet = null;
-    const qn = v.mode !== 'meaning' && v.q ? fold(v.q) : '';
     let rows = F.filter((f) => {
-      const [k, g, len, syl, f3, l4, o, pop] = f;
-      if (v.g && !(g === v.g || (v.g === 'f' && g === 'fm') || (v.g === 'm' && g === 'mf') || (v.g === 'u' && g.length === 2))) return false; if (v.o && o !== v.o) return false; if (first && !f3.startsWith(first.slice(0, 3))) return false;
-      if (last && !l4.endsWith(last.slice(-4))) return false; if (v.syl && syl !== +v.syl) return false; if (len < lmin || len > lmax) return false;
-      if (v.pop === 't' && pop !== 't') return false; if (v.pop && v.pop !== 't' && pop !== v.pop) return false;
-      if (meanSet && !meanSet.has(k)) return false;
-      if (qn) { const d = D.get(k); if (!d || !(fold(d[1]).includes(qn) || fold(d[2]).includes(qn))) return false; }
+      if (v.g && !(f.g === v.g || (v.g === 'f' && f.g === 'fm') || (v.g === 'm' && f.g === 'mf') || (v.g === 'u' && f.g.length === 2))) return false;
+      if (v.o && !f.o.includes(v.o)) return false; if (v.c && f.c !== v.c) return false;
+      if (first && !f.lat.startsWith(first)) return false; if (last && !f.lat.endsWith(last)) return false;
+      if (v.syl && f.syl !== +v.syl) return false; if (f.len < lmin || f.len > lmax) return false;
+      if (v.pop === 't' && f.pop !== 't') return false; if (v.pop && v.pop !== 't' && f.pop !== v.pop) return false;
+      if (meanSet && !meanSet.has(f.k)) return false;
       return true;
     });
-    if (likeQ) rows = rows.map((f) => [f, like(fold(D.get(f[0])?.[2] || D.get(f[0])?.[1] || ''), likeQ)]).filter((x) => x[1] >= 4 && fold(D.get(x[0][0])?.[1]) !== likeQ).sort((a, b) => b[1] - a[1] || b[0][9] - a[0][9]).map((x) => x[0]);
-    else if (v.sort === 'a') rows.sort((a, b) => (D.get(a[0])?.[1] || '').localeCompare(D.get(b[0])?.[1] || '', C.loc));
-    else if (v.sort === 'l') rows.sort((a, b) => a[2] - b[2] || b[9] - a[9]);
-    else rows.sort((a, b) => b[10] - a[10] || b[9] - a[9]);
+    if (likeQ) rows = rows.map((f) => [f, like(f.lat, likeQ)]).filter((x) => x[1] >= 4 && x[0].lat !== likeQ).sort((a, b) => b[1] - a[1] || b[0].sc - a[0].sc).map((x) => x[0]);
+    else if (v.sort === 'a') rows.sort((a, b) => a.n.localeCompare(b.n, C.loc));
+    else if (v.sort === 'l') rows.sort((a, b) => a.len - b.len || b.sc - a.sc);
+    else rows.sort((a, b) => b.pg - a.pg || b.sc - a.sc);
     count.textContent = rows.length ? fill(U.disc.found, { n: nf.format(rows.length) }) : U.disc.empty;
+    const page = rows.slice(0, shown); const D = await displays(page.map((f) => f.k)); if (my !== seq) return;
     const W = U.disc.why; const popL = { t: U.disc.popTop, r: U.disc.popRare, h: U.disc.popHist, n: U.disc.popNone, p: '' };
-    list.innerHTML = rows.slice(0, shown).map((f) => {
-      const d = D.get(f[0]); if (!d) return ''; const [k, g, len, syl, , , o, pop, c] = f;
-      const why = [];
-      if (v.g) why.push(fill(W.g, { v: U.g[g] })); if (v.o) why.push(fill(W.o, { v: langName(o) })); if (first) why.push(fill(W.f, { v: first })); if (last) why.push(fill(W.l, { v: last }));
-      if (v.syl) why.push(fill(W.s, { v: syl })); if (v.len) why.push(fill(W.n, { v: len })); if (v.pop && popL[pop]) why.push(popL[pop]); if (likeQ) why.push(`${U.disc.similar}: ${v.like}`); if (meanSet) why.push(`${U.search.modes.meaning}: ${v.q}`);
-      return `<li><a href="${nameUrl(k, d[4])}"><b>${esc(d[1])}</b><small>${esc(U.g[g] || '')}${o ? ` · ${esc(langName(o))}` : ''}${c ? ` · ${esc(regionName(c))}` : ''}</small>${why.length ? `<span class="why">${why.map((w) => `<i>${esc(w)}</i>`).join('')}</span>` : ''}</a></li>`;
+    list.innerHTML = page.map((f) => {
+      const d = D.get(f.k) || f.n; const why = [];
+      if (v.g) why.push(fill(W.g, { v: U.g[f.g] })); if (v.o) why.push(fill(W.o, { v: langName(f.o) })); if (first) why.push(fill(W.f, { v: first })); if (last) why.push(fill(W.l, { v: last }));
+      if (v.syl) why.push(fill(W.s, { v: f.syl })); if (v.len) why.push(fill(W.n, { v: f.len })); if (v.pop && popL[f.pop]) why.push(popL[f.pop]); if (likeQ) why.push(`${U.disc.similar}: ${v.like}`); if (meanSet) why.push(`${U.search.modes.meaning}: ${v.q}`);
+      return `<li><a href="${nameUrl(f.k, f.pg)}"><b>${esc(d)}</b>${d !== f.n ? `<span class="lat">${esc(f.n)}</span>` : ''}<small>${esc(U.g[f.g] || '')}${v.o ? ` · ${esc(langName(v.o))}` : ''}${f.c ? ` · ${esc(regionName(f.c))}` : ''}</small>${why.length ? `<span class="why">${why.map((w) => `<i>${esc(w)}</i>`).join('')}</span>` : ''}</a></li>`;
     }).join('');
     more.hidden = rows.length <= shown;
     const qs = {}; for (const [k, x] of Object.entries(v)) qs[k] = x || null; setQ(qs);
   };
-  let t = 0; form.addEventListener('input', () => { clearTimeout(t); shown = 60; t = setTimeout(run, 120); });
+  let t = 0; form.addEventListener('input', () => { clearTimeout(t); shown = 60; t = setTimeout(run, 140); });
   form.addEventListener('change', () => { shown = 60; run(); });
   form.addEventListener('reset', () => setTimeout(() => { form.elements.q.value = ''; form.elements.mode.value = ''; run(); }, 0));
   more.addEventListener('click', () => { shown += 60; run(); });
-  $('[data-random]', el).addEventListener('click', async () => { const pick = F.filter((f) => f[10])[Math.floor(Math.random() * F.filter((f) => f[10]).length)]; location.href = nameUrl(pick[0], 1); });
+  $('[data-random]', el).addEventListener('click', () => { const pg = F.filter((f) => f.pg); const pick = pg[Math.floor(Math.random() * pg.length)]; location.href = nameUrl(pick.k, 1); });
   run();
 }
 

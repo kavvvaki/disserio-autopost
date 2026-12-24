@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Nimed A–Ü",
+  "countries": "Riigid",
+  "map": "Kaart",
+  "finder": "Nimeotsing",
+  "compare": "Võrdle",
+  "collections": "Kogud",
+  "today": "Täna",
+  "sound": "Hääldus"
+ },
+ "home": {
+  "title": "Onomia — nimede elav atlas: tähendus, päritolu, kirjapildid ja statistika",
+  "description": "{n} eesnime entsüklopeedia üle kogu maailma: allikatega tähendus ja päritolu, kirjapildid paljudes kirjasüsteemides, hääldus, ametlik sündide statistika ning iga nime kandvate tuntud inimeste riigid.",
+  "h1": "Nimede elav atlas",
+  "lead": "Nimede tähendus, päritolu, kirjapildid eri kirjades, hääldus ja ametlik statistika üle kogu maailma – iga fakti juures allikas.",
+  "ph": "Näiteks: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} nime · {p} täielikku artiklit · {l} keelt · {s} ametlikku sünniregistrit",
+  "how": "Mis on andmebaasis",
+  "alpha": "Nimed tähe järgi",
+  "dayKick": "Päeva nimi",
+  "mapAria": "Maailmakaart: kus kantakse nime {name}",
+  "mapLead": "{name} iga riigi kohalikus kirjapildis, kus seda nime kannavad tuntud inimesed või loevad ametlikud registrid.",
+  "legend": "Tuntud inimesed selle nimega",
+  "less": "vähem",
+  "more": "rohkem",
+  "mapOpen": "Ava kaart",
+  "bearers": "Tuntud nimekandjad",
+  "peakIn": "Tipp: {cc}",
+  "readArticle": "Loe kogu artiklit",
+  "localH": "Nimed: {cc}",
+  "bearersDec": "Nimekandjad sünnikümnendi järgi",
+  "bearersDecSrc": "Tuntud inimesed selle nimega Vikiandmetes sünniaasta järgi.",
+  "colH": "Kogud",
+  "colAll": "Kõik kogud",
+  "ctyH": "Riigid",
+  "ctyAll": "Kõik riigid",
+  "storyH": "Lood arvudes",
+  "storyAll": "Kõik lood",
+  "aboutDay": "Nimest {name}"
+ },
+ "foot": {
+  "explore": "Avasta",
+  "note": "Onomia näitab ainult seda, mida allikad ütlevad: tähendused Vikipeediast, nimed ja tuntud inimesed Vikiandmetest, sünnid riiklikelt statistikaametitelt. Nimekandjate nimedest võetud kirjapildid on märgitud.",
+  "data": "Andmed: Vikiandmed (CC0), Vikipeedia (CC BY-SA 4.0), Ameerika Ühendriikide, Inglismaa ja Walesi, Iirimaa, Prantsusmaa, Québeci ja Norra ametlikud sünniregistrid, Wikimedia Commonsi salvestised, Natural Earth."
+ },
+ "prof": {
+  "dna": "Nime DNA",
+  "after": "Nimetatud järgi",
+  "spellings": "Kirjapildid maailmas",
+  "audio": "Salvestatud hääldus",
+  "audioAny": "Salvestis",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Salvestis Wikimedia Commonsist",
+  "derived": "Kirjapilt selles keeles on võetud sellest, kuidas seda nime kandvad tuntud inimesed seda Vikiandmetes kirjutavad.",
+  "inEnglish": "selles keeles artiklit veel pole, näidatakse inglise keeles",
+  "noTime": "Onomia hõlmatud registrites pole selle nime kohta ametlikku sündide rida.",
+  "complete": "Kirje täielikkus",
+  "checked": "Andmed koostatud {d}",
+  "report": "Teata veast",
+  "toc": "Sellel lehel",
+  "geo": "Geograafia",
+  "faq": "Küsimused",
+  "parts": {
+   "meaning": "Tähendus (Vikipeedia)",
+   "forms": "Kirjapildid 5+ keeles",
+   "sound": "Hääldus",
+   "pop": "Ametlik statistika",
+   "bearers": "Tuntud inimesed",
+   "variants": "Variandid"
+  },
+  "statOnly": "See nimi on teada ainult ametlikust sündide statistikast: entsüklopeedilisi andmeid veel pole."
+ },
+ "letters": {
+  "index": "Nimed A–Ü",
+  "indexDesc": "Kõik {n} Onomia eesnime tähe järgi sinu keele tähestikus.",
+  "indexLead": "Andmebaasis on {n} nime. Tähed järgivad selle keele tähestikku; teises kirjas nimedel on oma rühmad.",
+  "title": "{l}-tähega algavad nimed",
+  "desc": "{n} {l}-tähega algavat eesnime: tähendus, päritolu, kirjapildid ja statistika.",
+  "count": "Selle tähega {n} nime, neist {p} täieliku artikliga.",
+  "pagesOnly": "Täieliku artikliga nimed",
+  "noPages": "Selle tähe kohta pole veel täielikke artikleid.",
+  "all": "Veel {n} nime",
+  "allLoad": "Näita kõiki nimesid",
+  "loading": "Laadimine…",
+  "latin": "Ladina kiri",
+  "other": "Muud kirjad",
+  "otherScript": "Muud märgid",
+  "byGender": "Muud loendid"
+ },
+ "cty": {
+  "indexTitle": "Nimed riigiti — Onomia",
+  "indexH": "Nimed riigiti",
+  "indexLead": "Milliseid nimesid kannavad iga riigi tuntud inimesed ja mida valivad vanemad täna seal, kus on ametlik statistika.",
+  "n": "{n} nime",
+  "reg": "ametlik statistika",
+  "title": "Nimed: {cc} – populaarsed ja ajaloolised",
+  "desc": "Nimed ({cc}): ametliku statistika järgi levinumad nimed ja riigi {n} tuntud inimese nimed.",
+  "h1": "Nimed: {cc}",
+  "lead": "{n} erinevat eesnime {p} tuntud inimese seas, kelle kodakondsus on Vikiandmetes {cc}.",
+  "popH": "Levinumad nimed {y}. aastal",
+  "popSrc": "Allikas: {src}.",
+  "girls": "Tüdrukud",
+  "boys": "Poisid",
+  "bearH": "Tuntud inimeste nimed ({cc})",
+  "bearSrc": "Inimesed kodakondsusega {cc} Vikiandmetes, loetud eesnime järgi.",
+  "quebec": "Québec",
+  "ew": "Inglismaa ja Wales"
+ },
+ "col": {
+  "indexTitle": "Nimekogud — Onomia",
+  "indexH": "Kogud",
+  "indexLead": "Loendid andmetest, mitte oletustest: iga nimi on loendis kontrollitava põhjusega.",
+  "dataH": "Statistikast ja kirjetest",
+  "meaningH": "Tähenduse järgi",
+  "moreH": "Muud sirvimisviisid",
+  "meaningNote": "Nimi satub tähenduse loendisse, kui tema ingliskeelne Vikipeedia artikkel ütleb, et see tähendab seda sõna või pärineb sellest.",
+  "title": "{t} — nimekogu",
+  "why": {
+   "langs": "kirjapilt {n} keeles",
+   "rise": "{cc}: ×{x} aastatel {y0}–{y1}",
+   "peak": "tipp: {cc}, {y}",
+   "len": "{n} tähte",
+   "girls": "{p}% sündinutest on tüdrukud",
+   "wp": "Vikipeedia artikli järgi"
+  },
+  "items": {
+   "international": {
+    "t": "Kõige rahvusvahelisemad nimed",
+    "d": "Nimed, millel on oma kirjapilt vähemalt 20 keeles."
+   },
+   "rising": {
+    "t": "Tõusvad nimed",
+    "d": "Nimed, mida ametliku statistika järgi anti viimasel aastal vähemalt kaks korda sagedamini kui kümme aastat varem."
+   },
+   "vintage": {
+    "t": "Vanaaegsed nimed",
+    "d": "Nimed, mille tipp ametlikus statistikas oli enne 1930. aastat."
+   },
+   "short": {
+    "t": "Lühikesed nimed",
+    "d": "Dokumenteeritud kuni kolmetähelised nimed."
+   },
+   "unisex": {
+    "t": "Nimed tüdrukutele ja poistele",
+    "d": "Nimed, mille puhul tüdrukud moodustavad veerandi kuni kolmveerandi registreeritud sündidest."
+   },
+   "biblical": {
+    "t": "Piibli nimed",
+    "d": "Nimed, mida nende Vikipeedia artikkel seob Piibliga."
+   },
+   "light": {
+    "t": "Valgust tähendavad nimed",
+    "d": "Nimed, mis tähendavad valgust, heledat või säravat."
+   },
+   "peace": {
+    "t": "Rahu tähendavad nimed",
+    "d": "Nimed, mis tähendavad rahu."
+   },
+   "victory": {
+    "t": "Võitu tähendavad nimed",
+    "d": "Nimed, mis tähendavad võitu või võitjat."
+   },
+   "gift": {
+    "t": "Kingitust tähendavad nimed",
+    "d": "Nimed, mis tähendavad kingitust või antut."
+   },
+   "love": {
+    "t": "Armastust tähendavad nimed",
+    "d": "Nimed, mis tähendavad armastust, armastatut või kallist."
+   },
+   "strong": {
+    "t": "Jõudu tähendavad nimed",
+    "d": "Nimed, mis tähendavad tugevat, julget või vägevat."
+   },
+   "flower": {
+    "t": "Lillenimed",
+    "d": "Nimed, mis tähendavad lille."
+   },
+   "star": {
+    "t": "Tähte tähendavad nimed",
+    "d": "Nimed, mis tähendavad tähte."
+   },
+   "sea": {
+    "t": "Mere nimed",
+    "d": "Nimed, mis tähendavad merd või ookeani."
+   },
+   "king": {
+    "t": "Kuninglikud nimed",
+    "d": "Nimed, mis tähendavad kuningat, kuningannat, printsi või valitsejat."
+   },
+   "life": {
+    "t": "Elu tähendavad nimed",
+    "d": "Nimed, mis tähendavad elu või elavat."
+   }
+  }
+ },
+ "story": {
+  "index": "Lood arvudes",
+  "indexTitle": "Lood arvudes nimedest — Onomia",
+  "indexH": "Lood arvudes",
+  "indexLead": "Lühikesed artiklid otse ametlikust statistikast ja Vikiandmetest, uuendatakse iga versiooniga.",
+  "all": "Kõik lood",
+  "srcLabels": "Loetud iga nime keelesiltide järgi Vikiandmetes.",
+  "srcShare": "Sünnid 100 000 sama soo kohta ametlikest registritest.",
+  "srcRegs": "Tüdrukute osakaal registreeritud sündides ametlikest registritest.",
+  "srcVariants": "Variandid nii, nagu need on Vikiandmetes seotud.",
+  "cols": {
+   "name": "Nimi",
+   "langs": "Keeled",
+   "scripts": "Kirjad",
+   "decade": "Kümnend",
+   "girls": "Tüdrukud",
+   "boys": "Poisid",
+   "where": "Register",
+   "peak": "Varajane tipp",
+   "low": "Madalaim",
+   "now": "Viimane",
+   "then": "Tol ajal",
+   "girlsPct": "tüdrukuid {p}",
+   "members": "{n} nime"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Kõige rahvusvahelisemad nimed",
+    "lead": "Millistel nimedel on oma kirjapilt kõige enamas keeles – ja mitut kirjasüsteemi need ületavad."
+   },
+   "france-names-by-decade": {
+    "t": "Prantsusmaa 1900. aastast tänaseni: iga kümnendi tippnimed",
+    "lead": "Iga kümnendi kolm levinumat tüdruku- ja poisinime Prantsusmaa statistikaameti andmetel."
+   },
+   "most-given-names-latest-year": {
+    "t": "Viimase aasta levinumad nimed",
+    "lead": "Kümme levinumat tüdruku- ja poisinime igas ametlikus registris, mida Onomia hõlmab."
+   },
+   "names-that-came-back": {
+    "t": "Tagasi tulnud nimed",
+    "lead": "Enne 1940. aastat populaarsed nimed, mis peaaegu kadusid ja mida antakse taas."
+   },
+   "names-that-changed-sex": {
+    "t": "Poistelt tüdrukutele (ja tagasi) läinud nimed",
+    "lead": "Nimed, mille puhul tüdrukute osakaal sündides muutus registri esimese ja viimase kahekümne aasta vahel vähemalt poole võrra."
+   },
+   "largest-name-families": {
+    "t": "Suurimad nimeperekonnad",
+    "lead": "Üks nimi, palju sugulasi: nimed, millel on Vikiandmetes kõige rohkem seotud variante."
+   }
+  }
+ },
+ "today": {
+  "title": "Täna Onomias — päeva nimi ja avastused",
+  "h1": "Täna",
+  "lead": "Iga päev uus nimi, tõusev nimi, kogu, riik ja lugu – samadest allikatest kui ülejäänud Onomia.",
+  "nameH": "Päeva nimi",
+  "risingH": "Tõusev nimi",
+  "colH": "Päeva kogu",
+  "ctyH": "Päeva riik",
+  "storyH": "Päeva lugu",
+  "note": "Valik vahetub keskööl UTC järgi ja kordub alles siis, kui iga dokumenteeritud nimi on oma päeva saanud."
+ },
+ "search": {
+  "h1": "Otsi nimesid",
+  "count": "Leiti {n} nime",
+  "empty": "Sisesta vähemalt kaks tähte.",
+  "none": "Päringule „{q}” ei leitud midagi. Proovi teist kirjapilti: nimesid otsitakse ladina, kirillitsa, kreeka ja nende oma kirjas.",
+  "full": "täielik artikkel",
+  "brief": "lühike kirje"
+ },
+ "saved": {
+  "h1": "Minu loend",
+  "compareAll": "Võrdle loendit"
+ },
+ "finder": {
+  "popTop": "Populaarne viimasel ametlikul aastal"
+ },
+ "trendsLimits": "Näidatakse ainult avatud ajalooliste andmetega registreid. Registrid ei avalda väga haruldasi nimesid ja loevad eri kirjapilte eraldi.",
+ "soundNote": "Salvestised on Wikimedia Commonsist, kui neid on. Muidu loeb nime ette sinu seade: see hääl on sünteetiline ja ainult ligikaudne.",
+ "cov": {
+  "h": "Mis on andmebaasis täna",
+  "names": "Eesnimed",
+  "pages": "Täielikud artiklid",
+  "meaning": "Artiklid tähendusega selles keeles",
+  "ipa": "Nimed allikaga IPA-transkriptsiooniga",
+  "audio": "Nimed salvestatud hääldusega",
+  "pop": "Nimed ametliku sündide statistikaga",
+  "statOnly": "Ainult ametlikust statistikast teada nimed",
+  "spelled": "Nimed kirjapildiga keeles: {l}",
+  "regs": "Ametlikud sünniregistrid"
+ },
+ "meth": "<h2>Nimed</h2><p>{n} eesnime pärinevad Vikiandmetest (CC0) ja ametlikust sündide statistikast. Sama kirjapildiga üksused moodustavad ühe kirje; teised kirjapildid on eraldi kirjed, seotud variantidena. Me ei mõtle kirjapilte kunagi välja. Kui keelel pole nime jaoks silti, võib Onomia näidata kirjapilti, mida selles keeles kasutab Vikiandmetes vähemalt kaks selle nime tuntud kandjat; see on lehel märgitud.</p><h2>Tähendus</h2><p>Tähendus ja ajalugu tsiteeritakse lehe keeles oleva nime kohta käiva Vikipeedia artikli sissejuhatusest (CC BY-SA 4.0) koos lingiga. Kui selles keeles artiklit pole, näidatakse ingliskeelset märkusega; kui pole üldse, ütleb leht seda.</p><h2>Populaarsus</h2><p>Populaarsuseks loetakse ainult ametlikke sünniregistreid. Väärtused on sünnid 100 000 sama soo lapse kohta sel aastal. Registrid ei avalda väga haruldasi nimesid ja loevad eri kirjapilte eraldi.</p><h2>Tuntud inimesed ja kaart</h2><p>Tuntud inimeste arvud pärinevad Vikiandmetest: selle eesnimega inimesed kodakondsuse ja sünnikümnendi järgi. Need näitavad, kus nimi esineb kirja pandud ajaloos, mitte seda, kui levinud see on rahvastikus.</p><h2>Hääldus</h2><p>IPA-d näidatakse ainult siis, kui see on Vikiandmetes ({ipa} nime). Salvestised on Wikimedia Commonsist. Muidu kasutab nupp Kuula sinu seadme sünteetilist ja ligikaudset häält.</p>"
+}

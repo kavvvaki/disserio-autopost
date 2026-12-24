@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Nama A–Z",
+  "countries": "Negara",
+  "map": "Peta",
+  "finder": "Pencari nama",
+  "compare": "Bandingkan",
+  "collections": "Koleksi",
+  "today": "Hari ini",
+  "sound": "Pelafalan"
+ },
+ "home": {
+  "title": "Onomia — atlas hidup nama: arti, asal, ejaan, dan statistik",
+  "description": "Ensiklopedia {n} nama diri dari seluruh dunia: arti dan asal dengan sumber, ejaan dalam banyak aksara, pelafalan, statistik kelahiran resmi, dan negara orang terkenal yang menyandang setiap nama.",
+  "h1": "Atlas hidup nama",
+  "lead": "Arti, asal, ejaan dalam berbagai aksara, pelafalan, dan statistik resmi nama dari seluruh dunia — dengan sumber untuk setiap fakta.",
+  "ph": "Misalnya: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} nama · {p} artikel lengkap · {l} bahasa · {s} register kelahiran resmi",
+  "how": "Isi basis data",
+  "alpha": "Nama per huruf",
+  "dayKick": "Nama hari ini",
+  "mapAria": "Peta dunia: tempat nama {name} disandang",
+  "mapLead": "{name} dalam ejaan setempat setiap negara tempat orang terkenal menyandangnya atau register resmi menghitungnya.",
+  "legend": "Orang terkenal dengan nama ini",
+  "less": "lebih sedikit",
+  "more": "lebih banyak",
+  "mapOpen": "Buka peta",
+  "bearers": "Penyandang terkenal",
+  "peakIn": "Puncak di {cc}",
+  "readArticle": "Baca artikel lengkap",
+  "localH": "Nama dari {cc}",
+  "bearersDec": "Penyandang per dekade kelahiran",
+  "bearersDecSrc": "Orang terkenal dengan nama ini di Wikidata, menurut tahun lahir.",
+  "colH": "Koleksi",
+  "colAll": "Semua koleksi",
+  "ctyH": "Negara",
+  "ctyAll": "Semua negara",
+  "storyH": "Cerita data",
+  "storyAll": "Semua cerita",
+  "aboutDay": "Tentang nama {name}"
+ },
+ "foot": {
+  "explore": "Jelajahi",
+  "note": "Onomia hanya menampilkan apa yang dikatakan sumbernya: arti dari Wikipedia, nama dan orang terkenal dari Wikidata, kelahiran dari badan statistik nasional. Ejaan yang diambil dari nama penyandang diberi tanda.",
+  "data": "Data: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), register kelahiran resmi Amerika Serikat, Inggris dan Wales, Irlandia, Prancis, Quebec, dan Norwegia, rekaman Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "DNA nama",
+  "after": "Dinamai menurut",
+  "spellings": "Ejaan di seluruh dunia",
+  "audio": "Pelafalan terekam",
+  "audioAny": "Rekaman",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Rekaman dari Wikimedia Commons",
+  "derived": "Ejaan dalam bahasa ini diambil dari cara orang terkenal yang menyandang nama ini menuliskannya di Wikidata.",
+  "inEnglish": "belum ada artikel dalam bahasa ini, ditampilkan dalam bahasa Inggris",
+  "noTime": "Register yang dicakup Onomia tidak memiliki seri kelahiran resmi untuk nama ini.",
+  "complete": "Kelengkapan entri",
+  "checked": "Data dibuat pada {d}",
+  "report": "Laporkan kesalahan",
+  "toc": "Di halaman ini",
+  "geo": "Geografi",
+  "faq": "Pertanyaan",
+  "parts": {
+   "meaning": "Arti (Wikipedia)",
+   "forms": "Ejaan dalam 5+ bahasa",
+   "sound": "Pelafalan",
+   "pop": "Statistik resmi",
+   "bearers": "Orang terkenal",
+   "variants": "Varian"
+  },
+  "statOnly": "Nama ini hanya dikenal dari statistik kelahiran resmi: belum ada data ensiklopedis."
+ },
+ "letters": {
+  "index": "Nama A–Z",
+  "indexDesc": "Semua {n} nama diri di Onomia per huruf, dalam abjad bahasa Anda.",
+  "indexLead": "{n} nama dalam basis data. Huruf mengikuti abjad bahasa ini; nama dalam aksara lain memiliki kelompok sendiri.",
+  "title": "Nama yang diawali {l}",
+  "desc": "{n} nama diri yang diawali {l}: arti, asal, ejaan, dan statistik.",
+  "count": "{n} nama pada huruf ini, {p} dengan artikel lengkap.",
+  "pagesOnly": "Nama dengan artikel lengkap",
+  "noPages": "Belum ada artikel lengkap untuk huruf ini.",
+  "all": "{n} nama lagi",
+  "allLoad": "Tampilkan semua nama",
+  "loading": "Memuat…",
+  "latin": "Aksara Latin",
+  "other": "Aksara lain",
+  "otherScript": "Karakter lain",
+  "byGender": "Daftar lain"
+ },
+ "cty": {
+  "indexTitle": "Nama menurut negara — Onomia",
+  "indexH": "Nama menurut negara",
+  "indexLead": "Nama apa yang disandang orang terkenal tiap negara, dan apa yang dipilih orang tua kini di tempat yang memiliki statistik resmi.",
+  "n": "{n} nama",
+  "reg": "statistik resmi",
+  "title": "Nama di {cc}: nama populer dan bersejarah",
+  "desc": "Nama di {cc}: nama yang paling sering diberikan menurut statistik resmi dan nama {n} orang terkenal dari negara itu.",
+  "h1": "Nama di {cc}",
+  "lead": "{n} nama diri berbeda di antara {p} orang terkenal berkewarganegaraan {cc} di Wikidata.",
+  "popH": "Nama terpopuler tahun {y}",
+  "popSrc": "Sumber: {src}.",
+  "girls": "Perempuan",
+  "boys": "Laki-laki",
+  "bearH": "Nama orang terkenal dari {cc}",
+  "bearSrc": "Orang berkewarganegaraan {cc} di Wikidata, dihitung menurut nama diri.",
+  "quebec": "Quebec",
+  "ew": "Inggris dan Wales"
+ },
+ "col": {
+  "indexTitle": "Koleksi nama — Onomia",
+  "indexH": "Koleksi",
+  "indexLead": "Daftar yang disusun dari data, bukan tebakan: setiap nama ada di daftar karena alasan yang bisa diperiksa.",
+  "dataH": "Dari statistik dan catatan",
+  "meaningH": "Menurut arti",
+  "moreH": "Cara lain menjelajah",
+  "meaningNote": "Sebuah nama masuk daftar arti jika artikel Wikipedia bahasa Inggrisnya menyebut nama itu berarti atau berasal dari kata tersebut.",
+  "title": "{t} — koleksi nama",
+  "why": {
+   "langs": "dieja dalam {n} bahasa",
+   "rise": "{cc}: ×{x} dari {y0} hingga {y1}",
+   "peak": "puncak di {cc} tahun {y}",
+   "len": "{n} huruf",
+   "girls": "{p}% kelahiran adalah perempuan",
+   "wp": "menurut artikel Wikipedia"
+  },
+  "items": {
+   "international": {
+    "t": "Nama paling internasional",
+    "d": "Nama dengan ejaan sendiri dalam 20 bahasa atau lebih."
+   },
+   "rising": {
+    "t": "Nama yang sedang naik",
+    "d": "Nama yang diberikan setidaknya dua kali lebih sering pada tahun terakhir dibanding sepuluh tahun sebelumnya, menurut statistik resmi."
+   },
+   "vintage": {
+    "t": "Nama tempo dulu",
+    "d": "Nama yang puncaknya dalam statistik resmi terjadi sebelum 1930."
+   },
+   "short": {
+    "t": "Nama pendek",
+    "d": "Nama terdokumentasi dengan tiga huruf atau kurang."
+   },
+   "unisex": {
+    "t": "Nama untuk perempuan dan laki-laki",
+    "d": "Nama yang seperempat hingga tiga perempat kelahiran tercatatnya adalah perempuan."
+   },
+   "biblical": {
+    "t": "Nama dari Alkitab",
+    "d": "Nama yang artikel Wikipedianya mengaitkannya dengan Alkitab."
+   },
+   "light": {
+    "t": "Nama yang berarti cahaya",
+    "d": "Nama yang berarti cahaya, terang, atau bersinar."
+   },
+   "peace": {
+    "t": "Nama yang berarti damai",
+    "d": "Nama yang berarti damai."
+   },
+   "victory": {
+    "t": "Nama yang berarti kemenangan",
+    "d": "Nama yang berarti kemenangan atau pemenang."
+   },
+   "gift": {
+    "t": "Nama yang berarti hadiah",
+    "d": "Nama yang berarti hadiah atau anugerah."
+   },
+   "love": {
+    "t": "Nama yang berarti cinta",
+    "d": "Nama yang berarti cinta, kekasih, atau tersayang."
+   },
+   "strong": {
+    "t": "Nama yang berarti kekuatan",
+    "d": "Nama yang berarti kuat, berani, atau perkasa."
+   },
+   "flower": {
+    "t": "Nama bunga",
+    "d": "Nama yang berarti bunga."
+   },
+   "star": {
+    "t": "Nama yang berarti bintang",
+    "d": "Nama yang berarti bintang."
+   },
+   "sea": {
+    "t": "Nama laut",
+    "d": "Nama yang berarti laut atau samudra."
+   },
+   "king": {
+    "t": "Nama raja",
+    "d": "Nama yang berarti raja, ratu, pangeran, atau penguasa."
+   },
+   "life": {
+    "t": "Nama yang berarti kehidupan",
+    "d": "Nama yang berarti kehidupan atau hidup."
+   }
+  }
+ },
+ "story": {
+  "index": "Cerita data",
+  "indexTitle": "Cerita data tentang nama — Onomia",
+  "indexH": "Cerita data",
+  "indexLead": "Artikel singkat yang disusun langsung dari statistik resmi dan Wikidata, diperbarui di setiap versi.",
+  "all": "Semua cerita",
+  "srcLabels": "Dihitung dari label bahasa setiap nama di Wikidata.",
+  "srcShare": "Kelahiran per 100.000 berjenis kelamin sama, dari register resmi.",
+  "srcRegs": "Proporsi perempuan di antara kelahiran tercatat, dari register resmi.",
+  "srcVariants": "Varian sebagaimana ditautkan di Wikidata.",
+  "cols": {
+   "name": "Nama",
+   "langs": "Bahasa",
+   "scripts": "Aksara",
+   "decade": "Dekade",
+   "girls": "Perempuan",
+   "boys": "Laki-laki",
+   "where": "Register",
+   "peak": "Puncak awal",
+   "low": "Terendah",
+   "now": "Terbaru",
+   "then": "Dahulu",
+   "girlsPct": "{p} perempuan",
+   "members": "{n} nama"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Nama paling internasional",
+    "lead": "Nama mana yang punya ejaan sendiri dalam paling banyak bahasa — dan berapa aksara yang dilintasinya."
+   },
+   "france-names-by-decade": {
+    "t": "Prancis, 1900 hingga kini: nama teratas setiap dekade",
+    "lead": "Tiga nama perempuan dan laki-laki yang paling sering diberikan setiap dekade, dari badan statistik nasional Prancis."
+   },
+   "most-given-names-latest-year": {
+    "t": "Nama terpopuler tahun terakhir",
+    "lead": "Sepuluh nama perempuan dan laki-laki teratas di setiap register resmi yang dicakup Onomia."
+   },
+   "names-that-came-back": {
+    "t": "Nama yang kembali",
+    "lead": "Nama yang populer sebelum 1940, hampir hilang, dan kini diberikan lagi."
+   },
+   "names-that-changed-sex": {
+    "t": "Nama yang beralih dari laki-laki ke perempuan (dan sebaliknya)",
+    "lead": "Nama yang proporsi perempuannya di antara kelahiran bergeser setidaknya setengah antara dua puluh tahun pertama dan terakhir sebuah register."
+   },
+   "largest-name-families": {
+    "t": "Keluarga nama terbesar",
+    "lead": "Satu nama, banyak kerabat: nama dengan varian terbanyak yang ditautkan di Wikidata."
+   }
+  }
+ },
+ "today": {
+  "title": "Hari ini di Onomia — nama hari ini dan temuan",
+  "h1": "Hari ini",
+  "lead": "Setiap hari satu nama baru, satu nama yang sedang naik, satu koleksi, satu negara, dan satu cerita — dari sumber yang sama dengan bagian Onomia lainnya.",
+  "nameH": "Nama hari ini",
+  "risingH": "Nama yang sedang naik",
+  "colH": "Koleksi hari ini",
+  "ctyH": "Negara hari ini",
+  "storyH": "Cerita hari ini",
+  "note": "Pilihan berganti pada tengah malam UTC dan baru berulang setelah setiap nama terdokumentasi mendapat harinya."
+ },
+ "search": {
+  "h1": "Cari nama",
+  "count": "{n} nama cocok",
+  "empty": "Ketik setidaknya dua huruf.",
+  "none": "Tidak ada hasil untuk “{q}”. Coba ejaan lain: nama dicari dalam aksara Latin, Kiril, Yunani, dan aksaranya sendiri.",
+  "full": "artikel lengkap",
+  "brief": "entri singkat"
+ },
+ "saved": {
+  "h1": "Daftar saya",
+  "compareAll": "Bandingkan daftar"
+ },
+ "finder": {
+  "popTop": "Populer pada tahun resmi terakhir"
+ },
+ "trendsLimits": "Hanya register dengan data historis terbuka yang ditampilkan. Register tidak menerbitkan nama yang sangat langka dan menghitung ejaan berbeda secara terpisah.",
+ "soundNote": "Rekaman berasal dari Wikimedia Commons jika ada. Jika tidak, perangkat Anda membacakan nama itu: suara tersebut sintetis dan hanya perkiraan.",
+ "cov": {
+  "h": "Isi basis data saat ini",
+  "names": "Nama diri",
+  "pages": "Artikel lengkap",
+  "meaning": "Artikel dengan arti dalam bahasa ini",
+  "ipa": "Nama dengan transkripsi IPA bersumber",
+  "audio": "Nama dengan pelafalan terekam",
+  "pop": "Nama dengan statistik kelahiran resmi",
+  "statOnly": "Nama yang hanya dikenal dari statistik resmi",
+  "spelled": "Nama dengan ejaan dalam bahasa {l}",
+  "regs": "Register kelahiran resmi"
+ },
+ "meth": "<h2>Nama</h2><p>{n} nama diri berasal dari Wikidata (CC0) dan statistik kelahiran resmi. Item dengan ejaan yang sama menjadi satu entri; ejaan lain adalah entri terpisah yang ditautkan sebagai varian. Kami tidak pernah mengarang ejaan. Jika suatu bahasa tidak memiliki label untuk sebuah nama, Onomia dapat menampilkan ejaan yang digunakan dalam bahasa itu oleh setidaknya dua orang terkenal penyandang nama tersebut di Wikidata, dengan tanda di halaman.</p><h2>Arti</h2><p>Arti dan sejarah dikutip dari pembuka artikel Wikipedia tentang nama itu dalam bahasa halaman (CC BY-SA 4.0), dengan tautan. Jika tidak ada artikel dalam bahasa itu, versi bahasa Inggris ditampilkan dengan catatan; jika tidak ada sama sekali, halaman menyatakannya.</p><h2>Popularitas</h2><p>Hanya register kelahiran resmi yang dihitung sebagai popularitas. Nilainya adalah kelahiran per 100.000 anak berjenis kelamin sama pada tahun itu. Register tidak menerbitkan nama yang sangat langka dan menghitung ejaan berbeda secara terpisah.</p><h2>Orang terkenal dan peta</h2><p>Jumlah orang terkenal berasal dari Wikidata: orang dengan nama diri ini menurut kewarganegaraan dan dekade kelahiran. Angka ini menunjukkan di mana nama muncul dalam sejarah tercatat, bukan seberapa umum nama itu dalam suatu populasi.</p><h2>Pelafalan</h2><p>IPA hanya ditampilkan jika Wikidata memilikinya ({ipa} nama). Rekaman berasal dari Wikimedia Commons. Jika tidak ada, tombol Dengarkan memakai suara perangkat Anda yang sintetis dan perkiraan.</p>"
+}

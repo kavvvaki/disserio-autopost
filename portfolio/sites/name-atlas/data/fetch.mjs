@@ -43,11 +43,11 @@ async function stageNames() {
   console.log('names', Object.keys(names).length, 'usage', Object.keys(usage).length);
 }
 
-// 2. Selection: a name earns a page if real people carry it or it has encyclopedic coverage.
+// 2. Selection: every given-name item in Wikidata is searchable; full pages are decided later by how well documented a name is (model.py).
 async function stageSel() {
   if (load('sel.json', null)) return;
   const names = load('names.json', {}), usage = load('usage.json', {});
-  const sel = Object.entries(names).filter(([q, [, sl]]) => (usage[q] || 0) >= 4 || sl >= 3).map(([q, [g, sl]]) => [q, g, usage[q] || 0, sl]);
+  const sel = Object.entries(names).map(([q, [g, sl]]) => [q, g, usage[q] || 0, sl]);
   sel.sort((a, b) => b[2] - a[2] || b[3] - a[3]);
   save('sel.json', sel); console.log('selected', sel.length);
 }

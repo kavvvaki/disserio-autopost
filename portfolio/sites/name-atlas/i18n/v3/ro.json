@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Nume A–Z",
+  "countries": "Țări",
+  "map": "Hartă",
+  "finder": "Căutare de nume",
+  "compare": "Compară",
+  "collections": "Colecții",
+  "today": "Azi",
+  "sound": "Pronunție"
+ },
+ "home": {
+  "title": "Onomia — atlasul viu al numelor: sens, origine, grafii și statistici",
+  "description": "O enciclopedie cu {n} prenume din toată lumea: sens și origine cu surse, grafii în multe sisteme de scriere, pronunție, statistici oficiale ale nașterilor și țările persoanelor cunoscute care poartă fiecare nume.",
+  "h1": "Atlasul viu al numelor",
+  "lead": "Sensul, originea, grafiile în diferite scrieri, pronunția și statisticile oficiale ale numelor din toată lumea – cu o sursă pentru fiecare informație.",
+  "ph": "De exemplu: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} nume · {p} articole complete · {l} limbi · {s} registre oficiale de nașteri",
+  "how": "Ce conține baza",
+  "alpha": "Nume după literă",
+  "dayKick": "Numele zilei",
+  "mapAria": "Harta lumii: unde se poartă numele {name}",
+  "mapLead": "{name} în grafia locală a fiecărei țări unde îl poartă persoane cunoscute sau îl numără registrele oficiale.",
+  "legend": "Persoane cunoscute cu acest nume",
+  "less": "mai puține",
+  "more": "mai multe",
+  "mapOpen": "Deschide harta",
+  "bearers": "Purtători cunoscuți",
+  "peakIn": "Vârf în {cc}",
+  "readArticle": "Citește tot articolul",
+  "localH": "Nume din {cc}",
+  "bearersDec": "Purtători după deceniul nașterii",
+  "bearersDecSrc": "Persoane cunoscute cu acest nume în Wikidata, după anul nașterii.",
+  "colH": "Colecții",
+  "colAll": "Toate colecțiile",
+  "ctyH": "Țări",
+  "ctyAll": "Toate țările",
+  "storyH": "Povești în cifre",
+  "storyAll": "Toate poveștile",
+  "aboutDay": "Despre numele {name}"
+ },
+ "foot": {
+  "explore": "Explorează",
+  "note": "Onomia arată doar ce spun sursele: sensuri din Wikipedia, nume și persoane cunoscute din Wikidata, nașteri de la institutele naționale de statistică. Grafiile luate din numele purtătorilor sunt marcate.",
+  "data": "Date: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), registrele oficiale de nașteri din Statele Unite, Anglia și Țara Galilor, Irlanda, Franța, Quebec și Norvegia, înregistrări din Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "ADN-ul numelui",
+  "after": "Numit după",
+  "spellings": "Grafii în lume",
+  "audio": "Pronunție înregistrată",
+  "audioAny": "Înregistrare",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Înregistrare din Wikimedia Commons",
+  "derived": "Grafia în această limbă vine din felul în care persoane cunoscute cu acest nume îl scriu în Wikidata.",
+  "inEnglish": "încă nu există articol în această limbă, afișat în engleză",
+  "noTime": "Registrele acoperite de Onomia nu au o serie oficială de nașteri pentru acest nume.",
+  "complete": "Completitudinea fișei",
+  "checked": "Date generate la {d}",
+  "report": "Raportează o eroare",
+  "toc": "Pe această pagină",
+  "geo": "Geografie",
+  "faq": "Întrebări",
+  "parts": {
+   "meaning": "Sens (Wikipedia)",
+   "forms": "Grafii în 5+ limbi",
+   "sound": "Pronunție",
+   "pop": "Statistici oficiale",
+   "bearers": "Persoane cunoscute",
+   "variants": "Variante"
+  },
+  "statOnly": "Acest nume este cunoscut doar din statisticile oficiale ale nașterilor: încă nu există date enciclopedice."
+ },
+ "letters": {
+  "index": "Nume A–Z",
+  "indexDesc": "Toate cele {n} prenume din Onomia după literă, în alfabetul limbii tale.",
+  "indexLead": "{n} nume în bază. Literele urmează alfabetul acestei limbi; numele scrise în altă scriere au grupuri proprii.",
+  "title": "Nume care încep cu {l}",
+  "desc": "{n} prenume care încep cu {l}: sens, origine, grafii și statistici.",
+  "count": "{n} nume la această literă, {p} cu articol complet.",
+  "pagesOnly": "Nume cu articol complet",
+  "noPages": "Încă nu există articole complete la această literă.",
+  "all": "Încă {n} nume",
+  "allLoad": "Arată toate numele",
+  "loading": "Se încarcă…",
+  "latin": "Alfabet latin",
+  "other": "Alte scrieri",
+  "otherScript": "Alte caractere",
+  "byGender": "Alte liste"
+ },
+ "cty": {
+  "indexTitle": "Nume după țară — Onomia",
+  "indexH": "Nume după țară",
+  "indexLead": "Ce nume poartă persoanele cunoscute din fiecare țară și ce aleg azi părinții acolo unde există statistici oficiale.",
+  "n": "{n} nume",
+  "reg": "statistici oficiale",
+  "title": "Nume în {cc}: nume populare și istorice",
+  "desc": "Nume în {cc}: cele mai date nume după statisticile oficiale și numele a {n} persoane cunoscute din țară.",
+  "h1": "Nume în {cc}",
+  "lead": "{n} prenume diferite printre {p} persoane cunoscute cu cetățenia {cc} în Wikidata.",
+  "popH": "Cele mai date nume în {y}",
+  "popSrc": "Sursă: {src}.",
+  "girls": "Fete",
+  "boys": "Băieți",
+  "bearH": "Nume ale persoanelor cunoscute din {cc}",
+  "bearSrc": "Persoane cu cetățenia {cc} în Wikidata, numărate după prenume.",
+  "quebec": "Quebec",
+  "ew": "Anglia și Țara Galilor"
+ },
+ "col": {
+  "indexTitle": "Colecții de nume — Onomia",
+  "indexH": "Colecții",
+  "indexLead": "Liste făcute din date, nu din presupuneri: fiecare nume e într-o listă dintr-un motiv verificabil.",
+  "dataH": "Din statistici și registre",
+  "meaningH": "După sens",
+  "moreH": "Alte moduri de a explora",
+  "meaningNote": "Un nume intră într-o listă după sens când articolul său din Wikipedia în engleză spune că înseamnă acel cuvânt sau provine din el.",
+  "title": "{t} — colecție de nume",
+  "why": {
+   "langs": "scris în {n} limbi",
+   "rise": "{cc}: ×{x} din {y0} până în {y1}",
+   "peak": "vârf în {cc} în {y}",
+   "len": "{n} litere",
+   "girls": "{p}% dintre nașteri sunt fete",
+   "wp": "după articolul din Wikipedia"
+  },
+  "items": {
+   "international": {
+    "t": "Cele mai internaționale nume",
+    "d": "Nume cu grafie proprie în 20 de limbi sau mai multe."
+   },
+   "rising": {
+    "t": "Nume în creștere",
+    "d": "Nume date în ultimul an de cel puțin două ori mai des decât cu zece ani înainte, după statisticile oficiale."
+   },
+   "vintage": {
+    "t": "Nume de altădată",
+    "d": "Nume al căror vârf în statisticile oficiale a fost înainte de 1930."
+   },
+   "short": {
+    "t": "Nume scurte",
+    "d": "Nume documentate de trei litere sau mai puțin."
+   },
+   "unisex": {
+    "t": "Nume pentru fete și băieți",
+    "d": "Nume la care fetele reprezintă între un sfert și trei sferturi din nașterile înregistrate."
+   },
+   "biblical": {
+    "t": "Nume din Biblie",
+    "d": "Nume pe care articolul lor din Wikipedia le leagă de Biblie."
+   },
+   "light": {
+    "t": "Nume care înseamnă lumină",
+    "d": "Nume care înseamnă lumină, luminos sau strălucitor."
+   },
+   "peace": {
+    "t": "Nume care înseamnă pace",
+    "d": "Nume care înseamnă pace."
+   },
+   "victory": {
+    "t": "Nume care înseamnă victorie",
+    "d": "Nume care înseamnă victorie sau învingător."
+   },
+   "gift": {
+    "t": "Nume care înseamnă dar",
+    "d": "Nume care înseamnă dar sau dăruit."
+   },
+   "love": {
+    "t": "Nume care înseamnă iubire",
+    "d": "Nume care înseamnă iubire, iubit sau drag."
+   },
+   "strong": {
+    "t": "Nume care înseamnă putere",
+    "d": "Nume care înseamnă puternic, curajos sau vânjos."
+   },
+   "flower": {
+    "t": "Nume de flori",
+    "d": "Nume care înseamnă o floare."
+   },
+   "star": {
+    "t": "Nume care înseamnă stea",
+    "d": "Nume care înseamnă stea."
+   },
+   "sea": {
+    "t": "Nume ale mării",
+    "d": "Nume care înseamnă mare sau ocean."
+   },
+   "king": {
+    "t": "Nume regale",
+    "d": "Nume care înseamnă rege, regină, prinț sau conducător."
+   },
+   "life": {
+    "t": "Nume care înseamnă viață",
+    "d": "Nume care înseamnă viață sau viu."
+   }
+  }
+ },
+ "story": {
+  "index": "Povești în cifre",
+  "indexTitle": "Povești în cifre despre nume — Onomia",
+  "indexH": "Povești în cifre",
+  "indexLead": "Articole scurte făcute direct din statistici oficiale și Wikidata, actualizate la fiecare versiune.",
+  "all": "Toate poveștile",
+  "srcLabels": "Numărat după etichetele pe limbi ale fiecărui nume în Wikidata.",
+  "srcShare": "Nașteri la 100.000 de același sex, din registrele oficiale.",
+  "srcRegs": "Ponderea fetelor în nașterile înregistrate, din registrele oficiale.",
+  "srcVariants": "Variante așa cum sunt legate în Wikidata.",
+  "cols": {
+   "name": "Nume",
+   "langs": "Limbi",
+   "scripts": "Scrieri",
+   "decade": "Deceniu",
+   "girls": "Fete",
+   "boys": "Băieți",
+   "where": "Registru",
+   "peak": "Primul vârf",
+   "low": "Minim",
+   "now": "Ultimul an",
+   "then": "Atunci",
+   "girlsPct": "{p} fete",
+   "members": "{n} nume"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Cele mai internaționale nume",
+    "lead": "Ce nume au grafie proprie în cele mai multe limbi și câte sisteme de scriere traversează."
+   },
+   "france-names-by-decade": {
+    "t": "Franța din 1900 până azi: numele de top ale fiecărui deceniu",
+    "lead": "Cele mai date trei nume de fete și de băieți din fiecare deceniu, după institutul național de statistică al Franței."
+   },
+   "most-given-names-latest-year": {
+    "t": "Cele mai date nume din ultimul an",
+    "lead": "Primele zece nume de fete și de băieți din fiecare registru oficial acoperit de Onomia."
+   },
+   "names-that-came-back": {
+    "t": "Nume care s-au întors",
+    "lead": "Nume populare înainte de 1940, aproape dispărute, care se dau din nou."
+   },
+   "names-that-changed-sex": {
+    "t": "Nume trecute de la băieți la fete (și invers)",
+    "lead": "Nume la care ponderea fetelor în nașteri s-a schimbat cu cel puțin jumătate între primii și ultimii douăzeci de ani ai unui registru."
+   },
+   "largest-name-families": {
+    "t": "Cele mai mari familii de nume",
+    "lead": "Un nume, multe rude: numele cu cele mai multe variante legate în Wikidata."
+   }
+  }
+ },
+ "today": {
+  "title": "Azi pe Onomia — numele zilei și descoperiri",
+  "h1": "Azi",
+  "lead": "În fiecare zi un nume nou, un nume în creștere, o colecție, o țară și o poveste – din aceleași surse ca restul Onomia.",
+  "nameH": "Numele zilei",
+  "risingH": "Nume în creștere",
+  "colH": "Colecția zilei",
+  "ctyH": "Țara zilei",
+  "storyH": "Povestea zilei",
+  "note": "Alegerea se schimbă la miezul nopții UTC și se repetă abia după ce fiecare nume documentat și-a avut ziua."
+ },
+ "search": {
+  "h1": "Caută nume",
+  "count": "{n} nume găsite",
+  "empty": "Scrie cel puțin două litere.",
+  "none": "Nimic găsit pentru „{q}”. Încearcă altă grafie: numele se caută în alfabet latin, chirilic, grec și în scrierea lor.",
+  "full": "articol complet",
+  "brief": "fișă scurtă"
+ },
+ "saved": {
+  "h1": "Lista mea",
+  "compareAll": "Compară lista"
+ },
+ "finder": {
+  "popTop": "Popular în ultimul an oficial"
+ },
+ "trendsLimits": "Sunt afișate doar registrele cu date istorice deschise. Registrele nu publică numele foarte rare și numără separat grafiile diferite.",
+ "soundNote": "Înregistrările vin din Wikimedia Commons când există. Altfel, dispozitivul tău citește numele cu voce tare: vocea e sintetică și doar aproximativă.",
+ "cov": {
+  "h": "Ce conține baza azi",
+  "names": "Prenume",
+  "pages": "Articole complete",
+  "meaning": "Articole cu sens în această limbă",
+  "ipa": "Nume cu transcriere IPA cu sursă",
+  "audio": "Nume cu pronunție înregistrată",
+  "pop": "Nume cu statistici oficiale ale nașterilor",
+  "statOnly": "Nume cunoscute doar din statistici oficiale",
+  "spelled": "Nume cu grafie în {l}",
+  "regs": "Registre oficiale de nașteri"
+ },
+ "meth": "<h2>Nume</h2><p>{n} prenume provin din Wikidata (CC0) și din statisticile oficiale ale nașterilor. Elementele cu aceeași grafie formează o fișă; celelalte grafii sunt fișe separate legate ca variante. Nu inventăm grafii. Dacă o limbă nu are etichetă pentru un nume, Onomia poate arăta grafia folosită în acea limbă de cel puțin două persoane cunoscute cu acel nume în Wikidata, marcată pe pagină.</p><h2>Sens</h2><p>Sensul și istoria sunt citate din introducerea articolului din Wikipedia despre nume în limba paginii (CC BY-SA 4.0), cu link. Dacă nu există articol în acea limbă, se afișează cel englez cu o mențiune; dacă nu există niciunul, pagina o spune.</p><h2>Popularitate</h2><p>Drept popularitate contează doar registrele oficiale de nașteri. Valorile sunt nașteri la 100.000 de copii de același sex în acel an. Registrele nu publică numele foarte rare și numără separat grafiile diferite.</p><h2>Persoane cunoscute și harta</h2><p>Numerele de persoane cunoscute vin din Wikidata: persoane cu acest prenume după cetățenie și deceniul nașterii. Arată unde apare numele în istoria consemnată, nu cât de răspândit e într-o populație.</p><h2>Pronunție</h2><p>IPA apare doar unde Wikidata o are ({ipa} nume). Înregistrările vin din Wikimedia Commons. Altfel, butonul Ascultă folosește vocea sintetică și aproximativă a dispozitivului tău.</p>"
+}

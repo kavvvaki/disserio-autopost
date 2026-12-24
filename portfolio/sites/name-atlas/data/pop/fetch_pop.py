@@ -252,6 +252,47 @@ def ie():
          rows, 20)
 
 
+def qc():
+    # Retraite Québec, "Banque de prénoms": first names of babies whose parents receive the Family Allowance (≈ all births).
+    rows = []
+    for s, url in (('F', 'https://www.donneesquebec.ca/recherche/dataset/13db2583-427a-4e5f-b679-8532d3df571f/resource/bf77b504-54b9-4db8-be53-b92156175c12/download/grande_listef_csv.csv'),
+                   ('M', 'https://www.donneesquebec.ca/recherche/dataset/93d640ec-d059-4768-b7ed-388604b278aa/resource/039539f5-af55-4d8f-9010-ca718e45c2a5/download/grande_listeg_csv.csv')):
+        txt = get(url).decode('utf-8-sig')
+        rd = csv.reader(io.StringIO(txt)); head = next(rd)
+        years = [int(h[2:]) for h in head[1:]]
+        for row in rd:
+            if not row or not row[0].strip() or re.search(r'total', row[0], re.I):
+                continue
+            for y, v in zip(years, row[1:]):
+                v = v.strip()
+                if v in ('', '.'):
+                    continue
+                rows.append((row[0], s, y, None if v.startswith('<') else int(v.replace(' ', ''))))
+    pack('qc', dict(source='Retraite Québec, Banque de prénoms', url='https://www.donneesquebec.ca/recherche/dataset/banque-de-prenoms-filles',
+                    licence='CC BY 4.0', note='Names are published in capitals without accents; counts under 5 are hidden.'), rows, 20)
+
+
+def gb():
+    # Office for National Statistics: first names of live births registered in England and Wales, 1996 onwards (counts of 3+).
+    import openpyxl
+    page = get('https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/babynamesinenglandandwalesfrom1996', False)
+    href = re.findall(r'href="(/file\?uri=[^"]*babynames1996to\d{4}\.xlsx)"', page)[0]
+    wb = openpyxl.load_workbook(io.BytesIO(get('https://www.ons.gov.uk' + href)), read_only=True)
+    rows = []
+    for ws, s in ((wb['Table_1'], 'F'), (wb['Table_2'], 'M')):
+        it = ws.iter_rows(values_only=True); head = None
+        for r in it:
+            if r and r[0] == 'Name': head = r; break
+        cols = [(i, int(str(h).split()[0])) for i, h in enumerate(head) if h and str(h).endswith('Count')]
+        for r in it:
+            if not r or not r[0]: continue
+            for i, y in cols:
+                v = r[i]
+                if isinstance(v, (int, float)): rows.append((str(r[0]), s, y, int(v)))
+    pack('gb', dict(source='Office for National Statistics, Baby names in England and Wales', url='https://www.ons.gov.uk' + href,
+                    licence='Open Government Licence v3.0', note='England and Wales only; exact spellings counted separately; counts of 2 or less are not published.'), rows, 20)
+
+
 if __name__ == '__main__':
     todo = sys.argv[1:] or ['us', 'fr', 'no', 'ie']
     failed = []

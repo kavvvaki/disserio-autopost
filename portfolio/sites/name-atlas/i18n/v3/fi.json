@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Nimet A–Ö",
+  "countries": "Maat",
+  "map": "Kartta",
+  "finder": "Nimihaku",
+  "compare": "Vertaa",
+  "collections": "Kokoelmat",
+  "today": "Tänään",
+  "sound": "Ääntäminen"
+ },
+ "home": {
+  "title": "Onomia — nimien elävä kartasto: merkitys, alkuperä, kirjoitusasut ja tilastot",
+  "description": "Tietosanakirja {n} etunimestä eri puolilta maailmaa: lähteistetty merkitys ja alkuperä, kirjoitusasut monilla kirjoitusjärjestelmillä, ääntäminen, viralliset syntymätilastot ja kutakin nimeä kantavien tunnettujen henkilöiden maat.",
+  "h1": "Nimien elävä kartasto",
+  "lead": "Nimien merkitys, alkuperä, kirjoitusasut eri kirjoitusjärjestelmissä, ääntäminen ja viralliset tilastot eri puolilta maailmaa – jokaiselle tiedolle lähde.",
+  "ph": "Esimerkiksi: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} nimeä · {p} täyttä artikkelia · {l} kieltä · {s} virallista syntymärekisteriä",
+  "how": "Mitä tietokannassa on",
+  "alpha": "Nimet kirjaimittain",
+  "dayKick": "Päivän nimi",
+  "mapAria": "Maailmankartta: missä nimeä {name} kannetaan",
+  "mapLead": "{name} kunkin maan paikallisella kirjoitusasulla, kun tunnetut henkilöt kantavat nimeä tai viralliset rekisterit laskevat sen.",
+  "legend": "Tunnetut henkilöt tällä nimellä",
+  "less": "vähemmän",
+  "more": "enemmän",
+  "mapOpen": "Avaa kartta",
+  "bearers": "Tunnetut nimenkantajat",
+  "peakIn": "Huippu: {cc}",
+  "readArticle": "Lue koko artikkeli",
+  "localH": "Nimet: {cc}",
+  "bearersDec": "Nimenkantajat syntymävuosikymmenen mukaan",
+  "bearersDecSrc": "Tunnetut henkilöt tällä nimellä Wikidatassa syntymävuoden mukaan.",
+  "colH": "Kokoelmat",
+  "colAll": "Kaikki kokoelmat",
+  "ctyH": "Maat",
+  "ctyAll": "Kaikki maat",
+  "storyH": "Tarinoita luvuin",
+  "storyAll": "Kaikki tarinat",
+  "aboutDay": "Nimestä {name}"
+ },
+ "foot": {
+  "explore": "Tutki",
+  "note": "Onomia näyttää vain sen, mitä lähteet sanovat: merkitykset Wikipediasta, nimet ja tunnetut henkilöt Wikidatasta, syntymät kansallisilta tilastovirastoilta. Nimenkantajien nimistä johdetut kirjoitusasut on merkitty.",
+  "data": "Tiedot: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), Yhdysvaltojen, Englannin ja Walesin, Irlannin, Ranskan, Québecin ja Norjan viralliset syntymärekisterit, Wikimedia Commonsin äänitteet, Natural Earth."
+ },
+ "prof": {
+  "dna": "Nimen DNA",
+  "after": "Nimetty henkilön mukaan",
+  "spellings": "Kirjoitusasut maailmalla",
+  "audio": "Äänitetty ääntäminen",
+  "audioAny": "Äänite",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Äänite Wikimedia Commonsista",
+  "derived": "Tämän kielen kirjoitusasu perustuu siihen, miten nimeä kantavat tunnetut henkilöt kirjoittavat sen Wikidatassa.",
+  "inEnglish": "tällä kielellä ei ole vielä artikkelia, näytetään englanniksi",
+  "noTime": "Onomian kattamissa rekistereissä ei ole tälle nimelle virallista syntymäsarjaa.",
+  "complete": "Merkinnän kattavuus",
+  "checked": "Tiedot koottu {d}",
+  "report": "Ilmoita virheestä",
+  "toc": "Tällä sivulla",
+  "geo": "Maantiede",
+  "faq": "Kysymyksiä",
+  "parts": {
+   "meaning": "Merkitys (Wikipedia)",
+   "forms": "Kirjoitusasut 5+ kielellä",
+   "sound": "Ääntäminen",
+   "pop": "Viralliset tilastot",
+   "bearers": "Tunnetut henkilöt",
+   "variants": "Muunnelmat"
+  },
+  "statOnly": "Tämä nimi tunnetaan vain virallisista syntymätilastoista: tietosanakirjatietoja ei vielä ole."
+ },
+ "letters": {
+  "index": "Nimet A–Ö",
+  "indexDesc": "Kaikki Onomian {n} etunimeä kirjaimittain kielesi aakkosissa.",
+  "indexLead": "Tietokannassa on {n} nimeä. Kirjaimet noudattavat tämän kielen aakkosia; muulla kirjoitusjärjestelmällä kirjoitetuilla nimillä on omat ryhmänsä.",
+  "title": "{l}-alkuiset nimet",
+  "desc": "{n} {l}-alkuista etunimeä: merkitys, alkuperä, kirjoitusasut ja tilastot.",
+  "count": "Tällä kirjaimella {n} nimeä, joista {p} täydellä artikkelilla.",
+  "pagesOnly": "Nimet, joilla on täysi artikkeli",
+  "noPages": "Tällä kirjaimella ei ole vielä täysiä artikkeleita.",
+  "all": "Vielä {n} nimeä",
+  "allLoad": "Näytä kaikki nimet",
+  "loading": "Ladataan…",
+  "latin": "Latinalainen kirjoitus",
+  "other": "Muut kirjoitusjärjestelmät",
+  "otherScript": "Muut merkit",
+  "byGender": "Muut luettelot"
+ },
+ "cty": {
+  "indexTitle": "Nimet maittain — Onomia",
+  "indexH": "Nimet maittain",
+  "indexLead": "Mitä nimiä kunkin maan tunnetut henkilöt kantavat, ja mitä vanhemmat valitsevat nyt siellä, missä on virallisia tilastoja.",
+  "n": "{n} nimeä",
+  "reg": "viralliset tilastot",
+  "title": "Nimet: {cc} – suositut ja historialliset nimet",
+  "desc": "Nimet ({cc}): virallisten tilastojen yleisimmät nimet ja maan {n} tunnetun henkilön nimet.",
+  "h1": "Nimet: {cc}",
+  "lead": "{n} eri etunimeä {p} tunnetulla henkilöllä, joiden kansalaisuus on {cc} Wikidatassa.",
+  "popH": "Yleisimmät nimet vuonna {y}",
+  "popSrc": "Lähde: {src}.",
+  "girls": "Tytöt",
+  "boys": "Pojat",
+  "bearH": "Tunnettujen henkilöiden nimet ({cc})",
+  "bearSrc": "Henkilöt, joiden kansalaisuus on {cc} Wikidatassa, etunimen mukaan laskettuna.",
+  "quebec": "Québec",
+  "ew": "Englanti ja Wales"
+ },
+ "col": {
+  "indexTitle": "Nimikokoelmat — Onomia",
+  "indexH": "Kokoelmat",
+  "indexLead": "Luetteloita tiedoista, ei arvauksista: jokainen nimi on luettelossa tarkistettavasta syystä.",
+  "dataH": "Tilastoista ja rekistereistä",
+  "meaningH": "Merkityksen mukaan",
+  "moreH": "Muita tapoja selata",
+  "meaningNote": "Nimi pääsee merkitysluetteloon, kun sen englanninkielinen Wikipedia-artikkeli sanoo nimen tarkoittavan sitä sanaa tai olevan siitä peräisin.",
+  "title": "{t} — nimikokoelma",
+  "why": {
+   "langs": "kirjoitusasu {n} kielellä",
+   "rise": "{cc}: ×{x} vuosina {y0}–{y1}",
+   "peak": "huippu: {cc}, {y}",
+   "len": "{n} kirjainta",
+   "girls": "syntyneistä {p} % tyttöjä",
+   "wp": "Wikipedia-artikkelin mukaan"
+  },
+  "items": {
+   "international": {
+    "t": "Kansainvälisimmät nimet",
+    "d": "Nimet, joilla on oma kirjoitusasu vähintään 20 kielellä."
+   },
+   "rising": {
+    "t": "Nousevat nimet",
+    "d": "Nimet, joita annettiin viimeisimpänä vuonna vähintään kaksi kertaa niin usein kuin kymmenen vuotta aiemmin virallisten tilastojen mukaan."
+   },
+   "vintage": {
+    "t": "Vanhanaikaiset nimet",
+    "d": "Nimet, joiden huippu virallisissa tilastoissa oli ennen vuotta 1930."
+   },
+   "short": {
+    "t": "Lyhyet nimet",
+    "d": "Dokumentoidut nimet, joissa on enintään kolme kirjainta."
+   },
+   "unisex": {
+    "t": "Nimet tytöille ja pojille",
+    "d": "Nimet, joissa tyttöjä on neljäsosasta kolmeen neljäsosaan kirjatuista syntymistä."
+   },
+   "biblical": {
+    "t": "Raamatun nimet",
+    "d": "Nimet, jotka niiden Wikipedia-artikkeli liittää Raamattuun."
+   },
+   "light": {
+    "t": "Valoa tarkoittavat nimet",
+    "d": "Nimet, jotka tarkoittavat valoa, kirkasta tai loistavaa."
+   },
+   "peace": {
+    "t": "Rauhaa tarkoittavat nimet",
+    "d": "Nimet, jotka tarkoittavat rauhaa."
+   },
+   "victory": {
+    "t": "Voittoa tarkoittavat nimet",
+    "d": "Nimet, jotka tarkoittavat voittoa tai voittajaa."
+   },
+   "gift": {
+    "t": "Lahjaa tarkoittavat nimet",
+    "d": "Nimet, jotka tarkoittavat lahjaa tai annettua."
+   },
+   "love": {
+    "t": "Rakkautta tarkoittavat nimet",
+    "d": "Nimet, jotka tarkoittavat rakkautta, rakasta tai kallista."
+   },
+   "strong": {
+    "t": "Voimaa tarkoittavat nimet",
+    "d": "Nimet, jotka tarkoittavat vahvaa, rohkeaa tai mahtavaa."
+   },
+   "flower": {
+    "t": "Kukkanimet",
+    "d": "Nimet, jotka tarkoittavat kukkaa."
+   },
+   "star": {
+    "t": "Tähteä tarkoittavat nimet",
+    "d": "Nimet, jotka tarkoittavat tähteä."
+   },
+   "sea": {
+    "t": "Meren nimet",
+    "d": "Nimet, jotka tarkoittavat merta tai valtamerta."
+   },
+   "king": {
+    "t": "Kuninkaalliset nimet",
+    "d": "Nimet, jotka tarkoittavat kuningasta, kuningatarta, prinssiä tai hallitsijaa."
+   },
+   "life": {
+    "t": "Elämää tarkoittavat nimet",
+    "d": "Nimet, jotka tarkoittavat elämää tai elävää."
+   }
+  }
+ },
+ "story": {
+  "index": "Tarinoita luvuin",
+  "indexTitle": "Tarinoita luvuin nimistä — Onomia",
+  "indexH": "Tarinoita luvuin",
+  "indexLead": "Lyhyitä artikkeleita suoraan virallisista tilastoista ja Wikidatasta, päivitetään joka versiossa.",
+  "all": "Kaikki tarinat",
+  "srcLabels": "Laskettu kunkin nimen kielikohtaisista nimikkeistä Wikidatassa.",
+  "srcShare": "Syntymiä 100 000 samaa sukupuolta kohden virallisista rekistereistä.",
+  "srcRegs": "Tyttöjen osuus kirjatuista syntymistä virallisista rekistereistä.",
+  "srcVariants": "Muunnelmat sellaisina kuin ne on linkitetty Wikidatassa.",
+  "cols": {
+   "name": "Nimi",
+   "langs": "Kielet",
+   "scripts": "Kirjoitusjärjestelmät",
+   "decade": "Vuosikymmen",
+   "girls": "Tytöt",
+   "boys": "Pojat",
+   "where": "Rekisteri",
+   "peak": "Varhainen huippu",
+   "low": "Alin",
+   "now": "Viimeisin",
+   "then": "Silloin",
+   "girlsPct": "tyttöjä {p}",
+   "members": "{n} nimeä"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Kansainvälisimmät nimet",
+    "lead": "Millä nimillä on oma kirjoitusasu useimmilla kielillä – ja kuinka monen kirjoitusjärjestelmän yli ne ulottuvat."
+   },
+   "france-names-by-decade": {
+    "t": "Ranska vuodesta 1900 nykypäivään: kunkin vuosikymmenen kärkinimet",
+    "lead": "Kunkin vuosikymmenen kolme yleisintä tyttöjen ja poikien nimeä Ranskan tilastoviraston mukaan."
+   },
+   "most-given-names-latest-year": {
+    "t": "Viimeisimmän vuoden yleisimmät nimet",
+    "lead": "Kymmenen yleisintä tyttöjen ja poikien nimeä jokaisessa Onomian kattamassa virallisessa rekisterissä."
+   },
+   "names-that-came-back": {
+    "t": "Palanneet nimet",
+    "lead": "Ennen vuotta 1940 suositut nimet, jotka melkein katosivat ja ovat taas käytössä."
+   },
+   "names-that-changed-sex": {
+    "t": "Pojilta tytöille (ja takaisin) siirtyneet nimet",
+    "lead": "Nimet, joissa tyttöjen osuus syntymistä muuttui vähintään puolella rekisterin ensimmäisten ja viimeisten kahdenkymmenen vuoden välillä."
+   },
+   "largest-name-families": {
+    "t": "Suurimmat nimiperheet",
+    "lead": "Yksi nimi, monta sukulaista: nimet, joilla on eniten Wikidatassa linkitettyjä muunnelmia."
+   }
+  }
+ },
+ "today": {
+  "title": "Tänään Onomiassa — päivän nimi ja löydöt",
+  "h1": "Tänään",
+  "lead": "Joka päivä uusi nimi, nouseva nimi, kokoelma, maa ja tarina – samoista lähteistä kuin muu Onomia.",
+  "nameH": "Päivän nimi",
+  "risingH": "Nouseva nimi",
+  "colH": "Päivän kokoelma",
+  "ctyH": "Päivän maa",
+  "storyH": "Päivän tarina",
+  "note": "Valinta vaihtuu keskiyöllä UTC ja toistuu vasta, kun jokainen dokumentoitu nimi on saanut päivänsä."
+ },
+ "search": {
+  "h1": "Hae nimiä",
+  "count": "{n} nimeä löytyi",
+  "empty": "Kirjoita vähintään kaksi kirjainta.",
+  "none": "Haulla ”{q}” ei löytynyt mitään. Kokeile toista kirjoitusasua: nimiä haetaan latinalaisilla, kyrillisillä ja kreikkalaisilla kirjaimilla sekä niiden omalla kirjoituksella.",
+  "full": "täysi artikkeli",
+  "brief": "lyhyt merkintä"
+ },
+ "saved": {
+  "h1": "Oma luetteloni",
+  "compareAll": "Vertaa luetteloa"
+ },
+ "finder": {
+  "popTop": "Suosittu viimeisimpänä virallisena vuonna"
+ },
+ "trendsLimits": "Vain rekisterit, joiden historialliset tiedot ovat avoimia, näytetään. Rekisterit eivät julkaise hyvin harvinaisia nimiä ja laskevat eri kirjoitusasut erikseen.",
+ "soundNote": "Äänitteet tulevat Wikimedia Commonsista, jos niitä on. Muuten laitteesi lukee nimen ääneen: ääni on synteettinen ja vain likimääräinen.",
+ "cov": {
+  "h": "Mitä tietokannassa on nyt",
+  "names": "Etunimet",
+  "pages": "Täydet artikkelit",
+  "meaning": "Artikkelit, joissa on merkitys tällä kielellä",
+  "ipa": "Nimet, joilla on lähteistetty IPA-transkriptio",
+  "audio": "Nimet, joilla on äänitetty ääntäminen",
+  "pop": "Nimet, joilla on viralliset syntymätilastot",
+  "statOnly": "Vain virallisista tilastoista tunnetut nimet",
+  "spelled": "Nimet, joilla on kirjoitusasu kielellä {l}",
+  "regs": "Viralliset syntymärekisterit"
+ },
+ "meth": "<h2>Nimet</h2><p>{n} etunimeä on peräisin Wikidatasta (CC0) ja virallisista syntymätilastoista. Samankirjoitusasuiset kohteet muodostavat yhden merkinnän; muut kirjoitusasut ovat omia merkintöjään, jotka on linkitetty muunnelmiksi. Emme koskaan keksi kirjoitusasuja. Jos kielellä ei ole nimikettä nimelle, Onomia voi näyttää kirjoitusasun, jota vähintään kaksi nimeä kantavaa tunnettua henkilöä käyttää sillä kielellä Wikidatassa; se on merkitty sivulle.</p><h2>Merkitys</h2><p>Merkitys ja historia lainataan sivun kielisen, nimeä käsittelevän Wikipedia-artikkelin johdannosta (CC BY-SA 4.0) linkin kera. Jos artikkelia ei ole tällä kielellä, näytetään englanninkielinen merkinnällä; jos artikkelia ei ole lainkaan, sivu kertoo sen.</p><h2>Suosio</h2><p>Suosioksi lasketaan vain viralliset syntymärekisterit. Arvot ovat syntymiä 100 000 samaa sukupuolta olevaa lasta kohden kyseisenä vuonna. Rekisterit eivät julkaise hyvin harvinaisia nimiä ja laskevat eri kirjoitusasut erikseen.</p><h2>Tunnetut henkilöt ja kartta</h2><p>Tunnettujen henkilöiden määrät tulevat Wikidatasta: tätä etunimeä kantavat henkilöt kansalaisuuden ja syntymävuosikymmenen mukaan. Ne näyttävät, missä nimi esiintyy kirjatussa historiassa, eivät sitä, kuinka yleinen se on väestössä.</p><h2>Ääntäminen</h2><p>IPA näytetään vain, jos se on Wikidatassa ({ipa} nimeä). Äänitteet tulevat Wikimedia Commonsista. Muuten Kuuntele-painike käyttää laitteesi synteettistä ja likimääräistä ääntä.</p>"
+}

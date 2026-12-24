@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Vārdi A–Ž",
+  "countries": "Valstis",
+  "map": "Karte",
+  "finder": "Vārdu meklētājs",
+  "compare": "Salīdzināt",
+  "collections": "Kolekcijas",
+  "today": "Šodien",
+  "sound": "Izruna"
+ },
+ "home": {
+  "title": "Onomia — dzīvais vārdu atlants: nozīme, izcelsme, rakstība un statistika",
+  "description": "{n} personvārdu enciklopēdija no visas pasaules: nozīme un izcelsme ar avotiem, rakstība daudzās rakstības sistēmās, izruna, oficiālā dzimstības statistika un katra vārda zināmo nēsātāju valstis.",
+  "h1": "Dzīvais vārdu atlants",
+  "lead": "Vārdu nozīme, izcelsme, rakstība dažādās rakstībās, izruna un oficiālā statistika no visas pasaules – ar avotu katram faktam.",
+  "ph": "Piemēram: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} vārdi · {p} pilni raksti · {l} valodas · {s} oficiālie dzimšanas reģistri",
+  "how": "Kas ir datubāzē",
+  "alpha": "Vārdi pēc burta",
+  "dayKick": "Dienas vārds",
+  "mapAria": "Pasaules karte: kur nēsā vārdu {name}",
+  "mapLead": "{name} katras valsts vietējā rakstībā, kur šo vārdu nēsā zināmi cilvēki vai to uzskaita oficiālie reģistri.",
+  "legend": "Zināmi cilvēki ar šo vārdu",
+  "less": "mazāk",
+  "more": "vairāk",
+  "mapOpen": "Atvērt karti",
+  "bearers": "Zināmi vārda nēsātāji",
+  "peakIn": "Virsotne: {cc}",
+  "readArticle": "Lasīt visu rakstu",
+  "localH": "Vārdi: {cc}",
+  "bearersDec": "Nēsātāji pēc dzimšanas desmitgades",
+  "bearersDecSrc": "Zināmi cilvēki ar šo vārdu Vikidatos, pēc dzimšanas gada.",
+  "colH": "Kolekcijas",
+  "colAll": "Visas kolekcijas",
+  "ctyH": "Valstis",
+  "ctyAll": "Visas valstis",
+  "storyH": "Stāsti skaitļos",
+  "storyAll": "Visi stāsti",
+  "aboutDay": "Par vārdu {name}"
+ },
+ "foot": {
+  "explore": "Pētīt",
+  "note": "Onomia rāda tikai to, ko saka avoti: nozīmes no Vikipēdijas, vārdus un zināmus cilvēkus no Vikidatiem, dzimšanas no nacionālajiem statistikas birojiem. No nēsātāju vārdiem ņemtā rakstība ir atzīmēta.",
+  "data": "Dati: Vikidati (CC0), Vikipēdija (CC BY-SA 4.0), ASV, Anglijas un Velsas, Īrijas, Francijas, Kvebekas un Norvēģijas oficiālie dzimšanas reģistri, Wikimedia Commons ieraksti, Natural Earth."
+ },
+ "prof": {
+  "dna": "Vārda DNS",
+  "after": "Nosaukts par godu",
+  "spellings": "Rakstība pasaulē",
+  "audio": "Ierakstīta izruna",
+  "audioAny": "Ieraksts",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Ieraksts no Wikimedia Commons",
+  "derived": "Rakstība šajā valodā ņemta no tā, kā šo vārdu Vikidatos raksta zināmi tā nēsātāji.",
+  "inEnglish": "raksta šajā valodā vēl nav, rādīts angliski",
+  "noTime": "Onomia aptvertajos reģistros šim vārdam nav oficiālas dzimšanas rindas.",
+  "complete": "Ieraksta pilnīgums",
+  "checked": "Dati sagatavoti {d}",
+  "report": "Ziņot par kļūdu",
+  "toc": "Šajā lapā",
+  "geo": "Ģeogrāfija",
+  "faq": "Jautājumi",
+  "parts": {
+   "meaning": "Nozīme (Vikipēdija)",
+   "forms": "Rakstība 5+ valodās",
+   "sound": "Izruna",
+   "pop": "Oficiālā statistika",
+   "bearers": "Zināmi cilvēki",
+   "variants": "Varianti"
+  },
+  "statOnly": "Šis vārds zināms tikai no oficiālās dzimstības statistikas: enciklopēdisku datu vēl nav."
+ },
+ "letters": {
+  "index": "Vārdi A–Ž",
+  "indexDesc": "Visi {n} Onomia vārdi pēc burta – jūsu valodas alfabētā.",
+  "indexLead": "Datubāzē ir {n} vārdi. Burti seko šīs valodas alfabētam; citā rakstībā rakstītiem vārdiem ir savas grupas.",
+  "title": "Vārdi, kas sākas ar {l}",
+  "desc": "{n} vārdi, kas sākas ar {l}: nozīme, izcelsme, rakstība un statistika.",
+  "count": "Ar šo burtu {n} vārdi, no tiem {p} ar pilnu rakstu.",
+  "pagesOnly": "Vārdi ar pilnu rakstu",
+  "noPages": "Šim burtam pilnu rakstu vēl nav.",
+  "all": "Vēl {n} vārdi",
+  "allLoad": "Rādīt visus vārdus",
+  "loading": "Ielādē…",
+  "latin": "Latīņu rakstība",
+  "other": "Citas rakstības",
+  "otherScript": "Citas rakstzīmes",
+  "byGender": "Citi saraksti"
+ },
+ "cty": {
+  "indexTitle": "Vārdi pēc valsts — Onomia",
+  "indexH": "Vārdi pēc valsts",
+  "indexLead": "Kādus vārdus nēsā katras valsts zināmie cilvēki un ko šodien izvēlas vecāki tur, kur ir oficiāla statistika.",
+  "n": "{n} vārdi",
+  "reg": "oficiālā statistika",
+  "title": "Vārdi: {cc} – populāri un vēsturiski",
+  "desc": "Vārdi ({cc}): biežākie pēc oficiālās statistikas un {n} zināmu valsts cilvēku vārdi.",
+  "h1": "Vārdi: {cc}",
+  "lead": "{n} dažādi vārdi starp {p} zināmiem cilvēkiem ar pilsonību ({cc}) Vikidatos.",
+  "popH": "Biežākie vārdi {y}. gadā",
+  "popSrc": "Avots: {src}.",
+  "girls": "Meitenes",
+  "boys": "Zēni",
+  "bearH": "Zināmu cilvēku vārdi ({cc})",
+  "bearSrc": "Cilvēki ar pilsonību ({cc}) Vikidatos, skaitīti pēc vārda.",
+  "quebec": "Kvebeka",
+  "ew": "Anglija un Velsa"
+ },
+ "col": {
+  "indexTitle": "Vārdu kolekcijas — Onomia",
+  "indexH": "Kolekcijas",
+  "indexLead": "Saraksti no datiem, nevis minējumiem: katrs vārds sarakstā ir pārbaudāma iemesla dēļ.",
+  "dataH": "No statistikas un ierakstiem",
+  "meaningH": "Pēc nozīmes",
+  "moreH": "Citi pārlūkošanas veidi",
+  "meaningNote": "Vārds iekļūst nozīmes sarakstā, ja tā raksts angļu Vikipēdijā saka, ka tas nozīmē šo vārdu vai cēlies no tā.",
+  "title": "{t} — vārdu kolekcija",
+  "why": {
+   "langs": "rakstība {n} valodās",
+   "rise": "{cc}: ×{x} no {y0}. līdz {y1}. g.",
+   "peak": "virsotne: {cc}, {y}. g.",
+   "len": "burti: {n}",
+   "girls": "meitenes ir {p} % dzimušo",
+   "wp": "pēc Vikipēdijas raksta"
+  },
+  "items": {
+   "international": {
+    "t": "Starptautiskākie vārdi",
+    "d": "Vārdi ar savu rakstību 20 vai vairāk valodās."
+   },
+   "rising": {
+    "t": "Augoši vārdi",
+    "d": "Vārdi, kas pēdējā gadā doti vismaz divreiz biežāk nekā pirms desmit gadiem, pēc oficiālās statistikas."
+   },
+   "vintage": {
+    "t": "Vecmodīgi vārdi",
+    "d": "Vārdi, kuru virsotne oficiālajā statistikā bija pirms 1930. gada."
+   },
+   "short": {
+    "t": "Īsi vārdi",
+    "d": "Dokumentēti vārdi ar trim vai mazāk burtiem."
+   },
+   "unisex": {
+    "t": "Vārdi meitenēm un zēniem",
+    "d": "Vārdi, kuriem meitenes ir no ceturtdaļas līdz trim ceturtdaļām reģistrēto dzimušo."
+   },
+   "biblical": {
+    "t": "Vārdi no Bībeles",
+    "d": "Vārdi, kurus to Vikipēdijas raksts saista ar Bībeli."
+   },
+   "light": {
+    "t": "Vārdi ar nozīmi „gaisma”",
+    "d": "Vārdi, kas nozīmē gaismu, gaišu vai mirdzošu."
+   },
+   "peace": {
+    "t": "Vārdi ar nozīmi „miers”",
+    "d": "Vārdi, kas nozīmē mieru."
+   },
+   "victory": {
+    "t": "Vārdi ar nozīmi „uzvara”",
+    "d": "Vārdi, kas nozīmē uzvaru vai uzvarētāju."
+   },
+   "gift": {
+    "t": "Vārdi ar nozīmi „dāvana”",
+    "d": "Vārdi, kas nozīmē dāvanu vai dāvātu."
+   },
+   "love": {
+    "t": "Vārdi ar nozīmi „mīlestība”",
+    "d": "Vārdi, kas nozīmē mīlestību, mīļotu vai dārgu."
+   },
+   "strong": {
+    "t": "Vārdi ar nozīmi „spēks”",
+    "d": "Vārdi, kas nozīmē stipru, drosmīgu vai varenu."
+   },
+   "flower": {
+    "t": "Ziedu vārdi",
+    "d": "Vārdi, kas nozīmē ziedu."
+   },
+   "star": {
+    "t": "Vārdi ar nozīmi „zvaigzne”",
+    "d": "Vārdi, kas nozīmē zvaigzni."
+   },
+   "sea": {
+    "t": "Jūras vārdi",
+    "d": "Vārdi, kas nozīmē jūru vai okeānu."
+   },
+   "king": {
+    "t": "Karaliski vārdi",
+    "d": "Vārdi, kas nozīmē karali, karalieni, princi vai valdnieku."
+   },
+   "life": {
+    "t": "Vārdi ar nozīmi „dzīve”",
+    "d": "Vārdi, kas nozīmē dzīvi vai dzīvu."
+   }
+  }
+ },
+ "story": {
+  "index": "Stāsti skaitļos",
+  "indexTitle": "Stāsti skaitļos par vārdiem — Onomia",
+  "indexH": "Stāsti skaitļos",
+  "indexLead": "Īsi raksti, veidoti tieši no oficiālās statistikas un Vikidatiem, atjaunināti ar katru versiju.",
+  "all": "Visi stāsti",
+  "srcLabels": "Saskaitīts pēc katra vārda valodu etiķetēm Vikidatos.",
+  "srcShare": "Dzimušie uz 100 000 tā paša dzimuma, no oficiālajiem reģistriem.",
+  "srcRegs": "Meiteņu daļa reģistrēto dzimušo vidū, no oficiālajiem reģistriem.",
+  "srcVariants": "Varianti, kā tie saistīti Vikidatos.",
+  "cols": {
+   "name": "Vārds",
+   "langs": "Valodas",
+   "scripts": "Rakstības",
+   "decade": "Desmitgade",
+   "girls": "Meitenes",
+   "boys": "Zēni",
+   "where": "Reģistrs",
+   "peak": "Agrā virsotne",
+   "low": "Zemākais",
+   "now": "Jaunākais",
+   "then": "Toreiz",
+   "girlsPct": "meitenes {p}",
+   "members": "vārdi: {n}"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Starptautiskākie vārdi",
+    "lead": "Kuriem vārdiem ir sava rakstība visvairāk valodās – un cik rakstības sistēmas tie šķērso."
+   },
+   "france-names-by-decade": {
+    "t": "Francija no 1900. gada līdz mūsdienām: katras desmitgades populārākie vārdi",
+    "lead": "Trīs biežākie meiteņu un zēnu vārdi katrā desmitgadē pēc Francijas nacionālā statistikas biroja datiem."
+   },
+   "most-given-names-latest-year": {
+    "t": "Pēdējā gada biežākie vārdi",
+    "lead": "Desmit populārākie meiteņu un zēnu vārdi katrā oficiālajā reģistrā, ko aptver Onomia."
+   },
+   "names-that-came-back": {
+    "t": "Atgriezušies vārdi",
+    "lead": "Vārdi, kas bija populāri pirms 1940. gada, gandrīz izzuda un atkal tiek doti."
+   },
+   "names-that-changed-sex": {
+    "t": "Vārdi, kas no zēniem pārgāja meitenēm (un otrādi)",
+    "lead": "Vārdi, kuriem meiteņu daļa dzimušo vidū mainījās vismaz uz pusi starp reģistra pirmajiem un pēdējiem divdesmit gadiem."
+   },
+   "largest-name-families": {
+    "t": "Lielākās vārdu ģimenes",
+    "lead": "Viens vārds, daudz radinieku: vārdi ar visvairāk Vikidatos saistītiem variantiem."
+   }
+  }
+ },
+ "today": {
+  "title": "Šodien Onomia — dienas vārds un atklājumi",
+  "h1": "Šodien",
+  "lead": "Katru dienu jauns vārds, augošs vārds, kolekcija, valsts un stāsts – no tiem pašiem avotiem kā pārējā Onomia.",
+  "nameH": "Dienas vārds",
+  "risingH": "Augošs vārds",
+  "colH": "Dienas kolekcija",
+  "ctyH": "Dienas valsts",
+  "storyH": "Dienas stāsts",
+  "note": "Izvēle mainās pusnaktī pēc UTC un atkārtojas tikai tad, kad katram dokumentētajam vārdam bijusi sava diena."
+ },
+ "search": {
+  "h1": "Meklēt vārdus",
+  "count": "Atrasti vārdi: {n}",
+  "empty": "Ievadiet vismaz divus burtus.",
+  "none": "Pēc „{q}” nekas nav atrasts. Mēģiniet citu rakstību: vārdus meklē latīņu, kirilicas, grieķu un to pašu rakstībā.",
+  "full": "pilns raksts",
+  "brief": "īss ieraksts"
+ },
+ "saved": {
+  "h1": "Mans saraksts",
+  "compareAll": "Salīdzināt sarakstu"
+ },
+ "finder": {
+  "popTop": "Populāri pēdējā oficiālajā gadā"
+ },
+ "trendsLimits": "Rādīti tikai reģistri ar atvērtiem vēsturiskiem datiem. Reģistri nepublicē ļoti retus vārdus un dažādu rakstību skaita atsevišķi.",
+ "soundNote": "Ieraksti ņemti no Wikimedia Commons, ja tādi ir. Citādi vārdu nolasa jūsu ierīce: šī balss ir sintētiska un tikai aptuvena.",
+ "cov": {
+  "h": "Kas šodien ir datubāzē",
+  "names": "Vārdi",
+  "pages": "Pilni raksti",
+  "meaning": "Raksti ar nozīmi šajā valodā",
+  "ipa": "Vārdi ar avota IPA transkripciju",
+  "audio": "Vārdi ar ierakstītu izrunu",
+  "pop": "Vārdi ar oficiālo dzimstības statistiku",
+  "statOnly": "Vārdi, kas zināmi tikai no oficiālās statistikas",
+  "spelled": "Vārdi ar rakstību valodā: {l}",
+  "regs": "Oficiālie dzimšanas reģistri"
+ },
+ "meth": "<h2>Vārdi</h2><p>{n} vārdi ņemti no Vikidatiem (CC0) un no oficiālās dzimstības statistikas. Vienādas rakstības elementi veido vienu ierakstu; cita rakstība ir atsevišķi ieraksti, saistīti kā varianti. Rakstību mēs nekad neizdomājam. Ja valodai nav vārda etiķetes, Onomia var parādīt rakstību, ko šajā valodā Vikidatos lieto vismaz divi zināmi šī vārda nēsātāji; tā ir atzīmēta lapā.</p><h2>Nozīme</h2><p>Nozīme un vēsture citēta no Vikipēdijas raksta par vārdu ievada lapas valodā (CC BY-SA 4.0) ar saiti. Ja šajā valodā raksta nav, rāda angļu ar piezīmi; ja nav neviena, lapa to norāda.</p><h2>Popularitāte</h2><p>Par popularitāti uzskata tikai oficiālos dzimšanas reģistrus. Vērtības ir dzimušie uz 100 000 tā paša dzimuma bērniem attiecīgajā gadā. Reģistri nepublicē ļoti retus vārdus un dažādu rakstību skaita atsevišķi.</p><h2>Zināmi cilvēki un karte</h2><p>Zināmo cilvēku skaits ņemts no Vikidatiem: cilvēki ar šo vārdu pēc pilsonības un dzimšanas desmitgades. Tas rāda, kur vārds sastopams pierakstītajā vēsturē, nevis cik izplatīts tas ir iedzīvotāju vidū.</p><h2>Izruna</h2><p>IPA rāda tikai tur, kur tā ir Vikidatos ({ipa} vārdi). Ieraksti ņemti no Wikimedia Commons. Citādi poga „Klausīties” izmanto jūsu ierīces sintētisko un aptuveno balsi.</p>"
+}

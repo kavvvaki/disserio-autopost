@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Majina A–Z",
+  "countries": "Nchi",
+  "map": "Ramani",
+  "finder": "Kitafuta majina",
+  "compare": "Linganisha",
+  "collections": "Mikusanyiko",
+  "today": "Leo",
+  "sound": "Matamshi"
+ },
+ "home": {
+  "title": "Onomia — atlasi hai ya majina: maana, asili, maandishi na takwimu",
+  "description": "Kamusi elezo ya majina {n} kutoka kote duniani: maana na asili pamoja na vyanzo, maandishi katika mifumo mingi ya uandishi, matamshi, takwimu rasmi za vizazi na nchi za watu maarufu wanaobeba kila jina.",
+  "h1": "Atlasi hai ya majina",
+  "lead": "Maana, asili, maandishi katika hati mbalimbali, matamshi na takwimu rasmi za majina kutoka kote duniani — kila taarifa ina chanzo.",
+  "ph": "Kwa mfano: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "majina {n} · makala kamili {p} · lugha {l} · rejista rasmi za vizazi {s}",
+  "how": "Kilichomo kwenye hifadhidata",
+  "alpha": "Majina kwa herufi",
+  "dayKick": "Jina la siku",
+  "mapAria": "Ramani ya dunia: mahali jina {name} linapobebwa",
+  "mapLead": "{name} kwa maandishi ya kila nchi ambako watu maarufu wanalibeba au rejista rasmi zinalihesabu.",
+  "legend": "Watu maarufu wenye jina hili",
+  "less": "wachache",
+  "more": "wengi",
+  "mapOpen": "Fungua ramani",
+  "bearers": "Wabebaji maarufu",
+  "peakIn": "Kilele: {cc}",
+  "readArticle": "Soma makala yote",
+  "localH": "Majina ya {cc}",
+  "bearersDec": "Wabebaji kwa muongo wa kuzaliwa",
+  "bearersDecSrc": "Watu maarufu wenye jina hili katika Wikidata, kwa mwaka wa kuzaliwa.",
+  "colH": "Mikusanyiko",
+  "colAll": "Mikusanyiko yote",
+  "ctyH": "Nchi",
+  "ctyAll": "Nchi zote",
+  "storyH": "Hadithi kwa takwimu",
+  "storyAll": "Hadithi zote",
+  "aboutDay": "Kuhusu jina {name}"
+ },
+ "foot": {
+  "explore": "Gundua",
+  "note": "Onomia inaonyesha tu kile vyanzo vinasema: maana kutoka Wikipedia, majina na watu maarufu kutoka Wikidata, vizazi kutoka ofisi za takwimu za kitaifa. Maandishi yaliyochukuliwa kutoka majina ya wabebaji yamewekwa alama.",
+  "data": "Data: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), rejista rasmi za vizazi za Marekani, Uingereza na Wales, Ayalandi, Ufaransa, Quebec na Norwe, rekodi za Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "DNA ya jina",
+  "after": "Limepewa kwa heshima ya",
+  "spellings": "Maandishi duniani",
+  "audio": "Matamshi yaliyorekodiwa",
+  "audioAny": "Rekodi",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Rekodi kutoka Wikimedia Commons",
+  "derived": "Maandishi katika lugha hii yamechukuliwa kutoka jinsi watu maarufu wenye jina hili wanavyoliandika katika Wikidata.",
+  "inEnglish": "bado hakuna makala kwa lugha hii; inaonyeshwa kwa Kiingereza",
+  "noTime": "Rejista zinazoshughulikiwa na Onomia hazina mfululizo rasmi wa vizazi kwa jina hili.",
+  "complete": "Ukamilifu wa ingizo",
+  "checked": "Data iliandaliwa {d}",
+  "report": "Ripoti kosa",
+  "toc": "Kwenye ukurasa huu",
+  "geo": "Jiografia",
+  "faq": "Maswali",
+  "parts": {
+   "meaning": "Maana (Wikipedia)",
+   "forms": "Maandishi katika lugha 5+",
+   "sound": "Matamshi",
+   "pop": "Takwimu rasmi",
+   "bearers": "Watu maarufu",
+   "variants": "Vibadala"
+  },
+  "statOnly": "Jina hili linajulikana tu kutoka takwimu rasmi za vizazi: bado hakuna data ya kamusi elezo."
+ },
+ "letters": {
+  "index": "Majina A–Z",
+  "indexDesc": "Majina yote {n} ya Onomia kwa herufi, katika alfabeti ya lugha yako.",
+  "indexLead": "Kuna majina {n} kwenye hifadhidata. Herufi zinafuata alfabeti ya lugha hii; majina yaliyoandikwa kwa hati nyingine yana makundi yao.",
+  "title": "Majina yanayoanza na {l}",
+  "desc": "Majina {n} yanayoanza na {l}: maana, asili, maandishi na takwimu.",
+  "count": "Majina {n} kwa herufi hii, {p} yana makala kamili.",
+  "pagesOnly": "Majina yenye makala kamili",
+  "noPages": "Bado hakuna makala kamili kwa herufi hii.",
+  "all": "Majina {n} zaidi",
+  "allLoad": "Onyesha majina yote",
+  "loading": "Inapakia…",
+  "latin": "Hati ya Kilatini",
+  "other": "Hati nyingine",
+  "otherScript": "Herufi nyingine",
+  "byGender": "Orodha nyingine"
+ },
+ "cty": {
+  "indexTitle": "Majina kwa nchi — Onomia",
+  "indexH": "Majina kwa nchi",
+  "indexLead": "Majina wanayobeba watu maarufu wa kila nchi, na yale wazazi wanayochagua leo mahali penye takwimu rasmi.",
+  "n": "majina {n}",
+  "reg": "takwimu rasmi",
+  "title": "Majina ya {cc}: maarufu na ya kihistoria",
+  "desc": "Majina ya {cc}: yanayotolewa zaidi kwa mujibu wa takwimu rasmi na majina ya watu maarufu {n} kutoka nchi hiyo.",
+  "h1": "Majina ya {cc}",
+  "lead": "Majina {n} tofauti miongoni mwa watu maarufu {p} wenye uraia wa {cc} katika Wikidata.",
+  "popH": "Majina yaliyotolewa zaidi mwaka {y}",
+  "popSrc": "Chanzo: {src}.",
+  "girls": "Wasichana",
+  "boys": "Wavulana",
+  "bearH": "Majina ya watu maarufu wa {cc}",
+  "bearSrc": "Watu wenye uraia wa {cc} katika Wikidata, wamehesabiwa kwa jina.",
+  "quebec": "Quebec",
+  "ew": "Uingereza na Wales"
+ },
+ "col": {
+  "indexTitle": "Mikusanyiko ya majina — Onomia",
+  "indexH": "Mikusanyiko",
+  "indexLead": "Orodha zilizojengwa kwa data, si kubahatisha: kila jina liko kwenye orodha kwa sababu inayoweza kuthibitishwa.",
+  "dataH": "Kutoka takwimu na kumbukumbu",
+  "meaningH": "Kwa maana",
+  "moreH": "Njia nyingine za kuvinjari",
+  "meaningNote": "Jina huingia kwenye orodha ya maana pale makala yake ya Wikipedia ya Kiingereza inaposema lina maana ya neno hilo au limetokana nalo.",
+  "title": "{t} — mkusanyiko wa majina",
+  "why": {
+   "langs": "limeandikwa kwa lugha {n}",
+   "rise": "{cc}: ×{x} kutoka {y0} hadi {y1}",
+   "peak": "kilele: {cc}, {y}",
+   "len": "herufi {n}",
+   "girls": "{p}% ya vizazi ni wasichana",
+   "wp": "kwa mujibu wa makala ya Wikipedia"
+  },
+  "items": {
+   "international": {
+    "t": "Majina ya kimataifa zaidi",
+    "d": "Majina yenye maandishi yake katika lugha 20 au zaidi."
+   },
+   "rising": {
+    "t": "Majina yanayopanda",
+    "d": "Majina yaliyotolewa angalau mara mbili zaidi mwaka wa mwisho kuliko miaka kumi kabla, kwa mujibu wa takwimu rasmi."
+   },
+   "vintage": {
+    "t": "Majina ya zamani",
+    "d": "Majina ambayo kilele chake katika takwimu rasmi kilikuwa kabla ya 1930."
+   },
+   "short": {
+    "t": "Majina mafupi",
+    "d": "Majina yaliyorekodiwa yenye herufi tatu au chache."
+   },
+   "unisex": {
+    "t": "Majina ya wasichana na wavulana",
+    "d": "Majina ambayo wasichana ni kati ya robo moja na robo tatu ya vizazi vilivyorekodiwa."
+   },
+   "biblical": {
+    "t": "Majina kutoka Biblia",
+    "d": "Majina ambayo makala yao ya Wikipedia inayahusisha na Biblia."
+   },
+   "light": {
+    "t": "Majina yenye maana ya nuru",
+    "d": "Majina yenye maana ya nuru, angavu au kung'aa."
+   },
+   "peace": {
+    "t": "Majina yenye maana ya amani",
+    "d": "Majina yenye maana ya amani."
+   },
+   "victory": {
+    "t": "Majina yenye maana ya ushindi",
+    "d": "Majina yenye maana ya ushindi au mshindi."
+   },
+   "gift": {
+    "t": "Majina yenye maana ya zawadi",
+    "d": "Majina yenye maana ya zawadi au kipawa."
+   },
+   "love": {
+    "t": "Majina yenye maana ya upendo",
+    "d": "Majina yenye maana ya upendo, mpendwa au mpenzi."
+   },
+   "strong": {
+    "t": "Majina yenye maana ya nguvu",
+    "d": "Majina yenye maana ya hodari, jasiri au mwenye nguvu."
+   },
+   "flower": {
+    "t": "Majina ya maua",
+    "d": "Majina yenye maana ya ua."
+   },
+   "star": {
+    "t": "Majina yenye maana ya nyota",
+    "d": "Majina yenye maana ya nyota."
+   },
+   "sea": {
+    "t": "Majina ya bahari",
+    "d": "Majina yenye maana ya bahari au bahari kuu."
+   },
+   "king": {
+    "t": "Majina ya kifalme",
+    "d": "Majina yenye maana ya mfalme, malkia, mwana wa mfalme au mtawala."
+   },
+   "life": {
+    "t": "Majina yenye maana ya uhai",
+    "d": "Majina yenye maana ya uhai au aliye hai."
+   }
+  }
+ },
+ "story": {
+  "index": "Hadithi kwa takwimu",
+  "indexTitle": "Hadithi kwa takwimu kuhusu majina — Onomia",
+  "indexH": "Hadithi kwa takwimu",
+  "indexLead": "Makala fupi zilizojengwa moja kwa moja kutoka takwimu rasmi na Wikidata, husasishwa kila toleo.",
+  "all": "Hadithi zote",
+  "srcLabels": "Imehesabiwa kutoka lebo za lugha za kila jina katika Wikidata.",
+  "srcShare": "Vizazi kwa kila 100,000 wa jinsia moja, kutoka rejista rasmi.",
+  "srcRegs": "Sehemu ya wasichana katika vizazi vilivyorekodiwa, kutoka rejista rasmi.",
+  "srcVariants": "Vibadala kama vilivyounganishwa katika Wikidata.",
+  "cols": {
+   "name": "Jina",
+   "langs": "Lugha",
+   "scripts": "Hati",
+   "decade": "Muongo",
+   "girls": "Wasichana",
+   "boys": "Wavulana",
+   "where": "Rejista",
+   "peak": "Kilele cha mapema",
+   "low": "Chini kabisa",
+   "now": "Karibuni",
+   "then": "Wakati huo",
+   "girlsPct": "wasichana {p}",
+   "members": "majina {n}"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Majina ya kimataifa zaidi",
+    "lead": "Ni majina yapi yana maandishi yake katika lugha nyingi zaidi — na yanavuka mifumo mingapi ya uandishi."
+   },
+   "france-names-by-decade": {
+    "t": "Ufaransa, 1900 hadi leo: majina ya juu ya kila muongo",
+    "lead": "Majina matatu ya wasichana na matatu ya wavulana yaliyotolewa zaidi kila muongo, kutoka ofisi ya takwimu ya kitaifa ya Ufaransa."
+   },
+   "most-given-names-latest-year": {
+    "t": "Majina yaliyotolewa zaidi mwaka wa mwisho",
+    "lead": "Majina kumi ya juu ya wasichana na wavulana katika kila rejista rasmi inayoshughulikiwa na Onomia."
+   },
+   "names-that-came-back": {
+    "t": "Majina yaliyorudi",
+    "lead": "Majina yaliyokuwa maarufu kabla ya 1940, yakakaribia kutoweka, na sasa yanatolewa tena."
+   },
+   "names-that-changed-sex": {
+    "t": "Majina yaliyohama kutoka wavulana kwenda wasichana (na kinyume)",
+    "lead": "Majina ambayo sehemu ya wasichana katika vizazi ilibadilika angalau nusu kati ya miaka ishirini ya kwanza na ya mwisho ya rejista."
+   },
+   "largest-name-families": {
+    "t": "Familia kubwa zaidi za majina",
+    "lead": "Jina moja, ndugu wengi: majina yenye vibadala vingi zaidi vilivyounganishwa katika Wikidata."
+   }
+  }
+ },
+ "today": {
+  "title": "Leo kwenye Onomia — jina la siku na uvumbuzi",
+  "h1": "Leo",
+  "lead": "Kila siku jina jipya, jina linalopanda, mkusanyiko, nchi na hadithi — kutoka vyanzo vilevile kama sehemu nyingine za Onomia.",
+  "nameH": "Jina la siku",
+  "risingH": "Jina linalopanda",
+  "colH": "Mkusanyiko wa siku",
+  "ctyH": "Nchi ya siku",
+  "storyH": "Hadithi ya siku",
+  "note": "Uchaguzi hubadilika usiku wa manane UTC na hurudiwa tu baada ya kila jina lililorekodiwa kupata siku yake."
+ },
+ "search": {
+  "h1": "Tafuta majina",
+  "count": "Majina {n} yamepatikana",
+  "empty": "Andika angalau herufi mbili.",
+  "none": "Hakuna kilichopatikana kwa “{q}”. Jaribu maandishi mengine: majina hutafutwa kwa hati za Kilatini, Kisiriliki, Kigiriki na hati zao wenyewe.",
+  "full": "makala kamili",
+  "brief": "ingizo fupi"
+ },
+ "saved": {
+  "h1": "Orodha yangu",
+  "compareAll": "Linganisha orodha"
+ },
+ "finder": {
+  "popTop": "Maarufu katika mwaka rasmi wa mwisho"
+ },
+ "trendsLimits": "Zinaonyeshwa tu rejista zenye data ya kihistoria iliyo wazi. Rejista hazichapishi majina adimu sana na huhesabu maandishi tofauti kando.",
+ "soundNote": "Rekodi zinatoka Wikimedia Commons zikiwepo. Vinginevyo kifaa chako husoma jina kwa sauti: sauti hiyo ni bandia na ni ya kukadiria tu.",
+ "cov": {
+  "h": "Kilichomo kwenye hifadhidata leo",
+  "names": "Majina",
+  "pages": "Makala kamili",
+  "meaning": "Makala zenye maana kwa lugha hii",
+  "ipa": "Majina yenye unukuzi wa IPA wenye chanzo",
+  "audio": "Majina yenye matamshi yaliyorekodiwa",
+  "pop": "Majina yenye takwimu rasmi za vizazi",
+  "statOnly": "Majina yanayojulikana tu kutoka takwimu rasmi",
+  "spelled": "Majina yenye maandishi kwa {l}",
+  "regs": "Rejista rasmi za vizazi"
+ },
+ "meth": "<h2>Majina</h2><p>Majina {n} yanatoka Wikidata (CC0) na takwimu rasmi za vizazi. Vipengee vyenye maandishi sawa huunda ingizo moja; maandishi mengine ni maingizo tofauti yaliyounganishwa kama vibadala. Hatubuni maandishi kamwe. Ikiwa lugha haina lebo ya jina, Onomia inaweza kuonyesha maandishi yanayotumiwa katika lugha hiyo na angalau watu wawili maarufu wenye jina hilo katika Wikidata; yamewekwa alama kwenye ukurasa.</p><h2>Maana</h2><p>Maana na historia zinanukuliwa kutoka utangulizi wa makala ya Wikipedia kuhusu jina hilo kwa lugha ya ukurasa (CC BY-SA 4.0), pamoja na kiungo. Ikiwa hakuna makala kwa lugha hiyo, ya Kiingereza huonyeshwa pamoja na tanbihi; ikiwa hakuna kabisa, ukurasa unasema hivyo.</p><h2>Umaarufu</h2><p>Rejista rasmi za vizazi pekee ndizo huhesabiwa kama umaarufu. Thamani ni vizazi kwa kila watoto 100,000 wa jinsia moja katika mwaka huo. Rejista hazichapishi majina adimu sana na huhesabu maandishi tofauti kando.</p><h2>Watu maarufu na ramani</h2><p>Idadi ya watu maarufu inatoka Wikidata: watu wenye jina hili kwa uraia na muongo wa kuzaliwa. Inaonyesha jina linapotokea katika historia iliyorekodiwa, si jinsi lilivyo la kawaida katika idadi ya watu.</p><h2>Matamshi</h2><p>IPA huonyeshwa tu pale Wikidata inapoyo ({ipa} majina). Rekodi zinatoka Wikimedia Commons. Vinginevyo kitufe cha Sikiliza hutumia sauti bandia na ya kukadiria ya kifaa chako.</p>"
+}

@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Nomi A–Z",
+  "countries": "Paesi",
+  "map": "Mappa",
+  "finder": "Cerca un nome",
+  "compare": "Confronta",
+  "collections": "Raccolte",
+  "today": "Oggi",
+  "sound": "Pronuncia"
+ },
+ "home": {
+  "title": "Onomia — l’atlante vivo dei nomi: significato, origine, grafie e statistiche",
+  "description": "Un’enciclopedia di {n} nomi propri di tutto il mondo: significato e origine con fonti, grafie in molti sistemi di scrittura, pronuncia, statistiche ufficiali delle nascite e i paesi delle persone note che portano ciascun nome.",
+  "h1": "L’atlante vivo dei nomi",
+  "lead": "Significato, origine, grafie in diverse scritture, pronuncia e statistiche ufficiali dei nomi di tutto il mondo, con una fonte per ogni dato.",
+  "ph": "Per esempio: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} nomi · {p} articoli completi · {l} lingue · {s} registri ufficiali delle nascite",
+  "how": "Che cosa contiene la base",
+  "alpha": "Nomi per lettera",
+  "dayKick": "Nome del giorno",
+  "mapAria": "Mappa del mondo: dove si porta il nome {name}",
+  "mapLead": "{name} nella grafia locale di ogni paese in cui lo portano persone note o lo contano i registri ufficiali.",
+  "legend": "Persone note con questo nome",
+  "less": "meno",
+  "more": "più",
+  "mapOpen": "Apri la mappa",
+  "bearers": "Persone note",
+  "peakIn": "Picco in {cc}",
+  "readArticle": "Leggi l’articolo completo",
+  "localH": "Nomi di {cc}",
+  "bearersDec": "Persone per decennio di nascita",
+  "bearersDecSrc": "Persone note con questo nome in Wikidata, per anno di nascita.",
+  "colH": "Raccolte",
+  "colAll": "Tutte le raccolte",
+  "ctyH": "Paesi",
+  "ctyAll": "Tutti i paesi",
+  "storyH": "Storie in cifre",
+  "storyAll": "Tutte le storie",
+  "aboutDay": "Sul nome {name}"
+ },
+ "foot": {
+  "explore": "Esplora",
+  "note": "Onomia mostra solo ciò che dicono le fonti: significati da Wikipedia, nomi e persone note da Wikidata, nascite dagli istituti nazionali di statistica. Le grafie ricavate dai nomi dei portatori sono segnalate.",
+  "data": "Dati: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), registri ufficiali delle nascite di Stati Uniti, Inghilterra e Galles, Irlanda, Francia, Québec e Norvegia, registrazioni di Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "DNA del nome",
+  "after": "In onore di",
+  "spellings": "Grafie nel mondo",
+  "audio": "Pronuncia registrata",
+  "audioAny": "Registrazione",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Registrazione da Wikimedia Commons",
+  "derived": "La grafia in questa lingua deriva da come la scrivono in Wikidata persone note che portano questo nome.",
+  "inEnglish": "ancora nessun articolo in questa lingua, mostrato in inglese",
+  "noTime": "I registri coperti da Onomia non hanno una serie ufficiale di nascite per questo nome.",
+  "complete": "Completezza della scheda",
+  "checked": "Dati generati il {d}",
+  "report": "Segnala un errore",
+  "toc": "In questa pagina",
+  "geo": "Geografia",
+  "faq": "Domande",
+  "parts": {
+   "meaning": "Significato (Wikipedia)",
+   "forms": "Grafie in 5+ lingue",
+   "sound": "Pronuncia",
+   "pop": "Statistiche ufficiali",
+   "bearers": "Persone note",
+   "variants": "Varianti"
+  },
+  "statOnly": "Questo nome è noto solo dalle statistiche ufficiali delle nascite: ancora nessun dato enciclopedico."
+ },
+ "letters": {
+  "index": "Nomi A–Z",
+  "indexDesc": "Tutti i {n} nomi propri di Onomia per lettera, nell’alfabeto della tua lingua.",
+  "indexLead": "{n} nomi nella base. Le lettere seguono l’alfabeto di questa lingua; i nomi scritti in un’altra scrittura hanno gruppi propri.",
+  "title": "Nomi che iniziano con {l}",
+  "desc": "{n} nomi propri che iniziano con {l}: significato, origine, grafie e statistiche.",
+  "count": "{n} nomi con questa lettera, {p} con articolo completo.",
+  "pagesOnly": "Nomi con articolo completo",
+  "noPages": "Ancora nessun articolo completo con questa lettera.",
+  "all": "Altri {n} nomi",
+  "allLoad": "Mostra tutti i nomi",
+  "loading": "Caricamento…",
+  "latin": "Alfabeto latino",
+  "other": "Altre scritture",
+  "otherScript": "Altri caratteri",
+  "byGender": "Altri elenchi"
+ },
+ "cty": {
+  "indexTitle": "Nomi per paese — Onomia",
+  "indexH": "Nomi per paese",
+  "indexLead": "Quali nomi portano le persone note di ogni paese e cosa scelgono oggi i genitori dove esistono statistiche ufficiali.",
+  "n": "{n} nomi",
+  "reg": "statistiche ufficiali",
+  "title": "Nomi in {cc}: popolari e storici",
+  "desc": "Nomi in {cc}: i più dati secondo le statistiche ufficiali e i nomi di {n} persone note del paese.",
+  "h1": "Nomi in {cc}",
+  "lead": "{n} nomi propri diversi tra {p} persone note con cittadinanza {cc} in Wikidata.",
+  "popH": "Nomi più dati nel {y}",
+  "popSrc": "Fonte: {src}.",
+  "girls": "Bambine",
+  "boys": "Bambini",
+  "bearH": "Nomi di persone note di {cc}",
+  "bearSrc": "Persone con cittadinanza {cc} in Wikidata, contate per nome proprio.",
+  "quebec": "Québec",
+  "ew": "Inghilterra e Galles"
+ },
+ "col": {
+  "indexTitle": "Raccolte di nomi — Onomia",
+  "indexH": "Raccolte",
+  "indexLead": "Elenchi costruiti sui dati, non su supposizioni: ogni nome è in un elenco per un motivo verificabile.",
+  "dataH": "Da statistiche e registri",
+  "meaningH": "Per significato",
+  "moreH": "Altri modi per esplorare",
+  "meaningNote": "Un nome entra in un elenco per significato quando la sua voce di Wikipedia in inglese dice che significa quella parola o ne deriva.",
+  "title": "{t} — raccolta di nomi",
+  "why": {
+   "langs": "scritto in {n} lingue",
+   "rise": "{cc}: ×{x} dal {y0} al {y1}",
+   "peak": "picco in {cc} nel {y}",
+   "len": "{n} lettere",
+   "girls": "il {p}% delle nascite sono bambine",
+   "wp": "secondo la voce di Wikipedia"
+  },
+  "items": {
+   "international": {
+    "t": "I nomi più internazionali",
+    "d": "Nomi con una grafia propria in 20 o più lingue."
+   },
+   "rising": {
+    "t": "Nomi in crescita",
+    "d": "Nomi dati almeno il doppio delle volte nell’ultimo anno rispetto a dieci anni prima, secondo le statistiche ufficiali."
+   },
+   "vintage": {
+    "t": "Nomi d’altri tempi",
+    "d": "Nomi il cui picco nelle statistiche ufficiali è precedente al 1930."
+   },
+   "short": {
+    "t": "Nomi brevi",
+    "d": "Nomi documentati di tre lettere o meno."
+   },
+   "unisex": {
+    "t": "Nomi per bambine e bambini",
+    "d": "Nomi per cui le bambine sono tra un quarto e tre quarti delle nascite registrate."
+   },
+   "biblical": {
+    "t": "Nomi dalla Bibbia",
+    "d": "Nomi che la loro voce di Wikipedia collega alla Bibbia."
+   },
+   "light": {
+    "t": "Nomi che significano luce",
+    "d": "Nomi che significano luce, chiaro o splendente."
+   },
+   "peace": {
+    "t": "Nomi che significano pace",
+    "d": "Nomi che significano pace."
+   },
+   "victory": {
+    "t": "Nomi che significano vittoria",
+    "d": "Nomi che significano vittoria o vincitore."
+   },
+   "gift": {
+    "t": "Nomi che significano dono",
+    "d": "Nomi che significano dono o regalo."
+   },
+   "love": {
+    "t": "Nomi che significano amore",
+    "d": "Nomi che significano amore, amato o caro."
+   },
+   "strong": {
+    "t": "Nomi che significano forza",
+    "d": "Nomi che significano forte, coraggioso o potente."
+   },
+   "flower": {
+    "t": "Nomi di fiori",
+    "d": "Nomi che significano un fiore."
+   },
+   "star": {
+    "t": "Nomi che significano stella",
+    "d": "Nomi che significano stella."
+   },
+   "sea": {
+    "t": "Nomi del mare",
+    "d": "Nomi che significano mare o oceano."
+   },
+   "king": {
+    "t": "Nomi regali",
+    "d": "Nomi che significano re, regina, principe o sovrano."
+   },
+   "life": {
+    "t": "Nomi che significano vita",
+    "d": "Nomi che significano vita o vivo."
+   }
+  }
+ },
+ "story": {
+  "index": "Storie in cifre",
+  "indexTitle": "Storie in cifre sui nomi — Onomia",
+  "indexH": "Storie in cifre",
+  "indexLead": "Brevi articoli costruiti direttamente su statistiche ufficiali e Wikidata, aggiornati a ogni versione.",
+  "all": "Tutte le storie",
+  "srcLabels": "Conteggiato dalle etichette di ciascun nome per lingua in Wikidata.",
+  "srcShare": "Nascite ogni 100.000 dello stesso sesso, dai registri ufficiali.",
+  "srcRegs": "Quota di bambine tra le nascite registrate, dai registri ufficiali.",
+  "srcVariants": "Varianti come collegate in Wikidata.",
+  "cols": {
+   "name": "Nome",
+   "langs": "Lingue",
+   "scripts": "Scritture",
+   "decade": "Decennio",
+   "girls": "Bambine",
+   "boys": "Bambini",
+   "where": "Registro",
+   "peak": "Primo picco",
+   "low": "Minimo",
+   "now": "Ultimo dato",
+   "then": "Allora",
+   "girlsPct": "{p} bambine",
+   "members": "{n} nomi"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "I nomi più internazionali",
+    "lead": "Quali nomi hanno una grafia propria nel maggior numero di lingue e quanti sistemi di scrittura attraversano."
+   },
+   "france-names-by-decade": {
+    "t": "Francia dal 1900 a oggi: i nomi principali di ogni decennio",
+    "lead": "I tre nomi femminili e maschili più dati in ogni decennio, dall’istituto nazionale di statistica francese."
+   },
+   "most-given-names-latest-year": {
+    "t": "I nomi più dati dell’ultimo anno",
+    "lead": "I primi dieci nomi femminili e maschili in ogni registro ufficiale coperto da Onomia."
+   },
+   "names-that-came-back": {
+    "t": "Nomi che sono tornati",
+    "lead": "Nomi popolari prima del 1940, quasi scomparsi, che vengono di nuovo dati."
+   },
+   "names-that-changed-sex": {
+    "t": "Nomi passati dai bambini alle bambine (e viceversa)",
+    "lead": "Nomi in cui la quota di bambine tra le nascite è cambiata di almeno la metà tra i primi e gli ultimi vent’anni di un registro."
+   },
+   "largest-name-families": {
+    "t": "Le famiglie di nomi più grandi",
+    "lead": "Un nome, molti parenti: i nomi con più varianti collegate in Wikidata."
+   }
+  }
+ },
+ "today": {
+  "title": "Oggi su Onomia — nome del giorno e scoperte",
+  "h1": "Oggi",
+  "lead": "Ogni giorno un nuovo nome, un nome in crescita, una raccolta, un paese e una storia, dalle stesse fonti del resto di Onomia.",
+  "nameH": "Nome del giorno",
+  "risingH": "Nome in crescita",
+  "colH": "Raccolta del giorno",
+  "ctyH": "Paese del giorno",
+  "storyH": "Storia del giorno",
+  "note": "La scelta cambia a mezzanotte UTC e si ripete solo dopo che ogni nome documentato ha avuto il suo giorno."
+ },
+ "search": {
+  "h1": "Cerca nomi",
+  "count": "{n} nomi trovati",
+  "empty": "Scrivi almeno due lettere.",
+  "none": "Nessun risultato per «{q}». Prova un’altra grafia: i nomi vengono cercati in alfabeto latino, cirillico, greco e nella loro scrittura.",
+  "full": "articolo completo",
+  "brief": "scheda breve"
+ },
+ "saved": {
+  "h1": "La mia lista",
+  "compareAll": "Confronta la lista"
+ },
+ "finder": {
+  "popTop": "Popolare nell’ultimo anno ufficiale"
+ },
+ "trendsLimits": "Sono mostrati solo i registri con dati storici aperti. I registri non pubblicano i nomi molto rari e contano separatamente le diverse grafie.",
+ "soundNote": "Le registrazioni provengono da Wikimedia Commons quando esistono. Altrimenti il tuo dispositivo legge il nome ad alta voce: quella voce è sintetica e solo approssimativa.",
+ "cov": {
+  "h": "Che cosa contiene oggi la base",
+  "names": "Nomi propri",
+  "pages": "Articoli completi",
+  "meaning": "Articoli con significato in questa lingua",
+  "ipa": "Nomi con trascrizione IPA documentata",
+  "audio": "Nomi con pronuncia registrata",
+  "pop": "Nomi con statistiche ufficiali delle nascite",
+  "statOnly": "Nomi noti solo dalle statistiche ufficiali",
+  "spelled": "Nomi con grafia in {l}",
+  "regs": "Registri ufficiali delle nascite"
+ },
+ "meth": "<h2>Nomi</h2><p>{n} nomi propri provengono da Wikidata (CC0) e dalle statistiche ufficiali delle nascite. Gli elementi con la stessa grafia formano una scheda; le altre grafie sono schede separate collegate come varianti. Non inventiamo mai grafie. Se una lingua non ha un’etichetta per un nome, Onomia può mostrare la grafia usata in quella lingua da almeno due persone note con quel nome in Wikidata, segnalata nella pagina.</p><h2>Significato</h2><p>Significato e storia sono citati dall’introduzione della voce di Wikipedia sul nome nella lingua della pagina (CC BY-SA 4.0), con link. Se non c’è una voce in quella lingua, si mostra quella inglese con un avviso; se non ce n’è nessuna, la pagina lo dice.</p><h2>Popolarità</h2><p>Come popolarità contano solo i registri ufficiali delle nascite. I valori sono nascite ogni 100.000 bambini dello stesso sesso in quell’anno. I registri non pubblicano i nomi molto rari e contano separatamente le diverse grafie.</p><h2>Persone note e mappa</h2><p>I numeri di persone note provengono da Wikidata: persone con questo nome proprio per cittadinanza e decennio di nascita. Mostrano dove il nome compare nella storia documentata, non quanto è comune in una popolazione.</p><h2>Pronuncia</h2><p>L’IPA è mostrata solo dove Wikidata la riporta ({ipa} nomi). Le registrazioni provengono da Wikimedia Commons. Altrimenti il pulsante Ascolta usa la voce del tuo dispositivo, sintetica e approssimativa.</p>"
+}

@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Tên A–Z",
+  "countries": "Quốc gia",
+  "map": "Bản đồ",
+  "finder": "Tìm tên",
+  "compare": "So sánh",
+  "collections": "Bộ sưu tập",
+  "today": "Hôm nay",
+  "sound": "Phát âm"
+ },
+ "home": {
+  "title": "Onomia — tập bản đồ sống về tên người: ý nghĩa, nguồn gốc, cách viết và thống kê",
+  "description": "Bách khoa về {n} tên riêng trên khắp thế giới: ý nghĩa và nguồn gốc có dẫn nguồn, cách viết trong nhiều hệ chữ, phát âm, thống kê khai sinh chính thức và quốc gia của những người nổi tiếng mang mỗi tên.",
+  "h1": "Tập bản đồ sống về tên người",
+  "lead": "Ý nghĩa, nguồn gốc, cách viết bằng nhiều hệ chữ, phát âm và thống kê chính thức của tên người khắp thế giới — mỗi dữ kiện đều có nguồn.",
+  "ph": "Ví dụ: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} tên · {p} bài đầy đủ · {l} ngôn ngữ · {s} sổ khai sinh chính thức",
+  "how": "Cơ sở dữ liệu có gì",
+  "alpha": "Tên theo chữ cái",
+  "dayKick": "Tên của ngày",
+  "mapAria": "Bản đồ thế giới: nơi có người mang tên {name}",
+  "mapLead": "{name} theo cách viết địa phương ở mỗi nước có người nổi tiếng mang tên này hoặc được sổ chính thức thống kê.",
+  "legend": "Người nổi tiếng mang tên này",
+  "less": "ít",
+  "more": "nhiều",
+  "mapOpen": "Mở bản đồ",
+  "bearers": "Người nổi tiếng mang tên",
+  "peakIn": "Đỉnh ở {cc}",
+  "readArticle": "Đọc toàn bài",
+  "localH": "Tên ở {cc}",
+  "bearersDec": "Người mang tên theo thập niên sinh",
+  "bearersDecSrc": "Người nổi tiếng mang tên này trên Wikidata, theo năm sinh.",
+  "colH": "Bộ sưu tập",
+  "colAll": "Tất cả bộ sưu tập",
+  "ctyH": "Quốc gia",
+  "ctyAll": "Tất cả quốc gia",
+  "storyH": "Câu chuyện số liệu",
+  "storyAll": "Tất cả câu chuyện",
+  "aboutDay": "Về tên {name}"
+ },
+ "foot": {
+  "explore": "Khám phá",
+  "note": "Onomia chỉ hiển thị điều nguồn nói: ý nghĩa từ Wikipedia, tên và người nổi tiếng từ Wikidata, số khai sinh từ cơ quan thống kê quốc gia. Cách viết lấy từ tên của người mang tên được đánh dấu.",
+  "data": "Dữ liệu: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), sổ khai sinh chính thức của Hoa Kỳ, Anh và xứ Wales, Ireland, Pháp, Québec và Na Uy, bản ghi âm Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "ADN của tên",
+  "after": "Đặt theo",
+  "spellings": "Cách viết trên thế giới",
+  "audio": "Phát âm đã ghi",
+  "audioAny": "Bản ghi",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Bản ghi từ Wikimedia Commons",
+  "derived": "Cách viết bằng ngôn ngữ này lấy từ cách những người nổi tiếng mang tên này viết trên Wikidata.",
+  "inEnglish": "chưa có bài bằng ngôn ngữ này, hiển thị bản tiếng Anh",
+  "noTime": "Các sổ mà Onomia bao quát không có chuỗi khai sinh chính thức cho tên này.",
+  "complete": "Mức đầy đủ của mục",
+  "checked": "Dữ liệu tạo ngày {d}",
+  "report": "Báo lỗi",
+  "toc": "Trên trang này",
+  "geo": "Địa lý",
+  "faq": "Câu hỏi",
+  "parts": {
+   "meaning": "Ý nghĩa (Wikipedia)",
+   "forms": "Cách viết trong 5+ ngôn ngữ",
+   "sound": "Phát âm",
+   "pop": "Thống kê chính thức",
+   "bearers": "Người nổi tiếng",
+   "variants": "Biến thể"
+  },
+  "statOnly": "Tên này chỉ được biết qua thống kê khai sinh chính thức: chưa có dữ liệu bách khoa."
+ },
+ "letters": {
+  "index": "Tên A–Z",
+  "indexDesc": "Toàn bộ {n} tên riêng trong Onomia theo chữ cái, trong bảng chữ cái ngôn ngữ của bạn.",
+  "indexLead": "Có {n} tên trong cơ sở dữ liệu. Chữ cái theo bảng chữ cái của ngôn ngữ này; tên viết bằng hệ chữ khác có nhóm riêng.",
+  "title": "Tên bắt đầu bằng {l}",
+  "desc": "{n} tên riêng bắt đầu bằng {l}: ý nghĩa, nguồn gốc, cách viết và thống kê.",
+  "count": "{n} tên với chữ này, {p} tên có bài đầy đủ.",
+  "pagesOnly": "Tên có bài đầy đủ",
+  "noPages": "Chưa có bài đầy đủ cho chữ này.",
+  "all": "Thêm {n} tên",
+  "allLoad": "Hiện tất cả tên",
+  "loading": "Đang tải…",
+  "latin": "Chữ Latinh",
+  "other": "Hệ chữ khác",
+  "otherScript": "Ký tự khác",
+  "byGender": "Danh sách khác"
+ },
+ "cty": {
+  "indexTitle": "Tên theo quốc gia — Onomia",
+  "indexH": "Tên theo quốc gia",
+  "indexLead": "Người nổi tiếng mỗi nước mang tên gì, và cha mẹ ngày nay chọn gì ở nơi có thống kê chính thức.",
+  "n": "{n} tên",
+  "reg": "thống kê chính thức",
+  "title": "Tên ở {cc}: tên phổ biến và tên lịch sử",
+  "desc": "Tên ở {cc}: những tên được đặt nhiều nhất theo thống kê chính thức và tên của {n} người nổi tiếng trong nước.",
+  "h1": "Tên ở {cc}",
+  "lead": "{n} tên riêng khác nhau trong số {p} người nổi tiếng có quốc tịch {cc} trên Wikidata.",
+  "popH": "Tên được đặt nhiều nhất năm {y}",
+  "popSrc": "Nguồn: {src}.",
+  "girls": "Bé gái",
+  "boys": "Bé trai",
+  "bearH": "Tên của người nổi tiếng ở {cc}",
+  "bearSrc": "Người có quốc tịch {cc} trên Wikidata, đếm theo tên riêng.",
+  "quebec": "Québec",
+  "ew": "Anh và xứ Wales"
+ },
+ "col": {
+  "indexTitle": "Bộ sưu tập tên — Onomia",
+  "indexH": "Bộ sưu tập",
+  "indexLead": "Danh sách lập từ dữ liệu, không từ phỏng đoán: mỗi tên có mặt vì một lý do có thể kiểm chứng.",
+  "dataH": "Từ thống kê và hồ sơ",
+  "meaningH": "Theo ý nghĩa",
+  "moreH": "Cách khám phá khác",
+  "meaningNote": "Một tên vào danh sách theo ý nghĩa khi bài Wikipedia tiếng Anh nói rằng nó mang nghĩa đó hoặc bắt nguồn từ từ đó.",
+  "title": "{t} — bộ sưu tập tên",
+  "why": {
+   "langs": "có cách viết trong {n} ngôn ngữ",
+   "rise": "{cc}: ×{x} từ {y0} đến {y1}",
+   "peak": "đỉnh ở {cc} năm {y}",
+   "len": "{n} chữ cái",
+   "girls": "{p}% số trẻ sinh ra là bé gái",
+   "wp": "theo bài Wikipedia"
+  },
+  "items": {
+   "international": {
+    "t": "Những tên quốc tế nhất",
+    "d": "Tên có cách viết riêng trong 20 ngôn ngữ trở lên."
+   },
+   "rising": {
+    "t": "Tên đang lên",
+    "d": "Tên được đặt trong năm gần nhất nhiều gấp đôi trở lên so với mười năm trước, theo thống kê chính thức."
+   },
+   "vintage": {
+    "t": "Tên xưa",
+    "d": "Tên có đỉnh trong thống kê chính thức trước năm 1930."
+   },
+   "short": {
+    "t": "Tên ngắn",
+    "d": "Tên được ghi nhận có ba chữ cái trở xuống."
+   },
+   "unisex": {
+    "t": "Tên cho cả bé gái và bé trai",
+    "d": "Tên mà bé gái chiếm từ một phần tư đến ba phần tư số khai sinh được ghi."
+   },
+   "biblical": {
+    "t": "Tên trong Kinh Thánh",
+    "d": "Tên được bài Wikipedia liên hệ với Kinh Thánh."
+   },
+   "light": {
+    "t": "Tên mang nghĩa ánh sáng",
+    "d": "Tên mang nghĩa ánh sáng, sáng sủa hay rực rỡ."
+   },
+   "peace": {
+    "t": "Tên mang nghĩa hòa bình",
+    "d": "Tên mang nghĩa hòa bình."
+   },
+   "victory": {
+    "t": "Tên mang nghĩa chiến thắng",
+    "d": "Tên mang nghĩa chiến thắng hay người thắng."
+   },
+   "gift": {
+    "t": "Tên mang nghĩa món quà",
+    "d": "Tên mang nghĩa món quà hay được ban tặng."
+   },
+   "love": {
+    "t": "Tên mang nghĩa tình yêu",
+    "d": "Tên mang nghĩa tình yêu, người yêu dấu hay thân thương."
+   },
+   "strong": {
+    "t": "Tên mang nghĩa sức mạnh",
+    "d": "Tên mang nghĩa mạnh mẽ, dũng cảm hay quyền năng."
+   },
+   "flower": {
+    "t": "Tên loài hoa",
+    "d": "Tên mang nghĩa một loài hoa."
+   },
+   "star": {
+    "t": "Tên mang nghĩa ngôi sao",
+    "d": "Tên mang nghĩa ngôi sao."
+   },
+   "sea": {
+    "t": "Tên của biển",
+    "d": "Tên mang nghĩa biển hay đại dương."
+   },
+   "king": {
+    "t": "Tên vương giả",
+    "d": "Tên mang nghĩa vua, nữ hoàng, hoàng tử hay người cai trị."
+   },
+   "life": {
+    "t": "Tên mang nghĩa sự sống",
+    "d": "Tên mang nghĩa sự sống hay đang sống."
+   }
+  }
+ },
+ "story": {
+  "index": "Câu chuyện số liệu",
+  "indexTitle": "Câu chuyện số liệu về tên — Onomia",
+  "indexH": "Câu chuyện số liệu",
+  "indexLead": "Bài viết ngắn lập trực tiếp từ thống kê chính thức và Wikidata, cập nhật ở mỗi phiên bản.",
+  "all": "Tất cả câu chuyện",
+  "srcLabels": "Đếm từ nhãn ngôn ngữ của mỗi tên trên Wikidata.",
+  "srcShare": "Số trẻ sinh trên 100.000 trẻ cùng giới, theo sổ chính thức.",
+  "srcRegs": "Tỷ lệ bé gái trong số khai sinh được ghi, theo sổ chính thức.",
+  "srcVariants": "Biến thể theo liên kết trên Wikidata.",
+  "cols": {
+   "name": "Tên",
+   "langs": "Ngôn ngữ",
+   "scripts": "Hệ chữ",
+   "decade": "Thập niên",
+   "girls": "Bé gái",
+   "boys": "Bé trai",
+   "where": "Sổ",
+   "peak": "Đỉnh sớm",
+   "low": "Thấp nhất",
+   "now": "Gần nhất",
+   "then": "Khi đó",
+   "girlsPct": "{p} bé gái",
+   "members": "{n} tên"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Những tên quốc tế nhất",
+    "lead": "Tên nào có cách viết riêng trong nhiều ngôn ngữ nhất — và vượt qua bao nhiêu hệ chữ."
+   },
+   "france-names-by-decade": {
+    "t": "Pháp từ 1900 đến nay: những tên hàng đầu mỗi thập niên",
+    "lead": "Ba tên bé gái và ba tên bé trai được đặt nhiều nhất mỗi thập niên, theo cơ quan thống kê quốc gia Pháp."
+   },
+   "most-given-names-latest-year": {
+    "t": "Những tên được đặt nhiều nhất năm gần nhất",
+    "lead": "Mười tên bé gái và bé trai đứng đầu trong mỗi sổ chính thức mà Onomia bao quát."
+   },
+   "names-that-came-back": {
+    "t": "Những tên đã trở lại",
+    "lead": "Tên từng phổ biến trước 1940, gần như biến mất và nay được đặt trở lại."
+   },
+   "names-that-changed-sex": {
+    "t": "Tên chuyển từ bé trai sang bé gái (và ngược lại)",
+    "lead": "Tên mà tỷ lệ bé gái trong số khai sinh thay đổi ít nhất một nửa giữa hai mươi năm đầu và hai mươi năm cuối của một sổ."
+   },
+   "largest-name-families": {
+    "t": "Những họ tên lớn nhất",
+    "lead": "Một tên, nhiều họ hàng: những tên có nhiều biến thể liên kết nhất trên Wikidata."
+   }
+  }
+ },
+ "today": {
+  "title": "Hôm nay trên Onomia — tên của ngày và khám phá",
+  "h1": "Hôm nay",
+  "lead": "Mỗi ngày một tên mới, một tên đang lên, một bộ sưu tập, một quốc gia và một câu chuyện — cùng nguồn với phần còn lại của Onomia.",
+  "nameH": "Tên của ngày",
+  "risingH": "Tên đang lên",
+  "colH": "Bộ sưu tập của ngày",
+  "ctyH": "Quốc gia của ngày",
+  "storyH": "Câu chuyện của ngày",
+  "note": "Lựa chọn đổi vào nửa đêm UTC và chỉ lặp lại sau khi mọi tên đã được ghi nhận đều có ngày của mình."
+ },
+ "search": {
+  "h1": "Tìm tên",
+  "count": "{n} tên khớp",
+  "empty": "Hãy gõ ít nhất hai chữ cái.",
+  "none": "Không tìm thấy “{q}”. Hãy thử cách viết khác: tên được tìm bằng chữ Latinh, Kirin, Hy Lạp và hệ chữ riêng.",
+  "full": "bài đầy đủ",
+  "brief": "mục ngắn"
+ },
+ "saved": {
+  "h1": "Danh sách của tôi",
+  "compareAll": "So sánh danh sách"
+ },
+ "finder": {
+  "popTop": "Phổ biến trong năm chính thức gần nhất"
+ },
+ "trendsLimits": "Chỉ hiển thị các sổ có dữ liệu lịch sử mở. Các sổ không công bố tên rất hiếm và đếm riêng từng cách viết.",
+ "soundNote": "Bản ghi âm lấy từ Wikimedia Commons nếu có. Nếu không, thiết bị của bạn sẽ đọc tên: giọng đó là giọng tổng hợp và chỉ gần đúng.",
+ "cov": {
+  "h": "Cơ sở dữ liệu hiện có gì",
+  "names": "Tên riêng",
+  "pages": "Bài đầy đủ",
+  "meaning": "Bài có ý nghĩa bằng ngôn ngữ này",
+  "ipa": "Tên có phiên âm IPA có nguồn",
+  "audio": "Tên có phát âm đã ghi",
+  "pop": "Tên có thống kê khai sinh chính thức",
+  "statOnly": "Tên chỉ biết qua thống kê chính thức",
+  "spelled": "Tên có cách viết bằng {l}",
+  "regs": "Sổ khai sinh chính thức"
+ },
+ "meth": "<h2>Tên</h2><p>{n} tên riêng lấy từ Wikidata (CC0) và thống kê khai sinh chính thức. Các mục cùng cách viết gộp thành một bản ghi; các cách viết khác là bản ghi riêng, liên kết như biến thể. Chúng tôi không bao giờ bịa ra cách viết. Nếu một ngôn ngữ không có nhãn cho tên, Onomia có thể hiển thị cách viết mà ít nhất hai người nổi tiếng mang tên đó dùng trên Wikidata bằng ngôn ngữ ấy, có đánh dấu trên trang.</p><h2>Ý nghĩa</h2><p>Ý nghĩa và lịch sử được trích từ phần mở đầu bài Wikipedia về tên bằng ngôn ngữ của trang (CC BY-SA 4.0), kèm liên kết. Nếu không có bài bằng ngôn ngữ đó, bản tiếng Anh được hiển thị kèm ghi chú; nếu không có bài nào, trang sẽ nói rõ.</p><h2>Mức phổ biến</h2><p>Chỉ sổ khai sinh chính thức được tính là mức phổ biến. Giá trị là số trẻ sinh trên 100.000 trẻ cùng giới trong năm đó. Các sổ không công bố tên rất hiếm và đếm riêng từng cách viết.</p><h2>Người nổi tiếng và bản đồ</h2><p>Số người nổi tiếng lấy từ Wikidata: người mang tên riêng này theo quốc tịch và thập niên sinh. Con số cho thấy tên xuất hiện ở đâu trong lịch sử được ghi lại, không phải tên phổ biến đến đâu trong dân số.</p><h2>Phát âm</h2><p>IPA chỉ hiển thị khi Wikidata có ({ipa} tên). Bản ghi âm lấy từ Wikimedia Commons. Nếu không, nút Nghe dùng giọng của thiết bị, là giọng tổng hợp và gần đúng.</p>"
+}

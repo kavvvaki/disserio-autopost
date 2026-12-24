@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Names A–Z",
+  "countries": "Countries",
+  "map": "Map",
+  "finder": "Name finder",
+  "compare": "Compare",
+  "collections": "Collections",
+  "today": "Today",
+  "sound": "Pronunciation"
+ },
+ "home": {
+  "title": "Onomia — the living atlas of names: meaning, origin, spellings and statistics",
+  "description": "An encyclopedia of {n} given names from around the world: meaning and origin with sources, spellings in many writing systems, pronunciation, official birth statistics and the countries of notable people who carry each name.",
+  "h1": "The living atlas of names",
+  "lead": "Meaning, origin, spellings in different scripts, pronunciation and official statistics for names from all over the world — with a source for every fact.",
+  "ph": "For example: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} names · {p} full articles · {l} languages · {s} official birth registers",
+  "how": "What is in the base",
+  "alpha": "Browse by letter",
+  "dayKick": "Name of the day",
+  "mapAria": "World map: where the name {name} is carried",
+  "mapLead": "{name} in the local spelling of each country where notable people carry it or official registers count it.",
+  "legend": "Notable people with this name",
+  "less": "fewer",
+  "more": "more",
+  "mapOpen": "Open the map",
+  "bearers": "Notable bearers",
+  "peakIn": "Peak in {cc}",
+  "readArticle": "Read the full article",
+  "localH": "Names from {cc}",
+  "bearersDec": "Bearers by decade of birth",
+  "bearersDecSrc": "Notable people with this name in Wikidata, by year of birth.",
+  "colH": "Collections",
+  "colAll": "All collections",
+  "ctyH": "Countries",
+  "ctyAll": "All countries",
+  "storyH": "Data stories",
+  "storyAll": "All stories",
+  "aboutDay": "About the name {name}"
+ },
+ "foot": {
+  "explore": "Explore",
+  "note": "Onomia shows only what its sources say: meanings from Wikipedia, names and notable people from Wikidata, births from national statistics offices. Spellings derived from bearers' names are marked.",
+  "data": "Data: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), national birth registers of the United States, England and Wales, Ireland, France, Quebec and Norway, Wikimedia Commons recordings, Natural Earth."
+ },
+ "prof": {
+  "dna": "Name DNA",
+  "after": "Named after",
+  "spellings": "Spellings around the world",
+  "audio": "Recorded pronunciation",
+  "audioAny": "Recording",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Recording from Wikimedia Commons",
+  "derived": "The spelling in this language is taken from how notable people with this name write it in Wikidata.",
+  "inEnglish": "no article in this language yet, shown in English",
+  "noTime": "No official birth series for this name in the registers Onomia covers.",
+  "complete": "Record completeness",
+  "checked": "Data built on {d}",
+  "report": "Report an error",
+  "toc": "On this page",
+  "geo": "Geography",
+  "faq": "Questions",
+  "parts": {
+   "meaning": "Meaning (Wikipedia)",
+   "forms": "Spellings in 5+ languages",
+   "sound": "Pronunciation",
+   "pop": "Official statistics",
+   "bearers": "Notable people",
+   "variants": "Variants"
+  },
+  "statOnly": "This name is known from official birth statistics only: no encyclopedic data yet."
+ },
+ "letters": {
+  "index": "Names A–Z",
+  "indexDesc": "All {n} given names in Onomia by letter, in the alphabet of your language.",
+  "indexLead": "{n} names in the base. Letters follow the alphabet of this language; names written in another script have their own groups.",
+  "title": "Names starting with {l}",
+  "desc": "{n} given names starting with {l}: meaning, origin, spellings and statistics.",
+  "count": "{n} names on this letter, {p} with a full article.",
+  "pagesOnly": "Names with a full article",
+  "noPages": "No full articles on this letter yet.",
+  "all": "{n} more names",
+  "allLoad": "Show all names",
+  "loading": "Loading…",
+  "latin": "Latin script",
+  "other": "Other scripts",
+  "otherScript": "Other characters",
+  "byGender": "Other lists"
+ },
+ "cty": {
+  "indexTitle": "Names by country — Onomia",
+  "indexH": "Names by country",
+  "indexLead": "Which names notable people of each country carry, and what parents choose today where official statistics exist.",
+  "n": "{n} names",
+  "reg": "official statistics",
+  "title": "Names in {cc}: popular and historic names",
+  "desc": "Names in {cc}: the most given names by official statistics and the names of {n} notable people from the country.",
+  "h1": "Names in {cc}",
+  "lead": "{n} different given names among {p} notable people with citizenship of {cc} in Wikidata.",
+  "popH": "Most given names in {y}",
+  "popSrc": "Source: {src}.",
+  "girls": "Girls",
+  "boys": "Boys",
+  "bearH": "Names of notable people from {cc}",
+  "bearSrc": "People with citizenship of {cc} in Wikidata, counted by given name.",
+  "quebec": "Quebec",
+  "ew": "England and Wales"
+ },
+ "col": {
+  "indexTitle": "Name collections — Onomia",
+  "indexH": "Collections",
+  "indexLead": "Lists built from data, not guesses: every name is in a list for a reason you can check.",
+  "dataH": "From statistics and records",
+  "meaningH": "By meaning",
+  "moreH": "More ways to browse",
+  "meaningNote": "A name is in a meaning list when its English Wikipedia article says it means, or comes from, that word.",
+  "title": "{t} — name collection",
+  "why": {
+   "langs": "spelled in {n} languages",
+   "rise": "{cc}: ×{x} from {y0} to {y1}",
+   "peak": "peak in {cc} in {y}",
+   "len": "{n} letters",
+   "girls": "{p}% of births are girls",
+   "wp": "by its Wikipedia article"
+  },
+  "items": {
+   "international": {
+    "t": "The most international names",
+    "d": "Names with their own spelling in 20 or more languages."
+   },
+   "rising": {
+    "t": "Rising names",
+    "d": "Names given at least twice as often in the latest year as ten years earlier, by official statistics."
+   },
+   "vintage": {
+    "t": "Vintage names",
+    "d": "Names whose peak in official statistics came before 1930."
+   },
+   "short": {
+    "t": "Short names",
+    "d": "Documented names of three letters or fewer."
+   },
+   "unisex": {
+    "t": "Names for girls and boys",
+    "d": "Names where girls make up between a quarter and three quarters of recorded births."
+   },
+   "biblical": {
+    "t": "Names from the Bible",
+    "d": "Names whose Wikipedia article connects them with the Bible."
+   },
+   "light": {
+    "t": "Names meaning light",
+    "d": "Names that mean light, bright or shining."
+   },
+   "peace": {
+    "t": "Names meaning peace",
+    "d": "Names that mean peace."
+   },
+   "victory": {
+    "t": "Names meaning victory",
+    "d": "Names that mean victory or conqueror."
+   },
+   "gift": {
+    "t": "Names meaning gift",
+    "d": "Names that mean gift or given."
+   },
+   "love": {
+    "t": "Names meaning love",
+    "d": "Names that mean love, beloved or dear."
+   },
+   "strong": {
+    "t": "Names meaning strength",
+    "d": "Names that mean strong, brave or mighty."
+   },
+   "flower": {
+    "t": "Flower names",
+    "d": "Names that mean a flower or blossom."
+   },
+   "star": {
+    "t": "Names meaning star",
+    "d": "Names that mean star."
+   },
+   "sea": {
+    "t": "Names of the sea",
+    "d": "Names that mean sea or ocean."
+   },
+   "king": {
+    "t": "Royal names",
+    "d": "Names that mean king, queen, prince or ruler."
+   },
+   "life": {
+    "t": "Names meaning life",
+    "d": "Names that mean life or living."
+   }
+  }
+ },
+ "story": {
+  "index": "Data stories",
+  "indexTitle": "Data stories about names — Onomia",
+  "indexH": "Data stories",
+  "indexLead": "Short articles built straight from official statistics and Wikidata, updated with every build.",
+  "all": "All stories",
+  "srcLabels": "Counted from the language labels of each name in Wikidata.",
+  "srcShare": "Births per 100,000 of the same sex, from the official registers.",
+  "srcRegs": "Share of girls among recorded births, from the official registers.",
+  "srcVariants": "Variants as linked in Wikidata.",
+  "cols": {
+   "name": "Name",
+   "langs": "Languages",
+   "scripts": "Scripts",
+   "decade": "Decade",
+   "girls": "Girls",
+   "boys": "Boys",
+   "where": "Register",
+   "peak": "Early peak",
+   "low": "Lowest",
+   "now": "Latest",
+   "then": "Then",
+   "girlsPct": "{p} girls",
+   "members": "{n} names"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "The most international names",
+    "lead": "Which names have their own spelling in the most languages — and how many writing systems they cross."
+   },
+   "france-names-by-decade": {
+    "t": "France, 1900 to today: the top names of every decade",
+    "lead": "The three most given girls' and boys' names in each decade, from the French national statistics office."
+   },
+   "most-given-names-latest-year": {
+    "t": "The most given names of the latest year",
+    "lead": "The top ten names for girls and boys in every official register Onomia covers."
+   },
+   "names-that-came-back": {
+    "t": "Names that came back",
+    "lead": "Names that were popular before 1940, almost disappeared, and are being given again."
+   },
+   "names-that-changed-sex": {
+    "t": "Names that changed from boys to girls (and back)",
+    "lead": "Names where the share of girls among births moved by at least half between the first and the last twenty years of a register."
+   },
+   "largest-name-families": {
+    "t": "The largest name families",
+    "lead": "One name, many relatives: the names with the most variants linked in Wikidata."
+   }
+  }
+ },
+ "today": {
+  "title": "Today in Onomia — name of the day and discoveries",
+  "h1": "Today",
+  "lead": "A new name, a rising name, a collection, a country and a story every day — all from the same sources as the rest of Onomia.",
+  "nameH": "Name of the day",
+  "risingH": "Rising name",
+  "colH": "Collection of the day",
+  "ctyH": "Country of the day",
+  "storyH": "Story of the day",
+  "note": "The choice changes at midnight UTC and repeats only after every documented name has had its day."
+ },
+ "search": {
+  "h1": "Search names",
+  "count": "{n} names match",
+  "empty": "Type at least two letters.",
+  "none": "Nothing found for “{q}”. Try another spelling: names are matched in Latin, Cyrillic, Greek and their own scripts.",
+  "full": "full article",
+  "brief": "short entry"
+ },
+ "saved": {
+  "h1": "My shortlist",
+  "compareAll": "Compare the shortlist"
+ },
+ "finder": {
+  "popTop": "Popular in the latest official year"
+ },
+ "trendsLimits": "Only registers with open historical data are shown. Registers do not publish very rare names; different spellings are counted separately.",
+ "soundNote": "Recordings come from Wikimedia Commons where they exist. Otherwise your device reads the name aloud: that voice is generated and only approximate.",
+ "cov": {
+  "h": "What the base holds today",
+  "names": "Given names",
+  "pages": "Full articles",
+  "meaning": "Articles with a meaning in this language",
+  "ipa": "Names with a sourced IPA transcription",
+  "audio": "Names with a recorded pronunciation",
+  "pop": "Names with official birth statistics",
+  "statOnly": "Names known from official statistics only",
+  "spelled": "Names with a spelling in {l}",
+  "regs": "Official birth registers"
+ },
+ "meth": "<h2>Names</h2><p>{n} given names come from Wikidata (CC0) and from official birth statistics. Items with the same spelling form one record; other spellings are separate records linked as variants. We never invent spellings. Where a language has no label for a name, Onomia may show the spelling that at least two notable bearers use in that language in Wikidata, marked on the page.</p><h2>Meaning</h2><p>Meaning and history are quoted from the lead of the Wikipedia article about the name in the language of the page (CC BY-SA 4.0), with a link. If there is no article in that language, the English one is shown and marked; if there is none at all, the page says so.</p><h2>Popularity</h2><p>Only official birth registers count as popularity. Values are births per 100,000 children of the same sex in that year. Registers do not publish very rare names, and they count different spellings separately.</p><h2>Notable people and the map</h2><p>Counts of notable people come from Wikidata: people with this given name, by citizenship and decade of birth. They show where the name appears in recorded history, not how common it is in a population.</p><h2>Pronunciation</h2><p>IPA is shown only where Wikidata has it ({ipa} names). Recordings come from Wikimedia Commons. Otherwise the Listen button uses your device's voice, which is generated and approximate.</p>"
+}
