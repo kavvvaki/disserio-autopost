@@ -1,13 +1,20 @@
-// Amoria: assets-only Worker. No script runs per request, so requests are free and unlimited.
+// Amoria: pages are static assets (free and unlimited). Only /api/* runs worker.mjs (secret match, payments),
+// with one Durable Object for match rooms, orders and the signing key. Payment secrets are set by the owner.
 {
   "name": "site-amoria",
+  "main": "worker.mjs",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "../../dist-static/amoria.disserio.com",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
   // The route keeps the zone-wide *.disserio.com/* route (26 services) from catching this host.
   "routes": [{ "pattern": "amoria.disserio.com", "custom_domain": true }, { "pattern": "amoria.disserio.com/*", "zone_name": "disserio.com" }],
+  "observability": { "enabled": true },
   "workers_dev": false
 }
