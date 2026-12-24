@@ -11,6 +11,8 @@ export const L40 = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 
 export const ALL_LOCALES = L40.filter(hasUI);
 const RTL = new Set(['ar', 'he', 'fa']);
 const _lf = new Map();
+// Nouns keep their capital in German; elsewhere they sit lower-case inside a sentence.
+const lcN = (s, loc) => (loc === 'de' ? s : s.toLocaleLowerCase(loc));
 export const listJoin = (arr, loc) => { if (!arr.length) return ''; let f = _lf.get(loc); if (!f) { try { f = new Intl.ListFormat(loc, { style: 'long', type: 'conjunction' }); } catch { f = { format: (a) => a.join(', ') }; } _lf.set(loc, f); } return f.format(arr); };
 
 const MAIL = 'info@soavtor.org';
@@ -249,7 +251,7 @@ function profilePage(ctx, r) {
   const charts = popCCs.map((cc) => {
     const ser = popSeries(r, cc).map((s, i) => ({ name: sexL(s.sex), color: s.sex === 'F' ? SERIES[2] : SERIES[0], pts: s.pts }));
     const m = POPMETA[cc]; const f = pf[cc];
-    return `<figure class="pchart" data-cc="${cc}"><figcaption><b>${esc(ccLabel(cc))}</b>${f.best ? ` · ${esc(fill(P.peak, { y: f.best.y, v: fmt.format(f.best.v), sex: sexL(f.best.sex).toLocaleLowerCase(loc) }))}` : ''}${f.latest ? ` · ${esc(fill(P.latest, { y: f.latest.y, n: fmt.format(f.latest.n) }))}` : ''}</figcaption>
+    return `<figure class="pchart" data-cc="${cc}"><figcaption><b>${esc(ccLabel(cc))}</b>${f.best ? ` · ${esc(fill(P.peak, { y: f.best.y, v: fmt.format(f.best.v), sex: lcN(sexL(f.best.sex), loc) }))}` : ''}${f.latest ? ` · ${esc(fill(P.latest, { y: f.latest.y, n: fmt.format(f.latest.n) }))}` : ''}</figcaption>
 ${lineChart(ser, { loc, label: `${name} — ${ccLabel(cc)}`, y0: m.y0, y1: m.y1 })}<ul class="legend">${ser.map((s) => `<li><i style="background:${s.color}"></i>${esc(s.name)}</li>`).join('')}</ul><p class="src">${esc(fill(P.timeSrc, { src: m.source, y0: m.y0, y1: m.y1 }))} <a href="${m.url}" rel="noopener">${esc(m.licence)}</a></p></figure>`;
   }).join('');
   const bc = Object.entries(r.b?.c || {}).sort((a, b) => b[1] - a[1]);
@@ -262,7 +264,7 @@ ${lineChart(ser, { loc, label: `${name} — ${ccLabel(cc)}`, y0: m.y0, y1: m.y1 
   const faq = [];
   if (wp) faq.push([fill(P.faqWhat, { name }), wp[1].split(/(?<=[.!?。])\s/)[0]]);
   if (lng.length) faq.push([fill(P.faqOrigin, { name }), fill(P.aOrigin, { name, lng: listJoin(lng, loc) })]);
-  if (best) { const [cc, f] = best; faq.push([fill(P.faqPop, { name }), fill(P.aPop, { cc: ccLabel(cc), name, y: f.best.y, v: fmt.format(f.best.v), sex: sexL(f.best.sex).toLocaleLowerCase(loc), y1: f.latest?.y ?? POPMETA[cc].y1, n: fmt.format(f.latest?.n ?? 0) })]); }
+  if (best) { const [cc, f] = best; faq.push([fill(P.faqPop, { name }), fill(P.aPop, { cc: ccLabel(cc), name, y: f.best.y, v: fmt.format(f.best.v), sex: lcN(sexL(f.best.sex), loc), y1: f.latest?.y ?? POPMETA[cc].y1, n: fmt.format(f.latest?.n ?? 0) })]); }
   const items = [[U.common.home, urls.home(loc)], [U.lists.names, urls.names(loc)], [name, null]];
   const data = { k: r.k, n: name, g: r.g, b: r.b?.c || {}, pop: Object.keys(r.pop || {}), f: fs.map((f) => [f.v, f.sc, f.l]) };
   const body = `
@@ -358,7 +360,7 @@ function genderPage(ctx, gk) {
   const label = U.lists[gk]; const rs = PAGES.filter((r) => r.g === g || (g === 'u' ? r.g.length === 2 : r.g === `${g}${g === 'm' ? 'f' : 'm'}`)).sort((a, b) => b.sc - a.sc).slice(0, 400);
   const items = [[U.common.home, urls.home(loc)], [label, null]];
   const body = `<section class="list"><div class="wrap">${crumbs(ctx, items)}<h1>${esc(label)}</h1><p class="muted">${esc(fill(U.lists.count, { n: rs.length }))}</p>${nameList(loc, rs, U)}</div></section>`;
-  return shell(ctx, { title: fill(U.lists.genderTitle, { g: label }), description: fill(U.lists.genderDesc, { n: rs.length, g: label.toLocaleLowerCase(loc) }), path: urls.gender(loc, gk), alts: alt(ctx, (l) => urls.gender(l, gk)), body, ld: [crumbLd(ctx, items)], section: 'lists' });
+  return shell(ctx, { title: fill(U.lists.genderTitle, { g: label }), description: fill(U.lists.genderDesc, { n: rs.length, g: lcN(label, loc) }), path: urls.gender(loc, gk), alts: alt(ctx, (l) => urls.gender(l, gk)), body, ld: [crumbLd(ctx, items)], section: 'lists' });
 }
 function originsPage(ctx) {
   const { loc } = ctx; const U = ui(loc); const fmt = nf(loc);

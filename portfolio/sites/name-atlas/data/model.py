@@ -15,6 +15,8 @@ L40 = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', '
 sel = R('sel.json'); lab = R('labels.json'); lab40 = R('labels40.json', {}); props = R('props.json'); agg = R('agg.json')
 cty = R('countries.json'); ppl = R('people.json', {}); pdet = R('peopledet.json', {}); pdet40 = R('people40.json', {})
 ipa = R('ipa.json', {}); codes = R('codes.json', {'lng': {}, 'scr': {}}); sl = R('sitelinks.json', {}); pageset = set(R('pageset.json', []))
+mul = R('mul.json', {})  # language-neutral label: Wikidata's fallback for every language without its own label
+PAGES = 3000
 wp = {}
 for l in L40:
     f = os.path.join(D, 'raw', 'wp', f'{l}.json')
@@ -54,7 +56,7 @@ iso_of = {q: v.get('iso') for q, v in cty.items() if v.get('iso')}
 groups = defaultdict(list)
 for q, g, use, sitel in sel:
     L = labels_of(q)
-    main = L.get('en') or next((v for k, v in L.items() if is_latin(v)), None) or next(iter(L.values()), None)
+    main = L.get('en') or mul.get(q) or next((v for k, v in L.items() if is_latin(v)), None) or next(iter(L.values()), None)
     if not main:
         continue
     groups[main.strip()].append((q, g, use, sitel))
@@ -76,11 +78,20 @@ for main, items in groups.items():
     if g == 'u' and {'m', 'f'} <= {x[1] for x in items}:  # male and female items: both, primary first by notable bearers
         by = Counter(); [by.update({x[1]: x[2]}) for x in items]
         g = 'fm' if by['f'] >= by['m'] else 'mf'
+    elif g == 'u' and len({x[1] for x in items}) > 1:  # e.g. a female item plus a unisex one: the item with most notable bearers decides
+        by = Counter(); [by.update({x[1]: x[2]}) for x in items]
+        g = by.most_common(1)[0][0]
     use = sum(x[2] for x in items); sitel = max(x[3] for x in items)
     usb = tot_pop('us', main)
     score = math.log1p(use) + 1.5 * math.log1p(sitel) + 0.5 * math.log1p(usb) + (1.5 if main in pop.get('no', {}).get('names', {}) else 0)
     records.append(dict(main=main, qs=qs, g=g, use=use, sl=sitel, score=round(score, 3)))
 records.sort(key=lambda r: -r['score'])
+# page set = best-documented records; their primary items need sitelinks / Wikipedia leads (fetch2.mjs)
+newset = [r['qs'][0] for r in records[:PAGES]]
+missing = [q for q in newset if q not in sl]
+json.dump(sorted(set(newset) | pageset), open(os.path.join(D, 'raw', 'pageset.json'), 'w'))
+if missing: print('page items without sitelinks:', len(missing), '-> run: node fetch2.mjs sitelinks && node fetch2.mjs wp && node fetch2.mjs people40, then model.py again')
+topset = set(newset)
 
 # ---- slugs (first, best-scored spelling keeps the plain slug) ----
 seen = set(); q2k = {}
@@ -169,7 +180,7 @@ for r in records:
             if t >= 500:
                 if bs['F'] / t >= 0.9: rec['g'] = 'f'
                 elif bs['M'] / t >= 0.9: rec['g'] = 'm'
-    page = q0 in pageset
+    page = q0 in topset
     if page:
         rec['pg'] = 1
         # Wikipedia leads per language (only articles about this name item)
