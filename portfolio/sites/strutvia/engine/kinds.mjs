@@ -1,0 +1,12 @@
+// Five ways to cross a gap, each solved with the same method as the tasks.
+import { model, TASKS } from './tasks.mjs';
+const road = (a, b) => Array.from({ length: (b - a) / 4 }, (_, i) => [a + i * 4, 0, a + i * 4 + 4, 0, 'deck']), run = (p, m) => p.slice(1).map((q, i) => [...p[i], ...q, m]), both = (L, a) => [...a, ...a.map(([x, y, u, v, m]) => [L - x, y, L - u, v, m])], X = Array.from({ length: 13 }, (_, i) => i * 4), mast = TASKS.find((t) => t.id === 'mast');
+const cab = (x) => 2 + 10 * (x / 24 - 1) ** 2, bow = (x) => -1.5 - 10.5 * (x / 24 - 1) ** 2;
+const RAW = {
+  truss: { fix: [[0, 0], [48, 0]], water: -8, low: -10, top: 6, lines: [...road(0, 48), ...both(48, [[0, 0, 4, 6, 'heavy'], ...run([[4, 6], [8, 6], [12, 6], [16, 6], [20, 6], [24, 6]], 'heavy'), ...[4, 8, 12, 16, 20, 24].map((x) => [x, 0, x, 6, 'heavy']), ...[4, 8, 12, 16, 20].map((x) => [x, 6, x + 4, 0, 'heavy'])])] },
+  arch: { fix: [[0, 0], [48, 0], [0, -12], [48, -12]], water: -16, low: -18, top: 1, lines: [...road(0, 48), ...both(48, [...run(X.slice(0, 7).map((x) => [x, bow(x)]), 'heavy'), ...X.slice(1, 7).map((x) => [x, 0, x, bow(x), 'heavy']), ...X.slice(0, 6).map((x) => [x, 0, x + 4, bow(x + 4), 'heavy'])])] },
+  cantilever: { fix: [[0, 0], [48, 0], [12, -7], [36, -7]], water: -10, low: -12, top: 1, lines: [...road(0, 48), ...both(48, [[12, -7, 12, 0, 'heavy'], [12, -7, 16, -4, 'heavy'], [16, -4, 20, 0, 'heavy'], [16, -4, 16, 0, 'steel'], [12, 0, 16, -4, 'steel'], [12, -7, 8, -4, 'heavy'], [8, -4, 4, 0, 'heavy'], [8, -4, 8, 0, 'steel'], [12, 0, 8, -4, 'steel'], [20, 0, 24, -2, 'steel'], [24, 0, 24, -2, 'steel']])] },
+  stayed: { fix: mast.fix, water: -8, low: -10, top: 12, lines: [...road(0, 48), [24, -6, 24, 0, 'heavy'], [24, 0, 24, 12, 'heavy'], ...both(48, [[-8, 0, 24, 12, 'rope'], ...[4, 8, 12, 16, 20].map((x) => [x, 0, 24, 12, 'rope']), [24, -6, 20, 0, 'heavy']])] },
+  suspension: { fix: [[0, 0], [48, 0], [-16, 0], [64, 0]], water: -8, low: -10, top: 12, lines: [...road(0, 48), ...both(48, [[0, 0, 0, 12, 'heavy'], [-16, 0, 0, 12, 'rope'], ...run(X.slice(0, 7).map((x) => [x, cab(x)]), 'rope'), ...X.slice(1, 7).map((x) => [x, cab(x), x, 0, 'cable']), [0, 0, 4, -2, 'steel'], ...run(X.slice(1, 7).map((x) => [x, -2]), 'heavy'), ...X.slice(1, 7).map((x) => [x, -2, x, 0, 'steel']), ...X.slice(1, 6).map((x) => [x, 0, x + 4, -2, 'heavy'])])] },
+};
+export const KINDS = Object.entries(RAW).map(([id, k]) => ({ id, L: 48, ...k, M: model(k, k.lines) }));

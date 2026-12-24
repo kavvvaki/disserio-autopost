@@ -1,0 +1,7 @@
+// What happens after the first part fails: joints become weights on sticks and fall. A moment later the rest tears off the supports. Only for the picture, the verdict comes from statics.
+export function fall(M, pos, dead, floor) {
+  let t = 0; const n = M.nodes.length, hold = M.nodes.map((p) => !!p.fix), x = pos.map((p) => p[0]), y = pos.map((p) => p[1]), px = [...x], py = [...y], live = new Set(M.members.map((_, i) => i).filter((i) => !dead.has(i))), L = M.members.map((m) => Math.hypot(x[m.a] - x[m.b], y[m.a] - y[m.b])); x.forEach((_, i) => { if (!hold[i]) px[i] -= Math.sin(i * 7.3) * .01; });
+  const step = (dt) => { t += dt; if (t > .28 && hold[0] !== null) hold.fill(null); for (let i = 0; i < n; i++) { if (hold[i]) continue; const vx = (x[i] - px[i]) * .996, vy = (y[i] - py[i]) * .996; px[i] = x[i]; py[i] = y[i]; x[i] += vx * (y[i] <= floor + .01 ? .6 : 1); y[i] += vy - 9.81 * dt * dt; if (y[i] < floor) { y[i] = floor; py[i] = floor; } }
+    for (let k = 0; k < 14; k++) for (const j of live) { const m = M.members[j], a = m.a, b = m.b, A = hold[a] ? 0 : 1, B = hold[b] ? 0 : 1, dx = x[b] - x[a], dy = y[b] - y[a], d = Math.hypot(dx, dy) || 1e-6, e = (d - L[j]) / d; if (!(A + B) || (m.m === 'cable' && e < 0)) continue; if (k === 13 && Math.abs(e) > .06) { live.delete(j); dead.add(j); continue; } const q = e / (A + B); x[a] += dx * q * A; y[a] += dy * q * A; x[b] -= dx * q * B; y[b] -= dy * q * B; } };
+  return { step, pos: () => x.map((v, i) => [v, y[i]]), dead };
+}
