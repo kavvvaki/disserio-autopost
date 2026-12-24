@@ -2,7 +2,7 @@
 import { person, quick, zodiacPair, chinesePair, numerologyPair, namesPair } from '../engine/compat.mjs';
 import { TESTS, compare, level, packAnswers, unpackAnswers, LANGS, deckOf } from '../engine/tests.mjs';
 import { STATS, SCENE_KEYS, ending } from '../engine/game.mjs';
-import { readKey } from '../pay/key.mjs';
+import { access as paidAccess, order as payOrder, paying, useKey } from './paid.mjs';
 
 const CFG = JSON.parse(document.getElementById('am-config')?.textContent || '{}');
 const C = CFG.c || {}; const T = CFG.t || {}; const LOC = CFG.loc || 'en';
@@ -226,28 +226,28 @@ function game() {
 // ---------- full report: key, purchase, view ----------
 const access = { key: null };
 async function loadKey() {
-  const k = store.get('am.key', null); if (!k || !CFG.pay?.publicKey) return;
-  if (await readKey(k, CFG.pay.publicKey)) access.key = k;
+  const back = !!new URLSearchParams(location.search).get('paid'), had = store.get('am.key', null);
+  access.key = await paidAccess(CFG.pay, back);
+  if (access.key && access.key !== had && T.report?.keyOk) toast(T.report.keyOk);
 }
 function report() {
   const box = $('[data-buy]'); if (!box) return; const R = T.report; const P = CFG.pay;
   const btns = $('[data-buy-btns]', box);
   if (P.on) {
-    const order = store.get('am.order', null) || [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join(''); store.set('am.order', order);
+    const order = payOrder();
     if (P.ways.card && P.paddle?.token) {
       btns.insertAdjacentHTML('beforeend', `<button class="btn wine" type="button" data-paddle>${esc(R.buy)} · ${esc(R.card)}</button>`);
       $('[data-paddle]', btns).onclick = () => {
+        paying();
         const open = () => { window.Paddle.Environment.set(P.paddle.env === 'sandbox' ? 'sandbox' : 'production'); window.Paddle.Initialize({ token: P.paddle.token }); window.Paddle.Checkout.open({ items: [{ priceId: P.paddle.prices.report, quantity: 1 }], customData: { order }, settings: { locale: LOC, successUrl: `${location.origin}${location.pathname}?paid=1` } }); track('am_checkout', { way: 'card' }); };
         if (window.Paddle) return open(); const sc = document.createElement('script'); sc.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; sc.onload = open; document.head.append(sc);
       };
     }
-    if (P.ways.kz) btns.insertAdjacentHTML('beforeend', `<a class="btn ghost" href="${P.api}/start/kz?o=${order}&plan=report&l=${LOC}">${esc(R.kz)}</a>`);
-    // Back from the payment page: collect the key for this order.
-    if (new URLSearchParams(location.search).get('paid')) fetch(`${P.api}/key?o=${order}`).then((r) => (r.ok ? r.json() : null)).then(async (j) => { if (j?.key && await readKey(j.key, P.publicKey)) { store.set('am.key', j.key); access.key = j.key; toast(R.keyOk); view(); } }).catch(() => {});
+    if (P.ways.kz) { btns.insertAdjacentHTML('beforeend', `<a class="btn ghost" data-kz href="${P.api}/start/kz?o=${order}&plan=report&l=${LOC}">${esc(R.kz)}</a>`); $('[data-kz]', btns).addEventListener('click', paying); }
   }
   $('[data-keyform]').addEventListener('submit', async (e) => {
     e.preventDefault(); const v = e.target.key.value.trim(); const msg = $('.key-msg', e.target);
-    if (P.publicKey && await readKey(v, P.publicKey)) { store.set('am.key', v); access.key = v; msg.textContent = R.keyOk; view(); } else msg.textContent = R.keyBad;
+    const k = await useKey(P, v); if (k) { access.key = k; msg.textContent = R.keyOk; view(); } else msg.textContent = R.keyBad;
   });
   const view = () => {
     const v = $('[data-report]'); if (!v || !access.key) return; v.hidden = false;
