@@ -33,4 +33,6 @@ jobs:
       - name: Оповещение Bing и Яндекса (IndexNow)
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: node portfolio/tools/indexnow.mjs $(python -c "import json;print(' '.join(u['host'] for u in json.load(open('ecosystem/units.json', encoding='utf-8')) if u.get('index_status') == 'indexable'))")
+        run: |
+          # shellcheck disable=SC2046  # one argument per host is wanted
+          node portfolio/tools/indexnow.mjs $(python -c "import json;print(' '.join(u['host'] for u in json.load(open('ecosystem/units.json', encoding='utf-8')) if u.get('index_status') == 'indexable'))")

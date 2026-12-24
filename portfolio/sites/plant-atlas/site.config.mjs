@@ -12,5 +12,5 @@ export default {
   siteJs: 'brand/site.js',
   data: 'data.mjs',
   analytics: { ga4: null, cfBeacon: null },
-  ads: { adsense: 'ca-pub-6333627116855311' },
+  ads: { adsense: 'ca-pub-6333627116855311', adsterra: { native: '4405f0579b385ee21ca687d4831a52e1', b300: '1bc2af60427d77588025fff8a99aca5b', b728: '0b9fba344bf3202541c898a8d99699e1', b320: '1e32e9cf33c668b023affdbad99d5402', social: '33fb5ef130e2a0a0ea5146a3565cbbcb' } },
 };
