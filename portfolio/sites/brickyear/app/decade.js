@@ -1,0 +1,5 @@
+import { Town } from './town.js';
+import { VIEW } from '../engine/geo.mjs';
+import { NOW } from '../engine/time.mjs';
+import { $, $$, C, built, fail, fill, num, T, view } from './common.js';
+(async () => { try { const S = new Town($('#map'), { view: view(C.id, VIEW), onPick: (k) => { S.choose(k); const c = $('#mini'); c.hidden = k < 0; if (k >= 0) { const [y, w] = built(S.C, k); $('b', c).textContent = y; $('span', c).textContent = `${S.C.kind[k] ? w : T.built}, ${fill(T.m, { n: num(Math.round(S.C.high[k] / 10)) })}`; } } }); S.shift = innerWidth < 900 ? [0, 0] : [.24 * (document.dir === 'rtl' ? -1 : 1), 0]; S.box = C.id === 'new-york' ? 12000 : 3200; S.far = C.id === 'new-york' ? 16000 : 7000; S.R = [C.d, C.d + 9]; await S.load(C.bin); S.year(NOW); $('.load')?.remove(); $('#near').onclick = () => S.zoom(.62); $('#far').onclick = () => S.zoom(1.6); $$('[data-k]').forEach((b) => { b.onclick = () => { S.choose(+b.dataset.k); S.to(+b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); }; }); document.body.classList.add('live'); window.by = { S }; } catch (e) { fail(e); } })();

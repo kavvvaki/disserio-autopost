@@ -1,0 +1,40 @@
+import { Town } from './town.js';
+import { TO, VIEW } from '../engine/geo.mjs';
+import { NOW, START, columns, era, until } from '../engine/time.mjs';
+import { $, $$, C, T, built, calm, esc, fail, fill, mine, num, pct, plural, store, view } from './common.js';
+const map = $('#map'), range = $('#year'), big = $('#big'), play = $('#play'), card = $('#card'); let id = C.id, S, D, raf = 0, on = -1, from = 1600, n = 0;
+const show = (y) => { const v = Math.round(y); if (big.textContent !== String(v)) { big.textContent = v; big.dataset.e = era(v); range.value = v; range.style.setProperty('--at', (v - from) / (NOW - from)); $$('#cols i').forEach((c) => c.classList.toggle('off', +c.dataset.d > v)); const k = until(D.year, v); $('#sum').textContent = fill(plural(C.loc, T.stand, k), { n: num(k) }); range.setAttribute('aria-valuetext', `${v}: ${$('#sum').textContent}`); } };
+const stop = () => { cancelAnimationFrame(raf); raf = 0; play.classList.remove('on'); $('b', play).textContent = T.play; if (S) S.year(Math.round(+range.value), .01, 0); };
+/** Time runs evenly, but slows down where much was built. */
+function run(a = from) {
+  close(); cancelAnimationFrame(raf); play.classList.add('on'); $('b', play).textContent = T.stop; const all = D.n || 1, w = []; let s = 0; for (let y = a; y <= NOW; y++) { const c = y > a ? until(D.year, y) - until(D.year, y - 1) : 0; w.push(s += .55 / (NOW - from) + .45 * Math.sqrt(c / all) / 6); } const len = 17000 * Math.max(.25, (NOW - a) / (NOW - from)), t0 = performance.now(), a0 = S.V.a; let i = 0;
+  const go = (t) => { const f = Math.min(1, Math.max(0, (t - t0) / len)), g = f * s; while (i < w.length - 1 && w[i] < g) i++; const p = i ? w[i - 1] : 0, y = Math.min(NOW, a + i - 1 + (g - p) / (w[i] - p || 1)); if (!touched) S.V.a = a0 + f * .5; S.T = y + .5; S.G = Math.max(1, (NOW - from) / 70); S.F = Math.max(2, (NOW - from) / 45); S.paint(); show(Math.max(a, y)); if (f < 1) raf = requestAnimationFrame(go); else { raf = 0; let e = 0; const cool = () => { S.year(NOW + 1 + e, 6 + e * 0, Math.max(.01, 9 - e)); e += .6; if (e < 9 && !raf) requestAnimationFrame(cool); else if (!raf) S.year(NOW, .01, 0); }; range.value = NOW; stop(); if (!calm) cool(); } };
+  show(a); raf = requestAnimationFrame(go);
+}
+let touched = false;
+const close = () => { on = -1; card.hidden = true; if (S) S.choose(-1); };
+function open(k, fly = true) {
+  if (k < 0) { close(); return; } if (raf) stop(); if (D.kind[k] < 2 && D.year[k] > +range.value) { show(D.year[k]); S.year(D.year[k]); } on = k; S.choose(k); const [y, w] = built(D, k), nm = C.cities[id].names?.[k]; $('#cy').textContent = y; $('#cy').classList.toggle('long', y.length > 5); $('#cw').textContent = D.kind[k] ? w : T.built; $('#cn').textContent = nm || ''; $('#cn').hidden = !nm; const m = [fill(T.m, { n: num(Math.round(D.high[k] / 10)) })]; if (!D.kind[k]) { const all = until(D.year, NOW), o = all - until(D.year, D.year[k]); m.push(fill(T.older, { p: pct(Math.round(o / all * 100)) })); } $('#cm').innerHTML = m.map((x) => `<span>${esc(x)}</span>`).join(''); card.style.setProperty('--e', D.kind[k] === 2 ? 'var(--old)' : `var(--e${era(D.year[k])})`); card.hidden = false; const i = D.at[k]; history.replaceState(null, '', `#${id}/${D.xy[i * 2]}/${D.xy[i * 2 + 1]}`); if (fly) S.to(k);
+}
+async function city(to, first) {
+  id = to; if (raf) stop(); close(); map.classList.add('busy'); const X = C.cities[id]; from = START[id]; range.min = from; $$('.towns a').forEach((a) => (a.dataset.c === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  if (X.dec && C.home) { const c = columns(X.dec, from), top = Math.max(...c.map((q) => q[1])); $('#cols').innerHTML = c.map(([d, k]) => `<i data-d="${d}" style="--h:${(k / top).toFixed(3)};--c:var(--e${era(d + (d < 1800 ? 0 : 5))})"></i>`).join(''); $('#known').innerHTML = X.sights.map(([a, y, i]) => `<button class="chip" data-k="${i}"><b>${y}</b>${esc(a)}</button>`).join(''); $('#more').href = X.url; $('#more').textContent = X.h; $('#from').textContent = from; $('#hash').textContent = X.name; }
+  S.V = { ...S.V, ...view(id, VIEW) }; S.box = { 'new-york': 12000 }[id] || 3200; S.far = { 'new-york': 16000 }[id] || 7000; D = await S.load(X.bin); if (id !== to) return; map.classList.remove('busy'); $('.load')?.remove(); n++; const h = first && location.hash.slice(1).split('/'); big.textContent = '';
+  if (h && h.length === 3 && h[0] === id) { let k = -1; for (let i = 0; i < D.n && k < 0; i++) if (D.xy[D.at[i] * 2] === +h[1] && D.xy[D.at[i] * 2 + 1] === +h[2]) k = i; show(NOW); S.year(NOW); if (k >= 0) open(k); } else if (calm) { show(NOW); S.year(NOW); } else run();
+  document.body.classList.add('live');
+}
+async function find(q) {
+  const say = (t) => { $('#fmsg').textContent = t; }; say(''); let p, lab; try { const get = async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(9000) }); if (!r.ok) throw new Error(r.status); return r.json(); }, e = encodeURIComponent;
+    if (id === 'paris') { const f = (await get(`https://data.geopf.fr/geocodage/search?q=${e(`${q} Paris`)}&limit=1`)).features[0]; if (f && f.properties.city === 'Paris' && f.properties.type === 'housenumber') { p = f.geometry.coordinates; lab = f.properties.label; } }
+    else if (id === 'new-york') { const f = (await get(`https://geosearch.planninglabs.nyc/v2/search?text=${e(`${q}, Manhattan, New York`)}&size=5`)).features.find((x) => x.properties.borough === 'Manhattan'); if (f) { p = f.geometry.coordinates; lab = f.properties.name; } }
+    else { const f = (await get(`https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=${e(q)}&fq=type:adres&fq=woonplaatsnaam:${id}&rows=1&fl=weergavenaam,centroide_ll`)).response.docs[0]; if (f) { p = f.centroide_ll.match(/[\d.]+/g).map(Number); lab = f.weergavenaam; } } } catch { say(T.off); return; }
+  if (!p) { say(T.none); return; } const [x, y] = TO[id](p[1], p[0]), k = S.find.point(x, y, 30); if (k < 0) { say(T.out); return; } show(NOW); S.year(NOW); open(k); $('#cn').textContent = lab; $('#cn').hidden = false;
+}
+(async () => { try {
+  S = new Town(map, { onPick: (k) => open(k, false) }); S.onTouch = () => { touched = true; }; const wide = () => { S.shift = innerWidth < 900 ? [0, .04] : [.1 * (document.dir === 'rtl' ? -1 : 1), .14]; S.draw(); }; wide(); addEventListener('resize', wide);
+  play.onclick = () => (raf ? stop() : run(+range.value >= NOW ? from : +range.value)); range.oninput = () => { const v = +range.value; if (raf) { cancelAnimationFrame(raf); raf = 0; play.classList.remove('on'); $('b', play).textContent = T.play; } show(v); S.year(v, .01, 0); if (on >= 0 && D.year[on] > v) close(); };
+  $('#near').onclick = () => S.zoom(.62); $('#far').onclick = () => S.zoom(1.6); $('#turn').onclick = () => { touched = true; S.fly({ a: S.V.a + Math.PI / 4 }, 600); }; $('#full').onclick = () => { close(); S.fly(view(id, VIEW)); };
+  $('#x').onclick = close; $('#copy').onclick = async (e) => { try { await navigator.clipboard.writeText(location.href); e.target.textContent = T.done; setTimeout(() => { e.target.textContent = T.copy; }, 1800); } catch { /* no clipboard */ } }; $('#find').onsubmit = (e) => { e.preventDefault(); const q = $('#q').value.trim(); if (q) find(q); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b && D) { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); open(+b.dataset.k); } const a = C.home && e.target.closest('.towns a'); if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); if (a.dataset.c !== id) { store.set('city', a.dataset.c); touched = false; history.replaceState(null, '', location.pathname); city(a.dataset.c).catch(fail); } } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); const h = location.hash.slice(1).split('/')[0]; await city(C.home ? (C.cities[h] ? h : await mine()) : id, true); window.by = { S, open, run, stop, get D() { return D; }, get id() { return id; }, get on() { return on; }, get busy() { return !!raf; } };
+} catch (e) { fail(e); } })();
