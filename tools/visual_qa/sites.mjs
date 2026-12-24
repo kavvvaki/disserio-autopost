@@ -1,5 +1,6 @@
 // The live portfolio: host, source folder and the pages every check visits.
 export const SITES = [
+  { name: 'PersonaScope', host: 'personascope.disserio.com', dir: 'personascope', pages: ['/en/', '/ru/', '/ru/test/decisions/', '/ru/test/conflict/directness/', '/ru/my-map/', '/ru/compare/', '/ru/full-report/'] },
   { name: 'Amoria', host: 'amoria.disserio.com', dir: 'amoria', pages: ['/ru/', '/en/', '/ar/', '/ru/compatibility/', '/ru/secret-match/', '/ru/ten-years-together/', '/ru/zodiac/leo-scorpio/', '/ru/test/money/', '/ru/full-report/'] },
   { name: 'Spend It All', host: 'spenditall.disserio.com', dir: 'spend-it-all', pages: ['/ru/', '/en/', '/ru/item/dog-lifetime/', '/ru/live-on-a-million/', '/ru/60-second-spree/'] },
   { name: 'Normal Life Office', host: 'normallife.disserio.com', dir: 'normal-office', pages: ['/ru/', '/en/', '/ru/departments/', '/ru/certificates/', '/ru/queue/', '/ar/', '/bn/', '/sw/test/', '/he/appeal/', '/ru/wizard/', '/en/index/', '/ar/complaints/', '/ja/queue/'] },
