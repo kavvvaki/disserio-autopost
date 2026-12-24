@@ -3,6 +3,7 @@ name: deploy-units-split
 # и не тратят лимит Workers; сбой одного сайта не задевает остальные). Маршрут <host>/* точнее общего *.disserio.com/*.
 # ТОЛЬКО вручную и только после согласия владельца (OWNER_ACTIONS). Можно указать часть сайтов для пробного переноса.
 # Откат: удалить маршрут <host>/* у Worker du-<id> (или сам Worker) — трафик вернётся в disserio-units.
+# 24.12.2026: заменено правилами URL Rewrite (DISSERIO/DEVELOPMENT/HOSTING_SCALE.md); не запускать без новой причины: на бесплатном тарифе всего 100 Worker.
 on:
   workflow_dispatch:
     inputs:

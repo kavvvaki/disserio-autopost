@@ -28,6 +28,17 @@ def headers_file(host):
     return "/*\n" + "".join(f"  {k}: {v}\n" for k, v in h.items())
 
 
+def shared_files(hosts):
+    """Корень dist для общего Worker: файлы отдаются напрямую (без кода), поэтому заголовки задаёт _headers.
+    Адреса уже переписаны правилом Cloudflare: /<host>/<путь> (см. DISSERIO/DEVELOPMENT/HOSTING_SCALE.md)."""
+    out = headers_file("")
+    for h in hosts:
+        own = HOST_POLICY.get(h, {})
+        if own: out += f"/{h}/*\n" + "".join(f"  ! {k}\n  {k}: {v}\n" for k, v in own.items())
+    open(os.path.join(OUT, "_headers"), "w", encoding="utf-8", newline="\n").write(out)
+    open(os.path.join(OUT, ".assetsignore"), "w", encoding="utf-8", newline="\n").write("*/_headers\n")   # служебные файлы отдельных сайтов наружу не отдаём
+
+
 def custom_home(uid, u, indexable, title, lead):
     """Собственная главная сайта (ecosystem/sites/<uid>/home.html) — отдельный дизайн вместо общего шаблона.
     Подстановки: __ROBOTS__, __LD__ (JSON-LD), __TOOLS__ (ссылки на инструменты этого сайта)."""
@@ -331,6 +342,7 @@ def main():
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://{u['host']}{x}</loc></url>\n" for x in sorted(set(urls))) + "</urlset>\n"
         open(os.path.join(d, "sitemap.xml"), "w", encoding="utf-8").write(sm)
         open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"Sitemap: https://{u['host']}/sitemap.xml\n" if urls else "")); n += 1; rep.append((u["host"], len(items)))
+    shared_files([h for h, _ in rep])
     json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]
 

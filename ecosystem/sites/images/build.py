@@ -361,6 +361,13 @@ def build(d, u, page_indexable, tools=()):
     dst = os.path.join(d, "assets")
     if os.path.exists(dst): shutil.rmtree(dst)
     shutil.copytree(src, dst)
+    # Cloudflare не принимает файлы больше 25 МиБ: большая модель уходит частями, cutout.js склеивает их
+    big = os.path.join(dst, "cutout", "isnet.onnx")
+    with open(big, "rb") as f: data = f.read()
+    step = 20 * 1024 * 1024
+    for i in range(0, len(data), step):
+        with open(f"{big}.part{i // step}", "wb") as f: f.write(data[i:i + step])
+    os.remove(big)
     ahash = asset_hash(src)
     out = {}
     for lang in LANGS:

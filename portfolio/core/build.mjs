@@ -38,7 +38,10 @@ async function buildSite(id) {
   // AI assistants and search engines are welcome (ChatGPT, Claude, Perplexity, Gemini, Copilot, Yandex, Apple);
   // only mass SEO scrapers that bring no visitors are turned away.
   const noAI = ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'BLEXBot', 'Bytespider', 'PetalBot', 'ImagesiftBot', 'Timpibot', 'Omgilibot'].map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n');
-  await writeFile(join(out, 'robots.txt'), cfg.indexable ? `${noAI}\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://${cfg.host}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
+  // These sites run code on every page view (100,000 a day free for the whole account). On 24.12.2026 two Anthropic crawlers
+  // made 95% of all requests and used the limit up, so they are asked to go slower; they stay welcome.
+  const slow = [['Claude-SearchBot', 10], ['ClaudeBot', 30]].map(([b, s]) => `User-agent: ${b}\nAllow: /\nDisallow: /api/\nCrawl-delay: ${s}\n`).join('\n');
+  await writeFile(join(out, 'robots.txt'), cfg.indexable ? `${noAI}\n${slow}\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://${cfg.host}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
   if (cfg.indexable) await writeFile(join(out, 'llms.txt'), `# ${cfg.brand?.name || id}\n\n> ${cfg.brand?.tagline || cfg.brand?.name || id}\n\n## Main pages\n\n${(cfg.locales || ['en']).map((l) => `- [${cfg.brand?.name || id} (${l})](https://${cfg.host}/${l}/)`).join('\n')}\n\n## Full list\n\n- [Sitemap](https://${cfg.host}/sitemap.xml)\n`);
   if (cfg.ads?.adsense) await writeFile(join(out, 'ads.txt'), `google.com, ${cfg.ads.adsense.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
   await mkdir(join(DIST, '_data'), { recursive: true });

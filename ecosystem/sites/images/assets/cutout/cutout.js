@@ -2,7 +2,7 @@
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var D = window.CUTOUT_I18N, L = D[document.documentElement.lang] || D.en, T = function (k, a) { var s = L[k] || D.en[k] || k; return a ? s.replace(/\{(\w+)\}/g, function (_, n) { return a[n]; }) : s; };
-  var FREE_PER_DAY = 5, PACKS = [10, 50, 100, 1000, 10000], MAXSIDE = 4096, MODELS = { hd: { url: "/assets/cutout/isnet.onnx", S: 1024, mean: [0.5, 0.5, 0.5], sd: [1, 1, 1] }, fast: { url: "/assets/cutout/u2netp.onnx", S: 320, mean: [0.485, 0.456, 0.406], sd: [0.229, 0.224, 0.225] } };
+  var FREE_PER_DAY = 5, PACKS = [10, 50, 100, 1000, 10000], MAXSIDE = 4096, MODELS = { hd: { url: "/assets/cutout/isnet.onnx", parts: 5, size: 90628816, S: 1024, mean: [0.5, 0.5, 0.5], sd: [1, 1, 1] }, fast: { url: "/assets/cutout/u2netp.onnx", S: 320, mean: [0.485, 0.456, 0.406], sd: [0.229, 0.224, 0.225] } };
   var IMG_RE = /\.(jpe?g|png|webp|avif|gif|bmp)$/i;
   var st = { items: [], cur: null, sessions: {}, busy: false, cancel: false, bg: "transparent", compare: true };
   var ui = { drop: $("#drop"), file: $("#file"), studio: $("#studio"), sheet: $("#sheet"), view: $("#view"), status: $("#status"), prog: $("#prog i"), live: $("#live") };
@@ -45,11 +45,20 @@
   // ---------- модель ----------
   (function () { var m = document.getElementById("model"); if (m && (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.deviceMemory && navigator.deviceMemory < 4))) m.value = "fast"; })();
   function curModel() { var e = $("#model"); return e && MODELS[e.value] ? e.value : "fast"; }
+  // Большая модель лежит частями (предел Cloudflare — 25 МиБ на файл): isnet.onnx.part0, part1…
+  async function loadModel(m) {
+    var urls = m.parts ? Array.from({ length: m.parts }, function (_, i) { return m.url + ".part" + i; }) : [m.url];
+    var bufs = await Promise.all(urls.map(async function (u) { var r = await fetch(u); if (!r.ok) throw new Error("model " + r.status); return r.arrayBuffer(); }));
+    if (bufs.length === 1) return bufs[0];
+    var n = bufs.reduce(function (a, b) { return a + b.byteLength; }, 0); if (n !== m.size) throw new Error("model size " + n);
+    var out = new Uint8Array(n), at = 0; bufs.forEach(function (b) { out.set(new Uint8Array(b), at); at += b.byteLength; });
+    return out.buffer;
+  }
   async function getSession(key) {
     if (st.sessions[key]) return st.sessions[key];
     say(T(key === "hd" ? "modelhd" : "model"));
     ort.env.wasm.wasmPaths = "/assets/cutout/lib/"; ort.env.wasm.numThreads = (self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1); ort.env.wasm.proxy = false;
-    var buf = await (await fetch(MODELS[key].url)).arrayBuffer();
+    var buf = await loadModel(MODELS[key]);
     st.sessions[key] = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
     return st.sessions[key];
   }

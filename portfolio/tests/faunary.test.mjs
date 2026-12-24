@@ -70,3 +70,13 @@ test('render routes', { skip: !built }, async () => {
     assert.equal((await R.route(ctx, `/${loc}/mammals/page/99999/`)).status, 404);
   }
 });
+
+test('robots.txt asks the heavy crawlers to go slower and keeps them welcome', (t) => {
+  const f = new URL('../dist/faunary.disserio.com/robots.txt', import.meta.url);
+  if (!existsSync(f)) return t.skip('build first');
+  const g = readFileSync(f, 'utf8').split(/\n(?=User-agent: )/);
+  for (const [bot, s] of [['Claude-SearchBot', 10], ['ClaudeBot', 30]]) {
+    const b = g.find((x) => x.startsWith(`User-agent: ${bot}\n`));
+    assert.match(b, /^Allow: \/$/m); assert.match(b, /^Disallow: \/api\/$/m); assert.match(b, new RegExp(`^Crawl-delay: ${s}$`, 'm'));
+  }
+});

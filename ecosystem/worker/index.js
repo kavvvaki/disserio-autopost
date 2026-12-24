@@ -71,6 +71,9 @@ export default {
     if (!/^[a-z0-9-]+\.disserio\.com$/.test(host)) return new Response("Not found", { status: 404 });
     const SEC = secHeaders(host);
     if (host === "seo.disserio.com" && url.pathname === "/api/fetch") return request.method === "GET" ? seoFetch(url, SEC) : new Response("Method not allowed", { status: 405, headers: SEC });
+    // Правило Cloudflare (URL Rewrite) превращает /x/ в /<host>/x/index.html, и файл отдаётся бесплатно, без запуска Worker.
+    // Сюда такой адрес попадает, только если файла нет: убираем приставку и отвечаем как обычно.
+    const pre = `/${host}/`; if (url.pathname.startsWith(pre)) url.pathname = url.pathname.slice(pre.length - 1).replace(/\/index\.html$/, "/");
     let path = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
     if (/\.\./.test(path) || path.startsWith("/_")) return new Response("Not found", { status: 404, headers: SEC });  // служебные файлы (_headers) не отдаём
     if (!/\.[a-z0-9]+$/.test(path)) return Response.redirect(`${url.origin}${path}/`, 301);

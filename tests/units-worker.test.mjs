@@ -49,7 +49,7 @@ test("файлы _headers отдельных сайтов совпадают с 
   const { readFileSync, existsSync, readdirSync } = await import("node:fs");
   const dist = new URL("../ecosystem/dist/", import.meta.url).pathname;
   if (!existsSync(dist)) return;   // в CI сборка идёт до тестов; локально без сборки пропускаем
-  for (const host of readdirSync(dist)) {
+  for (const host of readdirSync(dist).filter((h) => h.endsWith(".disserio.com"))) {
     const txt = readFileSync(dist + host + "/_headers", "utf8");
     const got = Object.fromEntries([...txt.matchAll(/^\s+([\w-]+): (.+)$/gm)].map((m) => [m[1].toLowerCase(), m[2]]));
     assert.deepEqual(got, secHeaders(host), host);
@@ -78,4 +78,41 @@ test("seo: переходы проверяются, тело читается", 
     const k = await (await get("https://seo.disserio.com/api/fetch?url=https://c.kz/")).json();
     assert.equal(k.error, "bad_redirect");
   } finally { globalThis.fetch = orig; }
+});
+
+// Раздача без запуска кода: правило Cloudflare приписывает к пути имя сайта, а Worker остаётся запасным путём.
+test("переписанный адрес: ответ тот же, приставка наружу не видна", async () => {
+  assert.equal((await get("https://write.disserio.com/write.disserio.com/index.html")).status, 200);
+  assert.equal((await get("https://write.disserio.com/write.disserio.com/missing/index.html")).status, 404);
+  const r = await get("https://write.disserio.com/write.disserio.com/v1.2/tool");
+  assert.equal(r.status, 301); assert.equal(r.headers.get("location"), "https://write.disserio.com/v1.2/tool/");
+});
+test("общий Worker не запускается на каждый файл; заголовки в dist/_headers те же", async () => {
+  const { secHeaders } = await import("../ecosystem/worker/index.js");
+  const { readFileSync, existsSync } = await import("node:fs");
+  const cfg = readFileSync(new URL("../ecosystem/wrangler.jsonc", import.meta.url), "utf8");
+  assert.doesNotMatch(cfg, /run_worker_first/);
+  const f = new URL("../ecosystem/dist/_headers", import.meta.url);
+  if (!existsSync(f)) return;
+  const pick = (t) => Object.fromEntries([...t.matchAll(/^\s+([\w-]+): (.+)$/gm)].map((m) => [m[1].toLowerCase(), m[2]]));
+  const [all, room] = readFileSync(f, "utf8").split("/room.disserio.com/*");
+  assert.deepEqual(pick(all), secHeaders("write.disserio.com"));
+  assert.deepEqual({ ...pick(all), ...pick(room) }, secHeaders("room.disserio.com"));
+  assert.match(room, /! Permissions-Policy/);
+});
+
+test("в сборке нет файлов больше 25 МиБ (иначе Cloudflare отклоняет выкладку), модель images собирается из частей", async () => {
+  const { existsSync, readdirSync, statSync, readFileSync } = await import("node:fs");
+  const { createHash } = await import("node:crypto");
+  const dist = new URL("../ecosystem/dist/", import.meta.url);
+  if (!existsSync(dist)) return;
+  const files = readdirSync(dist, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => (e.parentPath || e.path) + "/" + e.name);
+  assert.deepEqual(files.filter((f) => statSync(f).size > 25 * 1024 * 1024), []);
+  assert.ok(files.length < 20000, `файлов ${files.length}, предел бесплатного тарифа 20 000`);
+  const js = readFileSync(new URL("images.disserio.com/assets/cutout/cutout.js", dist), "utf8");
+  const [, parts, size] = js.match(/isnet\.onnx", parts: (\d+), size: (\d+)/);
+  const bufs = Array.from({ length: +parts }, (_, i) => readFileSync(new URL(`images.disserio.com/assets/cutout/isnet.onnx.part${i}`, dist)));
+  const all = Buffer.concat(bufs); assert.equal(all.length, +size);
+  const sha = (b) => createHash("sha256").update(b).digest("hex");
+  assert.equal(sha(all), sha(readFileSync(new URL("../ecosystem/sites/images/assets/cutout/isnet.onnx", import.meta.url))));
 });
