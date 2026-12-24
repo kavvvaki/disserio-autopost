@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "A–Z isimler",
+  "countries": "Ülkeler",
+  "map": "Harita",
+  "finder": "İsim bulucu",
+  "compare": "Karşılaştır",
+  "collections": "Koleksiyonlar",
+  "today": "Bugün",
+  "sound": "Telaffuz"
+ },
+ "home": {
+  "title": "Onomia — isimlerin yaşayan atlası: anlam, köken, yazılışlar ve istatistik",
+  "description": "Dünyanın her yerinden {n} ismin ansiklopedisi: kaynaklı anlam ve köken, birçok yazı sisteminde yazılış, telaffuz, resmî doğum istatistikleri ve her ismi taşıyan tanınmış kişilerin ülkeleri.",
+  "h1": "İsimlerin yaşayan atlası",
+  "lead": "Dünyanın her yerinden isimlerin anlamı, kökeni, farklı yazılardaki yazılışı, telaffuzu ve resmî istatistikleri – her bilgi için bir kaynakla.",
+  "ph": "Örneğin: Aigerim, İvan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} isim · {p} tam makale · {l} dil · {s} resmî doğum kaydı",
+  "how": "Veritabanında neler var",
+  "alpha": "Harfe göre isimler",
+  "dayKick": "Günün ismi",
+  "mapAria": "Dünya haritası: {name} isminin taşındığı yerler",
+  "mapLead": "{name}, tanınmış kişilerin taşıdığı ya da resmî kayıtların saydığı her ülkenin yerel yazılışıyla.",
+  "legend": "Bu ismi taşıyan tanınmış kişiler",
+  "less": "az",
+  "more": "çok",
+  "mapOpen": "Haritayı aç",
+  "bearers": "Tanınmış kişiler",
+  "peakIn": "Zirve: {cc}",
+  "readArticle": "Makalenin tamamını oku",
+  "localH": "{cc} isimleri",
+  "bearersDec": "Doğum on yılına göre kişiler",
+  "bearersDecSrc": "Wikidata’da bu ismi taşıyan tanınmış kişiler, doğum yılına göre.",
+  "colH": "Koleksiyonlar",
+  "colAll": "Tüm koleksiyonlar",
+  "ctyH": "Ülkeler",
+  "ctyAll": "Tüm ülkeler",
+  "storyH": "Verilerle hikâyeler",
+  "storyAll": "Tüm hikâyeler",
+  "aboutDay": "{name} ismi hakkında"
+ },
+ "foot": {
+  "explore": "Keşfet",
+  "note": "Onomia yalnızca kaynakların söylediğini gösterir: anlamlar Vikipedi’den, isimler ve tanınmış kişiler Wikidata’dan, doğumlar ulusal istatistik kurumlarından. Taşıyıcıların adlarından alınan yazılışlar işaretlenir.",
+  "data": "Veriler: Wikidata (CC0), Vikipedi (CC BY-SA 4.0), ABD, İngiltere ve Galler, İrlanda, Fransa, Quebec ve Norveç’in resmî doğum kayıtları, Wikimedia Commons kayıtları, Natural Earth."
+ },
+ "prof": {
+  "dna": "İsmin DNA’sı",
+  "after": "Adını aldığı",
+  "spellings": "Dünyadaki yazılışlar",
+  "audio": "Kaydedilmiş telaffuz",
+  "audioAny": "Kayıt",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Wikimedia Commons kaydı",
+  "derived": "Bu dildeki yazılış, bu ismi taşıyan tanınmış kişilerin Wikidata’da onu nasıl yazdığından alınmıştır.",
+  "inEnglish": "bu dilde henüz makale yok, İngilizcesi gösteriliyor",
+  "noTime": "Onomia’nın kapsadığı kayıtlarda bu isim için resmî doğum serisi yok.",
+  "complete": "Kaydın eksiksizliği",
+  "checked": "Veriler {d} tarihinde oluşturuldu",
+  "report": "Hata bildir",
+  "toc": "Bu sayfada",
+  "geo": "Coğrafya",
+  "faq": "Sorular",
+  "parts": {
+   "meaning": "Anlam (Vikipedi)",
+   "forms": "5+ dilde yazılış",
+   "sound": "Telaffuz",
+   "pop": "Resmî istatistik",
+   "bearers": "Tanınmış kişiler",
+   "variants": "Varyantlar"
+  },
+  "statOnly": "Bu isim yalnızca resmî doğum istatistiklerinden biliniyor: henüz ansiklopedik veri yok."
+ },
+ "letters": {
+  "index": "A–Z isimler",
+  "indexDesc": "Onomia’daki {n} ismin tamamı, dilinizin alfabesinde harf sırasıyla.",
+  "indexLead": "Veritabanında {n} isim. Harfler bu dilin alfabesini izler; başka yazıyla yazılan isimlerin kendi grupları vardır.",
+  "title": "{l} ile başlayan isimler",
+  "desc": "{l} ile başlayan {n} isim: anlam, köken, yazılışlar ve istatistik.",
+  "count": "Bu harfte {n} isim, {p} tanesinin tam makalesi var.",
+  "pagesOnly": "Tam makalesi olan isimler",
+  "noPages": "Bu harfte henüz tam makale yok.",
+  "all": "{n} isim daha",
+  "allLoad": "Tüm isimleri göster",
+  "loading": "Yükleniyor…",
+  "latin": "Latin alfabesi",
+  "other": "Diğer yazılar",
+  "otherScript": "Diğer karakterler",
+  "byGender": "Diğer listeler"
+ },
+ "cty": {
+  "indexTitle": "Ülkelere göre isimler — Onomia",
+  "indexH": "Ülkelere göre isimler",
+  "indexLead": "Her ülkenin tanınmış kişilerinin taşıdığı isimler ve resmî istatistiğin olduğu yerlerde ebeveynlerin bugün seçtikleri.",
+  "n": "{n} isim",
+  "reg": "resmî istatistik",
+  "title": "{cc} isimleri: popüler ve tarihî isimler",
+  "desc": "{cc} isimleri: resmî istatistiklere göre en çok verilen isimler ve ülkeden {n} tanınmış kişinin isimleri.",
+  "h1": "{cc} isimleri",
+  "lead": "Wikidata’da {cc} vatandaşı {p} tanınmış kişi arasında {n} farklı isim.",
+  "popH": "{y} yılında en çok verilen isimler",
+  "popSrc": "Kaynak: {src}.",
+  "girls": "Kızlar",
+  "boys": "Erkekler",
+  "bearH": "{cc} kaynaklı tanınmış kişilerin isimleri",
+  "bearSrc": "Wikidata’da {cc} vatandaşı kişiler, isme göre sayılmış.",
+  "quebec": "Quebec",
+  "ew": "İngiltere ve Galler"
+ },
+ "col": {
+  "indexTitle": "İsim koleksiyonları — Onomia",
+  "indexH": "Koleksiyonlar",
+  "indexLead": "Tahminle değil verilerle oluşturulan listeler: her isim, doğrulanabilir bir nedenle listede.",
+  "dataH": "İstatistik ve kayıtlardan",
+  "meaningH": "Anlama göre",
+  "moreH": "Keşfetmenin başka yolları",
+  "meaningNote": "Bir isim, İngilizce Vikipedi makalesi o kelime anlamına geldiğini ya da ondan türediğini söylediğinde anlam listesine girer.",
+  "title": "{t} — isim koleksiyonu",
+  "why": {
+   "langs": "{n} dilde yazılışı var",
+   "rise": "{cc}: {y0}–{y1} arasında ×{x}",
+   "peak": "zirve: {cc}, {y}",
+   "len": "{n} harf",
+   "girls": "doğumların %{p} kadarı kız",
+   "wp": "Vikipedi makalesine göre"
+  },
+  "items": {
+   "international": {
+    "t": "En uluslararası isimler",
+    "d": "20 ya da daha fazla dilde kendi yazılışı olan isimler."
+   },
+   "rising": {
+    "t": "Yükselen isimler",
+    "d": "Resmî istatistiklere göre son yılda on yıl öncesine göre en az iki kat sık verilen isimler."
+   },
+   "vintage": {
+    "t": "Eski isimler",
+    "d": "Resmî istatistiklerdeki zirvesi 1930’dan önce olan isimler."
+   },
+   "short": {
+    "t": "Kısa isimler",
+    "d": "Üç ya da daha az harfli belgelenmiş isimler."
+   },
+   "unisex": {
+    "t": "Kız ve erkek isimleri",
+    "d": "Kayıtlı doğumların dörtte biri ile dörtte üçü arasında kız olduğu isimler."
+   },
+   "biblical": {
+    "t": "Kutsal Kitap’tan isimler",
+    "d": "Vikipedi makalesinin Kutsal Kitap’la ilişkilendirdiği isimler."
+   },
+   "light": {
+    "t": "Işık anlamına gelen isimler",
+    "d": "Işık, aydınlık ya da parlak anlamına gelen isimler."
+   },
+   "peace": {
+    "t": "Barış anlamına gelen isimler",
+    "d": "Barış anlamına gelen isimler."
+   },
+   "victory": {
+    "t": "Zafer anlamına gelen isimler",
+    "d": "Zafer ya da galip anlamına gelen isimler."
+   },
+   "gift": {
+    "t": "Armağan anlamına gelen isimler",
+    "d": "Armağan ya da hediye anlamına gelen isimler."
+   },
+   "love": {
+    "t": "Sevgi anlamına gelen isimler",
+    "d": "Sevgi, sevgili ya da aziz anlamına gelen isimler."
+   },
+   "strong": {
+    "t": "Güç anlamına gelen isimler",
+    "d": "Güçlü, cesur ya da kudretli anlamına gelen isimler."
+   },
+   "flower": {
+    "t": "Çiçek isimleri",
+    "d": "Bir çiçek anlamına gelen isimler."
+   },
+   "star": {
+    "t": "Yıldız anlamına gelen isimler",
+    "d": "Yıldız anlamına gelen isimler."
+   },
+   "sea": {
+    "t": "Deniz isimleri",
+    "d": "Deniz ya da okyanus anlamına gelen isimler."
+   },
+   "king": {
+    "t": "Hükümdar isimleri",
+    "d": "Kral, kraliçe, prens ya da hükümdar anlamına gelen isimler."
+   },
+   "life": {
+    "t": "Hayat anlamına gelen isimler",
+    "d": "Hayat ya da canlı anlamına gelen isimler."
+   }
+  }
+ },
+ "story": {
+  "index": "Verilerle hikâyeler",
+  "indexTitle": "İsimler üzerine verilerle hikâyeler — Onomia",
+  "indexH": "Verilerle hikâyeler",
+  "indexLead": "Doğrudan resmî istatistiklerden ve Wikidata’dan oluşturulan, her sürümde güncellenen kısa yazılar.",
+  "all": "Tüm hikâyeler",
+  "srcLabels": "Wikidata’da her ismin dillere göre etiketlerinden sayıldı.",
+  "srcShare": "Aynı cinsiyetten 100.000 doğumda, resmî kayıtlardan.",
+  "srcRegs": "Kayıtlı doğumlarda kızların payı, resmî kayıtlardan.",
+  "srcVariants": "Wikidata’da bağlandığı şekliyle varyantlar.",
+  "cols": {
+   "name": "İsim",
+   "langs": "Diller",
+   "scripts": "Yazılar",
+   "decade": "On yıl",
+   "girls": "Kızlar",
+   "boys": "Erkekler",
+   "where": "Kayıt",
+   "peak": "İlk zirve",
+   "low": "En düşük",
+   "now": "Son",
+   "then": "O zaman",
+   "girlsPct": "%{p} kız",
+   "members": "{n} isim"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "En uluslararası isimler",
+    "lead": "Hangi isimlerin en çok dilde kendi yazılışı var – ve kaç yazı sistemini aşıyorlar."
+   },
+   "france-names-by-decade": {
+    "t": "1900’den bugüne Fransa: her on yılın öne çıkan isimleri",
+    "lead": "Fransız ulusal istatistik kurumuna göre her on yılın en çok verilen üç kız ve üç erkek ismi."
+   },
+   "most-given-names-latest-year": {
+    "t": "Son yılın en çok verilen isimleri",
+    "lead": "Onomia’nın kapsadığı her resmî kayıtta ilk on kız ve erkek ismi."
+   },
+   "names-that-came-back": {
+    "t": "Geri dönen isimler",
+    "lead": "1940’tan önce popüler olan, neredeyse kaybolan ve yeniden verilmeye başlayan isimler."
+   },
+   "names-that-changed-sex": {
+    "t": "Erkekten kıza (ve tersine) geçen isimler",
+    "lead": "Bir kaydın ilk ve son yirmi yılı arasında doğumlardaki kız payının en az yarı oranında değiştiği isimler."
+   },
+   "largest-name-families": {
+    "t": "En büyük isim aileleri",
+    "lead": "Bir isim, birçok akraba: Wikidata’da en çok varyantı bağlanmış isimler."
+   }
+  }
+ },
+ "today": {
+  "title": "Bugün Onomia’da — günün ismi ve keşifler",
+  "h1": "Bugün",
+  "lead": "Her gün yeni bir isim, yükselen bir isim, bir koleksiyon, bir ülke ve bir hikâye – Onomia’nın geri kalanıyla aynı kaynaklardan.",
+  "nameH": "Günün ismi",
+  "risingH": "Yükselen isim",
+  "colH": "Günün koleksiyonu",
+  "ctyH": "Günün ülkesi",
+  "storyH": "Günün hikâyesi",
+  "note": "Seçim UTC gece yarısı değişir ve belgelenmiş her isim kendi gününü yaşadıktan sonra tekrarlanır."
+ },
+ "search": {
+  "h1": "İsim ara",
+  "count": "{n} isim bulundu",
+  "empty": "En az iki harf yazın.",
+  "none": "“{q}” için sonuç bulunamadı. Başka bir yazılış deneyin: isimler Latin, Kiril, Yunan ve kendi yazılarında aranır.",
+  "full": "tam makale",
+  "brief": "kısa kayıt"
+ },
+ "saved": {
+  "h1": "Listem",
+  "compareAll": "Listeyi karşılaştır"
+ },
+ "finder": {
+  "popTop": "Son resmî yılda popüler"
+ },
+ "trendsLimits": "Yalnızca açık tarihî verisi olan kayıtlar gösterilir. Kayıtlar çok nadir isimleri yayımlamaz ve farklı yazılışları ayrı sayar.",
+ "soundNote": "Kayıtlar varsa Wikimedia Commons’tan gelir. Yoksa cihazınız ismi sesli okur: bu ses sentetiktir ve yalnızca yaklaşıktır.",
+ "cov": {
+  "h": "Veritabanında bugün neler var",
+  "names": "İsimler",
+  "pages": "Tam makaleler",
+  "meaning": "Bu dilde anlamı olan makaleler",
+  "ipa": "Kaynaklı IPA çevriyazısı olan isimler",
+  "audio": "Kaydedilmiş telaffuzu olan isimler",
+  "pop": "Resmî doğum istatistiği olan isimler",
+  "statOnly": "Yalnızca resmî istatistikten bilinen isimler",
+  "spelled": "{l} yazılışı olan isimler",
+  "regs": "Resmî doğum kayıtları"
+ },
+ "meth": "<h2>İsimler</h2><p>{n} isim Wikidata’dan (CC0) ve resmî doğum istatistiklerinden gelir. Aynı yazılışa sahip öğeler tek kayıt oluşturur; diğer yazılışlar varyant olarak bağlanmış ayrı kayıtlardır. Asla yazılış uydurmayız. Bir dilde ismin etiketi yoksa, Onomia o dilde Wikidata’da bu ismi taşıyan en az iki tanınmış kişinin kullandığı yazılışı gösterebilir; bu yazılış sayfada işaretlenir.</p><h2>Anlam</h2><p>Anlam ve tarihçe, sayfanın dilindeki isimle ilgili Vikipedi makalesinin girişinden bağlantıyla alıntılanır (CC BY-SA 4.0). O dilde makale yoksa İngilizcesi bir notla gösterilir; hiç yoksa sayfa bunu belirtir.</p><h2>Popülerlik</h2><p>Popülerlik olarak yalnızca resmî doğum kayıtları sayılır. Değerler, o yıl aynı cinsiyetten 100.000 çocukta doğumdur. Kayıtlar çok nadir isimleri yayımlamaz ve farklı yazılışları ayrı sayar.</p><h2>Tanınmış kişiler ve harita</h2><p>Tanınmış kişi sayıları Wikidata’dan gelir: bu ismi taşıyan kişiler, vatandaşlık ve doğum on yılına göre. İsmin kayıtlı tarihte nerede geçtiğini gösterir, bir nüfusta ne kadar yaygın olduğunu değil.</p><h2>Telaffuz</h2><p>IPA yalnızca Wikidata’da varsa gösterilir ({ipa} isim). Kayıtlar Wikimedia Commons’tan gelir. Yoksa Dinle düğmesi cihazınızın sentetik ve yaklaşık sesini kullanır.</p>"
+}

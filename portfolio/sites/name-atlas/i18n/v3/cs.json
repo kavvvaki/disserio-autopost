@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Jména A–Z",
+  "countries": "Země",
+  "map": "Mapa",
+  "finder": "Hledání jména",
+  "compare": "Porovnat",
+  "collections": "Sbírky",
+  "today": "Dnes",
+  "sound": "Výslovnost"
+ },
+ "home": {
+  "title": "Onomia — živý atlas jmen: význam, původ, zápisy a statistiky",
+  "description": "Encyklopedie {n} křestních jmen z celého světa: význam a původ se zdroji, zápisy v mnoha písmech, výslovnost, oficiální statistiky narození a země známých nositelů každého jména.",
+  "h1": "Živý atlas jmen",
+  "lead": "Význam, původ, zápisy v různých písmech, výslovnost a oficiální statistiky jmen z celého světa – ke každému údaji zdroj.",
+  "ph": "Například: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} jmen · {p} úplných článků · {l} jazyků · {s} oficiálních matrik narození",
+  "how": "Co databáze obsahuje",
+  "alpha": "Jména podle písmen",
+  "dayKick": "Jméno dne",
+  "mapAria": "Mapa světa: kde se nosí jméno {name}",
+  "mapLead": "{name} v místním zápisu každé země, kde ho nosí známí lidé nebo ho počítají oficiální matriky.",
+  "legend": "Známí lidé s tímto jménem",
+  "less": "méně",
+  "more": "více",
+  "mapOpen": "Otevřít mapu",
+  "bearers": "Známí nositelé",
+  "peakIn": "Vrchol: {cc}",
+  "readArticle": "Přečíst celý článek",
+  "localH": "Jména: {cc}",
+  "bearersDec": "Nositelé podle desetiletí narození",
+  "bearersDecSrc": "Známí lidé s tímto jménem ve Wikidatech, podle roku narození.",
+  "colH": "Sbírky",
+  "colAll": "Všechny sbírky",
+  "ctyH": "Země",
+  "ctyAll": "Všechny země",
+  "storyH": "Příběhy v číslech",
+  "storyAll": "Všechny příběhy",
+  "aboutDay": "O jménu {name}"
+ },
+ "foot": {
+  "explore": "Prozkoumat",
+  "note": "Onomia ukazuje jen to, co říkají zdroje: významy z Wikipedie, jména a známé lidi z Wikidat, narození od národních statistických úřadů. Zápisy převzaté ze jmen nositelů jsou označeny.",
+  "data": "Data: Wikidata (CC0), Wikipedie (CC BY-SA 4.0), oficiální matriky narození Spojených států, Anglie a Walesu, Irska, Francie, Québecu a Norska, nahrávky z Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "DNA jména",
+  "after": "Pojmenováno po",
+  "spellings": "Zápisy ve světě",
+  "audio": "Nahraná výslovnost",
+  "audioAny": "Nahrávka",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Nahrávka z Wikimedia Commons",
+  "derived": "Zápis v tomto jazyce vychází z toho, jak jméno ve Wikidatech píší jeho známí nositelé.",
+  "inEnglish": "článek v tomto jazyce zatím není, zobrazen anglický",
+  "noTime": "Matriky, které Onomia pokrývá, nemají pro toto jméno oficiální řadu narození.",
+  "complete": "Úplnost záznamu",
+  "checked": "Data sestavena {d}",
+  "report": "Nahlásit chybu",
+  "toc": "Na této stránce",
+  "geo": "Geografie",
+  "faq": "Otázky",
+  "parts": {
+   "meaning": "Význam (Wikipedie)",
+   "forms": "Zápisy v 5+ jazycích",
+   "sound": "Výslovnost",
+   "pop": "Oficiální statistiky",
+   "bearers": "Známí lidé",
+   "variants": "Varianty"
+  },
+  "statOnly": "Toto jméno je známo jen z oficiálních statistik narození: encyklopedická data zatím nejsou."
+ },
+ "letters": {
+  "index": "Jména A–Z",
+  "indexDesc": "Všech {n} křestních jmen v Onomii podle písmen, v abecedě vašeho jazyka.",
+  "indexLead": "V databázi je {n} jmen. Písmena odpovídají abecedě tohoto jazyka; jména v jiném písmu mají vlastní skupiny.",
+  "title": "Jména na {l}",
+  "desc": "{n} křestních jmen na {l}: význam, původ, zápisy a statistiky.",
+  "count": "Na toto písmeno {n} jmen, z toho {p} s úplným článkem.",
+  "pagesOnly": "Jména s úplným článkem",
+  "noPages": "Na toto písmeno zatím nejsou úplné články.",
+  "all": "Dalších {n} jmen",
+  "allLoad": "Zobrazit všechna jména",
+  "loading": "Načítání…",
+  "latin": "Latinka",
+  "other": "Jiná písma",
+  "otherScript": "Jiné znaky",
+  "byGender": "Další seznamy"
+ },
+ "cty": {
+  "indexTitle": "Jména podle zemí — Onomia",
+  "indexH": "Jména podle zemí",
+  "indexLead": "Jaká jména nosí známí lidé každé země a co dnes vybírají rodiče tam, kde existují oficiální statistiky.",
+  "n": "{n} jmen",
+  "reg": "oficiální statistiky",
+  "title": "Jména: {cc} – oblíbená a historická",
+  "desc": "Jména ({cc}): nejčastější podle oficiálních statistik a jména {n} známých lidí ze země.",
+  "h1": "Jména: {cc}",
+  "lead": "{n} různých křestních jmen mezi {p} známými lidmi s občanstvím ({cc}) ve Wikidatech.",
+  "popH": "Nejčastější jména roku {y}",
+  "popSrc": "Zdroj: {src}.",
+  "girls": "Dívky",
+  "boys": "Chlapci",
+  "bearH": "Jména známých lidí ({cc})",
+  "bearSrc": "Lidé s občanstvím ({cc}) ve Wikidatech, počítáni podle křestního jména.",
+  "quebec": "Québec",
+  "ew": "Anglie a Wales"
+ },
+ "col": {
+  "indexTitle": "Sbírky jmen — Onomia",
+  "indexH": "Sbírky",
+  "indexLead": "Seznamy z dat, ne z dohadů: každé jméno je v seznamu z ověřitelného důvodu.",
+  "dataH": "Ze statistik a záznamů",
+  "meaningH": "Podle významu",
+  "moreH": "Další způsoby procházení",
+  "meaningNote": "Jméno se do seznamu podle významu dostane, když jeho anglický článek na Wikipedii říká, že znamená to slovo nebo z něj pochází.",
+  "title": "{t} — sbírka jmen",
+  "why": {
+   "langs": "zápis v {n} jazycích",
+   "rise": "{cc}: ×{x} od {y0} do {y1}",
+   "peak": "vrchol: {cc}, {y}",
+   "len": "písmen: {n}",
+   "girls": "dívky tvoří {p} % narození",
+   "wp": "podle článku na Wikipedii"
+  },
+  "items": {
+   "international": {
+    "t": "Nejmezinárodnější jména",
+    "d": "Jména s vlastním zápisem ve 20 a více jazycích."
+   },
+   "rising": {
+    "t": "Jména na vzestupu",
+    "d": "Jména dávaná v posledním roce aspoň dvakrát častěji než před deseti lety, podle oficiálních statistik."
+   },
+   "vintage": {
+    "t": "Staromódní jména",
+    "d": "Jména, jejichž vrchol v oficiálních statistikách nastal před rokem 1930."
+   },
+   "short": {
+    "t": "Krátká jména",
+    "d": "Doložená jména o třech nebo méně písmenech."
+   },
+   "unisex": {
+    "t": "Jména pro dívky i chlapce",
+    "d": "Jména, u nichž dívky tvoří čtvrtinu až tři čtvrtiny zaznamenaných narození."
+   },
+   "biblical": {
+    "t": "Jména z Bible",
+    "d": "Jména, která jejich článek na Wikipedii spojuje s Biblí."
+   },
+   "light": {
+    "t": "Jména znamenající světlo",
+    "d": "Jména znamenající světlo, jasný nebo zářící."
+   },
+   "peace": {
+    "t": "Jména znamenající mír",
+    "d": "Jména znamenající mír."
+   },
+   "victory": {
+    "t": "Jména znamenající vítězství",
+    "d": "Jména znamenající vítězství nebo vítěze."
+   },
+   "gift": {
+    "t": "Jména znamenající dar",
+    "d": "Jména znamenající dar nebo daný."
+   },
+   "love": {
+    "t": "Jména znamenající lásku",
+    "d": "Jména znamenající lásku, milovaný nebo drahý."
+   },
+   "strong": {
+    "t": "Jména znamenající sílu",
+    "d": "Jména znamenající silný, statečný nebo mocný."
+   },
+   "flower": {
+    "t": "Květinová jména",
+    "d": "Jména znamenající květinu."
+   },
+   "star": {
+    "t": "Jména znamenající hvězdu",
+    "d": "Jména znamenající hvězdu."
+   },
+   "sea": {
+    "t": "Jména moře",
+    "d": "Jména znamenající moře nebo oceán."
+   },
+   "king": {
+    "t": "Královská jména",
+    "d": "Jména znamenající krále, královnu, prince nebo vládce."
+   },
+   "life": {
+    "t": "Jména znamenající život",
+    "d": "Jména znamenající život nebo živý."
+   }
+  }
+ },
+ "story": {
+  "index": "Příběhy v číslech",
+  "indexTitle": "Příběhy v číslech o jménech — Onomia",
+  "indexH": "Příběhy v číslech",
+  "indexLead": "Krátké články sestavené přímo z oficiálních statistik a Wikidat, aktualizované s každou verzí.",
+  "all": "Všechny příběhy",
+  "srcLabels": "Spočítáno z jazykových štítků každého jména ve Wikidatech.",
+  "srcShare": "Narození na 100 000 téhož pohlaví, z oficiálních matrik.",
+  "srcRegs": "Podíl dívek mezi zaznamenanými narozeními, z oficiálních matrik.",
+  "srcVariants": "Varianty, jak jsou propojeny ve Wikidatech.",
+  "cols": {
+   "name": "Jméno",
+   "langs": "Jazyky",
+   "scripts": "Písma",
+   "decade": "Desetiletí",
+   "girls": "Dívky",
+   "boys": "Chlapci",
+   "where": "Matrika",
+   "peak": "Raný vrchol",
+   "low": "Minimum",
+   "now": "Naposledy",
+   "then": "Tehdy",
+   "girlsPct": "dívek {p}",
+   "members": "jmen: {n}"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Nejmezinárodnější jména",
+    "lead": "Která jména mají vlastní zápis v nejvíce jazycích – a kolik písem překračují."
+   },
+   "france-names-by-decade": {
+    "t": "Francie od roku 1900 po dnešek: nejčastější jména každého desetiletí",
+    "lead": "Tři nejčastější dívčí a chlapecká jména v každém desetiletí podle francouzského statistického úřadu."
+   },
+   "most-given-names-latest-year": {
+    "t": "Nejčastější jména posledního roku",
+    "lead": "Prvních deset dívčích a chlapeckých jmen v každé oficiální matrice, kterou Onomia pokrývá."
+   },
+   "names-that-came-back": {
+    "t": "Jména, která se vrátila",
+    "lead": "Jména oblíbená před rokem 1940, která téměř zmizela a znovu se dávají."
+   },
+   "names-that-changed-sex": {
+    "t": "Jména, která přešla od chlapců k dívkám (a zpět)",
+    "lead": "Jména, u nichž se podíl dívek mezi narozeními posunul alespoň o polovinu mezi prvními a posledními dvaceti lety matriky."
+   },
+   "largest-name-families": {
+    "t": "Největší rodiny jmen",
+    "lead": "Jedno jméno, mnoho příbuzných: jména s nejvíce variantami propojenými ve Wikidatech."
+   }
+  }
+ },
+ "today": {
+  "title": "Dnes v Onomii — jméno dne a objevy",
+  "h1": "Dnes",
+  "lead": "Každý den nové jméno, jméno na vzestupu, sbírka, země a příběh – ze stejných zdrojů jako zbytek Onomie.",
+  "nameH": "Jméno dne",
+  "risingH": "Jméno na vzestupu",
+  "colH": "Sbírka dne",
+  "ctyH": "Země dne",
+  "storyH": "Příběh dne",
+  "note": "Výběr se mění o půlnoci UTC a opakuje se, až každé doložené jméno mělo svůj den."
+ },
+ "search": {
+  "h1": "Hledat jména",
+  "count": "Nalezeno jmen: {n}",
+  "empty": "Napište aspoň dvě písmena.",
+  "none": "Pro „{q}“ nic nenalezeno. Zkuste jiný zápis: jména se hledají latinkou, cyrilicí, řeckým i vlastním písmem.",
+  "full": "úplný článek",
+  "brief": "krátký záznam"
+ },
+ "saved": {
+  "h1": "Můj seznam",
+  "compareAll": "Porovnat seznam"
+ },
+ "finder": {
+  "popTop": "Oblíbené v posledním oficiálním roce"
+ },
+ "trendsLimits": "Zobrazují se jen matriky s otevřenými historickými daty. Matriky nezveřejňují velmi vzácná jména a různé zápisy počítají zvlášť.",
+ "soundNote": "Nahrávky pocházejí z Wikimedia Commons, pokud existují. Jinak jméno přečte vaše zařízení: ten hlas je syntetický a jen přibližný.",
+ "cov": {
+  "h": "Co databáze obsahuje dnes",
+  "names": "Křestní jména",
+  "pages": "Úplné články",
+  "meaning": "Články s významem v tomto jazyce",
+  "ipa": "Jména s doloženým přepisem IPA",
+  "audio": "Jména s nahranou výslovností",
+  "pop": "Jména s oficiální statistikou narození",
+  "statOnly": "Jména známá jen z oficiálních statistik",
+  "spelled": "Jména se zápisem v jazyce: {l}",
+  "regs": "Oficiální matriky narození"
+ },
+ "meth": "<h2>Jména</h2><p>{n} křestních jmen pochází z Wikidat (CC0) a z oficiálních statistik narození. Položky se stejným zápisem tvoří jeden záznam; jiné zápisy jsou samostatné záznamy propojené jako varianty. Zápisy si nikdy nevymýšlíme. Pokud jazyk nemá pro jméno štítek, může Onomia ukázat zápis, který v tomto jazyce ve Wikidatech používají aspoň dva známí nositelé jména; na stránce je označen.</p><h2>Význam</h2><p>Význam a historie se citují z úvodu článku Wikipedie o jménu v jazyce stránky (CC BY-SA 4.0) s odkazem. Pokud článek v tomto jazyce není, zobrazí se anglický s upozorněním; pokud není žádný, stránka to uvádí.</p><h2>Oblíbenost</h2><p>Za oblíbenost se považují jen oficiální matriky narození. Hodnoty jsou narození na 100 000 dětí téhož pohlaví v daném roce. Matriky nezveřejňují velmi vzácná jména a různé zápisy počítají zvlášť.</p><h2>Známí lidé a mapa</h2><p>Počty známých lidí pocházejí z Wikidat: lidé s tímto křestním jménem podle občanství a desetiletí narození. Ukazují, kde se jméno objevuje v zaznamenané historii, ne jak běžné je v populaci.</p><h2>Výslovnost</h2><p>IPA se zobrazuje jen tam, kde ji mají Wikidata ({ipa} jmen). Nahrávky pocházejí z Wikimedia Commons. Jinak tlačítko Poslechnout používá syntetický a přibližný hlas vašeho zařízení.</p>"
+}

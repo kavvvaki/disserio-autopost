@@ -1,6 +1,8 @@
 // Shared helpers for Onomia v2 in the browser.
 export const C = JSON.parse(document.getElementById('cfg').textContent);
-export const U = C.U;
+// interface strings: one cached file per locale; modules read U lazily, after uiReady
+export const U = {};
+export const uiReady = fetch(C.ui).then((r) => r.json()).then((j) => Object.assign(U, j)).catch(() => U);
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,7 +19,6 @@ export function getJSON(url) {
 export const SHARDS = C.shards;
 export function shardOf(k) { let h = 5381; for (let i = 0; i < k.length; i++) h = ((h * 33) ^ k.charCodeAt(i)) >>> 0; return h % SHARDS; }
 export async function record(k) { const s = await getJSON(`${C.shard}${shardOf(k)}.json?v=${C.sv}`); return s[k] ? { k, ...s[k] } : null; }
-export const idx = () => getJSON(C.idx);
 export const facets = () => getJSON(C.facets);
 export const geo = () => getJSON(C.geo);
 export const disp = (r) => (r.L && r.L[C.loc]) || r.n;
@@ -27,7 +28,7 @@ const cap = (s) => (s ? s.charAt(0).toLocaleUpperCase(C.loc) + s.slice(1) : s);
 export const scrs = (r) => (r.scr || []).filter((c) => C.loc === 'en' || !c.startsWith('~'));
 export const lngs = (r) => (r.lng || []).filter((c) => C.loc === 'en' || !c.startsWith('~'));
 export const langName = (c) => { if (!c) return ''; if (c.startsWith('~')) return c.slice(1); try { const v = dn('language')?.of(c); return v && v !== c ? cap(v) : c; } catch { return c; } };
-export const regionName = (c) => { try { return dn('region')?.of(c) || c; } catch { return c; } };
+export const regionName = (c) => { if (C.hist?.[c]) return C.hist[c]; try { return dn('region')?.of(c) || c; } catch { return c; } };
 export const scriptName = (c) => { if (!/^[A-Z][a-z]{3}$/.test(c)) return c; try { return cap(dn('script')?.of(c) || c); } catch { return c; } };
 export const ccIso = (cc) => cc.toUpperCase();
 export const icon = (n) => ({
@@ -35,7 +36,7 @@ export const icon = (n) => ({
   stop: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>',
   x: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
 }[n] || '');
-export const SERIES = ['#394FD6', '#8A70E8', '#FF796B', '#151B2E'];
+export const SERIES = ['#2F5BEA', '#7A5AF8', '#E4572E', '#1B1F2A'];
 
 // ---- local storage (collections, compare) ----
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
@@ -63,14 +64,41 @@ export function speak(text, lang, { onstart, onend, onboundary } = {}) {
   speechSynthesis.speak(u); return true;
 }
 
-// ---- name picker (shared by tools): attaches suggestions to an input; calls onPick(row) ----
+// ---- search over every spelling of every name (sharded by the first two letters of a Latin key) ----
+const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', ґ: 'g', д: 'd', е: 'e', ё: 'e', є: 'ye', ж: 'zh', з: 'z', и: 'i', і: 'i', ї: 'yi', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya', ә: 'a', ғ: 'g', қ: 'k', ң: 'n', ө: 'o', ұ: 'u', ү: 'u', һ: 'h', ђ: 'dj', ј: 'j', љ: 'lj', њ: 'nj', ћ: 'c', џ: 'dz' };
+const GRK = { α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', θ: 'th', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f', χ: 'ch', ψ: 'ps', ω: 'o' };
+export const skey = (s) => { const t = fold(s).replace(/[\u0300-\u036f]/g, ''); let o = ''; for (const ch of t) o += CYR[ch] ?? GRK[ch] ?? ch; return o.replace(/[\s'’\-.]/g, ''); };
+const sshard = (k) => { const c = k.charAt(0); if (/[a-z]/.test(c)) { const d = k.charAt(1); return /[a-z]/.test(d) ? c + d : `${c}_`; } return `x${((k.codePointAt(0) || 0) % 512).toString(16)}`; };
+export const minQ = (q) => (/^[a-z]/.test(skey(q)) ? 2 : 1);
+// Rows [k, form, pg, g, score, latin]; one per name, best match first: exact, then prefix; articles first, then score.
+export async function findNames(q, limit = 50) {
+  const key = skey(q); if (key.length < minQ(q)) return [];
+  const rows = await getJSON(`${C.sx}${sshard(key)}.json?v=${C.sv}`).catch(() => []);
+  const best = new Map();
+  for (const r of rows) {
+    const fk = skey(r[1]); if (!fk.startsWith(key)) continue;
+    const s = (fk === key ? 0 : 1) * 1e6 + (r[2] ? 0 : 5e5) - r[4];
+    const o = best.get(r[0]); if (!o || s < o.s || (s === o.s && r[1] === q)) best.set(r[0], { r, s });
+  }
+  return [...best.values()].sort((a, b) => a.s - b.s).slice(0, limit).map((x) => x.r);
+}
+// Spellings of names in the page language (64 small shards), for lists built in the browser.
+export async function displays(keys) {
+  const need = [...new Set(keys.map((k) => shardOf(k) % 64))];
+  const parts = await Promise.all(need.map((i) => getJSON(`${C.dl}${i}.json?v=${C.sv}`).catch(() => ({}))));
+  const m = new Map(); for (const p of parts) for (const [k, v] of Object.entries(p)) m.set(k, v); return m;
+}
+
+// ---- name picker (shared by tools): attaches suggestions to an input; calls onPick([k, label]) ----
 export function picker(input, onPick) {
   const box = document.createElement('div'); box.className = 'sres'; box.hidden = true; box.setAttribute('role', 'listbox'); input.parentElement.append(box);
-  let rows = [], sel = -1;
+  let rows = [], sel = -1, seq = 0;
   const render = async () => {
-    const q = fold(input.value.trim()); if (!q) { box.hidden = true; return; }
-    const I = await idx(); rows = searchRows(I, q, 'name').slice(0, 8); sel = rows.length ? 0 : -1;
-    box.innerHTML = rows.length ? rows.map((r, i) => `<a href="#" role="option" data-i="${i}" aria-selected="${i === sel}"><b>${esc(r[1])}</b>${r[2] ? `<small>${esc(r[2])}</small>` : ''}<em>${esc(U.g[`${r[3]}Short`] || '')}</em></a>`).join('') : `<p>${esc(fill(U.search.none, { q: input.value }))}</p>`;
+    const v = input.value.trim(); const my = ++seq; if (!v) { box.hidden = true; return; }
+    const found = (await findNames(v, 8)); if (my !== seq) return;
+    const D = await displays(found.map((r) => r[0])); if (my !== seq) return;
+    rows = found.map((r) => [r[0], D.get(r[0]) || r[1], r[5], r[3], r[2]]); sel = rows.length ? 0 : -1;
+    box.innerHTML = rows.length ? rows.map((r, i) => `<a href="#" role="option" data-i="${i}" aria-selected="${i === sel}"><b>${esc(r[1])}</b>${r[2] !== r[1] ? `<small>${esc(r[2])}</small>` : ''}<em>${esc(U.g[`${r[3]}Short`] || '')}</em></a>`).join('') : `<p>${esc(v.length < 2 ? U.v3.search.empty : fill(U.search.none, { q: v }))}</p>`;
     box.hidden = false;
   };
   const choose = (i) => { const r = rows[i]; if (!r) return; box.hidden = true; input.value = r[1]; input.dataset.k = r[0]; onPick(r); };
@@ -82,24 +110,4 @@ export function picker(input, onPick) {
   });
   box.addEventListener('mousedown', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); choose(+a.dataset.i); } });
   input.addEventListener('blur', () => setTimeout(() => { box.hidden = true; }, 150));
-}
-// Rank index rows for a folded query. Row: [k, display, latin, g, pg, origins, countries]
-export function searchRows(I, q, mode) {
-  const out = [];
-  if (mode === 'language') {
-    const codes = new Set(); for (const r of I) for (const c of r[5].split(' ')) if (c && fold(langName(c)).startsWith(q)) codes.add(c);
-    for (const r of I) if (r[5].split(' ').some((c) => codes.has(c))) out.push([r, r[4] ? 0 : 1]);
-  } else if (mode === 'country') {
-    const isos = new Set(); for (const r of I) for (const c of r[6].split(' ')) if (c && fold(regionName(c)).startsWith(q)) isos.add(c);
-    for (const r of I) if (r[6].split(' ')[0] && isos.has(r[6].split(' ')[0])) out.push([r, r[4] ? 0 : 1]);
-  } else {
-    for (const r of I) {
-      const a = fold(r[1]), b = r[2] ? fold(r[2]) : '';
-      let s = -1;
-      if (a === q || b === q) s = 0; else if (a.startsWith(q) || b.startsWith(q)) s = 1; else if (q.length > 2 && (a.includes(q) || b.includes(q))) s = 3;
-      if (s >= 0) out.push([r, s * 2 + (r[4] ? 0 : 1)]);
-    }
-  }
-  out.sort((x, y) => x[1] - y[1]);
-  return out.map((x) => x[0]);
 }

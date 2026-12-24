@@ -21,7 +21,7 @@ jobs:
           - { site: corporate-bs, deploy: corporatebs, test: corporatebs }
           - { site: spend-it-all, deploy: spenditall, test: spenditall }
           - { site: amoria, deploy: amoria, test: amoria }
-          - { site: name-atlas, deploy: onomia, test: onomia }
+          - { site: name-atlas, deploy: onomia, test: onomia, perlocale: true }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -29,7 +29,25 @@ jobs:
       - run: npm ci
       - run: node --test tests/${{ matrix.test }}.test.mjs
       - run: node tools/static/export.mjs ${{ matrix.site }}
+        if: ${{ !matrix.perlocale }}
+      # Big sites: one locale at a time (each locale is its own Worker), so the runner never holds the whole site.
+      # The first locale is the main Worker's: it carries the shared data, sitemaps and the root.
+      - name: Build and deploy one locale at a time
+        if: ${{ matrix.perlocale }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SITE: ${{ matrix.site }}
+          DEPLOY: ${{ matrix.deploy }}
+        run: |
+          first=1
+          for l in $(node -e "import('./sites/' + process.env.SITE + '/site.config.mjs').then((m) => console.log(m.default.locales.join(' ')))"); do
+            RENDER_LOCALES=$l node tools/static/export.mjs "$SITE"
+            if [ -n "$first" ]; then npx wrangler deploy --config "deploy/$DEPLOY/wrangler.jsonc"; first=; fi
+            for c in dist-static/_shards/*.jsonc; do if [ -f "$c" ]; then node tools/static/free-routes.mjs "$c"; npx wrangler deploy --config "$c"; fi; done
+          done
       - name: Deploy
+        if: ${{ !matrix.perlocale }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

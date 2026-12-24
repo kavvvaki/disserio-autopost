@@ -9,7 +9,7 @@ export const SITES = [
   { name: 'Mycora', host: 'mycora.disserio.com', dir: 'fungi-atlas', pages: ['/ru/', '/en/'] },
   { name: 'Faunary', host: 'faunary.disserio.com', dir: 'animal-atlas', pages: ['/ru/', '/en/'] },
   { name: 'Roomtrace', host: 'planner.disserio.com', dir: 'home-planner', pages: ['/ru/', '/en/'] },
-  { name: 'Onomia', host: 'onomia.disserio.com', dir: 'name-atlas', pages: ['/en/', '/ru/', '/en/name/maria/', '/de/discover/', '/fr/map/', '/es/trends/', '/en/compare/?n=maria%2Cmary', '/ar/', '/ja/name/john/'] },
+  { name: 'Onomia', host: 'onomia.disserio.com', dir: 'name-atlas', pages: ['/en/', '/ru/', '/ru/names/u410/', '/en/name/maria/', '/kk/', '/ru/country/kz/', '/de/discover/', '/fr/map/', '/es/collection/rising/', '/ar/', '/ja/today/', '/en/search/?q=aigerim', '/en/compare/?n=maria%2Cmary'] },
   { name: 'Mechanica', host: 'mechanica.disserio.com', dir: 'mechanica', pages: ['/ru/', '/en/', '/kk/', '/ru/pricing/', '/ru/gear-generator/'] },
 ];
 export const WIDTHS = [[1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [360, 780]];

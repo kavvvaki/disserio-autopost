@@ -2,8 +2,8 @@
 // (Wikidata) or official-register countries. Zoom with wheel, pinch, buttons and keyboard; pan by drag.
 import { $, $$, esc, fill, U, C, nf, geo, record, regionName, disp } from './core.js';
 
-const RAMP = ['#30409E', '#394FD6', '#6D5FE0', '#8A70E8', '#D7ED73'];
-const REG = { us: 'US', no: 'NO', fr: 'FR', ie: 'IE' };
+const RAMP = ['var(--m1)', 'var(--m2)', 'var(--m3)', 'var(--m4)', 'var(--m5)'];
+const REG = C.regIso;
 export async function mountMap(el, { k, mini = false, light = false, list = null, layer = 'b', onCountry } = {}) {
   const G = await geo().catch(() => null); if (!G) { el.innerHTML = `<p class="muted">${esc(U.common.error)}</p>`; return null; }
   el.innerHTML = `<svg viewBox="0 0 ${G.w} ${G.h}" role="img"><g class="vp">${Object.entries(G.c).map(([iso, c]) => `<path class="cty" data-iso="${iso}" d="${c.d}"/>`).join('')}</g></svg>${mini ? '' : `<div class="mctl"><button type="button" data-z="1" aria-label="${esc(U.map.zoomIn)}"><svg class="i" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button><button type="button" data-z="-1" aria-label="${esc(U.map.zoomOut)}"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button type="button" data-z="0" aria-label="${esc(U.map.reset)}"><svg class="i" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 4v4h4"/></svg></button></div>`}`;

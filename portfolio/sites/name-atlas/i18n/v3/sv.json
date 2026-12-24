@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Namn A–Ö",
+  "countries": "Länder",
+  "map": "Karta",
+  "finder": "Namnsökaren",
+  "compare": "Jämför",
+  "collections": "Samlingar",
+  "today": "I dag",
+  "sound": "Uttal"
+ },
+ "home": {
+  "title": "Onomia — namnens levande atlas: betydelse, ursprung, stavningar och statistik",
+  "description": "Ett uppslagsverk med {n} förnamn från hela världen: betydelse och ursprung med källor, stavningar i många skriftsystem, uttal, officiell födelsestatistik och länderna för kända personer som bär varje namn.",
+  "h1": "Namnens levande atlas",
+  "lead": "Betydelse, ursprung, stavningar i olika skrifter, uttal och officiell statistik för namn från hela världen – med en källa för varje uppgift.",
+  "ph": "Till exempel: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} namn · {p} fullständiga artiklar · {l} språk · {s} officiella födelseregister",
+  "how": "Vad databasen innehåller",
+  "alpha": "Namn per bokstav",
+  "dayKick": "Dagens namn",
+  "mapAria": "Världskarta: var namnet {name} bärs",
+  "mapLead": "{name} i den lokala stavningen i varje land där kända personer bär det eller officiella register räknar det.",
+  "legend": "Kända personer med det här namnet",
+  "less": "färre",
+  "more": "fler",
+  "mapOpen": "Öppna kartan",
+  "bearers": "Kända namnbärare",
+  "peakIn": "Topp i {cc}",
+  "readArticle": "Läs hela artikeln",
+  "localH": "Namn från {cc}",
+  "bearersDec": "Namnbärare per födelsedecennium",
+  "bearersDecSrc": "Kända personer med det här namnet i Wikidata, efter födelseår.",
+  "colH": "Samlingar",
+  "colAll": "Alla samlingar",
+  "ctyH": "Länder",
+  "ctyAll": "Alla länder",
+  "storyH": "Berättelser i siffror",
+  "storyAll": "Alla berättelser",
+  "aboutDay": "Om namnet {name}"
+ },
+ "foot": {
+  "explore": "Utforska",
+  "note": "Onomia visar bara vad källorna säger: betydelser från Wikipedia, namn och kända personer från Wikidata, födslar från nationella statistikmyndigheter. Stavningar som hämtats från namnbärarnas namn är markerade.",
+  "data": "Data: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), officiella födelseregister i USA, England och Wales, Irland, Frankrike, Québec och Norge, inspelningar från Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "Namnets DNA",
+  "after": "Uppkallat efter",
+  "spellings": "Stavningar i världen",
+  "audio": "Inspelat uttal",
+  "audioAny": "Inspelning",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Inspelning från Wikimedia Commons",
+  "derived": "Stavningen på det här språket kommer från hur kända personer med namnet skriver det i Wikidata.",
+  "inEnglish": "ingen artikel på det här språket ännu, visas på engelska",
+  "noTime": "Registren som Onomia täcker har ingen officiell födelseserie för det här namnet.",
+  "complete": "Postens fullständighet",
+  "checked": "Data skapade {d}",
+  "report": "Rapportera ett fel",
+  "toc": "På den här sidan",
+  "geo": "Geografi",
+  "faq": "Frågor",
+  "parts": {
+   "meaning": "Betydelse (Wikipedia)",
+   "forms": "Stavningar på 5+ språk",
+   "sound": "Uttal",
+   "pop": "Officiell statistik",
+   "bearers": "Kända personer",
+   "variants": "Varianter"
+  },
+  "statOnly": "Det här namnet är bara känt från officiell födelsestatistik: inga uppslagsdata ännu."
+ },
+ "letters": {
+  "index": "Namn A–Ö",
+  "indexDesc": "Alla {n} förnamn i Onomia per bokstav, i ditt språks alfabet.",
+  "indexLead": "{n} namn i databasen. Bokstäverna följer det här språkets alfabet; namn i en annan skrift har egna grupper.",
+  "title": "Namn som börjar på {l}",
+  "desc": "{n} förnamn som börjar på {l}: betydelse, ursprung, stavningar och statistik.",
+  "count": "{n} namn på den här bokstaven, {p} med fullständig artikel.",
+  "pagesOnly": "Namn med fullständig artikel",
+  "noPages": "Inga fullständiga artiklar på den här bokstaven ännu.",
+  "all": "{n} namn till",
+  "allLoad": "Visa alla namn",
+  "loading": "Laddar…",
+  "latin": "Latinsk skrift",
+  "other": "Andra skrifter",
+  "otherScript": "Andra tecken",
+  "byGender": "Andra listor"
+ },
+ "cty": {
+  "indexTitle": "Namn per land — Onomia",
+  "indexH": "Namn per land",
+  "indexLead": "Vilka namn kända personer i varje land bär, och vad föräldrar väljer i dag där officiell statistik finns.",
+  "n": "{n} namn",
+  "reg": "officiell statistik",
+  "title": "Namn i {cc}: populära och historiska namn",
+  "desc": "Namn i {cc}: de vanligaste namnen enligt officiell statistik och namnen på {n} kända personer från landet.",
+  "h1": "Namn i {cc}",
+  "lead": "{n} olika förnamn bland {p} kända personer med medborgarskap i {cc} i Wikidata.",
+  "popH": "Vanligaste namnen {y}",
+  "popSrc": "Källa: {src}.",
+  "girls": "Flickor",
+  "boys": "Pojkar",
+  "bearH": "Namn på kända personer från {cc}",
+  "bearSrc": "Personer med medborgarskap i {cc} i Wikidata, räknade efter förnamn.",
+  "quebec": "Québec",
+  "ew": "England och Wales"
+ },
+ "col": {
+  "indexTitle": "Namnsamlingar — Onomia",
+  "indexH": "Samlingar",
+  "indexLead": "Listor byggda på data, inte gissningar: varje namn finns i en lista av ett skäl som går att kontrollera.",
+  "dataH": "Från statistik och register",
+  "meaningH": "Efter betydelse",
+  "moreH": "Fler sätt att bläddra",
+  "meaningNote": "Ett namn hamnar i en betydelselista när dess engelska Wikipedia-artikel säger att det betyder eller kommer från det ordet.",
+  "title": "{t} — namnsamling",
+  "why": {
+   "langs": "stavas på {n} språk",
+   "rise": "{cc}: ×{x} från {y0} till {y1}",
+   "peak": "topp i {cc} {y}",
+   "len": "{n} bokstäver",
+   "girls": "{p} % av födslarna är flickor",
+   "wp": "enligt Wikipedia-artikeln"
+  },
+  "items": {
+   "international": {
+    "t": "De mest internationella namnen",
+    "d": "Namn med egen stavning på 20 eller fler språk."
+   },
+   "rising": {
+    "t": "Namn på uppgång",
+    "d": "Namn som gavs minst dubbelt så ofta det senaste året som tio år tidigare, enligt officiell statistik."
+   },
+   "vintage": {
+    "t": "Gammaldags namn",
+    "d": "Namn vars topp i officiell statistik låg före 1930."
+   },
+   "short": {
+    "t": "Korta namn",
+    "d": "Belagda namn med tre bokstäver eller färre."
+   },
+   "unisex": {
+    "t": "Namn för flickor och pojkar",
+    "d": "Namn där flickor utgör mellan en fjärdedel och tre fjärdedelar av registrerade födslar."
+   },
+   "biblical": {
+    "t": "Namn från Bibeln",
+    "d": "Namn som deras Wikipedia-artikel kopplar till Bibeln."
+   },
+   "light": {
+    "t": "Namn som betyder ljus",
+    "d": "Namn som betyder ljus, klar eller strålande."
+   },
+   "peace": {
+    "t": "Namn som betyder fred",
+    "d": "Namn som betyder fred."
+   },
+   "victory": {
+    "t": "Namn som betyder seger",
+    "d": "Namn som betyder seger eller segrare."
+   },
+   "gift": {
+    "t": "Namn som betyder gåva",
+    "d": "Namn som betyder gåva eller given."
+   },
+   "love": {
+    "t": "Namn som betyder kärlek",
+    "d": "Namn som betyder kärlek, älskad eller kär."
+   },
+   "strong": {
+    "t": "Namn som betyder styrka",
+    "d": "Namn som betyder stark, modig eller mäktig."
+   },
+   "flower": {
+    "t": "Blomnamn",
+    "d": "Namn som betyder en blomma."
+   },
+   "star": {
+    "t": "Namn som betyder stjärna",
+    "d": "Namn som betyder stjärna."
+   },
+   "sea": {
+    "t": "Havets namn",
+    "d": "Namn som betyder hav eller ocean."
+   },
+   "king": {
+    "t": "Kungliga namn",
+    "d": "Namn som betyder kung, drottning, prins eller härskare."
+   },
+   "life": {
+    "t": "Namn som betyder liv",
+    "d": "Namn som betyder liv eller levande."
+   }
+  }
+ },
+ "story": {
+  "index": "Berättelser i siffror",
+  "indexTitle": "Berättelser i siffror om namn — Onomia",
+  "indexH": "Berättelser i siffror",
+  "indexLead": "Korta artiklar byggda direkt på officiell statistik och Wikidata, uppdaterade vid varje version.",
+  "all": "Alla berättelser",
+  "srcLabels": "Räknat utifrån varje namns språketiketter i Wikidata.",
+  "srcShare": "Födslar per 100 000 av samma kön, från de officiella registren.",
+  "srcRegs": "Andel flickor bland registrerade födslar, från de officiella registren.",
+  "srcVariants": "Varianter som de är länkade i Wikidata.",
+  "cols": {
+   "name": "Namn",
+   "langs": "Språk",
+   "scripts": "Skrifter",
+   "decade": "Decennium",
+   "girls": "Flickor",
+   "boys": "Pojkar",
+   "where": "Register",
+   "peak": "Tidig topp",
+   "low": "Lägst",
+   "now": "Senast",
+   "then": "Då",
+   "girlsPct": "{p} flickor",
+   "members": "{n} namn"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "De mest internationella namnen",
+    "lead": "Vilka namn har egen stavning på flest språk – och hur många skriftsystem korsar de."
+   },
+   "france-names-by-decade": {
+    "t": "Frankrike från 1900 till i dag: toppnamnen varje decennium",
+    "lead": "De tre vanligaste flick- och pojknamnen varje decennium, från den franska statistikmyndigheten."
+   },
+   "most-given-names-latest-year": {
+    "t": "Det senaste årets vanligaste namn",
+    "lead": "Topp tio flick- och pojknamn i varje officiellt register som Onomia täcker."
+   },
+   "names-that-came-back": {
+    "t": "Namn som kom tillbaka",
+    "lead": "Namn som var populära före 1940, nästan försvann och ges igen."
+   },
+   "names-that-changed-sex": {
+    "t": "Namn som gick från pojkar till flickor (och tillbaka)",
+    "lead": "Namn där andelen flickor bland födslarna förändrades med minst hälften mellan ett registers första och sista tjugo år."
+   },
+   "largest-name-families": {
+    "t": "De största namnfamiljerna",
+    "lead": "Ett namn, många släktingar: namnen med flest varianter länkade i Wikidata."
+   }
+  }
+ },
+ "today": {
+  "title": "I dag på Onomia — dagens namn och upptäckter",
+  "h1": "I dag",
+  "lead": "Varje dag ett nytt namn, ett namn på uppgång, en samling, ett land och en berättelse – från samma källor som resten av Onomia.",
+  "nameH": "Dagens namn",
+  "risingH": "Namn på uppgång",
+  "colH": "Dagens samling",
+  "ctyH": "Dagens land",
+  "storyH": "Dagens berättelse",
+  "note": "Valet byts vid midnatt UTC och upprepas först när varje belagt namn har haft sin dag."
+ },
+ "search": {
+  "h1": "Sök namn",
+  "count": "{n} namn matchar",
+  "empty": "Skriv minst två bokstäver.",
+  "none": "Inget hittades för ”{q}”. Prova en annan stavning: namn söks med latinsk, kyrillisk och grekisk skrift samt med sin egen.",
+  "full": "fullständig artikel",
+  "brief": "kort post"
+ },
+ "saved": {
+  "h1": "Min lista",
+  "compareAll": "Jämför listan"
+ },
+ "finder": {
+  "popTop": "Populärt det senaste officiella året"
+ },
+ "trendsLimits": "Bara register med öppna historiska data visas. Registren publicerar inte mycket ovanliga namn och räknar olika stavningar separat.",
+ "soundNote": "Inspelningar kommer från Wikimedia Commons när de finns. Annars läser din enhet upp namnet: den rösten är syntetisk och bara ungefärlig.",
+ "cov": {
+  "h": "Vad databasen innehåller i dag",
+  "names": "Förnamn",
+  "pages": "Fullständiga artiklar",
+  "meaning": "Artiklar med betydelse på det här språket",
+  "ipa": "Namn med belagd IPA-transkription",
+  "audio": "Namn med inspelat uttal",
+  "pop": "Namn med officiell födelsestatistik",
+  "statOnly": "Namn som bara är kända från officiell statistik",
+  "spelled": "Namn med stavning på {l}",
+  "regs": "Officiella födelseregister"
+ },
+ "meth": "<h2>Namn</h2><p>{n} förnamn kommer från Wikidata (CC0) och från officiell födelsestatistik. Objekt med samma stavning bildar en post; andra stavningar är egna poster länkade som varianter. Vi hittar aldrig på stavningar. Saknar ett språk etikett för ett namn kan Onomia visa den stavning som minst två kända bärare av namnet använder på det språket i Wikidata; den är markerad på sidan.</p><h2>Betydelse</h2><p>Betydelse och historia citeras från inledningen av Wikipedia-artikeln om namnet på sidans språk (CC BY-SA 4.0), med länk. Finns ingen artikel på det språket visas den engelska med en notering; finns ingen alls står det på sidan.</p><h2>Popularitet</h2><p>Som popularitet räknas bara officiella födelseregister. Värdena är födslar per 100 000 barn av samma kön det året. Registren publicerar inte mycket ovanliga namn och räknar olika stavningar separat.</p><h2>Kända personer och kartan</h2><p>Antalet kända personer kommer från Wikidata: personer med detta förnamn efter medborgarskap och födelsedecennium. De visar var namnet förekommer i den dokumenterade historien, inte hur vanligt det är i en befolkning.</p><h2>Uttal</h2><p>IPA visas bara där Wikidata har det ({ipa} namn). Inspelningar kommer från Wikimedia Commons. Annars använder knappen Lyssna din enhets syntetiska och ungefärliga röst.</p>"
+}

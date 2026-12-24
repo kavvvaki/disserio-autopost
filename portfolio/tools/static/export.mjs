@@ -11,6 +11,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const site = process.argv[2]; const SD = join(ROOT, 'sites', site);
 const cfg = (await import(pathToFileURL(join(SD, 'site.config.mjs')))).default;
 if (process.env.LOCALES) cfg.locales = process.env.LOCALES.split(','); // quick local preview
+// Render only these locales' pages while links, hreflang and sitemaps still cover every locale: big sites are
+// built and deployed one shard at a time so the runner never holds the whole site on disk.
+const RL = process.env.RENDER_LOCALES ? process.env.RENDER_LOCALES.split(',').filter((l) => cfg.locales.includes(l)) : cfg.locales;
 const R = await import(pathToFileURL(join(SD, 'render.mjs')));
 const OUT = join(ROOT, 'dist-static', cfg.host); rmSync(OUT, { recursive: true, force: true }); mkdirSync(join(OUT, 'assets/fonts'), { recursive: true });
 const h8 = (b) => createHash('sha1').update(b).digest('hex').slice(0, 10);
@@ -27,14 +30,14 @@ for (const [key, entry] of Object.entries(cfg.scripts)) {
 }
 const idx = JSON.stringify(R.searchIndex()); assets['index.json'] = assets['colors.json'] = `/assets/index.${h8(idx)}.json`; write(assets['index.json'], idx);
 // Language-neutral files from the renderer (charts, datasets); files under data/ get a version query for caching.
-if (R.extraFiles) for (const [rel, body] of Object.entries(R.extraFiles())) { write(rel, body); if (rel.startsWith('data/')) assets[rel.slice(5)] = `/${rel}?v=${h8(body)}`; }
+if (R.extraFiles) for (const [rel, body] of Object.entries(R.extraFiles(RL))) { write(rel, body); if (rel.startsWith('data/')) assets[rel.slice(5)] = `/${rel}?v=${h8(body)}`; }
 // Locales and pages
-const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(pathToFileURL(join(SD, 'i18n', `${l}.mjs`)))).default;
+const Ls = {}; for (const l of new Set([...RL, cfg.defaultLocale])) Ls[l] = (await import(pathToFileURL(join(SD, 'i18n', `${l}.mjs`)))).default;
 const origin = `https://${cfg.host}`; const built = new Date().toISOString().slice(0, 10);
 const ctxFor = (loc) => ({ locales: cfg.locales, loc, L: Ls[loc], assets, origin, built, adsense: cfg.ads?.adsense || null, adsterra: cfg.ads?.adsterra || null });
 let n = 0; const refs = new Map(); // local image path -> first page that uses it
 const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // dev preview: render only matching paths (asset gate still runs)
-for (const p of R.staticPaths(null, cfg.locales).filter((x) => !ONLY || ONLY.test(x))) {
+for (const p of R.staticPaths(null, RL).filter((x) => !ONLY || ONLY.test(x))) {
   const loc = p.split('/')[1]; const r = await R.route(ctxFor(loc), p);
   if (r.status) throw new Error(`static path ${p} returned ${r.status}`);
   const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string

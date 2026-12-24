@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Nevek A–Z",
+  "countries": "Országok",
+  "map": "Térkép",
+  "finder": "Névkereső",
+  "compare": "Összehasonlítás",
+  "collections": "Gyűjtemények",
+  "today": "Ma",
+  "sound": "Kiejtés"
+ },
+ "home": {
+  "title": "Onomia — a nevek élő atlasza: jelentés, eredet, írásmód és statisztika",
+  "description": "{n} utónév enciklopédiája a világ minden tájáról: forrásolt jelentés és eredet, írásmód sokféle írásrendszerben, kiejtés, hivatalos születési statisztika és az egyes neveket viselő ismert emberek országai.",
+  "h1": "A nevek élő atlasza",
+  "lead": "A világ neveinek jelentése, eredete, írásmódja különböző írásokban, kiejtése és hivatalos statisztikája – minden adathoz forrással.",
+  "ph": "Például: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} név · {p} teljes szócikk · {l} nyelv · {s} hivatalos születési nyilvántartás",
+  "how": "Mit tartalmaz az adatbázis",
+  "alpha": "Nevek betű szerint",
+  "dayKick": "A nap neve",
+  "mapAria": "Világtérkép: hol viselik a(z) {name} nevet",
+  "mapLead": "{name} minden ország helyi írásmódjával, ahol ismert emberek viselik vagy hivatalos nyilvántartások számolják.",
+  "legend": "Ismert emberek ezzel a névvel",
+  "less": "kevesebb",
+  "more": "több",
+  "mapOpen": "Térkép megnyitása",
+  "bearers": "Ismert névviselők",
+  "peakIn": "Csúcs: {cc}",
+  "readArticle": "A teljes szócikk elolvasása",
+  "localH": "Nevek innen: {cc}",
+  "bearersDec": "Névviselők születési évtized szerint",
+  "bearersDecSrc": "Ismert emberek ezzel a névvel a Wikidatában, születési év szerint.",
+  "colH": "Gyűjtemények",
+  "colAll": "Összes gyűjtemény",
+  "ctyH": "Országok",
+  "ctyAll": "Összes ország",
+  "storyH": "Történetek számokban",
+  "storyAll": "Összes történet",
+  "aboutDay": "A(z) {name} névről"
+ },
+ "foot": {
+  "explore": "Felfedezés",
+  "note": "Az Onomia csak azt mutatja, amit a források mondanak: jelentések a Wikipédiából, nevek és ismert emberek a Wikidatából, születések a nemzeti statisztikai hivataloktól. A névviselők neveiből vett írásmódok jelölve vannak.",
+  "data": "Adatok: Wikidata (CC0), Wikipédia (CC BY-SA 4.0), az Egyesült Államok, Anglia és Wales, Írország, Franciaország, Québec és Norvégia hivatalos születési nyilvántartásai, Wikimedia Commons-felvételek, Natural Earth."
+ },
+ "prof": {
+  "dna": "A név DNS-e",
+  "after": "Akiről elnevezték",
+  "spellings": "Írásmódok a világban",
+  "audio": "Felvett kiejtés",
+  "audioAny": "Felvétel",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Felvétel a Wikimedia Commonsból",
+  "derived": "Az írásmód ezen a nyelven onnan származik, ahogyan a nevet viselő ismert emberek a Wikidatában írják.",
+  "inEnglish": "ezen a nyelven még nincs szócikk, angolul jelenik meg",
+  "noTime": "Az Onomia által lefedett nyilvántartásokban nincs hivatalos születési adatsor erre a névre.",
+  "complete": "A szócikk teljessége",
+  "checked": "Adatok készítve: {d}",
+  "report": "Hiba jelentése",
+  "toc": "Ezen az oldalon",
+  "geo": "Földrajz",
+  "faq": "Kérdések",
+  "parts": {
+   "meaning": "Jelentés (Wikipédia)",
+   "forms": "Írásmód 5+ nyelven",
+   "sound": "Kiejtés",
+   "pop": "Hivatalos statisztika",
+   "bearers": "Ismert emberek",
+   "variants": "Változatok"
+  },
+  "statOnly": "Ez a név csak a hivatalos születési statisztikából ismert: enciklopédikus adat még nincs."
+ },
+ "letters": {
+  "index": "Nevek A–Z",
+  "indexDesc": "Az Onomia mind a(z) {n} utóneve betű szerint, a nyelved ábécéjében.",
+  "indexLead": "{n} név az adatbázisban. A betűk ennek a nyelvnek az ábécéjét követik; a más írással írt neveknek saját csoportjuk van.",
+  "title": "{l} betűvel kezdődő nevek",
+  "desc": "{n} {l} betűvel kezdődő utónév: jelentés, eredet, írásmód és statisztika.",
+  "count": "Ezzel a betűvel {n} név, ebből {p} teljes szócikkel.",
+  "pagesOnly": "Nevek teljes szócikkel",
+  "noPages": "Ehhez a betűhöz még nincs teljes szócikk.",
+  "all": "Még {n} név",
+  "allLoad": "Az összes név megjelenítése",
+  "loading": "Betöltés…",
+  "latin": "Latin írás",
+  "other": "Más írások",
+  "otherScript": "Más karakterek",
+  "byGender": "Más listák"
+ },
+ "cty": {
+  "indexTitle": "Nevek országonként — Onomia",
+  "indexH": "Nevek országonként",
+  "indexLead": "Milyen neveket viselnek az egyes országok ismert emberei, és mit választanak ma a szülők ott, ahol van hivatalos statisztika.",
+  "n": "{n} név",
+  "reg": "hivatalos statisztika",
+  "title": "Nevek – {cc}: népszerű és történelmi nevek",
+  "desc": "Nevek – {cc}: a hivatalos statisztika szerint leggyakoribb nevek és az ország {n} ismert emberének neve.",
+  "h1": "Nevek – {cc}",
+  "lead": "{n} különböző utónév {p} ismert ember között, akinek állampolgársága {cc} a Wikidatában.",
+  "popH": "A leggyakoribb nevek {y}-ben",
+  "popSrc": "Forrás: {src}.",
+  "girls": "Lányok",
+  "boys": "Fiúk",
+  "bearH": "Ismert emberek nevei – {cc}",
+  "bearSrc": "{cc} állampolgárságú emberek a Wikidatában, utónév szerint számolva.",
+  "quebec": "Québec",
+  "ew": "Anglia és Wales"
+ },
+ "col": {
+  "indexTitle": "Névgyűjtemények — Onomia",
+  "indexH": "Gyűjtemények",
+  "indexLead": "Adatokból, nem találgatásból készült listák: minden név ellenőrizhető okból szerepel.",
+  "dataH": "Statisztikákból és nyilvántartásokból",
+  "meaningH": "Jelentés szerint",
+  "moreH": "További böngészési módok",
+  "meaningNote": "Egy név akkor kerül jelentés szerinti listára, ha angol Wikipédia-szócikke szerint azt a szót jelenti vagy abból ered.",
+  "title": "{t} — névgyűjtemény",
+  "why": {
+   "langs": "{n} nyelven van írásmódja",
+   "rise": "{cc}: ×{x} {y0} és {y1} között",
+   "peak": "csúcs: {cc}, {y}",
+   "len": "{n} betű",
+   "girls": "a születések {p}%-a lány",
+   "wp": "a Wikipédia-szócikk szerint"
+  },
+  "items": {
+   "international": {
+    "t": "A legnemzetközibb nevek",
+    "d": "Nevek saját írásmóddal 20 vagy több nyelven."
+   },
+   "rising": {
+    "t": "Felfutó nevek",
+    "d": "Nevek, amelyeket a hivatalos statisztika szerint az utolsó évben legalább kétszer olyan gyakran adtak, mint tíz évvel korábban."
+   },
+   "vintage": {
+    "t": "Régies nevek",
+    "d": "Nevek, amelyek csúcsa a hivatalos statisztikában 1930 előttre esett."
+   },
+   "short": {
+    "t": "Rövid nevek",
+    "d": "Dokumentált nevek legfeljebb három betűvel."
+   },
+   "unisex": {
+    "t": "Nevek lányoknak és fiúknak",
+    "d": "Nevek, amelyeknél a lányok a nyilvántartott születések negyedét–háromnegyedét adják."
+   },
+   "biblical": {
+    "t": "Bibliai nevek",
+    "d": "Nevek, amelyeket Wikipédia-szócikkük a Bibliához köt."
+   },
+   "light": {
+    "t": "Fényt jelentő nevek",
+    "d": "Fényt, világosat vagy ragyogót jelentő nevek."
+   },
+   "peace": {
+    "t": "Békét jelentő nevek",
+    "d": "Békét jelentő nevek."
+   },
+   "victory": {
+    "t": "Győzelmet jelentő nevek",
+    "d": "Győzelmet vagy győztest jelentő nevek."
+   },
+   "gift": {
+    "t": "Ajándékot jelentő nevek",
+    "d": "Ajándékot vagy adományt jelentő nevek."
+   },
+   "love": {
+    "t": "Szeretetet jelentő nevek",
+    "d": "Szeretetet, kedvest vagy drágát jelentő nevek."
+   },
+   "strong": {
+    "t": "Erőt jelentő nevek",
+    "d": "Erőset, bátrat vagy hatalmasat jelentő nevek."
+   },
+   "flower": {
+    "t": "Virágnevek",
+    "d": "Virágot jelentő nevek."
+   },
+   "star": {
+    "t": "Csillagot jelentő nevek",
+    "d": "Csillagot jelentő nevek."
+   },
+   "sea": {
+    "t": "A tenger nevei",
+    "d": "Tengert vagy óceánt jelentő nevek."
+   },
+   "king": {
+    "t": "Királyi nevek",
+    "d": "Királyt, királynőt, herceget vagy uralkodót jelentő nevek."
+   },
+   "life": {
+    "t": "Életet jelentő nevek",
+    "d": "Életet vagy élőt jelentő nevek."
+   }
+  }
+ },
+ "story": {
+  "index": "Történetek számokban",
+  "indexTitle": "Történetek számokban a nevekről — Onomia",
+  "indexH": "Történetek számokban",
+  "indexLead": "Rövid cikkek közvetlenül hivatalos statisztikából és Wikidatából, minden változattal frissítve.",
+  "all": "Összes történet",
+  "srcLabels": "A Wikidatában szereplő nyelvi címkék alapján számolva.",
+  "srcShare": "Születések 100 000 azonos nemű gyermekre, a hivatalos nyilvántartásokból.",
+  "srcRegs": "A lányok aránya a nyilvántartott születések között, a hivatalos nyilvántartásokból.",
+  "srcVariants": "Változatok a Wikidatában szereplő kapcsolatok szerint.",
+  "cols": {
+   "name": "Név",
+   "langs": "Nyelvek",
+   "scripts": "Írások",
+   "decade": "Évtized",
+   "girls": "Lányok",
+   "boys": "Fiúk",
+   "where": "Nyilvántartás",
+   "peak": "Korai csúcs",
+   "low": "Mélypont",
+   "now": "Legutóbb",
+   "then": "Akkor",
+   "girlsPct": "{p} lány",
+   "members": "{n} név"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "A legnemzetközibb nevek",
+    "lead": "Melyik névnek van a legtöbb nyelven saját írásmódja – és hány írásrendszeren ível át."
+   },
+   "france-names-by-decade": {
+    "t": "Franciaország 1900-tól napjainkig: minden évtized legnépszerűbb nevei",
+    "lead": "Minden évtized három leggyakoribb lány- és fiúneve a francia statisztikai hivatal szerint."
+   },
+   "most-given-names-latest-year": {
+    "t": "Az utolsó év leggyakoribb nevei",
+    "lead": "Az első tíz lány- és fiúnév minden hivatalos nyilvántartásban, amelyet az Onomia lefed."
+   },
+   "names-that-came-back": {
+    "t": "Visszatért nevek",
+    "lead": "1940 előtt népszerű, majdnem eltűnt, majd újra adott nevek."
+   },
+   "names-that-changed-sex": {
+    "t": "Fiúnévből lánynévvé vált nevek (és fordítva)",
+    "lead": "Nevek, amelyeknél a lányok aránya a születések között legalább felével változott egy nyilvántartás első és utolsó húsz éve között."
+   },
+   "largest-name-families": {
+    "t": "A legnagyobb névcsaládok",
+    "lead": "Egy név, sok rokon: a Wikidatában a legtöbb kapcsolt változattal rendelkező nevek."
+   }
+  }
+ },
+ "today": {
+  "title": "Ma az Onomián — a nap neve és felfedezések",
+  "h1": "Ma",
+  "lead": "Minden nap egy új név, egy felfutó név, egy gyűjtemény, egy ország és egy történet – ugyanazokból a forrásokból, mint az Onomia többi része.",
+  "nameH": "A nap neve",
+  "risingH": "Felfutó név",
+  "colH": "A nap gyűjteménye",
+  "ctyH": "A nap országa",
+  "storyH": "A nap története",
+  "note": "A választás UTC szerint éjfélkor változik, és csak akkor ismétlődik, ha minden dokumentált név sorra került."
+ },
+ "search": {
+  "h1": "Nevek keresése",
+  "count": "{n} név található",
+  "empty": "Írj be legalább két betűt.",
+  "none": "Nincs találat erre: „{q}”. Próbálj más írásmódot: a nevek latin, cirill, görög és saját írásukkal is kereshetők.",
+  "full": "teljes szócikk",
+  "brief": "rövid bejegyzés"
+ },
+ "saved": {
+  "h1": "Saját listám",
+  "compareAll": "Lista összehasonlítása"
+ },
+ "finder": {
+  "popTop": "Népszerű az utolsó hivatalos évben"
+ },
+ "trendsLimits": "Csak nyílt történeti adatokkal rendelkező nyilvántartások jelennek meg. A nyilvántartások a nagyon ritka neveket nem közlik, és a különböző írásmódokat külön számolják.",
+ "soundNote": "A felvételek a Wikimedia Commonsból származnak, ha vannak. Különben az eszközöd olvassa fel a nevet: ez a hang szintetikus és csak közelítő.",
+ "cov": {
+  "h": "Mit tartalmaz ma az adatbázis",
+  "names": "Utónevek",
+  "pages": "Teljes szócikkek",
+  "meaning": "Szócikkek jelentéssel ezen a nyelven",
+  "ipa": "Nevek forrásolt IPA-átírással",
+  "audio": "Nevek felvett kiejtéssel",
+  "pop": "Nevek hivatalos születési statisztikával",
+  "statOnly": "Csak hivatalos statisztikából ismert nevek",
+  "spelled": "Nevek {l} írásmóddal",
+  "regs": "Hivatalos születési nyilvántartások"
+ },
+ "meth": "<h2>Nevek</h2><p>{n} utónév a Wikidatából (CC0) és a hivatalos születési statisztikából származik. Az azonos írásmódú elemek egy bejegyzést alkotnak; a többi írásmód külön bejegyzés, változatként összekapcsolva. Írásmódot sosem találunk ki. Ha egy nyelven nincs címke egy névhez, az Onomia megmutathatja azt az írásmódot, amelyet a Wikidatában legalább két ismert névviselő használ azon a nyelven; ez az oldalon jelölve van.</p><h2>Jelentés</h2><p>A jelentést és a történetet az oldal nyelvén írt, a névről szóló Wikipédia-szócikk bevezetőjéből idézzük (CC BY-SA 4.0), hivatkozással. Ha azon a nyelven nincs szócikk, az angolt mutatjuk jelöléssel; ha egyáltalán nincs, az oldal ezt közli.</p><h2>Népszerűség</h2><p>Népszerűségnek csak a hivatalos születési nyilvántartások számítanak. Az értékek születések 100 000 azonos nemű gyermekre az adott évben. A nyilvántartások a nagyon ritka neveket nem közlik, és a különböző írásmódokat külön számolják.</p><h2>Ismert emberek és a térkép</h2><p>Az ismert emberek száma a Wikidatából származik: ezt az utónevet viselő emberek állampolgárság és születési évtized szerint. Azt mutatja, hol fordul elő a név a feljegyzett történelemben, nem azt, mennyire gyakori egy népességben.</p><h2>Kiejtés</h2><p>IPA csak ott jelenik meg, ahol a Wikidatában szerepel ({ipa} név). A felvételek a Wikimedia Commonsból valók. Különben a Meghallgatás gomb az eszközöd szintetikus, közelítő hangját használja.</p>"
+}

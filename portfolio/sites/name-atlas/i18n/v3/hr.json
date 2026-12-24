@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Imena A–Ž",
+  "countries": "Zemlje",
+  "map": "Karta",
+  "finder": "Tražilica imena",
+  "compare": "Usporedi",
+  "collections": "Zbirke",
+  "today": "Danas",
+  "sound": "Izgovor"
+ },
+ "home": {
+  "title": "Onomia — živi atlas imena: značenje, podrijetlo, zapisi i statistika",
+  "description": "Enciklopedija {n} osobnih imena iz cijelog svijeta: značenje i podrijetlo s izvorima, zapisi u mnogim pismima, izgovor, službena statistika rođenja i zemlje poznatih nositelja svakog imena.",
+  "h1": "Živi atlas imena",
+  "lead": "Značenje, podrijetlo, zapisi u različitim pismima, izgovor i službena statistika imena iz cijelog svijeta – uz izvor za svaki podatak.",
+  "ph": "Na primjer: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} imena · {p} potpunih članaka · {l} jezika · {s} službenih matica rođenih",
+  "how": "Što sadrži baza",
+  "alpha": "Imena po slovima",
+  "dayKick": "Ime dana",
+  "mapAria": "Karta svijeta: gdje se nosi ime {name}",
+  "mapLead": "{name} u mjesnom zapisu svake zemlje u kojoj ga nose poznate osobe ili ga broje službene matice.",
+  "legend": "Poznate osobe s ovim imenom",
+  "less": "manje",
+  "more": "više",
+  "mapOpen": "Otvori kartu",
+  "bearers": "Poznati nositelji",
+  "peakIn": "Vrhunac: {cc}",
+  "readArticle": "Pročitaj cijeli članak",
+  "localH": "Imena: {cc}",
+  "bearersDec": "Nositelji po desetljeću rođenja",
+  "bearersDecSrc": "Poznate osobe s ovim imenom u Wikipodacima, po godini rođenja.",
+  "colH": "Zbirke",
+  "colAll": "Sve zbirke",
+  "ctyH": "Zemlje",
+  "ctyAll": "Sve zemlje",
+  "storyH": "Priče u brojkama",
+  "storyAll": "Sve priče",
+  "aboutDay": "O imenu {name}"
+ },
+ "foot": {
+  "explore": "Istraži",
+  "note": "Onomia prikazuje samo ono što kažu izvori: značenja iz Wikipedije, imena i poznate osobe iz Wikipodataka, rođenja od nacionalnih statističkih zavoda. Zapisi preuzeti iz imena nositelja označeni su.",
+  "data": "Podaci: Wikipodaci (CC0), Wikipedija (CC BY-SA 4.0), službene matice rođenih Sjedinjenih Država, Engleske i Walesa, Irske, Francuske, Quebeca i Norveške, snimke s Wikimedia Commonsa, Natural Earth."
+ },
+ "prof": {
+  "dna": "DNK imena",
+  "after": "Nazvano po",
+  "spellings": "Zapisi u svijetu",
+  "audio": "Snimljeni izgovor",
+  "audioAny": "Snimka",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Snimka s Wikimedia Commonsa",
+  "derived": "Zapis na ovom jeziku preuzet je iz načina na koji ga u Wikipodacima pišu poznati nositelji ovog imena.",
+  "inEnglish": "još nema članka na ovom jeziku, prikazan je engleski",
+  "noTime": "Matice koje Onomia obuhvaća nemaju službeni niz rođenja za ovo ime.",
+  "complete": "Potpunost zapisa",
+  "checked": "Podaci izrađeni {d}",
+  "report": "Prijavi pogrešku",
+  "toc": "Na ovoj stranici",
+  "geo": "Geografija",
+  "faq": "Pitanja",
+  "parts": {
+   "meaning": "Značenje (Wikipedija)",
+   "forms": "Zapisi na 5+ jezika",
+   "sound": "Izgovor",
+   "pop": "Službena statistika",
+   "bearers": "Poznate osobe",
+   "variants": "Inačice"
+  },
+  "statOnly": "Ovo je ime poznato samo iz službene statistike rođenja: enciklopedijskih podataka još nema."
+ },
+ "letters": {
+  "index": "Imena A–Ž",
+  "indexDesc": "Svih {n} osobnih imena u Onomiji po slovima, abecedom vašeg jezika.",
+  "indexLead": "U bazi je {n} imena. Slova slijede abecedu ovog jezika; imena zapisana drugim pismom imaju vlastite skupine.",
+  "title": "Imena na slovo {l}",
+  "desc": "{n} osobnih imena na slovo {l}: značenje, podrijetlo, zapisi i statistika.",
+  "count": "Na ovo slovo {n} imena, od toga {p} s potpunim člankom.",
+  "pagesOnly": "Imena s potpunim člankom",
+  "noPages": "Na ovo slovo još nema potpunih članaka.",
+  "all": "Još {n} imena",
+  "allLoad": "Prikaži sva imena",
+  "loading": "Učitavanje…",
+  "latin": "Latinica",
+  "other": "Druga pisma",
+  "otherScript": "Drugi znakovi",
+  "byGender": "Ostali popisi"
+ },
+ "cty": {
+  "indexTitle": "Imena po zemljama — Onomia",
+  "indexH": "Imena po zemljama",
+  "indexLead": "Koja imena nose poznate osobe svake zemlje i što danas biraju roditelji ondje gdje postoji službena statistika.",
+  "n": "{n} imena",
+  "reg": "službena statistika",
+  "title": "Imena: {cc} – popularna i povijesna",
+  "desc": "Imena ({cc}): najčešća prema službenoj statistici i imena {n} poznatih osoba iz zemlje.",
+  "h1": "Imena: {cc}",
+  "lead": "{n} različitih osobnih imena među {p} poznatih osoba s državljanstvom ({cc}) u Wikipodacima.",
+  "popH": "Najčešća imena u {y}.",
+  "popSrc": "Izvor: {src}.",
+  "girls": "Djevojčice",
+  "boys": "Dječaci",
+  "bearH": "Imena poznatih osoba ({cc})",
+  "bearSrc": "Osobe s državljanstvom ({cc}) u Wikipodacima, brojene po osobnom imenu.",
+  "quebec": "Quebec",
+  "ew": "Engleska i Wales"
+ },
+ "col": {
+  "indexTitle": "Zbirke imena — Onomia",
+  "indexH": "Zbirke",
+  "indexLead": "Popisi iz podataka, ne iz nagađanja: svako je ime na popisu zbog razloga koji se može provjeriti.",
+  "dataH": "Iz statistike i zapisa",
+  "meaningH": "Po značenju",
+  "moreH": "Drugi načini pregledavanja",
+  "meaningNote": "Ime ulazi na popis po značenju kad njegov članak na engleskoj Wikipediji kaže da znači tu riječ ili od nje potječe.",
+  "title": "{t} — zbirka imena",
+  "why": {
+   "langs": "zapis na {n} jezika",
+   "rise": "{cc}: ×{x} od {y0}. do {y1}.",
+   "peak": "vrhunac: {cc}, {y}.",
+   "len": "slova: {n}",
+   "girls": "djevojčice čine {p} % rođenih",
+   "wp": "prema članku na Wikipediji"
+  },
+  "items": {
+   "international": {
+    "t": "Najmeđunarodnija imena",
+    "d": "Imena s vlastitim zapisom na 20 ili više jezika."
+   },
+   "rising": {
+    "t": "Imena u usponu",
+    "d": "Imena davana u posljednjoj godini barem dvostruko češće nego deset godina ranije, prema službenoj statistici."
+   },
+   "vintage": {
+    "t": "Starinska imena",
+    "d": "Imena čiji je vrhunac u službenoj statistici bio prije 1930."
+   },
+   "short": {
+    "t": "Kratka imena",
+    "d": "Zabilježena imena od tri ili manje slova."
+   },
+   "unisex": {
+    "t": "Imena za djevojčice i dječake",
+    "d": "Imena kod kojih djevojčice čine između četvrtine i tri četvrtine zabilježenih rođenja."
+   },
+   "biblical": {
+    "t": "Imena iz Biblije",
+    "d": "Imena koja njihov članak na Wikipediji povezuje s Biblijom."
+   },
+   "light": {
+    "t": "Imena koja znače svjetlost",
+    "d": "Imena koja znače svjetlost, svijetao ili sjajan."
+   },
+   "peace": {
+    "t": "Imena koja znače mir",
+    "d": "Imena koja znače mir."
+   },
+   "victory": {
+    "t": "Imena koja znače pobjedu",
+    "d": "Imena koja znače pobjedu ili pobjednika."
+   },
+   "gift": {
+    "t": "Imena koja znače dar",
+    "d": "Imena koja znače dar ili darovan."
+   },
+   "love": {
+    "t": "Imena koja znače ljubav",
+    "d": "Imena koja znače ljubav, voljen ili drag."
+   },
+   "strong": {
+    "t": "Imena koja znače snagu",
+    "d": "Imena koja znače snažan, hrabar ili moćan."
+   },
+   "flower": {
+    "t": "Cvjetna imena",
+    "d": "Imena koja znače cvijet."
+   },
+   "star": {
+    "t": "Imena koja znače zvijezdu",
+    "d": "Imena koja znače zvijezdu."
+   },
+   "sea": {
+    "t": "Imena mora",
+    "d": "Imena koja znače more ili ocean."
+   },
+   "king": {
+    "t": "Kraljevska imena",
+    "d": "Imena koja znače kralj, kraljica, princ ili vladar."
+   },
+   "life": {
+    "t": "Imena koja znače život",
+    "d": "Imena koja znače život ili živ."
+   }
+  }
+ },
+ "story": {
+  "index": "Priče u brojkama",
+  "indexTitle": "Priče u brojkama o imenima — Onomia",
+  "indexH": "Priče u brojkama",
+  "indexLead": "Kratki članci izrađeni izravno iz službene statistike i Wikipodataka, ažurirani sa svakom verzijom.",
+  "all": "Sve priče",
+  "srcLabels": "Izbrojeno iz jezičnih oznaka svakog imena u Wikipodacima.",
+  "srcShare": "Rođenja na 100 000 istog spola, iz službenih matica.",
+  "srcRegs": "Udio djevojčica među zabilježenim rođenjima, iz službenih matica.",
+  "srcVariants": "Inačice kako su povezane u Wikipodacima.",
+  "cols": {
+   "name": "Ime",
+   "langs": "Jezici",
+   "scripts": "Pisma",
+   "decade": "Desetljeće",
+   "girls": "Djevojčice",
+   "boys": "Dječaci",
+   "where": "Matica",
+   "peak": "Rani vrhunac",
+   "low": "Najniže",
+   "now": "Najnovije",
+   "then": "Tada",
+   "girlsPct": "djevojčica {p}",
+   "members": "imena: {n}"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Najmeđunarodnija imena",
+    "lead": "Koja imena imaju vlastiti zapis na najviše jezika – i koliko pisama prelaze."
+   },
+   "france-names-by-decade": {
+    "t": "Francuska od 1900. do danas: najčešća imena svakog desetljeća",
+    "lead": "Tri najčešća ženska i muška imena u svakom desetljeću prema francuskom statističkom zavodu."
+   },
+   "most-given-names-latest-year": {
+    "t": "Najčešća imena posljednje godine",
+    "lead": "Prvih deset ženskih i muških imena u svakoj službenoj matici koju Onomia obuhvaća."
+   },
+   "names-that-came-back": {
+    "t": "Imena koja su se vratila",
+    "lead": "Imena popularna prije 1940., koja su gotovo nestala i ponovno se daju."
+   },
+   "names-that-changed-sex": {
+    "t": "Imena koja su prešla s dječaka na djevojčice (i obrnuto)",
+    "lead": "Imena kod kojih se udio djevojčica među rođenima promijenio barem za polovinu između prvih i posljednjih dvadeset godina matice."
+   },
+   "largest-name-families": {
+    "t": "Najveće obitelji imena",
+    "lead": "Jedno ime, mnogo rođaka: imena s najviše inačica povezanih u Wikipodacima."
+   }
+  }
+ },
+ "today": {
+  "title": "Danas u Onomiji — ime dana i otkrića",
+  "h1": "Danas",
+  "lead": "Svaki dan novo ime, ime u usponu, zbirka, zemlja i priča – iz istih izvora kao i ostatak Onomije.",
+  "nameH": "Ime dana",
+  "risingH": "Ime u usponu",
+  "colH": "Zbirka dana",
+  "ctyH": "Zemlja dana",
+  "storyH": "Priča dana",
+  "note": "Izbor se mijenja u ponoć po UTC-u i ponavlja se tek kad je svako zabilježeno ime imalo svoj dan."
+ },
+ "search": {
+  "h1": "Traži imena",
+  "count": "Pronađeno imena: {n}",
+  "empty": "Upišite barem dva slova.",
+  "none": "Za „{q}” nije ništa pronađeno. Pokušajte drugi zapis: imena se traže latinicom, ćirilicom, grčkim i vlastitim pismom.",
+  "full": "potpuni članak",
+  "brief": "kratki zapis"
+ },
+ "saved": {
+  "h1": "Moj popis",
+  "compareAll": "Usporedi popis"
+ },
+ "finder": {
+  "popTop": "Popularno u posljednjoj službenoj godini"
+ },
+ "trendsLimits": "Prikazane su samo matice s otvorenim povijesnim podacima. Matice ne objavljuju vrlo rijetka imena i različite zapise broje odvojeno.",
+ "soundNote": "Snimke dolaze s Wikimedia Commonsa ako postoje. Inače ime čita vaš uređaj: taj je glas sintetički i samo približan.",
+ "cov": {
+  "h": "Što baza danas sadrži",
+  "names": "Osobna imena",
+  "pages": "Potpuni članci",
+  "meaning": "Članci sa značenjem na ovom jeziku",
+  "ipa": "Imena s izvornim IPA prijepisom",
+  "audio": "Imena sa snimljenim izgovorom",
+  "pop": "Imena sa službenom statistikom rođenja",
+  "statOnly": "Imena poznata samo iz službene statistike",
+  "spelled": "Imena sa zapisom na jeziku: {l}",
+  "regs": "Službene matice rođenih"
+ },
+ "meth": "<h2>Imena</h2><p>{n} osobnih imena potječe iz Wikipodataka (CC0) i iz službene statistike rođenja. Stavke s istim zapisom čine jedan zapis; drugi zapisi su zasebni, povezani kao inačice. Nikada ne izmišljamo zapise. Ako jezik nema oznaku za ime, Onomia može prikazati zapis koji na tom jeziku u Wikipodacima koriste barem dvije poznate osobe s tim imenom; on je označen na stranici.</p><h2>Značenje</h2><p>Značenje i povijest citiraju se iz uvoda članka Wikipedije o imenu na jeziku stranice (CC BY-SA 4.0), s poveznicom. Ako na tom jeziku nema članka, prikazuje se engleski s napomenom; ako nema nijednog, stranica to navodi.</p><h2>Popularnost</h2><p>Kao popularnost računaju se samo službene matice rođenih. Vrijednosti su rođenja na 100 000 djece istog spola u toj godini. Matice ne objavljuju vrlo rijetka imena i različite zapise broje odvojeno.</p><h2>Poznate osobe i karta</h2><p>Brojevi poznatih osoba dolaze iz Wikipodataka: osobe s ovim osobnim imenom po državljanstvu i desetljeću rođenja. Pokazuju gdje se ime javlja u zabilježenoj povijesti, a ne koliko je često u populaciji.</p><h2>Izgovor</h2><p>IPA se prikazuje samo ondje gdje je imaju Wikipodaci ({ipa} imena). Snimke dolaze s Wikimedia Commonsa. Inače gumb Poslušaj koristi sintetički i približni glas vašeg uređaja.</p>"
+}

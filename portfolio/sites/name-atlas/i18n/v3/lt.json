@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Vardai A–Ž",
+  "countries": "Šalys",
+  "map": "Žemėlapis",
+  "finder": "Vardų paieška",
+  "compare": "Palyginti",
+  "collections": "Rinkiniai",
+  "today": "Šiandien",
+  "sound": "Tarimas"
+ },
+ "home": {
+  "title": "Onomia — gyvas vardų atlasas: reikšmė, kilmė, rašyba ir statistika",
+  "description": "{n} vardų iš viso pasaulio enciklopedija: reikšmė ir kilmė su šaltiniais, rašyba daugeliu rašto sistemų, tarimas, oficiali gimimų statistika ir kiekvieną vardą turinčių žinomų žmonių šalys.",
+  "h1": "Gyvas vardų atlasas",
+  "lead": "Viso pasaulio vardų reikšmė, kilmė, rašyba įvairiais raštais, tarimas ir oficiali statistika – su šaltiniu kiekvienam faktui.",
+  "ph": "Pavyzdžiui: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} vardų · {p} išsamių straipsnių · {l} kalbų · {s} oficialūs gimimų registrai",
+  "how": "Kas yra duomenų bazėje",
+  "alpha": "Vardai pagal raidę",
+  "dayKick": "Dienos vardas",
+  "mapAria": "Pasaulio žemėlapis: kur vadinamasi vardu {name}",
+  "mapLead": "{name} kiekvienos šalies vietine rašyba ten, kur šį vardą turi žinomi žmonės arba jį skaičiuoja oficialūs registrai.",
+  "legend": "Žinomi žmonės šiuo vardu",
+  "less": "mažiau",
+  "more": "daugiau",
+  "mapOpen": "Atverti žemėlapį",
+  "bearers": "Žinomi vardo turėtojai",
+  "peakIn": "Viršūnė: {cc}",
+  "readArticle": "Skaityti visą straipsnį",
+  "localH": "Vardai: {cc}",
+  "bearersDec": "Turėtojai pagal gimimo dešimtmetį",
+  "bearersDecSrc": "Žinomi žmonės šiuo vardu Vikiduomenyse, pagal gimimo metus.",
+  "colH": "Rinkiniai",
+  "colAll": "Visi rinkiniai",
+  "ctyH": "Šalys",
+  "ctyAll": "Visos šalys",
+  "storyH": "Istorijos skaičiais",
+  "storyAll": "Visos istorijos",
+  "aboutDay": "Apie vardą {name}"
+ },
+ "foot": {
+  "explore": "Naršyti",
+  "note": "Onomia rodo tik tai, ką sako šaltiniai: reikšmes iš Vikipedijos, vardus ir žinomus žmones iš Vikiduomenų, gimimus iš nacionalinių statistikos tarnybų. Iš turėtojų vardų paimta rašyba pažymėta.",
+  "data": "Duomenys: Vikiduomenys (CC0), Vikipedija (CC BY-SA 4.0), oficialūs JAV, Anglijos ir Velso, Airijos, Prancūzijos, Kvebeko ir Norvegijos gimimų registrai, Vikitekos įrašai, Natural Earth."
+ },
+ "prof": {
+  "dna": "Vardo DNR",
+  "after": "Pavadinta pagal",
+  "spellings": "Rašyba pasaulyje",
+  "audio": "Įrašytas tarimas",
+  "audioAny": "Įrašas",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Įrašas iš Wikimedia Commons",
+  "derived": "Rašyba šia kalba paimta iš to, kaip šį vardą turintys žinomi žmonės jį rašo Vikiduomenyse.",
+  "inEnglish": "straipsnio šia kalba dar nėra, rodomas anglų kalba",
+  "noTime": "Onomia apimamuose registruose nėra oficialios šio vardo gimimų sekos.",
+  "complete": "Įrašo išsamumas",
+  "checked": "Duomenys sudaryti {d}",
+  "report": "Pranešti apie klaidą",
+  "toc": "Šiame puslapyje",
+  "geo": "Geografija",
+  "faq": "Klausimai",
+  "parts": {
+   "meaning": "Reikšmė (Vikipedija)",
+   "forms": "Rašyba 5+ kalbomis",
+   "sound": "Tarimas",
+   "pop": "Oficiali statistika",
+   "bearers": "Žinomi žmonės",
+   "variants": "Variantai"
+  },
+  "statOnly": "Šis vardas žinomas tik iš oficialios gimimų statistikos: enciklopedinių duomenų dar nėra."
+ },
+ "letters": {
+  "index": "Vardai A–Ž",
+  "indexDesc": "Visi {n} Onomia vardai pagal raidę, jūsų kalbos abėcėle.",
+  "indexLead": "Duomenų bazėje {n} vardų. Raidės pagal šios kalbos abėcėlę; kitu raštu užrašyti vardai turi savo grupes.",
+  "title": "Vardai iš {l}",
+  "desc": "{n} vardų iš {l}: reikšmė, kilmė, rašyba ir statistika.",
+  "count": "Iš šios raidės {n} vardų, iš jų {p} su išsamiu straipsniu.",
+  "pagesOnly": "Vardai su išsamiu straipsniu",
+  "noPages": "Šiai raidei išsamių straipsnių dar nėra.",
+  "all": "Dar {n} vardų",
+  "allLoad": "Rodyti visus vardus",
+  "loading": "Įkeliama…",
+  "latin": "Lotyniškas raštas",
+  "other": "Kiti raštai",
+  "otherScript": "Kiti ženklai",
+  "byGender": "Kiti sąrašai"
+ },
+ "cty": {
+  "indexTitle": "Vardai pagal šalį — Onomia",
+  "indexH": "Vardai pagal šalį",
+  "indexLead": "Kokius vardus turi kiekvienos šalies žinomi žmonės ir ką šiandien renkasi tėvai ten, kur yra oficiali statistika.",
+  "n": "{n} vardų",
+  "reg": "oficiali statistika",
+  "title": "Vardai: {cc} – populiarūs ir istoriniai",
+  "desc": "Vardai ({cc}): dažniausi pagal oficialią statistiką ir {n} žinomų šalies žmonių vardai.",
+  "h1": "Vardai: {cc}",
+  "lead": "{n} skirtingų vardų tarp {p} žinomų žmonių su pilietybe ({cc}) Vikiduomenyse.",
+  "popH": "Dažniausi vardai {y} m.",
+  "popSrc": "Šaltinis: {src}.",
+  "girls": "Mergaitės",
+  "boys": "Berniukai",
+  "bearH": "Žinomų žmonių vardai ({cc})",
+  "bearSrc": "Žmonės su pilietybe ({cc}) Vikiduomenyse, skaičiuojami pagal vardą.",
+  "quebec": "Kvebekas",
+  "ew": "Anglija ir Velsas"
+ },
+ "col": {
+  "indexTitle": "Vardų rinkiniai — Onomia",
+  "indexH": "Rinkiniai",
+  "indexLead": "Sąrašai iš duomenų, o ne spėlionių: kiekvienas vardas sąraše dėl priežasties, kurią galima patikrinti.",
+  "dataH": "Iš statistikos ir įrašų",
+  "meaningH": "Pagal reikšmę",
+  "moreH": "Kiti naršymo būdai",
+  "meaningNote": "Vardas patenka į reikšmės sąrašą, kai jo straipsnis anglų Vikipedijoje sako, kad jis reiškia tą žodį arba iš jo kilęs.",
+  "title": "{t} — vardų rinkinys",
+  "why": {
+   "langs": "rašyba {n} kalbomis",
+   "rise": "{cc}: ×{x} nuo {y0} iki {y1} m.",
+   "peak": "viršūnė: {cc}, {y} m.",
+   "len": "raidžių: {n}",
+   "girls": "mergaitės sudaro {p} % gimimų",
+   "wp": "pagal Vikipedijos straipsnį"
+  },
+  "items": {
+   "international": {
+    "t": "Tarptautiškiausi vardai",
+    "d": "Vardai, turintys savo rašybą 20 ar daugiau kalbų."
+   },
+   "rising": {
+    "t": "Populiarėjantys vardai",
+    "d": "Vardai, paskutiniais metais duoti bent dvigubai dažniau nei prieš dešimt metų, pagal oficialią statistiką."
+   },
+   "vintage": {
+    "t": "Senoviniai vardai",
+    "d": "Vardai, kurių viršūnė oficialioje statistikoje buvo iki 1930 m."
+   },
+   "short": {
+    "t": "Trumpi vardai",
+    "d": "Užfiksuoti vardai iš trijų ar mažiau raidžių."
+   },
+   "unisex": {
+    "t": "Vardai mergaitėms ir berniukams",
+    "d": "Vardai, kai mergaitės sudaro nuo ketvirtadalio iki trijų ketvirtadalių užregistruotų gimimų."
+   },
+   "biblical": {
+    "t": "Vardai iš Biblijos",
+    "d": "Vardai, kuriuos jų Vikipedijos straipsnis sieja su Biblija."
+   },
+   "light": {
+    "t": "Šviesą reiškiantys vardai",
+    "d": "Vardai, reiškiantys šviesą, šviesų ar spindintį."
+   },
+   "peace": {
+    "t": "Taiką reiškiantys vardai",
+    "d": "Vardai, reiškiantys taiką."
+   },
+   "victory": {
+    "t": "Pergalę reiškiantys vardai",
+    "d": "Vardai, reiškiantys pergalę ar nugalėtoją."
+   },
+   "gift": {
+    "t": "Dovaną reiškiantys vardai",
+    "d": "Vardai, reiškiantys dovaną ar duotą."
+   },
+   "love": {
+    "t": "Meilę reiškiantys vardai",
+    "d": "Vardai, reiškiantys meilę, mylimą ar brangų."
+   },
+   "strong": {
+    "t": "Jėgą reiškiantys vardai",
+    "d": "Vardai, reiškiantys stiprų, drąsų ar galingą."
+   },
+   "flower": {
+    "t": "Gėlių vardai",
+    "d": "Vardai, reiškiantys gėlę."
+   },
+   "star": {
+    "t": "Žvaigždę reiškiantys vardai",
+    "d": "Vardai, reiškiantys žvaigždę."
+   },
+   "sea": {
+    "t": "Jūros vardai",
+    "d": "Vardai, reiškiantys jūrą ar vandenyną."
+   },
+   "king": {
+    "t": "Karališki vardai",
+    "d": "Vardai, reiškiantys karalių, karalienę, princą ar valdovą."
+   },
+   "life": {
+    "t": "Gyvenimą reiškiantys vardai",
+    "d": "Vardai, reiškiantys gyvenimą ar gyvą."
+   }
+  }
+ },
+ "story": {
+  "index": "Istorijos skaičiais",
+  "indexTitle": "Istorijos skaičiais apie vardus — Onomia",
+  "indexH": "Istorijos skaičiais",
+  "indexLead": "Trumpi straipsniai, sudaryti tiesiai iš oficialios statistikos ir Vikiduomenų, atnaujinami su kiekviena versija.",
+  "all": "Visos istorijos",
+  "srcLabels": "Suskaičiuota pagal kiekvieno vardo kalbų etiketes Vikiduomenyse.",
+  "srcShare": "Gimimai 100 000 tos pačios lyties, iš oficialių registrų.",
+  "srcRegs": "Mergaičių dalis tarp užregistruotų gimimų, iš oficialių registrų.",
+  "srcVariants": "Variantai, kaip jie susieti Vikiduomenyse.",
+  "cols": {
+   "name": "Vardas",
+   "langs": "Kalbos",
+   "scripts": "Raštai",
+   "decade": "Dešimtmetis",
+   "girls": "Mergaitės",
+   "boys": "Berniukai",
+   "where": "Registras",
+   "peak": "Ankstyva viršūnė",
+   "low": "Žemiausia",
+   "now": "Naujausia",
+   "then": "Tada",
+   "girlsPct": "mergaičių {p}",
+   "members": "vardų: {n}"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Tarptautiškiausi vardai",
+    "lead": "Kurie vardai turi savo rašybą daugiausia kalbų – ir kiek rašto sistemų apima."
+   },
+   "france-names-by-decade": {
+    "t": "Prancūzija nuo 1900 m. iki šių dienų: kiekvieno dešimtmečio populiariausi vardai",
+    "lead": "Po tris dažniausius mergaičių ir berniukų vardus kiekviename dešimtmetyje pagal Prancūzijos nacionalinę statistikos tarnybą."
+   },
+   "most-given-names-latest-year": {
+    "t": "Paskutinių metų dažniausi vardai",
+    "lead": "Dešimt populiariausių mergaičių ir berniukų vardų kiekviename oficialiame registre, kurį apima Onomia."
+   },
+   "names-that-came-back": {
+    "t": "Sugrįžę vardai",
+    "lead": "Vardai, populiarūs iki 1940 m., beveik išnykę ir vėl duodami."
+   },
+   "names-that-changed-sex": {
+    "t": "Vardai, kurie iš berniukų perėjo mergaitėms (ir atvirkščiai)",
+    "lead": "Vardai, kurių mergaičių dalis tarp gimimų pasikeitė bent perpus tarp pirmųjų ir paskutinių dvidešimties registro metų."
+   },
+   "largest-name-families": {
+    "t": "Didžiausios vardų šeimos",
+    "lead": "Vienas vardas – daug giminaičių: vardai su daugiausia Vikiduomenyse susietų variantų."
+   }
+  }
+ },
+ "today": {
+  "title": "Šiandien Onomia — dienos vardas ir atradimai",
+  "h1": "Šiandien",
+  "lead": "Kasdien naujas vardas, populiarėjantis vardas, rinkinys, šalis ir istorija – iš tų pačių šaltinių kaip ir likusi Onomia.",
+  "nameH": "Dienos vardas",
+  "risingH": "Populiarėjantis vardas",
+  "colH": "Dienos rinkinys",
+  "ctyH": "Dienos šalis",
+  "storyH": "Dienos istorija",
+  "note": "Pasirinkimas keičiasi vidurnaktį UTC ir kartojasi tik tada, kai kiekvienas užfiksuotas vardas turėjo savo dieną."
+ },
+ "search": {
+  "h1": "Ieškoti vardų",
+  "count": "Rasta vardų: {n}",
+  "empty": "Įveskite bent dvi raides.",
+  "none": "Pagal „{q}“ nieko nerasta. Pabandykite kitą rašybą: vardų ieškoma lotyniškais, kirilicos, graikiškais rašmenimis ir jų pačių raštu.",
+  "full": "išsamus straipsnis",
+  "brief": "trumpas įrašas"
+ },
+ "saved": {
+  "h1": "Mano sąrašas",
+  "compareAll": "Palyginti sąrašą"
+ },
+ "finder": {
+  "popTop": "Populiarūs paskutiniais oficialiais metais"
+ },
+ "trendsLimits": "Rodomi tik registrai su atvirais istoriniais duomenimis. Registrai neskelbia labai retų vardų ir skirtingą rašybą skaičiuoja atskirai.",
+ "soundNote": "Įrašai imami iš Wikimedia Commons, jei jų yra. Kitaip vardą perskaito jūsų įrenginys: tas balsas sintetinis ir tik apytikslis.",
+ "cov": {
+  "h": "Kas šiandien yra duomenų bazėje",
+  "names": "Vardai",
+  "pages": "Išsamūs straipsniai",
+  "meaning": "Straipsniai su reikšme šia kalba",
+  "ipa": "Vardai su šaltinio IPA transkripcija",
+  "audio": "Vardai su įrašytu tarimu",
+  "pop": "Vardai su oficialia gimimų statistika",
+  "statOnly": "Vardai, žinomi tik iš oficialios statistikos",
+  "spelled": "Vardai su rašyba kalba: {l}",
+  "regs": "Oficialūs gimimų registrai"
+ },
+ "meth": "<h2>Vardai</h2><p>{n} vardų paimta iš Vikiduomenų (CC0) ir oficialios gimimų statistikos. Tos pačios rašybos elementai sudaro vieną įrašą; kita rašyba – atskiri įrašai, susieti kaip variantai. Rašybos niekada neišgalvojame. Jei kalba neturi vardo etiketės, Onomia gali parodyti rašybą, kurią ta kalba Vikiduomenyse vartoja bent du žinomi to vardo turėtojai; ji pažymima puslapyje.</p><h2>Reikšmė</h2><p>Reikšmė ir istorija cituojamos iš Vikipedijos straipsnio apie vardą įžangos puslapio kalba (CC BY-SA 4.0), su nuoroda. Jei tos kalbos straipsnio nėra, rodomas anglų su pastaba; jei nėra jokio, puslapis tai nurodo.</p><h2>Populiarumas</h2><p>Populiarumu laikomi tik oficialūs gimimų registrai. Reikšmės – gimimai 100 000 tos pačios lyties vaikų tais metais. Registrai neskelbia labai retų vardų ir skirtingą rašybą skaičiuoja atskirai.</p><h2>Žinomi žmonės ir žemėlapis</h2><p>Žinomų žmonių skaičiai paimti iš Vikiduomenų: šį vardą turintys žmonės pagal pilietybę ir gimimo dešimtmetį. Jie rodo, kur vardas pasitaiko užrašytoje istorijoje, o ne kiek jis paplitęs tarp gyventojų.</p><h2>Tarimas</h2><p>IPA rodoma tik ten, kur ji yra Vikiduomenyse ({ipa} vardų). Įrašai imami iš Wikimedia Commons. Kitaip mygtukas „Klausyti“ naudoja sintetinį ir apytikslį jūsų įrenginio balsą.</p>"
+}

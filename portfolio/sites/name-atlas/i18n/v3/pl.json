@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Imiona A–Z",
+  "countries": "Kraje",
+  "map": "Mapa",
+  "finder": "Wyszukiwarka imion",
+  "compare": "Porównaj",
+  "collections": "Kolekcje",
+  "today": "Dziś",
+  "sound": "Wymowa"
+ },
+ "home": {
+  "title": "Onomia — żywy atlas imion: znaczenie, pochodzenie, zapisy i statystyki",
+  "description": "Encyklopedia {n} imion z całego świata: znaczenie i pochodzenie ze źródłami, zapisy w wielu systemach pisma, wymowa, oficjalne statystyki urodzeń i kraje znanych osób noszących każde imię.",
+  "h1": "Żywy atlas imion",
+  "lead": "Znaczenie, pochodzenie, zapisy w różnych pismach, wymowa i oficjalne statystyki imion z całego świata – ze źródłem dla każdego faktu.",
+  "ph": "Na przykład: Aigerim, Iwan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} imion · {p} pełnych artykułów · {l} języków · {s} oficjalnych rejestrów urodzeń",
+  "how": "Co zawiera baza",
+  "alpha": "Imiona według liter",
+  "dayKick": "Imię dnia",
+  "mapAria": "Mapa świata: gdzie nosi się imię {name}",
+  "mapLead": "{name} w miejscowym zapisie każdego kraju, w którym noszą je znane osoby lub liczą je oficjalne rejestry.",
+  "legend": "Znane osoby o tym imieniu",
+  "less": "mniej",
+  "more": "więcej",
+  "mapOpen": "Otwórz mapę",
+  "bearers": "Znane osoby",
+  "peakIn": "Szczyt: {cc}",
+  "readArticle": "Przeczytaj cały artykuł",
+  "localH": "Imiona: {cc}",
+  "bearersDec": "Osoby według dekady urodzenia",
+  "bearersDecSrc": "Znane osoby o tym imieniu w Wikidanych, według roku urodzenia.",
+  "colH": "Kolekcje",
+  "colAll": "Wszystkie kolekcje",
+  "ctyH": "Kraje",
+  "ctyAll": "Wszystkie kraje",
+  "storyH": "Historie w liczbach",
+  "storyAll": "Wszystkie historie",
+  "aboutDay": "O imieniu {name}"
+ },
+ "foot": {
+  "explore": "Odkrywaj",
+  "note": "Onomia pokazuje tylko to, co mówią źródła: znaczenia z Wikipedii, imiona i znane osoby z Wikidanych, urodzenia z krajowych urzędów statystycznych. Zapisy wzięte z imion nosicieli są oznaczone.",
+  "data": "Dane: Wikidane (CC0), Wikipedia (CC BY-SA 4.0), oficjalne rejestry urodzeń Stanów Zjednoczonych, Anglii i Walii, Irlandii, Francji, Quebecu i Norwegii, nagrania z Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "DNA imienia",
+  "after": "Na cześć",
+  "spellings": "Zapisy na świecie",
+  "audio": "Nagrana wymowa",
+  "audioAny": "Nagranie",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Nagranie z Wikimedia Commons",
+  "derived": "Zapis w tym języku pochodzi z tego, jak znane osoby o tym imieniu zapisują je w Wikidanych.",
+  "inEnglish": "nie ma jeszcze artykułu w tym języku, pokazano angielski",
+  "noTime": "Rejestry objęte przez Onomię nie mają oficjalnej serii urodzeń dla tego imienia.",
+  "complete": "Kompletność wpisu",
+  "checked": "Dane z {d}",
+  "report": "Zgłoś błąd",
+  "toc": "Na tej stronie",
+  "geo": "Geografia",
+  "faq": "Pytania",
+  "parts": {
+   "meaning": "Znaczenie (Wikipedia)",
+   "forms": "Zapisy w 5+ językach",
+   "sound": "Wymowa",
+   "pop": "Oficjalne statystyki",
+   "bearers": "Znane osoby",
+   "variants": "Warianty"
+  },
+  "statOnly": "To imię jest znane tylko z oficjalnych statystyk urodzeń: brak jeszcze danych encyklopedycznych."
+ },
+ "letters": {
+  "index": "Imiona A–Z",
+  "indexDesc": "Wszystkie {n} imion w Onomii według liter, w alfabecie twojego języka.",
+  "indexLead": "{n} imion w bazie. Litery są w alfabecie tego języka; imiona zapisane innym pismem mają osobne grupy.",
+  "title": "Imiona na literę {l}",
+  "desc": "{n} imion na literę {l}: znaczenie, pochodzenie, zapisy i statystyki.",
+  "count": "Imiona na tę literę: {n}, w tym {p} z pełnym artykułem.",
+  "pagesOnly": "Imiona z pełnym artykułem",
+  "noPages": "Na tę literę nie ma jeszcze pełnych artykułów.",
+  "all": "Jeszcze {n} imion",
+  "allLoad": "Pokaż wszystkie imiona",
+  "loading": "Ładowanie…",
+  "latin": "Pismo łacińskie",
+  "other": "Inne pisma",
+  "otherScript": "Inne znaki",
+  "byGender": "Inne listy"
+ },
+ "cty": {
+  "indexTitle": "Imiona według krajów — Onomia",
+  "indexH": "Imiona według krajów",
+  "indexLead": "Jakie imiona noszą znane osoby z każdego kraju i co wybierają dziś rodzice tam, gdzie są oficjalne statystyki.",
+  "n": "imion: {n}",
+  "reg": "oficjalne statystyki",
+  "title": "Imiona: {cc} — popularne i historyczne",
+  "desc": "Imiona ({cc}): najczęściej nadawane według oficjalnych statystyk i imiona {n} znanych osób z kraju.",
+  "h1": "Imiona: {cc}",
+  "lead": "{n} różnych imion wśród {p} znanych osób z obywatelstwem ({cc}) w Wikidanych.",
+  "popH": "Najczęściej nadawane imiona w {y} r.",
+  "popSrc": "Źródło: {src}.",
+  "girls": "Dziewczynki",
+  "boys": "Chłopcy",
+  "bearH": "Imiona znanych osób ({cc})",
+  "bearSrc": "Osoby z obywatelstwem ({cc}) w Wikidanych, liczone według imienia.",
+  "quebec": "Quebec",
+  "ew": "Anglia i Walia"
+ },
+ "col": {
+  "indexTitle": "Kolekcje imion — Onomia",
+  "indexH": "Kolekcje",
+  "indexLead": "Listy z danych, nie z domysłów: każde imię jest na liście z powodu, który można sprawdzić.",
+  "dataH": "Ze statystyk i rejestrów",
+  "meaningH": "Według znaczenia",
+  "moreH": "Inne sposoby przeglądania",
+  "meaningNote": "Imię trafia na listę według znaczenia, gdy jego angielski artykuł w Wikipedii mówi, że oznacza to słowo lub od niego pochodzi.",
+  "title": "{t} — kolekcja imion",
+  "why": {
+   "langs": "zapis w {n} językach",
+   "rise": "{cc}: ×{x} od {y0} do {y1}",
+   "peak": "szczyt: {cc}, {y}",
+   "len": "liter: {n}",
+   "girls": "dziewczynki to {p}% urodzeń",
+   "wp": "według artykułu w Wikipedii"
+  },
+  "items": {
+   "international": {
+    "t": "Najbardziej międzynarodowe imiona",
+    "d": "Imiona z własnym zapisem w 20 lub więcej językach."
+   },
+   "rising": {
+    "t": "Imiona zyskujące popularność",
+    "d": "Imiona nadawane w ostatnim roku co najmniej dwa razy częściej niż dziesięć lat wcześniej, według oficjalnych statystyk."
+   },
+   "vintage": {
+    "t": "Dawne imiona",
+    "d": "Imiona, których szczyt w oficjalnych statystykach przypadł przed 1930 rokiem."
+   },
+   "short": {
+    "t": "Krótkie imiona",
+    "d": "Udokumentowane imiona z trzech lub mniej liter."
+   },
+   "unisex": {
+    "t": "Imiona dla dziewczynek i chłopców",
+    "d": "Imiona, w których dziewczynki stanowią od jednej czwartej do trzech czwartych zarejestrowanych urodzeń."
+   },
+   "biblical": {
+    "t": "Imiona z Biblii",
+    "d": "Imiona, które artykuł w Wikipedii wiąże z Biblią."
+   },
+   "light": {
+    "t": "Imiona oznaczające światło",
+    "d": "Imiona oznaczające światło, jasny lub lśniący."
+   },
+   "peace": {
+    "t": "Imiona oznaczające pokój",
+    "d": "Imiona oznaczające pokój."
+   },
+   "victory": {
+    "t": "Imiona oznaczające zwycięstwo",
+    "d": "Imiona oznaczające zwycięstwo lub zwycięzcę."
+   },
+   "gift": {
+    "t": "Imiona oznaczające dar",
+    "d": "Imiona oznaczające dar lub podarunek."
+   },
+   "love": {
+    "t": "Imiona oznaczające miłość",
+    "d": "Imiona oznaczające miłość, ukochany lub drogi."
+   },
+   "strong": {
+    "t": "Imiona oznaczające siłę",
+    "d": "Imiona oznaczające silny, dzielny lub potężny."
+   },
+   "flower": {
+    "t": "Imiona kwiatowe",
+    "d": "Imiona oznaczające kwiat."
+   },
+   "star": {
+    "t": "Imiona oznaczające gwiazdę",
+    "d": "Imiona oznaczające gwiazdę."
+   },
+   "sea": {
+    "t": "Imiona morza",
+    "d": "Imiona oznaczające morze lub ocean."
+   },
+   "king": {
+    "t": "Imiona królewskie",
+    "d": "Imiona oznaczające króla, królową, księcia lub władcę."
+   },
+   "life": {
+    "t": "Imiona oznaczające życie",
+    "d": "Imiona oznaczające życie lub żywy."
+   }
+  }
+ },
+ "story": {
+  "index": "Historie w liczbach",
+  "indexTitle": "Historie w liczbach o imionach — Onomia",
+  "indexH": "Historie w liczbach",
+  "indexLead": "Krótkie artykuły zbudowane wprost z oficjalnych statystyk i Wikidanych, aktualizowane z każdą wersją.",
+  "all": "Wszystkie historie",
+  "srcLabels": "Policzone z etykiet każdego imienia w różnych językach w Wikidanych.",
+  "srcShare": "Urodzenia na 100 000 osób tej samej płci, z oficjalnych rejestrów.",
+  "srcRegs": "Udział dziewczynek wśród zarejestrowanych urodzeń, z oficjalnych rejestrów.",
+  "srcVariants": "Warianty tak, jak są powiązane w Wikidanych.",
+  "cols": {
+   "name": "Imię",
+   "langs": "Języki",
+   "scripts": "Pisma",
+   "decade": "Dekada",
+   "girls": "Dziewczynki",
+   "boys": "Chłopcy",
+   "where": "Rejestr",
+   "peak": "Wczesny szczyt",
+   "low": "Minimum",
+   "now": "Ostatnio",
+   "then": "Wtedy",
+   "girlsPct": "dziewczynki: {p}",
+   "members": "imion: {n}"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "Najbardziej międzynarodowe imiona",
+    "lead": "Które imiona mają własny zapis w największej liczbie języków – i ile pism przekraczają."
+   },
+   "france-names-by-decade": {
+    "t": "Francja od 1900 roku do dziś: czołowe imiona każdej dekady",
+    "lead": "Trzy najczęściej nadawane imiona dziewczynek i chłopców w każdej dekadzie, według francuskiego urzędu statystycznego."
+   },
+   "most-given-names-latest-year": {
+    "t": "Najczęściej nadawane imiona ostatniego roku",
+    "lead": "Pierwsza dziesiątka imion dziewczynek i chłopców w każdym oficjalnym rejestrze objętym przez Onomię."
+   },
+   "names-that-came-back": {
+    "t": "Imiona, które wróciły",
+    "lead": "Imiona popularne przed 1940 rokiem, które prawie zniknęły i znów są nadawane."
+   },
+   "names-that-changed-sex": {
+    "t": "Imiona, które z męskich stały się żeńskimi (i odwrotnie)",
+    "lead": "Imiona, w których udział dziewczynek wśród urodzeń zmienił się co najmniej o połowę między pierwszymi a ostatnimi dwudziestoma latami rejestru."
+   },
+   "largest-name-families": {
+    "t": "Największe rodziny imion",
+    "lead": "Jedno imię, wielu krewnych: imiona z największą liczbą wariantów powiązanych w Wikidanych."
+   }
+  }
+ },
+ "today": {
+  "title": "Dziś w Onomii — imię dnia i odkrycia",
+  "h1": "Dziś",
+  "lead": "Codziennie nowe imię, imię zyskujące popularność, kolekcja, kraj i historia – z tych samych źródeł co reszta Onomii.",
+  "nameH": "Imię dnia",
+  "risingH": "Zyskuje popularność",
+  "colH": "Kolekcja dnia",
+  "ctyH": "Kraj dnia",
+  "storyH": "Historia dnia",
+  "note": "Wybór zmienia się o północy UTC i powtarza dopiero wtedy, gdy każde opisane imię miało swój dzień."
+ },
+ "search": {
+  "h1": "Szukaj imion",
+  "count": "Znaleziono imion: {n}",
+  "empty": "Wpisz co najmniej dwie litery.",
+  "none": "Nic nie znaleziono dla „{q}”. Spróbuj innego zapisu: imiona są wyszukiwane w alfabecie łacińskim, cyrylicy, greckim i w ich własnym piśmie.",
+  "full": "pełny artykuł",
+  "brief": "krótki wpis"
+ },
+ "saved": {
+  "h1": "Moja lista",
+  "compareAll": "Porównaj listę"
+ },
+ "finder": {
+  "popTop": "Popularne w ostatnim oficjalnym roku"
+ },
+ "trendsLimits": "Pokazane są tylko rejestry z otwartymi danymi historycznymi. Rejestry nie publikują bardzo rzadkich imion i liczą różne zapisy osobno.",
+ "soundNote": "Nagrania pochodzą z Wikimedia Commons, jeśli istnieją. W przeciwnym razie urządzenie czyta imię na głos: ten głos jest syntetyczny i tylko przybliżony.",
+ "cov": {
+  "h": "Co baza zawiera dziś",
+  "names": "Imiona",
+  "pages": "Pełne artykuły",
+  "meaning": "Artykuły ze znaczeniem w tym języku",
+  "ipa": "Imiona z udokumentowaną transkrypcją IPA",
+  "audio": "Imiona z nagraną wymową",
+  "pop": "Imiona z oficjalnymi statystykami urodzeń",
+  "statOnly": "Imiona znane tylko z oficjalnych statystyk",
+  "spelled": "Imiona z zapisem w języku: {l}",
+  "regs": "Oficjalne rejestry urodzeń"
+ },
+ "meth": "<h2>Imiona</h2><p>{n} imion pochodzi z Wikidanych (CC0) i z oficjalnych statystyk urodzeń. Elementy o tym samym zapisie tworzą jeden wpis; inne zapisy to osobne wpisy powiązane jako warianty. Nigdy nie wymyślamy zapisów. Jeśli język nie ma etykiety dla imienia, Onomia może pokazać zapis, którego w tym języku używają co najmniej dwie znane osoby o tym imieniu w Wikidanych; jest on oznaczony na stronie.</p><h2>Znaczenie</h2><p>Znaczenie i historia są cytowane ze wstępu artykułu Wikipedii o imieniu w języku strony (CC BY-SA 4.0), z odnośnikiem. Jeśli nie ma artykułu w tym języku, pokazujemy angielski z adnotacją; jeśli nie ma żadnego, strona o tym mówi.</p><h2>Popularność</h2><p>Za popularność uznajemy tylko oficjalne rejestry urodzeń. Wartości to urodzenia na 100 000 dzieci tej samej płci w danym roku. Rejestry nie publikują bardzo rzadkich imion i liczą różne zapisy osobno.</p><h2>Znane osoby i mapa</h2><p>Liczby znanych osób pochodzą z Wikidanych: osoby o tym imieniu według obywatelstwa i dekady urodzenia. Pokazują, gdzie imię występuje w zapisanej historii, a nie jak częste jest w populacji.</p><h2>Wymowa</h2><p>IPA jest pokazywana tylko tam, gdzie mają ją Wikidane ({ipa} imion). Nagrania pochodzą z Wikimedia Commons. W przeciwnym razie przycisk Posłuchaj używa głosu urządzenia, syntetycznego i przybliżonego.</p>"
+}

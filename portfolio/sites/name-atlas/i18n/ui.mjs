@@ -248,9 +248,21 @@ const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 export const deep = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b || {})) o[k] = isObj(v) && isObj(a[k]) ? deep(a[k], v) : v; return o; };
 const LOC = { en, ru };
 const dir = new URL('./ui/', import.meta.url);
+// v3 strings (atlas redesign) live in i18n/v3/<loc>.json; missing keys fall back to English.
+const v3dir = new URL('./v3/', import.meta.url);
+const V3 = {};
+const v3of = (loc) => { if (!(loc in V3)) V3[loc] = existsSync(new URL(`${loc}.json`, v3dir)) ? JSON.parse(readFileSync(new URL(`${loc}.json`, v3dir))) : null; return V3[loc]; };
+const CACHE = {};
 export function ui(loc) {
+  if (CACHE[loc]) return CACHE[loc];
   if (!LOC[loc] && existsSync(new URL(`${loc}.json`, dir))) LOC[loc] = JSON.parse(readFileSync(new URL(`${loc}.json`, dir)));
-  return loc === 'en' ? en : deep(en, LOC[loc] || {});
+  const base = loc === 'en' ? en : deep(en, LOC[loc] || {});
+  const v3en = v3of('en'); const v3 = loc === 'en' ? v3en : deep(v3en, v3of(loc) || {});
+  const out = { ...base, v3 };
+  if (v3.meth) out.body = { ...base.body, methodology: v3.meth };
+  if (v3.foot?.data) out.foot = { ...base.foot, data: v3.foot.data };
+  return (CACHE[loc] = out);
 }
+export const hasV3 = (loc) => loc === 'en' || existsSync(new URL(`${loc}.json`, v3dir));
 export const UI_EN = en;
 export const hasUI = (loc) => loc === 'en' || loc === 'ru' || existsSync(new URL(`${loc}.json`, dir));

@@ -1,0 +1,291 @@
+{
+ "nav": {
+  "names": "Namen A–Z",
+  "countries": "Landen",
+  "map": "Kaart",
+  "finder": "Namenzoeker",
+  "compare": "Vergelijken",
+  "collections": "Collecties",
+  "today": "Vandaag",
+  "sound": "Uitspraak"
+ },
+ "home": {
+  "title": "Onomia — de levende atlas van namen: betekenis, herkomst, spellingen en statistiek",
+  "description": "Een encyclopedie van {n} voornamen uit de hele wereld: betekenis en herkomst met bronnen, spellingen in veel schriften, uitspraak, officiële geboortestatistiek en de landen van bekende mensen met elke naam.",
+  "h1": "De levende atlas van namen",
+  "lead": "Betekenis, herkomst, spellingen in verschillende schriften, uitspraak en officiële statistiek van namen uit de hele wereld – met een bron voor elk feit.",
+  "ph": "Bijvoorbeeld: Aigerim, Ivan, Siobhan, Mehmet, Yuki",
+  "cov": "{n} namen · {p} volledige artikelen · {l} talen · {s} officiële geboorteregisters",
+  "how": "Wat de database bevat",
+  "alpha": "Namen per letter",
+  "dayKick": "Naam van de dag",
+  "mapAria": "Wereldkaart: waar de naam {name} gedragen wordt",
+  "mapLead": "{name} in de plaatselijke spelling van elk land waar bekende mensen hem dragen of officiële registers hem tellen.",
+  "legend": "Bekende mensen met deze naam",
+  "less": "minder",
+  "more": "meer",
+  "mapOpen": "Kaart openen",
+  "bearers": "Bekende naamdragers",
+  "peakIn": "Piek in {cc}",
+  "readArticle": "Lees het volledige artikel",
+  "localH": "Namen uit {cc}",
+  "bearersDec": "Naamdragers per geboortedecennium",
+  "bearersDecSrc": "Bekende mensen met deze naam in Wikidata, per geboortejaar.",
+  "colH": "Collecties",
+  "colAll": "Alle collecties",
+  "ctyH": "Landen",
+  "ctyAll": "Alle landen",
+  "storyH": "Verhalen in cijfers",
+  "storyAll": "Alle verhalen",
+  "aboutDay": "Over de naam {name}"
+ },
+ "foot": {
+  "explore": "Ontdekken",
+  "note": "Onomia toont alleen wat de bronnen zeggen: betekenissen uit Wikipedia, namen en bekende mensen uit Wikidata, geboorten van nationale statistiekbureaus. Spellingen afgeleid van de namen van dragers zijn gemarkeerd.",
+  "data": "Gegevens: Wikidata (CC0), Wikipedia (CC BY-SA 4.0), officiële geboorteregisters van de Verenigde Staten, Engeland en Wales, Ierland, Frankrijk, Quebec en Noorwegen, opnamen van Wikimedia Commons, Natural Earth."
+ },
+ "prof": {
+  "dna": "DNA van de naam",
+  "after": "Vernoemd naar",
+  "spellings": "Spellingen wereldwijd",
+  "audio": "Opgenomen uitspraak",
+  "audioAny": "Opname",
+  "audioSrc": "Wikimedia Commons",
+  "recorded": "Opname van Wikimedia Commons",
+  "derived": "De spelling in deze taal komt van hoe bekende dragers van deze naam hem in Wikidata schrijven.",
+  "inEnglish": "nog geen artikel in deze taal, in het Engels getoond",
+  "noTime": "De registers die Onomia dekt hebben geen officiële geboortereeks voor deze naam.",
+  "complete": "Volledigheid van het item",
+  "checked": "Gegevens samengesteld op {d}",
+  "report": "Een fout melden",
+  "toc": "Op deze pagina",
+  "geo": "Geografie",
+  "faq": "Vragen",
+  "parts": {
+   "meaning": "Betekenis (Wikipedia)",
+   "forms": "Spellingen in 5+ talen",
+   "sound": "Uitspraak",
+   "pop": "Officiële statistiek",
+   "bearers": "Bekende mensen",
+   "variants": "Varianten"
+  },
+  "statOnly": "Deze naam is alleen bekend uit officiële geboortestatistiek: nog geen encyclopedische gegevens."
+ },
+ "letters": {
+  "index": "Namen A–Z",
+  "indexDesc": "Alle {n} voornamen in Onomia per letter, in het alfabet van jouw taal.",
+  "indexLead": "{n} namen in de database. De letters volgen het alfabet van deze taal; namen in een ander schrift hebben eigen groepen.",
+  "title": "Namen die beginnen met {l}",
+  "desc": "{n} voornamen die beginnen met {l}: betekenis, herkomst, spellingen en statistiek.",
+  "count": "{n} namen met deze letter, {p} met een volledig artikel.",
+  "pagesOnly": "Namen met een volledig artikel",
+  "noPages": "Nog geen volledige artikelen bij deze letter.",
+  "all": "Nog {n} namen",
+  "allLoad": "Alle namen tonen",
+  "loading": "Laden…",
+  "latin": "Latijns schrift",
+  "other": "Andere schriften",
+  "otherScript": "Andere tekens",
+  "byGender": "Andere lijsten"
+ },
+ "cty": {
+  "indexTitle": "Namen per land — Onomia",
+  "indexH": "Namen per land",
+  "indexLead": "Welke namen bekende mensen van elk land dragen, en wat ouders nu kiezen waar officiële statistiek bestaat.",
+  "n": "{n} namen",
+  "reg": "officiële statistiek",
+  "title": "Namen in {cc}: populaire en historische namen",
+  "desc": "Namen in {cc}: de meest gegeven namen volgens officiële statistiek en de namen van {n} bekende mensen uit het land.",
+  "h1": "Namen in {cc}",
+  "lead": "{n} verschillende voornamen onder {p} bekende mensen met het staatsburgerschap {cc} in Wikidata.",
+  "popH": "Meest gegeven namen in {y}",
+  "popSrc": "Bron: {src}.",
+  "girls": "Meisjes",
+  "boys": "Jongens",
+  "bearH": "Namen van bekende mensen uit {cc}",
+  "bearSrc": "Mensen met het staatsburgerschap {cc} in Wikidata, geteld per voornaam.",
+  "quebec": "Quebec",
+  "ew": "Engeland en Wales"
+ },
+ "col": {
+  "indexTitle": "Namencollecties — Onomia",
+  "indexH": "Collecties",
+  "indexLead": "Lijsten op basis van gegevens, niet van gissingen: elke naam staat in een lijst om een controleerbare reden.",
+  "dataH": "Uit statistiek en registers",
+  "meaningH": "Op betekenis",
+  "moreH": "Meer manieren om te bladeren",
+  "meaningNote": "Een naam staat in een betekenislijst als het Engelse Wikipedia-artikel zegt dat hij dat woord betekent of ervan afstamt.",
+  "title": "{t} — namencollectie",
+  "why": {
+   "langs": "gespeld in {n} talen",
+   "rise": "{cc}: ×{x} van {y0} tot {y1}",
+   "peak": "piek in {cc} in {y}",
+   "len": "{n} letters",
+   "girls": "{p}% van de geboorten zijn meisjes",
+   "wp": "volgens het Wikipedia-artikel"
+  },
+  "items": {
+   "international": {
+    "t": "De meest internationale namen",
+    "d": "Namen met een eigen spelling in 20 of meer talen."
+   },
+   "rising": {
+    "t": "Opkomende namen",
+    "d": "Namen die in het laatste jaar minstens twee keer zo vaak gegeven werden als tien jaar eerder, volgens officiële statistiek."
+   },
+   "vintage": {
+    "t": "Ouderwetse namen",
+    "d": "Namen waarvan de piek in officiële statistiek vóór 1930 lag."
+   },
+   "short": {
+    "t": "Korte namen",
+    "d": "Gedocumenteerde namen van drie letters of minder."
+   },
+   "unisex": {
+    "t": "Namen voor meisjes en jongens",
+    "d": "Namen waarbij meisjes tussen een kwart en driekwart van de geregistreerde geboorten uitmaken."
+   },
+   "biblical": {
+    "t": "Namen uit de Bijbel",
+    "d": "Namen die hun Wikipedia-artikel met de Bijbel verbindt."
+   },
+   "light": {
+    "t": "Namen die licht betekenen",
+    "d": "Namen die licht, helder of stralend betekenen."
+   },
+   "peace": {
+    "t": "Namen die vrede betekenen",
+    "d": "Namen die vrede betekenen."
+   },
+   "victory": {
+    "t": "Namen die overwinning betekenen",
+    "d": "Namen die overwinning of overwinnaar betekenen."
+   },
+   "gift": {
+    "t": "Namen die geschenk betekenen",
+    "d": "Namen die geschenk of gave betekenen."
+   },
+   "love": {
+    "t": "Namen die liefde betekenen",
+    "d": "Namen die liefde, geliefd of dierbaar betekenen."
+   },
+   "strong": {
+    "t": "Namen die kracht betekenen",
+    "d": "Namen die sterk, dapper of machtig betekenen."
+   },
+   "flower": {
+    "t": "Bloemennamen",
+    "d": "Namen die een bloem betekenen."
+   },
+   "star": {
+    "t": "Namen die ster betekenen",
+    "d": "Namen die ster betekenen."
+   },
+   "sea": {
+    "t": "Namen van de zee",
+    "d": "Namen die zee of oceaan betekenen."
+   },
+   "king": {
+    "t": "Koninklijke namen",
+    "d": "Namen die koning, koningin, prins of heerser betekenen."
+   },
+   "life": {
+    "t": "Namen die leven betekenen",
+    "d": "Namen die leven of levend betekenen."
+   }
+  }
+ },
+ "story": {
+  "index": "Verhalen in cijfers",
+  "indexTitle": "Verhalen in cijfers over namen — Onomia",
+  "indexH": "Verhalen in cijfers",
+  "indexLead": "Korte artikelen rechtstreeks uit officiële statistiek en Wikidata, bij elke versie bijgewerkt.",
+  "all": "Alle verhalen",
+  "srcLabels": "Geteld op basis van de taallabels van elke naam in Wikidata.",
+  "srcShare": "Geboorten per 100.000 van hetzelfde geslacht, uit de officiële registers.",
+  "srcRegs": "Aandeel meisjes onder de geregistreerde geboorten, uit de officiële registers.",
+  "srcVariants": "Varianten zoals gekoppeld in Wikidata.",
+  "cols": {
+   "name": "Naam",
+   "langs": "Talen",
+   "scripts": "Schriften",
+   "decade": "Decennium",
+   "girls": "Meisjes",
+   "boys": "Jongens",
+   "where": "Register",
+   "peak": "Vroege piek",
+   "low": "Laagste punt",
+   "now": "Laatste",
+   "then": "Toen",
+   "girlsPct": "{p} meisjes",
+   "members": "{n} namen"
+  },
+  "items": {
+   "most-international-names": {
+    "t": "De meest internationale namen",
+    "lead": "Welke namen in de meeste talen een eigen spelling hebben – en hoeveel schriften ze doorkruisen."
+   },
+   "france-names-by-decade": {
+    "t": "Frankrijk van 1900 tot nu: de topnamen van elk decennium",
+    "lead": "De drie meest gegeven meisjes- en jongensnamen van elk decennium, van het Franse statistiekbureau."
+   },
+   "most-given-names-latest-year": {
+    "t": "De meest gegeven namen van het laatste jaar",
+    "lead": "De top tien meisjes- en jongensnamen in elk officieel register dat Onomia dekt."
+   },
+   "names-that-came-back": {
+    "t": "Namen die terugkwamen",
+    "lead": "Namen die vóór 1940 populair waren, bijna verdwenen en weer gegeven worden."
+   },
+   "names-that-changed-sex": {
+    "t": "Namen die van jongens naar meisjes gingen (en terug)",
+    "lead": "Namen waarbij het aandeel meisjes onder de geboorten tussen de eerste en de laatste twintig jaar van een register met minstens de helft verschoof."
+   },
+   "largest-name-families": {
+    "t": "De grootste naamfamilies",
+    "lead": "Eén naam, veel verwanten: de namen met de meeste in Wikidata gekoppelde varianten."
+   }
+  }
+ },
+ "today": {
+  "title": "Vandaag in Onomia — naam van de dag en ontdekkingen",
+  "h1": "Vandaag",
+  "lead": "Elke dag een nieuwe naam, een opkomende naam, een collectie, een land en een verhaal – uit dezelfde bronnen als de rest van Onomia.",
+  "nameH": "Naam van de dag",
+  "risingH": "Opkomende naam",
+  "colH": "Collectie van de dag",
+  "ctyH": "Land van de dag",
+  "storyH": "Verhaal van de dag",
+  "note": "De keuze wisselt om middernacht UTC en herhaalt zich pas als elke gedocumenteerde naam zijn dag heeft gehad."
+ },
+ "search": {
+  "h1": "Namen zoeken",
+  "count": "{n} namen gevonden",
+  "empty": "Typ minstens twee letters.",
+  "none": "Niets gevonden voor ‘{q}’. Probeer een andere spelling: namen worden gezocht in Latijns, Cyrillisch, Grieks en hun eigen schrift.",
+  "full": "volledig artikel",
+  "brief": "kort item"
+ },
+ "saved": {
+  "h1": "Mijn lijst",
+  "compareAll": "Lijst vergelijken"
+ },
+ "finder": {
+  "popTop": "Populair in het laatste officiële jaar"
+ },
+ "trendsLimits": "Alleen registers met open historische gegevens worden getoond. Registers publiceren zeer zeldzame namen niet en tellen verschillende spellingen apart.",
+ "soundNote": "Opnamen komen van Wikimedia Commons als ze bestaan. Anders leest je apparaat de naam voor: die stem is synthetisch en slechts bij benadering.",
+ "cov": {
+  "h": "Wat de database nu bevat",
+  "names": "Voornamen",
+  "pages": "Volledige artikelen",
+  "meaning": "Artikelen met een betekenis in deze taal",
+  "ipa": "Namen met een gedocumenteerde IPA-transcriptie",
+  "audio": "Namen met een opgenomen uitspraak",
+  "pop": "Namen met officiële geboortestatistiek",
+  "statOnly": "Namen die alleen uit officiële statistiek bekend zijn",
+  "spelled": "Namen met een spelling in het {l}",
+  "regs": "Officiële geboorteregisters"
+ },
+ "meth": "<h2>Namen</h2><p>{n} voornamen komen uit Wikidata (CC0) en uit officiële geboortestatistiek. Items met dezelfde spelling vormen één record; andere spellingen zijn aparte records, gekoppeld als varianten. We verzinnen nooit spellingen. Heeft een taal geen label voor een naam, dan kan Onomia de spelling tonen die minstens twee bekende dragers in Wikidata in die taal gebruiken; die is op de pagina gemarkeerd.</p><h2>Betekenis</h2><p>Betekenis en geschiedenis worden geciteerd uit de inleiding van het Wikipedia-artikel over de naam in de taal van de pagina (CC BY-SA 4.0), met een link. Is er geen artikel in die taal, dan wordt het Engelse getoond met een melding; is er geen enkel, dan staat dat op de pagina.</p><h2>Populariteit</h2><p>Alleen officiële geboorteregisters tellen als populariteit. De waarden zijn geboorten per 100.000 kinderen van hetzelfde geslacht in dat jaar. Registers publiceren zeer zeldzame namen niet en tellen verschillende spellingen apart.</p><h2>Bekende mensen en de kaart</h2><p>De aantallen bekende mensen komen uit Wikidata: mensen met deze voornaam per staatsburgerschap en geboortedecennium. Ze tonen waar de naam in de vastgelegde geschiedenis voorkomt, niet hoe gewoon hij in een bevolking is.</p><h2>Uitspraak</h2><p>IPA wordt alleen getoond als Wikidata die heeft ({ipa} namen). Opnamen komen van Wikimedia Commons. Anders gebruikt de knop Luisteren de stem van je apparaat, synthetisch en bij benadering.</p>"
+}
