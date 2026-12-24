@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { plan, minutes, order, km, pack, unpack, TIME, GROUP } from '../sites/meridoa/engine/plan.mjs';
+import { sunLat, daylight, best, ranked, miss } from '../sites/meridoa/engine/fit.mjs';
+const kinds = Object.keys(TIME); let x = 7; const rnd = () => (x = (x * 48271) % 2147483647) / 2147483647;
+const places = (n) => Array.from({ length: n }, (_, i) => { const lat = 48.85 + (rnd() - 0.5) * 0.08, lon = 2.35 + (rnd() - 0.5) * 0.12; return { q: `Q${i + 1}`, lat, lon, k: kinds[Math.floor(rnd() * kinds.length)], s: 10 + Math.floor(rnd() * 150), d: km({ lat: 48.85, lon: 2.35 }, { lat, lon }) }; });
+const all = ['art', 'past', 'nature', 'city'];
+test('every day fits into its hours and no sight repeats', () => { for (let i = 0; i < 60; i++) { const days = 1 + (i % 7), hours = 4 + (i % 5), P = plan(places(40), { days, hours, groups: all }), q = P.flat().map((p) => p.q); assert.equal(P.length, days); assert.equal(new Set(q).size, q.length); for (const d of P) assert.ok(d.length < 2 || minutes(d) <= hours * 60, `${minutes(d)} of ${hours * 60}`); } });
+test('interests, removed and pinned sights are respected', () => { const L = places(40), P = plan(L, { days: 3, hours: 7, groups: ['nature'], keep: ['Q1'], drop: ['Q2', 'Q3'] }).flat(); assert.ok(P.some((p) => p.q === 'Q1')); assert.ok(!P.some((p) => ['Q2', 'Q3'].includes(p.q))); assert.ok(P.every((p) => p.q === 'Q1' || GROUP[p.k] === 'nature')); });
+test('the order of a day is not longer than the order it was given in', () => { const len = (s) => s.slice(1).reduce((n, p, i) => n + km(s[i], p), 0); for (let i = 0; i < 30; i++) { const s = places(7); assert.ok(len(order(s)) <= len(s) + 1e-9); } });
+test('a link keeps the trip; a broken link is refused', () => { const t = { days: 2, hours: 6, groups: ['art', 'city'], m: 4, plan: [['Q243', 'Q19675'], ['Q2981']] }; assert.deepEqual(unpack(pack(t)), t); for (const s of ['', '99~6~a~1~x', '2~6~a~44~', '<script>']) assert.equal(unpack(s), null); });
+test('sun: overhead at the tropics at the solstices, equal day at the equator', () => { assert.ok(Math.abs(sunLat(5.2) - 23.4) < 0.3); assert.ok(Math.abs(sunLat(11.2) + 23.4) < 0.3); assert.ok(Math.abs(daylight(0, 3) - 12) < 0.05); assert.equal(daylight(78, 5), 24); assert.equal(daylight(78, 11), 0); assert.ok(daylight(60, 5) > 18); });
+test('the month choice follows the numbers only', () => { const a = { t: Array(12).fill(22), w: Array(12).fill(5), s: 50, g: 'eu', p: 0.4 }, b = { ...a, t: Array(12).fill(3) }; assert.deepEqual(ranked([b, a], 0, { want: 'mild' }), [a]); assert.equal(miss(a, 0, { want: 'mild' }), 0); assert.equal(best(a).m.length, 12); assert.equal(best(b).ok, false); });
