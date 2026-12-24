@@ -108,12 +108,12 @@ export default {
     "Se falhar: as engrenagens perdem o alinhamento e quebram."
    ],
    "spiders": [
-    "Engrenagens satélites",
+    "Satélites",
     "Em uma reta, eles não giram em seu próprio eixo. Em uma curva, eles rolam, reduzindo a velocidade de uma roda e aumentando a da outra.",
     "Se falharem: após muito patinar sem óleo suficiente, eles travam no eixo."
    ],
    "sides": [
-    "Engrenagens satélites",
+    "Planetárias",
     "Uma para cada roda. Ambas tocam as mesmas engrenagens pequenas, portanto, ambas recebem o mesmo torque.",
     "Se uma falhar: nenhuma roda recebe tração."
    ],
@@ -477,7 +477,7 @@ export default {
   ]
  },
  "motor": {
-  "short": "Motor",
+  "short": "Motor elétrico",
   "best": "Pico de {v} a {n} rpm",
   "lines": [
    "Fase A",
@@ -855,7 +855,7 @@ export default {
  },
  "sh": {
   "title": "Exercícios de física de máquinas com respostas",
-  "description": "Crie listas de exercícios sobre motores, engrenagens, freios, bombas e motores. Cada aluno recebe números diferentes e as respostas já estão prontas.",
+  "description": "Crie listas de exercícios sobre motores, engrenagens, freios, bombas e motores elétricos. Cada aluno recebe números diferentes e as respostas já estão prontas.",
   "h1": "Exercícios",
   "lead": "Mesmos problemas, números diferentes para cada aluno. As respostas vêm em uma página separada.",
   "topics": "Tópicos",
@@ -1061,7 +1061,7 @@ export default {
   "pick": "Escolha uma peça na lista ou clique nela no modelo.",
   "save": "Salvar",
   "share": "Copiar link",
-  "csv": "Download CSV",
+  "csv": "Baixar CSV",
   "saved": "Salvo neste navegador",
   "noStore": "O navegador não permite salvar",
   "copied": "Link copiado",

@@ -113,7 +113,7 @@ export default {
     "Wenn sie ausfallen: Nach langem Durchdrehen ohne genügend Öl fressen sie an der Achse fest."
    ],
    "sides": [
-    "Ausgleichsräder",
+    "Achswellenräder",
     "Eines für jedes Rad. Beide berühren dieselben kleinen Zahnräder, sodass beide das gleiche Drehmoment erhalten.",
     "Wenn eines ausfällt: Keines der Räder wird angetrieben."
    ],
@@ -477,7 +477,7 @@ export default {
   ]
  },
  "motor": {
-  "short": "Motor",
+  "short": "E-Motor",
   "best": "Max. {v} bei {n} U/min",
   "lines": [
    "Phase A",
@@ -671,7 +671,7 @@ export default {
  },
  "prac": {
   "title": "Übung: Kennen Sie die Bauteile?",
-  "description": "Zehn kurze Fragen zu Bauteilen von Motor, Getriebe, Differenzial, Bremse, Pumpe und Motor. Die Antworten werden sofort geprüft.",
+  "description": "Zehn kurze Fragen zu Bauteilen von Motor, Getriebe, Differenzial, Bremse, Pumpe und Elektromotor. Die Antworten werden sofort geprüft.",
   "lead": "Zehn Fragen. Benennen Sie ein Bauteil anhand eines Bildes oder seiner Funktion.",
   "start": "Start",
   "which": "Welches Bauteil ist das?",
@@ -855,7 +855,7 @@ export default {
  },
  "sh": {
   "title": "Physik-Arbeitsblätter zu Maschinen mit Lösungen",
-  "description": "Erstellen Sie Arbeitsblätter zu Motoren, Getrieben, Bremsen, Pumpen und Motoren. Jeder Schüler erhält andere Zahlen, und die Lösungen sind bereits fertig.",
+  "description": "Erstellen Sie Arbeitsblätter zu Motoren, Getrieben, Bremsen, Pumpen und Elektromotoren. Jeder Schüler erhält andere Zahlen, und die Lösungen sind bereits fertig.",
   "h1": "Arbeitsblätter",
   "lead": "Gleiche Aufgaben, unterschiedliche Zahlen für jeden Schüler. Die Lösungen befinden sich auf einer separaten Seite.",
   "topics": "Themen",

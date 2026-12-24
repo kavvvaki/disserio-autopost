@@ -477,7 +477,7 @@ export default {
   ]
  },
  "motor": {
-  "short": "Motor",
+  "short": "Motor eléctrico",
   "best": "Máximo {v} a {n} rpm",
   "lines": [
    "Fase A",

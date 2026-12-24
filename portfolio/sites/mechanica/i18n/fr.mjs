@@ -477,7 +477,7 @@ export default {
   ]
  },
  "motor": {
-  "short": "Moteur",
+  "short": "Moteur électrique",
   "best": "Pic de {v} à {n} tr/min",
   "lines": [
    "Phase A",

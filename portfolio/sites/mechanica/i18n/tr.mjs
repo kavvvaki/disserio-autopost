@@ -477,7 +477,7 @@ export default {
   ]
  },
  "motor": {
-  "short": "Motor",
+  "short": "Elektrik motoru",
   "best": "{n} rpm'de maksimum {v}",
   "lines": [
    "Faz A",
@@ -656,7 +656,7 @@ export default {
   "pricing": "Planlar"
  },
  "cat": {
-  "title": "3D Mekanizmalar: motor, dişliler, fren, pompa, motor",
+  "title": "3D Mekanizmalar: motor, dişliler, fren, pompa, elektrik motoru",
   "description": "Altı mekanizmanın çalışan 3D modelleri ve tüm parçalarının listesi. Herhangi birini laboratuvarda açın, parçalarına ayırın ve boyutlarını değiştirin.",
   "lead": "Her biri çalışır, sökülebilir ve değiştirilebilir.",
   "find": "Bir mekanizma veya parça bulun",
@@ -671,7 +671,7 @@ export default {
  },
  "prac": {
   "title": "Pratik: parçaları biliyor musunuz?",
-  "description": "Motor, şanzıman, diferansiyel, fren, pompa ve motor parçaları hakkında on hızlı soru. Cevaplar anında kontrol edilir.",
+  "description": "Motor, şanzıman, diferansiyel, fren, pompa ve elektrik motoru parçaları hakkında on hızlı soru. Cevaplar anında kontrol edilir.",
   "lead": "On soru. Bir parçayı resminden veya işlevinden tanıyın.",
   "start": "Başlat",
   "which": "Bu hangi parça?",
@@ -855,7 +855,7 @@ export default {
  },
  "sh": {
   "title": "Cevapları içeren makine fiziği çalışma kağıtları",
-  "description": "Motorlar, dişliler, frenler, pompalar ve motorlar üzerine yazdırılabilir çalışma kağıtları oluşturun. Her öğrenciye farklı sayılar verilir ve cevaplar hazırdır.",
+  "description": "Motorlar, dişliler, frenler, pompalar ve elektrik motorları üzerine yazdırılabilir çalışma kağıtları oluşturun. Her öğrenciye farklı sayılar verilir ve cevaplar hazırdır.",
   "h1": "Çalışma Kağıtları",
   "lead": "Sorular aynıdır, her öğrenci için sayılar farklıdır. Cevaplar ayrı bir sayfada gelir.",
   "topics": "Konular",
