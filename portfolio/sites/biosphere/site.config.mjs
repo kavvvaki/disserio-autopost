@@ -1,6 +1,7 @@
 export default {
   id: 'biosphere',
   host: 'biosphere.disserio.com',
+  yandex: '455663ab5b0a2ae9', // Yandex Webmaster ownership code, public by design; keep it, Yandex checks it again
   brand: { name: 'BioSphere' },
   locales: ['en', 'ru'], // the other 38 follow as they are translated
   defaultLocale: 'en',
