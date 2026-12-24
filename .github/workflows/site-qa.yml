@@ -4,7 +4,7 @@ name: site-qa
 # the report and screenshots are kept as a run artifact for 14 days.
 on:
   workflow_run:
-    workflows: [deploy-static-sites, deploy-portfolio, deploy-mechanica, deploy-biosphere, deploy-mindaltis, deploy-meridoa, deploy-vallisea, deploy-orbiddle, deploy-pulsaterra, deploy-nadiroc, deploy-strutvia]
+    workflows: [deploy-static-sites, deploy-portfolio, deploy-mechanica, deploy-biosphere, deploy-mindaltis, deploy-meridoa, deploy-vallisea, deploy-orbiddle, deploy-pulsaterra, deploy-nadiroc, deploy-strutvia, deploy-atomerra]
     types: [completed]
   schedule:
     - cron: '23 4 * * *'
