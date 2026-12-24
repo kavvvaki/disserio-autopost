@@ -2375,6 +2375,47 @@
    "palette": "olive",
    "service": "povyshenie-originalnosti",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-24T12:22+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Сдайте рефераты и СРС в срок",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "referat-esse",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-24T12:22+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Соберите свой цифровой двойник",
+   "kind": "single",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "mint",
+   "service": "10d-modeli",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-24T12:23+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Сдайте курсовую вовремя",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "kursovaya",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2596,7 +2637,10 @@
   "защитите бизнесплан с уверенностью",
   "данные не сходятся поможем",
   "сдайте отчет по практике вовремя",
-  "поднимем уникальность вашей работы"
+  "поднимем уникальность вашей работы",
+  "сдайте рефераты и срс в срок",
+  "соберите свой цифровой двойник",
+  "сдайте курсовую вовремя"
  ],
  "cf_budget": {
   "day": "2026-12-24",
@@ -3957,6 +4001,39 @@
    "palette": "olive",
    "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные тексты и цитаты в уникальный труд с высокой ",
    "headline": "Поднимем уникальность вашей работы"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "referat-esse",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Метафора точного оптического прибора, который собирает разрозненные учебные материалы в единую четкую работу.",
+   "headline": "Сдайте рефераты и СРС в срок"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "10d-modeli",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "mint",
+   "idea": "Метафора сложной многослойной бумажной линзы из стиля contemporary paper-cut, которая собирает разрозненные данные и чер",
+   "headline": "Соберите свой цифровой двойник"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "kursovaya",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Метафора точного оптического прибора, который собирает разрозненные учебные материалы в единую курсовую работу с расчета",
+   "headline": "Сдайте курсовую вовремя"
   }
  ],
  "music": [
