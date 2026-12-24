@@ -2472,6 +2472,34 @@
    "palette": "blue",
    "service": "chertezhi",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-24T19:32+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Ваш маркетинг работает сам",
+   "direction": "minimal",
+   "layout": "tape",
+   "palette": "olive",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-24T19:35+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Бизнес без границ: Пульс роста",
+   "direction": "flatlay",
+   "layout": "swiss",
+   "palette": "magenta",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -2700,13 +2728,15 @@
   "ваша защита на высоте",
   "встречайте рецензию без ошибок",
   "защита совсем близко",
-  "точный чертёж за 3 дня"
+  "точный чертёж за 3 дня",
+  "ваш маркетинг работает сам",
+  "бизнес без границ пульс роста"
  ],
  "cf_budget": {
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "lucid": 0,
-  "cheap": 0,
-  "dead": true
+  "cheap": 2,
+  "dead": false
  },
  "creative": [
   {
@@ -4138,6 +4168,28 @@
    "palette": "blue",
    "idea": "Магнитный кристалл собирает разрознённые детали проекта и мгновенно формирует точный чертёж в 3D.",
    "headline": "Точный чертёж за 3 дня"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-25",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "minimal",
+   "layout": "tape",
+   "palette": "olive",
+   "idea": "Метафора скульптурного кинетического маятника из полированной латуни и матовой керамики, работающего в непрерывной гармо",
+   "headline": "Ваш маркетинг работает сам"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-25",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "flatlay",
+   "layout": "swiss",
+   "palette": "magenta",
+   "idea": "Кристалл притяжения: соцсети и сайт работают сами, привлекая клиентов",
+   "headline": "Бизнес без границ: Пульс роста"
   }
  ],
  "music": [
