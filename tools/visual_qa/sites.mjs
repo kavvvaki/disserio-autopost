@@ -11,5 +11,6 @@ export const SITES = [
   { name: 'Roomtrace', host: 'planner.disserio.com', dir: 'home-planner', pages: ['/ru/', '/en/', '/ru/spalnya/340x400-cm/', '/en/bedroom/12x14-ft/', '/ru/rooms/', '/ru/guides/furniture-clearances/', '/kk/'] },
   { name: 'Onomia', host: 'onomia.disserio.com', dir: 'name-atlas', pages: ['/en/', '/ru/', '/ru/names/u410/', '/en/name/maria/', '/kk/', '/ru/country/kz/', '/de/discover/', '/fr/map/', '/es/collection/rising/', '/ar/', '/ja/today/', '/en/search/?q=aigerim', '/en/compare/?n=maria%2Cmary'] },
   { name: 'Mechanica', host: 'mechanica.disserio.com', dir: 'mechanica', pages: ['/ru/', '/en/', '/kk/', '/ru/pricing/', '/ru/gear-generator/'] },
+  { name: 'BioSphere', host: 'biosphere.disserio.com', dir: 'biosphere', pages: ['/ru/', '/en/', '/ru/results/', '/en/science/'] },
 ];
 export const WIDTHS = [[1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [360, 780]];
