@@ -27,7 +27,8 @@ export async function initClientProfile(root) {
   const r = k ? await record(k).catch(() => null) : null;
   const body = $('[data-cp-body]', root); const h1 = $('[data-cp-name]', root);
   if (!r) { h1.textContent = '404'; body.innerHTML = `<p class="muted">${esc(fill(U.prof.notFound, { q: k }))}</p>`; return; }
-  if (r.pg) { location.replace(nameUrl(r.k, 1)); return; }
+  // full profile exists: go to it (same origin, path only; the slug is checked)
+  if (r.pg && /^[a-z0-9-]+$/.test(r.k)) { location.pathname = nameUrl(r.k, 1); return; }
   const name = disp(r); h1.textContent = name; document.title = `${name} — Onomia`;
   const forms = [r.n, ...Object.values(r.L || {}), ...(r.nat || [])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 12);
   const P = U.prof;

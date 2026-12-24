@@ -7,6 +7,7 @@
 import hashlib, html, json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "i18n"))
 from strings import LANGS, RTL, NATIVE, REVIEWED, LOCALE, K as K0  # noqa: E402
 from strings_a import K as KA  # noqa: E402
@@ -53,6 +54,8 @@ def records(u):
         rec[url(lang)] = u.get("home") if lang == "en" else pages.get(key(lang))
         for m in MPS:
             rec[url(lang, m["id"])] = pages.get(key(lang, m["id"]) if lang != "en" else m["id"])
+    for lang in ("en", "ru", "kk"):  # /cutout/ — пока всегда noindex (решение владельца)
+        rec[url(lang) + "cutout/"] = {"index_status": "noindex"}
     return rec
 
 
@@ -370,4 +373,6 @@ def build(d, u, page_indexable, tools=()):
             open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(
                 page(lang, mp, s, list(tools), "index,follow" if ok else "noindex,nofollow", ahash))
             out[rel] = ok
+    import cutout_page
+    cutout_page.build(d, ahash)
     return out
