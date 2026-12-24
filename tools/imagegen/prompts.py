@@ -126,8 +126,28 @@ AMORIA = {
  "topics/divorce": ("a key ring with two keys separated on a wooden table, soft window light", AMORIA_COLD),
  "topics/breakup": ("a tub of ice cream, tissues and a sad film on a laptop on a sofa at night", AMORIA_COLD),
 }
+AMORIA2_STYLE = "editorial lifestyle photography, soft natural window light, warm milky and powder pink palette with deep wine burgundy accents, fine film grain, shallow depth of field, elegant and intimate, no text, no watermark, no logos"
+AMORIA2 = {
+ "v2/hero-couple": ("young woman with curly dark hair in a cream knit sweater and young man with tousled dark hair in a burgundy sweater, foreheads touching, eyes closed, tender moment, waist-up, plain powder pink background", 1024, 1152),
+ "v2/alina": ("portrait of a young woman with curly dark hair, cream knit sweater, gentle smile, head and shoulders, plain powder pink background", 512, 560),
+ "v2/timur": ("portrait of a young man with tousled dark hair, burgundy sweater, calm warm look, head and shoulders, plain powder pink background", 512, 560),
+ "v2/flower": ("single translucent pale pink lily flower, delicate glowing petals, isolated on a warm milky background, botanical still life", 896, 896),
+ "v2/zodiac": ("hands of a couple holding a small vintage brass astrolabe, close-up, still life on cream linen", 896, 832),
+ "v2/names": ("two names handwritten in ink on cream paper with a dried rose, still life, top view", 896, 832),
+ "v2/love": ("a couple's hands touching over a breakfast table with coffee cups and a handwritten note, close-up", 896, 832),
+ "v2/values": ("stack of old books, reading glasses and two cups of tea on a windowsill, warm still life", 896, 832),
+ "v2/money": ("a ceramic piggy bank and a small jar of coins next to a bouquet of dried flowers, still life", 896, 832),
+ "v2/home": ("cozy kitchen, two people's hands washing and drying dishes together, close-up, soft steam", 896, 832),
+ "v2/closeness": ("couple lying on a cream linen bed, heads close, laughing softly, shot from above, fully clothed, tender", 896, 832),
+ "v2/goals": ("couple seen from behind sitting on a hill looking at a misty sunrise valley, holding hands", 896, 832),
+ "v2/intimacy": ("silhouettes of a couple in soft backlight behind a sheer cream curtain, fully clothed, sensual but tasteful, burgundy shadows", 896, 832),
+ "v2/secret": ("two smartphones lying side by side on cream linen sheets with a single red rose petal between them, top view", 896, 832),
+ "v2/game": ("an old wooden board game with two pawns shaped like a man and a woman on burgundy velvet, still life", 896, 832),
+ "v2/report": ("an elegant printed booklet with a burgundy cover and a pen on cream linen next to two coffee cups, still life", 896, 832),
+}
 def jobs(site):
     if site == "amoria":
+        for k, (d, w, h) in AMORIA2.items(): yield k, d + ", " + AMORIA2_STYLE, w, h
         for k, (d, s) in AMORIA.items(): yield k, d + ", " + s, 1280 if k.startswith("hero") else 896, 832
         return
     if site == "spend-it-all":
