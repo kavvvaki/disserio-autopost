@@ -12,6 +12,7 @@ export default {
   locales: ALL_LOCALES,
   defaultLocale: 'en',
   indexable: true,
+  indexnow: true,
   rootBg: '#FFFFFF',
   css: ['brand/fonts.css', 'brand/onomia.css'],
   scripts: { 'app.js': 'app/main.js' },
