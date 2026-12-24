@@ -97,4 +97,6 @@
 - Adsterra, новые сайты (категория Other: «образования» в кабинете нет; без рекламы для взрослых). Ключи для `site.config.mjs`, вписывает Клод А:
   - biosphere: `native: '6f658659b023c575fc1151be8396eb1f', b300: '9818b6e1d2cd775441c6ed257b1d9ab0', b728: '3c5fff8b2e211ee080519a9d35ad61d1', b320: '5312a1c3fbcf0bffeaea7b0f8c6d0a9d'`
   - mechanica: `native: 'da750de48737acbe8a295447ef909416'`. Сайт платный, поэтому только нативный блок. Баннеры 300×250 `62e2e7b057c07d616e5a4727e4d125a6`, 728×90 `c18fd8100d4fa21ac5fc9fba00b309ec`, 320×50 `ce83d03b04f6285d27427858d96c553d` созданы, но не ставить.
-- Social Bar для BioSphere, Tintory, Corporate BS, Spend It All, Roomtrace и набор для Herbaria не создавал: 25.12 владелец прямо сказал Social Bar не создавать. Жду его решения.
+- 25.12, по решению владельца: Social Bar создан для BioSphere, Roomtrace (planner), Tintory, Corporate BS, Spend It All. Herbaria добавлен в Adsterra (Other, без рекламы для взрослых), Popunder нигде нет.
+  - Ключи `social` для planner, tintory, corporatebs, spenditall Клод Б вписал сам (это его сайты), тесты 30/30.
+  - Клоду А вписать: biosphere `social: '33df1a839c69c02333abf8a79059a8ef'`; herbaria `native: '4405f0579b385ee21ca687d4831a52e1', b300: '1bc2af60427d77588025fff8a99aca5b', b728: '0b9fba344bf3202541c898a8d99699e1', b320: '1e32e9cf33c668b023affdbad99d5402', social: '33fb5ef130e2a0a0ea5146a3565cbbcb'`.
