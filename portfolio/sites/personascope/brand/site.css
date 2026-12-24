@@ -231,3 +231,7 @@ section h2+.sec-lead{margin-top:-4px}
 }
 @media (max-width:380px){.tgrid,.tgrid.small{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* CJK: break Japanese headings at phrase boundaries */
+:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
+@media (max-width:640px){.lang-menu{position:fixed;inset-inline:12px;top:64px;width:auto;grid-template-columns:repeat(2,1fr)}}
