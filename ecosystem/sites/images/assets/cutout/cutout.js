@@ -2,9 +2,9 @@
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var D = window.CUTOUT_I18N, L = D[document.documentElement.lang] || D.en, T = function (k, a) { var s = L[k] || D.en[k] || k; return a ? s.replace(/\{(\w+)\}/g, function (_, n) { return a[n]; }) : s; };
-  var FREE_PER_DAY = 5, PACKS = [10, 50, 100, 1000, 10000], MAXSIDE = 4096, MODEL = "/assets/cutout/u2netp.onnx";
+  var FREE_PER_DAY = 5, PACKS = [10, 50, 100, 1000, 10000], MAXSIDE = 4096, MODELS = { hd: { url: "/assets/cutout/isnet.onnx", S: 1024, mean: [0.5, 0.5, 0.5], sd: [1, 1, 1] }, fast: { url: "/assets/cutout/u2netp.onnx", S: 320, mean: [0.485, 0.456, 0.406], sd: [0.229, 0.224, 0.225] } };
   var IMG_RE = /\.(jpe?g|png|webp|avif|gif|bmp)$/i;
-  var st = { items: [], cur: null, session: null, busy: false, cancel: false, bg: "transparent", compare: true };
+  var st = { items: [], cur: null, sessions: {}, busy: false, cancel: false, bg: "transparent", compare: true };
   var ui = { drop: $("#drop"), file: $("#file"), studio: $("#studio"), sheet: $("#sheet"), view: $("#view"), status: $("#status"), prog: $("#prog i"), live: $("#live") };
 
   // ---------- лимит бесплатных фото на устройстве ----------
@@ -43,13 +43,15 @@
   function pushItem(f) { st.items.push({ file: f, name: f.name, state: "new", bmp: null, w: 0, h: 0, raw: null, mask: null, edited: false, thumb: null, err: "" }); }
 
   // ---------- модель ----------
-  async function getSession() {
-    if (st.session) return st.session;
-    say(T("model"));
-    ort.env.wasm.wasmPaths = "/assets/cutout/lib/"; ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = false;
-    var buf = await (await fetch(MODEL)).arrayBuffer();
-    st.session = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
-    return st.session;
+  (function () { var m = document.getElementById("model"); if (m && (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.deviceMemory && navigator.deviceMemory < 4))) m.value = "fast"; })();
+  function curModel() { var e = $("#model"); return e && MODELS[e.value] ? e.value : "fast"; }
+  async function getSession(key) {
+    if (st.sessions[key]) return st.sessions[key];
+    say(T(key === "hd" ? "modelhd" : "model"));
+    ort.env.wasm.wasmPaths = "/assets/cutout/lib/"; ort.env.wasm.numThreads = (self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1); ort.env.wasm.proxy = false;
+    var buf = await (await fetch(MODELS[key].url)).arrayBuffer();
+    st.sessions[key] = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+    return st.sessions[key];
   }
   async function decode(it) {
     if (it.bmp) return;
@@ -60,11 +62,14 @@
     it.w = it.bmp.width; it.h = it.bmp.height;
   }
   async function infer(it) {
-    var sess = await getSession(), S = 320, c = cv(S, S), g = c.getContext("2d", { willReadFrequently: true });
-    g.drawImage(it.bmp, 0, 0, S, S);
-    var d = g.getImageData(0, 0, S, S).data, a = new Float32Array(3 * S * S), mean = [0.485, 0.456, 0.406], sd = [0.229, 0.224, 0.225], P = S * S;
+    var key = curModel(), sess;
+    try { sess = await getSession(key); }
+    catch (e) { if (key === "hd") { $("#model").value = "fast"; say(T("hdfail")); key = "fast"; sess = await getSession(key); } else throw e; }
+    var M = MODELS[key], S = M.S, c = cv(S, S), g = c.getContext("2d", { willReadFrequently: true });
+    g.imageSmoothingQuality = "high"; g.drawImage(it.bmp, 0, 0, S, S);
+    var d = g.getImageData(0, 0, S, S).data, a = new Float32Array(3 * S * S), P = S * S;
     var mx = 1; for (var i = 0; i < P; i++) { var v = Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); if (v > mx) mx = v; }
-    for (var k = 0; k < P; k++) for (var ch = 0; ch < 3; ch++) a[ch * P + k] = (d[k * 4 + ch] / mx - mean[ch]) / sd[ch];
+    for (var k = 0; k < P; k++) for (var ch = 0; ch < 3; ch++) a[ch * P + k] = (d[k * 4 + ch] / mx - M.mean[ch]) / M.sd[ch];
     var out = await sess.run((function () { var o = {}; o[sess.inputNames[0]] = new ort.Tensor("float32", a, [1, 3, S, S]); return o; })());
     var m = out[sess.outputNames[0]].data, lo = Infinity, hi = -Infinity;
     for (var q = 0; q < P; q++) { if (m[q] < lo) lo = m[q]; if (m[q] > hi) hi = m[q]; }

@@ -2,3 +2,6 @@ U-2-Net (u2netp.onnx): Apache-2.0, https://github.com/xuebinqin/U-2-Net (ONNX ex
 ONNX Runtime Web: MIT, https://github.com/microsoft/onnxruntime
 JSZip: MIT option of (MIT OR GPL-3.0-or-later), https://github.com/Stuk/jszip
 Golos Text, Geist Mono: SIL OFL (see ../f/OFL-*.txt)
+
+IS-Net (isnet-general-use, DIS: Dichotomous Image Segmentation) - Apache-2.0, Xuebin Qin et al.
+Weights stored as float16 (converted without retraining), single output kept.
