@@ -1,0 +1,5 @@
+import { T, $, $$, fill, nf, n1 } from './common.js';
+import { compare, tnt } from '../engine/quake.mjs';
+const P = T.power, a = $('#a'), b = $('#b'), round = (n) => +n.toPrecision(n < 10 ? 2 : 3);
+function paint() { const x = +a.value, y = +b.value, lo = Math.min(x, y), hi = Math.max(x, y), c = compare(lo, hi); $('#av').textContent = n1(x); $('#bv').textContent = n1(y); $('#at').textContent = fill(P.eq, { n: nf(round(tnt(x)), 3) }); $('#bt').textContent = fill(P.eq, { n: nf(round(tnt(y)), 3) }); const eq = x === y; $('#same').hidden = !eq; $('#diff').hidden = eq; $('#en').textContent = nf(round(c.energy), 1); $('#sw').textContent = nf(round(c.swing), 1); const s = (m) => Math.max(.4, Math.sqrt(10 ** (1.5 * (m - hi))) * 100); $('#ca').style.setProperty('--s', s(x)); $('#cb').style.setProperty('--s', s(y)); }
+a.oninput = b.oninput = paint; for (const k of $$('[data-m]')) k.onclick = () => { b.value = k.dataset.m; paint(); $('.duel').scrollIntoView({ behavior: 'smooth', block: 'center' }); }; paint();
