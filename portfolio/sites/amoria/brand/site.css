@@ -18,7 +18,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:420;letter-spacing:-.018em;line-he
 h2{font-size:clamp(30px,3.6vw,48px)}
 p{margin:0}
 :focus-visible{outline:2.5px solid var(--wine);outline-offset:3px;border-radius:8px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:8px 12px;border-radius:8px}
+.skip{position:absolute;inset-inline-start:12px;top:12px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{width:auto;height:auto;clip-path:none;z-index:99;background:var(--card);padding:8px 12px;border-radius:8px}
+html,body{overflow-x:clip}
 .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
 .wrap.narrow{max-width:820px}
 .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--plum-2);max-width:56ch}
@@ -270,7 +271,7 @@ select{appearance:none;padding-inline-end:40px;background:var(--milk) url("data:
 .opts{display:grid;gap:10px}
 .opts.two{grid-template-columns:1fr 1fr}
 .opt{position:relative;cursor:pointer}
-.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt{position:relative}.opt input{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .opt span{display:block;padding:18px 22px;border-radius:var(--r-m);border:1.5px solid var(--line-2);background:var(--milk);font-size:16.5px;transition:border-color .15s,background .15s}
 .opts.two .opt span{min-height:120px;display:flex;align-items:center;font:500 21px/1.25 var(--serif)}
 .opt:hover span{border-color:var(--rose)}
@@ -305,8 +306,8 @@ select{appearance:none;padding-inline-end:40px;background:var(--milk) url("data:
 .wish{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r-m);background:var(--milk)}
 .wish p{font-size:15.5px}
 .ynm{display:flex;gap:4px}
-.ynm label{cursor:pointer}
-.ynm input{position:absolute;opacity:0}
+.ynm label{cursor:pointer;position:relative}
+.ynm input{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;margin:0;opacity:0}
 .ynm span{display:block;padding:8px 12px;border-radius:99px;border:1.5px solid var(--line-2);font-size:13px;font-weight:700;background:#fff}
 .ynm input:checked+span{background:var(--wine);color:#fff;border-color:var(--wine)}
 .ynm input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
