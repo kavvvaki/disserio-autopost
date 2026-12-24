@@ -1,0 +1,7 @@
+import { int, mix, range } from './rng.mjs';
+// Sides: 1 up, 2 right, 4 down, 8 left.
+export const D = [[1, 0, -1, 4], [2, 1, 0, 8], [4, 0, 1, 1], [8, -1, 0, 2]], turn = (m, k = 1) => { for (k = (k % 4 + 4) % 4; k; k--) m = (m << 1 | m >> 3) & 15; return m; };
+const SIZE = [5, 7, 9];
+export function make(r, level) { const n = SIZE[level], c = (n * n - 1) / 2, a = new Array(n * n).fill(0), seen = new Set([c]), open = [c]; while (open.length) { const k = r() < .55 ? open.length - 1 : int(r, open.length), i = open[k], x = i % n, y = Math.floor(i / n), w = mix(r, [...D]).find(([b, dx, dy]) => x + dx >= 0 && x + dx < n && y + dy >= 0 && y + dy < n && !seen.has((y + dy) * n + x + dx) && a[i].toString(2).replace(/0/g, '').length < 3 && b); if (!w) { open.splice(k, 1); continue; } const j = (y + w[2]) * n + x + w[1]; a[i] |= w[0]; a[j] |= w[3]; seen.add(j); open.push(j); } if (seen.size < n * n) return make(r, level); const start = a.map((m) => turn(m, m === 5 || m === 10 ? int(r, 2) : int(r, 4))); if (done({ n, source: c }, start)) return make(r, level); return { n, source: c, given: start, answer: a }; }
+export function lit(p, v) { const n = p.n, s = new Set([p.source]), q = [p.source]; while (q.length) { const i = q.pop(), x = i % n, y = Math.floor(i / n); for (const [b, dx, dy, o] of D) { const X = x + dx, Y = y + dy, j = Y * n + X; if (v[i] & b && X >= 0 && X < n && Y >= 0 && Y < n && v[j] & o && !s.has(j)) { s.add(j); q.push(j); } } } return s; }
+export const done = (p, v) => lit(p, v).size === p.n * p.n;

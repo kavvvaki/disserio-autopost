@@ -1,0 +1,12 @@
+import { mix, range } from './rng.mjs';
+const PEER = range(81).map((i) => { const r = Math.floor(i / 9), c = i % 9, b = Math.floor(r / 3) * 3 + Math.floor(c / 3); return range(81).filter((j) => j !== i && (Math.floor(j / 9) === r || j % 9 === c || Math.floor(Math.floor(j / 9) / 3) * 3 + Math.floor(j % 9 / 3) === b)); });
+const free = (g, i) => { let m = 1022; for (const j of PEER[i]) m &= ~(1 << g[j]); return m; }, bits = (m) => { let n = 0; for (; m; m &= m - 1) n++; return n; };
+/** Number of solutions, counted up to `max`; `first` receives the first one. */
+export function count(g, max = 2, first, r) { let n = 0; g = [...g]; (function go() { let at = -1, best = 10, bm = 0; for (let i = 0; i < 81; i++) if (!g[i]) { const m = free(g, i), k = bits(m); if (k < best) { best = k; at = i; bm = m; if (k < 2) break; } } if (at < 0) { if (!n && first) first.push(...g); n++; return; } let v = range(10).filter((x) => bm >> x & 1); if (r) mix(r, v); for (const x of v) { g[at] = x; go(); if (n >= max) break; } g[at] = 0; })(); return n; }
+/** Solved with single candidates and single places only: an easy puzzle never asks for more. */
+export function simple(g) { g = [...g]; for (let more = true; more;) { more = false; for (let i = 0; i < 81; i++) if (!g[i]) { const m = free(g, i); if (bits(m) === 1) { g[i] = Math.log2(m); more = true; continue; } for (const u of UNIT[i]) { let o = m; for (const j of u) if (!g[j]) o &= ~free(g, j); if (bits(o) === 1) { g[i] = Math.log2(o); more = true; break; } } } } return g.every(Boolean); }
+const UNIT = range(81).map((i) => { const r = Math.floor(i / 9), c = i % 9, f = (t) => PEER[i].filter(t), b = (x) => Math.floor(x / 3); return [f((j) => Math.floor(j / 9) === r), f((j) => j % 9 === c), f((j) => b(Math.floor(j / 9)) === b(r) && b(j % 9) === b(c))]; });
+const LEFT = [38, 31, 26];
+export function make(r, level) { const s = []; count(new Array(81).fill(0), 1, s, r); const g = [...s]; let left = 81; for (const i of mix(r, range(41))) { const j = 80 - i, was = [g[i], g[j]]; if (left - (i === j ? 1 : 2) < LEFT[level]) continue; g[i] = g[j] = 0; if (level === 0 ? simple(g) : count(g) === 1) left -= i === j ? 1 : 2; else { g[i] = was[0]; g[j] = was[1]; } } return { n: 9, given: g, answer: s }; }
+export const wrong = (p, v) => v.flatMap((x, i) => (x && PEER[i].some((j) => v[j] === x) ? [i] : []));
+export const done = (p, v) => v.every(Boolean) && !wrong(p, v).length;
