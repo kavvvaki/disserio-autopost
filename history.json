@@ -2444,6 +2444,34 @@
    "palette": "red",
    "service": "retsenziya",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-24T17:15+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Защита совсем близко?",
+   "palette": "coral",
+   "service": "podgotovka-k-zashchite",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-24T17:21+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Точный чертёж за 3 дня",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "blue",
+   "service": "chertezhi",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2670,7 +2698,9 @@
   "соберите свой цифровой двойник",
   "сдайте курсовую вовремя",
   "ваша защита на высоте",
-  "встречайте рецензию без ошибок"
+  "встречайте рецензию без ошибок",
+  "защита совсем близко",
+  "точный чертёж за 3 дня"
  ],
  "cf_budget": {
   "day": "2026-12-24",
@@ -4086,6 +4116,28 @@
    "palette": "red",
    "idea": "Метафора точного оптического прибора из матового стекла и бумаги, который фокусирует разрозненные абзацы исследования в ",
    "headline": "Встречайте рецензию без ошибок"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "podgotovka-k-zashchite",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "coral",
+   "idea": "motion",
+   "headline": "Защита совсем близко?"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "chertezhi",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "blue",
+   "idea": "Магнитный кристалл собирает разрознённые детали проекта и мгновенно формирует точный чертёж в 3D.",
+   "headline": "Точный чертёж за 3 дня"
   }
  ],
  "music": [
@@ -4103,6 +4155,7 @@
   "784e04b6-c23e-4d23-bebc-b801c07aa3d0",
   "a2168275-c353-4df4-a501-93a8f1b25d0c",
   "5cc87ace-2110-406f-8e65-eff572057e84",
-  "394ae39d-127a-4989-8aee-9a1a78619c1b"
+  "394ae39d-127a-4989-8aee-9a1a78619c1b",
+  "7ad25fea-23d1-4197-a1a0-b16d1d5c80c5"
  ]
 }
