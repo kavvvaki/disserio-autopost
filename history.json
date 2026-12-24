@@ -2416,6 +2416,34 @@
    "palette": "lime",
    "service": "kursovaya",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-24T15:09+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Ваша защита на высоте",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "podgotovka-k-zashchite",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-24T15:09+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Встречайте рецензию без ошибок",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "red",
+   "service": "retsenziya",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2640,7 +2668,9 @@
   "поднимем уникальность вашей работы",
   "сдайте рефераты и срс в срок",
   "соберите свой цифровой двойник",
-  "сдайте курсовую вовремя"
+  "сдайте курсовую вовремя",
+  "ваша защита на высоте",
+  "встречайте рецензию без ошибок"
  ],
  "cf_budget": {
   "day": "2026-12-24",
@@ -4034,6 +4064,28 @@
    "palette": "lime",
    "idea": "Метафора точного оптического прибора, который собирает разрозненные учебные материалы в единую курсовую работу с расчета",
    "headline": "Сдайте курсовую вовремя"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "podgotovka-k-zashchite",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Подготовка к защите как репетиция под софитами — ярко, уверенно, без лишних нервов",
+   "headline": "Ваша защита на высоте"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "retsenziya",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Метафора точного оптического прибора из матового стекла и бумаги, который фокусирует разрозненные абзацы исследования в ",
+   "headline": "Встречайте рецензию без ошибок"
   }
  ],
  "music": [
