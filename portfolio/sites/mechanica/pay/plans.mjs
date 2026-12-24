@@ -9,3 +9,5 @@ export const PAY = {
 };
 export const PLANS = { month: { usd: 5, kzt: 2500, days: 31 }, year: { usd: 29, kzt: 14500, days: 366 }, school: { usd: 79, kzt: 39500, days: 366 } };
 export const SELLER = 'Sole Proprietor AKHMETZHANOV'; // legal name as registered with Paddle; the owner agreed to show it
+// Full details for buyers in Kazakhstan; the owner agreed on 24.12.2026 to publish them on the terms page, Robokassa.kz requires it.
+export const SELLER_KZ = { ru: 'ИП Ахметжанов Жомарт Маратович, ИИН 930223351187, г. Кокшетау, Казахстан', kk: 'ЖК Ахметжанов Жомарт Маратович, ЖСН 930223351187, Көкшетау қ., Қазақстан' };
