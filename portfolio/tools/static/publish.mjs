@@ -89,10 +89,13 @@ const t0 = Date.now();
 const old = DRY ? {} : await (async () => { const r = await api('/get?key=_meta/manifest.json.gz'); return r ? JSON.parse(gunzipSync(Buffer.from(await r.arrayBuffer()))) : {}; })();
 const next = {}; let batch = [], bytes = 0, sent = 0, same = 0, total = 0, rawBytes = 0, storedBytes = 0; const inflight = new Set();
 // Progress is checkpointed into the manifest, so a failed run resumes where it stopped instead of re-uploading.
+const MAX_PUT = +(process.env.MAX_PUT || 100000); let queued = 0;
 const done = {}; let failed = null; let lastCk = 0;
 const putManifest = (m) => api('/put', { method: 'POST', body: frame([['_meta/manifest.json.gz', gzipSync(JSON.stringify(m)), 'application/octet-stream', 'no-store', '']]) });
 const flush = async () => {
   if (!batch.length) return; const b = batch; batch = []; bytes = 0; if (DRY) return;
+  // R2 gives 1M free writes a month for the whole account; in December 2026 one big publish went over it and cost $4.50.
+  queued += b.length; if (queued > MAX_PUT) { await Promise.allSettled(inflight); await putManifest({ ...old, ...done }).catch(() => {}); throw new Error(`stopped at ${MAX_PUT} uploads: check R2 Class A usage, then set MAX_PUT for this run`); }
   const p = api('/put', { method: 'POST', body: frame(b) }).then(() => { sent += b.length; for (const x of b) done[x[0]] = x[5]; }, (e) => { failed = failed || e; }).finally(() => inflight.delete(p));
   inflight.add(p); if (inflight.size >= 8) await Promise.race(inflight);
   if (failed) { await Promise.allSettled(inflight); await putManifest({ ...old, ...done }).catch(() => {}); throw failed; }
