@@ -1,0 +1,15 @@
+// Real-browser check of the large pop-up window with a stand-in for the ad server (no real ads are requested).
+// Usage: node tools/pop-check.mjs [screenshot-dir]
+import { chromium } from 'playwright';
+import { adxBlock } from './adx.mjs';
+const keys = { native: '', b300: 'a'.repeat(32), b728: '', b320: '', social: 'b'.repeat(32) }, dir = process.argv[2], bad = [], ok = (c, t) => { console.log(c ? 'ok  ' : 'FAIL', t); if (!c) bad.push(t); };
+let b; for (const o of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) try { b = await chromium.launch(o); break; } catch { /* next browser */ }
+await Promise.all([[1280, 800, 'en', true], [390, 844, 'ar', true], [390, 844, 'ru', false]].map(async ([w, h, loc, fill]) => {
+  const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(); let bars = 0; await p.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+  await c.route('**/*', (r) => { const u = r.request().url(); if (u.includes('/22/')) return r.fulfill({ contentType: 'text/javascript', body: fill ? 'document.write(\'<a href="https://ad.example/"><img width="300" height="250" src="data:image/gif;base64,R0lGODlhAQABAIAAAIiqzAAAACwAAAAAAQABAAACAkQBADs="></a>\')' : '' }); if (u.includes('/14/')) { bars++; return r.fulfill({ contentType: 'text/javascript', body: '' }); } return r.fulfill({ contentType: 'text/html; charset=utf-8', body: `<!doctype html><html dir="${loc === 'ar' ? 'rtl' : 'ltr'}"><body style="margin:0;font:18px sans-serif"><main><section style="height:900px">text</section><section style="height:900px">text</section></main>${adxBlock(keys, loc)}</body></html>` }); });
+  const S = '[data-adx-sheet]', n = `${w} ${loc}`; await p.goto('https://site.example/'); await p.mouse.wheel(0, 40);
+  if (!fill) { await p.waitForTimeout(9500); ok(await p.locator(S).count() === 0 && bars === 1, `${n}: no banner came, the window never showed, Social Bar took the turn`); return c.close(); }
+  await p.waitForFunction((q) => document.querySelector(q)?.style.visibility === 'visible', S); await p.waitForTimeout(600); if (dir) await p.screenshot({ path: `${dir}/pop-${w}.png` });
+  const r = await p.locator(S).boundingBox(), x = await p.locator(`${S} button`).boundingBox(); ok(r.width >= 300 && r.x >= 0 && r.x + r.width <= w && r.y > h * 0.55 && r.y + r.height <= h, `${n}: large, at the bottom, inside the screen (${Math.round(r.width)}×${Math.round(r.height)})`); ok(x.width >= 44 && x.height >= 44, `${n}: the cross is easy to hit`);
+  await p.click(`${S} button`); ok(await p.locator(S).count() === 0 && p.url() === 'https://site.example/' && c.pages().length === 1, `${n}: the cross only closes`); await p.waitForTimeout(7000); ok(await p.locator(S).count() === 0 && bars === 0, `${n}: does not come back`); await p.reload(); await p.mouse.wheel(0, 40); await p.waitForTimeout(3000); ok(await p.locator(S).count() === 0 && bars === 0, `${n}: not on the next page either`); await c.close();
+})); await b.close(); process.exitCode = bad.length ? 1 : 0;

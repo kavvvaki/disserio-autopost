@@ -1,4 +1,5 @@
 // Herbaria renderer: one function per page type. Runs in Node for the static R2 export and in tests.
+import { adxBlock } from '../../tools/adx.mjs';
 import { slugify, entitySlug, idFromSlug, shardOf } from './slug.mjs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
@@ -50,7 +51,7 @@ const pUrl = (loc, r) => urls.plant(loc, r.l?.[loc] || r.tn, r.id);
 const MARK = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="1" fill="var(--sheet)"/><path d="M16 25V11M16 16c-3.4-.8-5-3.4-5-6 3.4 0 5 2.6 5 6zm0 3.6c3.4-.8 5-3.4 5-6-3.4 0-5 2.6-5 6z" fill="none" stroke="#2f5a3d" stroke-width="1.6" stroke-linecap="round"/><circle cx="22" cy="24.5" r="2.6" fill="none" stroke="var(--madder)" stroke-width="1.2"/></svg>';
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
-export function shell(ctx, { title, description, path, alts, body, ld = [], robots, image, preload }) {
+export function shell(ctx, { title, description, path, alts, body, ld = [], robots, image, preload, ads = true }) {
   const { loc, L, origin, assets, site } = ctx;
   const S = L.site;
   const canon = `${origin}${path}`;
@@ -89,6 +90,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 <button class="theme" type="button" data-theme-toggle aria-label="${esc(S.theme)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
 </div></div></header>
 <main id="main">${body}</main>
+${ads ? adxBlock(site.adsterra, loc) : ''}
 <footer class="foot"><div class="wrap">
 <div class="foot-brand"><a class="logo" href="${urls.home(loc)}">${MARK}<span>Herbaria</span></a><p>${esc(S.tagline)}</p></div>
 <nav class="foot-links" aria-label="footer"><ul>${GROUPS.map((g) => `<li><a href="${urls.group(loc, g)}">${esc(L.groups[g][0])}</a></li>`).join('')}</ul><ul><li><a href="${urls.families(loc)}">${esc(S.nav.families)}</a></li><li><a href="${urls.end(loc)}">${esc(S.nav.endangered)}</a></li>${PAGE_SLUGS.map((p) => `<li><a href="${urls.page(loc, p)}">${esc(S.legal[p])}</a></li>`).join('')}<li><a href="mailto:${MAIL}">${MAIL}</a></li></ul></nav>
@@ -232,13 +234,13 @@ function simplePage(ctx, p) {
   const items = [[L.site.home, urls.home(loc)], [P.h1, urls.page(loc, p)]];
   const form = P.form ? `<p class="contact-mail"><a href="mailto:${MAIL}">${MAIL}</a></p><form class="contact" data-ok="${esc(P.form.ok)}" data-err="${esc(P.form.err)}"><input type="hidden" name="locale" value="${loc}"><label>${esc(P.form.name)}<input name="name" maxlength="80" autocomplete="name"></label><label>${esc(P.form.email)}<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label>${esc(P.form.topic)}<select name="topic">${P.form.topics.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label>${esc(P.form.message)}<textarea name="message" required rows="6" maxlength="4000"></textarea></label><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn" type="submit">${esc(P.form.send)}</button><p class="form-status" role="status"></p></form>` : '';
   const body = `<div class="wrap narrow">${crumbs(items)}<h1>${esc(P.h1)}</h1><div class="prose">${P.body}</div>${form}</div>`;
-  return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: ctx.locales.map((l) => [l, urls.page(l, p)]), body, ld: [crumbLd(ctx, items)] });
+  return shell(ctx, { title: P.title, description: P.description, path: urls.page(loc, p), alts: ctx.locales.map((l) => [l, urls.page(l, p)]), body, ld: [crumbLd(ctx, items)], ads: false });
 }
 
 function notFound(ctx) {
   const { loc, L } = ctx;
   const body = `<div class="wrap narrow nf"><div class="sheet sheet-empty" aria-hidden="true"><span class="tape t1"></span><span class="tape t2"></span><span class="label"><span class="lab-h">Herbaria</span><i>species ignota</i></span></div><h1>${esc(L.site.notFound)}</h1><p>${esc(L.site.notFoundText)}</p><p><button class="btn" type="button" data-search-open>${esc(L.site.search)}</button></p></div>`;
-  return { html: shell(ctx, { title: `${L.site.notFound} — Herbaria`, description: L.site.notFoundText, path: `/${loc}/404/`, body, robots: 'noindex,follow' }), status: 404, noindex: true };
+  return { html: shell(ctx, { title: `${L.site.notFound} — Herbaria`, description: L.site.notFoundText, path: `/${loc}/404/`, body, ads: false, robots: 'noindex,follow' }), status: 404, noindex: true };
 }
 
 // ---------- router ----------

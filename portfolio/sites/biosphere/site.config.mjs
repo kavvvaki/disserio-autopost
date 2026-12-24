@@ -10,6 +10,6 @@ export default {
   css: ['brand/fonts.css', 'brand/site.css'],
   scripts: { 'app.js': 'app/app.js', 'results.js': 'app/results.js' },
   rootBg: '#031e23',
-  ads: { adsense: 'ca-pub-6333627116855311', adsterra: { native: '6f658659b023c575fc1151be8396eb1f', b300: '9818b6e1d2cd775441c6ed257b1d9ab0', b728: '3c5fff8b2e211ee080519a9d35ad61d1', b320: '5312a1c3fbcf0bffeaea7b0f8c6d0a9d' } }, // social (pop-up) is added when its zone exists
+  ads: { adsense: 'ca-pub-6333627116855311', adsterra: { native: '6f658659b023c575fc1151be8396eb1f', b300: '9818b6e1d2cd775441c6ed257b1d9ab0', b728: '3c5fff8b2e211ee080519a9d35ad61d1', b320: '5312a1c3fbcf0bffeaea7b0f8c6d0a9d', social: '33df1a839c69c02333abf8a79059a8ef' } },
   indexnow: true,
 };
