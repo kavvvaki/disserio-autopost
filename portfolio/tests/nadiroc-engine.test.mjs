@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { mass, gravity, pressure, heat, fall, antipode, tunnel, nearest, find, crust, R } from '../sites/nadiroc/engine/earth.mjs';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b} ± ${e}`), F = (n) => readFileSync(new URL(`../sites/nadiroc/data/${n}`, import.meta.url));
+test('PREM: mass, gravity and pressure match the published values', () => { near(mass / 1e24, 5.974, .01); near(gravity(0), 9.8156, .02); near(gravity(2891), 10.68, .03); near(gravity(R), 0, .001); near(pressure(2891), 135.75, .6); near(pressure(5149.5), 328.85, 1); near(pressure(R), 363.85, 1.2); });
+test('a fall through the centre takes 38 minutes 11 seconds (Klotz, 2015)', () => near(fall(R), 38 * 60 + 11, 6));
+test('temperature only rises with depth', () => { let p = 0; for (let z = 0; z <= R; z += 10) { assert.ok(heat(z) >= p); p = heat(z); } near(heat(12.262), 180, 12); });
+test('antipode and tunnels', () => { assert.deepEqual(antipode([40, -4]), [-40, 176]); const t = tunnel([0, 0], [0, 180]); near(t.length, 2 * R, .01); near(t.depth, R, .01); const s = tunnel([51.5, -.13], [48.86, 2.35]); near(s.over, 344, 4); assert.ok(s.length < s.over); near(s.depth, 2.3, .3); assert.ok(s.time > 2400 && s.time < 2560); });
+test('crust: Tibet is thick, the ocean is thin, Antarctica has ice', () => { const B = gunzipSync(F('crust.bin')); assert.equal(B.length, 64800 * 7); const t = crust(B, 32, 88), o = crust(B, 0, -150), a = crust(B, -80, 90); near(t.moho, 70, 8); assert.equal(t.water, 0); assert.ok(o.moho - o.water < 10 && o.water > 3.5); assert.ok(a.ice > 2); assert.ok(crust(B, 90, 180) && crust(B, -90, -180)); });
+test('cities are found by the start of the name', () => { const P = JSON.parse(F('places.json')), N = JSON.parse(F('names.json')), i = find(N.ru, N.en, 'алма')[0]; near(P[i][0], 43.2, .4); const n = nearest(P, 43.24, 76.89); assert.ok(n.km < 30); });

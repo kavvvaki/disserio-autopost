@@ -1,0 +1,6 @@
+// The stops of the descent: depth in km, rock of the core piece, page colour, ink colour. Texts have the same order.
+export const STOPS = [[0, 'soil', '#a9d6e5', '#0d1a1f'], [2.2, 'sediment', '#efb842', '#1c1200'], [4, 'granite', '#93c4b8', '#0b1a17'], [12.262, 'gneiss', '#c0b9da', '#15111f'], [35, 'peridotite', '#cbe05a', '#141c03'], [150, 'diamond', '#13200c', '#dff07a'], [410, 'wadsleyite', '#f2c4b4', '#25100a'], [520, 'ringwoodite', '#d5dcff', '#0a1140'], [660, 'bridgmanite', '#2b1020', '#ffd59c'], [2891, 'liquid', '#ff6a2b', '#1f0800'], [5150, 'iron', '#ffe08a', '#241500'], [6371, 'iron', '#fff8e6', '#241500']];
+/** Depth between two stops: grows faster and faster, so small depths stay readable. */
+export const depth = (p) => { const x = Math.max(0, Math.min(STOPS.length - 1, p)), i = Math.min(STOPS.length - 2, Math.floor(x)), a = STOPS[i][0], b = STOPS[i + 1][0], f = x - i; return a ? a * (b / a) ** f : b * f; };
+/** Things at their true depth in metres. kind: sea, dig, cave, life, up (a height turned upside down). */
+export const MARKS = [[116, 'dig'], [828, 'up'], [1300, 'life'], [1642, 'sea'], [2224, 'cave'], [2992, 'life'], [3800, 'sea'], [4000, 'dig'], [8849, 'up'], [10935, 'sea'], [12262, 'dig']];
