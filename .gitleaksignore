@@ -6,3 +6,7 @@ de81a9f2fdafda209a3ab4bfe475dc777bb2b7e7:ecosystem/sites/room/assets/vendor/tran
 de2b6af8bc67dc752b46a4ec7ec137ffb8564b37:ecosystem/sites/video/assets/vendor/transformers.min.js:generic-api-key:3
 # Portfolio: IndexNow-ключ и Sentry DSN публичные по устройству (ключ лежит на сайте), не секреты.
 bb82066435f17e5743350026143dab9725c9b913:portfolio/wrangler.jsonc:generic-api-key:8
+# Метка приложения Cloudflare Access (AUD) публичная: по ней только проверяют чужие входы.
+6b1411f7a2afe76fc0272a90742d9513a24766ea:portfolio/deploy/normallife/wrangler.jsonc:generic-api-key:15
+# Клиентский токен Paddle (live_…) публичный по устройству: он и так виден в коде страницы оплаты. Секретные ключи лежат в Cloudflare.
+4dfca9deac1f33cbb9d100b00bbcd0cadd3e5cf9:portfolio/sites/mechanica/pay/plans.mjs:generic-api-key:7

@@ -1,0 +1,18 @@
+// Pages of Mindaltis: every link works, every page is ready for search, both languages hold the same keys, no promises we cannot keep.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import cfg from '../sites/mindaltis/site.config.mjs';
+import { route, staticPaths, sitemapFiles, llmsTxt } from '../sites/mindaltis/render.mjs';
+const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'test.js': '/t.js', 'report.js': '/r.js' };
+const L = Object.fromEntries(await Promise.all(cfg.locales.map(async (l) => [l, (await import(`../sites/mindaltis/i18n/${l}.mjs`)).default])));
+const paths = staticPaths(null, cfg.locales), pages = new Map();
+for (const p of paths) { const loc = p.split('/')[1]; pages.set(p, (await route({ locales: cfg.locales, loc, L: L[loc], assets, origin, adsense: null, adsterra: null }, p)).html); }
+const flat = (o, k = '') => (o && typeof o === 'object' ? Object.entries(o).flatMap(([a, b]) => flat(b, `${k}.${a}`)) : [[k, String(o)]]);
+test('every language has the same texts and the same placeholders', () => { const en = new Map(flat(L.en)), ph = (s) => (s.match(/\{\w+\}/g) || []).sort().join(); for (const l of cfg.locales) { const m = new Map(flat(L[l])); assert.deepEqual([...m.keys()].sort(), [...en.keys()].sort(), l); for (const [k, v] of m) { assert.ok(v.trim(), `${l}${k} empty`); assert.equal(ph(v), ph(en.get(k)), `${l}${k}`); } } });
+test('no page prints undefined, an unfilled mark or an empty link', () => { for (const [p, h] of pages) { const body = h.replace(/<script type="application\/json"[\s\S]*?<\/script>/, ''); assert.doesNotMatch(body, /undefined|\[object|href=""|\{\w+\}<\//, p); } });
+test('inner links lead to pages that exist', () => { for (const [p, h] of pages) for (const [, u] of h.matchAll(/href="(\/[^"]*)"/g)) { const x = u.split('#')[0]; if (/\.(css|svg|woff2)$/.test(x)) continue; assert.ok(pages.has(x), `${p} -> ${u}`); } });
+test('search: own title and description, canonical, a full set of language links, readable markup', () => { for (const l of cfg.locales) { const t = new Set(), own = paths.filter((p) => p.startsWith(`/${l}/`)); for (const p of own) { const h = pages.get(p), title = h.match(/<title>(.*?)<\/title>/)[1]; assert.ok(!t.has(title), `${p} repeats a title`); t.add(title); assert.ok(h.includes(`<link rel="canonical" href="${origin}${p}">`), p); assert.equal([...h.matchAll(/rel="alternate" hreflang/g)].length, cfg.locales.length + 1, p); assert.equal([...h.matchAll(/<h1/g)].length, 1, `${p} h1`); for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(j); } } });
+test('sitemap lists every page once', () => { const x = sitemapFiles(origin, cfg.locales)['sitemap.xml']; assert.deepEqual([...x.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort(), paths.map((p) => origin + p).sort()); assert.ok(llmsTxt(origin, cfg.locales).includes('doi.org')); });
+test('no advertising on tests, results and the front page', async () => { const ads = { native: 'n', b300: '', b728: '', b320: '' }; for (const p of paths.filter((x) => x.startsWith('/en/'))) { const { html } = await route({ locales: cfg.locales, loc: 'en', L: L.en, assets, origin, adsense: null, adsterra: ads }, p); assert.equal(html.includes('data-adx'), p === '/en/how/', p); } });
+test('pictures used by the pages exist', () => { for (const f of ['og.png', 'sample.webp']) assert.ok(existsSync(new URL(`../sites/mindaltis/brand/img/${f}`, import.meta.url)) && readFileSync(new URL(`../sites/mindaltis/brand/img/${f}`, import.meta.url)).length > 4000, f); });
