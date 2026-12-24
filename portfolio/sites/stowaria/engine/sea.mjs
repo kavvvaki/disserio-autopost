@@ -1,0 +1,19 @@
+// The likely way of a cargo: capital, port, sea lanes, port, capital. Neighbours on one landmass go by land.
+const R = 6371, rad = Math.PI / 180;
+export const km = (a, b) => { const p = a[1] * rad, q = b[1] * rad, s = Math.sin((q - p) / 2) ** 2 + Math.cos(p) * Math.cos(q) * Math.sin((b[0] - a[0]) * rad / 2) ** 2; return 2 * R * Math.asin(Math.min(1, Math.sqrt(s))); };
+export const LAND = 2, ROAD = 1.4, TOLL = 1000, OVER = 4500, SHIP = 26 * 24, TRUCK = 600, PLANE = 850; // a leg to the port is this much dearer; a lorry all the way; extra km for Panama (queues, tolls, ship size); longest lorry trip; km a day at 14 knots, by land; km an hour by air
+export const PASSES = ['suez', 'panama', 'malacca', 'babelmandeb', 'hormuz', 'gibraltar', 'dover', 'bosporus'];
+export function graph(net) { const n = net.n.length / 2, at = (i) => [net.n[2 * i], net.n[2 * i + 1]], out = Array.from({ length: n }, () => []); net.e.forEach((e, i) => { out[e[0]].push([e[1], e[2], i, 1]); out[e[1]].push([e[0], e[2], i, 0]); }); return { net, at, out, n }; }
+export function snap(G, p) { let b = 0, d = 1e9; for (let i = 0; i < G.n; i++) { const q = G.at(i); if (Math.abs(q[1] - p[1]) > 12) continue; const k = km(p, q); if (k < d) { d = k; b = i; } } return [b, d]; }
+function heap() { const h = []; return { get size() { return h.length; }, push(x) { let i = h.push(x) - 1; while (i) { const p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; [h[p], h[i]] = [h[i], h[p]]; i = p; } }, pop() { const t = h[0], l = h.pop(); if (h.length) { h[0] = l; let i = 0; for (;;) { let c = 2 * i + 1; if (c >= h.length) break; if (c + 1 < h.length && h[c + 1][0] < h[c][0]) c++; if (h[i][0] <= h[c][0]) break; [h[i], h[c]] = [h[c], h[i]]; i = c; } } return t; } }; }
+/** Shortest sea ways to one country from everywhere. closed: straits that are shut. */
+export function reach(G, W, to, closed = []) { const D = new Float64Array(G.n).fill(Infinity), P = new Array(G.n).fill(null), S = new Array(G.n).fill(null), q = heap(), shut = new Set(['northwest', 'northeast', 'corinth', 'magellan', ...closed]), c = W[to]; for (const [x, y, node, d] of c.ports) { const w = LAND * km([x, y], c.cap) + d; if (w < D[node]) { D[node] = w; S[node] = [x, y]; P[node] = null; q.push([w, node]); } } while (q.size) { const [d, u] = q.pop(); if (d > D[u]) continue; for (const [v, k, i, f] of G.out[u]) { if (G.net.e[i][3] && shut.has(G.net.e[i][3])) continue; const w = d + k + (G.net.e[i][3] === 'panama' ? TOLL : 0); if (w < D[v]) { D[v] = w; P[v] = [u, i, f]; q.push([w, v]); } } } return { D, P, S, to }; }
+/** Way from a country to the target of `reach`. Points run from the seller to the buyer. */
+export function way(G, W, T, from, air = false) {
+  const a = W[from], b = W[T.to], line = km(a.cap, b.cap); if (from === T.to) return null; const land = a.land && a.land === b.land && line < OVER;
+  if (air && !(land && line < 1500)) return { mode: 'air', km: line, sea: 0, pts: [a.cap, b.cap], passes: [], days: line / PLANE / 24 };
+  let best = null, cost = Infinity; for (const [x, y, node, d] of a.ports) { const w = LAND * km([x, y], a.cap) + d + T.D[node]; if (w < cost) { cost = w; best = [x, y, node, d]; } }
+  if (land && ROAD * line <= cost || !Number.isFinite(cost)) return { mode: land ? 'land' : 'none', km: line, sea: 0, pts: [a.cap, b.cap], passes: [], days: line / TRUCK };
+  const pts = [[best[0], best[1]], G.at(best[2])], passes = []; let u = best[2], sea = best[3]; while (T.P[u]) { const [v, i, f] = T.P[u], e = G.net.e[i], m = []; for (let k = 4; k < e.length; k += 2) m.push([e[k], e[k + 1]]); if (f) m.reverse(); pts.push(...m, G.at(v)); sea += e[2]; if (e[3] && !passes.includes(e[3])) passes.push(e[3]); u = v; }
+  const end = T.S[u]; sea += km(G.at(u), end); pts.push(end); const l1 = km(a.cap, pts[0]), l2 = km(end, b.cap); return { mode: 'sea', km: l1 + sea + l2, sea, pts, from: a.cap, to: b.cap, passes, days: sea / SHIP + (l1 + l2) / TRUCK };
+}

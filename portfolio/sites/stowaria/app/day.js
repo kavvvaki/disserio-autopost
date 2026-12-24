@@ -1,0 +1,12 @@
+import { $, $$, C, COLOR, N, T, base, calm, esc, fill, lane, mine, store, trade, up, ways } from './common.js';
+import { chart } from './map.js';
+let D, M, to, on = new Set((location.hash.slice(1).split('-')[1] || '').split('.').filter((g) => C.g[g])); if (!on.size) on = new Set(['coffee', 'sugar', 'tshirt', 'sneakers', 'phone', 'toothbrush']);
+async function draw(quiet) {
+  const t = await trade(to), l = [...on].filter((g) => t[g]).map((g) => [g, t[g][2][0]]), w = ways(D, to, l.map(([g, s]) => [s[0], g])), km = w.reduce((s, x) => s + x.km, 0); $$('.tick').forEach((b) => b.setAttribute('aria-pressed', on.has(b.dataset.g)));
+  $('#km').textContent = l.length ? N.km(km) : '0'; $('#round').textContent = fill(T.round, { n: N.nf(km / 40075, 1) }); $('#count').textContent = fill(T.count, { n: new Set(l.map(([, s]) => s[0])).size }); $('#none').hidden = !!l.length; $('#res').hidden = !l.length; const o = l.map((x, i) => [x[0], x[1][0], w[i]]).sort((a, b) => b[2].km - a[2].km);
+  $('#list').innerHTML = o.map(([g, c, x]) => `<li><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-${g}"/></svg><b>${esc(up(C.g[g]))}</b><span>${esc(C.names[c])}, ${esc(N.km(x.km))}</span></li>`).join(''); const seen = new Set();
+  M.show({ to, cap: D.W[to].cap, lanes: l.map(([g, s], i) => { const f = !seen.has(s[0]); seen.add(s[0]); return lane(w[i], { w: 3.5, color: COLOR[C.group[g]], box: COLOR[C.group[g]], iso: s[0], tag: f ? C.names[s[0]] : '' }); }).filter(Boolean) }); if (!quiet) history.replaceState(null, '', `#${to}-${[...on].join('.')}`);
+}
+$$('.tick').forEach((b) => b.onclick = () => { const g = b.dataset.g; if (on.has(g)) on.delete(g); else on.add(g); draw(); }); $('#clear').onclick = () => { on.clear(); draw(); }; $('#to').onchange = (e) => { to = e.target.value; store.set('to', to); draw(); };
+$('#copy').onclick = async (e) => { const u = location.href; try { await navigator.clipboard.writeText(u); } catch { prompt('', u); } e.target.textContent = C.copy[1]; setTimeout(() => { e.target.textContent = C.copy[0]; }, 1800); };
+Promise.all([base(), mine()]).then(async ([d, c]) => { D = d; const k = location.hash.slice(1).split('-')[0]; to = C.names[k] ? k : c; $('#to').value = to; M = chart($('#map'), D.land, { calm, names: C.names, onpick: (x) => { $('#to').value = to = x; store.set('to', x); draw(); } }); window.sw = { M, on }; await draw(true); document.body.classList.add('live'); });
