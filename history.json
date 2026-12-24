@@ -2500,6 +2500,48 @@
    "palette": "magenta",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-24T20:51+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "script",
+   "engine": "v8",
+   "title": "SMM без SMM-щика",
+   "palette": "amber",
+   "service": "biz",
+   "theme": "biz",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-24T20:54+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-flash-latest",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Соцсети и сайт работают автоматически",
+   "direction": "lifestyle",
+   "layout": "series4",
+   "palette": "lime",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-24T20:55+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Маркетинг работает автономно круглый год",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "mint",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -2730,11 +2772,13 @@
   "защита совсем близко",
   "точный чертёж за 3 дня",
   "ваш маркетинг работает сам",
-  "бизнес без границ пульс роста"
+  "бизнес без границ пульс роста",
+  "соцсети и сайт работают автоматически",
+  "маркетинг работает автономно круглый год"
  ],
  "cf_budget": {
   "day": "2026-12-25",
-  "lucid": 0,
+  "lucid": 2,
   "cheap": 2,
   "dead": false
  },
@@ -4190,6 +4234,39 @@
    "palette": "magenta",
    "idea": "Кристалл притяжения: соцсети и сайт работают сами, привлекая клиентов",
    "headline": "Бизнес без границ: Пульс роста"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-25",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "amber",
+   "idea": "motion",
+   "headline": "SMM без SMM-щика"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-25",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "lifestyle",
+   "layout": "series4",
+   "palette": "lime",
+   "idea": "Цифровая экосистема бизнеса: сайт, приложение и соцсети привлекают клиентов на полном автопилоте без участия владельца.",
+   "headline": "Соцсети и сайт работают автоматически"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-25",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "mint",
+   "idea": "Кибернетический монолит в центре ночного мегаполиса, непрерывно транслирующий потоки контента и заявок без участия челов",
+   "headline": "Маркетинг работает автономно круглый год"
   }
  ],
  "music": [
@@ -4208,6 +4285,7 @@
   "a2168275-c353-4df4-a501-93a8f1b25d0c",
   "5cc87ace-2110-406f-8e65-eff572057e84",
   "394ae39d-127a-4989-8aee-9a1a78619c1b",
-  "7ad25fea-23d1-4197-a1a0-b16d1d5c80c5"
+  "7ad25fea-23d1-4197-a1a0-b16d1d5c80c5",
+  "f3acf2f1-965e-4d50-99a4-43436f1c94fb"
  ]
 }
