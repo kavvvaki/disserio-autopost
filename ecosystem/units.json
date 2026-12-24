@@ -19,212 +19,238 @@
   "host": "science.disserio.com",
   "name": "SCIENCE",
   "style": "Лабораторный журнал",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "engineering",
   "host": "engineering.disserio.com",
   "name": "ENGINEERING",
   "style": "Инженерная записка",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "software",
   "host": "software.disserio.com",
   "name": "SOFTWARE",
   "style": "Чистый терминал",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "automation",
   "host": "automation.disserio.com",
   "name": "AUTOMATION",
   "style": "Конвейер",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "social",
   "host": "social.disserio.com",
   "name": "SOCIAL MEDIA (услуги)",
   "style": "Воксельная лента",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "business",
   "host": "business.disserio.com",
   "name": "BUSINESS",
   "style": "Аналитическая панель",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "3d",
   "host": "3d.disserio.com",
   "name": "3D и чертежи",
   "style": "Синька и графит",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "technical",
   "host": "technical.disserio.com",
   "name": "TECHNICAL",
   "style": "Техпаспорт",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-write",
   "host": "write.disserio.com",
   "name": "Инструменты: write",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-images",
   "host": "images.disserio.com",
   "name": "Инструменты: images",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-video",
   "host": "video.disserio.com",
   "name": "Инструменты: video",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-convert",
   "host": "convert.disserio.com",
   "name": "Инструменты: convert",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-cad",
   "host": "cad.disserio.com",
   "name": "Инструменты: cad",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-seo",
   "host": "seo.disserio.com",
   "name": "Инструменты: seo",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-post",
   "host": "post.disserio.com",
   "name": "Инструменты: post",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-shop",
   "host": "shop.disserio.com",
   "name": "Инструменты: shop",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-dev",
   "host": "dev.disserio.com",
   "name": "Инструменты: dev",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-plant",
   "host": "plant.disserio.com",
   "name": "Инструменты: plant",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-study",
   "host": "study.disserio.com",
   "name": "Инструменты: study",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex",
+  "state": "live",
+  "index_status": "indexable",
   "smoke": [
    "/",
    "/citation/"
-  ]
+  ],
+  "pages_status": "indexable"
  },
  {
   "id": "tools-bots",
   "host": "bots.disserio.com",
   "name": "Инструменты: bots",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "tools-store",
   "host": "store.disserio.com",
   "name": "Инструменты: store",
   "style": "см. раздел 6 плана",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "studio",
   "host": "studio.disserio.com",
   "name": "Social Studio",
   "style": "Блоки и лента публикаций",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "room",
   "host": "room.disserio.com",
   "name": "AI Studio «Комната»",
   "style": "Сцена с прожектором",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "passport",
   "host": "passport.disserio.com",
   "name": "Passport (CMMS Lite)",
   "style": "Паспорт с QR",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "visibility",
   "host": "visibility.disserio.com",
   "name": "Visibility (AI-поиск)",
   "style": "Обсерватория",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "grow",
   "host": "grow.disserio.com",
   "name": "Growth",
   "style": "Радар роста",
-  "state": "staging",
-  "index_status": "noindex"
+  "state": "live",
+  "index_status": "indexable",
+  "pages_status": "indexable"
  },
  {
   "id": "soavtor",

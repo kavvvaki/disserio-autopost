@@ -28,6 +28,18 @@ def headers_file(host):
     return "/*\n" + "".join(f"  {k}: {v}\n" for k, v in h.items())
 
 
+INDEXNOW_KEY = "7283de5e64ab4456aae820d4d8931785"   # открытый ключ IndexNow (Bing, Яндекс): тот же, что у сайтов портфеля
+
+def llms(d, u, urls, title, lead):
+    """llms.txt: что это за сайт и какие на нём страницы — названия и описания берём из самих страниц."""
+    out = [f"# {title} — {u['host']}", f"> {lead}", "", "Часть Disserio (https://disserio.com/).", "", "## Страницы"]
+    for x in sorted(urls):
+        s = open(os.path.join(d, x.strip("/"), "index.html"), encoding="utf-8").read()
+        t, m = re.search(r"<title>([^<]*)", s), re.search(r'<meta name="description" content="([^"]*)"', s)
+        out.append(f"- [{html.unescape(t.group(1)).split(' | ')[0] if t else x}](https://{u['host']}{x}): {html.unescape(m.group(1)) if m else ''}")
+    return "\n".join(out) + "\n"
+
+
 def shared_files(hosts):
     """Корень dist для общего Worker: файлы отдаются напрямую (без кода), поэтому заголовки задаёт _headers.
     Адреса уже переписаны правилом Cloudflare: /<host>/<путь> (см. DISSERIO/DEVELOPMENT/HOSTING_SCALE.md)."""
@@ -71,7 +83,8 @@ def unit_indexable(u):
 def page_indexable(u, rec=None):
     """Страница открыта для поиска, только если открыт сайт и сама страница помечена indexable."""
     if not unit_indexable(u): return False
-    st = (rec or {}).get("index_status", "noindex")
+    # pages_status сайта — значение по умолчанию для страниц без своей записи (сайт открыт целиком, решение владельца 24.12.2026)
+    st = (rec or {}).get("index_status", u.get("pages_status", "noindex"))
     if st not in INDEX_STATES: raise SystemExit(f"{u['host']}: неизвестный index_status страницы {st!r}")
     return st == "indexable"
 E = html.escape
@@ -341,7 +354,9 @@ def main():
         urls = [x for x, ok in idx.items() if ok]
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>https://{u['host']}{x}</loc></url>\n" for x in sorted(set(urls))) + "</urlset>\n"
         open(os.path.join(d, "sitemap.xml"), "w", encoding="utf-8").write(sm)
-        open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"Sitemap: https://{u['host']}/sitemap.xml\n" if urls else "")); n += 1; rep.append((u["host"], len(items)))
+        open(os.path.join(d, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
+        if urls: open(os.path.join(d, "llms.txt"), "w", encoding="utf-8", newline="\n").write(llms(d, u, urls, cl.get("title", title), cl.get("ru", lead)))
+        open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /api/\n" + (f"Sitemap: https://{u['host']}/sitemap.xml\n" if urls else "")); n += 1; rep.append((u["host"], len(items)))
     shared_files([h for h, _ in rep])
     json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]

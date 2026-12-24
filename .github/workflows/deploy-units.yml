@@ -30,3 +30,6 @@ jobs:
         run: npx --yes wrangler@4.176.0 deploy
       - name: Проверка всех staging/live адресов
         run: sleep 15 && python ecosystem/status_check.py
+      - name: Оповещение Bing и Яндекса (IndexNow)
+        continue-on-error: true
+        run: node portfolio/tools/indexnow.mjs $(python -c "import json;print(' '.join(u['host'] for u in json.load(open('ecosystem/units.json', encoding='utf-8')) if u.get('index_status') == 'indexable'))")

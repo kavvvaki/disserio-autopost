@@ -1,0 +1,20 @@
+// Opens every built page of the 26 unit sites (ecosystem/dist) on a desktop and a phone screen.
+// Usage from portfolio: node tools/units_check.mjs [part/parts]. Reports script errors, sideways scroll, dead local links, stubs.
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright';
+const D = path.resolve('../ecosystem/dist'), [k, n] = (process.argv[2] || '1/1').split('/').map(Number);
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.txt': 'text/plain' };
+const walk = (d, o = []) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); e.isDirectory() ? walk(p, o) : e.name === 'index.html' && o.push(p); } return o; };
+let pages = []; for (const h of fs.readdirSync(D)) { const d = path.join(D, h); if (!fs.statSync(d).isDirectory()) continue; let l = walk(d).map((p) => [h, '/' + path.relative(d, path.dirname(p)).split(path.sep).join('/') + '/']).map(([h, u]) => [h, u.replace('//', '/')]); if (l.length > 60) l = l.filter(([, u]) => /^\/((en|kk)\/)?([^/]+\/)?$/.test(u)).slice(0, 60); pages.push(...l); }
+pages = pages.filter((_, i) => i % n === k - 1);
+const find = (h, u) => { u = decodeURIComponent(u.split(/[?#]/)[0]); for (const f of [u, u + '/index.html', u + 'index.html', u + '.html']) { const p = path.join(D, h, f); if (p.startsWith(path.join(D, h)) && fs.existsSync(p) && fs.statSync(p).isFile()) return p; } };
+const b = await chromium.launch(process.env.CI ? {} : { channel: 'chrome' }); let bad = 0, done = 0; const dead = new Set();
+const work = async () => { const c = await b.newContext(), pg = await c.newPage(); let cur, errs = [];
+  await pg.route('**/*', (r) => { const u = new URL(r.request().url()); if (u.hostname !== cur) return r.abort(); const f = find(cur, u.pathname); if (!f) { if (!/^\/(api|cdn-cgi)\//.test(u.pathname)) errs.push('404 ' + u.pathname); return r.fulfill({ status: 404, body: '' }); } r.fulfill({ status: 200, contentType: T[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }); });
+  pg.on('pageerror', (e) => errs.push('error ' + e.message.slice(0, 140)));
+  for (let x; (x = pages.shift());) { const [h, u] = x; cur = h; errs = []; for (const [w, H] of [[1440, 900], [390, 844]]) { await pg.setViewportSize({ width: w, height: H }); try { await pg.goto(`https://${h}${u}`, { waitUntil: 'domcontentloaded', timeout: 20000 }); } catch (e) { errs.push('open ' + e.message.slice(0, 80)); continue; } await pg.waitForTimeout(250);
+      const r = await pg.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, h1: document.querySelectorAll('h1').length, d: (document.querySelector('meta[name=description]')?.content || '').length, stub: (document.body.innerText.match(/lorem ipsum|скоро будет|в разработке|coming soon|undefined|\{\{|__[A-Z]+__/i) || [''])[0], links: [...document.querySelectorAll('a[href]')].map((a) => a.href), none: [...document.querySelectorAll('button')].filter((x) => x.offsetParent && !x.innerText.trim() && !x.getAttribute('aria-label') && !x.title).length }));
+      if (r.over > 1) errs.push(`${w}: sideways +${r.over}`); if (r.h1 !== 1) errs.push(`h1=${r.h1}`); if (r.d < 40) errs.push('description ' + r.d); if (r.stub) errs.push('stub «' + r.stub + '»'); if (r.none) errs.push('unnamed buttons ' + r.none);
+      for (const l of r.links) { const q = new URL(l); if (/disserio\.com$/.test(q.hostname) && fs.existsSync(path.join(D, q.hostname)) && !find(q.hostname, q.pathname)) dead.add(`${h}${u} -> ${l}`); } }
+    done++; if (errs.length) { bad++; console.log(`✖ ${h}${u}`, [...new Set(errs)].join(' | ')); } } await c.close(); };
+await Promise.all(Array.from({ length: 3 }, work)); await b.close();
+for (const x of [...dead].slice(0, 15)) console.log('dead link', x); console.log(`part ${k}/${n}: pages ${done}, with problems ${bad}, dead links ${dead.size}`);

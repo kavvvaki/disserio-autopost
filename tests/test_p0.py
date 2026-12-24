@@ -102,10 +102,21 @@ class IndexGate(unittest.TestCase):
         self.assertTrue(b.page_indexable({"host": "x", "index_status": "indexable"}, {"index_status": "indexable"}))
         with self.assertRaises(SystemExit): b.unit_indexable({"host": "x", "index_status": "yes"})
 
-    def test_no_unit_indexable_yet(self):
-        """Ни один новый сайт не открыт для поиска, пока не прошёл ворота запуска."""
+    def test_index_matches_state(self):
+        """Для поиска открыты только запущенные сайты (26 сайтов открыты по решению владельца 24.12.2026)."""
         units = json.loads(read("ecosystem", "units.json"))
-        self.assertFalse([u["host"] for u in units if u.get("index_status") == "indexable"])
+        self.assertFalse([u["host"] for u in units if u.get("index_status") == "indexable" and u["state"] != "live"])
+        self.assertEqual(len([u for u in units if u.get("index_status") == "indexable"]), 26)
+
+
+class StudyWords(unittest.TestCase):
+    def test_script_words_reach_the_page(self):
+        """study: каждое слово, которое просит скрипт (T.xxx), есть на странице — иначе посетитель видит undefined."""
+        sys.path.insert(0, os.path.join(REPO, "ecosystem")); import build_units as b
+        page = os.path.join(b.OUT, "study.disserio.com", "flashcards", "index.html")
+        if not os.path.exists(page): self.skipTest("сначала build_units.py")
+        words = set(json.loads(re.search(r"window\.__S=(\{.*?\})</script>", open(page, encoding="utf-8").read()).group(1))["s"])
+        self.assertEqual(set(re.findall(r"\bT\.(\w+)", read("ecosystem", "sites", "study", "assets", "study.js"))) - words, set())
 
 
 class Registries(unittest.TestCase):
@@ -121,7 +132,7 @@ class Status(unittest.TestCase):
         import status_check as sc
         units = json.loads(read("ecosystem", "units.json"))
         hosts = {u["host"] for u, _ in sc.targets(units)}
-        self.assertEqual(len([u for u in units if u["state"] == "staging"]), 26)
+        self.assertEqual(len([u for u in units if u["state"] in ("staging", "live") and u["id"] != "portal"]), 26)
         for u in units:
             if u["state"] in ("staging", "live", "external"): self.assertIn(u["host"], hosts)
 

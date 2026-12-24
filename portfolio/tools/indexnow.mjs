@@ -9,7 +9,7 @@ const hosts = args.length ? args : [...new Set([...cfg.matchAll(/"pattern":\s*"(
 for (const host of hosts) {
   const index = await (await fetch(`https://${host}/sitemap.xml`)).text();
   const maps = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  let urls = [];
+  let urls = index.includes('<urlset') ? maps.splice(0) : []; // a small site: one sitemap with the pages themselves
   // Per-locale core sitemaps always; static entity sitemaps (xx-N.xml) only with INDEXNOW_ALL=1.
   for (const m of maps.filter((x) => process.env.INDEXNOW_ALL || !/\/sitemaps\/[a-z]{2}-\d+\.xml$/.test(x))) urls.push(...[...(await (await fetch(m)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]));
   for (let i = 0; i < urls.length; i += 10000) {

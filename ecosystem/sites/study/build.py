@@ -150,8 +150,9 @@ def build(d, u, page_indexable, tools=()):
                    "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "description": desc}]
             if p in ("", "citation"):
                 ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": s[f"q{i}"], "acceptedAnswer": {"@type": "Answer", "text": s[f"a{i}"]}} for i in range(1, 5)]})
-            skip = ("t_", "d_", "c_t", "c_d", "fc_t", "fc_d", "s_t", "s_d", "th_t", "th_d", "q1", "q2", "q3", "q4", "a1", "a2", "a3", "a4", "toc", "how", "lim", "help", "h1", "lead", "faq_h", "related", "rel_", "nav_")
-            ws = {k: v for k, v in s.items() if not k.startswith(skip) and isinstance(v, str)}
+            page = {"c_t", "c_d", "fc_t", "fc_d", "s_t", "s_d", "th_t", "th_d"}   # точные имена: fc_total и fc_due нужны скрипту
+            skip = ("t_", "d_", "q1", "q2", "q3", "q4", "a1", "a2", "a3", "a4", "toc", "how", "lim", "help", "h1", "lead", "faq_h", "related", "rel_", "nav_")
+            ws = {k: v for k, v in s.items() if k not in page and not k.startswith(skip) and isinstance(v, str)}
             extra = '<script src="/assets/vendor/jszip.min.js" defer></script>' if p == "thesis-check" else ""
             site["scripts_html"] = (f'<script>window.__S={json.dumps({"s": ws, "lang": lang}, ensure_ascii=False)}</script>{extra}'
                                     f'<script src="/assets/study-engine.js?v={ahash}" defer></script><script src="/assets/study.js?v={ahash}" defer></script>')

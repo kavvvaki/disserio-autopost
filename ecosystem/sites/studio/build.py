@@ -57,7 +57,7 @@ def tail(s, lang):
 
 def related(s, lang):
     sfx = "" if lang == "ru" else lang + "/"
-    L = [("https://post.disserio.com/" + sfx, s["rel_post"]), ("https://grow.disserio.com/" + sfx, s["rel_grow"]), ("https://images.disserio.com/" + sfx, s["rel_img"])]
+    L = [("https://post.disserio.com/" + sfx, s["rel_post"]), ("https://grow.disserio.com/" + sfx, s["rel_grow"]), ("https://images.disserio.com/" + ("" if lang == "en" else lang + "/"), s["rel_img"])]
     return f'<section class="st-rel"><h2>{E(s["related"])}</h2><div>' + "".join(f'<a href="{h}">{E(t)}</a>' for h, t in L) + "</div></section>"
 
 
