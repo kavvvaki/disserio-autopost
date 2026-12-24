@@ -17,6 +17,32 @@ const TEXT = {
   tr: (b) => `${b}, Adsterra ve Google reklamları sayesinde ücretsizdir. Reklam ortakları reklamları göstermek, ölçmek ve kişiselleştirmek için çerez kullanabilir. Çerezleri tarayıcı ayarlarından engelleyebilir veya silebilirsiniz. Google reklam kişiselleştirme: ${g}.`,
   vi: (b) => `${b} miễn phí nhờ quảng cáo từ Adsterra và Google. Đối tác quảng cáo có thể dùng cookie để hiển thị, đo lường và điều chỉnh quảng cáo. Bạn có thể chặn hoặc xóa cookie trong trình duyệt. Cá nhân hóa quảng cáo Google: ${g}.`,
   id: (b) => `${b} gratis berkat iklan dari Adsterra dan Google. Mitra iklan dapat memakai cookie untuk menampilkan, mengukur, dan menyesuaikan iklan. Anda bisa memblokir atau menghapus cookie di peramban. Personalisasi iklan Google: ${g}.`,
+  zh: (b) => `${b} 依靠 Adsterra 和 Google 的广告免费提供。广告合作伙伴可能使用 Cookie 来展示、衡量和调整广告。你可以在浏览器设置中阻止或删除 Cookie。Google 广告个性化：${g}。`,
+  ja: (b) => `${b} は Adsterra と Google の広告によって無料で提供されています。広告パートナーは広告の表示・測定・調整のために Cookie を使うことがあります。Cookie はブラウザの設定でブロックまたは削除できます。Google 広告のカスタマイズ：${g}。`,
+  ko: (b) => `${b}는 Adsterra와 Google 광고 덕분에 무료입니다. 광고 파트너는 광고를 보여 주고 측정하고 맞추기 위해 쿠키를 사용할 수 있습니다. 쿠키는 브라우저 설정에서 차단하거나 삭제할 수 있습니다. Google 광고 맞춤설정: ${g}.`,
+  ar: (b) => `${b} مجاني بفضل إعلانات Adsterra وGoogle. قد يستخدم شركاء الإعلان ملفات تعريف الارتباط لعرض الإعلانات وقياسها وتكييفها. يمكنك حظر ملفات تعريف الارتباط أو حذفها من إعدادات المتصفح. تخصيص إعلانات Google: ${g}.`,
+  hi: (b) => `${b} Adsterra और Google के विज्ञापनों की बदौलत मुफ़्त है। विज्ञापन साझेदार विज्ञापन दिखाने, मापने और अनुकूल बनाने के लिए कुकी का उपयोग कर सकते हैं। आप ब्राउज़र सेटिंग में कुकी रोक या हटा सकते हैं। Google विज्ञापन वैयक्तिकरण: ${g}।`,
+  th: (b) => `${b} ให้ใช้ฟรีด้วยโฆษณาจาก Adsterra และ Google พันธมิตรโฆษณาอาจใช้คุกกี้เพื่อแสดง วัดผล และปรับโฆษณา คุณบล็อกหรือลบคุกกี้ได้ในการตั้งค่าเบราว์เซอร์ การปรับโฆษณาของ Google: ${g}`,
+  cs: (b) => `${b} je zdarma díky reklamám od Adsterra a Google. Reklamní partneři mohou používat soubory cookie k zobrazování, měření a přizpůsobení reklam. Cookies můžete zablokovat nebo smazat v nastavení prohlížeče. Přizpůsobení reklam Google: ${g}.`,
+  sv: (b) => `${b} är gratis tack vare annonser från Adsterra och Google. Annonspartner kan använda cookies för att visa, mäta och anpassa annonser. Du kan blockera eller radera cookies i webbläsarens inställningar. Anpassning av Google-annonser: ${g}.`,
+  he: (b) => `${b} חינמי בזכות פרסומות של Adsterra ו־Google. שותפי פרסום עשויים להשתמש בקובצי Cookie כדי להציג, למדוד ולהתאים מודעות. אפשר לחסום או למחוק קובצי Cookie בהגדרות הדפדפן. התאמת מודעות Google: ${g}.`,
+  fa: (b) => `${b} به لطف تبلیغات Adsterra و Google رایگان است. شرکای تبلیغاتی ممکن است برای نمایش، سنجش و تنظیم تبلیغات از کوکی استفاده کنند. می‌توانید کوکی‌ها را در تنظیمات مرورگر مسدود یا حذف کنید. شخصی‌سازی تبلیغات Google: ${g}.`,
+  ro: (b) => `${b} este gratuit datorită reclamelor de la Adsterra și Google. Partenerii de publicitate pot folosi cookie-uri pentru a afișa, măsura și adapta reclamele. Poți bloca sau șterge cookie-urile din setările browserului. Personalizarea reclamelor Google: ${g}.`,
+  hu: (b) => `A(z) ${b} az Adsterra és a Google hirdetéseinek köszönhetően ingyenes. A hirdetési partnerek sütiket használhatnak a hirdetések megjelenítéséhez, méréséhez és testreszabásához. A sütiket a böngésző beállításaiban tilthatja le vagy törölheti. Google-hirdetések személyre szabása: ${g}.`,
+  el: (b) => `Το ${b} είναι δωρεάν χάρη σε διαφημίσεις της Adsterra και της Google. Οι διαφημιστικοί συνεργάτες μπορεί να χρησιμοποιούν cookies για να προβάλλουν, να μετρούν και να προσαρμόζουν διαφημίσεις. Μπορείτε να αποκλείσετε ή να διαγράψετε τα cookies στις ρυθμίσεις του προγράμματος περιήγησης. Εξατομίκευση διαφημίσεων Google: ${g}.`,
+  fi: (b) => `${b} on maksuton Adsterran ja Googlen mainosten ansiosta. Mainoskumppanit voivat käyttää evästeitä mainosten näyttämiseen, mittaamiseen ja kohdentamiseen. Voit estää tai poistaa evästeet selaimen asetuksista. Google-mainosten personointi: ${g}.`,
+  da: (b) => `${b} er gratis takket være annoncer fra Adsterra og Google. Annoncepartnere kan bruge cookies til at vise, måle og tilpasse annoncer. Du kan blokere eller slette cookies i browserens indstillinger. Tilpasning af Google-annoncer: ${g}.`,
+  nb: (b) => `${b} er gratis takket være annonser fra Adsterra og Google. Annonsepartnere kan bruke informasjonskapsler til å vise, måle og tilpasse annonser. Du kan blokkere eller slette dem i nettleserinnstillingene. Tilpasning av Google-annonser: ${g}.`,
+  sk: (b) => `${b} je zadarmo vďaka reklamám od Adsterra a Google. Reklamní partneri môžu používať súbory cookie na zobrazovanie, meranie a prispôsobenie reklám. Cookies môžete zablokovať alebo vymazať v nastaveniach prehliadača. Prispôsobenie reklám Google: ${g}.`,
+  hr: (b) => `${b} je besplatan zahvaljujući oglasima tvrtki Adsterra i Google. Oglašivački partneri mogu koristiti kolačiće za prikaz, mjerenje i prilagodbu oglasa. Kolačiće možete blokirati ili izbrisati u postavkama preglednika. Prilagodba Google oglasa: ${g}.`,
+  sr: (b) => `${b} је бесплатан захваљујући огласима компанија Adsterra и Google. Огласни партнери могу да користе колачиће за приказ, мерење и прилагођавање огласа. Колачиће можете да блокирате или обришете у подешавањима прегледача. Прилагођавање Google огласа: ${g}.`,
+  bg: (b) => `${b} е безплатен благодарение на реклами от Adsterra и Google. Рекламните партньори може да използват бисквитки, за да показват, измерват и настройват рекламите. Можете да блокирате или изтриете бисквитките в настройките на браузъра. Персонализиране на рекламите на Google: ${g}.`,
+  ms: (b) => `${b} percuma kerana iklan daripada Adsterra dan Google. Rakan pengiklanan mungkin menggunakan kuki untuk memaparkan, mengukur dan menyesuaikan iklan. Anda boleh menyekat atau memadam kuki dalam tetapan pelayar. Pemperibadian iklan Google: ${g}.`,
+  lt: (b) => `${b} yra nemokama dėl Adsterra ir Google reklamų. Reklamos partneriai gali naudoti slapukus reklamoms rodyti, matuoti ir pritaikyti. Slapukus galite užblokuoti arba ištrinti naršyklės nustatymuose. Google reklamų suasmeninimas: ${g}.`,
+  lv: (b) => `${b} ir bez maksas, pateicoties Adsterra un Google reklāmām. Reklāmas partneri var izmantot sīkdatnes, lai rādītu, mērītu un pielāgotu reklāmas. Sīkdatnes var bloķēt vai dzēst pārlūka iestatījumos. Google reklāmu personalizēšana: ${g}.`,
+  et: (b) => `${b} on tasuta tänu Adsterra ja Google'i reklaamidele. Reklaamipartnerid võivad kasutada küpsiseid reklaamide näitamiseks, mõõtmiseks ja kohandamiseks. Küpsised saab brauseri seadetes blokeerida või kustutada. Google'i reklaamide isikupärastamine: ${g}.`,
+  bn: (b) => `Adsterra ও Google-এর বিজ্ঞাপনের কারণে ${b} বিনামূল্যে। বিজ্ঞাপন অংশীদাররা বিজ্ঞাপন দেখাতে, পরিমাপ করতে ও মানিয়ে নিতে কুকি ব্যবহার করতে পারে। আপনি ব্রাউজারের সেটিংসে কুকি আটকাতে বা মুছতে পারেন। Google বিজ্ঞাপন ব্যক্তিগতকরণ: ${g}।`,
+  sw: (b) => `${b} ni bure kwa sababu ya matangazo ya Adsterra na Google. Washirika wa matangazo wanaweza kutumia vidakuzi kuonyesha, kupima na kurekebisha matangazo. Unaweza kuzuia au kufuta vidakuzi katika mipangilio ya kivinjari. Ubinafsishaji wa matangazo ya Google: ${g}.`,
 };
 export const AD_LOCALES = Object.keys(TEXT);
 // Sites whose text has an "Advertising" section get the paragraph replaced; Tintory's single paragraph ends with a
@@ -24,6 +50,7 @@ export const AD_LOCALES = Object.keys(TEXT);
 export function adPrivacy(body, loc, brand) {
   if (!TEXT[loc]) return body;
   const p = `<p>${TEXT[loc](brand)}</p>`;
+  if (/<h2>/.test(body) && !/AdSense/.test(body)) return body.replace(/<h2>/, `<h2>${LABEL[loc]}</h2>${p}<h2>`); // no ad paragraph yet: the ad section goes first
   if (/<h2>/.test(body)) return body.replace(/(<h2>[^<]*<\/h2>)<p>(?:(?!<\/p>)[\s\S])*?AdSense[\s\S]*?<\/p>/, (m, h) => h + p);
   return `${body.replace(/ [^.]*(?:cookie|çerez)[^.]*\.<\/p>$/i, '</p>')}<h2>${LABEL[loc]}</h2>${p}`;
 }
