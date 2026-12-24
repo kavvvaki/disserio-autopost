@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { SPECIES, BY } from '../sites/vallisea/data/species.mjs';
+import { judge, load, litres, water, pack, unpack, friends } from '../sites/vallisea/engine/tank.mjs';
+import { nh3, co2, after, change, steady, layer, heater, mass } from '../sites/vallisea/engine/water.mjs';
+const K = { l: 100, w: 40, h: 50 }, rules = (s, k = K) => judge(k, s, BY).out.map((x) => x.rule);
+test('species table: ranges in order, known sources, unique ids', () => { assert.equal(BY.size, SPECIES.length); for (const s of SPECIES) { assert.ok(s.cm > 0 && s.cm < 60, s.id); for (const k of ['t', 'ph']) if (s[k]) assert.ok(s[k][0] < s[k][1], `${s.id} ${k}`); assert.equal(s.col.length, 4); assert.ok(s.src.every((x) => ['en', 'de', 'list'].includes(x))); assert.match(s.zone, /^[tmb]$/); } });
+test('a sound community passes', () => assert.deepEqual(rules([['neon-tetra', 10], ['honey-gourami', 2], ['bronze-corydoras', 6]]), []));
+test('each rule fires on its own case', () => { assert.ok(rules([['discus', 2], ['neon-tetra', 10]]).includes('temp')); assert.ok(rules([['electric-yellow-cichlid', 3], ['neon-tetra', 8]]).includes('ph')); assert.ok(rules([['neon-tetra', 2]]).includes('group')); assert.ok(rules([['siamese-fighting-fish', 2]]).includes('one')); assert.ok(rules([['angelfish', 1], ['neon-tetra', 8]]).includes('eats')); assert.ok(rules([['tiger-barb', 8], ['guppy', 3]]).includes('nips')); assert.ok(rules([['oscar', 1]]).includes('length')); assert.ok(rules([['rainbow-shark', 1]]).includes('litres')); assert.ok(rules([['neon-tetra', 60]]).includes('load')); assert.ok(rules([['angelfish', 1], ['cherry-shrimp', 10]]).includes('eats')); });
+test('volume, load and links', () => { assert.equal(litres(K), 200); assert.equal(water(K), 168); assert.ok(load(K, [['neon-tetra', 10]], BY) < load(K, [['oscar', 1]], BY)); const s = [['guppy', 4], ['platy', 3]]; assert.deepEqual(unpack(pack(K, s), BY), { k: K, stock: s }); assert.equal(unpack('<x>', BY), null); assert.deepEqual(unpack('100x40x50~nope.3', BY).stock, []); });
+test('suggested neighbours bring no new warning', () => { const s = [['neon-tetra', 10]], n = judge(K, s, BY).out.length; for (const f of friends(K, s, SPECIES, BY)) assert.ok(judge(K, [...s, [f.id, f.group || 1]], BY).out.length <= n); });
+test('ammonia: 0.57 % free at pH 7 and 25 °C, 5.4 % at pH 8', () => { assert.ok(Math.abs(nh3(1, 7, 25).share - 0.57) < 0.02); assert.ok(Math.abs(nh3(1, 8, 25).share - 5.38) < 0.1); });
+test('CO2: about 16 mg/l at KH 5 and pH 7', () => assert.ok(Math.abs(co2(5, 7) - 17.6) < 1));
+test('water change arithmetic', () => { assert.equal(after(40, 10, 50), 25); assert.equal(change(40, 0, 20), 50); assert.equal(change(40, 30, 20), null); assert.equal(change(10, 0, 20), 0); assert.equal(steady(5, 1, 50), 19); });
+test('layer, heater and mass', () => { assert.equal(layer(100, 40, 4, 6, 1.5).l, 20); assert.equal(heater(K, 25, 25), 0); assert.ok(heater(K, 25, 20) > 80 && heater(K, 25, 20) < 120); const m = mass(K, 10, 5, 1.5); assert.ok(m.all > 220 && m.all < 260); });

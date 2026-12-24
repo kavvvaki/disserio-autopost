@@ -1,0 +1,8 @@
+// Draws every species from the same 3D models the tank uses. Usage: node tools/vallisea/pictures.mjs   (og.png is taken from the built site: node tools/vallisea/pictures.mjs og)
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { build } from 'esbuild';
+import { chromium } from 'playwright';
+const B = 'sites/vallisea/brand/img'; let b; for (const o of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) try { b = await chromium.launch({ ...o, args: ['--ignore-gpu-blocklist', '--enable-gpu'] }); break; } catch { /* next browser */ }
+if (process.argv[2] === 'og') { const { serve } = await import('./serve.mjs'), s = serve(), p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto(`${s.url}/en/`); await p.addStyleTag({ content: '.top,.bench,.readout,.lead,.feed{display:none!important}.stage{height:630px!important;padding-top:26px!important}.stage h1{font-size:112px!important}.stage canvas{height:510px!important}' }); await p.waitForSelector('#tank.on', { timeout: 60000 }); await p.waitForTimeout(3500); await p.screenshot({ path: `${B}/og.png` }); s.close(); } else {
+  mkdirSync(`${B}/fish`, { recursive: true }); const js = (await build({ entryPoints: ['tools/vallisea/pose.js'], bundle: true, write: false, format: 'iife', minify: true })).outputFiles[0].text, p = await b.newPage(), size = {}; await p.addScriptTag({ content: js }); for (const id of await p.evaluate(() => window.ids)) { const [u, w, h] = await p.evaluate((x) => window.pose(x), id); writeFileSync(`${B}/fish/${id}.webp`, Buffer.from(u.split(',')[1], 'base64')); size[id] = [w, h]; } writeFileSync('sites/vallisea/data/pics.json', JSON.stringify(size)); console.log(Object.keys(size).length, 'pictures'); }
+await b.close();

@@ -1,0 +1,21 @@
+// Pages of Vallisea: links work, both languages hold the same keys, the diary survives a round trip.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import cfg from '../sites/vallisea/site.config.mjs';
+import { SPECIES } from '../sites/vallisea/data/species.mjs';
+import { toCsv, fromCsv, ics } from '../sites/vallisea/engine/diary.mjs';
+import { route, staticPaths, sitemapFiles, llmsTxt, fishName } from '../sites/vallisea/render.mjs';
+const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'water.js': '/w.js', 'diary.js': '/d.js', 'one.js': '/o.js' };
+const L = Object.fromEntries(await Promise.all(cfg.locales.map(async (l) => [l, (await import(`../sites/vallisea/i18n/${l}.mjs`)).default])));
+const paths = staticPaths(null, cfg.locales), pages = new Map();
+for (const p of paths) { const loc = p.split('/')[1]; pages.set(p, (await route({ locales: cfg.locales, loc, L: L[loc], assets, origin, adsense: null, adsterra: null }, p)).html); }
+const flat = (o, k = '') => (o && typeof o === 'object' ? Object.entries(o).flatMap(([a, b]) => flat(b, `${k}.${a}`)) : [[k, String(o)]]);
+test('every language has the same texts and the same placeholders', () => { const en = new Map(flat(L.en)), ph = (s) => (s.match(/\{\w+\}/g) || []).sort().join(); for (const l of cfg.locales) { const m = new Map(flat(L[l])); assert.deepEqual([...m.keys()].sort(), [...en.keys()].sort(), l); for (const [k, v] of m) { assert.ok(v.trim(), `${l}${k} empty`); assert.equal(ph(v), ph(en.get(k)), `${l}${k}`); } } });
+test('no page prints undefined, an unfilled mark or an empty link', () => { for (const [p, h] of pages) assert.doesNotMatch(h.replace(/<script type="application\/json"[\s\S]*?<\/script>/, ''), /undefined|\[object|NaN|href=""|\{\w+\}<\//, p); });
+test('inner links and pictures exist', () => { for (const [p, h] of pages) { for (const [, u] of h.matchAll(/href="(\/[^"]*)"/g)) { const x = u.split(/[?#]/)[0]; if (/\.(css|svg|woff2)$/.test(x)) continue; assert.ok(pages.has(x), `${p} -> ${u}`); } for (const [, u] of h.matchAll(/src="\/img\/([^"]+)"/g)) assert.ok(existsSync(new URL(`../sites/vallisea/brand/img/${u}`, import.meta.url)), u); } });
+test('search: own title, canonical, language links, readable markup', () => { for (const l of cfg.locales) { const t = new Set(); for (const p of paths.filter((x) => x.startsWith(`/${l}/`))) { const h = pages.get(p), title = h.match(/<title>(.*?)<\/title>/)[1]; assert.ok(!t.has(title), `${p} repeats a title`); t.add(title); assert.ok(h.includes(`<link rel="canonical" href="${origin}${p}">`), p); assert.equal([...h.matchAll(/rel="alternate" hreflang/g)].length, cfg.locales.length + 1, p); assert.equal([...h.matchAll(/<h1/g)].length, 1, p); for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(j); } } });
+test('sitemaps list every page once', () => { const s = sitemapFiles(origin, cfg.locales), got = cfg.locales.flatMap((l) => [...s[`sitemap-${l}.xml`].matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])); assert.deepEqual(got.sort(), paths.map((p) => origin + p).sort()); assert.ok(llmsTxt(origin, cfg.locales).includes('/en/neon-tetra/')); });
+test('names are different, a source link stands on every species page', () => { for (const l of cfg.locales) { assert.equal(new Set(SPECIES.map((s) => fishName(s, l))).size, SPECIES.length, l); for (const s of SPECIES) assert.match(pages.get(`/${l}/${s.id}/`), /href="https:\/\/(en|de)\.wikipedia\.org\/wiki\//, s.id); } });
+test('diary: table there and back, strange files refused, calendar file is whole', () => { const a = [{ d: '2026-12-01', t: 25.5, ph: 7, note: 'say "hi", ok' }, { d: '2026-12-08', no3: 20, ch: 30, note: '' }]; assert.deepEqual(fromCsv(toCsv(a)), a); assert.equal(fromCsv('a,b\n1,2'), null); assert.equal(fromCsv(''), null); const c = ics([['change', 'Water, 30 %', 7]], '2026-12-28', '20261228T000000Z'); assert.match(c, /DTSTART;VALUE=DATE:20270104/); assert.match(c, /SUMMARY:Water\\, 30 %/); assert.ok(c.endsWith('END:VCALENDAR\r\n')); });
+test('picture for social networks exists', () => assert.ok(existsSync(new URL('../sites/vallisea/brand/img/og.png', import.meta.url))));

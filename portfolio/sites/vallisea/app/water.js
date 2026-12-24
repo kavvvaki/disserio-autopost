@@ -1,0 +1,11 @@
+// Every answer is recounted on each keystroke; empty or impossible input gives a dash.
+import { nh3, co2, change, layer, heater, mass, mix } from '../engine/water.mjs';
+const C = JSON.parse(document.getElementById('va-config').textContent), W = C.W, F = document.getElementById('calc'), fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? ''), nf = (v, d = 0) => new Intl.NumberFormat(C.loc, { maximumFractionDigits: d }).format(v), v = (n) => { const e = F.elements[n]; return e.value === '' || !e.checkValidity() ? NaN : +e.value; }, put = (id, t, note) => { const e = document.getElementById(id); e.querySelector('b').textContent = t; if (note !== undefined) e.querySelector('.mu').textContent = note; };
+function run() {
+  const k = { l: v('l'), w: v('w'), h: v('ht') }, sub = v('sub'), g = v('glass'), m = mass(k, g, sub, 1.5), ok = Number.isFinite(m.all) && m.water > 0, L = m.water;
+  put('weight', ok ? fill(C.kg, { n: nf(m.all) }) : '–', ok ? fill(W.weightT, { w: nf(m.water), g: nf(m.glass), s: nf(m.layer) }) : ''); const y = layer(k.l, k.w, sub, sub, 1.5); put('ground', Number.isFinite(y.kg) ? fill(C.kg, { n: nf(y.kg, 1) }) : '–', Number.isFinite(y.l) ? fill(W.groundT, { v: nf(y.l, 1) }) : '');
+  const q = heater(k, v('wt'), v('room')); put('heat', Number.isFinite(q) ? fill(C.watt, { n: nf(Math.ceil(q / 5) * 5) }) : '–'); const p = change(v('now'), v('tap'), v('goal')); put('change', Number.isNaN(p) ? '–' : p === null ? W.cant : p === 0 ? W.no : fill(W.do, { p: nf(p), l: ok ? nf(L * p / 100) : '–' }));
+  const a = nh3(v('tan'), v('ph'), v('wt')); put('nh', Number.isFinite(a.mg) ? `${fill(W.mgl, { n: nf(a.mg, 3) })} (${fill(W.nhS, { n: nf(a.share, 2) })})` : '–'); const c = co2(v('kh'), v('ph2')); put('co', Number.isFinite(c) ? fill(W.mgl, { n: nf(c, 1) }) : '–');
+  const x = mix(v('hard'), 0, v('want')); put('mix', !Number.isFinite(x) ? '–' : x <= 0 ? W.no : fill(W.mixD, { p: nf(x), l: ok ? nf(L * x / 100) : '–' }));
+}
+F.addEventListener('input', run); F.addEventListener('submit', (e) => e.preventDefault()); try { const m = (localStorage.getItem('vallisea-tank') || '').match(/^(\d+)x(\d+)x(\d+)~/); if (m) ['l', 'w', 'ht'].forEach((n, i) => { F.elements[n].value = m[i + 1]; }); } catch { /* private mode */ } run();
