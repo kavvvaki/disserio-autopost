@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Indelingen",
+  "fit": "Past het?",
+  "planner": "Planner",
+  "rooms": "Kamermaten",
+  "guides": "Vrije ruimte"
+ },
+ "home": {
+  "title": "Roomtrace — 3 gecontroleerde meubelindelingen voor je kamer en de ‘past het?’-check",
+  "description": "Vul type en maat van de kamer in: drie indelingen met looppaden, deuren en lades al gecontroleerd. Check of de bank door de deur of de bocht in de gang past. Gratis, zonder account.",
+  "h1": "Drie kant-en-klare indelingen voor je kamer",
+  "lead": "Kies de kamer en de maat. Wij zetten de meubels neer en controleren looppaden, deuren en lades. Kies er een en schuif verder in de planner.",
+  "assume": "Deur en raam zitten zoals in een standaard plattegrond: deur in de onderste muur, raam ertegenover. In de planner kun je ze verplaatsen.",
+  "go": "Indelingen tonen",
+  "type": "Kamer",
+  "width": "Breedte",
+  "length": "Lengte",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Planner",
+  "plannerLead": "Teken je eigen muren, deuren en ramen, versleep meubels en zie het looppad vanaf de deur. Plannen blijven in je browser.",
+  "roomsTitle": "Veelvoorkomende kamermaten",
+  "roomsLead": "Elke maat heeft drie gecontroleerde indelingen en een tabel van wat past.",
+  "guidesTitle": "Maten en vrije ruimte"
+ },
+ "lay": {
+  "wall": {
+   "top": "tegen de raamwand",
+   "left": "tegen de linkermuur",
+   "right": "tegen de rechtermuur",
+   "bottom": "tegen de deurwand"
+  },
+  "path": "Looppad van {path} naar elk meubel",
+  "door": "Deur draait vrij open",
+  "zones": "Lades en deurtjes gaan open",
+  "window": "Raam blijft vrij",
+  "free": "{n}% van de vloer vrij",
+  "open": "Openen in planner",
+  "png": "PNG downloaden",
+  "none": "Deze kamer is te klein voor die meubels met fatsoenlijke looppaden. Probeer een grotere maat of een ander kamertype.",
+  "fewer": "Bij deze maat slagen maar {n} indelingen voor alle checks.",
+  "pick": "Indeling {n}"
+ },
+ "fit": {
+  "title": "Past het?",
+  "lead": "Check het vóór je koopt: past de bank door de deur, om de bocht in de gang, en kan de kast rechtop onder het plafond?",
+  "tabs": {
+   "door": "Door de deur",
+   "corner": "Bocht in de gang",
+   "stand": "Kast rechtop zetten"
+  },
+  "item": "Meubel",
+  "custom": "Eigen maten",
+  "w": "Breedte",
+  "d": "Diepte",
+  "h": "Hoogte",
+  "doorW": "Breedte deuropening",
+  "doorH": "Hoogte deuropening",
+  "a": "Gang vóór de bocht",
+  "b": "Gang na de bocht",
+  "clear": "Vrije hoogte",
+  "ceiling": "Plafondhoogte",
+  "niche": "Breedte nis (optioneel)",
+  "check": "Controleren",
+  "doorOk": "Past: draag hem met de kant van {p} × {q} {u} naar de opening. Speling: {gap} {u}.",
+  "doorSide": "Kantel hem daarvoor op zijn zij, rug of rand.",
+  "doorNo": "Recht past het niet: ongeveer {miss} {u} te weinig. Zonder deurblad win je 3–4 cm; poten eraf of kantelen kan ook helpen.",
+  "cornerFlat": "Past plat: bij {w} {u} breedte kan deze bocht tot {lim} {u} lengte aan. De jouwe is {L} {u}.",
+  "cornerEnd": "Past alleen rechtop: zet hem verticaal ({up} {u}) en loop zo de bocht om.",
+  "cornerNo": "Komt de bocht niet om: ongeveer {miss} {u} te lang. Zoek een andere route of een model dat uit elkaar kan.",
+  "cornerWide": "Past niet door deze gang: zelfs de smalste kant, {w} {u}, is breder dan de doorgang.",
+  "cornerLow": "De vrije hoogte is lager dan elke kant van het meubel.",
+  "standOk": "Kan rechtop: bij het kantelen is de diagonaal {diag} {u}, er blijft {spare} {u} onder het plafond.",
+  "standNo": "In elkaar gezet kan hij niet rechtop: nodig is {min} {u}, het plafond is {ceiling} {u}. Bouw hem staand op of kies er een die {short} {u} lager is.",
+  "nicheOk": "Past in de nis, {gap} {u} speling.",
+  "nicheNo": "{gap} {u} te breed voor de nis.",
+  "note": "Schatting voor een stijve doos. Zachte ruggen en afneembare poten geven meestal nog een paar centimeter.",
+  "presets": {
+   "sofa3": "Driezitsbank",
+   "sofa2": "Tweezitsbank",
+   "wardrobe": "Kledingkast",
+   "fridge": "Koelkast",
+   "bed160": "Bed 160",
+   "mattress": "Matras 160×200",
+   "piano": "Piano",
+   "washer": "Wasmachine"
+  }
+ }
+};

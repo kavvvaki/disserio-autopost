@@ -3,6 +3,7 @@ import { CATALOG, CATEGORIES, byId } from './catalog.js';
 import { analyze, aabb, size, def, doorSwing, opening, wallLength, fmt, parseLen, newPlan, sanitize, encodePlan, decodePlan, TEMPLATES, stats, WALLS } from './engine.js';
 import { solveVariants, solve, standardRoom, RECIPES, ROOM_TYPES } from './solver.js';
 import { isoSVG, tracePath } from './iso.js';
+import { initTools } from './tools.js';
 
 const CFG = JSON.parse(document.getElementById('rt-config')?.textContent || '{}');
 const T = CFG.ui || {}; const LOCALE = CFG.loc || 'en'; const NAMES = CFG.items || {};
@@ -346,35 +347,6 @@ async function share() { const { id, ...p } = plan; const url = `${location.orig
 const EXPORT_CSS = `.wall{fill:#dfe8ff}.floor{fill:#0f151d}.grid-minor{stroke:rgba(122,162,255,.07);stroke-width:.4}.grid-major{stroke:rgba(122,162,255,.16);stroke-width:.8}.item .body{fill:rgba(122,162,255,.16);stroke:#9fb7e6;stroke-width:1.4}.item.rug .body{fill:rgba(180,140,255,.10);stroke:rgba(180,140,255,.5);stroke-dasharray:5 4}.item.err .body{stroke:#ff5d6c;stroke-width:2.4}.detail{fill:rgba(255,255,255,.10);stroke:#9fb7e6;stroke-width:.8}.detail-line{stroke:rgba(159,183,230,.5)}.front{stroke:#5ef2c2;stroke-width:3;stroke-linecap:round}.label{font-family:Onest,system-ui,sans-serif;font-weight:600;text-anchor:middle;fill:#e9f0f7}.window{fill:#6fb3ff}.door-gap{fill:#0f151d}.door-swing{fill:rgba(94,242,194,.05);stroke:rgba(159,183,230,.5);stroke-dasharray:3 3}.door-leaf{stroke:#dfe8ff;stroke-width:2.5}.zone{stroke-width:.8}.z-warn{stroke:#ffb547}.z-info{stroke:#6fb3ff}.z-ok{stroke:#5ef2c2}.hatch-warn{fill:#ffb547;opacity:.45}.hatch-info{fill:#6fb3ff;opacity:.35}.hatch-ok{fill:#5ef2c2;opacity:.25}.dim line{stroke:#7f90a4;stroke-width:.8}.dim-text{font-family:ui-monospace,monospace;text-anchor:middle;fill:#b7c4d3}.walk{fill:#5ef2c2;opacity:.15}.legend{font-family:Onest,system-ui,sans-serif;fill:#e9f0f7}.legend.brand{fill:#5ef2c2;font-weight:700}`;
 
 // ---------- "Will it fit?" widget (home) ----------
-function fitWidget() {
-  const box = document.getElementById('fit-widget'); if (!box) return;
-  const imperial = (CFG.units || 'metric') === 'imperial';
-  const typeSel = h('select', {}, ROOM_TYPES.map((t) => h('option', { value: t }, T.types[t])));
-  const W = h('input', { value: imperial ? "11'" : '3.2', inputmode: 'decimal', 'aria-label': T.width });
-  const Lg = h('input', { value: imperial ? "12'" : '3.8', inputmode: 'decimal', 'aria-label': T.length });
-  const piece = h('select', {});
-  const out = h('p', { class: 'fit-out', 'aria-live': 'polite' });
-  const keyOpts = (t) => [...new Set(RECIPES[t](imperial ? 'imperial' : 'metric').find((x) => x.key).options.map((o) => o.key))];
-  const fillPieces = () => piece.replaceChildren(...keyOpts(typeSel.value).map((k) => h('option', { value: k }, itemName(k))));
-  typeSel.addEventListener('change', () => { fillPieces(); run(); }); fillPieces();
-  const toCm = (v) => { const raw = String(v).trim(); const c = parseLen(/^\d+([.,]\d+)?$/.test(raw) && !imperial ? `${raw}m` : raw, imperial ? 'imperial' : 'metric'); return Number.isFinite(c) && c > 0 ? (c < 20 && !imperial ? c * 100 : c) : NaN; };
-  let last = null;
-  const run = () => {
-    const w = toCm(W.value), l = toCm(Lg.value); if (!(w > 100 && l > 100 && w < 2000 && l < 2000)) { out.textContent = ''; return; }
-    const base = standardRoom(Math.round(w), Math.round(l), imperial ? 'imperial' : 'metric');
-    const r = solve(base, typeSel.value, { forceKey: piece.value, budget: 900 });
-    last = r;
-    const extra = r ? r.filled.slice(1).map((x) => CFG.slots?.[x] || x) : [];
-    const lf = (a) => { try { return new Intl.ListFormat(LOCALE).format(a); } catch { return a.join(', '); } };
-    out.replaceChildren(h('span', { class: `v ${r ? (extra.length ? 'ok' : 'mid') : 'no'}` }, r ? (extra.length ? fill(T.fitYes, { extra: lf(extra) }) : T.fitTight) : T.fitNo),
-      r ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { setPlan({ ...base, items: r.items, name: T.types[typeSel.value] }); trace = tracePath(plan, 0); render(); document.getElementById('planner').scrollIntoView({ behavior: 'smooth' }); track('rt_fit_open'); } }, T.fitOpen) : null);
-    track('rt_fit_check', { type: typeSel.value });
-  };
-  [W, Lg, piece].forEach((el) => el.addEventListener('change', run));
-  box.replaceChildren(h('h2', {}, T.fitTitle), h('div', { class: 'fit-row' }, h('label', {}, T.fitRoom, typeSel), h('label', {}, T.width, W), h('label', {}, T.length, Lg), h('label', {}, T.fitPiece, piece), h('button', { type: 'button', class: 'btn primary', onclick: run }, T.fitGo)), out);
-  run();
-}
-
 // ---------- boot ----------
 async function boot() {
   const fromHash = location.hash.startsWith('#p=') ? location.hash.slice(3) : null;
@@ -385,7 +357,8 @@ async function boot() {
   fit(); renderAll(); modeBtn.dataset.mode = '2d';
   if (CFG.mode === 'room' && plan.items.length) { trace = tracePath(plan, 0); render(); }
   new ResizeObserver(() => { if (opts.mode === '2d') applyView(); }).observe(svg);
-  root.classList.add('ready'); fitWidget();
+  root.classList.add('ready');
+  initTools({ cfg: CFG, track, open: (p) => { setPlan(sanitize(p)); trace = tracePath(plan, 0); render(); document.getElementById('planner')?.scrollIntoView({ behavior: 'smooth' }); } });
   window.__hp = { get plan() { return plan; }, analyze: () => analyze(plan) };
 }
 boot();

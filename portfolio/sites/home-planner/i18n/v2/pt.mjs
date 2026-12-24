@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Arranjos",
+  "fit": "Cabe?",
+  "planner": "Planejador",
+  "rooms": "Tamanhos de cômodo",
+  "guides": "Medidas"
+ },
+ "home": {
+  "title": "Roomtrace — 3 arranjos de móveis verificados para o seu cômodo e o teste «cabe?»",
+  "description": "Informe o tipo e o tamanho do cômodo: três arranjos com passagens, portas e gavetas já verificados. Veja se o sofá passa pela porta ou pela curva do corredor. Grátis, sem cadastro.",
+  "h1": "Três arranjos prontos para o seu cômodo",
+  "lead": "Escolha o cômodo e o tamanho. Nós posicionamos os móveis e verificamos passagens, portas e gavetas. Fique com o que gostar e ajuste no planejador.",
+  "assume": "Porta e janela estão como numa planta típica: porta na parede de baixo, janela em frente. Dá para mudá-las no planejador.",
+  "go": "Ver arranjos",
+  "type": "Cômodo",
+  "width": "Largura",
+  "length": "Comprimento",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Planejador",
+  "plannerLead": "Desenhe suas paredes, portas e janelas, arraste os móveis e veja a passagem desde a porta. Os planos ficam no seu navegador.",
+  "roomsTitle": "Tamanhos de cômodo comuns",
+  "roomsLead": "Cada tamanho tem três arranjos verificados e uma tabela do que cabe.",
+  "guidesTitle": "Medidas e espaços de circulação"
+ },
+ "lay": {
+  "wall": {
+   "top": "na parede da janela",
+   "left": "na parede da esquerda",
+   "right": "na parede da direita",
+   "bottom": "na parede da porta"
+  },
+  "path": "Passagem de {path} até cada móvel",
+  "door": "A porta abre livremente",
+  "zones": "Gavetas e portas abrem",
+  "window": "A janela fica livre",
+  "free": "{n}% do piso livre",
+  "open": "Abrir no planejador",
+  "png": "Baixar PNG",
+  "none": "O cômodo é pequeno demais para esses móveis com passagens adequadas. Tente um tamanho maior ou outro tipo de cômodo.",
+  "fewer": "Neste tamanho, só {n} arranjos passam em todas as verificações.",
+  "pick": "Opção {n}"
+ },
+ "fit": {
+  "title": "Cabe?",
+  "lead": "Confira antes de comprar: o sofá passa pela porta, faz a curva do corredor, e o guarda-roupa fica de pé sob o teto?",
+  "tabs": {
+   "door": "Pela porta",
+   "corner": "Curva do corredor",
+   "stand": "Erguer guarda-roupa"
+  },
+  "item": "Móvel",
+  "custom": "Medidas próprias",
+  "w": "Largura",
+  "d": "Profundidade",
+  "h": "Altura",
+  "doorW": "Largura do vão",
+  "doorH": "Altura do vão",
+  "a": "Corredor antes da curva",
+  "b": "Corredor depois da curva",
+  "clear": "Altura livre",
+  "ceiling": "Pé-direito",
+  "niche": "Largura do nicho (opcional)",
+  "check": "Verificar",
+  "doorOk": "Passa: leve com o lado de {p} × {q} {u} voltado para o vão. Folga: {gap} {u}.",
+  "doorSide": "Para isso, vire-o de lado, de costas ou de quina.",
+  "doorNo": "Não passa reto: faltam cerca de {miss} {u}. Tirar a folha da porta dá 3–4 cm a mais; tirar os pés ou inclinar também ajuda.",
+  "cornerFlat": "Passa deitado: com {w} {u} de largura, esta curva aceita até {lim} {u} de comprimento. O seu tem {L} {u}.",
+  "cornerEnd": "Só passa em pé: coloque na vertical ({up} {u}) e faça a curva.",
+  "cornerNo": "Não faz a curva: cerca de {miss} {u} comprido demais. Procure outro caminho ou um modelo desmontável.",
+  "cornerWide": "Não passa por este corredor: até o lado mais estreito, {w} {u}, é mais largo que a passagem.",
+  "cornerLow": "A altura livre é menor que qualquer lado do móvel.",
+  "standOk": "Fica de pé: ao erguer, a diagonal mede {diag} {u} e sobram {spare} {u} até o teto.",
+  "standNo": "Montado não fica de pé: precisa de {min} {u} e o teto tem {ceiling} {u}. Monte em pé ou escolha um {short} {u} mais baixo.",
+  "nicheOk": "Cabe no nicho com {gap} {u} de folga.",
+  "nicheNo": "É {gap} {u} mais largo que o nicho.",
+  "note": "Cálculo para uma caixa rígida. Encostos macios e pés removíveis costumam dar mais alguns centímetros.",
+  "presets": {
+   "sofa3": "Sofá de 3 lugares",
+   "sofa2": "Sofá de 2 lugares",
+   "wardrobe": "Guarda-roupa",
+   "fridge": "Geladeira",
+   "bed160": "Cama 160",
+   "mattress": "Colchão 160×200",
+   "piano": "Piano de armário",
+   "washer": "Máquina de lavar"
+  }
+ }
+};

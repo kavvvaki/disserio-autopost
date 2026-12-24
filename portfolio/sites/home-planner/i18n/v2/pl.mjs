@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Ustawienia",
+  "fit": "Czy się zmieści?",
+  "planner": "Planer",
+  "rooms": "Rozmiary pokoi",
+  "guides": "Odstępy"
+ },
+ "home": {
+  "title": "Roomtrace — 3 sprawdzone ustawienia mebli dla twojego pokoju i test „czy się zmieści?”",
+  "description": "Podaj typ i wymiary pokoju: trzy ustawienia mebli z już sprawdzonymi przejściami, drzwiami i szufladami. Sprawdź, czy kanapa przejdzie przez drzwi i zakręt korytarza. Za darmo, bez rejestracji.",
+  "h1": "Trzy gotowe ustawienia dla twojego pokoju",
+  "lead": "Wybierz pokój i wymiary. Ustawimy meble i sprawdzimy przejścia, drzwi i szuflady. Weź wariant, który ci odpowiada, i dopracuj go w planerze.",
+  "assume": "Drzwi i okno są jak w typowym mieszkaniu: drzwi w dolnej ścianie, okno naprzeciwko. W planerze można je przesunąć.",
+  "go": "Pokaż warianty",
+  "type": "Pokój",
+  "width": "Szerokość",
+  "length": "Długość",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Planer",
+  "plannerLead": "Narysuj własne ściany, drzwi i okna, przesuwaj meble i zobacz przejście od drzwi. Plany zostają w twojej przeglądarce.",
+  "roomsTitle": "Popularne rozmiary pokoi",
+  "roomsLead": "Dla każdego rozmiaru trzy sprawdzone ustawienia i tabela, co się mieści.",
+  "guidesTitle": "Wymiary i odstępy"
+ },
+ "lay": {
+  "wall": {
+   "top": "przy ścianie z oknem",
+   "left": "przy lewej ścianie",
+   "right": "przy prawej ścianie",
+   "bottom": "przy ścianie z drzwiami"
+  },
+  "path": "Przejście {path} do każdego mebla",
+  "door": "Drzwi otwierają się swobodnie",
+  "zones": "Szuflady i drzwiczki się otwierają",
+  "window": "Okno pozostaje wolne",
+  "free": "{n}% podłogi wolne",
+  "open": "Otwórz w planerze",
+  "png": "Pobierz PNG",
+  "none": "Pokój jest za mały na te meble z wygodnymi przejściami. Spróbuj większego rozmiaru lub innego typu pokoju.",
+  "fewer": "Przy tym rozmiarze wszystkie testy przechodzą tylko {n} warianty.",
+  "pick": "Wariant {n}"
+ },
+ "fit": {
+  "title": "Czy się zmieści?",
+  "lead": "Sprawdź przed zakupem: czy kanapa przejdzie przez drzwi, skręci w korytarzu i czy szafa stanie pod sufitem.",
+  "tabs": {
+   "door": "Przez drzwi",
+   "corner": "Zakręt korytarza",
+   "stand": "Postawić szafę"
+  },
+  "item": "Mebel",
+  "custom": "Własne wymiary",
+  "w": "Szerokość",
+  "d": "Głębokość",
+  "h": "Wysokość",
+  "doorW": "Szerokość otworu",
+  "doorH": "Wysokość otworu",
+  "a": "Korytarz przed zakrętem",
+  "b": "Korytarz za zakrętem",
+  "clear": "Wysokość w świetle",
+  "ceiling": "Wysokość sufitu",
+  "niche": "Szerokość wnęki (opcjonalnie)",
+  "check": "Sprawdź",
+  "doorOk": "Przejdzie: wnieś go stroną {p} × {q} {u} do otworu. Zapas: {gap} {u}.",
+  "doorSide": "W tym celu obróć go na bok, na plecy lub na krawędź.",
+  "doorNo": "Prosto nie przejdzie: brakuje około {miss} {u}. Zdjęcie skrzydła drzwi daje 3–4 cm więcej; pomogą też odkręcone nóżki lub przechylenie.",
+  "cornerFlat": "Przejdzie na płasko: przy szerokości {w} {u} ten zakręt mieści do {lim} {u} długości. Twój ma {L} {u}.",
+  "cornerEnd": "Przejdzie tylko pionowo: postaw go ({up} {u}) i tak przeprowadź przez zakręt.",
+  "cornerNo": "Nie skręci: jest o około {miss} {u} za długi na ten zakręt. Poszukaj innej drogi lub modelu do rozkręcenia.",
+  "cornerWide": "Nie przejdzie tym korytarzem: nawet najwęższa strona, {w} {u}, jest szersza niż przejście.",
+  "cornerLow": "Wysokość w świetle jest mniejsza niż każdy bok mebla.",
+  "standOk": "Stanie: przy podnoszeniu przekątna ma {diag} {u}, do sufitu zostaje {spare} {u}.",
+  "standNo": "Złożona nie stanie: potrzeba {min} {u}, a sufit ma {ceiling} {u}. Składaj ją na stojąco albo wybierz model niższy o {short} {u}.",
+  "nicheOk": "Mieści się we wnęce, luz {gap} {u}.",
+  "nicheNo": "Szersza od wnęki o {gap} {u}.",
+  "note": "Obliczenie dla sztywnego pudła. Miękkie oparcia i zdejmowane nóżki zwykle dają jeszcze kilka centymetrów.",
+  "presets": {
+   "sofa3": "Kanapa 3-osobowa",
+   "sofa2": "Kanapa 2-osobowa",
+   "wardrobe": "Szafa",
+   "fridge": "Lodówka",
+   "bed160": "Łóżko 160",
+   "mattress": "Materac 160×200",
+   "piano": "Pianino",
+   "washer": "Pralka"
+  }
+ }
+};

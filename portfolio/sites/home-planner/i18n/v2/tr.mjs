@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Yerleşimler",
+  "fit": "Sığar mı?",
+  "planner": "Planlayıcı",
+  "rooms": "Oda ölçüleri",
+  "guides": "Geçiş payları"
+ },
+ "home": {
+  "title": "Roomtrace — odanız için 3 kontrol edilmiş mobilya yerleşimi ve “sığar mı?” testi",
+  "description": "Oda türünü ve ölçüsünü girin: geçişleri, kapıları ve çekmeceleri kontrol edilmiş üç yerleşim. Kanepenin kapıdan ve koridor dönüşünden geçip geçmeyeceğine bakın. Ücretsiz, üyeliksiz.",
+  "h1": "Odanız için üç hazır yerleşim",
+  "lead": "Odayı ve ölçüsünü seçin. Mobilyaları yerleştirip geçişleri, kapıları ve çekmeceleri kontrol ediyoruz. Beğendiğinizi seçip planlayıcıda düzenleyin.",
+  "assume": "Kapı ve pencere tipik bir plandaki gibi: kapı alt duvarda, pencere karşısında. Planlayıcıda yerlerini değiştirebilirsiniz.",
+  "go": "Yerleşimleri göster",
+  "type": "Oda",
+  "width": "Genişlik",
+  "length": "Uzunluk",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Planlayıcı",
+  "plannerLead": "Kendi duvarlarınızı, kapılarınızı ve pencerelerinizi çizin, mobilyaları sürükleyin ve kapıdan geçiş yolunu görün. Planlar tarayıcınızda kalır.",
+  "roomsTitle": "Yaygın oda ölçüleri",
+  "roomsLead": "Her ölçü için üç kontrol edilmiş yerleşim ve nelerin sığdığını gösteren bir tablo.",
+  "guidesTitle": "Ölçüler ve geçiş payları"
+ },
+ "lay": {
+  "wall": {
+   "top": "pencereli duvarın önünde",
+   "left": "sol duvarın önünde",
+   "right": "sağ duvarın önünde",
+   "bottom": "kapılı duvarın önünde"
+  },
+  "path": "Her eşyaya {path} geçiş",
+  "door": "Kapı rahat açılıyor",
+  "zones": "Çekmece ve kapaklar açılıyor",
+  "window": "Pencere açık kalıyor",
+  "free": "Boş zemin: %{n}",
+  "open": "Planlayıcıda aç",
+  "png": "PNG indir",
+  "none": "Bu mobilyalar için oda, düzgün geçişlerle küçük kalıyor. Daha büyük bir ölçü ya da başka bir oda türü deneyin.",
+  "fewer": "Bu ölçüde tüm kontrollerden yalnızca {n} yerleşim geçiyor.",
+  "pick": "Seçenek {n}"
+ },
+ "fit": {
+  "title": "Sığar mı?",
+  "lead": "Satın almadan önce kontrol edin: kanepe kapıdan geçer mi, koridorda döner mi, dolap tavanın altında dikilir mi?",
+  "tabs": {
+   "door": "Kapıdan",
+   "corner": "Koridor dönüşü",
+   "stand": "Dolabı dikmek"
+  },
+  "item": "Eşya",
+  "custom": "Kendi ölçülerim",
+  "w": "Genişlik",
+  "d": "Derinlik",
+  "h": "Yükseklik",
+  "doorW": "Kapı boşluğu genişliği",
+  "doorH": "Kapı boşluğu yüksekliği",
+  "a": "Dönüşten önceki koridor",
+  "b": "Dönüşten sonraki koridor",
+  "clear": "Net yükseklik",
+  "ceiling": "Tavan yüksekliği",
+  "niche": "Niş genişliği (isteğe bağlı)",
+  "check": "Kontrol et",
+  "doorOk": "Geçer: {p} × {q} {u} yüzü boşluğa gelecek şekilde taşıyın. Pay: {gap} {u}.",
+  "doorSide": "Bunun için yan, sırt ya da kenar üstüne çevirin.",
+  "doorNo": "Düz geçmez: yaklaşık {miss} {u} eksik. Kapı kanadını menteşeden çıkarmak 3–4 cm kazandırır; ayakları sökmek ya da eğmek de işe yarayabilir.",
+  "cornerFlat": "Yatay geçer: {w} {u} genişlikte bu dönüş en fazla {lim} {u} uzunluğu alır. Sizinki {L} {u}.",
+  "cornerEnd": "Yalnızca dik geçer: dik konumda ({up} {u}) dönüşten geçirin.",
+  "cornerNo": "Dönmez: bu dönüş için yaklaşık {miss} {u} fazla uzun. Başka bir yol ya da sökülebilir bir model arayın.",
+  "cornerWide": "Bu koridordan geçmez: en dar yüzü bile, {w} {u}, geçişten geniş.",
+  "cornerLow": "Net yükseklik eşyanın her kenarından düşük.",
+  "standOk": "Dikilir: kaldırırken köşegeni {diag} {u}, tavana {spare} {u} kalıyor.",
+  "standNo": "Kurulu hâlde dikilmez: {min} {u} gerekiyor, tavan {ceiling} {u}. Dik konumda kurun ya da {short} {u} daha alçak bir model seçin.",
+  "nicheOk": "Nişe sığar, {gap} {u} pay kalır.",
+  "nicheNo": "Nişten {gap} {u} geniş.",
+  "note": "Sert bir kutu için tahmin. Yumuşak sırtlar ve sökülebilir ayaklar genelde birkaç santim daha kazandırır.",
+  "presets": {
+   "sofa3": "Üçlü kanepe",
+   "sofa2": "İkili kanepe",
+   "wardrobe": "Gardırop",
+   "fridge": "Buzdolabı",
+   "bed160": "Karyola 160",
+   "mattress": "Yatak 160×200",
+   "piano": "Duvar piyanosu",
+   "washer": "Çamaşır makinesi"
+  }
+ }
+};

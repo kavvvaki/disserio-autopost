@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Tata letak",
+  "fit": "Muat tidak?",
+  "planner": "Perencana",
+  "rooms": "Ukuran ruangan",
+  "guides": "Jarak bebas"
+ },
+ "home": {
+  "title": "Roomtrace — 3 tata letak furnitur yang sudah dicek untuk ruangan Anda dan cek “muat tidak?”",
+  "description": "Masukkan jenis dan ukuran ruangan: tiga tata letak dengan jalur lewat, pintu, dan laci yang sudah dicek. Cek apakah sofa lolos lewat pintu dan belokan lorong. Gratis, tanpa daftar.",
+  "h1": "Tiga tata letak siap pakai untuk ruangan Anda",
+  "lead": "Pilih ruangan dan ukurannya. Kami menata furnitur lalu mengecek jalur lewat, pintu, dan laci. Ambil yang Anda suka dan rapikan di perencana.",
+  "assume": "Pintu dan jendela diletakkan seperti denah umum: pintu di dinding bawah, jendela di seberangnya. Posisinya bisa diubah di perencana.",
+  "go": "Tampilkan tata letak",
+  "type": "Ruangan",
+  "width": "Lebar",
+  "length": "Panjang",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Perencana",
+  "plannerLead": "Gambar dinding, pintu, dan jendela Anda, geser furnitur, dan lihat jalur dari pintu. Rencana tersimpan di browser Anda.",
+  "roomsTitle": "Ukuran ruangan populer",
+  "roomsLead": "Setiap ukuran punya tiga tata letak yang sudah dicek dan tabel apa saja yang muat.",
+  "guidesTitle": "Ukuran dan jarak bebas"
+ },
+ "lay": {
+  "wall": {
+   "top": "menempel dinding berjendela",
+   "left": "menempel dinding kiri",
+   "right": "menempel dinding kanan",
+   "bottom": "menempel dinding berpintu"
+  },
+  "path": "Jalur {path} ke setiap barang",
+  "door": "Pintu terbuka bebas",
+  "zones": "Laci dan pintu lemari bisa dibuka",
+  "window": "Jendela tidak tertutup",
+  "free": "{n}% lantai kosong",
+  "open": "Buka di perencana",
+  "png": "Unduh PNG",
+  "none": "Ruangan terlalu kecil untuk furnitur ini dengan jalur yang layak. Coba ukuran lebih besar atau jenis ruangan lain.",
+  "fewer": "Pada ukuran ini hanya {n} tata letak yang lolos semua cek.",
+  "pick": "Pilihan {n}"
+ },
+ "fit": {
+  "title": "Muat tidak?",
+  "lead": "Cek sebelum membeli: apakah sofa lolos lewat pintu, bisa berbelok di lorong, dan apakah lemari bisa ditegakkan di bawah plafon.",
+  "tabs": {
+   "door": "Lewat pintu",
+   "corner": "Belokan lorong",
+   "stand": "Menegakkan lemari"
+  },
+  "item": "Barang",
+  "custom": "Ukuran sendiri",
+  "w": "Lebar",
+  "d": "Dalam",
+  "h": "Tinggi",
+  "doorW": "Lebar bukaan pintu",
+  "doorH": "Tinggi bukaan pintu",
+  "a": "Lorong sebelum belokan",
+  "b": "Lorong setelah belokan",
+  "clear": "Tinggi bersih",
+  "ceiling": "Tinggi plafon",
+  "niche": "Lebar ceruk (opsional)",
+  "check": "Cek",
+  "doorOk": "Muat: bawa dengan sisi {p} × {q} {u} menghadap bukaan. Sisa: {gap} {u}.",
+  "doorSide": "Untuk itu, miringkan ke sisi, punggung, atau tepinya.",
+  "doorNo": "Tidak lolos lurus: kurang sekitar {miss} {u}. Melepas daun pintu dari engsel menambah 3–4 cm; melepas kaki atau memiringkan juga bisa membantu.",
+  "cornerFlat": "Lolos mendatar: dengan lebar {w} {u}, belokan ini menerima panjang hingga {lim} {u}. Milik Anda {L} {u}.",
+  "cornerEnd": "Hanya lolos jika ditegakkan: berdirikan ({up} {u}) lalu bawa melewati belokan.",
+  "cornerNo": "Tidak bisa berbelok: sekitar {miss} {u} terlalu panjang untuk belokan ini. Cari jalur lain atau model yang bisa dibongkar.",
+  "cornerWide": "Tidak lolos di lorong ini: sisi tersempitnya pun, {w} {u}, lebih lebar dari jalurnya.",
+  "cornerLow": "Tinggi bersih lebih rendah dari semua sisi barang.",
+  "standOk": "Bisa ditegakkan: saat dimiringkan, diagonalnya {diag} {u}, tersisa {spare} {u} ke plafon.",
+  "standNo": "Dalam keadaan terpasang tidak bisa ditegakkan: perlu {min} {u}, plafon {ceiling} {u}. Rakit dalam posisi berdiri atau pilih model {short} {u} lebih rendah.",
+  "nicheOk": "Muat di ceruk, sisa {gap} {u}.",
+  "nicheNo": "Lebih lebar {gap} {u} dari ceruk.",
+  "note": "Perkiraan untuk kotak kaku. Sandaran empuk dan kaki yang bisa dilepas biasanya memberi beberapa sentimeter lagi.",
+  "presets": {
+   "sofa3": "Sofa 3 dudukan",
+   "sofa2": "Sofa 2 dudukan",
+   "wardrobe": "Lemari pakaian",
+   "fridge": "Kulkas",
+   "bed160": "Rangka kasur 160",
+   "mattress": "Kasur 160×200",
+   "piano": "Piano tegak",
+   "washer": "Mesin cuci"
+  }
+ }
+};

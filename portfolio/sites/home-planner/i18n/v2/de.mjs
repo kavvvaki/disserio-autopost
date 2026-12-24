@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Einrichtung",
+  "fit": "Passt es?",
+  "planner": "Planer",
+  "rooms": "Raumgrößen",
+  "guides": "Abstände"
+ },
+ "home": {
+  "title": "Roomtrace — 3 geprüfte Möbelaufstellungen für Ihr Zimmer und der „Passt es?“-Check",
+  "description": "Raumtyp und Größe eingeben: drei Möbelaufstellungen mit bereits geprüften Laufwegen, Türen und Schubladen. Prüfen Sie, ob das Sofa durch die Tür und um die Flurecke passt. Kostenlos, ohne Anmeldung.",
+  "h1": "Drei fertige Einrichtungen für Ihr Zimmer",
+  "lead": "Wählen Sie Raum und Größe. Wir stellen die Möbel auf und prüfen Laufwege, Türen und Schubladen. Nehmen Sie den passenden Vorschlag und schieben Sie im Planer weiter.",
+  "assume": "Tür und Fenster liegen wie im typischen Grundriss: Tür in der unteren Wand, Fenster gegenüber. Im Planer lassen sie sich verschieben.",
+  "go": "Vorschläge zeigen",
+  "type": "Raum",
+  "width": "Breite",
+  "length": "Länge",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Planer",
+  "plannerLead": "Zeichnen Sie eigene Wände, Türen und Fenster, verschieben Sie Möbel und sehen Sie den Laufweg ab der Tür. Pläne bleiben in Ihrem Browser.",
+  "roomsTitle": "Beliebte Raumgrößen",
+  "roomsLead": "Für jede Größe drei geprüfte Einrichtungen und eine Tabelle, was hineinpasst.",
+  "guidesTitle": "Maße und Abstände"
+ },
+ "lay": {
+  "wall": {
+   "top": "an der Fensterwand",
+   "left": "an der linken Wand",
+   "right": "an der rechten Wand",
+   "bottom": "an der Türwand"
+  },
+  "path": "{path} Laufweg zu jedem Möbel",
+  "door": "Tür öffnet frei",
+  "zones": "Schubladen und Türen gehen auf",
+  "window": "Fenster bleibt frei",
+  "free": "{n} % der Fläche frei",
+  "open": "Im Planer öffnen",
+  "png": "PNG speichern",
+  "none": "Für diese Möbel ist der Raum zu klein, ordentliche Laufwege gehen sich nicht aus. Versuchen Sie eine größere Fläche oder einen anderen Raumtyp.",
+  "fewer": "Bei dieser Größe bestehen nur {n} Aufstellungen alle Prüfungen.",
+  "pick": "Vorschlag {n}"
+ },
+ "fit": {
+  "title": "Passt es?",
+  "lead": "Vor dem Kauf prüfen: Kommt das Sofa durch die Tür, um die Flurecke, und lässt sich der Schrank unter der Decke aufrichten?",
+  "tabs": {
+   "door": "Durch die Tür",
+   "corner": "Flurecke",
+   "stand": "Schrank aufrichten"
+  },
+  "item": "Möbel",
+  "custom": "Eigene Maße",
+  "w": "Breite",
+  "d": "Tiefe",
+  "h": "Höhe",
+  "doorW": "Türöffnung Breite",
+  "doorH": "Türöffnung Höhe",
+  "a": "Flur vor der Ecke",
+  "b": "Flur nach der Ecke",
+  "clear": "Lichte Höhe",
+  "ceiling": "Deckenhöhe",
+  "niche": "Nischenbreite (optional)",
+  "check": "Prüfen",
+  "doorOk": "Passt: mit der Seite {p} × {q} {u} voran durch die Öffnung tragen. Luft: {gap} {u}.",
+  "doorSide": "Dafür auf die Seite, den Rücken oder die Kante drehen.",
+  "doorNo": "Gerade passt es nicht: etwa {miss} {u} fehlen. Ohne Türblatt gewinnen Sie 3–4 cm; abgeschraubte Füße oder Kippen helfen ebenfalls.",
+  "cornerFlat": "Passt liegend: bei {w} {u} Breite schafft diese Ecke bis {lim} {u} Länge. Ihres ist {L} {u} lang.",
+  "cornerEnd": "Passt nur hochkant: aufrecht stellen ({up} {u}) und um die Ecke führen.",
+  "cornerNo": "Kommt nicht um die Ecke: etwa {miss} {u} zu lang. Suchen Sie einen anderen Weg oder ein zerlegbares Modell.",
+  "cornerWide": "Passt nicht durch diesen Flur: selbst die schmalste Seite, {w} {u}, ist breiter als der Durchgang.",
+  "cornerLow": "Die lichte Höhe ist kleiner als jede Seite des Möbels.",
+  "standOk": "Lässt sich aufrichten: beim Kippen misst die Diagonale {diag} {u}, bis zur Decke bleiben {spare} {u}.",
+  "standNo": "Aufgebaut lässt er sich nicht aufrichten: nötig sind {min} {u}, die Decke hat {ceiling} {u}. Stehend aufbauen oder ein {short} {u} niedrigeres Modell wählen.",
+  "nicheOk": "Passt in die Nische, {gap} {u} Luft.",
+  "nicheNo": "Für die Nische {gap} {u} zu breit.",
+  "note": "Schätzung für einen starren Kasten. Weiche Rücken und abnehmbare Füße bringen meist noch ein paar Zentimeter.",
+  "presets": {
+   "sofa3": "3-Sitzer-Sofa",
+   "sofa2": "2-Sitzer-Sofa",
+   "wardrobe": "Kleiderschrank",
+   "fridge": "Kühlschrank",
+   "bed160": "Bettgestell 160",
+   "mattress": "Matratze 160×200",
+   "piano": "Klavier",
+   "washer": "Waschmaschine"
+  }
+ }
+};

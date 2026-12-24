@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Disposizioni",
+  "fit": "Ci passa?",
+  "planner": "Planner",
+  "rooms": "Misure stanze",
+  "guides": "Spazi"
+ },
+ "home": {
+  "title": "Roomtrace — 3 disposizioni di mobili verificate per la tua stanza e il test «ci passa?»",
+  "description": "Indica tipo e misure della stanza: tre disposizioni con passaggi, porte e cassetti già verificati. Controlla se il divano passa dalla porta o dalla curva del corridoio. Gratis, senza registrazione.",
+  "h1": "Tre disposizioni pronte per la tua stanza",
+  "lead": "Scegli la stanza e le misure. Sistemiamo i mobili e controlliamo passaggi, porte e cassetti. Tieni quella che preferisci e rifiniscila nel planner.",
+  "assume": "Porta e finestra sono come in una pianta tipo: porta sulla parete in basso, finestra di fronte. Puoi spostarle nel planner.",
+  "go": "Mostra disposizioni",
+  "type": "Stanza",
+  "width": "Larghezza",
+  "length": "Lunghezza",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Planner",
+  "plannerLead": "Disegna pareti, porte e finestre, sposta i mobili e guarda il passaggio dalla porta. I progetti restano nel tuo browser.",
+  "roomsTitle": "Misure di stanza comuni",
+  "roomsLead": "Per ogni misura tre disposizioni verificate e una tabella di cosa ci sta.",
+  "guidesTitle": "Misure e spazi di passaggio"
+ },
+ "lay": {
+  "wall": {
+   "top": "contro la parete della finestra",
+   "left": "contro la parete sinistra",
+   "right": "contro la parete destra",
+   "bottom": "contro la parete della porta"
+  },
+  "path": "Passaggio di {path} verso ogni mobile",
+  "door": "La porta si apre liberamente",
+  "zones": "Cassetti e ante si aprono",
+  "window": "La finestra resta libera",
+  "free": "{n}% del pavimento libero",
+  "open": "Apri nel planner",
+  "png": "Scarica PNG",
+  "none": "La stanza è troppo piccola per questi mobili con passaggi adeguati. Prova una misura più grande o un altro tipo di stanza.",
+  "fewer": "Con questa misura solo {n} disposizioni superano tutti i controlli.",
+  "pick": "Opzione {n}"
+ },
+ "fit": {
+  "title": "Ci passa?",
+  "lead": "Controlla prima di comprare: il divano passa dalla porta, gira nel corridoio, e l’armadio si raddrizza sotto il soffitto?",
+  "tabs": {
+   "door": "Dalla porta",
+   "corner": "Curva del corridoio",
+   "stand": "Alzare un armadio"
+  },
+  "item": "Mobile",
+  "custom": "Misure personali",
+  "w": "Larghezza",
+  "d": "Profondità",
+  "h": "Altezza",
+  "doorW": "Larghezza del vano",
+  "doorH": "Altezza del vano",
+  "a": "Corridoio prima della curva",
+  "b": "Corridoio dopo la curva",
+  "clear": "Altezza libera",
+  "ceiling": "Altezza del soffitto",
+  "niche": "Larghezza della nicchia (facoltativa)",
+  "check": "Verifica",
+  "doorOk": "Passa: portalo con il lato {p} × {q} {u} rivolto al vano. Margine: {gap} {u}.",
+  "doorSide": "Per farlo, giralo sul fianco, sullo schienale o di taglio.",
+  "doorNo": "Dritto non passa: mancano circa {miss} {u}. Togliendo l’anta della porta guadagni 3–4 cm; aiutano anche togliere i piedini o inclinarlo.",
+  "cornerFlat": "Passa in orizzontale: con {w} {u} di larghezza questa curva accetta fino a {lim} {u} di lunghezza. Il tuo misura {L} {u}.",
+  "cornerEnd": "Passa solo in verticale: mettilo in piedi ({up} {u}) e giralo così.",
+  "cornerNo": "Non gira: è circa {miss} {u} troppo lungo per questa curva. Cerca un altro percorso o un modello smontabile.",
+  "cornerWide": "Non passa in questo corridoio: anche il lato più stretto, {w} {u}, è più largo del passaggio.",
+  "cornerLow": "L’altezza libera è minore di ogni lato del mobile.",
+  "standOk": "Si raddrizza: inclinandolo la diagonale misura {diag} {u}, restano {spare} {u} sotto il soffitto.",
+  "standNo": "Montato non si raddrizza: servono {min} {u}, il soffitto è a {ceiling} {u}. Montalo in piedi o scegline uno {short} {u} più basso.",
+  "nicheOk": "Entra nella nicchia con {gap} {u} di margine.",
+  "nicheNo": "Più largo della nicchia di {gap} {u}.",
+  "note": "Stima per una scatola rigida. Schienali morbidi e piedini smontabili di solito danno qualche centimetro in più.",
+  "presets": {
+   "sofa3": "Divano 3 posti",
+   "sofa2": "Divano 2 posti",
+   "wardrobe": "Armadio",
+   "fridge": "Frigorifero",
+   "bed160": "Letto 160",
+   "mattress": "Materasso 160×200",
+   "piano": "Pianoforte verticale",
+   "washer": "Lavatrice"
+  }
+ }
+};

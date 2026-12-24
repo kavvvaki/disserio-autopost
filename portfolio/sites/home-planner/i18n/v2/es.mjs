@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Distribuciones",
+  "fit": "¿Cabe?",
+  "planner": "Planificador",
+  "rooms": "Tamaños de habitación",
+  "guides": "Medidas"
+ },
+ "home": {
+  "title": "Roomtrace — 3 distribuciones de muebles comprobadas para tu habitación y la prueba «¿cabe?»",
+  "description": "Indica el tipo y el tamaño de la habitación: tres distribuciones con pasos, puertas y cajones ya comprobados. Comprueba si el sofá pasa por la puerta o por el giro del pasillo. Gratis y sin registro.",
+  "h1": "Tres distribuciones listas para tu habitación",
+  "lead": "Elige la habitación y su tamaño. Colocamos los muebles y comprobamos pasos, puertas y cajones. Quédate con la que te guste y ajústala en el planificador.",
+  "assume": "La puerta y la ventana están como en un plano típico: puerta en la pared de abajo y ventana enfrente. Puedes moverlas en el planificador.",
+  "go": "Ver distribuciones",
+  "type": "Habitación",
+  "width": "Ancho",
+  "length": "Largo",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Planificador",
+  "plannerLead": "Dibuja tus paredes, puertas y ventanas, mueve los muebles y mira el paso desde la puerta. Los planos se guardan en tu navegador.",
+  "roomsTitle": "Tamaños de habitación habituales",
+  "roomsLead": "Cada tamaño tiene tres distribuciones comprobadas y una tabla de lo que cabe.",
+  "guidesTitle": "Medidas y espacios de paso"
+ },
+ "lay": {
+  "wall": {
+   "top": "junto a la pared de la ventana",
+   "left": "junto a la pared izquierda",
+   "right": "junto a la pared derecha",
+   "bottom": "junto a la pared de la puerta"
+  },
+  "path": "Paso de {path} hasta cada mueble",
+  "door": "La puerta abre sin tropezar",
+  "zones": "Cajones y puertas abren",
+  "window": "La ventana queda libre",
+  "free": "{n} % del suelo libre",
+  "open": "Abrir en el planificador",
+  "png": "Descargar PNG",
+  "none": "La habitación es demasiado pequeña para esos muebles con pasos cómodos. Prueba un tamaño mayor u otro tipo de habitación.",
+  "fewer": "Con este tamaño solo {n} distribuciones pasan todas las comprobaciones.",
+  "pick": "Opción {n}"
+ },
+ "fit": {
+  "title": "¿Cabe?",
+  "lead": "Compruébalo antes de comprar: si el sofá pasa por la puerta, si gira en el pasillo y si el armario se puede levantar bajo el techo.",
+  "tabs": {
+   "door": "Por la puerta",
+   "corner": "Giro del pasillo",
+   "stand": "Levantar un armario"
+  },
+  "item": "Mueble",
+  "custom": "Medidas propias",
+  "w": "Ancho",
+  "d": "Fondo",
+  "h": "Alto",
+  "doorW": "Ancho del hueco",
+  "doorH": "Alto del hueco",
+  "a": "Pasillo antes del giro",
+  "b": "Pasillo después del giro",
+  "clear": "Altura libre",
+  "ceiling": "Altura del techo",
+  "niche": "Ancho del hueco (opcional)",
+  "check": "Comprobar",
+  "doorOk": "Pasa: llévalo con el lado de {p} × {q} {u} hacia el hueco. Holgura: {gap} {u}.",
+  "doorSide": "Para ello, gíralo de lado, de espaldas o de canto.",
+  "doorNo": "No pasa recto: faltan unos {miss} {u}. Si quitas la hoja de la puerta ganas 3–4 cm; también ayudan quitar las patas o inclinarlo.",
+  "cornerFlat": "Pasa en horizontal: con {w} {u} de ancho este giro admite hasta {lim} {u} de largo. El tuyo mide {L} {u}.",
+  "cornerEnd": "Solo pasa de pie: ponlo vertical ({up} {u}) y gíralo así.",
+  "cornerNo": "No gira: es unos {miss} {u} demasiado largo para este giro. Busca otro camino o un modelo desmontable.",
+  "cornerWide": "No pasa por este pasillo: incluso su lado más estrecho, {w} {u}, es más ancho que el paso.",
+  "cornerLow": "La altura libre es menor que cualquier lado del mueble.",
+  "standOk": "Se puede levantar: al inclinarlo, su diagonal mide {diag} {u} y quedan {spare} {u} hasta el techo.",
+  "standNo": "Montado no se puede levantar: necesita {min} {u} y el techo tiene {ceiling} {u}. Móntalo de pie o elige uno {short} {u} más bajo.",
+  "nicheOk": "Cabe en el hueco, sobran {gap} {u}.",
+  "nicheNo": "Es {gap} {u} más ancho que el hueco.",
+  "note": "Cálculo para una caja rígida. Los respaldos blandos y las patas desmontables suelen dar unos centímetros más.",
+  "presets": {
+   "sofa3": "Sofá de 3 plazas",
+   "sofa2": "Sofá de 2 plazas",
+   "wardrobe": "Armario",
+   "fridge": "Frigorífico",
+   "bed160": "Cama de 160",
+   "mattress": "Colchón 160×200",
+   "piano": "Piano vertical",
+   "washer": "Lavadora"
+  }
+ }
+};

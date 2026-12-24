@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Bố trí",
+  "fit": "Có lọt không?",
+  "planner": "Trình thiết kế",
+  "rooms": "Kích thước phòng",
+  "guides": "Khoảng trống"
+ },
+ "home": {
+  "title": "Roomtrace — 3 cách bố trí nội thất đã kiểm tra cho phòng của bạn và phép thử “có lọt không?”",
+  "description": "Nhập loại và kích thước phòng: ba cách bố trí với lối đi, cửa và ngăn kéo đã được kiểm tra. Xem sofa có qua được cửa và khúc rẽ hành lang không. Miễn phí, không cần đăng ký.",
+  "h1": "Ba cách bố trí sẵn cho phòng của bạn",
+  "lead": "Chọn phòng và kích thước. Chúng tôi xếp nội thất và kiểm tra lối đi, cửa và ngăn kéo. Chọn phương án bạn thích rồi chỉnh tiếp trong trình thiết kế.",
+  "assume": "Cửa và cửa sổ đặt như căn hộ điển hình: cửa ở tường dưới, cửa sổ đối diện. Bạn có thể dời chúng trong trình thiết kế.",
+  "go": "Xem cách bố trí",
+  "type": "Phòng",
+  "width": "Chiều rộng",
+  "length": "Chiều dài",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Trình thiết kế",
+  "plannerLead": "Vẽ tường, cửa và cửa sổ của bạn, kéo thả nội thất và xem lối đi từ cửa. Bản vẽ được lưu trong trình duyệt của bạn.",
+  "roomsTitle": "Kích thước phòng phổ biến",
+  "roomsLead": "Mỗi kích thước có ba cách bố trí đã kiểm tra và bảng những gì vừa.",
+  "guidesTitle": "Kích thước và khoảng trống"
+ },
+ "lay": {
+  "wall": {
+   "top": "sát tường có cửa sổ",
+   "left": "sát tường bên trái",
+   "right": "sát tường bên phải",
+   "bottom": "sát tường có cửa"
+  },
+  "path": "Lối đi {path} tới mọi món đồ",
+  "door": "Cửa mở thoải mái",
+  "zones": "Ngăn kéo và cánh tủ mở được",
+  "window": "Cửa sổ không bị che",
+  "free": "Trống {n}% sàn",
+  "open": "Mở trong trình thiết kế",
+  "png": "Tải PNG",
+  "none": "Phòng quá nhỏ cho bộ nội thất này nếu muốn có lối đi đủ rộng. Hãy thử kích thước lớn hơn hoặc loại phòng khác.",
+  "fewer": "Với kích thước này chỉ {n} cách bố trí qua được mọi kiểm tra.",
+  "pick": "Phương án {n}"
+ },
+ "fit": {
+  "title": "Có lọt không?",
+  "lead": "Kiểm tra trước khi mua: sofa có qua được cửa, rẽ được ở hành lang, và tủ có dựng đứng được dưới trần không.",
+  "tabs": {
+   "door": "Qua cửa",
+   "corner": "Khúc rẽ hành lang",
+   "stand": "Dựng tủ"
+  },
+  "item": "Món đồ",
+  "custom": "Kích thước riêng",
+  "w": "Rộng",
+  "d": "Sâu",
+  "h": "Cao",
+  "doorW": "Chiều rộng ô cửa",
+  "doorH": "Chiều cao ô cửa",
+  "a": "Hành lang trước khúc rẽ",
+  "b": "Hành lang sau khúc rẽ",
+  "clear": "Chiều cao thông thủy",
+  "ceiling": "Chiều cao trần",
+  "niche": "Chiều rộng hốc (không bắt buộc)",
+  "check": "Kiểm tra",
+  "doorOk": "Lọt: đưa mặt {p} × {q} {u} vào ô cửa. Dư {gap} {u}.",
+  "doorSide": "Muốn vậy hãy xoay đồ nằm nghiêng, nằm ngửa hoặc dựng cạnh.",
+  "doorNo": "Không lọt thẳng: thiếu khoảng {miss} {u}. Tháo cánh cửa khỏi bản lề sẽ rộng thêm 3–4 cm; tháo chân hoặc nghiêng đồ cũng có thể giúp.",
+  "cornerFlat": "Lọt khi nằm ngang: rộng {w} {u} thì khúc rẽ này cho dài tối đa {lim} {u}. Đồ của bạn dài {L} {u}.",
+  "cornerEnd": "Chỉ lọt khi dựng đứng: dựng thẳng ({up} {u}) rồi đưa qua khúc rẽ.",
+  "cornerNo": "Không rẽ được: dài hơn khoảng {miss} {u} so với khúc rẽ này. Hãy tìm lối khác hoặc mẫu tháo rời được.",
+  "cornerWide": "Không qua được hành lang này: ngay cả mặt hẹp nhất, {w} {u}, cũng rộng hơn lối đi.",
+  "cornerLow": "Chiều cao thông thủy thấp hơn mọi cạnh của món đồ.",
+  "standOk": "Dựng được: khi nghiêng lên, đường chéo là {diag} {u}, còn {spare} {u} tới trần.",
+  "standNo": "Lắp sẵn thì không dựng được: cần {min} {u} mà trần chỉ {ceiling} {u}. Hãy lắp ở tư thế đứng hoặc chọn mẫu thấp hơn {short} {u}.",
+  "nicheOk": "Vừa hốc, dư {gap} {u}.",
+  "nicheNo": "Rộng hơn hốc {gap} {u}.",
+  "note": "Ước tính cho một khối cứng. Lưng ghế mềm và chân tháo được thường cho thêm vài centimet.",
+  "presets": {
+   "sofa3": "Sofa 3 chỗ",
+   "sofa2": "Sofa 2 chỗ",
+   "wardrobe": "Tủ quần áo",
+   "fridge": "Tủ lạnh",
+   "bed160": "Giường 160",
+   "mattress": "Nệm 160×200",
+   "piano": "Đàn piano đứng",
+   "washer": "Máy giặt"
+  }
+ }
+};

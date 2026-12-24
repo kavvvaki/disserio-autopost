@@ -1,0 +1,90 @@
+export default {
+ "nav": {
+  "layouts": "Aménagements",
+  "fit": "Ça passe ?",
+  "planner": "Planificateur",
+  "rooms": "Tailles de pièce",
+  "guides": "Dégagements"
+ },
+ "home": {
+  "title": "Roomtrace — 3 aménagements de meubles vérifiés pour votre pièce et le test « ça passe ? »",
+  "description": "Indiquez le type et la taille de la pièce : trois aménagements avec passages, portes et tiroirs déjà vérifiés. Vérifiez si le canapé passe la porte ou le virage du couloir. Gratuit, sans inscription.",
+  "h1": "Trois aménagements prêts pour votre pièce",
+  "lead": "Choisissez la pièce et sa taille. Nous plaçons les meubles et vérifions les passages, les portes et les tiroirs. Gardez celui qui vous plaît et ajustez-le dans le planificateur.",
+  "assume": "La porte et la fenêtre sont placées comme dans un plan type : porte sur le mur du bas, fenêtre en face. Vous pouvez les déplacer dans le planificateur.",
+  "go": "Voir les aménagements",
+  "type": "Pièce",
+  "width": "Largeur",
+  "length": "Longueur",
+  "unitM": "m",
+  "unitFt": "ft",
+  "plannerTitle": "Planificateur",
+  "plannerLead": "Dessinez vos murs, portes et fenêtres, déplacez les meubles et voyez le passage depuis la porte. Les plans restent dans votre navigateur.",
+  "roomsTitle": "Tailles de pièce courantes",
+  "roomsLead": "Chaque taille a trois aménagements vérifiés et un tableau de ce qui rentre.",
+  "guidesTitle": "Dimensions et dégagements"
+ },
+ "lay": {
+  "wall": {
+   "top": "contre le mur de la fenêtre",
+   "left": "contre le mur de gauche",
+   "right": "contre le mur de droite",
+   "bottom": "contre le mur de la porte"
+  },
+  "path": "Passage de {path} vers chaque meuble",
+  "door": "La porte s’ouvre librement",
+  "zones": "Tiroirs et portes s’ouvrent",
+  "window": "La fenêtre reste dégagée",
+  "free": "{n} % du sol libre",
+  "open": "Ouvrir dans le planificateur",
+  "png": "Télécharger le PNG",
+  "none": "La pièce est trop petite pour ces meubles avec des passages corrects. Essayez une taille plus grande ou un autre type de pièce.",
+  "fewer": "À cette taille, seuls {n} aménagements passent tous les contrôles.",
+  "pick": "Option {n}"
+ },
+ "fit": {
+  "title": "Ça passe ?",
+  "lead": "Vérifiez avant d’acheter : le canapé passera-t-il la porte, le virage du couloir, et l’armoire pourra-t-elle se redresser sous le plafond ?",
+  "tabs": {
+   "door": "Par la porte",
+   "corner": "Virage du couloir",
+   "stand": "Redresser une armoire"
+  },
+  "item": "Meuble",
+  "custom": "Mes dimensions",
+  "w": "Largeur",
+  "d": "Profondeur",
+  "h": "Hauteur",
+  "doorW": "Largeur de passage",
+  "doorH": "Hauteur de passage",
+  "a": "Couloir avant le virage",
+  "b": "Couloir après le virage",
+  "clear": "Hauteur libre",
+  "ceiling": "Hauteur sous plafond",
+  "niche": "Largeur de la niche (facultatif)",
+  "check": "Vérifier",
+  "doorOk": "Ça passe : présentez le côté {p} × {q} {u} face à l’ouverture. Marge : {gap} {u}.",
+  "doorSide": "Pour cela, posez-le sur le côté, le dos ou la tranche.",
+  "doorNo": "Ne passe pas tout droit : il manque environ {miss} {u}. Démonter le battant de la porte donne 3 à 4 cm de plus ; retirer les pieds ou incliner peut aussi aider.",
+  "cornerFlat": "Passe à plat : avec {w} {u} de largeur, ce virage accepte jusqu’à {lim} {u} de long. Le vôtre fait {L} {u}.",
+  "cornerEnd": "Passe seulement debout : mettez-le à la verticale ({up} {u}) pour tourner.",
+  "cornerNo": "Ne tourne pas : environ {miss} {u} de trop pour ce virage. Cherchez un autre chemin ou un modèle démontable.",
+  "cornerWide": "Ne passe pas dans ce couloir : même son côté le plus étroit, {w} {u}, est plus large que le passage.",
+  "cornerLow": "La hauteur libre est inférieure à chaque côté du meuble.",
+  "standOk": "Se redresse : en basculant, sa diagonale fait {diag} {u}, il reste {spare} {u} sous le plafond.",
+  "standNo": "Monté, il ne se redresse pas : il faut {min} {u}, le plafond est à {ceiling} {u}. Montez-le debout ou choisissez un modèle {short} {u} plus bas.",
+  "nicheOk": "Rentre dans la niche avec {gap} {u} de marge.",
+  "nicheNo": "Trop large de {gap} {u} pour la niche.",
+  "note": "Estimation pour une boîte rigide. Les dossiers souples et les pieds démontables donnent souvent quelques centimètres de plus.",
+  "presets": {
+   "sofa3": "Canapé 3 places",
+   "sofa2": "Canapé 2 places",
+   "wardrobe": "Armoire",
+   "fridge": "Réfrigérateur",
+   "bed160": "Lit 160",
+   "mattress": "Matelas 160×200",
+   "piano": "Piano droit",
+   "washer": "Lave-linge"
+  }
+ }
+};
