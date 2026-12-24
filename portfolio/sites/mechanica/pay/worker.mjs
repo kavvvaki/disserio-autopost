@@ -1,5 +1,5 @@
 // Payment Worker: takes confirmed payments from Paddle, Robokassa and NOWPayments and hands out signed access keys.
-// It never sees card data. Bindings: KV `ORDERS`. Secrets: SIGN_KEY (private JWK) and, for each provider in use,
+// It never sees card data. `entry.mjs` gives it the storage ORDERS and the signing key SIGN_KEY. Secrets, for each provider in use:
 // PADDLE_SECRET, ROBO_LOGIN + ROBO_PASS1 + ROBO_PASS2, NOW_API + NOW_IPN. A provider without its secrets answers 503.
 import { makeKey } from './key.mjs';
 import { PLANS, PAY } from './plans.mjs';
