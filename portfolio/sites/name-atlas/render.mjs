@@ -4,7 +4,7 @@
 // locale's alphabet, countries, collections, data stories, today, map / trends / sound / network / finder /
 // compare / shortlist tools, search results, info pages, 404. Browser data comes from extraFiles().
 import { readFileSync } from 'node:fs';
-import { adxBlock, adxTop } from '../../tools/adx.mjs';
+import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import { ui, hasUI } from './i18n/ui.mjs';
 import { RECORDS, BY, PAGES, POPMETA, GEO, popFacts, shardOf, SHARDS, syllables, fold, originCounts } from './data.mjs';
@@ -179,9 +179,8 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <details class="lang"><summary aria-label="${esc(U.site.lang)}">${icon('globe')}<span>${loc.toUpperCase()}</span></summary><div class="langs">${langMenu}</div></details>
 <button class="burger" type="button" aria-label="${esc(U.site.menu)}" aria-controls="nav" aria-expanded="false" data-burger>${icon('menu')}</button>
 </div></header>
-${adxTop(ctx.adsterra, loc)}
 <main id="main">${body}</main>
-${adxBlock(ctx.adsterra, loc, { top: true })}
+${adxBlock(ctx.adsterra, loc)}
 <footer class="ft"><div class="wrap fti">
 <div class="fbrand"><b class="logo">Onomia<i>.</i></b><p>${esc(V.home.h1)}</p><p class="fdata">${esc(F.data)}</p></div>
 ${col(V.foot.explore, [[V.nav.names, urls.names(loc)], [V.nav.countries, urls.countries(loc)], [V.nav.collections, urls.collections(loc)], [V.story.index, urls.stories(loc)], [V.nav.today, urls.today(loc)], [U.lists.origins, `/${loc}/origins/`]])}
