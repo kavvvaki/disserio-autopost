@@ -2333,6 +2333,48 @@
    "palette": "amber",
    "service": "biznes-plan",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-23T20:54+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Данные не сходятся? Поможем",
+   "palette": "blue",
+   "service": "statistika",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-23T20:55+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Сдайте отчет по практике вовремя",
+   "direction": "flatlay",
+   "layout": "series4",
+   "palette": "magenta",
+   "service": "otchet-po-praktike",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-23T20:56+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Поднимем уникальность вашей работы",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "povyshenie-originalnosti",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2551,7 +2593,10 @@
   "курстық жұмыс мазаңызды алды ма",
   "бизнес в постоянном пульсе",
   "ваша презентация  ярче за сутки",
-  "защитите бизнесплан с уверенностью"
+  "защитите бизнесплан с уверенностью",
+  "данные не сходятся поможем",
+  "сдайте отчет по практике вовремя",
+  "поднимем уникальность вашей работы"
  ],
  "cf_budget": {
   "day": "2026-12-24",
@@ -3879,6 +3924,39 @@
    "palette": "amber",
    "idea": "Метафора динамического трамплина из светящихся финансовых графиков, заряжающего бизнес-проект мощным импульсом для стрем",
    "headline": "Защитите бизнес-план с уверенностью"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "statistika",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "blue",
+   "idea": "motion",
+   "headline": "Данные не сходятся? Поможем"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "otchet-po-praktike",
+   "direction": "flatlay",
+   "layout": "series4",
+   "palette": "magenta",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные заметки, графики и черновики в четкий фокус ",
+   "headline": "Сдайте отчет по практике вовремя"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-24",
+   "lang": "ru",
+   "service": "povyshenie-originalnosti",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Метафора сложной многослойной бумажной линзы, которая собирает разрозненные тексты и цитаты в уникальный труд с высокой ",
+   "headline": "Поднимем уникальность вашей работы"
   }
  ],
  "music": [
@@ -3895,6 +3973,7 @@
   "981ea7db-ec13-4691-b0f1-fb74d8afaeaf",
   "784e04b6-c23e-4d23-bebc-b801c07aa3d0",
   "a2168275-c353-4df4-a501-93a8f1b25d0c",
-  "5cc87ace-2110-406f-8e65-eff572057e84"
+  "5cc87ace-2110-406f-8e65-eff572057e84",
+  "394ae39d-127a-4989-8aee-9a1a78619c1b"
  ]
 }

@@ -2,26 +2,22 @@ name: publish-static
 # Publishes a portfolio site as static files to its R2 bucket (no Worker per page view).
 # Runs once a day (and by hand), not after every deploy: each run costs ~25k Worker requests of the free 100k/day.
 # Only changed files are uploaded; a one-off key protects the r2-publisher Worker for this run only.
+# Manual only: Onomia moved to an assets-only Worker (deploy-static-sites), so no site uses R2 by default now.
 on:
-  schedule:
-    - cron: "37 0 * * *"
-  push:
-    branches: [main]
-    paths: ['.github/workflows/publish-static.yml', 'portfolio/tools/static/**']
   workflow_dispatch:
     inputs:
-      host: { description: "site host", default: "onomia.disserio.com" }
-      bucket: { description: "R2 bucket", default: "site-onomia" }
+      host: { description: "site host", required: true }
+      bucket: { description: "R2 bucket", required: true }
 permissions:
   contents: read
-concurrency: publish-static-${{ github.event.inputs.host || 'onomia.disserio.com' }}
+concurrency: publish-static-${{ github.event.inputs.host }}
 jobs:
   publish:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 120
     env:
-      HOST: ${{ github.event.inputs.host || 'onomia.disserio.com' }}
-      BUCKET: ${{ github.event.inputs.bucket || 'site-onomia' }}
+      HOST: ${{ github.event.inputs.host }}
+      BUCKET: ${{ github.event.inputs.bucket }}
     environment: production
     defaults: { run: { working-directory: portfolio } }
     steps:

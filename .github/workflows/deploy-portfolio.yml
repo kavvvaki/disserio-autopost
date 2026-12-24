@@ -22,13 +22,10 @@ jobs:
           npx wrangler d1 execute disserio-portfolio --local --file db/schema.sql
           (npx wrangler dev --local --port 8787 &) ; sleep 15
           (npx wrangler dev --local --port 8788 --inspector-port 9330 --local-upstream faunary.disserio.com --persist-to .wrangler/state-faunary &) ; sleep 15
-          (npx wrangler dev --local --port 8789 --inspector-port 9331 --local-upstream onomia.disserio.com --persist-to .wrangler/state-onomia &) ; sleep 15
           node tests/e2e.mjs
           BASE=http://localhost:8788 node tests/e2e-faunary.mjs
-          BASE=http://localhost:8789 node tests/e2e-onomia.mjs
           node tools/og.mjs
           BASE=http://localhost:8788 HOST=faunary.disserio.com node tools/og.mjs
-          BASE=http://localhost:8789 HOST=onomia.disserio.com node tools/og.mjs
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
