@@ -10,3 +10,5 @@ bb82066435f17e5743350026143dab9725c9b913:portfolio/wrangler.jsonc:generic-api-ke
 6b1411f7a2afe76fc0272a90742d9513a24766ea:portfolio/deploy/normallife/wrangler.jsonc:generic-api-key:15
 # Клиентский токен Paddle (live_…) публичный по устройству: он и так виден в коде страницы оплаты. Секретные ключи лежат в Cloudflare.
 4dfca9deac1f33cbb9d100b00bbcd0cadd3e5cf9:portfolio/sites/mechanica/pay/plans.mjs:generic-api-key:7
+# IndexNow-ключ публичный по протоколу (лежит на сайтах как /<ключ>.txt), это не секрет.
+385825108cccc19829cec18dd3d557e78e9acecd:ecosystem/build_units.py:generic-api-key:31
