@@ -1,0 +1,13 @@
+// PersonaScope: assets-only Worker. No script runs per request, so requests are free and unlimited.
+{
+  "name": "site-personascope",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "../../dist-static/personascope.disserio.com",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // The route keeps the zone-wide *.disserio.com/* route (26 services) from catching this host.
+  "routes": [{ "pattern": "personascope.disserio.com", "custom_domain": true }, { "pattern": "personascope.disserio.com/*", "zone_name": "disserio.com" }],
+  "workers_dev": false
+}
