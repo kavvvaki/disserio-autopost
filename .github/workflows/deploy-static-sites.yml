@@ -3,7 +3,7 @@ name: deploy-static-sites
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/color-lab/**', 'portfolio/sites/space-atlas/**', 'portfolio/sites/fungi-atlas/**', 'portfolio/sites/normal-office/**', 'portfolio/sites/corporate-bs/**', 'portfolio/sites/spend-it-all/**', 'portfolio/sites/amoria/**', 'portfolio/tools/static/export.mjs', 'portfolio/tools/adtext.mjs', 'portfolio/deploy/**', '.github/workflows/deploy-static-sites.yml']
+    paths: ['portfolio/sites/color-lab/**', 'portfolio/sites/space-atlas/**', 'portfolio/sites/fungi-atlas/**', 'portfolio/sites/normal-office/**', 'portfolio/sites/corporate-bs/**', 'portfolio/sites/spend-it-all/**', 'portfolio/sites/amoria/**', 'portfolio/sites/name-atlas/**', 'portfolio/tools/static/export.mjs', 'portfolio/tools/adtext.mjs', 'portfolio/deploy/**', '.github/workflows/deploy-static-sites.yml']
   workflow_dispatch:
 concurrency: { group: deploy-static-sites, cancel-in-progress: false }
 permissions: { contents: read }
@@ -21,6 +21,7 @@ jobs:
           - { site: corporate-bs, deploy: corporatebs, test: corporatebs }
           - { site: spend-it-all, deploy: spenditall, test: spenditall }
           - { site: amoria, deploy: amoria, test: amoria }
+          - { site: name-atlas, deploy: onomia, test: onomia }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
