@@ -76,6 +76,7 @@ test('every page renders in every locale: no leftovers, right order on the home 
     const r = await R.route({ locales: cfg.locales, loc, L: L[loc], assets: { 'site.css': '/a.css', 'app.js': '/a.js' }, origin: 'https://amoria.disserio.com', adsterra: { b728: 'x', b320: 'y', b300: 'z', native: 'n' } }, p);
     assert.ok(!r.status, `${p} → ${r.status}`);
     assert.ok(!/\{[a-z]+\}|undefined|NaN|\[object/.test(r.html.replace(/<script[\s\S]*?<\/script>/g, '')), `${p}: leftovers`);
-    if (p === `/${loc}/`) { assert.ok(r.html.indexOf('hero-result') < r.html.indexOf('id="check"') && r.html.includes('class="adx-top"')); assert.ok(r.html.includes(L[loc].home.h1)); }
+    if (/\/(test|secret-match|full-report|ten-years-together|compatibility)\//.test(p)) assert.ok(!r.html.includes('data-adx='), `${p}: no ads on tests, results, game or payment`);
+    if (p === `/${loc}/`) { assert.ok(r.html.indexOf('hero-result') < r.html.indexOf('id="check"')); assert.ok(!r.html.includes('class="adx-top"'), 'paid site: no top banner'); const cfg = JSON.parse((r.html.match(/data-adx='([^']+)'/) || [])[1] || '{}'); assert.ok(cfg.n && !cfg.b && !cfg.m && !cfg.s && !cfg.sb, 'paid site: native block only'); assert.ok(r.html.includes(L[loc].home.h1)); }
   }
 });

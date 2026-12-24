@@ -56,7 +56,7 @@ test('v2 strings: 14 locales, same keys and placeholders as English', () => {
 });
 
 const dataFile = new URL('../dist/_data/home-planner.json', import.meta.url);
-test('home and room pages: tools at the top, daylight shell, top ad slot', { skip: !existsSync(dataFile) }, async () => {
+test('home and room pages: tools at the top, daylight shell, bottom ad block', { skip: !existsSync(dataFile) }, async () => {
   const data = JSON.parse(readFileSync(dataFile));
   for (const loc of ['ru', 'en', 'kk']) {
     const L = (await import(`../sites/home-planner/i18n/${loc}.mjs`)).default;
@@ -64,7 +64,7 @@ test('home and room pages: tools at the top, daylight shell, top ad slot', { ski
     const h = route(ctx, `/${loc}/`).html;
     assert.ok(h.indexOf('id="layouts"') < h.indexOf('id="fit"') && h.indexOf('id="fit"') < h.indexOf('id="planner"'), `${loc}: order`);
     assert.equal((h.match(/class="lay-card"/g) || []).length, 3, `${loc}: 3 cards`);
-    assert.ok(h.includes('class="adx-top"'), `${loc}: top ad`);
+    assert.ok(!h.includes('class="adx-top"'), `${loc}: no small top banner (owner, 25.12.2026)`); assert.ok(h.includes("data-adx="), `${loc}: bottom ad block`);
     assert.ok(h.includes('data-theme="light"') && !h.includes('bg-grid') && !h.includes('aurora'), `${loc}: daylight`);
     assert.ok(h.includes(V2[loc].home.h1));
   }
