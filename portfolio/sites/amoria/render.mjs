@@ -1,7 +1,10 @@
 // AMORIA v2: couple compatibility. Editorial design (owner's reference, 24.12.2026): warm milk and powder, deep wine,
 // plum text, Noto Serif Display headlines with Mulish text. Pages are static; the tools run in app/app.js.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { adxBlock, adxTop } from '../../tools/adx.mjs';
+import { adxBlock } from '../../tools/adx.mjs';
+// Paid site (owner's rule): one native block at the bottom, never a pop-up or banner, and none where people take a test,
+// play, see a result or pay.
+const NO_ADS = new Set(['compat', 'secret', 'test', 'game', 'report']);
 import { SIGN_SLUGS, ANIMALS, signElement, zodiacPair, chinesePair, person, quick } from './engine/compat.mjs';
 import { TESTS, TEST_KEYS, WISHES, FREE_WISHES } from './engine/tests.mjs';
 import { SCENES, SCENE_KEYS } from './engine/game.mjs';
@@ -71,9 +74,8 @@ ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead
 <a class="pill-link" href="${urls.report(loc)}">${esc(N.report)}</a>
 <details class="burger"><summary aria-label="${esc(N.menu)}"><i></i><i></i></summary><div class="burger-menu">${nav.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}<a href="${urls.report(loc)}">${esc(N.report)}</a></div></details>
 </div></div></header>
-${page === 'home' ? '' : adxTop(ctx.adsterra, loc)}
 <main id="main">${body}</main>
-${adxBlock(ctx.adsterra, loc, { top: true })}
+${NO_ADS.has(page) ? '' : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native } : null, loc)}
 <footer class="foot"><div class="wrap foot-in">
 <div class="foot-brand"><a class="logo" href="${urls.home(loc)}">${MARK}<span>Amoria</span></a><p>${esc(L.footer.about)}</p></div>
 <nav aria-label="${esc(L.footer.links)}"><b>${esc(L.footer.links)}</b><a href="${urls.compat(loc)}">${esc(N.compat)}</a>${TEST_KEYS.map((k) => `<a href="${urls.test(loc, k)}">${esc(L.cats[k][0])}</a>`).join('')}<a href="${urls.intimacy(loc)}">${esc(L.cats.intimacy[0])}</a></nav>
@@ -147,7 +149,6 @@ function home(ctx) {
   ${metric('closeness', 95, 1)}${metric('values', 88, 2)}${metric('home', 80, 3)}
   <a class="verdict" href="${urls.compat(loc)}"><span>${esc(H.verdict)}</span><b>${esc(H.verdictName)}</b><p>${esc(H.verdictText)}</p><span class="chip light">${esc(L.common.more)}${ARROW}</span><svg class="vline" viewBox="0 0 120 120" aria-hidden="true"><path d="M120 10C70 30 90 80 50 100c-12 6-30 4-40-6"/></svg></a>
 </div></section>
-${adxTop(ctx.adsterra, loc)}
 ${checkBlock(ctx)}
 <section class="cats"><div class="wrap">
   <div class="sec-head"><h2>${esc(H.catsTitle)}</h2><p>${esc(H.catsLead)}</p></div>

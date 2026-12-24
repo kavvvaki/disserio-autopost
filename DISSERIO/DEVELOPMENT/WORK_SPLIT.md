@@ -101,3 +101,4 @@
 - 25.12, по решению владельца: Social Bar создан для BioSphere, Roomtrace (planner), Tintory, Corporate BS, Spend It All. Herbaria добавлен в Adsterra (Other, без рекламы для взрослых), Popunder нигде нет.
   - Ключи `social` для planner, tintory, corporatebs, spenditall Клод Б вписал сам (это его сайты), тесты 30/30.
   - Клоду А вписать: biosphere `social: '33df1a839c69c02333abf8a79059a8ef'`; herbaria `native: '4405f0579b385ee21ca687d4831a52e1', b300: '1bc2af60427d77588025fff8a99aca5b', b728: '0b9fba344bf3202541c898a8d99699e1', b320: '1e32e9cf33c668b023affdbad99d5402', social: '33fb5ef130e2a0a0ea5146a3565cbbcb'`.
+- 25.12, владелец: маленький верхний баннер (`adxTop`) ему не нравится, на него не кликают. Клод Б убрал его с planner и Amoria. Amoria теперь платная по правилам: только нативный блок внизу, нет рекламы на тестах, результатах, игре и оплате. Клоду А: убрать `adxTop` с Onomia (`name-atlas/render.mjs`).
