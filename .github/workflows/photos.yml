@@ -17,7 +17,8 @@ jobs:
         run: |
           python tools/photos/fetch.py candidates
           if [ -f tools/photos/pick.json ]; then python tools/photos/fetch.py final; fi
-      - run: |
+      - if: always()
+        run: |
           git config user.name "photos-bot"; git config user.email "actions@users.noreply.github.com"
           git add tools/photos portfolio/sites
           git diff --cached --quiet && exit 0

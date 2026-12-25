@@ -4,9 +4,9 @@ Keys come from the environment only."""
 import io, json, os, re, sys, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(f'{H}/list.json')); PX, PB = os.getenv('PEXELS_API_KEY', '').strip(), os.getenv('PIXABAY_API_KEY', '').strip()
-def get(u, h={}):
-    for k in range(4):
-        try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (compatible; DisserioPhotos/1.0; +https://disserio.com)', **h}), timeout=60).read()
+def get(u, h={}, tries=2):
+    for k in range(tries):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (compatible; DisserioPhotos/1.0; +https://disserio.com)', **h}), timeout=25).read()
         except Exception as e: err = str(e)[:90]; time.sleep(3 + 5 * k)
     print('fail', err, flush=True); return None
 def search(q):
@@ -17,11 +17,13 @@ def search(q):
     if PB and len(out) < 6:
         d = get('https://pixabay.com/api/?' + urllib.parse.urlencode({'key': PB, 'q': q, 'image_type': 'photo', 'safesearch': 'true', 'per_page': 6}))
         for p in json.loads(d or b'{}').get('hits', []): out.append({'id': f"pb{p['id']}", 'small': p['webformatURL'], 'big': p['largeImageURL'], 'by': p['user'], 'url': p['pageURL']})
-    if len(out) < 6: out += openverse(q)
-    if len(out) < 4: out += commons(q)
-    return out[:6]
+    if len(out) < 3: out += openverse(q)
+    out += commons(q)
+    return out[:8]
+OFF = [0]
 def openverse(q):  # CC0 photographs, no key needed; anonymous use has a daily limit
-    d = get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm', 'source': 'stocksnap,rawpixel', 'page_size': 6, 'mature': 'false'})); time.sleep(3.2)
+    if OFF[0] > 2: return []
+    d = get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm', 'source': 'stocksnap,rawpixel', 'page_size': 6, 'mature': 'false'}), tries=1); OFF[0] = 0 if d else OFF[0] + 1; time.sleep(1)
     return [{'id': f"ov{p['id']}", 'small': p.get('thumbnail') or p['url'], 'big': p['url'], 'by': p.get('creator') or p['source'], 'url': p['foreign_landing_url'], 'lic': p['license']} for p in json.loads(d or b'{}').get('results', [])]
 def commons(q):  # Wikimedia Commons: public domain, CC0, CC BY and CC BY-SA with the author's name
     d = get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': f'{q} filetype:bitmap filemime:jpeg', 'gsrlimit': 12, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1280})); out = []
@@ -39,16 +41,16 @@ if sys.argv[1] == 'candidates':
         for n, q in names.items():
             k = f'{g}/{n}'
             if k in C and C[k].get('q') == q and C[k]['c']: continue
-            c = search(q); C[k] = {'q': q, 'c': c}; im = Image.new('RGB', (1000, 180), 'white'); d = ImageDraw.Draw(im); d.text((4, 4), n, fill='black')
+            c = search(q); C[k] = {'q': q, 'c': c}; im = Image.new('RGB', (1334, 180), 'white'); d = ImageDraw.Draw(im); d.text((4, 4), n, fill='black')
             for i, p in enumerate(c):
                 b = get(p['small'])
                 if b: im.paste(fit(b, 160, 160), (4 + i * 166, 18)); d.text((8 + i * 166, 20), str(i), fill='red')
             rows.append(im)
         for s in range(0, len(rows), 12):
-            part = rows[s:s + 12]; sh = Image.new('RGB', (1000, 180 * len(part)), 'white')
+            part = rows[s:s + 12]; sh = Image.new('RGB', (1334, 180 * len(part)), 'white')
             for i, r in enumerate(part): sh.paste(r, (0, 180 * i))
             sh.save(f"{H}/sheet-{g.replace('/', '-')}-{int(time.time())}-{s // 12}.jpg", quality=72)
-    json.dump(C, open(f, 'w'), ensure_ascii=False, indent=0)
+        json.dump(C, open(f, 'w'), ensure_ascii=False, indent=0)
 else:
     C = json.load(open(f'{H}/candidates.json')); P = json.load(open(f'{H}/pick.json')); size = {'spend-it-all': (768, 768)}
     for k, i in P.items():
