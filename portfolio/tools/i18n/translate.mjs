@@ -1,10 +1,12 @@
 // Translates a site's English UI strings (sites/<site>/i18n/en.mjs) into new locale files with Gemini.
 // Usage: GEMINI_API_KEY=… [MISTRAL_API_KEY=…] node tools/i18n/translate.mjs <site> <loc,loc,…>
 // Keeps every key and {placeholder}; skips locales whose file already exists.
+// JSON mode: node translate.mjs <site> <locs|all> --json <dir under i18n>  — translates <dir>/en.json into <dir>/<loc>.json (missing keys only).
 // Patch mode: node translate.mjs <site> <locs|all> --patch a.b,c.d — re-translates those English values into existing locale files in place. Run in CI (the key is a GitHub Secret).
 import { existsSync, writeFileSync } from 'node:fs';
 
 const [site, list] = process.argv.slice(2);
+const JSONDIR = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
 const PATCH = process.argv.includes('--patch') ? process.argv[process.argv.indexOf('--patch') + 1].split(',') : null;
 const KEY = process.env.GEMINI_API_KEY;
 if (!site || !list || !KEY) { console.error('usage: GEMINI_API_KEY=… node translate.mjs <site> <locs>'); process.exit(2); }
@@ -69,6 +71,25 @@ async function ask(lang, obj) {
     } catch (e) { console.log(`  ${p[1]}: ${e.message}`); cool.set(pi, Date.now() + 10000); }
   }
   throw new Error('translation failed');
+}
+
+if (JSONDIR) {
+  const { readFileSync, readdirSync, mkdirSync } = await import('node:fs');
+  const jd = new URL(`${JSONDIR}/`, dir); mkdirSync(jd, { recursive: true });
+  const src = JSON.parse(readFileSync(new URL('en.json', jd), 'utf8'));
+  const locs = list === 'all' ? readdirSync(dir).filter((f) => f.endsWith('.mjs') && f !== 'en.mjs').map((f) => f.slice(0, -4)) : list.split(',');
+  const fl = flat(src);
+  for (const loc of locs) {
+    const f = new URL(`${loc}.json`, jd); const cur = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
+    const get = (o, p) => p.reduce((a, k) => a?.[k], o);
+    const todo = fl.filter(([p]) => typeof get(cur, p) !== 'string');
+    if (!todo.length) { console.log(`${loc}: up to date`); continue; }
+    const res = {};
+    for (let i = 0; i < todo.length; i += 120) { Object.assign(res, await ask(EN_NAME[loc], Object.fromEntries(todo.slice(i, i + 120).map(([p, v], j) => [`k${i + j}`, v])))); await sleep(1500); }
+    todo.forEach(([p, v], i) => { let o = cur; p.slice(0, -1).forEach((k) => { o[k] ??= {}; o = o[k]; }); o[p.at(-1)] = res[`k${i}`] ?? v; });
+    writeFileSync(f, JSON.stringify(cur, null, 1) + '\n'); console.log(`${loc}: ${todo.length} strings`);
+  }
+  process.exit(0);
 }
 
 if (PATCH) {

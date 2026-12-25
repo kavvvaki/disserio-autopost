@@ -1,0 +1,66 @@
+{
+ "deals": {
+  "kicker": "Buy games for less",
+  "h1": "Game deals",
+  "lead": "Today's Steam discounts on well-known games, up to −{max}%, plus cheaper keys from partner stores. Prices are for your region.",
+  "count": "{n} games on sale",
+  "upto": "up to −{n}%",
+  "upd": "updated {d}",
+  "best": "Best deals today",
+  "bestLead": "Big discounts on games people actually play right now.",
+  "save": "You save {s}",
+  "buy": "Buy on Steam",
+  "key": "Cheaper key",
+  "free": "Free",
+  "play": "Play free on Steam",
+  "chips": { "all": "All deals", "d50": "−50% or more", "d75": "−75% or more", "mc": "Metacritic 80+", "hit": "Most played" },
+  "budget": "My budget",
+  "budgetAny": "Any price",
+  "budgetUnder": "under {p}",
+  "homeT": "Game deals: buy for less",
+  "homeLead": "Steam discounts updated every day",
+  "homeAll": "All {n} deals"
+ },
+ "auth": {
+  "title": "Sign in to GameNexus",
+  "lead": "Your library, XP and Tables on every device.",
+  "steam": "Continue with Steam",
+  "or": "or with a nickname",
+  "nick": "Nickname",
+  "pw": "Password",
+  "in": "Sign in",
+  "new": "New here?",
+  "create": "Create an account",
+  "createLead": "Pick a nickname and a password. No email needed.",
+  "make": "Create and sign in",
+  "passkey": "Sign in with a passkey",
+  "close": "Close",
+  "hi": "Signed in as {n}",
+  "out": "Sign out",
+  "acc": "My account"
+ },
+ "news": {
+  "t": "New releases",
+  "h1": "New game releases",
+  "lead": "Games that came out in the last few weeks, newest first, with the ones people play most on top.",
+  "home": "Just released",
+  "days": "{n} days ago",
+  "today": "Out today",
+  "week": "This week",
+  "month": "This month"
+ },
+ "pulse": {
+  "t": "Today on GameNexus",
+  "hot": "Most played now",
+  "deal": "Biggest discount",
+  "fresh": "Newest release",
+  "gotd": "Game of the day",
+  "gotdLead": "One pick a day, the same for everyone. Come back tomorrow for the next.",
+  "online": "{n} playing now"
+ },
+ "budget": {
+  "t": "What can I buy for…",
+  "lead": "Set a budget and see the best games on sale that fit it.",
+  "total": "{n} games fit your budget"
+ }
+}
