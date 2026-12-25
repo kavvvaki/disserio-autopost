@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Scacchi",
+  "d": "Strategia e logica su 64 caselle, online o su una scacchiera vera.",
+  "kit": [
+   "Scacchiera e pezzi",
+   "Orologio da scacchi"
+  ],
+  "plan": [
+   "Impara come si muove ogni pezzo",
+   "Gioca 5 partite contro il computer",
+   "Impara due aperture",
+   "Gioca una partita classificata online"
+  ]
+ },
+ "board-games": {
+  "n": "Giochi da tavolo",
+  "d": "Serate con gli amici attorno a un tavolo: strategia, party game e co-op.",
+  "kit": [
+   "Un gioco d'ingresso (Ticket to Ride, Carcassonne)",
+   "Bustine protettive per carte"
+  ],
+  "plan": [
+   "Leggi le regole ad alta voce con gli amici",
+   "Gioca tre partite in una sera",
+   "Prova un gioco cooperativo",
+   "Organizza la tua prima serata di giochi"
+  ]
+ },
+ "puzzles": {
+  "n": "Puzzle",
+  "d": "Un'immagine rilassante che prende forma pezzo dopo pezzo.",
+  "kit": [
+   "Puzzle da 500 pezzi",
+   "Tappeto per puzzle"
+  ],
+  "plan": [
+   "separa i pezzi del bordo",
+   "Completa la cornice",
+   "Completa un blocco di colore al giorno",
+   "Incolla o incornicia il quadro completato"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Risolvi il cubo, poi impara a farlo sempre più velocemente.",
+  "kit": [
+   "Cubo magnetico da speedcubing",
+   "App timer"
+  ],
+  "plan": [
+   "Impara il metodo per principianti",
+   "Risolvilo senza appunti",
+   "Scendi sotto i 2 minuti",
+   "Impara le prime mosse F2L"
+  ]
+ },
+ "crosswords": {
+  "n": "Cruciverba e giochi di logica",
+  "d": "Parole, numeri e logica: sudoku, cruciverba, nonogram.",
+  "kit": [
+   "Libro di rompicapi",
+   "Una buona matita"
+  ],
+  "plan": [
+   "Risolvi un puzzle facile al giorno",
+   "Prova tre tipi di puzzle",
+   "Passa al livello medio",
+   "Risolvi uno difficile senza suggerimenti"
+  ]
+ },
+ "video-games": {
+  "n": "Videogiochi",
+  "d": "Storie, mondi e competizione su PC, console o telefono.",
+  "kit": [
+   "Un gioco gratuito per iniziare",
+   "Controller"
+  ],
+  "plan": [
+   "Scegli un gioco in base al tuo umore",
+   "Finisci il primo capitolo",
+   "Gioca in co-op con un amico",
+   "Finisci il tuo primo gioco"
+  ]
+ },
+ "drawing": {
+  "n": "Disegno",
+  "d": "Matita e carta: dai scarabocchi ai veri schizzi.",
+  "kit": [
+   "Blocco da disegno",
+   "Matite HB-6B",
+   "Gomma e temperamatite"
+  ],
+  "plan": [
+   "Disegna forme semplici ogni giorno",
+   "Copia un oggetto dal vero",
+   "Disegna un volto in proporzione",
+   "Riempi una pagina doppia del blocco"
+  ]
+ },
+ "watercolor": {
+  "n": "Acquerello",
+  "d": "Colori luminosi e brillanti che si sfumano su carta bagnata.",
+  "kit": [
+   "Colori, 12 tonalità",
+   "Due pennelli",
+   "Carta da 300 g",
+   "Nastro adesivo e barattolo per l'acqua"
+  ],
+  "plan": [
+   "Fai pratica con velature e sfumature",
+   "Dipingi un cielo in tre strati",
+   "Dipingi il tuo primo paesaggio",
+   "Crea un biglietto come regalo"
+  ]
+ },
+ "oil-painting": {
+  "n": "Pittura a olio",
+  "d": "Colore ricco e denso che puoi modificare per giorni.",
+  "kit": [
+   "Set base di colori a olio",
+   "Pennelli e spatola",
+   "Pannelli tela",
+   "Solvente inodore"
+  ],
+  "plan": [
+   "Crea una tabella dei colori",
+   "Dipingi una semplice natura morta",
+   "Prova a dipingere alla prima",
+   "Finisci un piccolo dipinto per la parete"
+  ]
+ },
+ "digital-art": {
+  "n": "Arte digitale",
+  "d": "Disegna su tablet o telefono con la funzione annulla infinita.",
+  "kit": [
+   "App gratuita (Krita, Ibis Paint)",
+   "Tavoletta grafica"
+  ],
+  "plan": [
+   "Impara a usare livelli e pennelli",
+   "Ricalca e ricolora una foto",
+   "Disegna un personaggio",
+   "Pubblica un'opera finita"
+  ]
+ },
+ "calligraphy": {
+  "n": "Calligrafia",
+  "d": "Belle lettere con un pennarello brush pen o un pennino.",
+  "kit": [
+   "Pennarelli brush pen",
+   "Blocco per pratica"
+  ],
+  "plan": [
+   "Fai pratica con i tratti base",
+   "Scrivi l'alfabeto",
+   "Scrivi una citazione",
+   "Crea una scritta per un biglietto o un poster"
+  ]
+ },
+ "photography": {
+  "n": "Fotografia",
+  "d": "Guarda il mondo in modo diverso: luce, inquadratura e momenti.",
+  "kit": [
+   "La fotocamera del tuo telefono",
+   "Treppiede per telefono",
+   "App di editing"
+  ],
+  "plan": [
+   "Scatta 20 foto usando la regola dei terzi",
+   "Cattura l'ora d'oro",
+   "Modifica le tue cinque foto migliori",
+   "Crea una serie di 9 foto"
+  ]
+ },
+ "film-photography": {
+  "n": "Fotografia analogica",
+  "d": "Fotografia lenta: 36 scatti e il gusto dell'attesa.",
+  "kit": [
+   "Fotocamera a pellicola usata",
+   "Rullini",
+   "Sviluppo"
+  ],
+  "plan": [
+   "Carica il tuo primo rullino",
+   "Scatta un intero rullino in una settimana",
+   "Fallo sviluppare",
+   "Scegli lo scatto migliore da stampare"
+  ]
+ },
+ "pottery": {
+  "n": "Ceramica",
+  "d": "Argilla tra le mani: ciotole, tazze e oggetti che usi davvero.",
+  "kit": [
+   "Lezione di prova in uno studio",
+   "Argilla che asciuga all'aria da provare a casa"
+  ],
+  "plan": [
+   "Segui una lezione di prova",
+   "Realizza una ciotola a pizzico",
+   "Centra l'argilla sul tornio",
+   "Smalta e cuoci la tua prima tazza"
+  ]
+ },
+ "sculpting": {
+  "n": "Scultura in argilla",
+  "d": "Figure e miniature in argilla polimerica o pasta di mais.",
+  "kit": [
+   "Set di argilla polimerica",
+   "Attrezzi da scultura"
+  ],
+  "plan": [
+   "Modella forme semplici",
+   "Crea un piccolo animale",
+   "Cuocilo e dipingilo",
+   "Crea una statuetta come regalo"
+  ]
+ },
+ "writing": {
+  "n": "Scrittura creativa",
+  "d": "Storie, poesie o un romanzo, una pagina alla volta.",
+  "kit": [
+   "Quaderno o app gratuita",
+   "Manuale di scrittura"
+  ],
+  "plan": [
+   "Scrivi 300 parole al giorno",
+   "Finisci una storia di una pagina",
+   "Riscrivila una volta",
+   "Condividila con un lettore"
+  ]
+ },
+ "journaling": {
+  "n": "Diario personale",
+  "d": "Poche righe al giorno per liberare la mente.",
+  "kit": [
+   "Quaderno",
+   "Penna"
+  ],
+  "plan": [
+   "Scrivi 3 righe ogni sera",
+   "Prova una lista della gratitudine",
+   "Scrivi di un obiettivo",
+   "Rileggi il mese passato"
+  ]
+ },
+ "knitting": {
+  "n": "Lavoro a maglia",
+  "d": "Sciarpe, cappelli e maglioni fatti da te.",
+  "kit": [
+   "Ferri da 5 mm",
+   "Due gomitoli di lana"
+  ],
+  "plan": [
+   "Impara l'avvio e il punto dritto",
+   "Lavora un quadrato",
+   "Impara il punto rovescio",
+   "Finisci una sciarpa"
+  ]
+ },
+ "crochet": {
+  "n": "Uncinetto",
+  "d": "Uncinetto, infinite forme: peluche, borse, coperte.",
+  "kit": [
+   "Set di uncinetti",
+   "Filato di cotone"
+  ],
+  "plan": [
+   "Impara la catenella e la maglia bassa",
+   "Lavora un sottobicchiere",
+   "Crea una granny square",
+   "Finisci un piccolo amigurumi"
+  ]
+ },
+ "embroidery": {
+  "n": "Ricamo",
+  "d": "Ricama quadri su stoffa, da semplici a pazzeschi.",
+  "kit": [
+   "Telaio",
+   "Set di mulinè",
+   "Stoffa e aghi"
+  ],
+  "plan": [
+   "Impara cinque punti base",
+   "Ricama un fiorellino",
+   "Prova uno schema",
+   "Incornicia il tuo primo pezzo"
+  ]
+ },
+ "sewing": {
+  "n": "Cucito",
+  "d": "Aggiusta, modifica e crea i tuoi vestiti.",
+  "kit": [
+   "Kit da cucito base",
+   "Stoffa",
+   "Macchina da cucire usata"
+  ],
+  "plan": [
+   "Cuci una cucitura dritta",
+   "Accorcia un paio di pantaloni",
+   "Crea una borsa di stoffa",
+   "Cuci un top semplice"
+  ]
+ },
+ "woodworking": {
+  "n": "Lavorazione del legno",
+  "d": "Mensoline, scatole e mobili in vero legno.",
+  "kit": [
+   "Seghetto",
+   "Morsetti",
+   "Carta vetrata e colla",
+   "Occhiali protettivi"
+  ],
+  "plan": [
+   "Impara a tagliare in sicurezza",
+   "Costruisci una scatola semplice",
+   "Crea una mensola",
+   "Finisci con olio o vernice"
+  ]
+ },
+ "woodcarving": {
+  "n": "Intaglio del legno",
+  "d": "Un coltello, un pezzo di legno e un cucchiaio entro il weekend.",
+  "kit": [
+   "Coltello da intaglio",
+   "Blocchi di tiglio",
+   "Guanto anti-taglio"
+  ],
+  "plan": [
+   "Impara le prese sicure",
+   "Intaglia una forma semplice",
+   "Intaglia un cucchiaio",
+   "Rifinisci con olio"
+  ]
+ },
+ "leathercraft": {
+  "n": "Lavorazione della pelle",
+  "d": "Portafogli, cinture e custodie che durano anni.",
+  "kit": [
+   "Kit di attrezzi starter",
+   "Scarti di pelle",
+   "Filo e aghi"
+  ],
+  "plan": [
+   "Impara la cucitura a sella",
+   "Crea un portachiavi",
+   "Crea un portacarte",
+   "Brunisci e rifinisci i bordi"
+  ]
+ },
+ "jewelry": {
+  "n": "Creazione di gioielli",
+  "d": "Bracciali, orecchini e collane con perline e filo metallico.",
+  "kit": [
+   "Set di pinze",
+   "Perline e minuteria"
+  ],
+  "plan": [
+   "Crea un braccialetto elastico",
+   "Impara gli occhielli semplici",
+   "Crea degli orecchini",
+   "Progetta una collana"
+  ]
+ },
+ "candle-making": {
+  "n": "Creazione di candele",
+  "d": "Candele profumate in barattolo, fatte in una sera.",
+  "kit": [
+   "Cera di soia",
+   "Stoppini e barattoli",
+   "Olio fragranza"
+  ],
+  "plan": [
+   "Crea la tua prima candela in barattolo",
+   "Prova due profumazioni",
+   "Aggiungi colore",
+   "Crea un set regalo"
+  ]
+ },
+ "soap-making": {
+  "n": "Creazione di sapone",
+  "d": "Sapone melt-and-pour con colori e profumi.",
+  "kit": [
+   "Base per sapone",
+   "Stampi",
+   "Colori e profumi"
+  ],
+  "plan": [
+   "Crea una saponetta semplice",
+   "Aggiungi colore e profumo",
+   "Crea un sapone a strati",
+   "Prepara un set regalo"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Un quadrato di carta diventa una gru, una scatola, una stella.",
+  "kit": [
+   "Carta per origami"
+  ],
+  "plan": [
+   "Piega una gru",
+   "Piega una scatola",
+   "Prova gli origami modulari",
+   "Piega una ghirlanda di 20 pezzi"
+  ]
+ },
+ "scale-models": {
+  "n": "Modellismo",
+  "d": "Aerei, carri armati e navi, incollati e dipinti a mano.",
+  "kit": [
+   "Modellino base",
+   "Tronchesine e colla",
+   "Colori e pennello"
+  ],
+  "plan": [
+   "Monta un kit a incastro",
+   "Dipingi i pezzi piccoli",
+   "Prova l'effetto usura",
+   "Completa un modello da esposizione"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Pittura di miniature",
+  "d": "Figure piccole, grandi dettagli: fantasy, fantascienza, storia.",
+  "kit": [
+   "Set colori starter",
+   "Pennelli di precisione",
+   "Primer"
+  ],
+  "plan": [
+   "Dai il primer a una miniatura",
+   "Colori di base",
+   "Impara wash e dry-brush",
+   "Completa una miniatura da esposizione"
+  ]
+ },
+ "lego": {
+  "n": "LEGO building",
+  "d": "Costruisci set o creazioni tue, mattoncino dopo mattoncino.",
+  "kit": [
+   "Un set medio",
+   "Mattoncini sfusi"
+  ],
+  "plan": [
+   "Costruisci un set seguendo le istruzioni",
+   "Trasformalo in qualcosa di nuovo",
+   "Crea una tua scenetta",
+   "Condividi la tua creazione"
+  ]
+ },
+ "3d-printing": {
+  "n": "Stampa 3D",
+  "d": "Stampa pezzi, giocattoli e oggetti utili per casa.",
+  "kit": [
+   "Stampante 3D entry-level",
+   "Bobina di PLA"
+  ],
+  "plan": [
+   "Stampa un modello di prova",
+   "Stampa qualcosa di utile",
+   "Impara a usare lo slicer",
+   "Progetta e stampa un tuo pezzo"
+  ]
+ },
+ "electronics": {
+  "n": "Elettronica e Arduino",
+  "d": "Luci lampeggianti, sensori e piccoli robot.",
+  "kit": [
+   "Kit starter Arduino",
+   "Saldatore"
+  ],
+  "plan": [
+   "Fai lampeggiare un LED",
+   "Leggi un sensore",
+   "Costruisci una luce notturna",
+   "Crea un piccolo progetto per la casa"
+  ]
+ },
+ "programming": {
+  "n": "Programmazione",
+  "d": "Crea giochi, siti web e tool con il codice.",
+  "kit": [
+   "Corso ed editor gratuiti"
+  ],
+  "plan": [
+   "Scrivi il tuo primo programma",
+   "Crea un piccolo gioco",
+   "Crea una pagina web",
+   "Pubblica un progetto online"
+  ]
+ },
+ "drones": {
+  "n": "Drone flying",
+  "d": "Vola, riprendi dall'alto e gareggia tra i gate.",
+  "kit": [
+   "Mini drone con fotocamera",
+   "Batterie di ricambio"
+  ],
+  "plan": [
+   "Impara le regole locali",
+   "Rimani in hovering e atterra in sicurezza",
+   "Gira una breve clip",
+   "Monta un video aereo"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomia",
+  "d": "La Luna, i pianeti e le galassie dal tuo giardino.",
+  "kit": [
+   "App mappa stellare",
+   "Binocolo 10x50",
+   "Telescopio per principianti"
+  ],
+  "plan": [
+   "Trova cinque costellazioni",
+   "Osserva le lune di Giove",
+   "Osserva i crateri della Luna",
+   "Partecipa a una star party"
+  ]
+ },
+ "video-editing": {
+  "n": "Video editing",
+  "d": "Trasforma le clip in storie con musica e tagli.",
+  "kit": [
+   "Editor gratuito (DaVinci, CapCut)",
+   "Microfono per voce"
+  ],
+  "plan": [
+   "Taglia una clip di 30 secondi",
+   "Aggiungi musica e titoli",
+   "Crea un video di viaggio",
+   "Pubblica un video finito"
+  ]
+ },
+ "guitar": {
+  "n": "Chitarra",
+  "d": "Dai primi accordi alle canzoni intorno al fuoco.",
+  "kit": [
+   "Chitarra acustica usata",
+   "Accordatore e capotasto",
+   "Plettri"
+  ],
+  "plan": [
+   "Impara quattro accordi",
+   "Cambia accordi a tempo",
+   "Suona la tua prima canzone",
+   "Suona una canzone per qualcuno"
+  ]
+ },
+ "piano": {
+  "n": "Pianoforte e tastiera",
+  "d": "Melodie, accordi e la musica che hai sempre voluto suonare.",
+  "kit": [
+   "Tastiera a 61 tasti",
+   "Cuffie",
+   "App per imparare"
+  ],
+  "plan": [
+   "Impara le note sui tasti",
+   "Suona con entrambe le mani",
+   "Suona un pezzo semplice",
+   "Impara una canzone che ami"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Piccolo, allegro e lo strumento più veloce per suonare canzoni.",
+  "kit": [
+   "Ukulele soprano",
+   "Accordatore"
+  ],
+  "plan": [
+   "Impara Do, Lam, Fa, Sol",
+   "Fai una pennata ritmica",
+   "Suona una canzone intera",
+   "Canta mentre suoni"
+  ]
+ },
+ "singing": {
+  "n": "Canto",
+  "d": "Respirazione, tonalità e le tue canzoni preferite.",
+  "kit": [
+   "App di canto gratuita",
+   "Microfono per registrare"
+  ],
+  "plan": [
+   "Impara esercizi di respirazione",
+   "Fai scale vocali ogni giorno",
+   "Registra una canzone",
+   "Canta al karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Batteria",
+  "d": "Il ritmo che senti in tutto il corpo.",
+  "kit": [
+   "Pad per esercizi e bacchette",
+   "Lezione o batteria elettronica in seguito"
+  ],
+  "plan": [
+   "Impugna correttamente le bacchette",
+   "Suona un ritmo base",
+   "Suona sopra a una canzone",
+   "Prova una vera batteria in studio"
+  ]
+ },
+ "music-production": {
+  "n": "Produzione musicale",
+  "d": "Beat e tracce su laptop, senza bisogno di strumenti.",
+  "kit": [
+   "DAW gratuita (GarageBand, LMMS)",
+   "Cuffie",
+   "Tastiera MIDI"
+  ],
+  "plan": [
+   "Crea un loop di 4 battute",
+   "Crea un intero beat",
+   "Mixa una traccia",
+   "Pubblica la tua prima traccia"
+  ]
+ },
+ "djing": {
+  "n": "DJing",
+  "d": "Mixa brani e fai ballare tutti.",
+  "kit": [
+   "App DJ gratuita",
+   "Controller entry-level"
+  ],
+  "plan": [
+   "Impara il beatmatching",
+   "Mixa due tracce",
+   "Registra un mix di 20 minuti",
+   "Suona per gli amici"
+  ]
+ },
+ "running": {
+  "n": "Corsa",
+  "d": "Lo sport più semplice: scarpe ai piedi e via.",
+  "kit": [
+   "Scarpe da running",
+   "App di running gratuita"
+  ],
+  "plan": [
+   "Cammina-corri per 20 minuti",
+   "Corri per 10 minuti di fila",
+   "Corri 3 km",
+   "Partecipa a una 5 km parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Ciclismo",
+  "d": "Pedala più lontano di quanto pensi, in città o in montagna.",
+  "kit": [
+   "La bici che hai o a noleggio",
+   "Casco",
+   "Luci"
+  ],
+  "plan": [
+   "Pedala per 30 minuti",
+   "Pianifica un percorso di 20 km",
+   "Unisciti a un'uscita di gruppo",
+   "Pedala 50 km in un giorno"
+  ]
+ },
+ "swimming": {
+  "n": "Nuoto",
+  "d": "Un allenamento total-body delicato sulle articolazioni.",
+  "kit": [
+   "Abbonamento piscina",
+   "Occhialini e cuffia"
+  ],
+  "plan": [
+   "Nuota 4 vasche",
+   "Impara la respirazione nello stile libero",
+   "Nuota 500 m",
+   "Nuota 1 km senza fermarti"
+  ]
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Forza, equilibrio e calma su un unico tappetino.",
+  "kit": [
+   "Tappetino da yoga",
+   "Video-lezioni gratuite"
+  ],
+  "plan": [
+   "Fai una lezione di 15 minuti",
+   "Mantieni il plank per un minuto",
+   "Impara il saluto al sole",
+   "Fai 20 giorni su 30 di pratica"
+  ]
+ },
+ "climbing": {
+  "n": "Arrampicata",
+  "d": "Risolvi enigmi con tutto il corpo su una parete d'arrampicata.",
+  "kit": [
+   "Ingresso giornaliero e scarpette a noleggio",
+   "Scarpette personali più avanti"
+  ],
+  "plan": [
+   "Prova il bouldering",
+   "Chiudi cinque vie facili",
+   "Impara a cadere in sicurezza",
+   "Chiudi una via più difficile"
+  ]
+ },
+ "hiking": {
+  "n": "Escursionismo",
+  "d": "Sentieri, panorami e un thermos in cima.",
+  "kit": [
+   "Scarpe comode",
+   "Zaino da giorno",
+   "Borraccia"
+  ],
+  "plan": [
+   "Cammina su un sentiero di 5 km",
+   "Pianifica un percorso con un'app di mappatura",
+   "Fai un'escursione di 12 km",
+   "Unisciti a un'escursione di gruppo"
+  ]
+ },
+ "football": {
+  "n": "Calcio",
+  "d": "Lo sport più bello del mondo con gli amici dopo il lavoro.",
+  "kit": [
+   "Pallone",
+   "Scarpette"
+  ],
+  "plan": [
+   "Fai palleggio 10 volte",
+   "Partecipa a una partitella",
+   "Gioca ogni settimana per un mese",
+   "Iscriviti a un campionato amatoriale"
+  ]
+ },
+ "basketball": {
+  "n": "Pallacanestro",
+  "d": "Tira a canestro da solo o gioca 3x3 con gli amici.",
+  "kit": [
+   "Pallone",
+   "Campo vicino"
+  ],
+  "plan": [
+   "Segna 20 tiri liberi",
+   "Impara il sottomano (layup)",
+   "Gioca una partita 3x3",
+   "Unisciti a una partita fissa settimanale"
+  ]
+ },
+ "tennis": {
+  "n": "Tennis",
+  "d": "Un duello veloce che puoi giocare per tutta la vita.",
+  "kit": [
+   "Racchetta",
+   "Palline",
+   "Affitto campo per un'ora"
+  ],
+  "plan": [
+   "Metti a segno 20 dritto di fila",
+   "Impara a battere",
+   "Gioca un set",
+   "Entrata nella classifica del circolo"
+  ]
+ },
+ "table-tennis": {
+  "n": "Tennis tavolo",
+  "d": "Riflessi pronti, tavolo piccolo, grande divertimento.",
+  "kit": [
+   "Coppia di racchette e palline"
+  ],
+  "plan": [
+   "Fai uno scambio di 30 colpi",
+   "Impara il topspin",
+   "Gioca una partita completa ai 11",
+   "Partecipa a una serata al club"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skateboarding",
+  "d": "Equilibrio, trick e la città come parco giochi.",
+  "kit": [
+   "Skateboard completo",
+   "Casco e protezioni"
+  ],
+  "plan": [
+   "Spinta e frenata in sicurezza",
+   "Scendi da una discesa leggera",
+   "Impara un ollie",
+   "Gira in uno skatepark"
+  ]
+ },
+ "martial-arts": {
+  "n": "Arti marziali",
+  "d": "Disciplina, forma fisica e autodifesa.",
+  "kit": [
+   "Lezione di prova",
+   "Divisa più avanti"
+  ],
+  "plan": [
+   "Fai una lezione di prova",
+   "Impara la guardia e i movimenti base",
+   "Allenati due volte a settimana",
+   "Supera il tuo primo esame di passaggio"
+  ]
+ },
+ "dance": {
+  "n": "Danza",
+  "d": "Salsa, hip-hop o contemporanea: muoviti a ritmo di musica.",
+  "kit": [
+   "Lezione di prova",
+   "Scarpe comode"
+  ],
+  "plan": [
+   "Fai una lezione di prova",
+   "Impara un passo base",
+   "Balla una breve coreografia",
+   "Vai a una serata di ballo sociale"
+  ]
+ },
+ "fishing": {
+  "n": "Pesca",
+  "d": "Tranquille mattine in riva all'acqua e la prima preda.",
+  "kit": [
+   "Combo canna e mulinello",
+   "Ami e esche",
+   "Licenza dove necessario"
+  ],
+  "plan": [
+   "Impara le regole locali",
+   "Fai due nodi",
+   "Cattura il tuo primo pesce",
+   "Pesca in un nuovo posto"
+  ]
+ },
+ "gardening": {
+  "n": "Giardinaggio da balcone",
+  "d": "Erbe, pomodori e fiori in vaso.",
+  "kit": [
+   "Vasi e terriccio",
+   "Semi",
+   "Innaffiatoio"
+  ],
+  "plan": [
+   "Semina le erbe",
+   "Rinvasa le piantine",
+   "Concima e pota",
+   "Raccogli le tue prime foglie"
+  ]
+ },
+ "houseplants": {
+  "n": "Piante da appartamento",
+  "d": "Una casa verde e piante che crescono con te.",
+  "kit": [
+   "Due piante facili",
+   "Vasi e terriccio"
+  ],
+  "plan": [
+   "Scegli piante facili",
+   "Trova la luce giusta",
+   "Prendi una talea",
+   "Rinvasa una pianta"
+  ]
+ },
+ "birdwatching": {
+  "n": "Birdwatching",
+  "d": "Scopri gli uccelli intorno a te e individua visitatori rari.",
+  "kit": [
+   "App gratuita per riconoscere gli uccelli",
+   "Binocolo 8x42"
+  ],
+  "plan": [
+   "Identifica 5 uccelli vicino a casa",
+   "Impara 3 canti",
+   "Visita un parco all'alba",
+   "Raggiungi 30 specie"
+  ]
+ },
+ "foraging": {
+  "n": "Raccolta funghi",
+  "d": "Passeggiate nel bosco e cesti di funghi, con attenzione.",
+  "kit": [
+   "Cesto e coltello",
+   "Guida da campo"
+  ],
+  "plan": [
+   "Vai con un cercatore esperto",
+   "Impara 3 specie sicure",
+   "Trova il tuo primo posto",
+   "Cucina ciò di cui sei sicuro"
+  ]
+ },
+ "aquarium": {
+  "n": "Acquario",
+  "d": "Un piccolo mondo vivente sulla tua mensola.",
+  "kit": [
+   "Vaschetta da 30 l con filtro",
+   "Piante e ghiaia",
+   "Kit per i test"
+  ],
+  "plan": [
+   "Avvia il ciclo dell'acquario",
+   "Aggiungi le piante",
+   "Aggiungi i tuoi primi pesci",
+   "Mantieni una routine di cura settimanale"
+  ]
+ },
+ "camping": {
+  "n": "Campeggio",
+  "d": "Notti sotto le stelle e caffè al mattino vicino al fuoco.",
+  "kit": [
+   "Noleggia prima una tenda",
+   "Sacco a pelo",
+   "Torcia frontale"
+  ],
+  "plan": [
+   "Monta una tenda a casa",
+   "Campeggia una notte qui vicino",
+   "Cucina su un fornello",
+   "Fai un viaggio di due notti"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Una caccia al tesoro mondiale con il tuo telefono.",
+  "kit": [
+   "App di geocaching gratuita"
+  ],
+  "plan": [
+   "Trova il tuo primo cache",
+   "Trovarne cinque in una settimana",
+   "Trova un mistery cache",
+   "Nascondi il tuo"
+  ]
+ },
+ "travel": {
+  "n": "Gite nel fine settimana",
+  "d": "Nuovi posti vicino casa, pianificati in una sera.",
+  "kit": [
+   "Biglietti del treno o dell'autobus",
+   "App di mappe"
+  ],
+  "plan": [
+   "Scegli tre posti nel raggio di 3 ore",
+   "Pianifica una gita di un giorno",
+   "Fai un viaggio di una notte",
+   "Crea un racconto fotografico"
+  ]
+ },
+ "cooking": {
+  "n": "Cucina",
+  "d": "Pasti veri da zero, meglio dell'asporto.",
+  "kit": [
+   "Buon coltello",
+   "App di ricette gratuita"
+  ],
+  "plan": [
+   "Cucina 3 cene semplici",
+   "Padroneggia una salsa",
+   "Cucina per gli amici",
+   "Prepara un piatto senza ricetta"
+  ]
+ },
+ "baking": {
+  "n": "Panificazione",
+  "d": "Pane, torte e biscotti che riempiono la casa di profumo.",
+  "kit": [
+   "Bilancia da cucina",
+   "Teglia da forno e carta",
+   "Ciotola"
+  ],
+  "plan": [
+   "Prepara i biscotti",
+   "Sforna una pagnotta di pane",
+   "Prepara una torta",
+   "Bake for a party"
+  ]
+ },
+ "sourdough": {
+  "n": "Pane con pasta madre",
+  "d": "Lievito vivo, impasto lento and una crosta croccante.",
+  "kit": [
+   "Barattolo per il lievito",
+   "Farina",
+   "Cestino da lievitazione"
+  ],
+  "plan": [
+   "Coltiva la pasta madre",
+   "Sforna la tua prima pagnotta",
+   "Impara a dare la forma",
+   "Incidi un motivo"
+  ]
+ },
+ "coffee": {
+  "n": "Barista casalingo",
+  "d": "Pour-over, French press o espresso a casa.",
+  "kit": [
+   "Dripper per pour-over",
+   "Macinacaffè manuale",
+   "Caffè in grani fresco"
+  ],
+  "plan": [
+   "Prepara un pour-over",
+   "Regola la macinatura",
+   "Assaggia tre origini",
+   "Fai la latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentazione",
+  "d": "Kombucha, kimchi e verdure fermentate con culture vive.",
+  "kit": [
+   "Barattoli",
+   "Sale e spezie"
+  ],
+  "plan": [
+   "Prepara i crauti",
+   "Prepara il kombucha",
+   "Prepara il kimchi",
+   "Condividi un barattolo"
+  ]
+ },
+ "tea": {
+  "n": "Cerimonia del tè",
+  "d": "Tè sfuso, infusione lenta e calma.",
+  "kit": [
+   "Gaiwan o teiera",
+   "Tre tè da assaggiare"
+  ],
+  "plan": [
+   "Prepara il tè verde a regola d'arte",
+   "Prova l'oolong",
+   "Assaggia un pu-erh",
+   "Organizza una serata del tè"
+  ]
+ },
+ "languages": {
+  "n": "Imparare una lingua",
+  "d": "Una nuova lingua apre le porte a nuove persone e luoghi.",
+  "kit": [
+   "App gratuita (Duolingo, Anki)",
+   "Libro di testo"
+  ],
+  "plan": [
+   "Impara 100 parole",
+   "Fai una chiacchierata di 5 minuti",
+   "Guarda uno show con i sottotitoli",
+   "Parla con un madrelingua"
+  ]
+ },
+ "reading": {
+  "n": "Lettura",
+  "d": "Un libro al mese, o un mese in un libro.",
+  "kit": [
+   "Tessera della biblioteca",
+   "E-reader più avanti"
+  ],
+  "plan": [
+   "Leggi 20 pagine al giorno",
+   "Finisci un libro",
+   "Scrivi una breve recensione",
+   "Unisciti a un club del libro"
+  ]
+ },
+ "history": {
+  "n": "Storia e genealogia",
+  "d": "Il tuo albero genealogico e le storie dietro di esso.",
+  "kit": [
+   "Sito gratuito per alberi genealogici",
+   "Richieste agli archivi"
+  ],
+  "plan": [
+   "Chiedi i nomi ai parenti",
+   "Costruisci tre generazioni",
+   "Trova un documento d'archivio",
+   "Scrivi una storia di famiglia"
+  ]
+ },
+ "public-speaking": {
+  "n": "Public speaking",
+  "d": "Parla in modo chiaro e sicuro davanti alle persone.",
+  "kit": [
+   "Visita un club di conversazione"
+  ],
+  "plan": [
+   "Registra un discorso di 2 minuti",
+   "Visita un club di conversazione",
+   "Tieni un breve discorso",
+   "Parla a un evento"
+  ]
+ },
+ "volunteering": {
+  "n": "Volontariato",
+  "d": "Aiuta gli altri e incontra persone che ci tengono.",
+  "kit": [
+   "Nulla da comprare"
+  ],
+  "plan": [
+   "Scegli una causa",
+   "Partecipa a un evento",
+   "Aiuta ogni settimana per un mese",
+   "Porta un amico"
+  ]
+ },
+ "meditation": {
+  "n": "Meditazione",
+  "d": "Dieci minuti di tranquillità che cambiano l'intera giornata.",
+  "kit": [
+   "App gratuita o timer"
+  ],
+  "plan": [
+   "Siediti per 5 minuti",
+   "Medita per 10 giorni di fila",
+   "Prova la meditazione camminata",
+   "Siediti per 20 minuti"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Collezionare monete",
+  "d": "La storia tra le tue mani, dalle monetine in tasca alle monete antiche.",
+  "kit": [
+   "Raccoglitore per monete",
+   "Lente d'ingrandimento"
+  ],
+  "plan": [
+   "Sistema le monetine in tasca",
+   "Scegli un tema",
+   "Visita una fiera numismatica",
+   "Completa un set"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Collezionare francobolli",
+  "d": "Miniature artistiche da ogni paese ed epoca.",
+  "kit": [
+   "Album per francobolli",
+   "Pinzette",
+   "Busta mista"
+  ],
+  "plan": [
+   "Sistema una busta mista",
+   "Scegli un tema",
+   "Scambia con un collezionista",
+   "Riempi una pagina"
+  ]
+ },
+ "vinyl": {
+  "n": "Dischi in vinile",
+  "d": "Musica da toccare, girare e ascoltare dall'inizio alla fine.",
+  "kit": [
+   "Giradischi entry-level",
+   "Due dischi"
+  ],
+  "plan": [
+   "Configura il giradischi",
+   "Compra un disco usato",
+   "Pulisci i dischi correttamente",
+   "Visita una fiera del disco"
+  ]
+ },
+ "cards": {
+  "n": "Carte collezionabili",
+  "d": "Carte di sport, Pokémon o Magic da collezionare e scambiare.",
+  "kit": [
+   "Mazzo base o bustine",
+   "Raccoglitore e bustine protettive"
+  ],
+  "plan": [
+   "Apri le tue prime bustine",
+   "Impara il valore delle carte",
+   "Scambia in un negozio locale",
+   "Completa un set"
+  ]
+ }
+}
