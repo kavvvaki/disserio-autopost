@@ -66,8 +66,8 @@
     };
     const close = () => { promo.classList.remove('in'); setTimeout(() => { promo.hidden = true; }, reduce ? 0 : 300); };
     if (!seen) {
-      const timer = setTimeout(open, 25000);
-      const onScroll = () => { const h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.3) { clearTimeout(timer); open(); removeEventListener('scroll', onScroll); } };
+      const timer = setTimeout(open, 45000);
+      const onScroll = () => { const h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.6) { clearTimeout(timer); open(); removeEventListener('scroll', onScroll); } };
       addEventListener('scroll', onScroll, { passive: true });
     }
     promo.querySelector('.promo-x').addEventListener('click', close);
