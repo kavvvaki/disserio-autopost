@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import cfg from '../sites/mindaltis/site.config.mjs';
 import { route, staticPaths, sitemapFiles, llmsTxt } from '../sites/mindaltis/render.mjs';
-const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'game.js': '/g.js', 'course.js': '/c.js', 'duo.js': '/d.js', 'progress.js': '/r.js' };
+const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'game.js': '/g.js', 'course.js': '/c.js', 'duo.js': '/d.js', 'plus.js': '/p.js', 'progress.js': '/r.js' };
 const L = Object.fromEntries(await Promise.all(cfg.locales.map(async (l) => [l, (await import(`../sites/mindaltis/i18n/${l}.mjs`)).default])));
 const paths = staticPaths(null, cfg.locales), pages = new Map();
 for (const p of paths) { const loc = p.split('/')[1]; pages.set(p, (await route({ locales: cfg.locales, loc, L: L[loc], assets, origin, adsense: null, adsterra: null }, p)).html); }

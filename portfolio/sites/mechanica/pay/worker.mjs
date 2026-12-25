@@ -2,7 +2,8 @@
 // It never sees card data. `entry.mjs` gives it the storage ORDERS and the signing key SIGN_KEY. Secrets, for each provider in use:
 // PADDLE_SECRET, ROBO_LOGIN + ROBO_PASS1 + ROBO_PASS2, NOW_API + NOW_IPN. A provider without its secrets answers 503.
 import { makeKey } from './key.mjs';
-import { PLANS, PAY } from './plans.mjs';
+import { PLANS as OWN, PAY } from './plans.mjs';
+import { PLUS, PLUS_PRICES } from '../../mindaltis/pay/plans.mjs';
 import { codeOf } from './kaspi.mjs';
 import { ownerPage } from './owner.mjs';
 
@@ -10,6 +11,7 @@ const enc = new TextEncoder(), hex = (b) => [...new Uint8Array(b)].map((x) => x.
 const hmac = async (hash, key, text) => hex(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash }, false, ['sign']), enc.encode(text)));
 const same = (a, b) => { a = String(a || '').toLowerCase(); b = String(b || '').toLowerCase(); let d = a.length ^ b.length; for (let i = 0; i < b.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return !d; };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const PLANS = { ...OWN, ...PLUS }, PRICES = { ...PAY.paddle.prices, ...PLUS_PRICES }, nameOf = (plan) => (Object.hasOwn(PLUS, plan) ? 'Mindaltis Plus' : 'Mechanica Workshop'), pageOf = (plan) => (Object.hasOwn(PLUS, plan) ? 'plus' : 'pricing'); // one Worker serves both sites
 const ORDER = /^[a-f0-9]{32}$/, DAY = 864e5, day = (d) => new Date(d).toISOString();
 export const sorted = (v) => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);
 
@@ -21,17 +23,17 @@ async function paid(env, order, plan, payment, amount, now) {
 }
 async function paddle(req, env, now) {
   const body = await req.text(), h = Object.fromEntries((req.headers.get('paddle-signature') || '').split(';').map((x) => x.split('='))); if (!h.ts || Math.abs(now / 1000 - h.ts) > 300 || !same(h.h1, await hmac('SHA-256', env.PADDLE_SECRET, `${h.ts}:${body}`))) return json({ error: 'signature' }, 401);
-  const e = JSON.parse(body); if (e.event_type !== 'transaction.completed') return json({ ok: true, skipped: e.event_type }); const d = e.data, ids = (d.items || []).map((i) => i.price?.id), plan = Object.keys(PAY.paddle.prices).find((k) => PAY.paddle.prices[k] && ids.includes(PAY.paddle.prices[k])) || (env.PADDLE_PRICES && Object.entries(JSON.parse(env.PADDLE_PRICES)).find(([, v]) => ids.includes(v))?.[0]); // the plan comes from the price that was paid, never from the browser
+  const e = JSON.parse(body); if (e.event_type !== 'transaction.completed') return json({ ok: true, skipped: e.event_type }); const d = e.data, ids = (d.items || []).map((i) => i.price?.id), plan = Object.keys(PRICES).find((k) => PRICES[k] && ids.includes(PRICES[k])) || (env.PADDLE_PRICES && Object.entries(JSON.parse(env.PADDLE_PRICES)).find(([, v]) => ids.includes(v))?.[0]); // the plan comes from the price that was paid, never from the browser
   return paid(env, d.custom_data?.order, plan, `paddle:${d.id}`, `${d.details?.totals?.total} ${d.currency_code}`, now);
 }
 const sha = async (t) => hex(await crypto.subtle.digest('SHA-256', enc.encode(t)));
 const LANG = /^[a-z]{2}$/, shp = (o) => Object.keys(o).filter((k) => k.startsWith('Shp_')).sort().map((k) => `:${k}=${o[k]}`).join(''); // Robokassa signs its extra fields in alphabetical order
-async function roboStart(env, order, plan, lang) { const extra = { Shp_lang: lang, Shp_order: order, Shp_plan: plan }; const sum = PLANS[plan].kzt.toFixed(2), inv = 1 + crypto.getRandomValues(new Uint32Array(1))[0] % 2147483646, sig = await sha(`${env.ROBO_LOGIN}:${sum}:${inv}:${env.ROBO_PASS1}${shp(extra)}`); return Response.redirect(`https://auth.robokassa.kz/Merchant/Index.aspx?${new URLSearchParams({ MerchantLogin: env.ROBO_LOGIN, OutSum: sum, InvId: inv, Description: `Mechanica Workshop ${plan}`, ...extra, Culture: ['ru', 'kk', 'uk'].includes(lang) ? 'ru' : 'en', SignatureValue: sig, ...(env.ROBO_TEST ? { IsTest: 1 } : {}) })}`, 303); }
+async function roboStart(env, order, plan, lang) { const extra = { Shp_lang: lang, Shp_order: order, Shp_plan: plan }; const sum = PLANS[plan].kzt.toFixed(2), inv = 1 + crypto.getRandomValues(new Uint32Array(1))[0] % 2147483646, sig = await sha(`${env.ROBO_LOGIN}:${sum}:${inv}:${env.ROBO_PASS1}${shp(extra)}`); return Response.redirect(`https://auth.robokassa.kz/Merchant/Index.aspx?${new URLSearchParams({ MerchantLogin: env.ROBO_LOGIN, OutSum: sum, InvId: inv, Description: `${nameOf(plan)} ${plan}`, ...extra, Culture: ['ru', 'kk', 'uk'].includes(lang) ? 'ru' : 'en', SignatureValue: sig, ...(env.ROBO_TEST ? { IsTest: 1 } : {}) })}`, 303); }
 async function robokassa(req, env, now) {
   const f = Object.fromEntries(new URLSearchParams(await req.text())), sig = await sha(`${f.OutSum}:${f.InvId}:${env.ROBO_PASS2}${shp(f)}`); if (!same(f.SignatureValue, sig)) return new Response('bad sign', { status: 401 }); if (!PLANS[f.Shp_plan] || +f.OutSum < PLANS[f.Shp_plan].kzt) return new Response('bad sum', { status: 400 });
   const r = await paid(env, f.Shp_order, f.Shp_plan, `robo:${f.InvId}`, `${f.OutSum} KZT`, now); return r.ok ? new Response(`OK${f.InvId}`) : r;
 }
-async function nowStart(env, order, plan, origin, lang) { const r = await fetch('https://api.nowpayments.io/v1/invoice', { method: 'POST', headers: { 'x-api-key': env.NOW_API, 'content-type': 'application/json' }, body: JSON.stringify({ price_amount: PLANS[plan].usd, price_currency: 'usd', order_id: `${order}.${plan}`, order_description: `Mechanica Workshop ${plan}`, ipn_callback_url: `${origin}/pay/hook/crypto`, success_url: `${origin}/${lang}/pricing/#order=${order}`, cancel_url: `${origin}/${lang}/pricing/` }) }), j = await r.json().catch(() => ({})); return /^https:\/\/nowpayments\.io\//.test(j.invoice_url || '') ? Response.redirect(j.invoice_url, 303) : json({ error: 'provider' }, 502); }
+async function nowStart(env, order, plan, origin, lang) { const r = await fetch('https://api.nowpayments.io/v1/invoice', { method: 'POST', headers: { 'x-api-key': env.NOW_API, 'content-type': 'application/json' }, body: JSON.stringify({ price_amount: PLANS[plan].usd, price_currency: 'usd', order_id: `${order}.${plan}`, order_description: `${nameOf(plan)} ${plan}`, ipn_callback_url: `${origin}/pay/hook/crypto`, success_url: `${origin}/${lang}/${pageOf(plan)}/#order=${order}`, cancel_url: `${origin}/${lang}/${pageOf(plan)}/` }) }), j = await r.json().catch(() => ({})); return /^https:\/\/nowpayments\.io\//.test(j.invoice_url || '') ? Response.redirect(j.invoice_url, 303) : json({ error: 'provider' }, 502); }
 async function nowpayments(req, env, now) {
   const e = JSON.parse(await req.text()); if (!same(req.headers.get('x-nowpayments-sig'), await hmac('SHA-512', env.NOW_IPN, JSON.stringify(sorted(e))))) return json({ error: 'signature' }, 401); if (e.payment_status !== 'finished') return json({ ok: true, skipped: e.payment_status });
   const [order, plan] = String(e.order_id).split('.'); if (!PLANS[plan] || e.price_currency !== 'usd' || +e.price_amount < PLANS[plan].usd) return json({ error: 'sum' }, 400); return paid(env, order, plan, `now:${e.payment_id}`, `${e.price_amount} usd`, now);
