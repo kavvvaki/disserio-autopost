@@ -151,7 +151,7 @@ export default {
   }
  },
  "eco": {
-  "title": "Lontras-marinhas, ouriços-do-mar e kelp: como funciona a floresta de kelp",
+  "title": "Lontras-marinhas, ouriços e kelp: como vive a floresta marinha",
   "description": "Quem come quem em uma floresta de kelp, por que as lontras-marinhas a protegem e por que uma floresta perdida não volta sozinha.",
   "h": "Uma floresta com três protagonistas",
   "lead": "Na costa do Alasca, o destino da floresta subaquática depende de uma cadeia de três elos. Retire o primeiro e o último cairá.",

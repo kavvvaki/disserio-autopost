@@ -486,7 +486,7 @@ export default {
   ],
   "turn": "Angle du rotor",
   "name": "Moteur électrique",
-  "title": "Fonctionnement d'un moteur électrique sans balais : modèle 3D interactif",
+  "title": "Moteur électrique sans balais : modèle 3D interactif",
   "description": "Observez le courant circuler dans les bobines et entraîner les aimants. Modifiez la tension, le courant, le nombre de spires et de pôles pour voir l'effet sur le couple, la vitesse et la chaleur.",
   "lead": "Trois groupes de bobines alternent, et les aimants suivent. Ce type de moteur équipe les voitures électriques, les trottinettes, les drones et l'outillage.",
   "strokes": [

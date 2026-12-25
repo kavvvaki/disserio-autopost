@@ -151,7 +151,7 @@ export default {
   }
  },
  "eco": {
-  "title": "Vydry mořské, mořští ježci a chaluhy (kelp): jak funguje les chaluh (kelp)",
+  "title": "Vydry mořské, ježovky a chaluhy: jak funguje podmořský les",
   "description": "Kdo v lese chaluh (kelp) koho požírá, proč ho chrání vydry mořské a proč se ztracený les nevrátí sám.",
   "h": "Les se třemi hráči",
   "lead": "U pobřeží Aljašky závisí osud podmořského lesa na řetězu o třech článcích. Odeberte horní a spadne i spodní.",
