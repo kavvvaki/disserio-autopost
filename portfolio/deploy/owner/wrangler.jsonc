@@ -3,6 +3,7 @@
   "name": "disserio-owner",
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "../../dist-static/owner", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
-  "routes": [{ "pattern": "admin.disserio.com", "custom_domain": true }],
+  // The zone route keeps the zone-wide *.disserio.com/* route (disserio-units) from catching this host.
+  "routes": [{ "pattern": "admin.disserio.com", "custom_domain": true }, { "pattern": "admin.disserio.com/*", "zone_name": "disserio.com" }],
   "workers_dev": false
 }
