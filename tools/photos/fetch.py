@@ -1,7 +1,7 @@
 """Real photos for the sites from Pexels and Pixabay (free for commercial use). Two steps, so that every picture is chosen by eye:
 1. candidates: 6 previews per name on a contact sheet, ids in candidates.json   2. final: ids from pick.json at full size with authors.
 Keys come from the environment only."""
-import io, json, os, sys, time, urllib.parse, urllib.request
+import io, json, os, re, sys, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(f'{H}/list.json')); PX, PB = os.getenv('PEXELS_API_KEY', '').strip(), os.getenv('PIXABAY_API_KEY', '').strip()
 def get(u, h={}):
@@ -17,6 +17,18 @@ def search(q):
     if PB and len(out) < 6:
         d = get('https://pixabay.com/api/?' + urllib.parse.urlencode({'key': PB, 'q': q, 'image_type': 'photo', 'safesearch': 'true', 'per_page': 6}))
         for p in json.loads(d or b'{}').get('hits', []): out.append({'id': f"pb{p['id']}", 'small': p['webformatURL'], 'big': p['largeImageURL'], 'by': p['user'], 'url': p['pageURL']})
+    if len(out) < 6: out += openverse(q)
+    if len(out) < 4: out += commons(q)
+    return out[:6]
+def openverse(q):  # CC0 photographs, no key needed; anonymous use has a daily limit
+    d = get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm', 'source': 'stocksnap,rawpixel', 'page_size': 6, 'mature': 'false'})); time.sleep(3.2)
+    return [{'id': f"ov{p['id']}", 'small': p.get('thumbnail') or p['url'], 'big': p['url'], 'by': p.get('creator') or p['source'], 'url': p['foreign_landing_url'], 'lic': p['license']} for p in json.loads(d or b'{}').get('results', [])]
+def commons(q):  # Wikimedia Commons: public domain, CC0, CC BY and CC BY-SA with the author's name
+    d = get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': f'{q} filetype:bitmap filemime:jpeg', 'gsrlimit': 12, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1280})); out = []
+    for p in sorted(json.loads(d or b'{}').get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99)):
+        i = p['imageinfo'][0]; m = i.get('extmetadata', {}); lic = m.get('LicenseShortName', {}).get('value', '')
+        if i['width'] < 900 or not re.match(r'(CC0|Public domain|CC BY( |-SA ))', lic): continue
+        out.append({'id': f"wm{p['pageid']}", 'small': i['thumburl'].replace('/1280px-', '/330px-'), 'big': i['thumburl'], 'by': re.sub(r'<[^>]+>', '', m.get('Artist', {}).get('value', '')).strip()[:80], 'url': i['descriptionurl'], 'lic': lic})
     return out[:6]
 def fit(b, w, h):
     im = Image.open(io.BytesIO(b)).convert('RGB'); r = max(w / im.width, h / im.height); im = im.resize((max(w, round(im.width * r)), max(h, round(im.height * r))), Image.LANCZOS); x, y = (im.width - w) // 2, (im.height - h) // 2; return im.crop((x, y, x + w, y + h))
@@ -26,7 +38,7 @@ if sys.argv[1] == 'candidates':
         rows = []
         for n, q in names.items():
             k = f'{g}/{n}'
-            if k in C and C[k].get('q') == q: continue
+            if k in C and C[k].get('q') == q and C[k]['c']: continue
             c = search(q); C[k] = {'q': q, 'c': c}; im = Image.new('RGB', (1000, 180), 'white'); d = ImageDraw.Draw(im); d.text((4, 4), n, fill='black')
             for i, p in enumerate(c):
                 b = get(p['small'])
@@ -43,4 +55,4 @@ else:
         g, n = k.rsplit('/', 1); site, sub = (g.split('/') + [''])[:2]; dst = f"portfolio/sites/{site}/brand/img/{sub + '/' if sub else ''}{n}.webp"; p = C[k]['c'][i]
         old = Image.open(dst).size if os.path.exists(dst) else size.get(site, (960, 800)); b = get(p['big'])
         if not b: continue
-        fit(b, *old).save(dst, 'WEBP', quality=80, method=6); cf = f'portfolio/sites/{site}/brand/photos.json'; cr = json.load(open(cf)) if os.path.exists(cf) else {}; cr[f"{sub + '/' if sub else ''}{n}"] = {'by': p['by'], 'url': p['url']}; json.dump(cr, open(cf, 'w'), ensure_ascii=False, indent=0, sort_keys=True); print('ok', k, flush=True)
+        fit(b, *old).save(dst, 'WEBP', quality=80, method=6); cf = f'portfolio/sites/{site}/brand/photos.json'; cr = json.load(open(cf)) if os.path.exists(cf) else {}; cr[f"{sub + '/' if sub else ''}{n}"] = {'by': p['by'], 'url': p['url'], 'lic': p.get('lic', '')}; json.dump(cr, open(cf, 'w'), ensure_ascii=False, indent=0, sort_keys=True); print('ok', k, flush=True)
