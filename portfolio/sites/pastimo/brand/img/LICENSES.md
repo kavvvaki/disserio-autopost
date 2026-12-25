@@ -1,0 +1,3 @@
+- cat/*.webp: Microsoft Fluent Emoji (3D), MIT License, https://github.com/microsoft/fluentui-emoji
+- hero.webp: artwork supplied by the site owner (25.12.2026).
+- h/*.webp: Wikimedia Commons photos, licence and author per photo in h/credits.json (fetched in CI by data/photo_fetch.py).

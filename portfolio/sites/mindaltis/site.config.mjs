@@ -2,7 +2,7 @@ export default {
   id: 'mindaltis',
   host: 'mindaltis.disserio.com',
   brand: { name: 'Mindaltis' },
-  locales: ['en', 'ru', 'es', 'id', 'nl', 'ar', 'it', 'pl', 'tr', 'vi', 'cs', 'th', 'hu', 'ro', 'nb', 'de', 'da', 'fi', 'bg', 'hr', 'sk', 'ms', 'et'], // the other 38 are translated and published by themselves
+  locales: ['en', 'ru', 'es', 'id', 'nl', 'ar', 'it', 'pl', 'tr', 'vi', 'cs', 'th', 'hu', 'ro', 'nb', 'de', 'da', 'fi', 'bg', 'hr', 'sk', 'ms', 'et', 'kk'], // the other 38 are translated and published by themselves
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',
