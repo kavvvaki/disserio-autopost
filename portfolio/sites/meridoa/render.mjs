@@ -26,12 +26,13 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', scr
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="yandex-verification" content="455663ab5b0a2ae9"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${origin}${path}">${link}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Meridoa"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/og.png"><meta property="og:locale" content="${loc}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#eeedf6"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/unbounded-${CYR.has(loc) ? 'cyrillic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets['site.css']}">${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
+<script data-noptimize="1" data-cfasync="false" data-no-defer="1" data-cmp-ab="2">/* Travelpayouts Drive: travel partner links; test robots do not load it */(function(){if(navigator.webdriver)return;var s=document.createElement('script');s.async=1;s.setAttribute('data-cmp-ab','2');s.src='https://emrldco.com/NjI0NTQx.js?t=624541';document.head.appendChild(s)})()</script>
 </head>
 <body class="p-${page}"><a class="skip" href="#main">${esc(N.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Meridoa</b></a><nav class="nav">${main}</nav>
