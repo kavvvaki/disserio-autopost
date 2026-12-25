@@ -18,13 +18,16 @@ def search(q):
         d = get('https://pixabay.com/api/?' + urllib.parse.urlencode({'key': PB, 'q': q, 'image_type': 'photo', 'safesearch': 'true', 'per_page': 6}))
         for p in json.loads(d or b'{}').get('hits', []): out.append({'id': f"pb{p['id']}", 'small': p['webformatURL'], 'big': p['largeImageURL'], 'by': p['user'], 'url': p['pageURL']})
     if len(out) < 3: out += openverse(q)
-    out += commons(q)
+    if len(out) < 2: out += commons(q)
     return out[:8]
-OFF = [0]
-def openverse(q):  # CC0 photographs, no key needed; anonymous use has a daily limit
-    if OFF[0] > 2: return []
-    d = get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm', 'source': 'stocksnap,rawpixel', 'page_size': 6, 'mature': 'false'}), tries=1); OFF[0] = 0 if d else OFF[0] + 1; time.sleep(1)
-    return [{'id': f"ov{p['id']}", 'small': p.get('thumbnail') or p['url'], 'big': p['url'], 'by': p.get('creator') or p['source'], 'url': p['foreign_landing_url'], 'lic': p['license']} for p in json.loads(d or b'{}').get('results', [])]
+def openverse(q):  # CC0 photographs from StockSnap and rawpixel, no key needed; anonymous use allows about 20 requests a minute
+    u = 'https://api.openverse.org/v1/images/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm', 'source': 'stocksnap,rawpixel', 'extension': 'jpg', 'page_size': 14, 'mature': 'false'}); d = None
+    for k in range(3):
+        time.sleep(4); d = get(u, tries=1)
+        if d: break
+        time.sleep(62)
+    r = [p for p in json.loads(d or b'{}').get('results', []) if (p.get('width') or 900) >= 700]; r.sort(key=lambda p: p['source'] != 'stocksnap')
+    return [{'id': f"ov{p['id']}", 'small': p['url'], 'big': p['url'], 'by': p.get('creator') or p['source'], 'url': p['foreign_landing_url'], 'lic': p['license']} for p in r[:8]]
 def commons(q):  # Wikimedia Commons: public domain, CC0, CC BY and CC BY-SA with the author's name
     d = get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': f'{q} filetype:bitmap filemime:jpeg', 'gsrlimit': 12, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1280})); out = []
     for p in sorted(json.loads(d or b'{}').get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99)):
@@ -40,7 +43,7 @@ if sys.argv[1] == 'candidates':
         rows = []
         for n, q in names.items():
             k = f'{g}/{n}'
-            if k in C and C[k].get('q') == q and C[k]['c']: continue
+            if k in C and C[k].get('q') == q and len(C[k]['c']) > 1: continue
             c = search(q); C[k] = {'q': q, 'c': c}; im = Image.new('RGB', (1334, 180), 'white'); d = ImageDraw.Draw(im); d.text((4, 4), n, fill='black')
             for i, p in enumerate(c):
                 b = get(p['small'])
