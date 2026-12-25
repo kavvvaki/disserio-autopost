@@ -115,7 +115,7 @@ if (fd && ft) {
   const thumbUrl = (x, w = 500) => { if (!x.img || !x.ih) return ''; const e = encodeURIComponent(x.img); const ext = x.img.split('.').pop().toLowerCase(); return `https://upload.wikimedia.org/wikipedia/commons/thumb/${x.ih[0]}/${x.ih}/${e}/${w}px-${e}${ext === 'svg' ? '.png' : /tiff?/.test(ext) ? '.jpg' : ''}`; };
   const rank = { root: ft.dataset.family || '', sub: ft.dataset.subfamily || '', genus: ft.dataset.genus || '' };
   const show = (n) => {
-    if (n.kind === 'sp') { const x = n.data; const href = `/${loc}/${x.g}/${entitySlug(lbl(x) || x.tn, x.id)}/`;
+    if (n.kind === 'sp') { const x = n.data; const own = lbl(x); const href = `/${own ? loc : 'en'}/${x.g}/${entitySlug(own || x.l?.en || x.tn, x.id)}/`;
       side.innerHTML = `${x.img ? `<img src="${thumbUrl(x)}" alt="${esc(n.label)}" loading="lazy">` : ''}<h4>${esc(n.label)}</h4><i>${esc(x.tn)}</i><p>${esc(rank.genus)} <i>${esc(n.parent.latin)}</i></p>${x.id === fd.current ? '' : `<a class="btn" href="${href}">${esc(ft.dataset.open || '→')} →</a>`}`;
     } else { const cnt = all.filter((m) => { if (m.kind !== 'sp') return false; let p = m.parent; while (p) { if (p === n) return true; p = p.parent; } return false; }).length;
       side.innerHTML = `<p class="lbl">${esc(rank[n.kind] || '')}</p><h4><i>${esc(n.latin)}</i></h4>${n.label !== n.latin ? `<p>${esc(n.label)}</p>` : ''}<p>${esc((ft.dataset.speciesn || '%n').replace('%n', cnt))}</p>`; }

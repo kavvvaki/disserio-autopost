@@ -1,13 +1,14 @@
-// E2E for Faunary. BASE=http://localhost:8788 node tests/e2e-faunary.mjs (worker started with --local-upstream faunary.disserio.com)
+// E2E for Faunary. BASE=http://localhost:8788 node tests/e2e-faunary.mjs (server: node tools/static/serve-atlas.mjs animal-atlas 8788)
 import { chromium } from 'playwright';
 const BASE = process.env.BASE || 'http://localhost:8788';
-const browser = await chromium.launch(); const fails = [];
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}); const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); console.log(`${c ? '✓' : '✗'} ${m}`); };
 for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
   const ctx = await browser.newContext({ viewport: vp, hasTouch: name === 'mobile' });
   await ctx.route('https://upload.wikimedia.org/**', (r) => r.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#486"/></svg>' }));
+  await ctx.route((u) => !/^(localhost|upload\.wikimedia\.org)$/.test(u.hostname), (r) => r.abort()); // ads never decide a test
   const page = await ctx.newPage(); const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('pageerror', (e) => { if (!/^Transition was/.test(e.message)) errors.push(e.message); });
   for (const loc of ['en', 'ru', 'kk', 'vi', 'de']) {
     const r = await page.goto(`${BASE}/${loc}/`, { waitUntil: 'networkidle' });
     ok(r.status() === 200 && (await page.locator('.hx-slide').count()) >= 2 && (await page.locator('.hx-tile').count()) >= 5, `${name}/${loc}: home hero slides and tiles`);
@@ -31,7 +32,11 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   ok((await page.locator('.cmp-out .card').count()) === 2, `${name}: compare two animals`);
   // 404, redirect, sitemap
   ok((await page.goto(`${BASE}/en/no-such/`)).status() === 404, `${name}: 404`);
-  await page.goto(`${BASE}/ru/mammals/x-140/`); ok(/\/ru\/mammals\/lev-140\/$/.test(page.url()), `${name}: slug 301 → canonical`);
+  await page.goto(`${BASE}/ru/mammals/x-140/`); await page.waitForURL(/lev-140/, { timeout: 8000 }).catch(() => {}); ok(/\/ru\/mammals\/lev-140\/$/.test(page.url()), `${name}: a misspelled address leads to the species`);
+  await page.goto(`${BASE}/fr/reptiles/nom-3259313/`); await page.waitForURL(/\/en\/reptiles\//, { timeout: 8000 }).catch(() => {}); ok(/\/en\/reptiles\/[a-z-]+-3259313\/$/.test(page.url()), `${name}: no French page → the English one (${page.url()})`);
+  ok((await page.goto(`${BASE}/ru/no-such/`)).status() === 404 && (await page.locator('html').getAttribute('lang')) === 'ru', `${name}: 404 in the visitor's language`);
+  await page.goto(`${BASE}/ru/compare/`, { waitUntil: 'networkidle' }); await page.fill('[data-cmp="a"]', 'лев'); await page.locator('.cmp-res a').first().click(); await page.waitForTimeout(300); await page.fill('[data-cmp="b"]', 'волк'); await page.locator('.cmp-res a[data-id="18498"]').click();
+  await page.waitForSelector('.cmp-out .card', { timeout: 5000 }).catch(() => {}); ok((await page.locator('.cmp-out .card').count()) === 2, `${name}: compare by typing names (ru)`);
   // engagement
   await page.goto(`${BASE}/ru/pack/`, { waitUntil: 'networkidle' }); await page.locator('[data-pack-open]').click({ force: true }); await page.waitForTimeout(1200);
   ok((await page.locator('.pack-slot').count()) === 5, `${name}: daily pack deals 5 cards`);

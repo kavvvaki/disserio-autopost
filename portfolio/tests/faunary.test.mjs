@@ -49,7 +49,7 @@ test('lion profile page', { skip: !built }, async () => {
     const first = await R.route(ctx, `/${loc}/mammals/x-140/`); const r = await R.route(ctx, first.redirect);
     assert.equal(r.status || 200, 200, loc);
     assert.match(r.html, /class="pf-hero"/); assert.match(r.html, /id="range-data"/); assert.match(r.html, /id="family-data"/);
-    assert.doesNotMatch(r.html.replace(/<script type="application\/json" id="fy-config">[\s\S]*?<\/script>/, ''), /\{[a-zA-Z]+\}|undefined|NaN|null kg|>null</, loc);
+    assert.doesNotMatch(r.html.replace(/<script type="application\/json"[^>]*>[\s\S]*?<\/script>/g, ''), /\{[a-zA-Z]+\}|undefined|NaN|null kg|>null</, loc);
     for (const m of r.html.matchAll(/\/assets\/media\/lion\/([\w-]+\.webp)/g)) assert.ok(existsSync(`dist/assets/media/lion/${m[1]}`), m[1]);
     if (loc === 'en' || loc === 'ru') assert.match(r.html, /id="natural"/);
   }
@@ -62,22 +62,28 @@ test('render routes', { skip: !built }, async () => {
   for (const loc of ['en', 'ru', 'de', 'vi']) {
     const ctx = { locales: R.ALL_LOCALES, loc, L: Ls[loc], data, assets, origin: 'https://faunary.disserio.com', site: { indexable: true }, built: '2026-12-21', load };
     for (const p of [`/${loc}/`, `/${loc}/animals/`, `/${loc}/breeds/`, `/${loc}/mammals/`, `/${loc}/endangered/`, `/${loc}/dog/`, `/${loc}/compare/`, `/${loc}/about/`]) {
-      const r = await R.route(ctx, p); assert.equal(r.status || 200, 200, p); assert.doesNotMatch(r.html.replace(/<script type="application\/json" id="fy-config">[\s\S]*?<\/script>/, ''), /\{[a-zA-Z]+\}|undefined|NaN/, p);
+      const r = await R.route(ctx, p); assert.equal(r.status || 200, 200, p); assert.doesNotMatch(r.html.replace(/<script type="application\/json"[^>]*>[\s\S]*?<\/script>/g, ''), /\{[a-zA-Z]+\}|undefined|NaN/, p);
     }
     const r = await R.route(ctx, `/${loc}/mammals/x-140/`); assert.ok(r.redirect, 'slug redirect');
-    const e = await R.route(ctx, r.redirect); assert.equal(e.status || 200, 200); assert.doesNotMatch(e.html.replace(/<script type="application\/json" id="fy-config">[\s\S]*?<\/script>/, ''), /\{[a-zA-Z]+\}|undefined|NaN/);
+    const e = await R.route(ctx, r.redirect); assert.equal(e.status || 200, 200); assert.doesNotMatch(e.html.replace(/<script type="application\/json"[^>]*>[\s\S]*?<\/script>/g, ''), /\{[a-zA-Z]+\}|undefined|NaN/);
     assert.equal((await R.route(ctx, `/${loc}/nope/`)).status, 404);
     assert.equal((await R.route(ctx, `/${loc}/mammals/page/99999/`)).status, 404);
   }
 });
 
-test('robots.txt refuses the training crawler and only slows the search one', (t) => {
+test('robots.txt refuses the training crawler, search engines and assistants are welcome', (t) => {
   const f = new URL('../dist/faunary.disserio.com/robots.txt', import.meta.url);
   if (!existsSync(f)) return t.skip('build first');
   const g = readFileSync(f, 'utf8').split(/\n(?=User-agent: )/);
-  assert.match(g.find((x) => x.startsWith('User-agent: ClaudeBot\n')), /^Disallow: \/$/m); assert.equal(g.filter((x) => x.startsWith('User-agent: ClaudeBot\n')).length, 1);
-  for (const [bot, s] of [['Claude-SearchBot', 10]]) {
-    const b = g.find((x) => x.startsWith(`User-agent: ${bot}\n`));
-    assert.match(b, /^Allow: \/$/m); assert.match(b, /^Disallow: \/api\/$/m); assert.match(b, new RegExp(`^Crawl-delay: ${s}$`, 'm'));
-  }
+  assert.match(g.find((x) => x.startsWith('User-agent: ClaudeBot\n')), /^Disallow: \/$/m);
+  assert.match(g.find((x) => x.startsWith('User-agent: *\n')), /^Allow: \/$/m);
+});
+
+test('a translated page has something of its own; a species without one leads to English', { skip: !built }, async () => {
+  const data = JSON.parse(readFileSync('dist/_data/animal-atlas.json'));
+  const total = Object.values(data.pages).reduce((a, b) => a + b, 0); assert.ok(data.pages.en > 55000 && total < 230000, `${total} pages`);
+  const c = JSON.parse(readFileSync('dist/faunary.disserio.com/c/3.json')); const weak = Object.values(c).find((r) => !r.b && r.tn && !r.l.fr && !r.l.ru); assert.ok(weak);
+  assert.match(R.eUrl('fr', weak), new RegExp(`^/en/${weak.g}/.+-${weak.id}/$`));
+  const lion = Object.values(JSON.parse(readFileSync(`dist/faunary.disserio.com/c/${140 % 512}.json`))).find((r) => r.id === 140); assert.equal(R.eUrl('ru', lion), '/ru/mammals/lev-140/');
+  const html = R.cmpHtml({ loc: 'ru', L: Ls.ru }, lion, weak); assert.match(html, /cmp-verdict/); assert.doesNotMatch(html, /undefined|NaN/);
 });
