@@ -41,7 +41,7 @@ const ICO = {
   hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6.5 7-3 0-4.5-1.5-6-4l-1.8-3a1.5 1.5 0 0 1 2.5-1.6L8 15"/>',
   share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 11l7.6-4.5M8.2 13l7.6 4.5"/>',
 };
-const ico = (k, s = 20) => `<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const ico = (k, s = 20) => `<svg class="i i-${k}" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const LOGO = '<svg class="mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FA3"/><stop offset=".5" stop-color="#7B3FF2"/><stop offset="1" stop-color="#4A3AFF"/></linearGradient></defs><path d="M14 58V14a8 8 0 0 1 8-8h14a18 18 0 0 1 0 36H28v8a8 8 0 0 1-14 8z" fill="url(#lg)"/><circle cx="35" cy="24" r="7" fill="#fff"/></svg>';
 const catIcon = (c, s = 44) => `<img class="ci" src="/img/cat/${c}.webp" alt="" width="${s}" height="${s}" loading="lazy" decoding="async">`;
 // A checked Commons photo when there is one; otherwise the hobby's own 3D icon on a soft gradient (Fluent Emoji, MIT).
