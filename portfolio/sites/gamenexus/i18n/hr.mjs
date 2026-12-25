@@ -245,7 +245,7 @@ export default {
   "released": "Izašlo",
   "age": "Dobna granica",
   "series": "Serijal",
-  "dev": "Developer",
+  "dev": "Razvojni tim",
   "players": "Igrači",
   "similar": "Slične igre",
   "shorter": "Manje vremena večeras?",

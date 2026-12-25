@@ -379,7 +379,7 @@ export default {
   "about": [
    "A GameNexusról",
    "A GameNexus egy kérdésre válaszol: mit játssz ma este a rendelkezésre álló időddel és társasággal. A videójátékok és a társasjátékok egy pakliban élnek. A Disserio, a hasznos kis oldalak családjának része.",
-   "Írj az info@soavtor.org címre, ha egy dátum یا tény hibás; a javítás a Wikidatába megy, így mindenkinek segít."
+   "Írj az info@soavtor.org címre, ha egy dátum vagy tény hibás; a javítás a Wikidatába megy, így mindenkinek segít."
   ],
   "privacy": [
    "Adatvédelem",

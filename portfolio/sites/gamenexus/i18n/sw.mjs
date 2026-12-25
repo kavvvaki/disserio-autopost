@@ -131,7 +131,7 @@ export default {
    "Mivutano, giza na hamu ya kuacha taa zikiwa zimewashwa."
   ],
   "puzzle": [
-   "Puzzles",
+   "Mafumbo",
    "Mantiki na nyakati fupi za kuelewa katika vipindi vifupi."
   ],
   "fighting": [
@@ -487,7 +487,7 @@ export default {
   "nav": {
    "top": "Chati za juu",
    "deals": "Punguzo",
-   "play": "Mini-games",
+   "play": "Michezo midogo",
    "tools": "Zana"
   },
   "hero": {
@@ -534,7 +534,7 @@ export default {
    "reviews": "hakiki"
   },
   "play": {
-   "t": "Mini-games",
+   "t": "Michezo midogo",
    "h1": "Mini-games kwa ajili ya wachezaji",
    "lead": "Kisia michezo kutoka picha moja, shinda chati, jaribu kumbukumbu yako. Kitendawili kipya cha kila siku na hali isiyoisha.",
    "guess": [

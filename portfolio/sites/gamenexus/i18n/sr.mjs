@@ -2,7 +2,7 @@
 export default {
  "meta": {
   "name": "Српски",
-  "dir": "ltr"
+  "dir": "лтр"
  },
  "nav": {
   "pick": "Вечерас",
@@ -60,7 +60,7 @@ export default {
   "q": "Ко игра?",
   "o": {
    "solo": "Само ја",
-   "duo": " nas двоје",
+   "duo": " нас двоје",
    "group": "Друштво",
    "kids": "Са децом"
   }
@@ -243,224 +243,224 @@ export default {
   "modes": "Како играш",
   "platforms": "Платформе",
   "released": "Изашло",
-  "age": "Starosna ocena",
-  "series": "Serijal",
-  "dev": "Gejmerski studio",
-  "players": "Igrači",
-  "similar": "Slične igre",
-  "shorter": "Manje vremena večeras?",
-  "more": "Još {g}",
-  "about": "{name}: {genres}. Izlazi {date}.",
-  "aboutDev": " Napravio {dev}.",
-  "aboutSeries": " Deo {series} serijala.",
-  "sessionLine": "Jedna sesija obično traje oko {t}; ukupno je {len}.",
-  "playLine": "Možeš da igraš {modes}.",
-  "ageLine": "Ocena {a}+.",
-  "noAge": "Nema starosne ocene u našim podacima.",
-  "estNote": "Dužina sesije i cele igre su naše procene za ovu vrstu igre, a ne izmereno vreme igranja.",
+  "age": "Старосна оцена",
+  "series": "Серијал",
+  "dev": "Гејмерски студио",
+  "players": "Играчи",
+  "similar": "Сличне игре",
+  "shorter": "Мање времена вечерас?",
+  "more": "Још {g}",
+  "about": "{name}: {genres}. Излази {date}.",
+  "aboutDev": " Направио {dev}.",
+  "aboutSeries": " Део {series} серијала.",
+  "sessionLine": "Једна сесија обично траје око {t}; укупно је {len}.",
+  "playLine": "Можеш да играш {modes}.",
+  "ageLine": "Оцена {a}+.",
+  "noAge": "Нема старосне оцене у нашим подацима.",
+  "estNote": "Дужина сесије и целе игре су наше процене за ову врсту игре, а не измерено време играња.",
   "status": {
-   "playing": "Igram",
-   "want": "Želim da igram",
-   "done": "Prešao",
-   "dropped": "Odustao"
+   "playing": "Играм",
+   "want": "Желим да играм",
+   "done": "Прешао",
+   "dropped": "Одустао"
   },
-  "statusQ": "Na mojoj listi",
-  "removed": "Uklonjeno sa moje liste",
-  "title": "{name} ({y}): koliko traje sesija i s kim igrati",
-  "metaDesc": "{name}: {genres}. Jedna sesija oko {t} (procena), {modes}. Platforme: {p}."
+  "statusQ": "На мојој листи",
+  "removed": "Уклоњено са моје листе",
+  "title": "{name} ({y}): колико траје сесија и с ким играти",
+  "metaDesc": "{name}: {genres}. Једна сесија око {t} (процена), {modes}. Платформе: {p}."
  },
  "tabletop": {
-  "title": "Društvene igre po broju igrača i vremenu | GameNexus",
-  "description": "Izaberi društvenu igru za dvoje, društvo ili decu: broj igrača, trajanje i uzrast sa Wikidata, oko 250 igara od šaha do Katana.",
-  "h1": "Društvene igre",
-  "lead": "Koliko vas je i koliko imate vremena?",
-  "count": "{n} društvenih igara",
-  "pq": "Igrači",
-  "any": "Bilo koliko",
-  "len": "Trajanje",
-  "noLen": "oko {t}",
-  "ageQ": "Uzrast",
+  "title": "Друштвене игре по броју играча и времену | GameNexus",
+  "description": "Изабери друштвену игру за двоје, друштво или децу: број играча, трајање и узраст са Wikidata, око 250 игара од шаха до Катана.",
+  "h1": "Друштвене игре",
+  "lead": "Колико вас је и колико имате времена?",
+  "count": "{n} друштвених игара",
+  "pq": "Играчи",
+  "any": "Било колико",
+  "len": "Трајање",
+  "noLen": "око {t}",
+  "ageQ": "Узраст",
   "about": "{name}: {players}.",
-  "lenLine": "Igra traje {t}.",
-  "ageLine": "Od {a} godina.",
-  "est": "Trajanje je naša procena kada izdavač nije naveo podatke na Wikidata.",
-  "title1": "{name}: igrači, trajanje i uzrast",
-  "metaDesc": "{name}: {players}, igra traje {t}. Kome odgovara i šta igrati sledeće."
+  "lenLine": "Игра траје {t}.",
+  "ageLine": "Од {a} година.",
+  "est": "Трајање је наша процена када издавач није навео податке на Wikidata.",
+  "title1": "{name}: играчи, трајање и узраст",
+  "metaDesc": "{name}: {players}, игра траје {t}. Коме одговара и шта играти следеће."
  },
  "genre": {
-  "title": "{g}: šta igrati večeras | GameNexus",
+  "title": "{g}: шта играти вечерас | GameNexus",
   "h1": "{g}",
-  "count": "{n} igara",
-  "session": "Jedna sesija obično traje oko {t}.",
-  "top": "Najpoznatije",
-  "recent": "Najnovije"
+  "count": "{n} игара",
+  "session": "Једна сесија обично траје око {t}.",
+  "top": "Најпознатије",
+  "recent": "Најновије"
  },
  "platform": {
-  "title": "Šta igrati na {p} | GameNexus",
-  "h1": "Šta igrati na {p}",
-  "lead": "{n} poznatih igara na {p}, poređanih tako da možeš da biraš po vremenu i društvu."
+  "title": "Шта играти на {p} | GameNexus",
+  "h1": "Шта играти на {p}",
+  "lead": "{n} познатих игара на {p}, поређаних тако да можеш да бираш по времену и друштву."
  },
  "lists": {
   "short": [
-   "Kratke sesije",
-   "Igre koje možeš da pokreneš na 15–20 minuta i odigraš punu partiju."
+   "Кратке сесије",
+   "Игре које можеш да покренеш на 15–20 минута и одиграш пуну партију."
   ],
   "coop": [
-   "Ko-op za dvoje",
-   "Igraj na istoj strani sa prijateljem ili partnerom."
+   "Ко-оп за двоје",
+   "Играј на истој страни са пријатељем или партнером."
   ],
   "kids": [
-   "Sa decom",
-   "Prilagođeno deci ili napravljeno za porodice."
+   "Са децом",
+   "Прилагођено деци или направљено за породице."
   ],
   "party": [
-   "Za društvo",
-   "Jedan ekran, nekoliko ljudi, brze partije."
+   "За друштво",
+   "Један екран, неколико људи, брзе партије."
   ]
  },
  "calendar": {
-  "title": "Nadolazeće video igre | GameNexus",
-  "description": "Nove igre koje stižu narednih meseci: datumi, žanrovi i platforme sa Wikidata. Samo originalna izdanja, bez portova.",
-  "h1": "Uskoro",
-  "lead": "Prva izdanja su pred nama. Datumi su sa Wikidata i mogu se promeniti.",
-  "year": "Nekad tokom {y}",
-  "note": "Samo igre čije prvo izdanje tek sledi. Portovi starijih igara su izostavljeni."
+  "title": "Надолазеће видео игре | GameNexus",
+  "description": "Нове игре које стижу наредних месеци: датуми, жанрови и платформе са Wikidata. Само оригинална издања, без портова.",
+  "h1": "Ускоро",
+  "lead": "Прва издања су пред нама. Датуми су са Wikidata и могу се променити.",
+  "year": "Некад током {y}",
+  "note": "Само игре чије прво издање тек следи. Портови старијих игара су изостављени."
  },
  "collection": {
-  "title": "Moje igre — GameNexus",
-  "description": "Tvoja lista: šta igraš, šta želiš da igraš i šta si prešao. Čuva se u tvom pretraživaču.",
-  "h1": "Moje igre",
-  "lead": "Tvoja lista živi u ovom pretraživaču. Izbor je koristi: prešle igre se preskaču.",
-  "empty": "Ovde još uvek nema ničega. Dodaj igre sa bilo koje kartice ili iz izbora.",
-  "count": "{n} igara",
-  "export": "Preuzmi moju listu",
-  "import": "Učitaj listu",
-  "clear": "Obriši moju listu",
-  "cleared": "Tvoja lista je obrisana.",
-  "limit": "Besplatne liste čuvaju do {n} igara. Pro uklanja ograničenje."
+  "title": "Моје игре — GameNexus",
+  "description": "Твоја листа: шта играш, шта желиш да играш и шта си прешао. Чува се у твом претраживачу.",
+  "h1": "Моје игре",
+  "lead": "Твоја листа живи у овом претраживачу. Избор је користи: прешле игре се прескачу.",
+  "empty": "Овде још увек нема ничега. Додај игре са било које картице или из избора.",
+  "count": "{n} игара",
+  "export": "Преузми моју листу",
+  "import": "Учитај листу",
+  "clear": "Обриши моју листу",
+  "cleared": "Твоја листа је обрисана.",
+  "limit": "Бесплатне листе чувају до {n} игара. Pro уклања ограничење."
  },
  "catalog": {
-  "title": "Sve igre: pretraga po žanru, platformi i igračima | GameNexus",
-  "description": "Pretraži oko 2.600 poznatih video igara po žanru, platformi, režimu i uzrastu, uz našu procenu trajanja jedne sesije.",
-  "h1": "Sve igre",
-  "lead": "Pretraži i filtriraj. Otvori bilo koju igru da vidiš karticu.",
-  "count": "{n} igara",
+  "title": "Све игре: претрага по жанру, платформи и играчима | GameNexus",
+  "description": "Претражи око 2.600 познатих видео игара по жанру, платформи, режиму и узрасту, уз нашу процену трајања једне сесије.",
+  "h1": "Све игре",
+  "lead": "Претражи и филтрирај. Отвори било коју игру да видиш картицу.",
+  "count": "{n} игара",
   "sort": {
-   "pop": "Najpoznatije",
-   "new": "Najnovije",
-   "old": "Najstarije",
+   "pop": "Најпознатије",
+   "new": "Најновије",
+   "old": "Најстарије",
    "az": "A–Z"
   },
-  "more": "Prikaži još",
-  "filters": "Filteri"
+  "more": "Прикажи још",
+  "filters": "Филтери"
  },
  "pro": {
   "title": "GameNexus Pro",
-  "description": "Statistika za tvoje igre, grupni izbori za prijatelje i velike kolekcije. Uskoro.",
+  "description": "Статистика за твоје игре, групни избори за пријатеље и велике колекције. Ускоро.",
   "h1": "GameNexus Pro",
-  "lead": "Za one čija je lista porasla.",
+  "lead": "За оне чија је листа порасла.",
   "items": [
-   "Statistika: žanrovi, sesije i pređene igre po godinama",
-   "Grupni izbor: svačija lista na jednom mestu, a izbor prikazuje igre koje svi posedujete",
-   "Kolekcije veće od 50 igara",
-   "Tvoja lista na svim tvojim uređajima"
+   "Статистика: жанрови, сесије и пређене игре по годинама",
+   "Групни избор: свачија листа на једном месту, а избор приказује игре које сви поседујете",
+   "Колекције веће од 50 игара",
+   "Твоја листа на свим твојим уређајима"
   ],
-  "price": "{p} mesečno",
-  "off": "Plaćanja se otvaraju uskoro. Sve ostalo na sajtu je besplatno.",
-  "refund": "Ako nešto pođe po zlu, piši na info@soavtor.org u roku od 14 dana za povraćaj novca."
+  "price": "{p} месечно",
+  "off": "Плаћања се отварају ускоро. Све остало на сајту је бесплатно.",
+  "refund": "Ако нешто пође по злу, пиши на info@soavtor.org у року од 14 дана за повраћај новца."
  },
  "pages": {
   "method": [
-   "Kako izbor radi",
-   "Uzimamo oko 2.600 video igara i 250 društvenih igara koje su dobro poznate na Vikipedijama. Naslovi, datumi izlaska, žanrovi, platforme, režimi i starosne ocene dolaze sa Wikidata, otvorene baze podataka koja stoji iza Vikipedije (CC0).",
-   "Svaka igra pripada jednoj ili više vrsta igara (avantura, strategija, trke itd.). Za svaku vrstu procenjujemo koliko obično traje jedna sesija i koliko igra traje ukupno. Ovo su naše procene, a ne izmereno vreme igranja, i svaka kartica to naglašava.",
-   "Izbor zadržava igre koje odgovaraju tvom vremenu, društvu i platformama, rangira ih po raspoloženju i poznatosti, dodaje element slučajnosti i obezbeđuje da tri kartice budu različite. „Nešto novo“ favorizuje manje poznate i novije igre."
+   "Како избор ради",
+   "Узимамо око 2.600 видео игара и 250 друштвених игара које су добро познате на Википедијама. Наслови, датуми изласка, жанрови, платформе, режими и старосне оцене долазе са Wikidata, отворене базе података која стоји иза Википедије (CC0).",
+   "Свака игра припада једној или више врста игара (авантура, стратегија, трке итд.). За сваку врсту процењујемо колико обично траје једна сесија и колико игра траје укупно. Ово су наше процене, а не измерено време играња, и свака картица то наглашава.",
+   "Избор задржава игре које одговарају твом времену, друштву и платформама, рангира их по расположењу и познатости, додаје елемент случајности и обезбеђује да три картице буду различите. „Нешто ново“ фаворизује мање познате и новије игре."
   ],
   "about": [
-   "O sajtu GameNexus",
-   "GameNexus odgovara na jedno pitanje: šta igrati večeras sa vremenom i ljudima koje imaš. Video igre i društvene igre žive u istom špilu. Deo je projekta Disserio, porodice malih korisnih sajtova.",
-   "Piši na info@soavtor.org ako je neki datum ili podatak netačan; ispravka ide na Wikidata, tako da pomaže svima."
+   "О сајту GameNexus",
+   "GameNexus одговара на једно питање: шта играти вечерас са временом и људима које имаш. Видео игре и друштвене игре живе у истом шпилу. Део је пројекта Диссерио, породице малих корисних сајтова.",
+   "Пиши на info@soavtor.org ако је неки датум или податак нетачан; исправка иде на Wikidata, тако да помаже свима."
   ],
   "privacy": [
-   "Privatnost",
-   "Nema kreiranja naloga. Tvoja lista i izbor platformi ostaju u tvom pretraživaču (localStorage). Deljeni link izbora sadrži samo ID-jeve igara.",
-   "Plaćanja se, kada budu omogućena, obavljaju preko Paddle ili Robokassa servisa; mi nikada ne vidimo brojeve kartica. Informativne stranice mogu prikazati jednu reklamu partnerske mreže koja koristi kolačiće. Izbor i tvoja lista nikada ne prikazuju reklame."
+   "Приватност",
+   "Нема креирања налога. Твоја листа и избор платформи остају у твом претраживачу (лоцалСтораге). Дељени линк избора садржи само ИД-јеве игара.",
+   "Плаћања се, када буду омогућена, обављају преко Paddle или Робокасса сервиса; ми никада не видимо бројеве картица. Информативне странице могу приказати једну рекламу партнерске мреже која користи колачиће. Избор и твоја листа никада не приказују рекламе."
   ],
   "terms": [
-   "Uslovi",
-   "GameNexus služi za izbor igara i vođenje liste. Dužine trajanja su procenjene. Nazivi igara i zaštitni znaci pripadaju njihovim vlasnicima; ne prikazujemo slike omota.",
-   "Pro je mesečna pretplata koju možeš otkazati u bilo kom trenutku; piši u roku od 14 dana od uplate za povraćaj novca."
+   "Услови",
+   "GameNexus служи за избор игара и вођење листе. Дужине трајања су процењене. Називи игара и заштитни знаци припадају њиховим власницима; не приказујемо слике омота.",
+   "Pro је месечна претплата коју можеш отказати у било ком тренутку; пиши у року од 14 дана од уплате за повраћај новца."
   ],
   "contact": [
-   "Kontakt",
-   "Piši na info@soavtor.org. Čitamo svaku poruku."
+   "Контакт",
+   "Пиши на info@soavtor.org. Читамо сваку поруку."
   ]
  },
  "footer": {
-  "about": "Šta igrati večeras: video igre i društvene igre po vremenu, raspoloženju i društvu.",
-  "links": "Pregledaj",
-  "legal": "O nama"
+  "about": "Шта играти вечерас: видео игре и друштвене игре по времену, расположењу и друштву.",
+  "links": "Прегледај",
+  "legal": "О нама"
  },
  "v2": {
-  "tagline": "Igraj. Istražuj. Otkrivaj.",
+  "tagline": "Играј. Истражуј. Откривај.",
   "nav": {
-   "home": "Početna",
-   "games": "Video igre",
-   "board": "Društvene igre",
-   "explore": "Istraži",
-   "library": "Moja biblioteka"
+   "home": "Почетна",
+   "games": "Видео игре",
+   "board": "Друштвене игре",
+   "explore": "Истражи",
+   "library": "Моја библиотека"
   },
   "search": {
-   "ph": "Pretraži igre, žanrove ili serijale…",
-   "none": "Nema igara koje odgovaraju",
-   "all": "Svi rezultati"
+   "ph": "Претражи игре, жанрове или серијале…",
+   "none": "Нема игара које одговарају",
+   "all": "Сви резултати"
   },
   "hero": [
    [
-    "Istraži nove svetove",
-    "Pronađi pravu igru za večeras: epska avantura, brza partija ili opuštajuća slagalica.",
-    "Započni istraživanje"
+    "Истражи нове светове",
+    "Пронађи праву игру за вечерас: епска авантура, брза партија или опуштајућа слагалица.",
+    "Започни истраживање"
    ],
    [
-    "Naučna fantastika večeras?",
-    "Pucačine, strategije i svemirska putovanja, poređana po tome koliko traje jedna sesija.",
-    "Pogledaj pucačine"
+    "Научна фантастика вечерас?",
+    "Пуцачине, стратегије и свемирска путовања, поређана по томе колико траје једна сесија.",
+    "Погледај пуцачине"
    ],
    [
-    "Udobno veče kod kuće",
-    "Kratke, mirne igre za vreme koje stvarno imaš.",
-    "Kratke sesije"
+    "Удобно вече код куће",
+    "Кратке, мирне игре за време које стварно имаш.",
+    "Кратке сесије"
    ]
   ],
-  "prev": "Prethodna",
-  "next": "Sledeća",
-  "slide": "Slajd {n}",
+  "prev": "Претходна",
+  "next": "Следећа",
+  "slide": "Слајд {n}",
   "quick": {
-   "t": "Brza igra",
-   "s": "Odgovori na tri pitanja i dobij tri igre.",
-   "go": "Izaberi moje igre",
-   "step": "Korak {n} od 3",
-   "result": "Tvoja tri izbora za večeras"
+   "t": "Брза игра",
+   "s": "Одговори на три питања и добиј три игре.",
+   "go": "Изабери моје игре",
+   "step": "Корак {n} од 3",
+   "result": "Твоја три избора за вечерас"
   },
   "vibe": {
-   "t": "Izaberi atmosferu",
-   "all": "Sve vrste"
+   "t": "Изабери атмосферу",
+   "all": "Све врсте"
   },
   "top": {
-   "t": "Najpoznatije",
-   "note": "Rangirano po tome koliko Vikipedija piše o igri.",
-   "all": "Prikaži sve"
+   "t": "Најпознатије",
+   "note": "Рангирано по томе колико Википедија пише о игри.",
+   "all": "Прикажи све"
   },
   "explore": {
-   "t": "Istraži",
-   "s": "Vrste igara, platforme, kolekcije i nadolazeća izdanja.",
-   "kinds": "Vrste igara",
-   "plats": "Platforme",
-   "lists": "Kolekcije"
+   "t": "Истражи",
+   "s": "Врсте игара, платформе, колекције и надолазећа издања.",
+   "kinds": "Врсте игара",
+   "plats": "Платформе",
+   "lists": "Колекције"
   },
   "board": {
-   "t": "Otkrij društvene igre",
-   "s": "Класиčne и модне игре за двоје, друштво или децу.",
+   "t": "Откриј друштвене игре",
+   "s": "Класичне и модне игре за двоје, друштво или децу.",
    "c": "Истражи друштвене игре",
    "search": "Претражи друштвене игре",
    "dur": "Трајање",
@@ -658,7 +658,7 @@ export default {
   },
   "game": {
    "trailer": "Трејлер",
-   "shots": "Сکرینшотови",
+   "shots": "Скриншотови",
    "req": "Минимални PC хардверски захтеви",
    "buy": "На {store}",
    "online": "Играју сада",
@@ -674,7 +674,7 @@ export default {
    "t": "Алати",
    "s": "Бирач превлачењем, рулет, тир листа и поређење."
   },
-  "img": "Уметност игре, сکرینшотови и трејлери су званични материјали продавница (Steam, Nintendo eShop, Microsoft Store), © њихови издавачи.",
+  "img": "Уметност игре, скриншотови и трејлери су званични материјали продавница (Steam, Nintendo еСхоп, Мицрософт Сторе), © њихови издавачи.",
   "snap": "Снимак {d}",
   "region": "Цене за",
   "more": "Још"
@@ -831,7 +831,7 @@ export default {
   },
   "privacy": [
    "Приватност",
-   "Без налога, ваша листа, XP и подешавања остају у вашем прегледавачу (localStorage).",
+   "Без налога, ваша листа, XP и подешавања остају у вашем прегледавачу (лоцалСтораге).",
    "Са налогом чувамо твој надимак, хеш твоје лозинке (никад саму лозинку), твоју библиотеку, XP, столове, анкете и поруке. Passkeys чувају само јавни кључ. Пријава преко Google-а нам даје ID од Google-а, а не твоју лозинку.",
    "Плаћања иду преко Kaspi-ја или Paddle-а; бројеве картица никад не видимо. Слике и трејлери игара се учитавају са нашег сајта и са продавница. Неке странице приказују партнерске огласе који могу користити колачиће; Pro их искључује.",
    "За брисање налога и података, пиши на info@soavtor.org са било које адресе са својим надимком."
