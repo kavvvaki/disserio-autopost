@@ -23,6 +23,7 @@
       const d = document.createElement("div"); d.className = "k-offer"; d.lang = c; d.dir = /^(ar|he|fa)$/.test(c) ? "rtl" : "ltr";
       const g = a.cloneNode(true), x = document.createElement("button"); g.removeAttribute("aria-current"); g.textContent = `${a.textContent} →`; g.addEventListener("click", () => store.set("lang", c)); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "×"); x.onclick = () => { store.set("lang-offer", "1"); d.remove(); };
       d.append(g, x); document.body.append(d);
+      document.addEventListener("pointerdown", (e) => { if (!d.contains(e.target)) d.remove(); }, { once: true, capture: true }); // already using the page: the offer steps aside
     }
   }
 

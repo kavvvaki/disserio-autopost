@@ -92,4 +92,4 @@ h1,h2,h3,h4{margin:0;line-height:1.12;font-feature-settings:"liga" 0,"calt" 0}
 .k-404 h1{margin-top:8px;font-size:clamp(1.8rem,1.2rem + 2vw,2.8rem)}
 .k-404 p{color:var(--ink-2,inherit);line-height:1.6}
 
-.k-offer{position:fixed;inset-inline-start:12px;bottom:12px;z-index:60;display:flex;align-items:center;background:#12201c;color:#fff;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);font:600 15px/1 var(--body,system-ui)}.k-offer a{color:#fff;text-decoration:none;padding:14px 4px 14px 18px}.k-offer button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+.k-offer{position:fixed;inset-inline-start:12px;bottom:12px;z-index:9;display:flex;align-items:center;background:#12201c;color:#fff;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);font:600 15px/1 var(--body,system-ui)}.k-offer a{color:#fff;text-decoration:none;padding:14px 4px 14px 18px}.k-offer button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
