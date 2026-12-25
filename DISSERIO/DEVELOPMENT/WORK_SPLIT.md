@@ -48,17 +48,17 @@
 4. Окно уходит само через 20 секунд, по Escape или после нажатия мимо него.
 5. **Клик вокруг рекламы.** Владелец хочет, чтобы и он вёл к рекламодателю. Своим кодом это НЕ делать (подставные переходы, невидимые накладки, программные клики по баннеру): это накрутка, за неё блокируют аккаунт. Честный способ один: формат Adsterra Popunder. Google запрещает AdSense на сайтах с popunder. **Решение владельца 25.12.2026: оставляем Google, Popunder не включать нигде.** Нажатие мимо окна просто убирает его.
 6. Казино и ставки специально не подключать: в Казахстане их реклама на онлайн-платформах запрещена, а владелец — казахстанский ИП. Реклама для взрослых выключена.
-7. Social Bar не использовать: он сам встаёт сверху и пропадает после 5 показов за 2 часа.
+7. **Social Bar идёт вторым (решение владельца 25.12.2026).** Сначала большое окно; когда оно ушло (или баннер не пришёл), один раз на странице появляется собственная реклама Adsterra. Нужен ключ `social`. Вид, место и клики определяет сама Adsterra: не двигать, не увеличивать, не накрывать, её предел 5 показов за 2 часа не сбрасывать. Вместе с окном не показывать.
 8. Где на странице инструмент или игра и блоки мешают, ставить только окно: `popOnly()` из `siteads.mjs` (так на BioSphere). Без рекламы остаются: приватность, условия, контакты, оплата, оплаченный отчёт, страница безопасности Pulsaterra. На Amoria, PersonaScope и GameNexus действует их список `NO_ADS`.
 9. Свою рекламу не нажимать, даже для проверки. Один блок Adsterra нельзя ставить на два сайта.
 
-**Как подключить сайт.** Код уже есть, своего не писать: `portfolio/tools/adx.mjs` (окно и блоки) и `portfolio/tools/siteads.mjs` (одна строка в шаблоне: `${siteAds(CFG, loc, path)}` сразу после `</main>`). Ключи в `site.config.mjs`: `ads: { adsterra: { native, b300, b728, b320, pop } }`, где `pop` — ключ блока 300×250 для окна (можно тот же, что `b300`). На платном сайте достаточно `native` и `pop`. Когда ключи появились, добавить абзац о рекламе в политику приватности (`tools/adtext.mjs`).
+**Как подключить сайт.** Код уже есть, своего не писать: `portfolio/tools/adx.mjs` (окно и блоки) и `portfolio/tools/siteads.mjs` (одна строка в шаблоне: `${siteAds(CFG, loc, path)}` сразу после `</main>`). Ключи в `site.config.mjs`: `ads: { adsterra: { native, b300, b728, b320, pop, social } }`, где `pop` — ключ блока 300×250 для окна (можно тот же, что `b300`). На платном сайте достаточно `native`, `pop` и `social`. Когда ключи появились, добавить абзац о рекламе в политику приватности (`tools/adtext.mjs`).
 **Проверка:** `node tools/pop-check.mjs`, `tests/adpop.test.mjs`, `tests/paid-sites-ads.test.mjs`, затем живой сайт.
 
 **Где окно есть:** Faunary, planner, BioSphere, Mycora, Stellary, Tintory, Corporate BS, Spend It All, Normal Life Office, Onomia, Amoria, Mechanica (Onomia, Amoria и Mechanica обновляются 25.12). У Herbaria ключи есть, сайт не опубликован.
 
-**Задание Клоду Б, Adsterra (категория Other, без рекламы для взрослых, новые условия без владельца не принимать).** Добавить сайты и создать блоки Native и 300×250:
-- в первую очередь: personascope (нужен только 300×250), gamenexus, orbiddle, nadiroc, evolunda, stowaria, mindaltis, meridoa, vallisea, pulsaterra, strutvia, atomerra, brickyear;
+**Задание Клоду Б, Adsterra (категория Other, без рекламы для взрослых, новые условия без владельца не принимать).** Добавить сайты и создать блоки Native, 300×250 и Social Bar:
+- в первую очередь: personascope (нужны 300×250 и Social Bar), amoria и mechanica (нужен только Social Bar), gamenexus, orbiddle, nadiroc, evolunda, stowaria, mindaltis, meridoa, vallisea, pulsaterra, strutvia, atomerra, brickyear;
 - затем 26 сайтов услуг и инструментов: science, engineering, software, automation, social, business, 3d, technical, write, images, video, convert, cad, seo, post, shop, dev, plant, study, bots, store, studio, room, passport, visibility, grow (`.disserio.com`). Окно в их шаблон встроит Клод А, когда будут ключи.
 Ключи записать в раздел 8. Свои сайты Клод Б вписывает сам, остальные вписывает Клод А.
 
