@@ -38,4 +38,4 @@ test('every page shows it once, up to the Social Bar cap', () => { const w = wor
 test('the next page shows it again', () => { const w = world(); w.visit(60); w.visit(60); assert.equal(w.shows, 2); });
 test('a long day has a ceiling', () => { const w = world(); for (let i = 0; i < 300; i++) w.visit(120); assert.ok(w.shows >= 3 && w.shows <= POP.perDay + 1, String(w.shows)); });
 test('sites without the pop-up key are untouched', () => { assert.equal(JSON.parse(adxBlock({ ...keys, social: undefined }, 'en').match(/data-adx='([^']*)'/)[1]).sb, null); });
-test('no window or cross of our own: the network handles its ad', () => { for (const x of ['data-adx-sheet', 'Close', '\u00d7']) assert.ok(!adxBlock({ ...keys, b300: 'k2' }, 'en').includes(x), x); });
+test('the large window has no cross and no button', () => { const h = adxBlock({ ...keys, b300: 'k2' }, 'en'); assert.ok(h.includes('data-adx-sheet')); for (const x of ["createElement('button')", '\u00d7', '\\u00d7']) assert.ok(!h.includes(x), x); });
