@@ -14,6 +14,25 @@ const ABOUT = {
   'amoria-extra': 'a warm site for couples: compatibility by zodiac signs and Chinese animals, tests for two, a game about ten years together. These are the longer texts; keep them gentle and concrete, speak to both partners, use the usual names of the animals of the Chinese calendar in this language',
   'color-lab': 'a colour laboratory: palettes, contrast check, colour names, gradients. Use the usual terms of designers',
   'color-lab-extra': 'a colour laboratory for designers: how to use a palette generator, contrast checker, colour converter, image colour picker and gradient maker. Use the usual terms of web designers',
+  // free tools of the family, ecosystem/sites/<name>/i18n
+  'u-_kit': "the common frame of a family of free online tools: menu, theme, order form, messages about sending a request, names of the sites in the family (keep them short, one or two words)",
+  'u-bots': "a builder of Telegram bot scenarios: a scheme of steps, a live chat preview, export of code",
+  'u-cad': "a 3D model viewer in the browser: STEP, STL, OBJ, section, measuring, volume and mass",
+  'u-convert': "converting PDF and pictures in the browser: merge, split, rotate, to images and back; files are not uploaded",
+  'u-dev': "developer tools in the browser: JSON, YAML, JWT, regex, cron, Base64, SQL, diff. Use the usual terms of programmers and leave names of formats as they are",
+  'u-grow': "a growth diary of a channel in social networks: best time, formats, before and after a decision, A/B test of titles",
+  'u-passport': "a register of equipment with QR codes, maintenance schedule and a repair log (CMMS). Use the usual terms of maintenance engineers",
+  'u-plant': "equipment tags with QR codes and engineering calculators: electricity, pumps, units",
+  'u-post': "a planner of social media posts: week, calendar, hashtags, link page, UTM",
+  'u-room': "rehearsal of a speech, a thesis defence or an interview: questions, timer, analysis of answers",
+  'u-seo': "a check of a web page for search and AI answers, meta tags with preview, robots.txt and llms.txt. Use the usual terms of SEO",
+  'u-shop': "for marketplace sellers: unit economics of a sale, markup and margin, product listing, feed, invoice",
+  'u-store': "free templates of spreadsheets with formulas and drawing frames",
+  'u-studio': "one post prepared for all social networks: preview, cropping, approval",
+  'u-study': "for students and researchers: a reference by DOI in GOST, APA and MLA, flash cards, statistics, checking of formatting",
+  'u-video': "subtitles on a timeline, speech recognition in the browser, screen recording, trimming of sound",
+  'u-visibility': "how AI assistants mention a brand: questions, answers, share of mentions against competitors",
+  'u-write': "a text corrector with notes in the margin, a counter of characters, change of case, transliteration",
   'home-planner': 'a free room planner: furniture layouts checked for walkways, doors and drawers, and a "will it fit" calculator. Names of furniture as shops use them; units of measure as usual in the country',
   'animal-atlas': 'an atlas of animals and breeds with collectible cards, a quiz and a size comparison. Use the usual names of animal groups and IUCN categories as national red lists use them',
   meridoa: 'a travel planner with a world map: when the weather suits, how long the day is, a route and a budget',
@@ -29,8 +48,8 @@ const ABOUT = {
 };
 const [site, list] = process.argv.slice(2), ALL = 'de es fr pt it tr uk kk pl nl zh ja ko ar hi id vi th cs sv he fa ro hu el fi da nb sk hr sr bg ms lt lv et bn sw'.split(' '); if (!ABOUT[site]) throw new Error(`no such site: ${site}`);
 // Folder of the texts: mindaltis-more lives inside mindaltis, every other name is the folder itself. Names of the sites as visitors see them.
-const PACK = { 'spend-it-all-goods': 'spend-it-all/goods', 'corporate-bs-words': 'corporate-bs/words', 'amoria-extra': 'amoria/extra', 'color-lab-extra': 'color-lab/extra' }, DIR = PACK[site] || (site.startsWith('mindaltis-') ? site.replace('-', '/') : site), NAMES = { 'corporate-bs': 'Corporate B.S.', 'spend-it-all': 'Spend It All', 'spend-it-all-goods': 'Spend It All', 'corporate-bs-words': 'Corporate B.S.', 'amoria-extra': 'Amoria', 'color-lab': 'Tintory', 'color-lab-extra': 'Tintory', 'home-planner': 'Roomtrace', 'animal-atlas': 'Faunary' };
-const I = join(dirname(fileURLToPath(import.meta.url)), `../sites/${DIR}/i18n`), W = join(I, 'work'), load = async (l) => (await import(`../sites/${DIR}/i18n/${l}.mjs`)).default, EN = await load('en'), en = flat(EN), ru = flat(await load('ru')), Name = NAMES[site] || site[0].toUpperCase() + site.split('-')[0].slice(1);
+const PACK = { 'spend-it-all-goods': 'spend-it-all/goods', 'corporate-bs-words': 'corporate-bs/words', 'amoria-extra': 'amoria/extra', 'color-lab-extra': 'color-lab/extra' }, DIR = PACK[site] || (site.startsWith('u-') && `../../ecosystem/sites/${site.slice(2)}`) || (site.startsWith('mindaltis-') ? site.replace('-', '/') : site), NAMES = { 'corporate-bs': 'Corporate B.S.', 'spend-it-all': 'Spend It All', 'spend-it-all-goods': 'Spend It All', 'corporate-bs-words': 'Corporate B.S.', 'amoria-extra': 'Amoria', 'color-lab': 'Tintory', 'color-lab-extra': 'Tintory', 'home-planner': 'Roomtrace', 'animal-atlas': 'Faunary' };
+const I = join(dirname(fileURLToPath(import.meta.url)), `../sites/${DIR}/i18n`), W = join(I, 'work'), load = async (l) => (await import(`../sites/${DIR}/i18n/${l}.mjs`)).default, EN = await load('en'), en = flat(EN), ru = flat(await load('ru')), Name = NAMES[site] || (site.startsWith('u-') && 'DISSERIO') || site[0].toUpperCase() + site.split('-')[0].slice(1);
 // The same in English and Russian: names, signs and numbers. No language changes them.
 const same = Object.fromEntries(Object.keys(en).filter((k) => en[k] === ru[k]).map((k) => [k, en[k]])), keys = Object.keys(en).filter((k) => !(k in same));
 const build = (o, t, p = '') => { const f = (v, k) => (typeof v === 'string' ? t[p + k] : v && typeof v === 'object' ? build(v, t, `${p}${k}.`) : v); return Array.isArray(o) ? o.map(f) : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v, k)])); };

@@ -8,7 +8,7 @@ from t_studio import S, LINKNOTE, CTA  # noqa: E402
 
 E = kit.E
 UID = "studio"
-LANGS = ["ru", "en", "kk"]
+NOT_TEXT = ["DEFAULT_ON"]
 PAGES = [""]
 OWN_PAGES = True
 FONTS = [("Inter Tight", "inter-tight")]
@@ -85,3 +85,6 @@ def build(d, u, page_indexable, tools=()):
         out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

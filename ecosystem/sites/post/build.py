@@ -8,7 +8,6 @@ from t_post import S  # noqa: E402
 
 E = kit.E
 UID = "post"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "calendar", "hashtags", "link-in-bio", "utm"]
 OWN_PAGES = True
 FONTS = [("Rubik", "rubik")]
@@ -107,3 +106,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

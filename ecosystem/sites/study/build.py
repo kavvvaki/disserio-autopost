@@ -9,7 +9,6 @@ from t_study import S  # noqa: E402
 
 E = kit.E
 UID = "study"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "citation", "flashcards", "stats", "thesis-check"]
 OWN_PAGES = True
 FONTS = [("Spectral", "spectral"), ("Onest", "onest")]
@@ -54,8 +53,8 @@ def citer(s, lang, start_manual):
             + field(s, "f_doi", "doi", show="article book") + field(s, "f_isbn", "isbn", show="book")
             + field(s, "f_accessed", "accessed", typ="date", show="web")
             + "</form>")
-    styles = "".join(f'<button type="button" role="tab" data-style="{k}" aria-selected="{"true" if k == ("apa" if lang == "en" else "gost") else "false"}">{t}</button>'
-                     for k, t in (("gost", "ГОСТ" if lang != "en" else "GOST"), ("apa", "APA 7"), ("mla", "MLA 9")))
+    styles = "".join(f'<button type="button" role="tab" data-style="{k}" aria-selected="{"true" if k == ("gost" if lang in ("ru", "kk") else "apa") else "false"}">{t}</button>'
+                     for k, t in (("gost", "ГОСТ" if lang in ("ru", "kk") else "GOST"), ("apa", "APA 7"), ("mla", "MLA 9")))
     return f"""<div class="s-work" id="cite">
 <div class="s-inputs">
 <form class="s-look" id="s-look" role="search"><label class="sr-only" for="s-q">{E(s['ph'])}</label><input id="s-q" name="q" inputmode="url" placeholder="{E(s['ph'])}" autocomplete="off" spellcheck="false" value="{'' if start_manual else '10.1038/nature14539'}"><button type="submit" class="s-btn">{E(s['find'])}</button></form>
@@ -163,3 +162,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

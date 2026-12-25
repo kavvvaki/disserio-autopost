@@ -8,7 +8,6 @@ from t_seo import S  # noqa: E402
 
 E = kit.E
 UID = "seo"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "audit", "meta-og", "robots-llms"]
 OWN_PAGES = True
 FONTS = [("Manrope", "manrope"), ("Fira Code", "fira-code")]
@@ -118,3 +117,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

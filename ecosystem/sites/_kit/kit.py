@@ -13,7 +13,11 @@ BRAND = os.path.join(REPO, "DISSERIO", "BRAND")
 sys.path.insert(0, os.path.join(BRAND, "v3"))
 from make_mark import mark  # noqa: E402
 
-LANG_NAMES = {"ru": "Русский", "kk": "Қазақша", "en": "English"}
+LANG_NAMES = {"ru": "Русский", "kk": "Қазақша", "en": "English", "de": "Deutsch", "es": "Español", "fr": "Français", "it": "Italiano", "pt": "Português", "nl": "Nederlands", "pl": "Polski", "tr": "Türkçe", "uk": "Українська",
+              "id": "Bahasa Indonesia", "vi": "Tiếng Việt", "zh": "中文", "ja": "日本語", "ko": "한국어", "ar": "العربية", "hi": "हिन्दी", "th": "ไทย", "cs": "Čeština", "sv": "Svenska", "he": "עברית", "fa": "فارسی", "ro": "Română", "hu": "Magyar",
+              "el": "Ελληνικά", "fi": "Suomi", "da": "Dansk", "nb": "Norsk", "sk": "Slovenčina", "hr": "Hrvatski", "sr": "Српски", "bg": "Български", "ms": "Bahasa Melayu", "lt": "Lietuvių", "lv": "Latviešu", "et": "Eesti", "bn": "বাংলা", "sw": "Kiswahili"}
+RTL = {"ar", "he", "fa"}
+WHISPER = {"ru": "russian", "en": "english", "kk": "kazakh", "de": "german", "es": "spanish", "fr": "french", "it": "italian", "pt": "portuguese", "nl": "dutch", "pl": "polish", "tr": "turkish", "uk": "ukrainian", "id": "indonesian", "vi": "vietnamese", "zh": "chinese", "ja": "japanese", "ko": "korean", "ar": "arabic", "hi": "hindi", "th": "thai", "cs": "czech", "sv": "swedish", "he": "hebrew", "fa": "persian", "ro": "romanian", "hu": "hungarian", "el": "greek", "fi": "finnish", "da": "danish", "nb": "norwegian", "sk": "slovak", "hr": "croatian", "sr": "serbian", "bg": "bulgarian", "ms": "malay", "lt": "lithuanian", "lv": "latvian", "et": "estonian", "bn": "bengali", "sw": "swahili"}
 T = {  # строки каркаса
     "skip": {"ru": "К содержимому", "kk": "Мазмұнға өту", "en": "Skip to content"},
     "theme": {"ru": "Тема", "kk": "Тақырып", "en": "Theme"},
@@ -29,6 +33,40 @@ T = {  # строки каркаса
 # публичный ключ Supabase (не секрет: доступ ограничен RLS и функцией submit_lead); URL проекта
 SUPABASE_URL = "https://usxuksdjzqyhwhdqnncj.supabase.co"
 SUPABASE_KEY_FILE = os.path.join(KIT, "supabase_publishable.txt")
+
+
+def _pack(uid, lang):
+    """Перевод одного сайта (или каркаса): файл, который делает portfolio/tools/translate.mjs — комментарий и export default {json};"""
+    p = os.path.join(os.path.dirname(KIT), uid, "i18n", f"{lang}.mjs")
+    if not os.path.exists(p): return None
+    s = open(p, encoding="utf-8").read(); return json.loads(s[s.index("export default") + 14:].strip().rstrip(";"))
+
+
+def texts(ns):
+    """Все словари сайта, где тексты лежат по языкам: {имя: {ru:…, en:…}}."""
+    return {k: v for k, v in ns.items() if isinstance(v, dict) and "ru" in v and "en" in v and not k.startswith("_") and k not in ns.get("NOT_TEXT", ())}
+
+
+def languages(uid, ns):
+    """Языки сайта: три своих и все, для которых готов перевод сайта и каркаса. Дописывает переводы в словари сайта."""
+    out = ["ru", "en", "kk"]; have = texts(ns)
+    for l in LANG_NAMES:
+        if l in out: continue
+        p, k = _pack(uid, l), _pack("_kit", l)
+        if not p or not k or any(n not in p for n in have): continue
+        for n, d in have.items():
+            v = p[n]; d[l] = {**d["en"], **v} if isinstance(v, dict) else v
+        for n in ns.get("NOT_TEXT", ()): ns[n].setdefault(l, ns[n]["en"])
+        for n, d in (("T", T), ("FORM_T", FORM_T)):
+            for q in d: d[q][l] = k[n][q]
+        NF[l] = tuple(k["NF"]); KITJS[l] = k["JS"]
+        for g in GROUPS: GROUPS[g][l] = k["GROUPS"][g]
+        for u, _, n in SITES: n[l] = k["SITES"][u]
+        out.append(l)
+    return out
+
+
+KITJS = {}
 
 
 def t(key, lang):
@@ -95,7 +133,7 @@ def doc(*, site, lang, path, title, desc, body, robots, langs, ahash, nav=(), ld
     name = site["name"].get(lang, site["name"]["ru"])
     tl, td = site.get("theme_color", (site["light"]["bg"], site["dark"]["bg"]))
     return f"""<!doctype html>
-<html lang="{lang}" data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="{lang}"{" dir=\"rtl\"" if lang in RTL else ""} data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{canon}">{alts}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="https://{h}/assets/og.png">
@@ -112,7 +150,7 @@ def doc(*, site, lang, path, title, desc, body, robots, langs, ahash, nav=(), ld
 <button type="button" class="k-burger" aria-label="{t("menu", lang)}" aria-expanded="false" data-burger><span></span><span></span></button></div></div></header>
 <main id="main">{body}</main>
 <footer class="k-foot"><div class="k-foot-in"><div class="k-foot-brand"><a class="k-brand" href="https://disserio.com/">{mk}<b>DISSERIO</b></a><p>{t("family", lang)}</p><p><a href="https://disserio.com/">{t("portal", lang)}</a> · <a href="https://disserio.com/kontakty/">{t("contacts", lang)}</a></p></div>{family_footer(uid, lang)}<p class="k-copy">{t("footer", lang)}</p></div></footer>
-<script>window.__K={{lang:"{lang}",site:"{uid}",sb:"{SUPABASE_URL}",key:"{site.get('sb_key', '')}"}}</script>
+<script>window.__K={{lang:"{lang}",site:"{uid}",sb:"{SUPABASE_URL}",key:"{site.get('sb_key', '')}"{(",t:" + json.dumps(KITJS[lang], ensure_ascii=False).replace("</", "<\\/")) if lang in KITJS else ""}}}</script>
 <script src="/assets/kit.js?v={ahash}" defer></script>{site.get("scripts_html", "")}
 </body></html>
 """

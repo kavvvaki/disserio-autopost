@@ -8,7 +8,7 @@
   const store = window.__kit?.store || { get: () => null, set: () => {} };
   const KEY = "write:" + page;
   const saved = store.get(KEY); if (saved !== null && saved !== "" && page !== "translit") ta.value = saved;
-  const n = (x) => new Intl.NumberFormat(C.lang === "en" ? "en" : C.lang === "kk" ? "kk" : "ru").format(x);
+  const n = (x) => new Intl.NumberFormat(C.lang).format(x);
   function copy(btn, text) {
     const done = () => { const o = btn.textContent; btn.textContent = S.copied; setTimeout(() => (btn.textContent = o), 1400); };
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done, () => { ta.select(); document.execCommand("copy"); done(); });
@@ -78,7 +78,7 @@
 
   // ---------- счётчик ----------
   if (page === "counter") {
-    const fmtT = (m) => (m < 1 ? `${Math.max(0, Math.round(m * 60))} ${S.s_sec}` : `${Math.round(m * 10) / 10} ${S.s_min}`.replace(".", C.lang === "en" ? "." : ","));
+    const fmtT = (m) => (m < 1 ? `${Math.max(0, Math.round(m * 60))} ${S.s_sec}` : `${Math.round(m * 10) / 10} ${S.s_min}`.replace(".", !/^(ru|kk)$/.test(C.lang) ? "." : ","));
     function upd() {
       const st = W.stats(ta.value);
       const v = { chars: n(st.chars), nospace: n(st.charsNoSpace), words: n(st.words), sent: n(st.sentences), para: n(st.paragraphs), read: fmtT(st.readMin), speak: fmtT(st.speakMin), avg: st.avgSentence, ease: st.readability ?? "—" };

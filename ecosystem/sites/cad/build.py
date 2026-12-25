@@ -8,7 +8,6 @@ from t_cad import S  # noqa: E402
 
 E = kit.E
 UID = "cad"
-LANGS = ["ru", "en", "kk"]
 PAGES = [""]
 OWN_PAGES = True
 FONTS = [("IBM Plex Sans", "ibm-plex-sans"), ("IBM Plex Mono", "ibm-plex-mono")]
@@ -83,3 +82,6 @@ def build(d, u, page_indexable, tools=()):
         out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

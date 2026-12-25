@@ -5,7 +5,7 @@
   const $ = (q) => document.querySelector(q);
   const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tpl = (k, o) => String(s[k] || "").replace(/\{(\w+)\}/g, (_, x) => o[x]);
-  const loc = lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU";
+  const loc = ({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[lang] || lang);
   const today = () => new Date().toISOString().slice(0, 10);
   const KEY = "disserio-visibility-v1";
   const uid = () => "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);

@@ -13,7 +13,7 @@
   if (!Array.isArray(posts)) { const t = new Date(); posts = [{ id: "p" + Date.now().toString(36), net: "instagram", date: P.ymd(t), time: "19:00", status: "draft", text: s.sample || "", media: true }]; store.set(posts); }
   const save = () => store.set(posts);
   const uid = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const fmtD = (d, o) => d.toLocaleDateString(lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU", o);
+  const fmtD = (d, o) => d.toLocaleDateString(({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[lang] || lang), o);
   function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function exports() {
     const i = $("#p-ics"), c = $("#p-csv");

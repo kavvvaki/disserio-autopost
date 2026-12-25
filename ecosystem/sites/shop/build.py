@@ -8,7 +8,6 @@ from t_shop import S, MARKETS  # noqa: E402
 
 E = kit.E
 UID = "shop"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "profit", "product-card", "feed", "invoice"]
 OWN_PAGES = True
 FONTS = [("Geologica", "geologica"), ("IBM Plex Mono", "ibm-plex-mono")]
@@ -116,11 +115,14 @@ def profit(s, lang):
 <table class="h-table" id="p-table"><thead><tr><th>{E(p['p_name'])}</th><th>{E(p['p_cost'])}</th><th>{E(p['p_price'])}</th><th>{E(p['p_profit'])}</th></tr></thead><tbody></tbody></table></div></section>"""
 
 
+CARD_EX = {"ru": ("Кроссовки", "Nord", "Run 2", "беговые с амортизацией", "42", "чёрные", "Лёгкие: 240 г на пару\nДышащий сетчатый верх\nПодошва не скользит на мокром асфальте", "Материал верха: текстиль\nПодошва: EVA, резина\nВес пары: 480 г", "Для бега по городу и тренировок в зале."),
+           "en": ("Running shoes", "Nord", "Run 2", "cushioned", "US 9", "black", "Light: 240 g per shoe\nBreathable mesh upper\nGrippy on wet pavement", "Upper: textile\nSole: EVA, rubber\nPair weight: 480 g", "For city running and gym workouts."),
+           "kk": ("Кроссовкалар", "Nord", "Run 2", "амортизациялы жүгіруге арналған", "42", "қара", "Жеңіл: бір жұбы 480 г\nАуа өткізетін тор беті\nДымқыл асфальтта тайғанамайды", "Беті: тоқыма\nТабаны: EVA, резеңке\nЖұп салмағы: 480 г", "Қалада жүгіру және залда жаттығу үшін.")}
+
+
 def card(s, lang):
     t = lambda k, idv, v="": f'<label class="h-f"><span>{E(s[k])}</span><input id="{idv}" value="{E(v)}"></label>'
-    ex = {"ru": ("Кроссовки", "Nord", "Run 2", "беговые с амортизацией", "42", "чёрные", "Лёгкие: 240 г на пару\nДышащий сетчатый верх\nПодошва не скользит на мокром асфальте", "Материал верха: текстиль\nПодошва: EVA, резина\nВес пары: 480 г", "Для бега по городу и тренировок в зале."),
-          "en": ("Running shoes", "Nord", "Run 2", "cushioned", "US 9", "black", "Light: 240 g per shoe\nBreathable mesh upper\nGrippy on wet pavement", "Upper: textile\nSole: EVA, rubber\nPair weight: 480 g", "For city running and gym workouts."),
-          "kk": ("Кроссовкалар", "Nord", "Run 2", "амортизациялы жүгіруге арналған", "42", "қара", "Жеңіл: бір жұбы 480 г\nАуа өткізетін тор беті\nДымқыл асфальтта тайғанамайды", "Беті: тоқыма\nТабаны: EVA, резеңке\nЖұп салмағы: 480 г", "Қалада жүгіру және залда жаттығу үшін.")}[lang]
+    ex = CARD_EX[lang]
     return f"""<section class="h-hero h-hero-s"><h1>{E(s['c_h1'])}</h1><p class="h-lead">{E(s['c_lead'])}</p></section>
 <section class="h-card" data-page="card"><div class="h-form h-grid">{t('cf_type','c-type',ex[0])}{t('cf_brand','c-brand',ex[1])}{t('cf_model','c-model',ex[2])}{t('cf_feature','c-feature',ex[3])}{t('cf_size','c-size',ex[4])}{t('cf_color','c-color',ex[5])}
 <label class="h-f"><span>{E(s['cf_limit'])}</span><input id="c-limit" type="number" min="20" max="300" value="60"></label>
@@ -186,3 +188,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

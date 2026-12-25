@@ -8,7 +8,6 @@ from t_store import S  # noqa: E402
 
 E = kit.E
 UID = "store"
-LANGS = ["ru", "en", "kk"]
 PAGES = [""]
 OWN_PAGES = True
 FONTS = [("Cormorant", "cormorant"), ("Onest", "onest")]
@@ -77,3 +76,6 @@ def build(d, u, page_indexable, tools=()):
         out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())
