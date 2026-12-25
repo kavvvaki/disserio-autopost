@@ -153,5 +153,14 @@ export default {
     terms: ['Koşullar', 'GameNexus oyun seçmeye, kitaplık tutmaya ve Masalarda arkadaşlarla oynamaya yardım eder. Süreler tahminidir. Oyun adları, görselleri ve markaları sahiplerine aittir.', 'Masalarda nazik ol: spam, hakaret ve yasa dışı içerik yok. İhlallerde mesajlar gizlenir, hesaplar engellenir.', 'Pro 30 gün geçerlidir. Ödemeden sonraki 14 gün içinde talep edilirse iade edilir.'],
     admin: 'Sahip sayfası',
   },
+  v5: {
+    mor: 'Kart, PayPal ve Apple Pay ödemelerini satıcımız ve Merchant of Record olan Paddle.com işler; iadeler ve faturalar da onun üzerinden yapılır. Kaspi ödemeleri doğrudan site sahibine gider. İletişim: info@soavtor.org.',
+    proTop: 'reklamsız',
+    social: { go: '{p} ile devam et', link: '{p} bağla', linkT: 'Giriş yolları' },
+    err: { steam: 'Steam girişi onaylamadı. Tekrar dene.', discord: 'Discord girişi onaylamadı. Tekrar dene.', google: 'Google girişi onaylamadı. Tekrar dene.', banned: 'Bu hesap engellendi.', challenge: 'Giriş bağlantısının süresi doldu. Tekrar dene.', discord_off: 'Bu giriş yolu henüz yok.', google_off: 'Bu giriş yolu henüz yok.' },
+    aff: { buy: 'Daha ucuza al', cheaper: 'Daha ucuz anahtar', note: 'İş ortağı bağlantısı: satıştan küçük bir pay alırız, fiyatın değişmez.' },
+    photo: 'Fotoğraf',
+    accLead: 'Kitaplığın, deneyimin ve Masaların tüm cihazlarda. Steam, takma ad ve şifre ya da geçiş anahtarıyla gir.',
+  },
   nf: ['Bu kart destede yok', 'Sana başka bir şey dağıtalım.', 'Üç kart dağıt'],
 };

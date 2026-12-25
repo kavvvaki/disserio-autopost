@@ -153,5 +153,14 @@ export default {
     terms: ['Termos', 'O GameNexus ajuda a escolher jogos, manter uma biblioteca e jogar com amigos em Mesas. Durações são estimativas. Nomes, imagens e marcas dos jogos pertencem aos donos.', 'Nas Mesas, seja gentil: sem spam, ofensas ou conteúdo ilegal. Violações levam a mensagens ocultas e contas banidas.', 'O Pro vale 30 dias. Reembolso mediante pedido em até 14 dias após o pagamento.'],
     admin: 'Página do dono',
   },
+  v5: {
+    mor: 'Pagamentos com cartão, PayPal e Apple Pay são processados pela Paddle.com, nossa revendedora e Merchant of Record, que também cuida de reembolsos e faturas. Pagamentos via Kaspi vão direto ao dono do site. Contato: info@soavtor.org.',
+    proTop: 'sem anúncios',
+    social: { go: 'Entrar com {p}', link: 'Vincular {p}', linkT: 'Formas de entrar' },
+    err: { steam: 'A Steam não confirmou o login. Tente de novo.', discord: 'O Discord não confirmou o login. Tente de novo.', google: 'O Google não confirmou o login. Tente de novo.', banned: 'Esta conta está bloqueada.', challenge: 'O link de login expirou. Tente de novo.', discord_off: 'Esta forma de entrar ainda não está disponível.', google_off: 'Esta forma de entrar ainda não está disponível.' },
+    aff: { buy: 'Comprar mais barato', cheaper: 'Chave mais barata', note: 'Link de parceiro: recebemos uma pequena parte da venda, seu preço não muda.' },
+    photo: 'Foto',
+    accLead: 'Biblioteca, experiência e Mesas em todos os aparelhos. Entre com Steam, apelido e senha ou chave de acesso.',
+  },
   nf: ['Esta carta não está no baralho', 'Vamos dar outra coisa para você.', 'Dar três cartas'],
 };

@@ -153,5 +153,14 @@ export default {
     terms: ['Conditions', 'GameNexus aide à choisir des jeux, tenir une bibliothèque et jouer entre amis dans des Tables. Les durées sont des estimations. Noms, images et marques des jeux appartiennent à leurs titulaires.', 'Dans les Tables : pas de spam, d’insultes ni de contenu illégal. En cas d’abus, messages masqués et comptes bannis.', 'Pro dure 30 jours. Remboursement sur demande sous 14 jours après le paiement.'],
     admin: 'Page du propriétaire',
   },
+  v5: {
+    mor: 'Les paiements par carte, PayPal et Apple Pay sont traités par Paddle.com, notre revendeur et Merchant of Record, qui gère aussi remboursements et factures. Les paiements Kaspi vont directement au propriétaire du site. Contact : info@soavtor.org.',
+    proTop: 'sans pub',
+    social: { go: 'Continuer avec {p}', link: 'Lier {p}', linkT: 'Modes de connexion' },
+    err: { steam: 'Steam n’a pas confirmé la connexion. Réessayez.', discord: 'Discord n’a pas confirmé la connexion. Réessayez.', google: 'Google n’a pas confirmé la connexion. Réessayez.', banned: 'Ce compte est bloqué.', challenge: 'Le lien de connexion a expiré. Réessayez.', discord_off: 'Ce mode de connexion n’est pas encore disponible.', google_off: 'Ce mode de connexion n’est pas encore disponible.' },
+    aff: { buy: 'Acheter moins cher', cheaper: 'Clé moins chère', note: 'Lien partenaire : nous touchons une petite part de la vente, votre prix ne change pas.' },
+    photo: 'Photo',
+    accLead: 'Bibliothèque, expérience et Tables sur tous vos appareils. Connexion avec Steam, pseudo et mot de passe ou clé d’accès.',
+  },
   nf: ['Cette carte n’est pas dans le paquet', 'On vous distribue autre chose.', 'Distribuer trois'],
 };

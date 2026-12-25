@@ -552,6 +552,18 @@ addEventListener('keydown', (e) => { if (e.target.closest('input,textarea,select
 
 // =================== v4: account, sync, Tables, Pro ===================
 const V4 = C.v4 || {};
+const V5 = C.v5 || { social: {}, err: {} };
+const PROV = { steam: 'Steam', discord: 'Discord', google: 'Google' };
+const SOC_ICON = {
+  steam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-9.96 9.17l5.36 2.22a2.8 2.8 0 0 1 1.6-.5h.16l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.62.58L2.4 15.1A10 10 0 1 0 12 2Zm-4.29 15.2-1.23-.51a2.13 2.13 0 1 0 1.17-2.92l1.27.53a1.57 1.57 0 0 1-1.21 2.9Zm9.36-7.82a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52Zm-4.4 0a1.89 1.89 0 1 1 1.88 1.89 1.89 1.89 0 0 1-1.88-1.89Z"/></svg>',
+  discord: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.8 9.2 1.1 13 1.4 16.7a16.7 16.7 0 0 0 5 2.6l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.6c.4-4.3-.7-8-3-11.4ZM8.5 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>',
+  google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.6 3.8-5.4 3.8a6 6 0 0 1 0-12c1.9 0 3.1.8 3.8 1.5l2.6-2.5A9.6 9.6 0 0 0 12 2.4a9.6 9.6 0 1 0 0 19.2c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12Z"/></svg>',
+};
+// Steam is always on (OpenID needs no key); Discord and Google show once their keys are set on the server.
+function social(cfg, back, me) {
+  const has = (p) => me && (p === 'google' ? me.google : me.links.some((l) => l.provider === p));
+  return ['steam', 'discord', 'google'].filter((p) => cfg[p] && !has(p)).map((p) => `<a class="btn soc soc-${p} lg wide" href="/api/auth/${p}?back=${encodeURIComponent(back)}">${SOC_ICON[p]}<span>${esc(fill(me ? V5.social.link : V5.social.go, { p: PROV[p] }))}</span></a>`).join('');
+}
 const A4 = V4.acc || {};
 const apiCall = async (path, method = 'GET', body) => { const r = await fetch(path, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' }); const j = await r.json().catch(() => ({ error: 'server' })); if (!r.ok) throw Object.assign(new Error(j.error || 'server'), { code: j.error || 'server', status: r.status }); return j; };
 const errText = (e) => (A4.err?.[e.code] || fill(A4.err?.default || 'Error: {e}', { e: e.code || e.message }));
@@ -595,6 +607,8 @@ const accApp = $('[data-app=account]');
 if (accApp) (async () => {
   const cfg = await apiCall('/api/config').catch(() => ({}));
   const back = new URLSearchParams(location.search).get('back');
+  const ec = new URLSearchParams(location.search).get('err'); const authErr = ec ? (V5.err?.[ec] || A4.err?.[ec] || fill(A4.err?.default || '{e}', { e: ec })) : '';
+  if (ec) history.replaceState(null, '', location.pathname);
   const codesBox = (codes, then) => { accApp.innerHTML = `<div class="acc-card"><h2>${esc(A4.codesT)}</h2><p>${esc(A4.codesS)}</p><ol class="codes">${codes.map((c) => `<li><code>${esc(c)}</code></li>`).join('')}</ol><div class="row"><button type="button" class="btn soft" data-copy>${esc(A4.copy)}</button><button type="button" class="btn violet" data-done>${esc(A4.done)}</button></div></div>`; $('[data-copy]', accApp).onclick = () => navigator.clipboard.writeText(codes.join('\n')).then(() => toast(A4.ok)); $('[data-done]', accApp).onclick = then; };
   const after = async () => { await meLoad(true); await syncLib(); if (back && back.startsWith('/')) location.href = back; else draw(); };
   const draw = async () => {
@@ -604,7 +618,7 @@ if (accApp) (async () => {
 <form data-auth="login" class="acc-form"><label>${esc(A4.nick)}<input name="nick" autocomplete="username" required maxlength="20" autocapitalize="none" spellcheck="false"></label><label>${esc(A4.password)}<input name="password" type="password" autocomplete="current-password" required></label><p class="err" data-err></p><button class="btn violet lg">${esc(A4.login)}</button><button type="button" class="linkbtn" data-forgot>${esc(A4.forgot)}</button></form>
 <form data-auth="register" class="acc-form" hidden><label>${esc(A4.nick)}<input name="nick" autocomplete="username" required maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocapitalize="none" spellcheck="false"><small>${esc(A4.nickHint)}</small></label><label>${esc(A4.password)}<input name="password" type="password" autocomplete="new-password" required minlength="8"><small>${esc(A4.pwHint)}</small></label><p class="err" data-err></p><button class="btn orange lg">${esc(A4.register)}</button></form>
 <form data-auth="recover" class="acc-form" hidden><h3>${esc(A4.recover)}</h3><label>${esc(A4.nick)}<input name="nick" required></label><label>${esc(A4.code)}<input name="code" required autocomplete="off"></label><label>${esc(A4.newPw)}<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><p class="err" data-err></p><button class="btn violet">${esc(A4.save)}</button></form></div>
-<div class="acc-card alt"><p class="or">${esc(A4.or)}</p>${canPasskey() ? `<button type="button" class="btn glass lg wide" data-pk>${esc(A4.passkey)}</button>` : ''}${cfg.google ? `<a class="btn glass lg wide" href="/api/auth/google?back=${encodeURIComponent(back || location.pathname)}">${esc(A4.google)}</a>` : ''}<p class="err" data-err2></p></div></div>`;
+<div class="acc-card alt"><p class="or">${esc(A4.or)}</p>${social(cfg, back || location.pathname)}${canPasskey() ? `<button type="button" class="btn glass lg wide" data-pk>${esc(A4.passkey)}</button>` : ''}<p class="err" data-err2>${esc(authErr)}</p></div></div>`;
       $$('[data-tab]', accApp).forEach((b) => b.onclick = () => { $$('[data-tab]', accApp).forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('[data-auth]', accApp).forEach((f) => { f.hidden = f.dataset.auth !== b.dataset.tab; }); });
       $('[data-forgot]', accApp).onclick = () => { $$('[data-auth]', accApp).forEach((f) => { f.hidden = f.dataset.auth !== 'recover'; }); };
       $$('[data-auth]', accApp).forEach((f) => f.onsubmit = async (e) => { e.preventDefault(); const kind = f.dataset.auth; const b = f.querySelector('button.btn'); b.disabled = true; $('[data-err]', f).textContent = '';
@@ -616,7 +630,7 @@ if (accApp) (async () => {
     accApp.innerHTML = `<div class="acc-grid"><div class="acc-card"><h2>${esc(fill(A4.hello, { nick: me.nick }))}</h2><p class="hint">${esc(fill(A4.since, { d: fmtDay(me.created) }))}</p>
 <ul class="acc-facts"><li>${esc(fill(A4.sync, { n }))}</li><li>${esc(fill(C.v3.play.level, { n: lvlOf(me.xp) }))} · ${esc(fill(C.v3.play.xp, { n: me.xp }))}</li><li>${me.pro ? `<b class="pro-badge">PRO</b> ${esc(fill(A4.proOn, { d: fmtDay(me.until) }))}` : `${esc(A4.proOff)} · <a href="${C.u3.pro}">${esc(A4.getPro)}</a>`}</li><li>${esc(fill(A4.passkeys, { n: me.passkeys.length }))}</li><li>${esc(fill(A4.codesLeft, { n: me.codes }))}</li></ul>
 <div class="row"><a class="btn violet" href="${C.u3.tables}">${esc(V4.tbl.t)}</a><a class="btn soft" href="${C.urls.collection}">${esc(C.libLabel || '')}</a></div></div>
-<div class="acc-card alt">${canPasskey() ? `<button type="button" class="btn glass wide" data-pkadd>${esc(A4.addPasskey)}</button>` : ''}${cfg.google && !me.google ? `<a class="btn glass wide" href="/api/auth/google?back=${encodeURIComponent(location.pathname)}">${esc(A4.google)}</a>` : ''}
+<div class="acc-card alt">${authErr ? `<p class="err">${esc(authErr)}</p>` : ''}${me.admin ? `<a class="btn orange wide" href="/admin/">${esc(V4.admin)}</a>` : ''}<h3>${esc(V5.social.linkT)}</h3>${me.links.length || me.google ? `<p class="hint">${esc([...me.links.map((l) => `${PROV[l.provider] || l.provider}: ${l.name}`), ...(me.google ? ['Google'] : [])].join(' · '))}</p>` : ''}${social(cfg, location.pathname, me)}${canPasskey() ? `<button type="button" class="btn glass wide" data-pkadd>${esc(A4.addPasskey)}</button>` : ''}
 <button type="button" class="btn glass wide" data-codes>${esc(A4.codesNew)}</button>
 <details><summary>${esc(A4.changePw)}</summary><form class="acc-form" data-pw><label>${esc(A4.oldPw)}<input name="old" type="password" autocomplete="current-password"></label><label>${esc(A4.newPw)}<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><p class="err" data-err></p><button class="btn soft">${esc(A4.save)}</button></form></details>
 <button type="button" class="linkbtn" data-out>${esc(A4.logout)}</button></div></div>`;

@@ -8,7 +8,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { GROUPS, G, COLOR, TABLE_COLORS, TIMES, MOODS, COMPANY, PLATS, SOLO, MULTI, COOP, session, length, lead, hash, deal, similar, kidsOk } from './engine/model.mjs';
 import { PAY, PLANS } from './pay/plans.mjs';
-import { coverOf, headerOf, heroOf, shot, shotCount, hlsOf, storeUrl, storeName, mcTone, compact, money, REGIONS, LOC_REGION } from './engine/media.mjs';
+import { coverOf, headerOf, heroOf, shot, shotCount, hlsOf, storeUrl, storeName, igUrl, mcTone, compact, money, REGIONS, LOC_REGION } from './engine/media.mjs';
 import { popOnly } from '../../tools/siteads.mjs';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`./data/${f}`, import.meta.url), 'utf8'));
@@ -18,9 +18,14 @@ export const UPCOMING = load('upcoming.json');
 export const MEDIA = existsSync(new URL('./data/media.json', import.meta.url)) ? load('media.json') : {};
 // Mark which Steam art has a local copy in .media/ (built in CI by data/media_fetch.py; absent locally means CDN links).
 const MD = new URL('./.media/', import.meta.url);
+// photos checked by eye and left out: they show something other than the game being played
+const BOARD_BLOCK = new Set(['Q1328502', 'Q908381']); // Elfenland: only the logo; Gomoku: a number diagram
 const have = (d) => (existsSync(new URL(`${d}/`, MD)) ? new Set(readdirSync(new URL(`${d}/`, MD))) : new Set());
 { const c = have('c'), w = have('w'), h = have('h'), s = have('s');
   for (const m of Object.values(MEDIA)) { if (!m.st) continue; const k = `${m.st}.webp`; if (c.has(k)) m.lc = 1; if (w.has(k)) m.lw = 1; if (h.has(k)) m.lh = 1; let n = 0; while (s.has(`${m.st}-${n}.webp`)) n++; if (n) m.ls = n; } }
+// Board game photos (Wikimedia Commons, free licences) copied by data/board_fetch.py, with author and licence.
+const BCRED = existsSync(new URL('b/credits.json', MD)) ? JSON.parse(readFileSync(new URL('b/credits.json', MD), 'utf8')) : {};
+for (const q of Object.keys(BCRED)) if (!existsSync(new URL(`b/${q}.webp`, MD)) || BOARD_BLOCK.has(q)) delete BCRED[q];
 export const META = existsSync(new URL('./data/media_meta.json', import.meta.url)) ? load('media_meta.json') : { on: null, pr: null };
 const PAGE_GAMES = 450, PAGE_TABLE = 120; // the best known get their own page; the rest open in the catalog sheet
 const GPAGE = new Set(GAMES.slice(0, PAGE_GAMES).map((g) => g.s));
@@ -75,8 +80,8 @@ const P = {
 const ico = (n, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const ARROW = ico('arrow', 'arr');
 // The mark: a rounded "G" on a violet-to-blue tile with an orange dot.
-const MARK_T = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gnm@" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5CFF"/><stop offset="1" stop-color="#2F7BFF"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gnm@)"/><path d="M33 17.5a11 11 0 1 0 1.5 9.5H24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="13" r="3" fill="#FF8A2B"/></svg>';
-let markN = 0; const MARK_ = () => MARK_T.replace(/gnm@/g, `gnm${++markN}`);
+const MARK_T = '<svg class="mark" aria-hidden="true" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="12" fill="#16182A"/><path d="M24 6.5 39.5 15.3v17.4L24 41.5 8.5 32.7V15.3Z" fill="none" stroke="#8B5CFF" stroke-width="4.2" stroke-linejoin="round"/><path d="M24 15.5V24l7.6 4.4M24 24l-7.6 4.4" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="15" r="4" fill="#FF7A1A"/><circle cx="32.2" cy="28.8" r="4" fill="#2BD9F5"/><circle cx="15.8" cy="28.8" r="4" fill="#3BE38B"/></svg>';
+const MARK_ = () => MARK_T;
 const IMG = (n) => `/img/${n}.webp`;
 
 // Video game card: official store art when we have it (Steam cover, Nintendo/Xbox box), else our genre illustration.
@@ -95,7 +100,7 @@ export function gcard(ctx, g, { href, size = '', tag = 'a', eager } = {}) {
 export function cover(ctx, g, { href, size = '', tag = 'a' } = {}) {
   const { loc } = ctx; const v = hash(g.id) % 6; const t = title(g, loc); const long = t.length > 26 ? ' long' : t.length > 16 ? ' mid' : '';
   const attrs = tag === 'a' ? `href="${href || gameHref(ctx, g)}"` : '';
-  return `<${tag} class="cv ${size}${long}" ${attrs} style="--c:${TABLE_COLORS[hash(g.id + 'c') % TABLE_COLORS.length]}" data-p="${v}" data-id="${g.id}"><span class="cv-art" aria-hidden="true"></span><span class="cv-g">${ico('meeple')}</span>${g.y ? `<span class="cv-y">${esc(String(g.y).replace(/^0+(?=\d)/, ''))}</span>` : ''}<b class="cv-t">${esc(t)}</b></${tag}>`;
+  return `<${tag} class="cv ${size}${long}${BCRED[g.id] ? '' : ' ph'}" ${attrs} style="--c:${TABLE_COLORS[hash(g.id + 'c') % TABLE_COLORS.length]}" data-p="${v}" data-id="${g.id}">${BCRED[g.id] ? `<img class="cv-img" src="/media/b/${g.id}.webp" alt="" loading="lazy" decoding="async" width="360" height="480">` : `<span class="cv-art" aria-hidden="true"></span>${ico('meeple', 'ico cv-big')}`}<span class="cv-g">${ico('meeple')}</span>${g.y ? `<span class="cv-y">${esc(String(g.y).replace(/^0+(?=\d)/, ''))}</span>` : ''}<b class="cv-t">${esc(t)}</b></${tag}>`;
 }
 const card = (ctx, g, o) => (g.pmin ? cover(ctx, g, o) : gcard(ctx, g, o));
 const gameHref = (ctx, g) => (g.pmin ? (TPAGE.has(g.s) ? urls.table(ctx.loc, g.s) : `${urls.tabletop(ctx.loc)}#${g.s}`) : (GPAGE.has(g.s) ? urls.game(ctx.loc, g.s) : `${urls.catalog(ctx.loc)}#${g.s}`));
@@ -113,7 +118,7 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], [W.nav.play, urls.play(loc), 'play', 'joy'], [L.v4.nav.tables, urls.tables(loc), 'tables', 'users'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
   const tabs = [nav[0], nav[1], nav[4], nav[5], nav[8]];
   const cur = (k) => (page === k || (k === 'catalog' && page === 'game') || (k === 'tabletop' && page === 'table') || (k === 'explore' && ['genre', 'platform', 'list', 'calendar', 'tools', 'swipe', 'roulette', 'tier', 'compare'].includes(page)) || (k === 'play' && ['guess', 'hl', 'year'].includes(page)) ? ' aria-current="page"' : '');
-  const conf = { loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
+  const conf = { loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
   const ad = POP_ONLY.has(page) || NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, social: ctx.adsterra.social } : null, loc);
   const langBox = `<details class="lang"><summary aria-label="${esc(Nv.lang)}">${ico('globe')}<b>${NATIVE[loc] || loc}</b></summary><div class="lang-menu">${langs}</div></details>`;
   return `<!doctype html>
@@ -145,7 +150,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <header class="topbar">
 <a class="m-brand" href="${urls.home(loc)}" aria-label="GameNexus">${MARK_()}<span>GameNexus</span></a>
 <form class="search" role="search" action="${urls.catalog(loc)}" data-search>${ico('search')}<input type="search" name="q" placeholder="${esc(V.search.ph)}" aria-label="${esc(L.common.search)}" autocomplete="off" enterkeyhint="search"><div class="sugg" data-sugg hidden role="listbox"></div></form>
-<a class="lvl" href="${urls.play(loc)}" data-lvl hidden><i></i><b data-lvl-n></b></a><a class="acc-btn" href="${urls.account(loc)}" data-acc>${ico('users2')}<span data-acc-n>${esc(L.v4.nav.login)}</span></a>
+<a class="lvl" href="${urls.play(loc)}" data-lvl hidden><i></i><b data-lvl-n></b></a><a class="pro-top" href="${urls.pro(loc)}">${ico('crown')}<span>Pro</span><small>${esc(L.v5.proTop)}</small></a><a class="acc-btn" href="${urls.account(loc)}" data-acc>${ico('users2')}<span data-acc-n>${esc(L.v4.nav.login)}</span></a>
 ${langBox}
 </header>
 <main id="main" class="page">${body}</main>
@@ -264,7 +269,7 @@ function gamePage(ctx, g) {
   const shorter = GAMES.filter((x) => x.id !== g.id && session(x) <= 20 && x.g.some((y) => g.g.includes(y))).slice(0, 6);
   const series = g.ser ? GAMES.filter((x) => x.ser === g.ser && x.id !== g.id).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 12) : [];
   const store = storeUrl(m); const sname = storeName(m);
-  const links = [store && `<a class="btn orange" href="${esc(store)}" rel="noopener nofollow" target="_blank">${esc(fill(W.game.buy, { store: sname }))}${ARROW}</a>`, `<a class="btn glass sm" href="https://www.wikidata.org/wiki/${g.id}" rel="noopener" target="_blank">${esc(L.common.wikidata)}</a>`, `<a class="btn glass sm" href="${urls.compare(loc)}#${g.id}">${ico('scale')}${esc(W.game.compare)}</a>`, `<a class="btn glass sm" href="${urls.tier(loc)}#add=${g.id}">${ico('layers')}${esc(W.game.tier)}</a>`].filter(Boolean).join('');
+  const links = [store && `<a class="btn orange" href="${esc(store)}" rel="noopener nofollow" target="_blank">${esc(fill(W.game.buy, { store: sname }))}${ARROW}</a>`, g.p.includes('pc') || store ? `<a class="btn ig" href="${esc(igUrl(title(g, 'en'), loc))}" rel="sponsored nofollow noopener" target="_blank" title="${esc(L.v5.aff.note)}">${esc(L.v5.aff.buy)} · Instant Gaming</a>` : '', `<a class="btn glass sm" href="https://www.wikidata.org/wiki/${g.id}" rel="noopener" target="_blank">${esc(L.common.wikidata)}</a>`, `<a class="btn glass sm" href="${urls.compare(loc)}#${g.id}">${ico('scale')}${esc(W.game.compare)}</a>`, `<a class="btn glass sm" href="${urls.tier(loc)}#add=${g.id}">${ico('layers')}${esc(W.game.tier)}</a>`].filter(Boolean).join('');
   const bg = heroOf(m) || IMG(`g-${grp}`);
   const n = shotCount(m);
   const stats = [m?.mc && `<div class="stat"><span class="ring ${mcTone(m.mc)}" style="--v:${m.mc}"><b>${m.mc}</b></span><small>Metacritic</small></div>`, m?.on && `<div class="stat"><b class="big" data-countup="${m.on}">${esc(compact(m.on, loc))}</b><small><i class="live"></i>${esc(W.game.online)}</small></div>`, m?.rec && `<div class="stat"><b class="big">${esc(compact(m.rec, loc))}</b><small>${esc(W.game.reviews)}</small></div>`, m?.st && (m.usd || m.free) && `<div class="stat"><b class="big">${priceLine(ctx, m)}</b><small>${esc(W.game.price)}</small></div>`].filter(Boolean).join('');
@@ -314,7 +319,7 @@ function tablePage(ctx, g) {
 <p class="lead">${esc(fill(T.about, { name: cap(t), players: players(L, g) }))} ${esc(fill(T.lenLine, { t: tm }))} ${g.a ? esc(fill(T.ageLine, { a: g.a })) : ''}</p>
 ${statusBox(ctx, g)}
 ${facts([[L.game.players, esc(players(L, g))], [T.len, esc(tm)], g.a && [T.ageQ, esc(fill(L.common.age, { n: g.a }))], g.y && [L.game.released, esc(String(g.y).replace(/^0+(?=\d)/, ''))]])}
-<p class="g-links">${links}</p>${g.min ? '' : `<p class="hint">${esc(T.est)}</p>`}</div></section>
+<p class="g-links">${links}</p>${g.min ? '' : `<p class="hint">${esc(T.est)}</p>`}${BCRED[g.id] ? `<p class="credit">${esc(L.v5.photo)}: ${esc(BCRED[g.id].author)}, <a href="${esc(BCRED[g.id].page)}" rel="noopener" target="_blank">${esc(BCRED[g.id].license)}</a>, Wikimedia Commons</p>` : ''}</div></section>
 <section class="sec wood"><div class="sec-head"><h2>${ico('meeple')}${esc(L.game.similar)}</h2><a class="more" href="${urls.tabletop(loc)}">${esc(L.v2.board.c)}${ARROW}</a></div>${tiles(ctx, near)}</section>`;
   const ld = [crumbs(ctx, [['GameNexus', urls.home(loc)], [L.nav.tabletop, urls.tabletop(loc)], [t, urls.table(loc, g.s)]]), { '@context': 'https://schema.org', '@type': 'Game', name: cap(t), numberOfPlayers: { '@type': 'QuantitativeValue', minValue: g.pmin, maxValue: g.pmax || undefined }, typicalAgeRange: g.a ? `${g.a}-` : undefined, sameAs: `https://www.wikidata.org/wiki/${g.id}` }];
   return shell(ctx, { title: `${fill(T.title1, { name: cap(t) })} | GameNexus`, description: fill(T.metaDesc, { name: cap(t), players: players(L, g), t: tm }), path: urls.table(loc, g.s), body, page: 'table', ld });
@@ -408,9 +413,9 @@ ${kz ? `<div class="pay kaspi"><h2>${esc(P4.kaspi)} · ${esc(PLANS.pro.kzt.toLoc
 
 function accountPage(ctx) {
   const { loc, L } = ctx; const A = L.v4.acc;
-  const body = `<header class="phead slim"><h1>${esc(A.h1)}</h1><p class="lead">${esc(A.lead)}</p></header>
+  const body = `<header class="phead slim"><h1>${esc(A.h1)}</h1><p class="lead">${esc(L.v5.accLead)}</p></header>
 <section class="app acc" data-app="account"><div class="acc-load gq-skel" style="position:relative;height:120px;border-radius:18px"></div></section>`;
-  return shell(ctx, { title: `${A.title} | GameNexus`, description: A.lead, path: urls.account(loc), body, page: 'account', robots: 'noindex,follow' });
+  return shell(ctx, { title: `${A.title} | GameNexus`, description: L.v5.accLead, path: urls.account(loc), body, page: 'account', robots: 'noindex,follow' });
 }
 
 function tablesPage(ctx) {
@@ -424,7 +429,7 @@ function tablesPage(ctx) {
 
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const [h, ...paras] = (p === 'privacy' || p === 'terms') && L.v4?.[p] ? L.v4[p] : L.pages[p];
-  const extra = p === 'method' ? [L.v2.ai] : [];
+  const extra = p === 'method' ? [L.v2.ai] : p === 'terms' && L.v5?.mor ? [L.v5.mor] : [];
   return shell(ctx, { title: `${h} — GameNexus`, description: paras[0].slice(0, 160), path: urls.page(loc, p), body: `<header class="phead"><h1>${esc(h)}</h1></header><div class="prose wrapn">${[...paras, ...extra].map((x) => `<p>${esc(x)}</p>`).join('')}</div>`, page: 'simple' });
 }
 
@@ -449,11 +454,11 @@ ${lists.map(([k, gs, val], i) => `<section class="rank" role="tabpanel" id="p-${
 function dealsPage(ctx) {
   const { loc, L } = ctx; const W = L.v3; const D = W.deals;
   const gs = deals(); const free = withM((m) => m.free && m.on).sort((a, b) => MEDIA[b.id].on - MEDIA[a.id].on).slice(0, 18);
-  const dtile = (g) => { const m = MEDIA[g.id]; return `<li class="tile" data-st="${m.st}" data-d="${m.usd?.[2] || 0}" data-p="${m.usd?.[0] || 0}" data-on="${m.on || 0}" data-mc="${m.mc || 0}" data-n="${esc(title(g, loc).toLowerCase())}">${gcard(ctx, g)}<span class="tile-m">${priceLine(ctx, m)}</span></li>`; };
+  const dtile = (g) => { const m = MEDIA[g.id]; return `<li class="tile" data-st="${m.st}" data-d="${m.usd?.[2] || 0}" data-p="${m.usd?.[0] || 0}" data-on="${m.on || 0}" data-mc="${m.mc || 0}" data-n="${esc(title(g, loc).toLowerCase())}">${gcard(ctx, g)}<span class="tile-m">${priceLine(ctx, m)}</span><a class="ig-mini" href="${esc(igUrl(title(g, 'en'), loc))}" rel="sponsored nofollow noopener" target="_blank">${esc(L.v5.aff.cheaper)}</a></li>`; };
   const body = `${head3(ctx, D.h1, D.lead, D.t, `<p class="hint" data-upd>${esc(fill(D.upd, { d: fmtSnap(loc, META.pr || META.on) }))}</p>`, bigHero())}
 <form class="fbar" data-dfilter onsubmit="return false"><input type="search" name="q" placeholder="${esc(D.search)}" aria-label="${esc(D.search)}"><select name="s" aria-label="${esc(L.catalog.filters)}">${Object.entries(D.sort).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select>${regionSel(ctx)}</form>
 <p class="count" data-dcount>${esc(fill(L.genre.count, { n: gs.length }))}</p>
-<details class="howbox"><summary>${esc(L.v4.deals.howT)}</summary>${L.v4.deals.how.map((x) => `<p>${esc(x)}</p>`).join('')}</details>
+<details class="howbox"><summary>${esc(L.v4.deals.howT)}</summary>${[...L.v4.deals.how, L.v5.aff.note].map((x) => `<p>${esc(x)}</p>`).join('')}</details>
 <ul class="tiles" data-dgrid>${gs.map(dtile).join('')}</ul><p class="deal-none" data-dnone hidden>${esc(D.none)}</p>
 ${free.length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(D.free)}</h2></div>${rail(ctx, free.map((g) => railTile(ctx, g, onLine(ctx, MEDIA[g.id]))).join(''))}</section>` : ''}`;
   return shell(ctx, { title: `${D.h1} | GameNexus`, description: D.lead, path: urls.deals(loc), body, page: 'deals', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [D.t, urls.deals(loc)]])] });
@@ -545,7 +550,7 @@ export function sitemapFiles(origin, locales) {
   return files;
 }
 export function llmsTxt(origin, locales) {
-  return `# GameNexus\n\n> What to play tonight: quick play from about ${GAMES.length} well-known video games and ${TABLE.length} board games by time, mood and company. Facts from Wikidata (CC0); session and overall length are estimates per kind of game. Explore by kind, platform and collection; upcoming first releases; a library of your games in the browser. Illustrations are original, made with AI. ${locales.length} languages.\n\n## Main pages\n\n- [Quick play](${origin}/en/)\n- [All video games](${origin}/en/games/)\n- [Board games](${origin}/en/board-games/)\n- [Explore](${origin}/en/explore/)\n- [Coming soon](${origin}/en/coming-soon/)\n\n## Kinds of game\n\n${GROUPS.map((g) => `- [${g}](${origin}/en/genre/${g}/)`).join('\n')}\n\n## Method\n\n- [How the picks work](${origin}/en/method/)\n\n## Full list\n\n- [Sitemap](${origin}/sitemap.xml)\n`;
+  return `# GameNexus\n\n> Game discovery for every kind of player: about ${GAMES.length} well-known video games and ${TABLE.length} board games, with official store art, Metacritic scores, players online now, daily Steam deals by region, mini-games, a library that syncs across devices, and Tables: private groups that find games everyone wants and vote on what and when to play. Facts from Wikidata (CC0) and store data; session length is our estimate. ${locales.length} languages.\n\n## Main pages\n\n- [Quick play: what to play tonight](${origin}/en/)\n- [All video games](${origin}/en/games/)\n- [Top charts: played most right now](${origin}/en/top/)\n- [Deals by region](${origin}/en/deals/)\n- [Mini-games: guess the game, higher or lower, release year](${origin}/en/play/)\n- [Board games with photos](${origin}/en/board-games/)\n- [Tables: play together with friends](${origin}/en/tables/)\n- [GameNexus Pro](${origin}/en/pro/)\n- [Explore by kind, platform and collection](${origin}/en/explore/)\n- [Coming soon](${origin}/en/coming-soon/)\n\n## Kinds of game\n\n${GROUPS.map((g) => `- [${g}](${origin}/en/genre/${g}/)`).join('\n')}\n\n## Method\n\n- [How the picks work](${origin}/en/method/)\n\n## Languages\n\n${locales.map((l) => `- [${l}](${origin}/${l}/)`).join('\n')}\n\n## Full list\n\n- [Sitemap](${origin}/sitemap.xml)\n`;
 }
 // Per-locale compact data for quick play, search, catalog and the library (titles in that language only); illustrations.
 export function extraFiles(locales) {
@@ -569,7 +574,7 @@ export function extraFiles(locales) {
   files['data/x.json'] = JSON.stringify(X); files['data/shots.json'] = JSON.stringify(SH);
   const pdir = new URL('./data/prices/', import.meta.url);
   if (existsSync(pdir)) for (const f of readdirSync(pdir)) if (f.endsWith('.json')) files[`data/prices/${f}`] = readFileSync(new URL(f, pdir));
-  if (existsSync(MD)) for (const d of ['c', 'w', 'h', 's']) { const dir = new URL(`${d}/`, MD); if (existsSync(dir)) for (const f of readdirSync(dir)) files[`media/${d}/${f}`] = readFileSync(new URL(f, dir)); }
+  if (existsSync(MD)) for (const d of ['c', 'w', 'h', 's', 'b']) { const dir = new URL(`${d}/`, MD); if (existsSync(dir)) for (const f of readdirSync(dir)) files[`media/${d}/${f}`] = readFileSync(new URL(f, dir)); }
   files['vendor/hls.light.min.js'] = readFileSync(new URL('./vendor/hls.light.min.js', import.meta.url));
   return files;
 }

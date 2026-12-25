@@ -121,3 +121,29 @@ test('library sync, Tables, shared libraries, polls, threads, moderation, limits
   r = await call('Ben', 'GET', '/api/me'); assert.equal(r.body.pro, true);
   r = await call('Ann', 'GET', '/api/config'); assert.equal(r.body.kaspi, 'https://pay.kaspi.kz/pay/e9ekrftl'); assert.equal(r.body.google, false); assert.equal(r.body.paddle, false);
 });
+
+test('Steam sign-in: Steam must confirm the answer; new account, then link; owner nick opens admin', async () => {
+  const { call } = server(); const real = globalThis.fetch; let valid = true;
+  globalThis.fetch = async (url, o) => {
+    if (String(url).startsWith('https://steamcommunity.com/openid/login')) { assert.equal(new URLSearchParams(o.body).get('openid.mode'), 'check_authentication'); return new Response(`ns:http://specs.openid.net/auth/2.0\nis_valid:${valid}\n`); }
+    if (String(url).includes('?xml=1')) return new Response('<profile><steamID><![CDATA[Gordon Freeman]]></steamID></profile>');
+    throw new Error('unexpected ' + url);
+  };
+  try {
+    let r = await call('s', 'GET', '/api/auth/steam?back=/ru/tables/'); assert.equal(r.status, 302);
+    const loc = new URL(r.headers.get('location')); assert.equal(loc.origin, 'https://steamcommunity.com');
+    const ret = loc.searchParams.get('openid.return_to'); const id = 'https://steamcommunity.com/openid/id/76561197960287930';
+    const q = new URLSearchParams({ 'openid.ns': 'http://specs.openid.net/auth/2.0', 'openid.mode': 'id_res', 'openid.op_endpoint': 'https://steamcommunity.com/openid/login', 'openid.claimed_id': id, 'openid.identity': id, 'openid.return_to': ret, 'openid.response_nonce': 'n', 'openid.assoc_handle': 'h', 'openid.signed': 'x', 'openid.sig': 'y' });
+    // a forged answer (Steam says not valid) goes back to the account page with a message
+    valid = false; const st = new URL(ret).searchParams.get('st');
+    r = await call('s', 'GET', `${new URL(ret).pathname}?st=${st}&${q}`); assert.equal(r.status, 302); assert.match(r.headers.get('location'), /account\/\?err=/);
+    r = await call('s', 'GET', '/api/auth/steam?back=/ru/tables/'); const ret2 = new URL(r.headers.get('location')).searchParams.get('openid.return_to'); q.set('openid.return_to', ret2); valid = true;
+    r = await call('s', 'GET', `${new URL(ret2).pathname}${new URL(ret2).search}&${q}`); assert.equal(r.status, 302); assert.equal(r.headers.get('location'), '/ru/tables/');
+    r = await call('s', 'GET', '/api/me'); assert.equal(r.body.nick, 'GordonFreeman'); assert.equal(r.body.links[0].provider, 'steam'); assert.equal(r.body.admin, false);
+    r = await call('s', 'POST', '/api/admin/overview', {}); assert.equal(r.status, 401);
+    // the owner's nick opens the owner page without any token
+    await call('o', 'POST', '/api/auth/register', { nick: 'kavvvaki', password: 'secret123' });
+    r = await call('o', 'GET', '/api/me'); assert.equal(r.body.admin, true);
+    r = await call('o', 'POST', '/api/admin/overview', {}); assert.equal(r.status, 200); assert.ok(r.body.users >= 2);
+  } finally { globalThis.fetch = real; }
+});

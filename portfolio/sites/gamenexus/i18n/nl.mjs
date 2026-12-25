@@ -154,5 +154,14 @@ export default {
     terms: ['Voorwaarden', 'GameNexus helpt games kiezen, een bibliotheek bijhouden en met vrienden spelen aan Tafels. Speelduren zijn schattingen. Namen, beelden en merken horen bij hun eigenaars.', 'Aan Tafels: geen spam, beledigingen of illegale inhoud. Overtredingen leiden tot verborgen berichten en geblokkeerde accounts.', 'Pro geldt 30 dagen. Terugbetaling op verzoek binnen 14 dagen na betaling.'],
     admin: 'Eigenaarspagina',
   },
+  v5: {
+    mor: 'Betalingen met kaart, PayPal en Apple Pay verwerkt Paddle.com, onze wederverkoper en Merchant of Record, die ook terugbetalingen en facturen regelt. Kaspi-betalingen gaan rechtstreeks naar de eigenaar. Contact: info@soavtor.org.',
+    proTop: 'zonder advertenties',
+    social: { go: 'Doorgaan met {p}', link: '{p} koppelen', linkT: 'Manieren om in te loggen' },
+    err: { steam: 'Steam heeft het inloggen niet bevestigd. Probeer opnieuw.', discord: 'Discord heeft het inloggen niet bevestigd. Probeer opnieuw.', google: 'Google heeft het inloggen niet bevestigd. Probeer opnieuw.', banned: 'Dit account is geblokkeerd.', challenge: 'De inloglink is verlopen. Probeer opnieuw.', discord_off: 'Deze manier van inloggen is nog niet beschikbaar.', google_off: 'Deze manier van inloggen is nog niet beschikbaar.' },
+    aff: { buy: 'Goedkoper kopen', cheaper: 'Goedkopere key', note: 'Partnerlink: wij krijgen een klein deel van de verkoop, jouw prijs blijft gelijk.' },
+    photo: 'Foto',
+    accLead: 'Bibliotheek, ervaring en Tafels op al je apparaten. Log in met Steam, bijnaam en wachtwoord of een passkey.',
+  },
   nf: ['Deze kaart zit niet in de stapel', 'We delen je iets anders.', 'Deel er drie'],
 };
