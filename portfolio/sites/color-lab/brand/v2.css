@@ -76,3 +76,17 @@ header.top .wrap { max-width: 1480px; }
 .tx .tx-day-hex { font-size: 32px; font-weight: 800; }
 .tx-in { margin-top: 10px; }
 .tx-tools small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+.tool-how{max-width:78ch;margin-block:36px}.tool-how h2{margin:0 0 12px}.tool-how p{margin:0 0 12px;line-height:1.6}.tool-how details{border-top:1px solid var(--line,rgba(128,128,128,.3))}.tool-how summary{padding:14px 0;font-weight:600;cursor:pointer}
+.cp,.pager a,.pager span{min-height:36px;min-width:36px}
+
+/* light theme of the opening screen and the header */
+[data-theme=light] { --glass: rgba(255,255,255,.78); --gl: rgba(20,20,40,.14); --mu: #5d5f70; }
+[data-theme=light] :is(.nav a, .tx-tag, .tx-more, .tx-day-go, .tx-tools a, .tx-pop a, .tx-pop-h a, .tx-day-h, .tx-pop-h b) { color: #1b1c26; }
+[data-theme=light] .tx h1 { color: #15161f; } [data-theme=light] :is(.tx-lead, .tx-day-n) { color: #3b3d4c; }
+[data-theme=light] .tx-tag { background: rgba(255,255,255,.7); } [data-theme=light] .tx-more i { border-color: rgba(20,20,40,.4); }
+[data-theme=light] .tx-tools a:hover { border-color: rgba(20,20,40,.4); }
+[data-theme=light] .tx-day-hex { background: none; color: #1b1c26; }
+[data-theme=light] .tx-fluid { opacity: .85; }
+@media (max-width: 760px) { [data-theme=light] .tx-fluid { opacity: 1; } }
+.traits span, .traits a { overflow-wrap: anywhere; }

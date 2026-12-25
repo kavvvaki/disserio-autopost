@@ -1,8 +1,10 @@
+import { initTheme } from '../../../tools/theme.mjs';
 import { C, U, uiReady, $, $$, esc, fill, fold, nf, getJSON, facets, geo, findNames, displays, minQ, record, nameUrl, store, updateSavedCount, speak, langName, regionName, scriptName } from './core.js';
 import { mountMap } from './map.js';
 import { mountGraph } from './graph.js';
 import { initProfile, initClientProfile } from './profile.js';
 import { initTool } from './tools.js';
+initTheme('ono.theme', { dark: '#12151D', light: '#FFFFFF' });
 
 // ---- search: by any spelling (sharded index), by meaning (Wikipedia leads), by language or country (facets) ----
 const isF = (g, want) => !want || g === want || (want === 'f' && g === 'fm') || (want === 'm' && g === 'mf') || (want === 'u' && g.length === 2);

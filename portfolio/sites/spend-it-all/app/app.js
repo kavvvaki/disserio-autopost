@@ -1,14 +1,16 @@
 // SPEND IT ALL in the browser: the wallet, the basket and its receipt, milestones, the life simulator and the 60-second spree.
+import { initTheme } from '../../../tools/theme.mjs';
 import { animate } from 'motion';
-import { ITEMS, MILESTONES, CATS } from '../items.mjs';
+import { ITEMS, MILESTONES, addGoods } from '../items.mjs';
+initTheme('sia.theme', { dark: '#0b0a0c', light: '#faf6ee' });
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const cfg = JSON.parse($('#sia-config').textContent); const { loc, L } = cfg; const H = L.home, RC = L.receipt, X = L.fx;
+const cfg = JSON.parse($('#sia-config').textContent); const { loc, L } = cfg; if (cfg.goods) addGoods(loc, cfg.goods); const H = L.home, RC = L.receipt, X = L.fx;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
-const usd = (v) => v.toLocaleString(loc === 'ru' ? 'ru-RU' : 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const usd = (v) => v.toLocaleString(loc, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const BY = new Map(ITEMS.map((i) => [i.slug, i])); const MILLION = 1e6;
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(`sia.${k}`)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(`sia.${k}`, JSON.stringify(v)); } catch {} } };
 
@@ -77,7 +79,7 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-buy]'); if (b) { buy(b.dataset.buy, b); return; }
   const r = e.target.closest('[data-remove]'); if (r) { const k = r.dataset.remove; cart[k] = Math.max(0, (cart[k] || 0) - 1); if (!cart[k]) delete cart[k]; store.set('cart', cart); renderBasket(); }
 });
-$('[data-reset]')?.addEventListener('click', () => { cart = {}; said = new Set(); store.set('cart', cart); store.set('said', []); renderBasket(); toast(loc === 'ru' ? 'Новый миллион зачислен. Постарайтесь в этот раз.' : 'A fresh million has been deposited. Try harder this time.', 'gold'); });
+$('[data-reset]')?.addEventListener('click', () => { cart = {}; said = new Set(); store.set('cart', cart); store.set('said', []); renderBasket(); toast(L.more.fresh, 'gold'); });
 renderBasket(); $('[data-balance]').textContent = usd(MILLION - total());
 
 // Feeling lucky: a random thing you can still afford jumps into the cart.
@@ -119,7 +121,7 @@ async function receiptPng(c, no) {
   y += 60; g.font = 'italic 400 20px "Martian Mono", monospace'; g.fillText(RC.thanks.slice(0, 60), W / 2, y); y += 50; for (let x = 120; x < W - 120; x += 4 + (x * 7) % 5) { g.fillRect(x, y, 1 + (x % 3), 50); } g.font = '400 16px "Martian Mono", monospace'; g.fillText(location.host, W / 2, y + 80);
   return new Promise((r) => cv.toBlob(r, 'image/png'));
 }
-async function shareReceipt(c) { const url = `${location.origin}/${loc}/receipt/#${encode(c)}`; try { if (navigator.share) return await navigator.share({ title: 'Spend It All', text: `${usd(total(c))} / $1,000,000`, url }); } catch { return; } try { await navigator.clipboard.writeText(url); toast(RC.copied, 'gold'); } catch { prompt('', url); } }
+async function shareReceipt(c) { const url = `${location.origin}/${loc}/receipt/#${encode(c)}`; try { if (navigator.share) return await navigator.share({ title: 'Spend It All', text: `${usd(total(c))} / ${usd(MILLION)}`, url }); } catch { return; } try { await navigator.clipboard.writeText(url); toast(RC.copied, 'gold'); } catch { prompt('', url); } }
 const download = (blob, name) => { const u = URL.createObjectURL(blob); const a = Object.assign(document.createElement('a'), { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
 $('[data-checkout]')?.addEventListener('click', () => {
   if (!Object.keys(cart).length) { toast(H.empty); return; }

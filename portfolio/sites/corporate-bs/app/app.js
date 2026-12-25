@@ -1,10 +1,13 @@
 // Corporate BS tools. Everything runs locally; nothing typed is sent anywhere.
+import { initTheme } from '../../../tools/theme.mjs';
 import { PHRASES } from '../phrases.mjs';
+import { addPack } from '../words/pack.mjs';
 import { BUZZ, REPLIES, BINGO, KPI, REVIEW, CRISES, INTERVIEW } from '../tools.mjs';
+initTheme('cbs.theme', { dark: '#0b1533', light: '#eef1f8' });
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const cfg = JSON.parse($('#cbs-config').textContent); const { loc, L } = cfg;
+const cfg = JSON.parse($('#cbs-config').textContent); const { loc, L } = cfg; if (cfg.pack) addPack(loc, cfg.pack);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
@@ -41,7 +44,7 @@ $$('[data-translator]').forEach((box) => {
     countTo($('[data-tr-tox]', box), $('[data-tr-toxbar]', box), r.tox); countTo($('[data-tr-bs]', box), $('[data-tr-bsbar]', box), r.bs);
     $('[data-tr-level]', box).textContent = T.levels[Math.min(4, Math.floor(r.tox / 20))];
     box.dataset.level = Math.min(4, Math.floor(r.tox / 20));
-    const reply = r.hits[0]?.[loc].r || (loc === 'ru' ? 'Спасибо! Уточню: что именно и к какому сроку нужно сделать?' : 'Thanks! To make sure I get it right: what exactly is needed, and by when?');
+    const reply = r.hits[0]?.[loc].r || L.more.safe;
     $('[data-tr-reply]', box).textContent = reply;
     $('[data-tr-found]', box).innerHTML = r.hits.length ? `<p class="tr-label">${esc(T.found)}</p><ul class="found">${r.hits.map((p) => `<li><a href="/${loc}/phrase/${p.slug}/">«${esc(p[loc].p)}»</a></li>`).join('')}</ul>` : '';
     if (!still) out.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300 });
@@ -57,7 +60,7 @@ $$('[data-translator]').forEach((box) => {
 const jobs = $('[data-jobs]');
 if (jobs) {
   const J = L.jobs; const ta = $('[data-jobs-text]', jobs), out = $('[data-jobs-out]', jobs);
-  ta.value = loc === 'ru' ? 'Ищем звезду в дружный коллектив! Мы как семья. Динамичная среда, стрессоустойчивость и многозадачность обязательны. Конкурентная зарплата, печеньки и гибкий график. Нужна проактивность и умение гореть работой.' : 'We are a family looking for a rockstar ninja who thrives under pressure in a fast-paced environment. You will wear many hats and hit the ground running. Competitive salary, unlimited PTO and a passion for hustle required.';
+  ta.value = L.more.sample;
   $('[data-jobs-go]', jobs).addEventListener('click', () => {
     const text = ta.value.trim(); if (!text) return; const r = analyse(text); out.hidden = false;
     countTo($('[data-jobs-tox]', jobs), $('[data-jobs-bar]', jobs), r.tox);
@@ -118,7 +121,7 @@ if (kpi) {
 const rev = $('[data-review]');
 if (rev) {
   const V = REVIEW[loc];
-  $('[data-review-go]', rev).addEventListener('click', () => { const n = $('[data-review-name]', rev).value.trim() || (loc === 'ru' ? 'Сотрудник' : 'The employee'); const mids = shuffle(V.mid).slice(0, 3); $('[data-review-text]', rev).textContent = `${fill(pick(V.open), { n })} ${mids[0]}, ${mids[1]} ${loc === 'ru' ? 'и' : 'and'} ${mids[2]}. ${pick(V.close)}`; $('[data-review-rating]', rev).textContent = pick(L.review.ratings); $('[data-review-out]', rev).hidden = false; });
+  $('[data-review-go]', rev).addEventListener('click', () => { const n = $('[data-review-name]', rev).value.trim() || L.more.noname; const mids = shuffle(V.mid).slice(0, 3); $('[data-review-text]', rev).textContent = `${fill(pick(V.open), { n })} ${mids[0]}, ${mids[1]} ${L.more.and} ${mids[2]}. ${pick(V.close)}`; $('[data-review-rating]', rev).textContent = pick(L.review.ratings); $('[data-review-out]', rev).hidden = false; });
 }
 
 // ---------- interview ----------
