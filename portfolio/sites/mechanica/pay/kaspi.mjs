@@ -1,0 +1,9 @@
+// Kaspi remote payment: the owner's public payment link on our page (guide.kaspi.kz/partner allows it). Kaspi tells only the owner's phone,
+// so the site cannot open access by itself: the buyer writes the order code in the message, presses "I have paid", and the owner confirms at /pay/owner.
+export const KASPI = 'https://pay.kaspi.kz/pay/e9ekrftl';
+const ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // no 0, 1, I, O
+export const codeOf = (order) => { let n = parseInt(order.slice(0, 8), 16), s = ''; for (let i = 0; i < 6; i++) { s += ABC[n % 32]; n = Math.floor(n / 32); } return `M${s}`; };
+export const TEXT = {
+  ru: { b: 'Kaspi', h: 'Оплата через Kaspi', open: 'Открыть Kaspi', qr: 'QR-код для оплаты в приложении Kaspi.kz', s1: 'Отсканируйте QR в приложении Kaspi.kz или нажмите «Открыть Kaspi».', s2: 'Введите сумму:', s3: 'В сообщении к платежу напишите код заказа:', s4: 'После оплаты вернитесь сюда и нажмите «Я оплатил».', paid: 'Я оплатил', copy: 'Копировать код', done: 'Скопировано', wait: 'Заявка принята. Мы проверяем платежи Kaspi вручную. Доступ откроется на этой странице, в этом же браузере, когда мы увидим оплату.', bad: 'Не удалось отправить заявку. Попробуйте ещё раз через минуту. Если вы уже оплатили, напишите нам и укажите код заказа.' },
+  kk: { b: 'Kaspi', h: 'Kaspi арқылы төлеу', open: 'Kaspi қолданбасын ашу', qr: 'Kaspi.kz қолданбасында төлеуге арналған QR-код', s1: 'QR-кодты Kaspi.kz қолданбасында сканерлеңіз немесе «Kaspi қолданбасын ашу» батырмасын басыңыз.', s2: 'Соманы енгізіңіз:', s3: 'Төлем хабарламасына тапсырыс кодын жазыңыз:', s4: 'Төлегеннен кейін осында оралып, «Мен төледім» батырмасын басыңыз.', paid: 'Мен төледім', copy: 'Кодты көшіру', done: 'Көшірілді', wait: 'Өтінім қабылданды. Kaspi төлемдерін қолмен тексереміз. Төлемді көргеннен кейін қолжетімділік осы бетте, осы браузерде ашылады.', bad: 'Өтінім жіберілмеді. Бір минуттан кейін қайталап көріңіз. Төлеп қойсаңыз, бізге тапсырыс кодын көрсетіп жазыңыз.' },
+};

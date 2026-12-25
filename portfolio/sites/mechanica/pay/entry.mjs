@@ -7,6 +7,8 @@ const ALG = { name: 'ECDSA', namedCurve: 'P-256' };
 export class Orders extends DurableObject {
   async get(k) { return (await this.ctx.storage.get(k)) ?? null; }
   async put(k, v) { await this.ctx.storage.put(k, v); }
+  async del(k) { await this.ctx.storage.delete(k); }
+  async list(prefix) { return [...(await this.ctx.storage.list({ prefix, limit: 500 })).entries()]; }
   keys() {
     return this.ctx.blockConcurrencyWhile(async () => {
       let k = await this.ctx.storage.get('sign'); if (k) return k;
@@ -19,7 +21,7 @@ export default {
   async fetch(req, env, ctx) {
     const store = env.STORE.get(env.STORE.idFromName('orders')), { pathname } = new URL(req.url);
     if (req.method === 'GET' && pathname === '/pay/public') return Response.json((await store.keys()).open, { headers: { 'cache-control': 'no-store' } });
-    const SIGN_KEY = pathname.startsWith('/pay/hook/') || pathname.startsWith('/pay/start/') ? JSON.stringify((await store.keys()).own) : '';
+    const SIGN_KEY = pathname.startsWith('/pay/hook/') || pathname.startsWith('/pay/start/') || pathname.startsWith('/pay/owner/') ? JSON.stringify((await store.keys()).own) : '';
     return worker.fetch(req, { ...env, ORDERS: store, SIGN_KEY }, ctx);
   },
 };
