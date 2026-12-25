@@ -53,7 +53,8 @@
   "days": "{n} päivää sitten",
   "today": "Ulkona tänään",
   "week": "Tällä viikolla",
-  "month": "Tässä kuussa"
+  "month": "Tässä kuussa",
+  "hits": "Uudet suurjulkaisut"
  },
  "pulse": {
   "t": "Tänään GameNexusissa",

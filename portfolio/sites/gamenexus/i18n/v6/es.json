@@ -53,7 +53,8 @@
   "days": "hace {n} días",
   "today": "Sale hoy",
   "week": "Esta semana",
-  "month": "Este mes"
+  "month": "Este mes",
+  "hits": "Los grandes lanzamientos"
  },
  "pulse": {
   "t": "Hoy en GameNexus",

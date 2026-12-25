@@ -53,7 +53,8 @@
   "days": "vor {n} Tagen",
   "today": "Heute erschienen",
   "week": "Diese Woche",
-  "month": "Diesen Monat"
+  "month": "Diesen Monat",
+  "hits": "Die großen Releases"
  },
  "pulse": {
   "t": "Heute auf GameNexus",
