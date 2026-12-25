@@ -1,15 +1,17 @@
-# Mindaltis (в списке идей: MindMetric)
+# Mindaltis: product
 
-Шесть коротких тестов мышления: логика, память, внимание, скорость, пространство, числа. Каждый тест поднимает вершину на карте.
+A free gym for the head: fourteen short browser games for reaction, attention, memory and thinking. No sign-up, no server, no promises.
 
-- Макет: картинка владельца от 25.12.2026. Название придумал Клод А по поручению владельца.
-- Адрес: mindaltis.disserio.com. Готовые файлы, без запусков кода Cloudflare.
-- Задания создаёт `engine/items.mjs`: у каждого ровно один верный ответ, это проверяют тесты на тысячах вариантов.
-- Результаты хранятся только в браузере. Есть полный отчёт: разбор каждого задания, время, упражнения, PDF, картинка карты.
-- Не обещаем: IQ, проценты «лучше других», диагнозы. Для этого нужна проверенная выборка, её нет.
-- Источники: пять научных работ, ссылки DOI на странице метода, проверены через Crossref.
-- Нажатие быстрее 0,1 с в тесте скорости считается угадыванием.
+- **First screen**: the big button is a real one-try reaction test; beside it the three ways in: a five-minute check-up, the daily workout, the list of games.
+- **Games** (`engine/games.mjs`): speed, aim / schulte, stroop, attention / memory, digits, order, seen, n-back / logic, space, numbers, math. Tasks come from a seed (`engine/items.mjs`), so a challenge link and the daily set give everyone the same tasks.
+- **Check-up** (`/checkup/`): six short games, four skills, what to train, a picture to keep.
+- **Daily workout** (`/today/`): three games by the local date, streak, one toy on the shelf for each finished day, a result to share.
+- **Challenge**: the link carries the seed, the number, the points and a name (20 characters). Nothing is stored on a server.
+- **Two players** (`/duo/`): one screen, three kinds of rounds, first to seven.
+- **Progress** (`/report/`): skills, records, calendar, shelf, backup file. Storage key `mindaltis.v2`.
+- **Points** 0 to 100 are our own scale, explained on `/how/`. No IQ, no diagnosis, no comparison with other people.
+- **Pictures**: models in `tools/mindaltis/toys/scene.js`, exported with `render.mjs`, rendered with Blender Cycles by `render.py` on a GitHub runner. Icons and `og.png`: `tools/mindaltis/pictures.mjs`.
+- **Look**: one solid colour per skill, Onest, everything pressable moves like a key.
+- **Money**: advertising only. The earlier paid report is gone.
 
-Проверка: `node tools/mindaltis/build.mjs`, `node --test tests/mindaltis-*.test.mjs`, `node tools/mindaltis/check.mjs <папка> ru,en` (проходит все шесть тестов в браузере, четыре размера экрана).
-
-Осталось: 38 языков; платный отчёт 5,99 $ одним платежом (пока бесплатный); нативный рекламный блок.
+Checks: `node tools/mindaltis/build.mjs`, `node --test tests/mindaltis-*.test.mjs`, `node tools/mindaltis/check.mjs <shots> ru,en games|modes|pages`.

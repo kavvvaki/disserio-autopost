@@ -1,14 +1,11 @@
-// Draws the two still pictures from the site's own live relief: the sample map on the home page and the social preview.
-// Usage: node tools/mindaltis/pictures.mjs   (after a build; build again afterwards)
-import { createServer } from 'node:http';
-import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
-import { extname } from 'node:path';
+// Icons and the sharing picture of Mindaltis, made from the mark and the hero photo. Usage: node tools/mindaltis/pictures.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
-const D = 'dist-static/mindaltis.disserio.com', B = 'sites/mindaltis/brand/img', T = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const srv = createServer((q, s) => { let p = q.url.split('?')[0]; if (p.endsWith('/')) p += 'index.html'; if (!existsSync(D + p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': T[extname(p)] || 'application/octet-stream' }); s.end(readFileSync(D + p)); }).listen(0), O = `http://localhost:${srv.address().port}`;
+const B = 'sites/mindaltis/brand', u = (f, t) => `data:${t};base64,${readFileSync(`${B}/${f}`).toString('base64')}`;
 let b; for (const o of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) try { b = await chromium.launch(o); break; } catch { /* next browser */ }
-mkdirSync(B, { recursive: true });
-{ const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 }); await p.goto(`${O}/en/report/`); await p.addStyleTag({ content: '#e-map{position:fixed!important;left:0;top:0;width:640px!important;height:400px!important}' }); await p.waitForTimeout(2200);
-  const u = await p.evaluate(() => { const c = document.querySelector('#e-map'), o = document.createElement('canvas'); o.width = 960; o.height = 600; o.getContext('2d').drawImage(c, 0, 0, 960, 600); return o.toDataURL('image/webp', 0.55); }); writeFileSync(`${B}/sample.webp`, Buffer.from(u.split(',')[1], 'base64')); }
-{ const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto(`${O}/en/`); await p.addStyleTag({ content: '.top,.card,.day,.say .go,.sec,.deep,footer{display:none!important}.hero{min-height:630px!important;height:630px;padding:70px 60px!important}.say{max-width:330px!important}.say h1{font-size:66px!important}.say .lead{font-size:25px!important}.say::before{content:"Mindaltis";display:block;font-weight:650;font-size:30px;margin-bottom:130px}.relief{width:66%!important}' }); await p.evaluate(() => dispatchEvent(new Event('resize'))); await p.waitForTimeout(2200); await p.screenshot({ path: `${B}/og.png` }); }
-await b.close(); srv.close();
+const p = await b.newPage();
+for (const n of [180, 512]) { await p.setViewportSize({ width: n, height: n }); await p.setContent(`<style>*{margin:0}body{background:#e6e9f4}img{width:100%;display:block}</style><img src="${u('favicon.svg', 'image/svg+xml')}">`); await p.screenshot({ path: `${B}/img/icon-${n}.png` }); }
+await p.setViewportSize({ width: 1200, height: 630 });
+await p.setContent(`<style>@font-face{font-family:O;src:url(${u('fonts/onest-latin.woff2', 'font/woff2')});font-weight:100 900}*{margin:0}body{width:1200px;height:630px;overflow:hidden;background:url(${u('img/hero.webp', 'image/webp')}) 70% 38%/1290px auto;font-family:O;color:#15172e}h1{position:absolute;left:56px;top:60px;font-size:76px;font-weight:800;letter-spacing:-.04em}p{position:absolute;left:60px;top:160px;font-size:32px;line-height:1.3;width:380px;font-weight:600}</style><h1>Mindaltis</h1><p>14 games for memory, attention, reaction and logic</p>`);
+await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); await p.screenshot({ path: `${B}/img/og.png` });
+writeFileSync(`${B}/img/app.webmanifest`, `${JSON.stringify({ name: 'Mindaltis', short_name: 'Mindaltis', start_url: '/', display: 'standalone', background_color: '#e6e9f4', theme_color: '#e6e9f4', icons: [{ src: '/img/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] })}\n`); await b.close();

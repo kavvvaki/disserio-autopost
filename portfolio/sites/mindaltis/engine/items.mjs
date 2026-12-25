@@ -1,6 +1,4 @@
 // Every task is made here from a seed, so the report can show the same task again. No tasks are copied from published tests.
-export const TESTS = ['logic', 'memory', 'attention', 'speed', 'space', 'numbers'];
-export const LIMIT = { logic: 480, space: 360, numbers: 420, round: 30 }; // seconds
 export const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const int = (r, n) => Math.floor(r() * n), pick = (r, a) => a[int(r, a.length)];
 export const shuffle = (r, a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = int(r, i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -23,7 +21,7 @@ export function matrix(r, k) {
   const options = shuffle(r, [right, ...near.slice(0, 5)]);
   return { kind: 'matrix', k, cells: cells.slice(0, 8), options, right: options.findIndex((o) => same(o, right)), law: law.map(({ a, rule }) => [a, rule]) };
 }
-const LOGIC = [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4];
+const LOGIC = { full: [1, 2, 2, 2, 3, 3, 3, 4], short: [1, 2, 2, 3] };
 
 // ---- space: a figure of squares and four turned copies, three of which are mirror images.
 const norm = (cs) => { const x = Math.min(...cs.map((c) => c[0])), y = Math.min(...cs.map((c) => c[1])); return cs.map(([a, b]) => [a - x, b - y]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).join(';'); };
@@ -35,7 +33,7 @@ export function turn(r, size, min, max) {
   const options = shuffle(r, [{ m: 0, deg }, { m: 1, deg: a }, { m: 1, deg: a + 60 }, { m: 1, deg: a + 120 }]);
   return { kind: 'turn', cells: cs, options, right: options.findIndex((o) => !o.m), deg: Math.abs(deg) };
 }
-const SPACE = [[4, 40, 70], [4, 60, 100], [5, 40, 80], [5, 70, 110], [5, 90, 135], [5, 110, 160], [6, 60, 100], [6, 90, 130], [6, 110, 160], [6, 130, 175], [7, 70, 110], [7, 100, 145], [7, 120, 170], [7, 135, 175]];
+const SPACE = { full: [[4, 40, 80], [5, 40, 80], [5, 70, 110], [5, 90, 135], [6, 60, 100], [6, 110, 160], [7, 70, 110], [7, 120, 170]], short: [[4, 40, 80], [5, 70, 110], [6, 60, 100], [6, 110, 160]] };
 
 // ---- numbers: the next member of a row, or the larger of two values.
 const SERIES = {
@@ -59,19 +57,35 @@ export function compare(r, share) {
     if (gap > 0.04 && gap < 0.14 && p[0][1] !== p[1][1] && p[0][0] !== p[1][0]) return { kind: 'compare', share, options: p, val, right: val[0] > val[1] ? 0 : 1 };
   }
 }
-const NUMBERS = ['add', 'mul', 'cmp', 'alt', 'grow', 'cmp', 'mix', 'sum', 'pct', 'dbl', 'grow', 'pct'];
+const NUMBERS = { full: ['add', 'mul', 'cmp', 'alt', 'grow', 'mix', 'pct', 'dbl'], short: ['add', 'alt', 'cmp', 'mix'] };
 
-export function make(test, seed) {
-  const r = rng(seed);
-  if (test === 'logic') return LOGIC.map((k) => matrix(r, k));
-  if (test === 'space') return SPACE.map((x) => turn(r, ...x));
-  if (test === 'numbers') return NUMBERS.map((t) => (t === 'cmp' ? compare(r, false) : t === 'pct' ? compare(r, true) : series(r, t)));
-  if (test === 'attention') return Array.from({ length: 6 }, () => { // 36 figures, 7 to 10 of them are the wanted one
+export function make(test, seed, short = false) {
+  const r = rng(seed), size = short ? 'short' : 'full';
+  if (test === 'logic') return LOGIC[size].map((k) => matrix(r, k));
+  if (test === 'space') return SPACE[size].map((x) => turn(r, ...x));
+  if (test === 'numbers') return NUMBERS[size].map((t) => (t === 'cmp' ? compare(r, false) : t === 'pct' ? compare(r, true) : series(r, t)));
+  if (test === 'attention') return Array.from({ length: short ? 2 : 4 }, () => { // 36 figures, 7 to 10 of them are the wanted one
     const want = { shape: int(r, 4), fill: int(r, 3), n: 1, bar: int(r, 4) }, n = 7 + int(r, 4), out = Array.from({ length: n }, () => want);
     while (out.length < 36) { const a = pick(r, ['shape', 'fill', 'bar']), o = { ...want, [a]: pick(r, VALUES[a]) }; if (!same(o, want)) out.push(o); }
     const cells = shuffle(r, out); return { want, cells, hit: cells.map((c) => same(c, want)), n };
   });
+  if (test === 'schulte') { const n = short ? 16 : 25; return shuffle(r, Array.from({ length: n }, (_, i) => i + 1)); }
+  if (test === 'stroop') return Array.from({ length: 120 }, (_, i) => { const word = int(r, 4); return { word, ink: i % 4 === 3 ? word : (word + 1 + int(r, 3)) % 4 }; }); // three of four words disagree with their colour
+  if (test === 'aim') return Array.from({ length: short ? 12 : 24 }, () => [r(), r()]);
+  if (test === 'speed') return Array.from({ length: 60 }, () => 1100 + r() * 2200);
+  if (test === 'seen') { const n = short ? 18 : 30, fresh = shuffle(r, PICTURES), out = [], was = []; while (out.length < n) { const old = was.length > 2 && (r() < 0.5 || !fresh.length), i = old ? pick(r, was.filter((x) => x !== out.at(-1).p)) : fresh.pop(); out.push({ p: i, old }); if (!old) was.push(i); } return out; }
+  if (test === 'n-back') { const n = short ? 16 : 28, out = []; for (let i = 0; i < n; i++) { let p; if (i > 1 && r() < 0.34) p = out[i - 2]; else do p = int(r, 9); while (i > 1 && p === out[i - 2]); out.push(p); } return out; }
+  if (test === 'math') return Array.from({ length: 80 }, (_, i) => sumOf(r, i));
   return null;
 }
-export const daily = (d = new Date()) => { const day = d.toISOString().slice(0, 10), seed = +day.replace(/-/g, ''); return { day, item: matrix(rng(seed), 2) }; };
+export const PICTURES = ['duck', 'tree', 'house', 'car', 'boat', 'rocket', 'cup', 'key', 'snowman', 'ice', 'lollipop', 'mushroom', 'donut', 'cactus', 'fish', 'star', 'heart', 'crown', 'chair', 'book', 'cherry', 'balloon', 'gift', 'lamp'];
+// ---- mental arithmetic: harder as you go; the answer is always a whole number above zero.
+export function sumOf(r, i) {
+  const k = Math.min(3, Math.floor(i / 5)), kind = pick(r, k === 0 ? ['+', '−'] : k === 1 ? ['+', '−', '×'] : ['+', '−', '×', '÷']), big = [10, 30, 60, 90][k];
+  if (kind === '×') { const a = 2 + int(r, 5 + k * 2), b = 2 + int(r, 8); return { q: `${a} × ${b}`, a: a * b }; }
+  if (kind === '÷') { const a = 2 + int(r, 8), b = 2 + int(r, 8); return { q: `${a * b} ÷ ${a}`, a: b }; }
+  const a = 3 + int(r, big), b = 2 + int(r, big); return kind === '+' ? { q: `${a} + ${b}`, a: a + b } : { q: `${a + b} − ${b}`, a };
+}
+export const digits = (r, len) => { let s = String(1 + int(r, 9)); while (s.length < len) { const d = String(int(r, 10)); if (d !== s.at(-1)) s += d; } return s; };
+export const places = (r, len, cells) => shuffle(r, Array.from({ length: cells }, (_, i) => i)).slice(0, len);
 export const path = (r, len) => { const out = [int(r, 16)]; while (out.length < len) { const n = int(r, 16); if (n !== out.at(-1)) out.push(n); } return out; };

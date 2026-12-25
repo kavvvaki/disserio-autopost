@@ -1,0 +1,8 @@
+// A picture with four skills to keep or to send.
+import { points } from '../engine/games.mjs';
+const HUE = { speed: '#ff4a26', attention: '#ffbe0b', memory: '#2b59ff', mind: '#0da866' };
+export async function card(C, title, p) { await document.fonts.ready; const W = 1200, H = 675, c = document.createElement('canvas'), x = c.getContext('2d'), rtl = document.documentElement.dir === 'rtl'; c.width = W; c.height = H; x.fillStyle = '#e6e9f4'; x.fillRect(0, 0, W, H); const F = (w, s) => { x.font = `${w} ${s}px Onest,system-ui,sans-serif`; };
+  x.fillStyle = '#15172e'; x.direction = document.documentElement.dir || 'ltr'; x.textAlign = rtl ? 'right' : 'left'; F(800, 60); x.fillText(title, rtl ? W - 64 : 64, 116);
+  p.forEach(([s, v], i) => { const y = 180 + i * 100, w = W - 128; x.fillStyle = '#fff'; x.beginPath(); x.roundRect(64, y, w, 80, 24); x.fill(); x.fillStyle = HUE[s]; x.beginPath(); const l = Math.max(56, w * (v ?? 0)); x.roundRect(rtl ? 64 + w - l : 64, y, l, 80, 24); x.fill(); x.fillStyle = '#15172e'; F(700, 34); x.textAlign = rtl ? 'left' : 'right'; x.fillText(v === null ? '·' : String(points(v)), rtl ? 92 : W - 92, y + 52); x.textAlign = rtl ? 'right' : 'left'; const over = v > 0.38 && s !== 'attention'; x.fillStyle = over ? '#fff' : '#15172e'; x.fillText(C.skills[s], over || v > 0.38 ? (rtl ? W - 92 : 92) : rtl ? W - 92 - l : 92 + l, y + 52); });
+  x.fillStyle = '#15172e'; F(600, 28); x.textAlign = rtl ? 'left' : 'right'; x.fillText('mindaltis.disserio.com', rtl ? 64 : W - 64, H - 40);
+  c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mindaltis.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png'); }
