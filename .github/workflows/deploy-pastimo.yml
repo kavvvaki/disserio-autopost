@@ -1,0 +1,26 @@
+name: deploy-pastimo
+# Pastimo only: static files on one assets-only Worker (free, no code per request). Kept apart from
+# deploy-static-sites so a change here never redeploys the other sites.
+on:
+  push:
+    branches: [main]
+    paths: ['portfolio/sites/pastimo/**', 'portfolio/deploy/pastimo/**', 'portfolio/tests/pastimo.test.mjs', '.github/workflows/deploy-pastimo.yml']
+  workflow_dispatch:
+concurrency: { group: deploy-pastimo, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  deploy:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    defaults: { run: { working-directory: portfolio } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: node --test tests/pastimo.test.mjs
+      - run: node tools/static/export.mjs pastimo
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config deploy/pastimo/wrangler.jsonc
