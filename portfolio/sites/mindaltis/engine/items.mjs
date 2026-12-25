@@ -3,6 +3,7 @@ export const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2
 const int = (r, n) => Math.floor(r() * n), pick = (r, a) => a[int(r, a.length)];
 export const shuffle = (r, a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = int(r, i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
+import { makeMore } from './more.mjs';
 // ---- logic: 3×3 matrices. A cell is { shape 0-3, fill 0-2, n 1-3, bar 0-3 or -1 }.
 const VALUES = { shape: [0, 1, 2, 3], fill: [0, 1, 2], n: [1, 2, 3], bar: [0, 1, 2, 3] };
 export const RULES = { row: (r) => r, col: (r, c) => c, up: (r, c) => (r + c) % 3, down: (r, c) => (r - c + 3) % 3 };
@@ -60,6 +61,7 @@ export function compare(r, share) {
 const NUMBERS = { full: ['add', 'mul', 'cmp', 'alt', 'grow', 'mix', 'pct', 'dbl'], short: ['add', 'alt', 'cmp', 'mix'] };
 
 export function make(test, seed, short = false) {
+  const more = makeMore(test, seed, short); if (more) return more;
   const r = rng(seed), size = short ? 'short' : 'full';
   if (test === 'logic') return LOGIC[size].map((k) => matrix(r, k));
   if (test === 'space') return SPACE[size].map((x) => turn(r, ...x));

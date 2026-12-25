@@ -2,7 +2,7 @@ import { GAMES, dayKey, points, skillOf } from '../engine/games.mjs';
 import { advise, bestOf, cfg, fill, keep, load, profile, say, wipe } from './store.js';
 import { spark } from './finish.js';
 import { card } from './card.js';
-const C = cfg(), R = C.rep, $ = (s) => document.querySelector(s), all = load(), played = GAMES.filter((g) => all.runs[g]?.length);
+const C = cfg(), R = C.rep, $ = (s) => document.querySelector(s), all = load(), played = GAMES.filter((g) => C.names[g] && all.runs[g]?.length);
 if (played.length) { $('#empty').hidden = true; const box = $('#mine'); box.hidden = false; const p = profile(all.runs), next = advise(all.runs), date = (t) => new Date(t).toLocaleDateString(C.nf, { day: 'numeric', month: 'short' }), d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 28); const days = Array.from({ length: 35 }, () => { const k = dayKey(d), o = { k, n: d.getDate() }; d.setDate(d.getDate() + 1); return o; }), now = dayKey();
   box.innerHTML = `<h1>${R.h}</h1><div class="card"><div><h2>${R.skillsH}</h2><p>${R.skillsT}</p><button type="button" class="btn alt" id="pic">${C.picT}</button></div><div class="bars">${Object.entries(p).map(([s, v]) => `<div class="s-${s}"><span>${C.skills[s]}</span><b>${v === null ? `<small>${R.none}</small>` : points(v)}</b><div class="meter"><i style="--v:${v ?? 0}"></i></div></div>`).join('')}</div></div>
 <a class="advice s-${skillOf[next]}" href="${C.urls[next]}"><img src="/img/${next}.webp" width="900" height="900" alt=""><span><small>${R.adviceH}</small><b>${C.names[next]}</b><em>${R.adviceT}</em></span></a>
