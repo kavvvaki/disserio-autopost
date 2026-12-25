@@ -1,5 +1,6 @@
 // Faunary server-side renderer (Worker; importable in Node for tests). Async: entity data comes from static shards.
 import { adxBlock } from '../../tools/adx.mjs';
+import { QUIET } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import HERO from './i18n/hero.mjs';
 import { entitySlug, idFromSlug, shardOf, RANK } from './slug.mjs';
@@ -125,7 +126,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 <button class="theme" type="button" data-theme-toggle aria-label="${esc(S.theme)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
 </div></div></header>
 <main id="main">${body}</main>
-${adxBlock(ctx.site?.adsterra, ctx.loc)}
+${QUIET.test(path) ? '' : adxBlock(ctx.site?.adsterra, ctx.loc)}
 <footer class="foot"><div class="wrap">
 <div class="foot-brand"><a class="logo" href="${urls.home(loc)}">${LOGO}<span>Faun<i>ary</i></span></a><p>${esc(S.tagline)}</p></div>
 <nav class="foot-groups">${SPECIES.map((g) => `<a href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${esc(L.groups[g][1])}</a>`).join('')}</nav>

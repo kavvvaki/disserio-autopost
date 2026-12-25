@@ -1,5 +1,6 @@
 // Roomtrace server-side renderer (runs in the Worker; also importable in Node for tests).
 import { adxBlock } from '../../tools/adx.mjs';
+import { QUIET } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import { CATALOG } from './app/catalog.js';
 import { isoSVG, tracePath } from './app/iso.js';
@@ -89,7 +90,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 </div>
 </div></header>
 <main id="main">${body}</main>
-${adxBlock(ctx.site?.adsterra, ctx.loc)}
+${QUIET.test(path) ? '' : adxBlock(ctx.site?.adsterra, ctx.loc)}
 <footer class="foot"><div class="wrap">
 <div class="foot-brand">${LOGO}<div><b>Roomtrace</b><p>${esc(S.footer)}</p></div></div>
 <nav>${Object.entries(S.legal).map(([k, v]) => `<a href="${urls.page(loc, k)}">${esc(v)}</a>`).join('')}<a href="${urls.rooms(loc)}">${esc(S.nav.rooms)}</a><a href="mailto:info@soavtor.org">info@soavtor.org</a></nav>

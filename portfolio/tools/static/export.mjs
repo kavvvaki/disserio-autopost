@@ -1,6 +1,7 @@
 // Exports a small site (≤ 20k files) as plain files for an assets-only Worker: no code runs per request,
 // so requests are free and unlimited. Usage: node tools/static/export.mjs <site-dir-name>
 import { rootScript, rememberScript } from '../locale.mjs';
+import { QUIET, noAds } from '../siteads.mjs';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -43,14 +44,14 @@ const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // dev prev
 for (const p of R.staticPaths(null, RL).filter((x) => !ONLY || ONLY.test(x))) {
   const loc = p.split('/')[1]; const r = await R.route(ctxFor(loc), p);
   if (r.status) throw new Error(`static path ${p} returned ${r.status}`);
-  r.html = withIcons(r.html); const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string
+  r.html = withIcons(QUIET.test(p) ? noAds(r.html) : r.html); const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string
   write(`${p.slice(1)}index.html`, at < 0 ? r.html : `${r.html.slice(0, at)}<script>${rememberScript}</script>${r.html.slice(at)}`); n++;
   for (const m of r.html.matchAll(/(?:src|href)="(\/(?:img|brand)\/[^"?#]+)"/g)) if (!refs.has(m[1])) refs.set(m[1], p);
 }
 // Asset gate: every local image a page points to must exist in the build, or the build fails.
 const missing = [...refs].filter(([u]) => !existsSync(join(OUT, decodeURIComponent(u.slice(1)))));
 if (missing.length) { console.error(`missing assets (${missing.length}):\n${missing.slice(0, 30).map(([u, p]) => `  ${u}  (first used on ${p})`).join('\n')}`); process.exit(1); }
-write('404.html', withIcons(R.notFound(ctxFor(cfg.defaultLocale))));
+write('404.html', withIcons(noAds(R.notFound(ctxFor(cfg.defaultLocale)))));
 // Root: saved choice, then browser languages, then country (tools/locale.mjs); search engines follow x-default.
 const homes = cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpperCase()}</a>`).join(' ');
 write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1">${ICONS}${cfg.yandexVerification ? `<meta name="yandex-verification" content="${cfg.yandexVerification}">` : ''}<link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>${rootScript(cfg.locales, cfg.defaultLocale || 'en')}</script><style>body{background:${cfg.rootBg || '#17181d'};color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
