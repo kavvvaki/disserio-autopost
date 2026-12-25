@@ -204,7 +204,7 @@ def page(lang, path, title, desc, body, crumbs=None, schema=None, alt=None, ctx=
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">{GEO_JS}<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)}</title>
+<title>{E(title[:-11] if len(title) > 62 and title.endswith(' | Disserio') else title)}</title>
 <meta name="description" content="{E(desc)}">
 {f'<meta name="keywords" content="{E(", ".join(kw))}">' if kw else ''}
 {'' if index else '<meta name="robots" content="noindex,follow">'}
