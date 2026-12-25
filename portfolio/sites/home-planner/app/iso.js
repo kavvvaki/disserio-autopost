@@ -14,10 +14,11 @@ export function heightOf(t) {
 }
 
 const PALETTE = {
-  dark: { floor: '#111a24', grid: 'rgba(122,162,255,.10)', wallBack: 'rgba(150,180,230,.06)', wallEdge: 'rgba(200,220,255,.55)', top: '#2a3a52', left: '#1c2738', right: '#16202e', edge: 'rgba(190,210,255,.55)', rugTop: 'rgba(160,120,255,.16)', trace: '#5ef2c2', window: 'rgba(120,200,255,.45)', glow: 'rgba(94,242,194,.25)' },
-  light: { floor: '#f3efe6', grid: 'rgba(40,60,90,.08)', wallBack: 'rgba(40,60,90,.05)', wallEdge: 'rgba(20,30,50,.45)', top: '#e7dcc6', left: '#cdbf9f', right: '#b9aa88', edge: 'rgba(40,40,40,.5)', rugTop: 'rgba(120,90,200,.15)', trace: '#0f9f7a', window: 'rgba(60,140,210,.45)', glow: 'rgba(15,159,122,.18)' },
+  dark: { floor: '#26332C', grid: 'rgba(234,240,232,.07)', wallBack: 'rgba(234,240,232,.05)', wallEdge: 'rgba(234,240,232,.45)', top: '#A48D66', left: '#7C6A4B', right: '#65563C', edge: 'rgba(20,27,23,.75)', rugTop: 'rgba(143,179,152,.2)', trace: '#A4CCAE', window: 'rgba(143,187,214,.45)', glow: 'rgba(164,204,174,.25)' },
+  light: { floor: '#F3EFE6', grid: 'rgba(38,48,42,.08)', wallBack: 'rgba(38,48,42,.05)', wallEdge: 'rgba(38,48,42,.5)', top: '#EFE4CF', left: '#D3C4A5', right: '#BFAF8E', edge: 'rgba(38,48,42,.55)', rugTop: 'rgba(126,155,132,.2)', trace: '#46654F', window: 'rgba(127,166,191,.5)', glow: 'rgba(70,101,79,.18)' },
 };
-const ACCENT = { bedroom: '#7aa2ff', living: '#5ef2c2', dining: '#ffb547', office: '#c792ff', kitchen: '#ff8a5c', bath: '#58d0ff', kids: '#ff7ab6', storage: '#9fb7e6', decor: '#a0e080' };
+// Edge tint by kind of furniture: muted, from the site's own palette.
+const ACCENT = { bedroom: '#7E9B84', living: '#7E9B84', dining: '#B58A4C', office: '#6F8FA3', kitchen: '#C46F4E', bath: '#7FA6BF', kids: '#C98F6B', storage: '#8C8468', decor: '#7E9B84' };
 
 // Rotate the plan by k*90° (view direction) so users can orbit the 3D view.
 function rotated(plan, k) {
@@ -105,7 +106,7 @@ export function isoSVG(plan0, { theme = 'dark', view = 0, wallH = 240, trace: tr
   plan.items.forEach((it) => { if (def(it).floor) return; const b = aabb(it); const o = Math.min(26, heightOf(it.t) * 0.18); s += poly([pr(b.x + 4, b.y + 4), pr(b.x + b.w + o, b.y + 4), pr(b.x + b.w + o, b.y + b.h + o), pr(b.x + 4, b.y + b.h + o)], '#000'); });
   s += '</g>';
   // clearance conflicts on the floor
-  if (zones && !k) zones.filter((z) => z.status !== 'ok').forEach((z) => { const r = z.rect; s += poly([pr(r.x, r.y, 1), pr(r.x + r.w, r.y, 1), pr(r.x + r.w, r.y + r.h, 1), pr(r.x, r.y + r.h, 1)], z.status === 'warn' ? 'rgba(255,93,108,.28)' : 'rgba(111,179,255,.22)', z.status === 'warn' ? '#ff5d6c' : '#6fb3ff', ' stroke-dasharray="5 4" class="iso-zone"'); });
+  if (zones && !k) zones.filter((z) => z.status !== 'ok').forEach((z) => { const r = z.rect; s += poly([pr(r.x, r.y, 1), pr(r.x + r.w, r.y, 1), pr(r.x + r.w, r.y + r.h, 1), pr(r.x, r.y + r.h, 1)], z.status === 'warn' ? 'rgba(196,111,78,.32)' : 'rgba(111,179,255,.22)', z.status === 'warn' ? '#ff5d6c' : '#6fb3ff', ' stroke-dasharray="5 4" class="iso-zone"'); });
   // trace path on the floor
   if (trace && trace.length > 1) {
     const d = trace.map(([x, y], i) => { const [X, Y] = pr(x, y, 1); return `${i ? 'L' : 'M'}${X.toFixed(1)} ${Y.toFixed(1)}`; }).join('');
@@ -120,7 +121,7 @@ export function isoSVG(plan0, { theme = 'dark', view = 0, wallH = 240, trace: tr
     const outer = s; s = '';
     (() => {
     const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
-    const acc = ACCENT[d.cat] || '#9fb7e6';
+    const acc = ACCENT[d.cat] || '#8C8468';
     if (d.floor) { s += poly([pr(x0, y0, 1), pr(x1, y0, 1), pr(x1, y1, 1), pr(x0, y1, 1)], P.rugTop, P.edge, ' stroke-dasharray="4 3"'); return; }
     const round = d.shape === 'round';
     if (round) {
@@ -142,7 +143,7 @@ export function isoSVG(plan0, { theme = 'dark', view = 0, wallH = 240, trace: tr
     }
     if (labels && b.w * b.h > 3000) {
       const [lx, ly] = pr((x0 + x1) / 2, (y0 + y1) / 2, h);
-      s += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="13" fill="${theme === 'dark' ? '#dfe8ff' : '#222'}" font-family="Onest,system-ui,sans-serif">${String((names && names[it.t]) || d.n.en || '').replace(/\s[\d×Ø″.]+.*$/, '').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
+      s += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="13" fill="${theme === 'dark' ? '#FFF8EA' : '#222'}" font-family="Onest,system-ui,sans-serif">${String((names && names[it.t]) || d.n.en || '').replace(/\s[\d×Ø″.]+.*$/, '').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
     }
     })();
     s = `${outer}<g class="iso-item${zoneItems && zoneItems.has(plan0.items.indexOf(it)) ? ' iso-bad' : ''}" style="--i:${n}">${s}</g>`;

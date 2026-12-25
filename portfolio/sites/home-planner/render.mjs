@@ -1,4 +1,5 @@
 // Roomtrace server-side renderer (runs in the Worker; also importable in Node for tests).
+import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { QUIET } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
@@ -75,7 +76,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, con
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/piazzolla-${cyr ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-${cyr ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${assets['site.css']}">
+${themeHead('rt.theme')}<link rel="stylesheet" href="${assets['site.css']}">
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 ${site.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','${site.ga4}')</script>` : ''}
 ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}" crossorigin="anonymous"></script>` : ''}
@@ -86,6 +87,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 <a class="logo" href="${urls.home(loc)}" aria-label="Roomtrace">${LOGO}<span>Roomtrace</span></a>
 <nav class="nav" aria-label="main"><a href="${urls.home(loc)}#layouts">${esc(N.layouts)}</a><a href="${urls.home(loc)}#fit">${esc(N.fit)}</a><a href="${urls.home(loc)}#planner">${esc(N.planner)}</a><a href="${urls.rooms(loc)}">${esc(N.rooms)}</a><a href="${urls.guide(loc, 'clearances')}">${esc(N.guides)}</a></nav>
 <div class="tools">
+${themeButton(loc, 'th')}
 <details class="lang"><summary aria-label="${esc(S.lang)}">${GLOBE}<span>${loc.toUpperCase()}</span></summary><div class="lang-menu">${langMenu}</div></details>
 </div>
 </div></header>
@@ -119,7 +121,7 @@ const plannerSection = (attrs = '') => `<section id="planner" class="stage"><div
 function thumbs(ctx, list) { // top-view thumbnails for room-type cards
   return list.map(({ type, units, w, l, href, label, sub }) => {
     const { plan } = roomPlan(ctx.data, type, units, w, l);
-    return `<a class="room-card" href="${href}"><div class="room-art">${planSVG(plan, { names: ctx.L.items, labels: false })}</div><b>${esc(label)}</b><span>${esc(sub)}</span></a>`;
+    return `<a class="room-card" href="${href}"><div class="room-art">${planSVG(plan, { names: { ...ctx.L.items, __title: `${ctx.L.ui.types[type]} ${fmtSize(ctx.loc, ctx.L, units, w, l)}` }, labels: false })}</div><b>${esc(label)}</b><span>${esc(sub)}</span></a>`;
   }).join('');
 }
 const POPULAR = { metric: [[300, 340], [340, 400], [400, 460]], imperial: [[10, 12], [12, 14], [14, 16]] };
@@ -235,7 +237,7 @@ function roomPage(ctx, type, units, w, l) {
   const size = fmtSize(loc, L, units, w, l), area = fmtArea(loc, L, units, w, l);
   const T = L.ui.types[type], typeL = loc === 'de' ? T : T.toLocaleLowerCase(loc);
   const free = `${Math.round(stats(plan).free * 100)}%`;
-  const path = L.meta.units === 'imperial' && units === 'imperial' ? '24″' : '60 cm';
+  const path = L.meta.units === 'imperial' && units === 'imperial' ? '24″' : `60 ${L.meta.cm}`;
   const itemName = (id) => L.items[id] || id;
   const keyItem = rec?.i?.[0] ? KEY_IDS[rec.i[0][0]] : null;
   const fitRows = (rec?.ft || []).map(([ki, st, wth]) => ({ id: KEY_IDS[ki], st, wth: (wth || []).map((s) => L.slots[s] || s) }));

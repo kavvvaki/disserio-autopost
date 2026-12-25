@@ -203,6 +203,9 @@ export function stats(plan) {
 }
 
 // ---------- units ----------
+// Unit names and the decimal mark of the page's language (cm/m by default).
+const UN = { cm: 'cm', m: 'm', dec: '.' };
+export const setUnitNames = (meta = {}) => { for (const k of ['cm', 'm', 'dec']) if (meta[k]) UN[k] = meta[k]; };
 export function fmt(cm, units, precise = false) {
   if (units === 'imperial') {
     const inch = cm / 2.54;
@@ -210,8 +213,8 @@ export function fmt(cm, units, precise = false) {
     const [f, i] = rem === 12 ? [ft + 1, 0] : [ft, rem];
     return f ? `${f}′${i ? ` ${i}″` : ''}` : `${i}″`;
   }
-  if (precise || cm < 100) return `${Math.round(cm)} cm`;
-  return `${(cm / 100).toFixed(2)} m`;
+  if (precise || cm < 100) return `${Math.round(cm)} ${UN.cm}`;
+  return `${(cm / 100).toFixed(2).replace('.', UN.dec)} ${UN.m}`;
 }
 
 export function parseLen(str, units) {

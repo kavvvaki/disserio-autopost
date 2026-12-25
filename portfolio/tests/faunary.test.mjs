@@ -87,3 +87,9 @@ test('a translated page has something of its own; a species without one leads to
   const lion = Object.values(JSON.parse(readFileSync(`dist/faunary.disserio.com/c/${140 % 512}.json`))).find((r) => r.id === 140); assert.equal(R.eUrl('ru', lion), '/ru/mammals/lev-140/');
   const html = R.cmpHtml({ loc: 'ru', L: Ls.ru }, lion, weak); assert.match(html, /cmp-verdict/); assert.doesNotMatch(html, /undefined|NaN/);
 });
+
+test('light theme is loaded after every other stylesheet and phones have a menu', async () => {
+  const cfg = (await import('../sites/animal-atlas/site.config.mjs')).default; assert.equal(cfg.css.at(-1), 'brand/light.css');
+  const css = readFileSync(new URL('../sites/animal-atlas/brand/light.css', import.meta.url), 'utf8'); assert.match(css, /:root\[data-theme='light'\] \{ --bg: #f5f1e7/);
+  assert.match(readFileSync(new URL('../sites/animal-atlas/render.mjs', import.meta.url), 'utf8'), /class="lang mnav"/);
+});

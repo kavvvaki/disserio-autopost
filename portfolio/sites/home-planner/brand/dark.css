@@ -1,0 +1,24 @@
+/* Dark theme: the same room in the evening. Deep green paper, sand furniture stays warm, sage still means "enough room". */
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#141B17;--bg-2:#1B2520;--card:#1F2A24;--paper:#19231E;--floor:#26332C;
+  --ink:#EAF0E8;--ink-2:#CBD5CC;--mut:#9DAEA2;--line:rgba(234,240,232,.13);--line-2:rgba(234,240,232,.26);
+  --sage:#8FB398;--sage-d:#A4CCAE;--sage-t:#26402F;--clay:#E08A67;--clay-d:#F0A585;--clay-t:#4A2A1D;--sand:#8A7553;--sky:#8FBBD6;
+  --surface:#1F2A24;--surface-2:#28362E;--raise:#28362E;--trace-2:#C3E0CA;--blue:#8FBBD6;--violet:#B7A6E0;--warn:#E5AE5C;--info:#8FBBD6;--ok:#9FD0AC;
+  --glow:0 0 0 3px rgba(164,204,174,.22);--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.7)}
+[data-theme=dark] :is(.btn.primary,.hp-pills button[aria-pressed=true]){background:var(--ink);color:#16201A;border-color:var(--ink)}
+[data-theme=dark] .btn.primary:hover{background:#fff}
+[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EAF0E8' stroke-width='1.6'/%3E%3C/svg%3E")}
+[data-theme=dark] .chip-ok{color:#CDEBD5}[data-theme=dark] .chip-warn{color:#FFD2BF}
+[data-theme=dark] :is(.grid-minor){stroke:rgba(234,240,232,.04)}[data-theme=dark] .grid-major{stroke:rgba(234,240,232,.09)}
+[data-theme=dark] .item:hover .body{fill:#9A845F}[data-theme=dark] .item.err .body{fill:#6E3A28}
+[data-theme=dark] .detail{fill:rgba(255,255,255,.14)}
+/* the switch */
+.th{display:grid;place-items:center;width:38px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);color:var(--ink-2);cursor:pointer;flex:none}
+.th:hover{border-color:var(--ink-2)}
+[data-theme=dark] select{background-repeat:no-repeat;background-position:right 12px center;background-size:auto}
+[data-theme=dark] .fit-tabs button[aria-selected=true]{color:#16201A}
+[data-theme=dark] .fit-res.ok,[data-theme=dark] .st-fits .pill{color:#D3EBD9}
+[data-theme=dark] .fit-res.no,[data-theme=dark] .st-no .pill{color:#FFD9C8}
+[data-theme=dark] :is(.fit-res.ok,.fit-res.no)::before{filter:brightness(.62) saturate(1.3)}
+[data-theme=dark] .st-tight .pill{background:#43371D;color:#F3DDAE}
+[data-theme=dark] .sz.ok{background:#24382C;border-color:rgba(164,204,174,.4)}

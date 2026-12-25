@@ -74,3 +74,10 @@ test('home and room pages: tools at the top, daylight shell, bottom ad block', {
   assert.equal(r.status || 200, 200);
   assert.equal((r.html.match(/class="lay-card"/g) || []).length, 3);
 });
+
+test('units speak the language of the page; both themes exist', async () => {
+  const { fmt, setUnitNames } = await import('../sites/home-planner/app/engine.js'); const { readFileSync } = await import('node:fs');
+  setUnitNames({ cm: 'см', m: 'м', dec: ',' }); assert.equal(fmt(340, 'metric', true), '340 см'); assert.equal(fmt(340, 'metric'), '3,40 м'); assert.equal(fmt(305, 'imperial'), '10′');
+  setUnitNames({ cm: 'cm', m: 'm', dec: '.' }); assert.equal(fmt(60, 'metric'), '60 cm');
+  const r = readFileSync(new URL('../sites/home-planner/render.mjs', import.meta.url), 'utf8'); assert.match(r, /themeHead\('rt\.theme'\)/); assert.match(r, /themeButton\(loc, 'th'\)/);
+});

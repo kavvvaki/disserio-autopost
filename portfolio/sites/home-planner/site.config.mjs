@@ -5,7 +5,7 @@ export default {
   locales: ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'],
   defaultLocale: 'en',
   indexable: true,
-  css: ['brand/fonts.css', 'brand/site.css', 'app/planner.css'],
+  css: ['brand/fonts.css', 'brand/site.css', 'app/planner.css', 'brand/dark.css'],
   app: 'app/planner.js',
   siteJs: 'brand/site.js',
   data: 'data.mjs',
