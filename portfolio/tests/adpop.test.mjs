@@ -33,7 +33,8 @@ function world() {
 
 test('without the guard the banner really repeats (the complaint)', () => { const w = world(); w.visit(120, { raw: true }); assert.equal(w.shows, 5); });
 test('one page: shown once, never again after closing', () => { const w = world(); w.visit(3 * 3600); assert.equal(w.shows, 1); });
-test('browsing quickly: no second banner on the next pages', () => { const w = world(); for (let i = 0; i < 12; i++) w.visit(60); assert.equal(w.shows, 1); });
-test('comes back later, on another page', () => { const w = world(); w.visit(60); w.wait(POP.minutes * 60); for (let i = 0; i < POP.pages; i++) w.visit(20); assert.equal(w.shows, 1); w.visit(60); assert.equal(w.shows, 2); });
+// Every page shows it once (owner, 25.12.2026). Here only the Social Bar fallback runs, and Adsterra caps it at 5 per 2 hours itself.
+test('every page shows it once, up to the Social Bar cap', () => { const w = world(); for (let i = 0; i < 4; i++) w.visit(60); assert.equal(w.shows, 4); for (let i = 0; i < 8; i++) w.visit(60); assert.equal(w.shows, 5); });
+test('the next page shows it again', () => { const w = world(); w.visit(60); w.visit(60); assert.equal(w.shows, 2); });
 test('a long day has a ceiling', () => { const w = world(); for (let i = 0; i < 300; i++) w.visit(120); assert.ok(w.shows >= 3 && w.shows <= POP.perDay + 1, String(w.shows)); });
 test('sites without the pop-up key are untouched', () => { assert.equal(JSON.parse(adxBlock({ ...keys, social: undefined }, 'en').match(/data-adx='([^']*)'/)[1]).sb, null); });

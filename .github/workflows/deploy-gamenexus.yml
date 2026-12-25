@@ -1,0 +1,31 @@
+name: deploy-gamenexus
+# GameNexus only: static files on two assets-only Workers (main + language shard). Kept apart from deploy-static-sites
+# so it neither waits behind the long per-language deploys nor redeploys the other sites.
+on:
+  push:
+    branches: [main]
+    paths: ['portfolio/sites/gamenexus/**', 'portfolio/deploy/gamenexus/**', 'portfolio/tests/gamenexus.test.mjs', '.github/workflows/deploy-gamenexus.yml']
+  workflow_dispatch:
+concurrency: { group: deploy-gamenexus, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  deploy:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    defaults: { run: { working-directory: portfolio } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: node --test tests/gamenexus.test.mjs tests/paid-sites-ads.test.mjs
+      - run: node tools/static/export.mjs gamenexus
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler deploy --config deploy/gamenexus/wrangler.jsonc
+          for c in dist-static/_shards/*.jsonc; do if [ -f "$c" ]; then node tools/static/free-routes.mjs "$c"; npx wrangler deploy --config "$c"; fi; done
+      - name: IndexNow
+        continue-on-error: true
+        run: sleep 30 && node tools/indexnow.mjs gamenexus.disserio.com
