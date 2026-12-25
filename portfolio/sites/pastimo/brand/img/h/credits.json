@@ -160,5 +160,47 @@
   "author": "Unknown authorUnknown author",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Collection_of_Syrian_postage_stamps_commemorating_the_1st_anniversary_of_the_Proclamation_of_Independence.jpg"
+ },
+ "chess": {
+  "file": "File:Chess game Staunton No. 6 perfil view 8.jpg",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chess_game_Staunton_No._6_perfil_view_8.jpg"
+ },
+ "jewelry": {
+  "file": "File:Traditional Ghanaian bead craft.jpg",
+  "author": "Warmglow",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_Ghanaian_bead_craft.jpg"
+ },
+ "3d-printing": {
+  "file": "File:3D Printing an Object using FDM Printer.jpg",
+  "author": "HRostamani",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:3D_Printing_an_Object_using_FDM_Printer.jpg"
+ },
+ "skateboarding": {
+  "file": "File:Skater at the Pacifica Skate Park.jpg",
+  "author": "VirginiaBeach78",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Skater_at_the_Pacifica_Skate_Park.jpg"
+ },
+ "camping": {
+  "file": "File:Campfire - tent base Regietów (Рeґєтiв).jpg",
+  "author": "Pudelek",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Campfire_-_tent_base_Regiet%C3%B3w_(%D0%A0e%D2%91%D1%94%D1%82i%D0%B2).jpg"
+ },
+ "languages": {
+  "file": "File:Flash cards for language learning.jpg",
+  "author": "bfishadow",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flash_cards_for_language_learning.jpg"
+ },
+ "meditation": {
+  "file": "File:Frances (Appleton) Longfellow to Isaac Appleton Jewett, 24 May 1838 (9ff1ba24-6051-4e29-baf8-89e12cbb1f3e).jpg",
+  "author": "Fanny (Appleton) Longfellow (1817-1861)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Frances_(Appleton)_Longfellow_to_Isaac_Appleton_Jewett,_24_May_1838_(9ff1ba24-6051-4e29-baf8-89e12cbb1f3e).jpg"
  }
 }
