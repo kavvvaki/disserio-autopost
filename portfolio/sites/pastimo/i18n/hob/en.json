@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Chess",
+  "d": "Strategy and logic on 64 squares, online or at a real board.",
+  "kit": [
+   "Board and pieces",
+   "Chess clock"
+  ],
+  "plan": [
+   "Learn how each piece moves",
+   "Play 5 games against the computer",
+   "Learn two openings",
+   "Play a rated game online"
+  ]
+ },
+ "board-games": {
+  "n": "Board games",
+  "d": "Evenings with friends around a table: strategy, party and co-op games.",
+  "kit": [
+   "One gateway game (Ticket to Ride, Carcassonne)",
+   "Card sleeves"
+  ],
+  "plan": [
+   "Read the rules aloud with friends",
+   "Play three games in one evening",
+   "Try a co-op game",
+   "Host your first game night"
+  ]
+ },
+ "puzzles": {
+  "n": "Jigsaw puzzles",
+  "d": "A calm picture that comes together piece by piece.",
+  "kit": [
+   "500-piece puzzle",
+   "Puzzle mat"
+  ],
+  "plan": [
+   "Sort edge pieces",
+   "Finish the frame",
+   "Complete one colour block a day",
+   "Frame or glue the finished picture"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Solve the cube, then learn to do it faster and faster.",
+  "kit": [
+   "Magnetic speed cube",
+   "Timer app"
+  ],
+  "plan": [
+   "Learn the beginner method",
+   "Solve it without notes",
+   "Get under 2 minutes",
+   "Learn the first F2L tricks"
+  ]
+ },
+ "crosswords": {
+  "n": "Crosswords and logic puzzles",
+  "d": "Words, numbers and logic: sudoku, crosswords, nonograms.",
+  "kit": [
+   "Puzzle book",
+   "Good pencil"
+  ],
+  "plan": [
+   "Solve one easy puzzle a day",
+   "Try three puzzle types",
+   "Move to medium level",
+   "Solve a hard one without hints"
+  ]
+ },
+ "video-games": {
+  "n": "Video games",
+  "d": "Stories, worlds and competition on PC, console or phone.",
+  "kit": [
+   "A free game to start",
+   "Controller"
+  ],
+  "plan": [
+   "Pick a game by your mood",
+   "Finish the first chapter",
+   "Play co-op with a friend",
+   "Finish your first game"
+  ]
+ },
+ "drawing": {
+  "n": "Drawing",
+  "d": "Pencil and paper: from doodles to real sketches.",
+  "kit": [
+   "Sketchbook",
+   "Pencils HB-6B",
+   "Eraser and sharpener"
+  ],
+  "plan": [
+   "Draw simple shapes every day",
+   "Copy one object from life",
+   "Draw a face in proportions",
+   "Fill a sketchbook spread"
+  ]
+ },
+ "watercolor": {
+  "n": "Watercolor",
+  "d": "Light, glowing colours that blend on wet paper.",
+  "kit": [
+   "Paints, 12 colours",
+   "Two brushes",
+   "300 g paper",
+   "Tape and water jar"
+  ],
+  "plan": [
+   "Practise washes and gradients",
+   "Paint a sky in three layers",
+   "Paint your first landscape",
+   "Make a card as a gift"
+  ]
+ },
+ "oil-painting": {
+  "n": "Oil painting",
+  "d": "Rich, slow paint you can rework for days.",
+  "kit": [
+   "Starter oil set",
+   "Brushes and palette knife",
+   "Canvas boards",
+   "Odourless solvent"
+  ],
+  "plan": [
+   "Mix a colour chart",
+   "Paint a simple still life",
+   "Try painting alla prima",
+   "Finish a small painting for the wall"
+  ]
+ },
+ "digital-art": {
+  "n": "Digital art",
+  "d": "Draw on a tablet or phone with endless undo.",
+  "kit": [
+   "Free app (Krita, Ibis Paint)",
+   "Graphics tablet"
+  ],
+  "plan": [
+   "Learn layers and brushes",
+   "Trace and recolour a photo",
+   "Draw a character",
+   "Post a finished piece"
+  ]
+ },
+ "calligraphy": {
+  "n": "Calligraphy",
+  "d": "Beautiful letters with a brush pen or a dip nib.",
+  "kit": [
+   "Brush pens",
+   "Practice pad"
+  ],
+  "plan": [
+   "Practise basic strokes",
+   "Write the alphabet",
+   "Write a quote",
+   "Letter a card or poster"
+  ]
+ },
+ "photography": {
+  "n": "Photography",
+  "d": "See the world differently: light, framing and moments.",
+  "kit": [
+   "Your phone camera",
+   "Phone tripod",
+   "Editing app"
+  ],
+  "plan": [
+   "Shoot 20 photos with the rule of thirds",
+   "Catch golden hour",
+   "Edit your best five",
+   "Make a series of 9 photos"
+  ]
+ },
+ "film-photography": {
+  "n": "Film photography",
+  "d": "Slow photography: 36 frames and the joy of waiting.",
+  "kit": [
+   "Used film camera",
+   "Rolls of film",
+   "Developing"
+  ],
+  "plan": [
+   "Load your first roll",
+   "Shoot a whole roll in a week",
+   "Get it developed",
+   "Pick the best frame to print"
+  ]
+ },
+ "pottery": {
+  "n": "Pottery",
+  "d": "Clay in your hands: bowls, cups and things you actually use.",
+  "kit": [
+   "Trial class at a studio",
+   "Air-dry clay to try at home"
+  ],
+  "plan": [
+   "Take a trial class",
+   "Make a pinch pot",
+   "Centre clay on the wheel",
+   "Glaze and fire your first cup"
+  ]
+ },
+ "sculpting": {
+  "n": "Clay sculpting",
+  "d": "Figures and miniatures from polymer or air-dry clay.",
+  "kit": [
+   "Polymer clay set",
+   "Sculpting tools"
+  ],
+  "plan": [
+   "Sculpt simple shapes",
+   "Make a small animal",
+   "Bake and paint it",
+   "Make a figurine as a gift"
+  ]
+ },
+ "writing": {
+  "n": "Creative writing",
+  "d": "Stories, poems or a novel, one page at a time.",
+  "kit": [
+   "Notebook or free app",
+   "Book on craft"
+  ],
+  "plan": [
+   "Write 300 words a day",
+   "Finish a one-page story",
+   "Rewrite it once",
+   "Share it with one reader"
+  ]
+ },
+ "journaling": {
+  "n": "Journaling",
+  "d": "A few lines a day that clear your head.",
+  "kit": [
+   "Notebook",
+   "Pen"
+  ],
+  "plan": [
+   "Write 3 lines each evening",
+   "Try a gratitude list",
+   "Write about one goal",
+   "Read back the month"
+  ]
+ },
+ "knitting": {
+  "n": "Knitting",
+  "d": "Scarves, hats and sweaters you made yourself.",
+  "kit": [
+   "Needles 5 mm",
+   "Two balls of wool"
+  ],
+  "plan": [
+   "Learn cast-on and knit stitch",
+   "Knit a square",
+   "Learn purl",
+   "Finish a scarf"
+  ]
+ },
+ "crochet": {
+  "n": "Crochet",
+  "d": "One hook, endless shapes: toys, bags, blankets.",
+  "kit": [
+   "Hooks set",
+   "Cotton yarn"
+  ],
+  "plan": [
+   "Learn chain and single crochet",
+   "Crochet a coaster",
+   "Make a granny square",
+   "Finish a small toy"
+  ]
+ },
+ "embroidery": {
+  "n": "Embroidery",
+  "d": "Thread pictures on fabric, from simple to stunning.",
+  "kit": [
+   "Hoop",
+   "Floss set",
+   "Fabric and needles"
+  ],
+  "plan": [
+   "Learn five basic stitches",
+   "Stitch a small flower",
+   "Try a pattern",
+   "Frame your first piece"
+  ]
+ },
+ "sewing": {
+  "n": "Sewing",
+  "d": "Fix, alter and make your own clothes.",
+  "kit": [
+   "Basic sewing kit",
+   "Fabric",
+   "Used sewing machine"
+  ],
+  "plan": [
+   "Sew a straight seam",
+   "Hem a pair of trousers",
+   "Make a tote bag",
+   "Sew a simple top"
+  ]
+ },
+ "woodworking": {
+  "n": "Woodworking",
+  "d": "Shelves, boxes and furniture from real wood.",
+  "kit": [
+   "Hand saw",
+   "Clamps",
+   "Sandpaper and glue",
+   "Safety glasses"
+  ],
+  "plan": [
+   "Learn safe cuts",
+   "Build a simple box",
+   "Make a shelf",
+   "Finish with oil or varnish"
+  ]
+ },
+ "woodcarving": {
+  "n": "Wood carving",
+  "d": "A knife, a block of wood and a spoon by the weekend.",
+  "kit": [
+   "Carving knife",
+   "Basswood blocks",
+   "Cut-resistant glove"
+  ],
+  "plan": [
+   "Learn safe grips",
+   "Carve a simple shape",
+   "Carve a spoon",
+   "Finish with oil"
+  ]
+ },
+ "leathercraft": {
+  "n": "Leathercraft",
+  "d": "Wallets, belts and cases that last for years.",
+  "kit": [
+   "Starter tool kit",
+   "Leather offcuts",
+   "Thread and needles"
+  ],
+  "plan": [
+   "Learn saddle stitch",
+   "Make a key holder",
+   "Make a card wallet",
+   "Burnish and finish edges"
+  ]
+ },
+ "jewelry": {
+  "n": "Jewelry making",
+  "d": "Bracelets, earrings and necklaces with beads and wire.",
+  "kit": [
+   "Pliers set",
+   "Beads and findings"
+  ],
+  "plan": [
+   "Make a stretch bracelet",
+   "Learn simple loops",
+   "Make earrings",
+   "Design a necklace"
+  ]
+ },
+ "candle-making": {
+  "n": "Candle making",
+  "d": "Scented candles in jars, made in an evening.",
+  "kit": [
+   "Soy wax",
+   "Wicks and jars",
+   "Fragrance oil"
+  ],
+  "plan": [
+   "Make your first jar candle",
+   "Try two scents",
+   "Add colour",
+   "Make a set as a gift"
+  ]
+ },
+ "soap-making": {
+  "n": "Soap making",
+  "d": "Melt-and-pour soap with colours and scents.",
+  "kit": [
+   "Soap base",
+   "Moulds",
+   "Colours and scents"
+  ],
+  "plan": [
+   "Make a plain bar",
+   "Add colour and scent",
+   "Make layered soap",
+   "Pack a gift set"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "A square of paper becomes a crane, a box, a star.",
+  "kit": [
+   "Origami paper"
+  ],
+  "plan": [
+   "Fold a crane",
+   "Fold a box",
+   "Try modular origami",
+   "Fold a garland of 20"
+  ]
+ },
+ "scale-models": {
+  "n": "Scale models",
+  "d": "Planes, tanks and ships, glued and painted by hand.",
+  "kit": [
+   "Beginner model kit",
+   "Cutters and glue",
+   "Paints and brush"
+  ],
+  "plan": [
+   "Build a snap-fit kit",
+   "Paint small parts",
+   "Try weathering",
+   "Finish a model for the shelf"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Miniature painting",
+  "d": "Tiny figures, big detail: fantasy, sci-fi, history.",
+  "kit": [
+   "Starter paint set",
+   "Fine brushes",
+   "Primer"
+  ],
+  "plan": [
+   "Prime a figure",
+   "Base-coat colours",
+   "Learn wash and dry-brush",
+   "Finish a display figure"
+  ]
+ },
+ "lego": {
+  "n": "LEGO building",
+  "d": "Build sets or your own creations, brick by brick.",
+  "kit": [
+   "A mid-size set",
+   "Bulk bricks"
+  ],
+  "plan": [
+   "Build a set by the manual",
+   "Rebuild it into something new",
+   "Build a scene of your own",
+   "Share your creation"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D printing",
+  "d": "Print parts, toys and fixes for your home.",
+  "kit": [
+   "Entry 3D printer",
+   "Spool of PLA"
+  ],
+  "plan": [
+   "Print a test model",
+   "Print something useful",
+   "Learn to slice your own settings",
+   "Design and print your own part"
+  ]
+ },
+ "electronics": {
+  "n": "Electronics and Arduino",
+  "d": "Blinking lights, sensors and small robots.",
+  "kit": [
+   "Arduino starter kit",
+   "Soldering iron"
+  ],
+  "plan": [
+   "Blink an LED",
+   "Read a sensor",
+   "Build a night light",
+   "Make a small project for home"
+  ]
+ },
+ "programming": {
+  "n": "Programming",
+  "d": "Make games, websites and tools with code.",
+  "kit": [
+   "Free course and editor"
+  ],
+  "plan": [
+   "Write your first program",
+   "Make a small game",
+   "Build a web page",
+   "Publish a project online"
+  ]
+ },
+ "drones": {
+  "n": "Drone flying",
+  "d": "Fly, film from above and race through gates.",
+  "kit": [
+   "Mini camera drone",
+   "Spare batteries"
+  ],
+  "plan": [
+   "Learn the local rules",
+   "Hover and land safely",
+   "Film a short clip",
+   "Edit an aerial video"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomy",
+  "d": "The Moon, planets and galaxies from your backyard.",
+  "kit": [
+   "Star map app",
+   "Binoculars 10x50",
+   "Beginner telescope"
+  ],
+  "plan": [
+   "Find five constellations",
+   "See Jupiter's moons",
+   "Watch the Moon's craters",
+   "Join a star party"
+  ]
+ },
+ "video-editing": {
+  "n": "Video editing",
+  "d": "Turn clips into stories with music and cuts.",
+  "kit": [
+   "Free editor (DaVinci, CapCut)",
+   "Mic for voice"
+  ],
+  "plan": [
+   "Cut a 30-second clip",
+   "Add music and titles",
+   "Make a travel video",
+   "Post a finished video"
+  ]
+ },
+ "guitar": {
+  "n": "Guitar",
+  "d": "From first chords to songs around the fire.",
+  "kit": [
+   "Used acoustic guitar",
+   "Tuner and capo",
+   "Picks"
+  ],
+  "plan": [
+   "Learn four chords",
+   "Switch chords in rhythm",
+   "Play your first song",
+   "Play a song for someone"
+  ]
+ },
+ "piano": {
+  "n": "Piano and keyboard",
+  "d": "Melodies, chords and the music you always wanted to play.",
+  "kit": [
+   "61-key keyboard",
+   "Headphones",
+   "Learning app"
+  ],
+  "plan": [
+   "Learn the notes on the keys",
+   "Play with both hands",
+   "Play a simple piece",
+   "Learn a song you love"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Small, happy and the fastest instrument to play songs on.",
+  "kit": [
+   "Soprano ukulele",
+   "Tuner"
+  ],
+  "plan": [
+   "Learn C, Am, F, G",
+   "Strum a rhythm",
+   "Play a full song",
+   "Sing while playing"
+  ]
+ },
+ "singing": {
+  "n": "Singing",
+  "d": "Breathing, pitch and your favourite songs.",
+  "kit": [
+   "Free vocal app",
+   "Mic for recording"
+  ],
+  "plan": [
+   "Learn breathing exercises",
+   "Sing scales daily",
+   "Record a song",
+   "Sing at karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Drums",
+  "d": "Rhythm you feel in your whole body.",
+  "kit": [
+   "Practice pad and sticks",
+   "Lesson or e-kit later"
+  ],
+  "plan": [
+   "Hold sticks correctly",
+   "Play a basic beat",
+   "Play along to a song",
+   "Try a real kit at a studio"
+  ]
+ },
+ "music-production": {
+  "n": "Music production",
+  "d": "Beats and tracks on a laptop, no instrument needed.",
+  "kit": [
+   "Free DAW (GarageBand, LMMS)",
+   "Headphones",
+   "MIDI keyboard"
+  ],
+  "plan": [
+   "Make a 4-bar loop",
+   "Build a full beat",
+   "Mix a track",
+   "Release your first track"
+  ]
+ },
+ "djing": {
+  "n": "DJing",
+  "d": "Mix tracks and keep a room dancing.",
+  "kit": [
+   "Free DJ app",
+   "Entry controller"
+  ],
+  "plan": [
+   "Learn beatmatching",
+   "Mix two tracks",
+   "Record a 20-minute mix",
+   "Play for friends"
+  ]
+ },
+ "running": {
+  "n": "Running",
+  "d": "The simplest sport: shoes on and out the door.",
+  "kit": [
+   "Running shoes",
+   "Free running app"
+  ],
+  "plan": [
+   "Walk-run 20 minutes",
+   "Run 10 minutes non-stop",
+   "Run 3 km",
+   "Run a 5 km parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Cycling",
+  "d": "Ride further than you think, in town or in the hills.",
+  "kit": [
+   "Bike you have or rental",
+   "Helmet",
+   "Lights"
+  ],
+  "plan": [
+   "Ride 30 minutes",
+   "Plan a 20 km route",
+   "Join a group ride",
+   "Ride 50 km in a day"
+  ]
+ },
+ "swimming": {
+  "n": "Swimming",
+  "d": "A full-body workout that is easy on joints.",
+  "kit": [
+   "Pool pass",
+   "Goggles and cap"
+  ],
+  "plan": [
+   "Swim 4 lengths",
+   "Learn front crawl breathing",
+   "Swim 500 m",
+   "Swim 1 km without stopping"
+  ]
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Strength, balance and calm on one mat.",
+  "kit": [
+   "Yoga mat",
+   "Free video classes"
+  ],
+  "plan": [
+   "Do a 15-minute class",
+   "Hold a plank for a minute",
+   "Learn a sun salutation",
+   "Practise 20 days of 30"
+  ]
+ },
+ "climbing": {
+  "n": "Climbing",
+  "d": "Puzzle-solving with your whole body on a climbing wall.",
+  "kit": [
+   "Day pass and rental shoes",
+   "Own shoes later"
+  ],
+  "plan": [
+   "Try bouldering",
+   "Climb five easy routes",
+   "Learn to fall safely",
+   "Finish a harder route"
+  ]
+ },
+ "hiking": {
+  "n": "Hiking",
+  "d": "Trails, views and a thermos at the top.",
+  "kit": [
+   "Comfortable shoes",
+   "Daypack",
+   "Water bottle"
+  ],
+  "plan": [
+   "Walk a 5 km trail",
+   "Plan a route with a map app",
+   "Hike 12 km",
+   "Join a group hike"
+  ]
+ },
+ "football": {
+  "n": "Football",
+  "d": "The world's game with friends after work.",
+  "kit": [
+   "Ball",
+   "Shoes"
+  ],
+  "plan": [
+   "Juggle the ball 10 times",
+   "Join a pickup game",
+   "Play weekly for a month",
+   "Join an amateur league"
+  ]
+ },
+ "basketball": {
+  "n": "Basketball",
+  "d": "Shoot hoops alone or play 3x3 with friends.",
+  "kit": [
+   "Ball",
+   "Court nearby"
+  ],
+  "plan": [
+   "Make 20 free throws",
+   "Learn the layup",
+   "Play a 3x3 game",
+   "Join a weekly game"
+  ]
+ },
+ "tennis": {
+  "n": "Tennis",
+  "d": "A fast duel that you can play for life.",
+  "kit": [
+   "Racket",
+   "Balls",
+   "Court hour"
+  ],
+  "plan": [
+   "Hit 20 forehands in a row",
+   "Learn to serve",
+   "Play a set",
+   "Join a club ladder"
+  ]
+ },
+ "table-tennis": {
+  "n": "Table tennis",
+  "d": "Quick reflexes, small table, big fun.",
+  "kit": [
+   "Paddle pair and balls"
+  ],
+  "plan": [
+   "Rally 30 times",
+   "Learn topspin",
+   "Play a full game to 11",
+   "Play at a club evening"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skateboarding",
+  "d": "Balance, tricks and the city as your playground.",
+  "kit": [
+   "Complete skateboard",
+   "Helmet and pads"
+  ],
+  "plan": [
+   "Push and stop safely",
+   "Ride down a gentle slope",
+   "Learn an ollie",
+   "Ride at a skatepark"
+  ]
+ },
+ "martial-arts": {
+  "n": "Martial arts",
+  "d": "Discipline, fitness and self-defence.",
+  "kit": [
+   "Trial class",
+   "Uniform later"
+  ],
+  "plan": [
+   "Take a trial class",
+   "Learn a basic stance and moves",
+   "Train twice a week",
+   "Pass your first grading"
+  ]
+ },
+ "dance": {
+  "n": "Dancing",
+  "d": "Salsa, hip-hop or contemporary: move to the music.",
+  "kit": [
+   "Trial class",
+   "Comfortable shoes"
+  ],
+  "plan": [
+   "Take a trial class",
+   "Learn a basic step",
+   "Dance a short routine",
+   "Go to a social dance night"
+  ]
+ },
+ "fishing": {
+  "n": "Fishing",
+  "d": "Quiet mornings by the water and the first catch.",
+  "kit": [
+   "Rod and reel combo",
+   "Hooks and lures",
+   "Licence where needed"
+  ],
+  "plan": [
+   "Learn the local rules",
+   "Tie two knots",
+   "Catch your first fish",
+   "Fish a new spot"
+  ]
+ },
+ "gardening": {
+  "n": "Balcony gardening",
+  "d": "Herbs, tomatoes and flowers in pots.",
+  "kit": [
+   "Pots and soil",
+   "Seeds",
+   "Watering can"
+  ],
+  "plan": [
+   "Sow herbs",
+   "Repot seedlings",
+   "Feed and prune",
+   "Harvest your first leaves"
+  ]
+ },
+ "houseplants": {
+  "n": "Houseplants",
+  "d": "A green home and plants that grow with you.",
+  "kit": [
+   "Two easy plants",
+   "Pots and soil"
+  ],
+  "plan": [
+   "Pick easy plants",
+   "Find the right light",
+   "Take a cutting",
+   "Repot a plant"
+  ]
+ },
+ "birdwatching": {
+  "n": "Birdwatching",
+  "d": "Learn the birds around you and spot rare visitors.",
+  "kit": [
+   "Free bird ID app",
+   "Binoculars 8x42"
+  ],
+  "plan": [
+   "Identify 5 birds by your home",
+   "Learn 3 songs",
+   "Visit a park at dawn",
+   "Reach 30 species"
+  ]
+ },
+ "foraging": {
+  "n": "Mushroom picking",
+  "d": "Forest walks and baskets of mushrooms, with care.",
+  "kit": [
+   "Basket and knife",
+   "Field guide"
+  ],
+  "plan": [
+   "Go with an experienced picker",
+   "Learn 3 safe species",
+   "Find your first spot",
+   "Cook what you are sure of"
+  ]
+ },
+ "aquarium": {
+  "n": "Aquarium",
+  "d": "A small living world on your shelf.",
+  "kit": [
+   "30 l tank with filter",
+   "Plants and gravel",
+   "Test kit"
+  ],
+  "plan": [
+   "Cycle the tank",
+   "Add plants",
+   "Add your first fish",
+   "Keep a weekly care routine"
+  ]
+ },
+ "camping": {
+  "n": "Camping",
+  "d": "Nights under the stars and morning coffee by the fire.",
+  "kit": [
+   "Rent a tent first",
+   "Sleeping bag",
+   "Headlamp"
+  ],
+  "plan": [
+   "Pitch a tent at home",
+   "Camp one night nearby",
+   "Cook on a stove",
+   "Do a two-night trip"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "A worldwide treasure hunt with your phone.",
+  "kit": [
+   "Free geocaching app"
+  ],
+  "plan": [
+   "Find your first cache",
+   "Find five in a week",
+   "Find a puzzle cache",
+   "Hide your own"
+  ]
+ },
+ "travel": {
+  "n": "Weekend trips",
+  "d": "New places close to home, planned in an evening.",
+  "kit": [
+   "Train or bus tickets",
+   "Map app"
+  ],
+  "plan": [
+   "Pick three places within 3 hours",
+   "Plan a day trip",
+   "Do an overnight trip",
+   "Make a photo story"
+  ]
+ },
+ "cooking": {
+  "n": "Cooking",
+  "d": "Real meals from scratch, better than takeaway.",
+  "kit": [
+   "Good knife",
+   "Free recipe app"
+  ],
+  "plan": [
+   "Cook 3 simple dinners",
+   "Master one sauce",
+   "Cook for friends",
+   "Make a dish without a recipe"
+  ]
+ },
+ "baking": {
+  "n": "Baking",
+  "d": "Bread, cakes and cookies that fill the home with smell.",
+  "kit": [
+   "Kitchen scale",
+   "Baking tray and paper",
+   "Mixing bowl"
+  ],
+  "plan": [
+   "Bake cookies",
+   "Bake a loaf of bread",
+   "Make a cake",
+   "Bake for a party"
+  ]
+ },
+ "sourdough": {
+  "n": "Sourdough bread",
+  "d": "Live starter, slow dough and a crackling crust.",
+  "kit": [
+   "Jar for starter",
+   "Flour",
+   "Proofing basket"
+  ],
+  "plan": [
+   "Grow a starter",
+   "Bake your first loaf",
+   "Learn shaping",
+   "Score a pattern"
+  ]
+ },
+ "coffee": {
+  "n": "Home barista",
+  "d": "Pour-over, French press or espresso at home.",
+  "kit": [
+   "Pour-over dripper",
+   "Hand grinder",
+   "Fresh beans"
+  ],
+  "plan": [
+   "Brew pour-over",
+   "Dial in grind size",
+   "Taste three origins",
+   "Make latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentation",
+  "d": "Kombucha, kimchi and pickles with live cultures.",
+  "kit": [
+   "Jars",
+   "Salt and spices"
+  ],
+  "plan": [
+   "Make sauerkraut",
+   "Brew kombucha",
+   "Make kimchi",
+   "Share a jar"
+  ]
+ },
+ "tea": {
+  "n": "Tea ceremony",
+  "d": "Loose-leaf tea, slow brewing and calm.",
+  "kit": [
+   "Gaiwan or teapot",
+   "Three teas to taste"
+  ],
+  "plan": [
+   "Brew green tea right",
+   "Try oolong",
+   "Taste a pu-erh",
+   "Host a tea evening"
+  ]
+ },
+ "languages": {
+  "n": "Learning a language",
+  "d": "A new language opens new people and places.",
+  "kit": [
+   "Free app (Duolingo, Anki)",
+   "Textbook"
+  ],
+  "plan": [
+   "Learn 100 words",
+   "Have a 5-minute chat",
+   "Watch a show with subtitles",
+   "Talk to a native speaker"
+  ]
+ },
+ "reading": {
+  "n": "Reading",
+  "d": "A book a month, or a month in one book.",
+  "kit": [
+   "Library card",
+   "E-reader later"
+  ],
+  "plan": [
+   "Read 20 pages a day",
+   "Finish one book",
+   "Write a short review",
+   "Join a book club"
+  ]
+ },
+ "history": {
+  "n": "History and genealogy",
+  "d": "Your family tree and the stories behind it.",
+  "kit": [
+   "Free family tree site",
+   "Archive requests"
+  ],
+  "plan": [
+   "Ask relatives for names",
+   "Build three generations",
+   "Find one archive record",
+   "Write a family story"
+  ]
+ },
+ "public-speaking": {
+  "n": "Public speaking",
+  "d": "Speak clearly and confidently in front of people.",
+  "kit": [
+   "Visit a speaking club"
+  ],
+  "plan": [
+   "Record a 2-minute talk",
+   "Visit a speaking club",
+   "Give a short speech",
+   "Speak at an event"
+  ]
+ },
+ "volunteering": {
+  "n": "Volunteering",
+  "d": "Help others and meet people who care.",
+  "kit": [
+   "Nothing to buy"
+  ],
+  "plan": [
+   "Pick a cause",
+   "Join one event",
+   "Help weekly for a month",
+   "Bring a friend"
+  ]
+ },
+ "meditation": {
+  "n": "Meditation",
+  "d": "Ten quiet minutes that change the whole day.",
+  "kit": [
+   "Free app or timer"
+  ],
+  "plan": [
+   "Sit for 5 minutes",
+   "Meditate 10 days in a row",
+   "Try walking meditation",
+   "Sit for 20 minutes"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Coin collecting",
+  "d": "History in your hand, from pocket change to ancient coins.",
+  "kit": [
+   "Coin album",
+   "Magnifier"
+  ],
+  "plan": [
+   "Sort your pocket change",
+   "Pick a theme",
+   "Visit a coin fair",
+   "Complete one set"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Stamp collecting",
+  "d": "Tiny artworks from every country and era.",
+  "kit": [
+   "Stockbook",
+   "Tongs",
+   "Mixed packet"
+  ],
+  "plan": [
+   "Sort a mixed packet",
+   "Pick a theme",
+   "Swap with a collector",
+   "Fill a page"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinyl records",
+  "d": "Music you hold, flip and listen to start to finish.",
+  "kit": [
+   "Entry turntable",
+   "Two records"
+  ],
+  "plan": [
+   "Set up the turntable",
+   "Buy a used record",
+   "Clean records properly",
+   "Visit a record fair"
+  ]
+ },
+ "cards": {
+  "n": "Trading cards",
+  "d": "Sports, Pokémon or Magic cards to collect and trade.",
+  "kit": [
+   "Starter deck or packs",
+   "Binder and sleeves"
+  ],
+  "plan": [
+   "Open your first packs",
+   "Learn card values",
+   "Trade at a local shop",
+   "Complete a set"
+  ]
+ }
+}
