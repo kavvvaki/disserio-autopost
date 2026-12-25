@@ -120,7 +120,7 @@ function home(ctx) {
 <div class="odo" aria-hidden="true" data-odo>${digits(MILLION)}</div>
 <div class="tr-row"><a class="btn hot" href="#store">${esc(X.shopNow)}</a><button class="btn ghost" type="button" data-lucky title="${esc(X.luckyHint)}">${esc(X.lucky)}</button></div></div>
 <figure class="stage-art"><div class="vitrine" aria-hidden="true">${['dog-lifetime', 'luxury-watch', 'electric-car', 'designer-handbag', 'surprise-party', 'vintage-wine-case'].map((s, k) => `<span class="v v${k} c-${BY.get(s).cat}">${photo(s, '', k < 2)}</span>`).join('')}</div>
-${['yacht', 'golden-toilet', 'right-to-sleep'].map((s, k) => `<a class="float-tag f${k}" href="${urls.item(loc, s)}"><b>${esc(BY.get(s)[loc].n)}</b><span>${usd(BY.get(s).price, loc)}</span></a>`).join('')}</figure>
+${['dog-lifetime', 'electric-car', 'designer-handbag'].map((s, k) => `<a class="float-tag f${k}" href="${urls.item(loc, s)}"><b>${esc(BY.get(s)[loc].n)}</b><span>${usd(BY.get(s).price, loc)}</span></a>`).join('')}</figure>
 </div></section>
 <section class="shelf-sec"><div class="wrap shelf-head"><h2>${esc(X.shelf)}</h2><a href="#store">${esc(X.shelfMore)}</a></div>
 <ul class="shelf" data-shelf>${shelf.map((i) => `<li class="shelf-it c-${i.cat}"><a href="${urls.item(loc, i)}"><span class="shot">${icon(i.cat, 44)}${photo(i.slug)}</span><b>${esc(i[loc].n)}</b><span class="tag">${usd(i.price, loc)}</span></a><button class="mini-buy" type="button" data-buy="${i.slug}" aria-label="${esc(X.addTo)}: ${esc(i[loc].n)}">+</button></li>`).join('')}</ul></section>

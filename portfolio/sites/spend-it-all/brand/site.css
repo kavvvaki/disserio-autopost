@@ -49,7 +49,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
 /* stage (hero) */
 .stage{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(60% 80% at 75% 40%,#1d3b30 0%,transparent 70%),var(--velvet);overflow:hidden}
 .stage-in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:30px;align-items:center;padding:56px 0 64px}
-.stage h1{font-size:clamp(3rem,7.2vw,6rem);margin-bottom:22px}
+.stage h1{font-size:clamp(2.7rem,6.3vw,5.4rem);margin-bottom:22px}
 .stage h1 span{display:block;animation:rise .9s var(--ease) both}
 .stage h1 .h1b{color:var(--hot);animation-delay:.12s}
 @keyframes rise{from{transform:translateY(38%);opacity:0;clip-path:inset(0 0 100% 0)}to{transform:none;opacity:1;clip-path:inset(0 0 -10% 0)}}

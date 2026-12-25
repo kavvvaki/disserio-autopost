@@ -5,6 +5,8 @@ export default {
   brand: { name: 'Nadiroc' },
   locales: await readyLocales(import.meta.url), // every complete translation
   defaultLocale: 'en',
+  still: 'core', // id of the 3D canvas: browsers without WebGL see brand/img/still.webp there
+  stillAt: '72%', // the part kept on a narrow screen
   indexable: true,
   delivery: 'assets',
   css: ['brand/fonts.css', 'brand/site.css'],

@@ -5,6 +5,7 @@ export default {
   brand: { name: 'Pulsaterra' },
   locales: await readyLocales(import.meta.url), // every complete translation
   defaultLocale: 'en',
+  still: 'globe', // id of the 3D canvas: browsers without WebGL see brand/img/still.webp there
   indexable: true,
   delivery: 'assets',
   css: ['brand/fonts.css', 'brand/site.css'],
