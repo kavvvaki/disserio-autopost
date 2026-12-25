@@ -1,8 +1,9 @@
+import { readyLocales } from '../../tools/words.mjs';
 export default {
   id: 'spend-it-all',
   host: 'spenditall.disserio.com',
   brand: { name: 'Spend It All' },
-  locales: ['en', 'ru'],
+  locales: await readyLocales(import.meta.url, ['i18n', 'goods/i18n']), // every complete translation
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',

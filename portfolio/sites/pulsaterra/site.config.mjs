@@ -1,8 +1,9 @@
+import { readyLocales } from '../../tools/words.mjs';
 export default {
   id: 'pulsaterra',
   host: 'pulsaterra.disserio.com',
   brand: { name: 'Pulsaterra' },
-  locales: ['en', 'ru'], // place names are ready for all 40, texts follow after the owner accepts the design
+  locales: await readyLocales(import.meta.url), // every complete translation
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',

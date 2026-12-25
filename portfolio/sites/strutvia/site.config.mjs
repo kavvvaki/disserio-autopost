@@ -1,8 +1,9 @@
+import { readyLocales } from '../../tools/words.mjs';
 export default {
   id: 'strutvia',
   host: 'strutvia.disserio.com',
   brand: { name: 'Strutvia' },
-  locales: ['en', 'ru'], // other languages follow after the owner accepts the design
+  locales: await readyLocales(import.meta.url), // every complete translation
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',
