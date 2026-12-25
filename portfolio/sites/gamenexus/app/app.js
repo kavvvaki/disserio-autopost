@@ -328,14 +328,14 @@ if (df) {
   const grid = $('[data-dgrid]'); const cnt = $('[data-dcount]'); const none = $('[data-dnone]'); const more = $('[data-dmore]');
   const tpl = cnt.textContent.replace(/\d[\d\s.,\u00a0\u202f]*\d|\d/, '{n}');
   const ALL = JSON.parse($('[data-deals]').textContent); const first = grid.innerHTML; const T = C.v6d || {};
-  const card = ([st, t, href, pct, now, was, on, mc, gen, img, ig]) => `<li class="deal" data-st="${st}" data-tilt><a class="deal-art" href="${esc(href)}"><img src="${esc(img)}" alt="${esc(t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="deal-pct" data-pct>−${pct}%</span></a>
+  const card = ([st, t, href, pct, now, was, on, mc, gen, img, ig, id]) => `<li class="deal" data-st="${st}" data-tilt><a class="deal-art" href="${esc(href)}"><img src="${esc(img)}" alt="${esc(t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="deal-pct" data-pct>−${pct}%</span></a><button type="button" class="deal-want" data-want="${id}" aria-pressed="${list()[id] ? 'true' : 'false'}" aria-label="${esc(C.want)}" title="${esc(C.want)}">${C.heart}</button>
 <div class="deal-b"><a class="deal-t" href="${esc(href)}">${esc(t)}</a><p class="deal-price" data-price="${st}" data-save-tpl="${esc(T.save || '')}"><s>${esc(money(was, 'USD', C.loc))}</s> <b>${esc(money(now, 'USD', C.loc))}</b></p>
 <p class="deal-save" data-save>${esc((T.save || '%s').replace('%s', money(was - now, 'USD', C.loc)))}</p><p class="deal-meta">${mc ? `<span class="mc ${mcTone(mc)}">${mc}</span>` : ''}${on ? `<span><i class="live"></i>${esc(compact(on, C.loc))}</span>` : ''}<span>${esc(gen)}</span></p>
 <div class="deal-cta"><a class="btn orange sm" href="https://store.steampowered.com/app/${st}/" rel="noopener nofollow" target="_blank">${esc(T.buy || 'Steam')}</a><a class="btn key sm" href="${esc(ig)}" rel="sponsored nofollow noopener" target="_blank">${esc(T.key || '')}</a></div></div></li>`;
   let shown = 48, list = ALL, dirty = false;
   dealsRun = async () => { const q = norm(df.q.value.trim()); const s = df.s.value; const c = df.c?.value || 'all'; const b = +(df.b?.value || 0);
-    const P = await loadPrices(region()); const reg = (x) => P[x[0]] || [x[4], x[5], x[3]];
-    list = ALL.filter((x) => { const [d, on, mc] = [reg(x)[2], x[6], x[7]]; return d > 0 && (!q || norm(x[1]).includes(q)) && (c !== 'd50' || d >= 50) && (c !== 'd75' || d >= 75) && (c !== 'mc' || mc >= 80) && (c !== 'hit' || on >= 1000) && (!b || x[4] <= b); });
+    const P = await loadPrices(region()); const reg = (x) => P[x[0]] || [x[4], x[5], x[3]]; const lib = list();
+    list = ALL.filter((x) => { const [d, on, mc] = [reg(x)[2], x[6], x[7]]; return d > 0 && (!q || norm(x[1]).includes(q)) && (c !== 'd50' || d >= 50) && (c !== 'd75' || d >= 75) && (c !== 'mc' || mc >= 80) && (c !== 'hit' || on >= 1000) && (c !== 'mine' || x[11] in lib) && (!b || x[4] <= b); });
     list.sort((a, b2) => (s === 'p' ? reg(a)[0] - reg(b2)[0] : s === 'on' ? b2[6] - a[6] : s === 'mc' ? b2[7] - a[7] : reg(b2)[2] - reg(a)[2]));
     draw(); };
   const draw = () => { const isDefault = !dirty; grid.innerHTML = isDefault && shown === 48 ? first : list.slice(0, shown).map(card).join(''); cnt.textContent = fill(tpl, { n: list.length }); none.hidden = list.length > 0; more.hidden = shown >= list.length; paintVisible(); };
@@ -825,3 +825,8 @@ ${canPasskey() ? `<button type="button" class="btn glass lg wide" data-ad-pk>${e
   const run = () => { const w = +f.w.value || 0; const items = $$('li[data-days]', grid); if (f.s.value === 'on') items.sort((a, b) => b.dataset.on - a.dataset.on); else items.sort((a, b) => a.dataset.days - b.dataset.days);
     for (const li of items) { li.hidden = !!w && +li.dataset.days > w; grid.appendChild(li); } };
   f.addEventListener('change', run); })();
+
+// Heart on deal cards: adds the game to "Want to play" in the library (then the "In my library" filter shows its deals).
+const wantPaint = () => $$('[data-want]').forEach((b) => b.setAttribute('aria-pressed', !!list()[b.dataset.want]));
+document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-want]'); if (!b) return; e.preventDefault(); setStatus(b.dataset.want, list()[b.dataset.want] ? null : 'want'); wantPaint(); });
+wantPaint(); new MutationObserver(() => wantPaint()).observe(document.querySelector('[data-dgrid]') || document.createElement('i'), { childList: true });
