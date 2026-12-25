@@ -2,7 +2,7 @@ export default {
   id: 'mechanica',
   host: 'mechanica.disserio.com',
   brand: { name: 'Mechanica' },
-  locales: ['en', 'ru', 'kk', 'de', 'es', 'fr', 'pt', 'tr', 'it', 'uk', 'pl', 'nl', 'hi', 'ar', 'zh', 'ko', 'ja', 'sw', 'ms'], // the other 23 follow as they are translated
+  locales: ['en', 'ru', 'kk', 'de', 'es', 'fr', 'pt', 'tr', 'it', 'uk', 'pl', 'nl', 'hi', 'ar', 'zh', 'ko', 'ja', 'sw', 'ms', 'bg'], // the other 23 follow as they are translated
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',
