@@ -1,0 +1,35 @@
+name: translate-gamenexus
+# Machine-translates the GameNexus interface (en.mjs) into the missing languages with Gemini and pushes the files
+# to the branch claude/gn-i18n for review. Nothing goes live from here: a person or Claude merges after checking.
+on:
+  workflow_dispatch:
+    inputs:
+      locales: { description: 'Comma-separated locales', default: 'ar,hi,th,cs,sv,he,fa,ro,hu,el,fi,da,nb,sk,hr,sr,bg,ms,lt,lv,et,bn,sw' }
+  push:
+    branches: [main]
+    paths: ['portfolio/tools/i18n/translate.mjs', '.github/workflows/translate-gamenexus.yml']
+concurrency: { group: translate-gamenexus, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  tr:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 330
+    defaults: { run: { working-directory: portfolio } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Translate and push after each language
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          LOCS: ${{ inputs.locales || 'ar,hi,th,cs,sv,he,fa,ro,hu,el,fi,da,nb,sk,hr,sr,bg,ms,lt,lv,et,bn,sw' }}
+        run: |
+          git config user.name "disserio-bot"; git config user.email "bot@disserio.com"
+          git fetch -q origin claude/gn-i18n && git checkout -q -B claude/gn-i18n origin/claude/gn-i18n && git merge -q origin/main -m merge || git checkout -q -B claude/gn-i18n
+          IFS=, read -ra A <<< "$LOCS"
+          for part in "${A[@]}"; do
+            node tools/i18n/translate.mjs gamenexus "$part" || echo "failed: $part"
+            git add sites/gamenexus/i18n
+            git diff --cached --quiet || { git commit -qm "GameNexus: machine translation $part (for review)"; git push -q origin HEAD:claude/gn-i18n; }
+          done

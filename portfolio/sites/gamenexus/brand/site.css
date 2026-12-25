@@ -544,3 +544,7 @@ a.cv:hover{transform:translateY(-3px)}a.cv:hover .cv-img{transform:scale(1.05)}
 [hidden]{display:none!important}
 @media (max-width:1080px){.acc-grid>.acc-card.alt{order:-1}}
 :lang(vi){--disp:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}:lang(vi) :is(h1,h2,h3,.gc-t,.cv-t,.brand b){font-weight:900}
+/* Scripts the display face (Russo One) lacks: Arabic, Hebrew, Persian, Devanagari, Bengali, Thai, Greek fall back to the system face; taller line-height for scripts with tall marks */
+:is(:lang(ar),:lang(he),:lang(fa),:lang(hi),:lang(bn),:lang(th),:lang(el)){--disp:system-ui,-apple-system,"Segoe UI","Noto Sans",Tahoma,sans-serif}
+:is(:lang(ar),:lang(he),:lang(fa),:lang(hi),:lang(bn),:lang(th),:lang(el)) :is(h1,h2,h3,.gc-t,.cv-t,.brand b){font-weight:800;letter-spacing:0}
+:is(:lang(hi),:lang(bn),:lang(th)) body{line-height:1.7}
