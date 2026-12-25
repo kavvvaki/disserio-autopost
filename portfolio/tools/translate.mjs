@@ -2,7 +2,7 @@
 // Usage: TR_URL=… TR_TOKEN_FILE=… node tools/translate.mjs <site> de,fr|all      A dry check without the network: node tools/translate.mjs <site> --check
 // Done strings are kept in i18n/work, a complete language becomes i18n/<language>.mjs. A language goes live only when it is added to `locales` of the site after a look at its pages.
 import { readFile, writeFile, mkdir } from 'node:fs/promises'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
-import { LANGS } from './mechanica/terms.mjs'; import { flat, faults } from './mechanica/texts.mjs';
+import { LANGS } from './mechanica/terms.mjs'; import { flat, faults } from './mechanica/texts.mjs'; import { sameNumbers } from './numbers.mjs';
 const ABOUT = {
   mindaltis: 'free brain games in the browser: memory, attention, logic, speed, words and numbers, with scores and a daily set. The buttons and rules are read while playing, so keep them very short. It is play, not a medical or official IQ test; keep every such warning exact',
   meridoa: 'a travel planner with a world map: when the weather suits, how long the day is, a route and a budget',
@@ -21,7 +21,7 @@ const I = join(dirname(fileURLToPath(import.meta.url)), `../sites/${site}/i18n`)
 // The same in English and Russian: names, signs and numbers. No language changes them.
 const same = Object.fromEntries(Object.keys(en).filter((k) => en[k] === ru[k]).map((k) => [k, en[k]])), keys = Object.keys(en).filter((k) => !(k in same));
 const build = (o, t, p = '') => { const f = (v, k) => (typeof v === 'string' ? t[p + k] : v && typeof v === 'object' ? build(v, t, `${p}${k}.`) : v); return Array.isArray(o) ? o.map(f) : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v, k)])); };
-const bad = (l, k, t) => faults(l, en[k], typeof t === 'string' ? t.replaceAll(Name, 'Disserio') : t).filter((x) => x !== 'marks' || !en[k].includes(Name));
+const bad = (l, k, t) => faults(l, en[k], typeof t === 'string' ? t.replaceAll(Name, 'Disserio') : t).filter((x) => (x !== 'marks' || !en[k].includes(Name)) && (x !== 'numbers' || !sameNumbers(en[k], ru[k] || '', t)));
 if (list === '--check') { const back = JSON.stringify(build(EN, en)) === JSON.stringify(EN), lost = keys.filter((k) => ru[k] === undefined); console.log(site, `${keys.length} to translate, ${Object.keys(same).length} the same`, back ? 'shape ok' : 'SHAPE LOST', lost.length ? `no Russian: ${lost.join(' ')}` : ''); process.exit(back && !lost.length ? 0 : 1); }
 const rd = async (f) => JSON.parse(await readFile(f, 'utf8').catch(() => '{}')), token = (await readFile(process.env.TR_TOKEN_FILE, 'utf8')).trim(), ledger = `${process.env.TR_TOKEN_FILE}.used.json`, CAP = +(process.env.TR_CAP || 9000), used = await rd(ledger), day = () => new Date().toISOString().slice(0, 10); let stop = false, tail = Promise.resolve(); const save = (f, o) => (tail = tail.then(() => writeFile(f, JSON.stringify(o))));
 const sys = (l) => `You translate a website into ${LANGS[l].name}. The site is ${ABOUT[site]}. Input: JSON {id: [English, Russian]}. Both texts mean the same; use the Russian only to resolve double meanings. Output: JSON {id: translation} with the same ids and nothing else.
