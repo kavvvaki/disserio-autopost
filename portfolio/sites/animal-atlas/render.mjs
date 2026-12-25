@@ -2,16 +2,15 @@
 import { adxBlock } from '../../tools/adx.mjs';
 import { QUIET } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
-import HERO from './i18n/hero.mjs';
+import { HERO, CARDS as X18 } from './more/index.mjs';
+import cfg from './site.config.mjs';
+import { NATIVE, ogLocale, isRtl } from '../../tools/words.mjs';
 import { entitySlug, idFromSlug, shardOf, RANK } from './slug.mjs';
 import { profilePage } from './profile-render.mjs';
 import PROFILES from './profiles/index.mjs';
-import X18 from './i18n/extra.mjs';
 import { EMBLEM, EMBLEMS } from './themes.mjs';
 
-export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
-const OG = { en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', nl: 'nl_NL', pl: 'pl_PL', tr: 'tr_TR', ru: 'ru_RU', uk: 'uk_UA', kk: 'kk_KZ', vi: 'vi_VN', id: 'id_ID' };
-const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
+export const ALL_LOCALES = cfg.locales;
 export const SPECIES = ['mammals', 'birds', 'reptiles', 'amphibians', 'fish', 'sharks', 'arachnids', 'molluscs', 'butterflies', 'beetles', 'hymenoptera', 'dragonflies', 'insects', 'crustaceans', 'echinoderms', 'cnidarians', 'myriapods'];
 export const BREEDS = ['dog', 'cat', 'horse', 'cattle', 'sheep', 'goat', 'pig', 'rabbit', 'chicken', 'pigeon', 'duck', 'goose', 'turkey', 'donkey', 'buffalo', 'canary', 'cavy'];
 const GROUPS = [...SPECIES, ...BREEDS];
@@ -94,7 +93,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
   const X = X18[loc] || X18.en;
   const cfg = { loc, s: S.search, none: S.notFoundText.split('.')[0], g: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), gp: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][1]])), st: Object.fromEntries(Object.entries(L.status).map(([k, v]) => [k, v])), x: X, em: EMBLEM, f: { weight: L.f.weight, length: L.f.length, lifespan: L.f.lifespan, kg: L.f.kg, g: L.f.g, t: L.f.t, cm: L.f.cm, m: L.f.m, yr: L.f.yr, mo: L.f.mo, lb: L.f.lb, ft: L.f.ft, in: L.f.in }, units: L.meta.units, open: L.site.open };
   return `<!doctype html>
-<html lang="${loc}" data-theme="dark">
+<html lang="${loc}"${isRtl(loc) ? ' dir="rtl"' : ''} data-theme="dark">
 <head>
 <script>addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest('.c-art,.ent-photo,.gallery,.hx-tile,.hx-slide,.ex-photo'))return;if(!i.dataset.retry){i.dataset.retry='1';var u=(i.currentSrc||i.src).replace(/\\/(\\d+)px-/,function(m,n){return '/'+(n==='500'?330:500)+'px-'});i.removeAttribute('srcset');setTimeout(function(){i.src=u},400);return}i.classList.add('gone');i.alt=''},true)</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -102,7 +101,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots || (site.indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow')}">
 <link rel="canonical" href="${canon}">${altLinks}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Faunary"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${OG[loc]}"><meta property="og:image" content="${ogImage || `${origin}/og/${loc}.png`}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Faunary"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${ogLocale(loc)}"><meta property="og:image" content="${ogImage || `${origin}/og/${loc}.png`}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b100e">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
@@ -145,7 +144,7 @@ ${QUIET.test(path) ? '' : adxBlock(ctx.site?.adsterra, ctx.loc)}
 // ---------- components ----------
 function stat(L, label, val, v) { return val ? `<div><dt>${esc(label)}</dt><dd>${esc(val)}</dd><b style="--v:${v.toFixed(2)}"></b></div>` : ''; }
 export function card(ctx, r, { big = false, eager = false, href = true, flip = false } = {}) {
-  const { loc, L } = ctx; const f = L.f; const X = X18[loc] || X18.en;
+  const { loc, L } = ctx; const f = L.f; const X = ctx.X || X18[loc] || X18.en;
   const name = nameOf(r, loc); const s = r.s || (r.b ? 'BR' : 'NE');
   const rar = s === 'BR' ? L.groups[r.g][0] : L.status[s][1];
   const kind = L.groups[r.g]?.[0] || '';
@@ -455,7 +454,7 @@ function compare(ctx) {
   const items = [['Faunary', urls.home(loc)], [S.nav.compare, urls.compare(loc)]];
   const body = `<section class="wrap page-h">${crumbs(ctx, items)}<h1>${esc(L.home.compareTitle)}</h1><p class="lead">${esc(L.home.compareLead)}</p></section>
 <section class="wrap cmp" data-compare><div class="cmp-pick"><label><span>A</span><input type="search" data-cmp="a" placeholder="${esc(S.search)}" autocomplete="off"></label><label><span>B</span><input type="search" data-cmp="b" placeholder="${esc(S.search)}" autocomplete="off"></label></div><ul class="search-res cmp-res"></ul><div class="cmp-out"><p class="sub">${esc(C.pick)}</p></div></section>
-<script type="application/json" id="cmp-l">${json({ meta: L.meta, f: L.f, status: L.status, groups: L.groups, cmp: L.cmp, t: { times: L.t.times } })}</script>`;
+<script type="application/json" id="cmp-l">${json({ meta: L.meta, f: L.f, status: L.status, groups: L.groups, cmp: L.cmp, X: X18[loc] || X18.en, t: { times: L.t.times } })}</script>`;
   return shell(ctx, { title: `${L.home.compareTitle} | Faunary`, description: L.home.compareLead, path: urls.compare(loc), alts: altsAll(ctx, urls.compare), body, ld: [crumbLd(ctx, items)], extraScripts: `<script type="module" src="${ctx.assets['compare.js']}"></script>` });
 }
 
