@@ -44,7 +44,10 @@ const ICO = {
 const ico = (k, s = 20) => `<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const LOGO = '<svg class="mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4FA3"/><stop offset=".5" stop-color="#7B3FF2"/><stop offset="1" stop-color="#4A3AFF"/></linearGradient></defs><path d="M14 58V14a8 8 0 0 1 8-8h14a18 18 0 0 1 0 36H28v8a8 8 0 0 1-14 8z" fill="url(#lg)"/><circle cx="35" cy="24" r="7" fill="#fff"/></svg>';
 const catIcon = (c, s = 44) => `<img class="ci" src="/img/cat/${c}.webp" alt="" width="${s}" height="${s}" loading="lazy" decoding="async">`;
-const photo = (h, cls = '', eager = false) => (hasPhoto(h.s) ? `<img class="ph ${cls}" src="/img/h/${h.s}.webp" alt="" width="720" height="480" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>` : `<span class="ph ph-ico ${cls}">${catIcon(h.c, 120)}</span>`);
+// A checked Commons photo when there is one; otherwise the hobby's own 3D icon on a soft gradient (Fluent Emoji, MIT).
+const hasEmo = (s) => existsSync(join(IMG, `e/${s}.webp`));
+const GRAD = ['#EDE7FF,#FFE4CF', '#E3F4FF,#EDE7FF', '#FFE9F2,#FFF1DC', '#E5F8EF,#E3F4FF', '#FFF1DC,#FFE1E6', '#E8E4FF,#DDF5F2'];
+const photo = (h, cls = '', eager = false) => (hasPhoto(h.s) ? `<img class="ph ${cls}" src="/img/h/${h.s}.webp" alt="" width="720" height="480" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>` : `<span class="ph ph-ico ${cls}" style="--g:linear-gradient(135deg,${GRAD[POP.get(h.s) % GRAD.length]})"><img src="/img/${hasEmo(h.s) ? `e/${h.s}` : `cat/${h.c}`}.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></span>`);
 const N = (L, h) => L.hob[h.s]?.n || h.s;
 
 // ——— page shell ———
@@ -59,7 +62,7 @@ function shell(ctx, { title, description, path, alt, body, ld = [], page = '', r
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="yandex-verification" content="455663ab5b0a2ae9">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
@@ -129,7 +132,7 @@ ${M.q.map(([q, opts], i) => `<fieldset class="qq" data-q="${i}"${i ? ' hidden' :
 <div class="qnav"><button type="button" class="btn sec" data-qback hidden>${esc(M.back)}</button></div>
 <div class="qres" data-qres hidden><h2>${catIcon('spark', 40)}${esc(M.result)}</h2><div class="res" data-res></div><div class="qact"><button type="button" class="btn pri" data-share>${ico('share', 18)}${esc(M.share)}</button><button type="button" class="btn sec" data-again>${esc(M.again)}</button></div></div></div>
 <div class="quiz-art"><img src="/img/hero.webp" alt="" width="902" height="480" decoding="async"></div></div></section>
-<script type="application/json" data-hobs>${json(HOB.map((h) => [h.s, h.c, h.min, h.ok, h.h, h.pl, h.so, h.mo, h.days, h.lvl, hasPhoto(h.s) ? 1 : 0]))}</script>`;
+<script type="application/json" data-hobs>${json(HOB.map((h) => [h.s, h.c, h.min, h.ok, h.h, h.pl, h.so, h.mo, h.days, h.lvl, hasPhoto(h.s) ? 1 : hasEmo(h.s) ? 2 : 0]))}</script>`;
   return shell(ctx, { title: M.title, description: M.description, path: urls.match(loc), body, page: 'match' });
 }
 
@@ -168,7 +171,7 @@ function hobbyPage(ctx, h) {
 function myPage(ctx) {
   const { loc, L } = ctx; const M = L.my;
   const body = `${head(ctx, M.h1, M.lead, M.h1, 'star')}<div class="wrap"><ul class="rows" data-mine></ul><div class="empty" data-empty hidden>${catIcon('spark', 72)}<p>${esc(M.empty)}</p><a class="btn pri" href="${urls.match(loc)}">${ico('play', 18)}${esc(M.go)}</a></div></div>
-<script type="application/json" data-hobs>${json(HOB.map((h) => [h.s, h.c, h.min, h.h, hasPhoto(h.s) ? 1 : 0, (L.hob[h.s]?.plan || []).length]))}</script>`;
+<script type="application/json" data-hobs>${json(HOB.map((h) => [h.s, h.c, h.min, h.h, hasPhoto(h.s) ? 1 : hasEmo(h.s) ? 2 : 0, (L.hob[h.s]?.plan || []).length]))}</script>`;
   return shell(ctx, { title: M.title, description: M.description, path: urls.my(loc), body, page: 'my', robots: 'noindex,follow' });
 }
 
