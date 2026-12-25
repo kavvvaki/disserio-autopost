@@ -16,10 +16,10 @@ export default {
     ['What the tree simplifies', ['There are 68 living things here out of millions of species. The order in which horses, bats, carnivores and even-toed animals split is still debated, so they leave from one point. Several close branching points connect insects and crustaceans, and one is shown. The animals on the tree are relatives, not ancestors of each other.']],
     ['The game “The hunt”', ['It is a real small model of selection: genes, inheritance, random change. The rules were made for clarity and do not describe a particular species.']] ] },
   pages: {
-    about: ['About', ['Evolunda shows how living things are related: pick two and see when their common ancestor lived and what it left to both.', 'The site belongs to the Disserio family. It is free and needs no account.', 'Found a mistake? Write to kavvvaki@gmail.com.']],
-    privacy: ['Privacy', ['The site does not ask for a name, an email or an account.', 'Your best score in “Who is closer” is kept only in your browser. You can remove it together with the site data.', 'Partner advertising may appear on the site. Advertising networks use their own cookies under their own rules.', 'Questions about data: kavvvaki@gmail.com.']],
+    about: ['About', ['Evolunda shows how living things are related: pick two and see when their common ancestor lived and what it left to both.', 'The site belongs to the Disserio family. It is free and needs no account.', 'Found a mistake? Write to info@soavtor.org.']],
+    privacy: ['Privacy', ['The site does not ask for a name, an email or an account.', 'Your best score in “Who is closer” is kept only in your browser. You can remove it together with the site data.', 'Partner advertising may appear on the site. Advertising networks use their own cookies under their own rules.', 'Questions about data: info@soavtor.org.']],
     terms: ['Terms', ['You are free to read the site, use it in lessons and link to it.', 'The dates are approximate and change with new finds. For research, take the numbers from the original papers on the sources page.', 'The site is provided as is, without a promise of uninterrupted work.']],
-    contact: ['Contact', ['Email: kavvvaki@gmail.com.', 'Write about mistakes, inaccurate dates and living things you miss on the tree.']],
+    contact: ['Contact', ['Email: info@soavtor.org.', 'Write about mistakes, inaccurate dates and living things you miss on the tree.']],
   },
   src: { N: 'from neighbouring branches' },
   n: {
