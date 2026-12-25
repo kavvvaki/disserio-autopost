@@ -15,6 +15,8 @@ const same = (a, b) => { a = String(a); b = String(b); let d = a.length ^ b.leng
 const NICK = /^[a-zA-Z0-9_]{3,20}$/; const QID = /^Q\d{1,12}$/; const STATUS = new Set(['playing', 'want', 'done', 'dropped']);
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/\s+\n/g, '\n').trim().slice(0, max);
 
+// Site owners: these accounts open /admin/ while signed in (no token to keep). A nick is public, the password stays theirs.
+export const ADMINS = ['kavvvaki'];
 export const LIMITS = { free: { tables: 3, members: 12, polls: 5 }, pro: { tables: 25, members: 60, polls: 50 } };
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, nick TEXT UNIQUE COLLATE NOCASE, pw TEXT, salt TEXT, created INT, pro_until INT DEFAULT 0, xp INT DEFAULT 0, google TEXT UNIQUE, banned INT DEFAULT 0);
@@ -33,6 +35,7 @@ CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, kind TEXT, target TEX
 CREATE TABLE IF NOT EXISTS claims(id INTEGER PRIMARY KEY, user INT, method TEXT, note TEXT, created INT, status TEXT);
 CREATE TABLE IF NOT EXISTS payments(id TEXT PRIMARY KEY, user INT, amount TEXT, created INT);
 CREATE TABLE IF NOT EXISTS rl(key TEXT PRIMARY KEY, n INT, reset INT);
+CREATE TABLE IF NOT EXISTS links(provider TEXT, sub TEXT, user INT, name TEXT, PRIMARY KEY(provider, sub));
 CREATE INDEX IF NOT EXISTS posts_t ON posts(thread, id);
 CREATE INDEX IF NOT EXISTS threads_t ON threads(tbl, last);
 CREATE INDEX IF NOT EXISTS members_u ON members(user);`;
@@ -84,9 +87,9 @@ export class Api {
   me(u) {
     const lib = Object.fromEntries(this.q('SELECT game, status FROM library WHERE user = ?', u.id).map((r) => [r.game, r.status]));
     const keys = this.q('SELECT id, created FROM passkeys WHERE user = ?', u.id).map((r) => ({ id: r.id.slice(0, 8), created: r.created }));
-    return { nick: u.nick, created: u.created, pro: u.pro_until > now(), until: u.pro_until || 0, xp: u.xp, google: !!u.google, passkeys: keys, codes: this.one('SELECT COUNT(*) AS n FROM codes WHERE user = ? AND used = 0', u.id).n, library: lib };
+    return { nick: u.nick, created: u.created, pro: u.pro_until > now(), until: u.pro_until || 0, xp: u.xp, google: !!u.google, links: this.q('SELECT provider, name FROM links WHERE user = ?', u.id), admin: ADMINS.includes(String(u.nick).toLowerCase()), hasPw: !!u.pw, passkeys: keys, codes: this.one('SELECT COUNT(*) AS n FROM codes WHERE user = ? AND used = 0', u.id).n, library: lib };
   }
-  config() { return { google: !!(this.env.GOOGLE_CLIENT_ID && this.env.GOOGLE_CLIENT_SECRET), paddle: !!(PAY.on && this.env.PADDLE_SECRET && PAY.paddle?.pro), paddleClient: PAY.on ? PAY.paddleClient || null : null, paddlePrice: PAY.paddle?.pro || null, paddleEnv: PAY.paddleEnv || 'production', kaspi: PAY.kaspi || null, price: PLANS.pro, limits: LIMITS }; }
+  config() { return { steam: true, discord: !!(this.env.DISCORD_CLIENT_ID && this.env.DISCORD_CLIENT_SECRET), google: !!(this.env.GOOGLE_CLIENT_ID && this.env.GOOGLE_CLIENT_SECRET), paddle: !!(PAY.on && this.env.PADDLE_SECRET && PAY.paddle?.pro), paddleClient: PAY.on ? PAY.paddleClient || null : null, paddlePrice: PAY.paddle?.pro || null, paddleEnv: PAY.paddleEnv || 'production', kaspi: PAY.kaspi || null, price: PLANS.pro, limits: LIMITS }; }
   limits(u) { return u.pro_until > now() ? LIMITS.pro : LIMITS.free; }
 
   // ---------- router ----------
@@ -108,6 +111,10 @@ export class Api {
     if (m === 'POST' && path === '/api/passkey/options') return this.pkOptions(me, body);
     if (m === 'POST' && path === '/api/passkey/register') return this.pkRegister(need(), body);
     if (m === 'POST' && path === '/api/passkey/login') return this.pkLogin(body, ip);
+    if (m === 'GET' && path === '/api/auth/steam') return this.steamStart(u);
+    if (m === 'GET' && path === '/api/auth/steam/callback') return this.steamBack(u, me);
+    if (m === 'GET' && path === '/api/auth/discord') return this.discordStart(u);
+    if (m === 'GET' && path === '/api/auth/discord/callback') return this.discordBack(u, me);
     if (m === 'GET' && path === '/api/auth/google') return this.googleStart(u);
     if (m === 'GET' && path === '/api/auth/google/callback') return this.googleBack(u, me);
     if (m === 'PUT' && path === '/api/library') return this.libSync(need(), body);
@@ -124,7 +131,7 @@ export class Api {
     if (m === 'POST' && path === '/api/report') return this.report(need(), body);
     if (m === 'POST' && path === '/api/pay/kaspi') return this.kaspiClaim(need(), body);
     if (m === 'POST' && path === '/api/pay/paddle') return this.paddleHook(req);
-    if (path.startsWith('/api/admin/')) return this.admin(req, path, body);
+    if (path.startsWith('/api/admin/')) return this.admin(req, path, body, me);
     return fail(404, 'not_found');
   }
 
@@ -203,6 +210,52 @@ export class Api {
     return { redirect: c.value.startsWith('/') ? c.value : '/', cookie: await this.start(user.id) };
   }
 
+  // ---------- shared for Steam and Discord: link to the signed-in account, or sign in, or create one ----------
+  async linked(provider, sub, name, me, back) {
+    let l = this.one('SELECT user FROM links WHERE provider = ? AND sub = ?', provider, sub); let user = l && this.one('SELECT * FROM users WHERE id = ?', l.user);
+    if (!user && me) { this.run('INSERT OR REPLACE INTO links(provider, sub, user, name) VALUES (?, ?, ?, ?)', provider, sub, me.id, clean(name, 60)); user = me; }
+    if (!user) {
+      let base = String(name || '').normalize('NFKD').replace(/[^a-zA-Z0-9_]/g, '').slice(0, 14); if (base.length < 3) base = `${provider}${base}`.slice(0, 14);
+      let nick = base; for (let i = 2; this.one('SELECT id FROM users WHERE nick = ?', nick) || ADMINS.includes(nick.toLowerCase()); i++) nick = `${base}${i}`;
+      this.run('INSERT INTO users(nick, created) VALUES (?, ?)', nick, now()); user = this.one('SELECT * FROM users WHERE nick = ?', nick);
+      this.run('INSERT INTO links(provider, sub, user, name) VALUES (?, ?, ?, ?)', provider, sub, user.id, clean(name, 60));
+    }
+    if (user.banned) fail(403, 'banned');
+    return { redirect: back && back.startsWith('/') && !back.startsWith('//') ? back : '/', cookie: await this.start(user.id) };
+  }
+
+  // ---------- Steam (OpenID 2.0: no key needed; Steam itself confirms the answer) ----------
+  steamStart(u) {
+    const st = b64u(rand(16)); this.run('INSERT INTO challenges(id, value, user, exp) VALUES (?, ?, 0, ?)', `s:${st}`, u.searchParams.get('back') || '/', now() + 10 * 60e3);
+    const q = new URLSearchParams({ 'openid.ns': 'http://specs.openid.net/auth/2.0', 'openid.mode': 'checkid_setup', 'openid.return_to': `${this.origin}/api/auth/steam/callback?st=${st}`, 'openid.realm': this.origin, 'openid.identity': 'http://specs.openid.net/auth/2.0/identifier_select', 'openid.claimed_id': 'http://specs.openid.net/auth/2.0/identifier_select' });
+    return { redirect: `https://steamcommunity.com/openid/login?${q}` };
+  }
+  async steamBack(u, me) {
+    const st = u.searchParams.get('st') || ''; const p = u.searchParams;
+    if (p.get('openid.mode') !== 'id_res' || p.get('openid.return_to') !== `${this.origin}/api/auth/steam/callback?st=${st}` || p.get('openid.op_endpoint') !== 'https://steamcommunity.com/openid/login') fail(401, 'steam');
+    const id = (p.get('openid.claimed_id') || '').match(/^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/); if (!id || p.get('openid.identity') !== p.get('openid.claimed_id')) fail(401, 'steam');
+    const c = this.takeChallenge(`s:${st}`);
+    const check = new URLSearchParams(); for (const [k, v] of p) if (k.startsWith('openid.')) check.set(k, v); check.set('openid.mode', 'check_authentication');
+    const ans = await (await fetch('https://steamcommunity.com/openid/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: check })).text();
+    if (!/(^|\n)is_valid:true(\n|$)/.test(ans)) fail(401, 'steam');
+    let name = ''; try { const x = await (await fetch(`https://steamcommunity.com/profiles/${id[1]}/?xml=1`)).text(); name = (x.match(/<steamID><!\[CDATA\[([^\]]*)\]\]><\/steamID>/) || [])[1] || ''; } catch { /* the name is only a hint for the nick */ }
+    return this.linked('steam', id[1], name || 'steam', me, c.value);
+  }
+
+  // ---------- Discord (needs DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET) ----------
+  discordStart(u) {
+    if (!this.config().discord) fail(404, 'discord_off'); const st = b64u(rand(16)); this.run('INSERT INTO challenges(id, value, user, exp) VALUES (?, ?, 0, ?)', `d:${st}`, u.searchParams.get('back') || '/', now() + 10 * 60e3);
+    const q = new URLSearchParams({ client_id: this.env.DISCORD_CLIENT_ID, redirect_uri: `${this.origin}/api/auth/discord/callback`, response_type: 'code', scope: 'identify', state: st, prompt: 'none' });
+    return { redirect: `https://discord.com/oauth2/authorize?${q}` };
+  }
+  async discordBack(u, me) {
+    if (!this.config().discord) fail(404, 'discord_off'); const c = this.takeChallenge(`d:${u.searchParams.get('state')}`);
+    const t = await (await fetch('https://discord.com/api/oauth2/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ code: u.searchParams.get('code') || '', client_id: this.env.DISCORD_CLIENT_ID, client_secret: this.env.DISCORD_CLIENT_SECRET, redirect_uri: `${this.origin}/api/auth/discord/callback`, grant_type: 'authorization_code' }) })).json();
+    if (!t.access_token) fail(401, 'discord');
+    const d = await (await fetch('https://discord.com/api/users/@me', { headers: { authorization: `Bearer ${t.access_token}` } })).json(); if (!d.id) fail(401, 'discord');
+    return this.linked('discord', String(d.id), d.username || 'discord', me, c.value);
+  }
+
   // ---------- library ----------
   libSync(u, b) {
     const items = Object.entries(b.list || {}).slice(0, 5000); const t = now();
@@ -278,8 +331,9 @@ export class Api {
     const user = this.one('SELECT id FROM users WHERE nick = ?', String(d.custom_data?.nick || '')); if (user) this.addPro(user.id, PLANS.pro.days + 3, `paddle:${d.id}`, `${d.details?.totals?.total} ${d.currency_code}`);
     return { json: { ok: true } };
   }
-  admin(req, path, b) {
-    const tok = (req.headers.get('authorization') || '').replace(/^Bearer /, ''); if (!this.env.ADMIN_TOKEN || !same(tok, this.env.ADMIN_TOKEN)) fail(401, 'admin');
+  admin(req, path, b, me) {
+    const tok = (req.headers.get('authorization') || '').replace(/^Bearer /, ''); const byNick = me && !me.banned && ADMINS.includes(String(me.nick).toLowerCase());
+    if (!byNick && (!this.env.ADMIN_TOKEN || !tok || !same(tok, this.env.ADMIN_TOKEN))) fail(401, 'admin');
     if (path === '/api/admin/overview') return { json: { users: this.one('SELECT COUNT(*) AS n FROM users').n, pro: this.one('SELECT COUNT(*) AS n FROM users WHERE pro_until > ?', now()).n, tables: this.one('SELECT COUNT(*) AS n FROM tbls WHERE hidden = 0').n, claims: this.q("SELECT c.id, c.note, c.created, c.status, u.nick FROM claims c JOIN users u ON u.id = c.user WHERE c.status = 'new' ORDER BY c.id"), reports: this.q('SELECT kind, target, COUNT(*) AS n, MAX(reason) AS reason FROM reports GROUP BY kind, target ORDER BY n DESC LIMIT 100') } };
     if (path === '/api/admin/claim') { const c = this.one('SELECT * FROM claims WHERE id = ?', b.id | 0); if (!c) fail(404, 'claim'); if (b.ok) this.addPro(c.user, PLANS.pro.days, `kaspi:${c.id}`, `${PLANS.pro.kzt} KZT`); this.run('UPDATE claims SET status = ? WHERE id = ?', b.ok ? 'ok' : 'no', c.id); return { json: { ok: true } }; }
     if (path === '/api/admin/hide') { const k = { post: 'posts', thread: 'threads', table: 'tbls' }[b.kind]; if (!k) fail(400, 'kind'); this.run(`UPDATE ${k} SET hidden = ? WHERE id = ?`, b.show ? 0 : 1, k === 'tbls' ? String(b.id) : b.id | 0); return { json: { ok: true } }; }
@@ -295,6 +349,8 @@ export async function respond(api, req, ip) {
     if (r.redirect) { h.set('location', r.redirect); return new Response(null, { status: 302, headers: h }); }
     h.set('content-type', 'application/json'); return new Response(JSON.stringify(r.json ?? null), { status: 200, headers: h });
   } catch (e) {
+    // a failed sign-in through Steam, Discord or Google lands back on the account page with a readable message, not raw JSON
+    if (req.method === 'GET' && /^\/api\/auth\/(steam|discord|google)/.test(new URL(req.url).pathname)) return new Response(null, { status: 302, headers: { location: `/en/account/?err=${encodeURIComponent(e instanceof HttpError ? e.code : 'server')}`, 'cache-control': 'no-store' } });
     if (e instanceof HttpError) return Response.json({ error: e.code }, { status: e.status, headers: { 'cache-control': 'no-store' } });
     return Response.json({ error: 'server' }, { status: 500 });
   }

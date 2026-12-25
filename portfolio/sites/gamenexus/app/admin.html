@@ -1,19 +1,17 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GameNexus — страница владельца</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;background:#0B0C16;color:#EEF0FF;max-width:900px;margin:0 auto;padding:24px}input,button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #333;background:#161827;color:#fff}button{cursor:pointer;background:#8B5CFF;border:0}table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border-bottom:1px solid #272A42;padding:8px;text-align:left}.no{background:#FF4D6D}.hint{color:#9aa}</style></head>
-<body><h1>GameNexus — страница владельца</h1><p class="hint">Ключ — это секрет GN_ADMIN_TOKEN из GitHub Secrets. Он хранится только в этой вкладке.</p>
-<form id="f"><input id="t" type="password" placeholder="Ключ владельца" autocomplete="off" required> <button>Открыть</button></form><div id="out"></div>
+<body><h1>GameNexus — страница владельца</h1><p class="hint" id="need" hidden>Войдите на сайт под ником владельца (kavvvaki): <a href="/ru/account/?back=/admin/" style="color:#B9A2FF">вход</a>. Пароль знаете только вы.</p><div id="out"></div>
 <script>
-const out=document.getElementById('out');let T=sessionStorage.getItem('gn-adm')||'';
-const api=(p,b)=>fetch('/api/admin/'+p,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+T},body:JSON.stringify(b||{})}).then(r=>r.json());
+const out=document.getElementById('out');
+const api=(p,b)=>fetch('/api/admin/'+p,{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(b||{})}).then(r=>r.json());
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function load(){const d=await api('overview');if(d.error){out.textContent='Ключ не подошёл';return;}
+async function load(){const d=await api('overview');if(d.error){document.getElementById('need').hidden=false;out.textContent='';return;}
 out.innerHTML=`<p>Пользователей: <b>${d.users}</b> · Pro: <b>${d.pro}</b> · Столов: <b>${d.tables}</b></p>
 <h2>Заявки Kaspi (${d.claims.length})</h2><p class="hint">Проверьте поступление в Kaspi по имени или телефону, потом нажмите «Включить Pro» (30 дней).</p>
 <table><tr><th>Ник</th><th>Из платежа</th><th>Когда</th><th></th></tr>${d.claims.map(c=>`<tr><td>${esc(c.nick)}</td><td>${esc(c.note)}</td><td>${new Date(c.created).toLocaleString('ru-RU')}</td><td><button data-c="${c.id}" data-ok="1">Включить Pro</button> <button class="no" data-c="${c.id}">Отклонить</button></td></tr>`).join('')}</table>
 <h2>Жалобы</h2><table><tr><th>Что</th><th>ID</th><th>Жалоб</th><th>Причина</th><th></th></tr>${d.reports.map(r=>`<tr><td>${esc(r.kind)}</td><td>${esc(r.target)}</td><td>${r.n}</td><td>${esc(r.reason)}</td><td><button class="no" data-h="${esc(r.kind)}" data-id="${esc(r.target)}">Скрыть</button> <button data-h="${esc(r.kind)}" data-id="${esc(r.target)}" data-show="1">Вернуть</button></td></tr>`).join('')}</table>
 <h2>Блокировка</h2><form id="ban"><input name="nick" placeholder="Ник"> <button class="no">Заблокировать</button> <button type="button" id="unban">Разблокировать</button></form>`;}
-document.getElementById('f').onsubmit=e=>{e.preventDefault();T=document.getElementById('t').value;sessionStorage.setItem('gn-adm',T);load();};
 out.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){await api('claim',{id:+b.dataset.c,ok:!!b.dataset.ok});load();}if(b.dataset.h){await api('hide',{kind:b.dataset.h,id:b.dataset.id,show:!!b.dataset.show});load();}if(b.id==='unban'){await api('ban',{nick:document.querySelector('#ban input').value,unban:1});alert('Готово');}};
 out.onsubmit=async e=>{if(e.target.id!=='ban')return;e.preventDefault();await api('ban',{nick:e.target.nick.value});alert('Готово');};
-if(T)load();
+load();
 </script></body></html>

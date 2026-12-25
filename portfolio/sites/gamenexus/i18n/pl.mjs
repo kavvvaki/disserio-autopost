@@ -154,5 +154,14 @@ export default {
     terms: ['Warunki', 'GameNexus pomaga wybierać gry, prowadzić bibliotekę i grać ze znajomymi przy Stołach. Długości to szacunki. Nazwy, obrazy i znaki gier należą do ich właścicieli.', 'Przy Stołach bądź miły: bez spamu, obelg i nielegalnych treści. Za naruszenia ukrywamy wiadomości i blokujemy konta.', 'Pro działa 30 dni. Zwrot na prośbę w ciągu 14 dni od płatności.'],
     admin: 'Strona właściciela',
   },
+  v5: {
+    mor: 'Płatności kartą, PayPal i Apple Pay obsługuje Paddle.com, nasz odsprzedawca i Merchant of Record, który zajmuje się też zwrotami i fakturami. Płatności Kaspi trafiają bezpośrednio do właściciela strony. Kontakt: info@soavtor.org.',
+    proTop: 'bez reklam',
+    social: { go: 'Zaloguj przez {p}', link: 'Połącz {p}', linkT: 'Sposoby logowania' },
+    err: { steam: 'Steam nie potwierdził logowania. Spróbuj ponownie.', discord: 'Discord nie potwierdził logowania. Spróbuj ponownie.', google: 'Google nie potwierdził logowania. Spróbuj ponownie.', banned: 'To konto jest zablokowane.', challenge: 'Link logowania wygasł. Spróbuj ponownie.', discord_off: 'Ten sposób logowania nie jest jeszcze dostępny.', google_off: 'Ten sposób logowania nie jest jeszcze dostępny.' },
+    aff: { buy: 'Kup taniej', cheaper: 'Tańszy klucz', note: 'Link partnerski: dostajemy niewielką część sprzedaży, twoja cena się nie zmienia.' },
+    photo: 'Zdjęcie',
+    accLead: 'Biblioteka, doświadczenie i Stoły na wszystkich urządzeniach. Logowanie przez Steam, nick i hasło lub klucz dostępu.',
+  },
   nf: ['Tej karty nie ma w talii', 'Rozdamy ci coś innego.', 'Rozdaj trzy'],
 };

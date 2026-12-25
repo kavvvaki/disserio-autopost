@@ -153,5 +153,14 @@ export default {
     terms: ['Bedingungen', 'GameNexus hilft beim Auswählen von Spielen, Führen einer Bibliothek und Spielen mit Freunden an Tischen. Dauern sind Schätzungen. Namen, Bilder und Marken gehören ihren Inhabern.', 'An Tischen gilt: kein Spam, keine Beleidigungen, nichts Illegales. Verstöße führen zum Ausblenden von Beiträgen und zur Sperre.', 'Pro gilt 30 Tage. Erstattung auf Anfrage innerhalb von 14 Tagen nach Zahlung.'],
     admin: 'Inhaberseite',
   },
+  v5: {
+    mor: 'Zahlungen per Karte, PayPal und Apple Pay wickelt Paddle.com ab, unser Wiederverkäufer und Merchant of Record, der auch Erstattungen und Rechnungen übernimmt. Kaspi-Zahlungen gehen direkt an den Betreiber. Kontakt: info@soavtor.org.',
+    proTop: 'ohne Werbung',
+    social: { go: 'Mit {p} anmelden', link: '{p} verknüpfen', linkT: 'Anmeldewege' },
+    err: { steam: 'Steam hat die Anmeldung nicht bestätigt. Versuch es nochmal.', discord: 'Discord hat die Anmeldung nicht bestätigt. Versuch es nochmal.', google: 'Google hat die Anmeldung nicht bestätigt. Versuch es nochmal.', banned: 'Dieses Konto ist gesperrt.', challenge: 'Der Anmeldelink ist abgelaufen. Versuch es nochmal.', discord_off: 'Diese Anmeldung ist noch nicht verfügbar.', google_off: 'Diese Anmeldung ist noch nicht verfügbar.' },
+    aff: { buy: 'Günstiger kaufen', cheaper: 'Günstigerer Key', note: 'Partnerlink: Wir erhalten einen kleinen Anteil, dein Preis bleibt gleich.' },
+    photo: 'Foto',
+    accLead: 'Bibliothek, Erfahrung und Tische auf allen Geräten. Anmeldung mit Steam, Nickname und Passwort oder Passkey.',
+  },
   nf: ['Diese Karte ist nicht im Stapel', 'Wir teilen dir etwas anderes aus.', 'Drei austeilen'],
 };

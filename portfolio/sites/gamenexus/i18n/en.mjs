@@ -153,5 +153,14 @@ export default {
     terms: ['Terms', 'GameNexus helps choose games, keep a library and play with friends in Tables. Lengths are our estimates. Game names, art and trademarks belong to their owners.', 'In Tables, be kind: no spam, insults or illegal content. Posts can be hidden and accounts banned for breaking these rules.', 'Pro is a 30-day plan. Write within 14 days of a payment for a refund.'],
     admin: 'Owner page',
   },
+  v5: {
+    mor: 'Card, PayPal and Apple Pay payments are processed by Paddle.com, our reseller and Merchant of Record, who also handles refunds and invoices. Kaspi payments go to the site owner directly. Contact: info@soavtor.org.',
+    proTop: 'no ads',
+    social: { go: 'Continue with {p}', link: 'Link {p}', linkT: 'Ways to sign in' },
+    err: { steam: 'Steam did not confirm the sign-in. Try again.', discord: 'Discord did not confirm the sign-in. Try again.', google: 'Google did not confirm the sign-in. Try again.', banned: 'This account is blocked.', challenge: 'The sign-in link has expired. Try again.', discord_off: 'This way to sign in is not available yet.', google_off: 'This way to sign in is not available yet.' },
+    aff: { buy: 'Buy cheaper', cheaper: 'Cheaper key', note: 'Partner link: we get a small share of the sale, your price stays the same.' },
+    photo: 'Photo',
+    accLead: 'Your library, XP and Tables on every device. Sign in with Steam, a nickname and password, or a passkey.',
+  },
   nf: ['This card isn’t in the deck', 'Let’s deal you something else.', 'Deal three'],
 };

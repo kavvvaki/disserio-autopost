@@ -29,3 +29,8 @@ export const money = (v, cur, loc) => { try { return new Intl.NumberFormat(loc, 
 // Steam store region per page language, overridden by the visitor's choice.
 export const REGIONS = { us: 'USD', gb: 'GBP', de: 'EUR', ru: 'RUB', kz: 'KZT', ua: 'UAH', tr: 'USD', br: 'BRL', in: 'INR', jp: 'JPY', kr: 'KRW', cn: 'CNY', pl: 'PLN', id: 'IDR', vn: 'VND', mx: 'MXN', ca: 'CAD', au: 'AUD', ar: 'USD' };
 export const LOC_REGION = { en: 'us', ru: 'ru', es: 'mx', de: 'de', fr: 'de', pt: 'br', it: 'de', nl: 'de', pl: 'pl', tr: 'tr', uk: 'ua', kk: 'kz', vi: 'vn', id: 'id', zh: 'cn', ja: 'jp', ko: 'kr', ar: 'us', hi: 'in', th: 'us', cs: 'de', sv: 'de', he: 'us', fa: 'us', ro: 'de', hu: 'de', el: 'de', fi: 'de', da: 'de', nb: 'de', sk: 'de', hr: 'de', sr: 'de', bg: 'de', ms: 'us', lt: 'de', lv: 'de', et: 'de', bn: 'in', sw: 'us' };
+
+// Partner links to key stores (public partner codes). The site earns a share of a purchase; the price for the buyer stays the same.
+export const AFF = { ig: 'gamer-bd16337' };
+const IG_LOC = new Set(['fr', 'de', 'es', 'it', 'pt', 'pl', 'nl']);
+export function igUrl(title, loc) { return `https://www.instant-gaming.com/${IG_LOC.has(loc) ? loc : 'en'}/search/?q=${encodeURIComponent(title)}&igr=${AFF.ig}`; }

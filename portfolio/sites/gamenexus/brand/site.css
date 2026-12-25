@@ -515,3 +515,31 @@ a.gc.real:hover .art{transform:scale(1.04)}
 @media (max-width:760px){.acc-btn span{display:none}.acc-btn{padding:8px}.proband{flex-wrap:wrap}.codes{grid-template-columns:1fr}.post-new{flex-direction:column;align-items:stretch}}
 .poll-new .ac,.thr-new .ac{flex:none}
 .pm-fail{display:grid;place-items:center;gap:16px;min-height:240px;padding:24px;text-align:center;border-radius:16px;background:var(--surface);max-width:640px}
+/* v5: Pro in the top bar, hidden for Pro members */
+.pro-top{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:linear-gradient(180deg,#FF8A2B,#F0620A);color:#1A0E05;text-decoration:none;font-weight:900;font-size:.9rem;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(255,122,26,.9)}
+.pro-top .ico{width:18px;height:18px}.pro-top small{font-weight:700;font-size:.78rem;opacity:.85}.pro-top:hover{filter:brightness(1.08)}
+html.pro .pro-top{display:none}
+@media (max-width:1080px){.pro-top small{display:none}}
+@media (max-width:420px){.pro-top{padding:6px 10px}.pro-top span{display:none}}
+.btn.soc{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;border:0}.btn.soc svg{width:22px;height:22px;flex:none}
+.soc-steam{background:#1B2838}.soc-steam:hover{background:#2A475E}.soc-discord{background:#5865F2}.soc-discord:hover{background:#4752C4}.soc-google{background:#fff;color:#1F1F1F!important}.soc-google:hover{background:#ECEDF0}
+.acc-card.alt h3{margin:4px 0 0;font:400 1rem var(--disp)}
+.btn.ig{background:#FF5400;color:#fff}.btn.ig:hover{background:#FF6F26}
+.ig-mini{display:block;margin-top:4px;font-size:.78rem;font-weight:800;color:var(--orange-d);text-decoration:none}.ig-mini:hover{text-decoration:underline}
+/* v5: board games join the dark site. Real photos from Wikimedia Commons where they exist; the rest get a dark board-texture tile */
+.wood{--ink:#EEF0FF;--ink-2:#AEB3D6;--ink-3:#757BA3;--surface:#161827;--line:#272A42;--bg:#10121F;color:var(--ink);background:linear-gradient(180deg,#171424,#11101B);background-image:linear-gradient(180deg,#171424,#11101B);border:1px solid var(--line)}
+.wood .tile-m,.tmeta{color:var(--ink-2)}
+.tfil .chip span{background:var(--surface);border-color:var(--line);color:var(--ink)}.tfil .chip input:checked+span{background:var(--orange);border-color:var(--orange);color:#1A0E05}
+.wood .tsearch{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.cv{--t1:color-mix(in srgb,var(--c),#fff 10%);aspect-ratio:3/4;border-radius:var(--r);background:linear-gradient(160deg,color-mix(in srgb,var(--c),#0B0C16 45%),color-mix(in srgb,var(--c),#0B0C16 78%));color:#fff;box-shadow:var(--sh-sm);isolation:isolate;container-type:inline-size}
+.cv-art{inset:0;opacity:.28;z-index:-1}
+.cv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,9,18,0) 40%,rgba(8,9,18,.92) 100%)}
+.cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+a.cv:hover{transform:translateY(-3px)}a.cv:hover .cv-img{transform:scale(1.05)}
+.cv-t{display:block;min-height:0;margin:0;padding:12px;background:none;box-shadow:none;border-radius:0;font:400 clamp(.86rem,9cqi,1.35rem)/1.12 var(--disp);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.cv.mid .cv-t{font-size:clamp(.8rem,7.6cqi,1.2rem)}.cv.long .cv-t{font-size:clamp(.74rem,6.4cqi,1.05rem)}
+.cv-g{background:rgba(8,9,18,.6);border-radius:8px;padding:4px}.cv-y{background:rgba(8,9,18,.6);border-radius:6px;padding:2px 6px}
+.cv.ph .cv-big{position:absolute;inset:14% 0 auto;margin:auto;width:42%;height:auto;color:color-mix(in srgb,var(--c),#fff 35%);opacity:.9;z-index:-1}
+.credit{font-size:.74rem;color:var(--ink-3);margin-top:6px}.credit a{color:inherit}
+[hidden]{display:none!important}
+@media (max-width:1080px){.acc-grid>.acc-card.alt{order:-1}}
