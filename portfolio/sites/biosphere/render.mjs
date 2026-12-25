@@ -11,7 +11,7 @@ export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c'), fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 export const NATIVE = { en: 'English', ru: 'Русский', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano', pt: 'Português', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', uk: 'Українська', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', kk: 'Қазақша', zh: '简体中文', ja: '日本語', ko: '한국어', ar: 'العربية', hi: 'हिन्दी', th: 'ไทย', cs: 'Čeština', sv: 'Svenska', he: 'עברית', fa: 'فارسی', ro: 'Română', hu: 'Magyar', el: 'Ελληνικά', fi: 'Suomi', da: 'Dansk', nb: 'Norsk bokmål', sk: 'Slovenčina', hr: 'Hrvatski', sr: 'Српски', bg: 'Български', ms: 'Bahasa Melayu', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', bn: 'বাংলা', sw: 'Kiswahili' };
 const RTL = new Set(['ar', 'he', 'fa']), CYR = new Set(['ru', 'uk', 'bg', 'sr', 'kk']), OWN = new Set(['ar', 'he', 'fa', 'hi', 'bn', 'th', 'zh', 'ja', 'ko', 'el']);
-export const numLoc = (l) => `${l}-u-nu-latn`;
+export const numLoc = (l) => `${l === 'kk' ? 'ru' : l}-u-nu-latn`; // Chrome has no Kazakh number format; it is the same as the Russian one
 const nf = (l, v, d = 0) => new Intl.NumberFormat(numLoc(l), { maximumFractionDigits: d }).format(v);
 const TOP = ['ecosystem', 'science', 'results'], FOOT = ['about', 'privacy', 'contact'];
 export const urls = { home: (l) => `/${l}/`, page: (l, p) => `/${l}/${p}/` };
