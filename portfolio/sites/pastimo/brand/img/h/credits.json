@@ -196,5 +196,47 @@
   "author": "bfishadow",
   "license": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Flash_cards_for_language_learning.jpg"
+ },
+ "crosswords": {
+  "file": "File:Harry Potter puzzle.jpg",
+  "author": "PineappleSixteen",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Harry_Potter_puzzle.jpg"
+ },
+ "programming": {
+  "file": "File:MSI laptop with English Wikipedia screenshot 20100614.jpg",
+  "author": "Kristoferb at English Wikipedia",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MSI_laptop_with_English_Wikipedia_screenshot_20100614.jpg"
+ },
+ "ukulele": {
+  "file": "File:17 inch pocket ukulele branded \"ultnice\".jpg",
+  "author": "Zapyon",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:17_inch_pocket_ukulele_branded_%22ultnice%22.jpg"
+ },
+ "hiking": {
+  "file": "File:Roca de la Ley, Parque Nacional de Þingvellir, Suðurland, Islandia, 2014-08-16, DD 022.JPG",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Roca_de_la_Ley,_Parque_Nacional_de_%C3%9Eingvellir,_Su%C3%B0urland,_Islandia,_2014-08-16,_DD_022.JPG"
+ },
+ "gardening": {
+  "file": "File:Gardening in a balcony 02.jpg",
+  "author": "Afifa Afrin",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gardening_in_a_balcony_02.jpg"
+ },
+ "birdwatching": {
+  "file": "File:Three men birdwatching with spotting sopes and binoculars - Higbee Beach Cape May October 2020 003 (cropped).jpg",
+  "author": "King of Hearts",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Three_men_birdwatching_with_spotting_sopes_and_binoculars_-_Higbee_Beach_Cape_May_October_2020_003_(cropped).jpg"
+ },
+ "meditation": {
+  "file": "File:Meditation and Cadlelight.jpg",
+  "author": "Fahmi Widayat",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Meditation_and_Cadlelight.jpg"
  }
 }
