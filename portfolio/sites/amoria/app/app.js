@@ -1,8 +1,10 @@
 // Amoria in the browser: compatibility, tests for two, secret match, game, full report, share cards.
+import { initTheme } from '../../../tools/theme.mjs';
 import { person, quick, zodiacPair, chinesePair, numerologyPair, namesPair } from '../engine/compat.mjs';
 import { TESTS, compare, level, packAnswers, unpackAnswers, LANGS, deckOf } from '../engine/tests.mjs';
 import { STATS, SCENE_KEYS, ending } from '../engine/game.mjs';
 import { access as paidAccess, order as payOrder, paying, useKey } from './paid.mjs';
+initTheme('amo.theme', { dark: '#1E1218', light: '#FAF4F0' });
 
 const CFG = JSON.parse(document.getElementById('am-config')?.textContent || '{}');
 const C = CFG.c || {}; const T = CFG.t || {}; const LOC = CFG.loc || 'en';

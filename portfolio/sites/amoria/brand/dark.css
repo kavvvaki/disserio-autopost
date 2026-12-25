@@ -1,0 +1,21 @@
+/* Dark theme: the same evening for two, lights down. Plum ground, milk text, rose for action; photos keep their warmth. */
+:root[data-theme=dark]{color-scheme:dark;--milk:#1E1218;--powder:#2C1B23;--powder-2:#3B2530;--blush:#6B3F4C;--rose:#D9A0AA;--rose-d:#E6B5BD;--plum:#F6EAE6;--plum-2:#DCC7C8;--mut:#BFA6AB;--line:#3E2A33;--line-2:#54393F;--card:#281920;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 22px 50px -30px rgba(0,0,0,.8)}
+:root[data-theme=dark]{--wine:#8E3550;--wine-2:#A8455F}
+[data-theme=dark] .lang summary{background:rgba(40,25,32,.7)}
+[data-theme=dark] .hero-result{background:rgba(40,25,32,.8);border-color:rgba(255,255,255,.12)}
+[data-theme=dark] .strengths{background:linear-gradient(110deg,var(--powder) 0%,var(--powder) 46%,rgba(44,27,35,.4) 100%)}[data-theme=dark] .strengths .flower{mix-blend-mode:luminosity;opacity:.45}
+[data-theme=dark] :is(.sign-row a:hover,.opt input:checked+span,.ynm span){background:var(--powder)}[data-theme=dark] .opt input:checked+span{border-color:var(--rose)}
+[data-theme=dark] .ynm input:checked+span{background:var(--wine)}
+[data-theme=dark] :is(.duo-report,.toast){background:#3A1F2C;color:#F6EAE6}
+[data-theme=dark] .btn.light{background:#F6EAE6;color:#3A1220}[data-theme=dark] .btn.light:hover{background:#fff}
+[data-theme=dark] .el-fire .gl{color:#F0957F}[data-theme=dark] .el-earth .gl{color:#CFC98A}[data-theme=dark] .el-air .gl{color:#A9BDE0}[data-theme=dark] .el-water .gl{color:#8CC3D6}
+/* the switch */
+.th{display:grid;place-items:center;height:42px;width:42px;border:1px solid var(--line-2);border-radius:99px;background:transparent;color:var(--plum-2);cursor:pointer;flex:none}
+@media (max-width:420px){.th{width:38px}}
+.foot :is(p,a){--mut:#6F5A63}[data-theme=dark] .foot :is(p,a){--mut:#C9B2B6}
+[data-theme=dark] :is(.logo .mark,.btn.light,.chip.light,.sign-row .gl,.more-links a,.zgrid .gl,.gl.huge,.pair-list .gl,.key-msg,.convo li.locked,.steps.dark li::before,.strengths .spark,.foot nav a:hover){color:var(--rose-d)}
+[data-theme=dark] :is(.cat-art,.metric-art,.tl-art,.th-art) svg{stroke:var(--rose-d)}[data-theme=dark] :is(.cat-art,.tl-art,.th-art) .t{fill:var(--rose-d)}
+[data-theme=dark] .btn.light{color:#5A1A2E}
+[data-theme=dark] .sign-row .el-fire .gl{color:#F0957F}[data-theme=dark] .sign-row .el-earth .gl{color:#CFC98A}[data-theme=dark] .sign-row .el-air .gl{color:#A9BDE0}[data-theme=dark] .sign-row .el-water .gl{color:#8CC3D6}
+.cat-n{color:var(--plum-2)}

@@ -110,3 +110,7 @@ export const LIFESTYLES = [
   { k: 'comfy', y: 95000, en: ['Comfortable', 'Nice flat downtown, restaurants on Fridays, two trips a year.'], ru: ['Комфортно', 'Хорошая квартира в центре, рестораны по пятницам, две поездки в год.'] },
   { k: 'lavish', y: 240000, en: ['Lavish', 'Penthouse rent, business class, a personal trainer who judges you.'], ru: ['Роскошно', 'Аренда пентхауса, бизнес-класс и личный тренер, который вас осуждает.'] },
 ];
+
+// The goods of one language in one object (what translators get), and the way back: a translated object becomes ITEMS[…][language].
+export const goods = (l) => ({ cats: Object.fromEntries(CATS.map((c) => [c.slug, c[l]])), items: Object.fromEntries(ITEMS.map((i) => [i.slug, i[l]])), miles: MILESTONES.map((m) => m[l]), life: Object.fromEntries(LIFESTYLES.map((s) => [s.k, s[l]])) });
+export function addGoods(l, g) { for (const c of CATS) c[l] = g.cats[c.slug]; for (const i of ITEMS) i[l] = g.items[i.slug]; MILESTONES.forEach((m, k) => { m[l] = g.miles[k]; }); for (const s of LIFESTYLES) s[l] = g.life[s.k]; }

@@ -1,5 +1,6 @@
 // AMORIA v2: couple compatibility. Editorial design (owner's reference, 24.12.2026): warm milk and powder, deep wine,
 // plum text, Noto Serif Display headlines with Mulish text. Pages are static; the tools run in app/app.js.
+import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { popOnly } from '../../tools/siteads.mjs';
@@ -50,7 +51,7 @@ function shell(ctx, { title, description, path, body, ld = [], page = '', robots
   const nav = [[N.compat, urls.compat(loc), 'compat'], [N.secret, urls.secret(loc), 'secret'], [N.signs, urls.signs(loc), 'signs'], [N.game, urls.game(loc), 'game']];
   const conf = { loc, page, pay: { on: PAY.on, api: PAY.api, publicKey: PAY.publicKey, ways: PAY.ways, paddle: PAY.paddle, price: price(loc) }, c: L.common, ...cfg };
   return `<!doctype html>
-<html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
+<html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -61,7 +62,7 @@ function shell(ctx, { title, description, path, body, ld = [], page = '', robots
 <meta name="theme-color" content="#FAF4F0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/noto-serif-display-${['ru', 'uk', 'kk', 'bg', 'sr'].includes(loc) ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${assets['site.css']}">
+${themeHead('amo.theme')}<link rel="stylesheet" href="${assets['site.css']}">
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 </head>
@@ -71,7 +72,7 @@ ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead
 <a class="logo" href="${urls.home(loc)}" aria-label="Amoria">${MARK}<span>Amoria</span></a>
 <nav class="nav" aria-label="${esc(N.menu)}">${nav.map(([t, u, k]) => `<a href="${u}"${page === k ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
 <div class="top-act">
-<details class="lang"><summary aria-label="${esc(N.lang)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>${loc.toUpperCase()}</span></summary><div class="lang-menu">${langs}</div></details>
+${themeButton(loc, 'th')}<details class="lang"><summary aria-label="${esc(N.lang)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>${loc.toUpperCase()}</span></summary><div class="lang-menu">${langs}</div></details>
 <a class="pill-link" href="${urls.report(loc)}">${esc(N.report)}</a>
 <details class="burger"><summary aria-label="${esc(N.menu)}"><i></i><i></i></summary><div class="burger-menu">${nav.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}<a href="${urls.report(loc)}">${esc(N.report)}</a></div></details>
 </div></div></header>

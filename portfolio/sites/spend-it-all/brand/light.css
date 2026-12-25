@@ -1,0 +1,25 @@
+/* Light theme: the same shop in the morning. Cream walls, studio shots and the receipt stay; the stage and the odometer stay black, like a TV. */
+:root[data-theme=light]{color-scheme:light;--velvet:#faf6ee;--stage:#ffffff;--stage2:#f1eadd;--line:#ddd3c2;--text:#1c181f;--mute:#655d68;--gold:#8a5f00;--mint:#2f9c69;--hot:#d11a5b}
+[data-theme=light] .lead{color:#453d49}
+[data-theme=light] .top{background:rgba(250,246,238,.9)}
+[data-theme=light] .stage{--velvet:#0b0a0c;--stage:#151318;--stage2:#1e1b22;--line:#2c2831;--text:#f5f1ea;--mute:#b4adb8;--gold:#f1c24b;--hot:#ff3d7f;color:var(--text)}[data-theme=light] .stage :is(a.btn,.lead){color:#f5f1ea}
+[data-theme=light] .game{--text:#f5f1ea;color:#f5f1ea}[data-theme=light] .game .btn{color:#f5f1ea;border-color:rgba(255,255,255,.35)}
+[data-theme=light] :is(.tag,.float-tag)::before{background:#0b0a0c}
+[data-theme=light] :is(.lang-menu,.toast,.speed-bar,.basket .receipt-paper){box-shadow:0 18px 40px -20px rgba(60,40,20,.5)}
+[data-theme=light] .toast.gold{background:#fff4d1;border-color:#e2c26a;color:#5a4300}[data-theme=light] .toast.red{background:#ffe5ee;border-color:#f0a3bf;color:#8a1040}
+[data-theme=light] .style input:checked+span{background:#ffeaf1}
+[data-theme=light] .foot{background:#efe7d8}[data-theme=light] .foot nav a{color:#2d2731}[data-theme=light] .foot nav a:hover{color:#000}
+/* both themes: white on hot pink was hard to read */
+.btn.hot,.chip.bought,.qty,.w-count{background:#d6185c;border-color:#d6185c;color:#fff}.btn.hot:hover{background:#bd104e}
+.chip.bought>span:last-child{color:#fff}
+/* the switch */
+.th{display:grid;place-items:center;height:38px;width:42px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--text);cursor:pointer;flex:none}
+/* what a price means */
+.sense{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}.sense>div{padding:24px;border-radius:24px;background:var(--stage);border:1px solid var(--line)}.sense h2{font-size:clamp(1.3rem,2.4vw,1.8rem);margin:0 0 10px}.sense p{margin:0 0 10px}
+.small-things{margin:0;padding:0;list-style:none;display:grid;gap:8px}.small-things li{padding:10px 14px;border-radius:12px;background:var(--stage2)}
+.bag{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.bag a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 14px 6px 6px;border-radius:14px;border:1px solid var(--line);text-decoration:none}.bag a:hover{border-color:var(--hot)}.bag .chip-ph{width:44px;height:44px;border-radius:10px}.bag b{font-weight:600}.bag a>span:last-child{font:700 .88rem var(--mono);color:var(--gold)}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{padding:16px 0;font-weight:600;cursor:pointer}.faq p{margin:0 0 16px;max-width:70ch;color:var(--mute)}
+.tbl{overflow-x:auto;margin:14px 0}.tbl table{border-collapse:collapse;min-width:min(100%,560px)}.tbl th,.tbl td{text-align:start;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}.tbl td{font-family:var(--mono)}
+ol.prose{padding-inline-start:22px}ol.prose li{margin:8px 0}
+[hidden]{display:none!important}
+@media (max-width:560px){.wallet{padding:6px 10px 9px}.wallet b{font-size:.82rem;white-space:nowrap}.top-in{gap:8px}}
