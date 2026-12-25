@@ -4,6 +4,7 @@ name: translate-gamenexus
 on:
   workflow_dispatch:
     inputs:
+      site: { description: 'Site folder under portfolio/sites', default: 'gamenexus' }
       locales: { description: 'Comma-separated locales (or all, with patch)', default: 'ar,hi,th,cs,sv,he,fa,ro,hu,el,fi,da,nb,sk,hr,sr,bg,ms,lt,lv,et,bn,sw' }
       json: { description: 'Translate i18n/<dir>/en.json into every language (e.g. v6)', default: '' }
       patch: { description: 'Key paths to re-translate in existing files, e.g. pro.price,pages.terms.2 (empty = new languages)', default: '' }
@@ -25,6 +26,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          SITE: ${{ inputs.site || 'gamenexus' }}
           PATCH: ${{ inputs.patch || '' }}
           JSONDIR: ${{ inputs.json || '' }}
           LOCS: ${{ inputs.locales || 'ar,hi,th,cs,sv,he,fa,ro,hu,el,fi,da,nb,sk,hr,sr,bg,ms,lt,lv,et,bn,sw' }}
@@ -32,8 +34,8 @@ jobs:
           git config user.name "disserio-bot"; git config user.email "bot@disserio.com"
           BR=claude/gn-i18n-${{ github.run_id }}   # a fresh review branch from main for each run
           if [ -n "$JSONDIR" ]; then
-            node tools/i18n/translate.mjs gamenexus all --json "$JSONDIR"
-            git add sites/gamenexus/i18n; git diff --cached --quiet || { git commit -qm "GameNexus: translated i18n/$JSONDIR (for review)"; git push -q origin HEAD:$BR; }
+            JL="$LOCS"; [ "$SITE" = gamenexus ] && JL=all
+            for d in $JSONDIR; do node tools/i18n/translate.mjs "$SITE" "$JL" --json "$d" || echo "failed: $d"; git add "sites/$SITE/i18n"; git diff --cached --quiet || { git commit -qm "$SITE: translated i18n/$d (for review)"; git push -q origin HEAD:$BR; }; done
             exit 0
           fi
           if [ -n "$PATCH" ]; then

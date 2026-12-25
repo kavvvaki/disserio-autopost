@@ -4,6 +4,7 @@
 import { makeKey } from './key.mjs';
 import { PLANS as OWN, PAY } from './plans.mjs';
 import { PLUS, PLUS_PRICES } from '../../mindaltis/pay/plans.mjs';
+import { TRIP, TRIP_PRICES } from '../../meridoa/pay/plans.mjs';
 import { codeOf } from './kaspi.mjs';
 import { ownerPage } from './owner.mjs';
 
@@ -11,7 +12,7 @@ const enc = new TextEncoder(), hex = (b) => [...new Uint8Array(b)].map((x) => x.
 const hmac = async (hash, key, text) => hex(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash }, false, ['sign']), enc.encode(text)));
 const same = (a, b) => { a = String(a || '').toLowerCase(); b = String(b || '').toLowerCase(); let d = a.length ^ b.length; for (let i = 0; i < b.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return !d; };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const PLANS = { ...OWN, ...PLUS }, PRICES = { ...PAY.paddle.prices, ...PLUS_PRICES }, nameOf = (plan) => (Object.hasOwn(PLUS, plan) ? 'Mindaltis Plus' : 'Mechanica Workshop'), pageOf = (plan) => (Object.hasOwn(PLUS, plan) ? 'plus' : 'pricing'); // one Worker serves both sites
+const PLANS = { ...OWN, ...PLUS, ...TRIP }, PRICES = { ...PAY.paddle.prices, ...PLUS_PRICES, ...TRIP_PRICES }, nameOf = (plan) => (Object.hasOwn(PLUS, plan) ? 'Mindaltis Plus' : Object.hasOwn(TRIP, plan) ? 'Meridoa Plus' : 'Mechanica Workshop'), pageOf = (plan) => (Object.hasOwn(PLUS, plan) || Object.hasOwn(TRIP, plan) ? 'plus' : 'pricing'); // one Worker serves the three sites
 const ORDER = /^[a-f0-9]{32}$/, DAY = 864e5, day = (d) => new Date(d).toISOString();
 export const sorted = (v) => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);
 

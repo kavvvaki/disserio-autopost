@@ -11,8 +11,9 @@ export const paying = () => ls(W, '1');
 // and the signed key replaces this on the first answer. Never set for ways that only send the buyer away to pay.
 export const paidNow = () => { ls(W, '1'); ls(T, String(Date.now())); };
 const justPaid = () => { const d = Date.now() - +(ls(T) || 0); return d >= 0 && d < DAY; };
-// One server signs keys for Mechanica and Mindaltis: a key opens only the site it was bought for.
-const read = async (pay, k) => { const r = await readKey(k, pay.publicKey); return r && String(r.plan).startsWith('plus') === !!pay.plus ? r : null; };
+// One server signs keys for Mechanica, Mindaltis (plus…) and Meridoa (trip…): a key opens only the site it was bought for.
+const siteOf = (plan) => /^(plus|trip)/.exec(String(plan))?.[1] || '';
+const read = async (pay, k) => { const r = await readKey(k, pay.publicKey); return r && siteOf(r.plan) === (pay.plus === true ? 'plus' : pay.plus || '') ? r : null; };
 export const useKey = async (pay, k) => { const r = await read(pay, k); if (r?.live) { ls(K, k.trim()); ls(W, '0'); ls(T, '0'); ls(Q, '0'); } return r?.live ? r : null; };
 export async function access(pay) { if (!pay.on) return { ok: true, open: true }; const r = await read(pay, ls(K) || ''); if (r?.live) return { ok: true, ...r, key: ls(K) }; if (r || ls(W) === '1') { const k = await fetchKey(pay, order()), n = k && await useKey(pay, k); if (n) return { ok: true, ...n, key: k }; } return justPaid() ? { ok: true, soon: true } : { ok: false }; }
 export const save = (name, data, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };

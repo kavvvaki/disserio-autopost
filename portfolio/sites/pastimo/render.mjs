@@ -3,7 +3,7 @@
 // Data: data/hobbies.json (facts: start cost, hours, place, company, what you use, days to a first result) and
 // i18n/hob/<loc>.json (names, descriptions, kits, plans). Costs are our estimates in US dollars.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { adxBlock } from '../../tools/adx.mjs';
 import { popOnly } from '../../tools/siteads.mjs';
@@ -206,5 +206,5 @@ export function sitemapFiles(origin, locales) {
 export function llmsTxt(origin, locales) {
   return `# Pastimo\n\n> Find a hobby you'll keep: ${HOB.length} hobbies in ${CATS.length} categories, each with an honest cost to start (our estimate in US dollars), hours a week, days to a first result, difficulty, a starter kit and a 30-day plan. A six-question match picks three hobbies for your budget, time and space. Free, no account.\n\n## Main pages\n\n- [Home](${origin}/en/)\n- [Hobby match](${origin}/en/match/)\n- [All hobbies](${origin}/en/hobbies/)\n- [Hobbies under $10](${origin}/en/under-10/)\n${CATS.map((c) => `- [Category: ${c}](${origin}/en/category/${c}/)`).join('\n')}\n\n## Languages\n\n${locales.map((l) => `- [${l}](${origin}/${l}/)`).join('\n')}\n\n## Full list\n\n- [Sitemap](${origin}/sitemap.xml)\n`;
 }
-const walk = (d, base = d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p, base) : [[p.slice(base.length + 1), p]]; });
+const walk = (d, base = d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p, base) : [[relative(base, p).split('\\').join('/'), p]]; });
 export const extraFiles = () => { const out = {}; for (const [rel, abs] of walk(IMG)) if (/\.(webp|jpg|png)$/.test(rel)) out[`img/${rel}`] = readFileSync(abs); return out; };
