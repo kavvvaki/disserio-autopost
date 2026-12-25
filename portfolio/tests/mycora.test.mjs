@@ -74,3 +74,12 @@ for (const f of _rd(new URL('../sites/fungi-atlas/i18n/ext/', import.meta.url)).
   assert.ok(UI_SOURCES[f.slice(0, 2)], `ui/${f} missing`);
   assert.ok(R.ALL_LOCALES.includes(f.slice(0, 2)), 'run i18n/make-locales.mjs');
 });
+test('safety corrections only make a rating more cautious, name a source, and reach the page', async () => {
+  const { SAFETY, ORDER } = await import('../sites/fungi-atlas/data/safety.mjs'); const { readFileSync } = await import('node:fs');
+  const data = JSON.parse(readFileSync(new URL('../sites/fungi-atlas/data/fungi.json', import.meta.url))).species, R = await import('../sites/fungi-atlas/render.mjs'), L = (await import('../sites/fungi-atlas/i18n/en.mjs')).default;
+  const page = async (slug) => (await R.route({ locales: ['en', 'ru'], loc: 'en', L, assets: {}, origin: 'https://x' }, `/en/species/${slug}/`)).html;
+  for (const [slug, [ed, url]] of Object.entries(SAFETY)) { const s = data.find((x) => x.slug === slug); assert.ok(s, slug); assert.match(url, /^https:/); const was = s.m.edib?.[0]; if (was) assert.ok(ORDER.indexOf(ed) < ORDER.indexOf(was), `${slug}: ${was} -> ${ed}`); const h = await page(slug); assert.ok(h.includes(`safe s-${ed}`) && h.includes(url.replace(/&/g, '&amp;')), slug); }
+  // no folk medicine on anything harmful; the deadly warning stands before the article, where no ad can get above it
+  for (const s of data.filter((x) => x.m.med && ['deadly', 'poisonous', 'psychoactive', 'caution', 'inedible'].includes(x.m.edib?.[0]))) assert.ok(!(await page(s.slug)).includes(L.sp.medicinal), s.slug);
+  const h = await page('amanita-phalloides'); assert.ok(h.indexOf('class="warnbox"') < h.indexOf('<article'));
+});
