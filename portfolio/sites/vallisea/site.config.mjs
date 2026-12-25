@@ -9,6 +9,6 @@ export default {
   css: ['brand/fonts.css', 'brand/site.css'],
   scripts: { 'home.js': 'app/home.js', 'water.js': 'app/water.js', 'diary.js': 'app/diary.js', 'one.js': 'app/one.js' },
   rootBg: '#07130e',
-  ads: {}, // the large pop-up window and the usual blocks come with the site's own Adsterra keys (see tools/siteads.mjs)
+  ads: {}, // the pop-up and the usual blocks come with the site's own Adsterra keys (see tools/siteads.mjs)
   indexnow: true,
 };

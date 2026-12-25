@@ -39,7 +39,7 @@ function shell(ctx, { title, description, path, body, page = '', robots, cfg = {
   const langs = al.map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l] || l}</a>`).join('');
   const nav = [[Nv.tests, `${urls.home(loc)}#tests`, 'tests'], [Nv.map, urls.map(loc), 'map'], [Nv.compare, urls.compare(loc), 'compare'], [Nv.method, urls.page(loc, 'method'), 'method']];
   const conf = { loc, page, c: L.common, pay: { on: PAY.on, price: price(loc) }, ...cfg };
-  const ad = NO_ADS.has(page) ? '' : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, pop: ctx.adsterra.pop, social: ctx.adsterra.social } : null, loc);
+  const ad = NO_ADS.has(page) ? '' : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, social: ctx.adsterra.social } : null, loc);
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
 <head>

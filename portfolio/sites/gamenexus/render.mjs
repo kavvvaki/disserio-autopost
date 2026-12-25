@@ -71,7 +71,7 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   const langs = al.map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l] || l}</a>`).join('');
   const nav = [[Nv.pick, urls.home(loc), 'home'], [Nv.tabletop, urls.tabletop(loc), 'tabletop'], [Nv.calendar, urls.calendar(loc), 'calendar'], [Nv.catalog, urls.catalog(loc), 'catalog'], [Nv.collection, urls.collection(loc), 'collection']];
   const conf = { loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, ...cfg };
-  const ad = NO_ADS.has(page) ? '' : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, pop: ctx.adsterra.pop, social: ctx.adsterra.social } : null, loc);
+  const ad = NO_ADS.has(page) ? '' : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, social: ctx.adsterra.social } : null, loc);
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
 <head>
