@@ -96,15 +96,15 @@ export function initHome() {
     const build = () => {
       W = un.clientWidth; H = un.clientHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); gy = H * (innerWidth < 700 ? 0.22 : 0.3);
       segs = []; const r = rnd(42);
-      $$('.node', un).forEach((nd, ni) => { const k = nd.dataset.eco; const ox = nd.offsetLeft; let tips = Array.from({ length: 4 }, () => ({ x: ox, y: gy + 2, a: Math.PI / 2 + (r() - 0.5) * 2.4, l: 0, w: 2.4, g: 0 })); let t = 0;
-        while (tips.length && t < 200) { const nt = []; for (const p of tips) { p.a += (r() - 0.5) * 0.45; p.a += (Math.PI / 2 - p.a) * 0.02; const nx = p.x + Math.cos(p.a) * 7, ny = p.y + Math.sin(p.a) * 5.6; if (ny < gy || ny > H || nx < 0 || nx > W) { p.l = 1e9; continue; } segs.push([p.x, p.y, nx, ny, p.w, t, k, p.g]); p.x = nx; p.y = ny; p.l++; if (r() < 0.07 && p.g < 4) nt.push({ x: p.x, y: p.y, a: p.a + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.9), l: 0, w: p.w * 0.7, g: p.g + 1 }); } tips = tips.concat(nt).filter((p) => p.l < 90 - p.g * 14); t++; }
+      $$('.node', un).forEach((nd, ni) => { if (!nd.offsetParent) return; const k = nd.dataset.eco; const ox = nd.offsetLeft; let tips = Array.from({ length: 4 }, () => ({ x: ox, y: gy + 2, a: Math.PI / 2 + (r() - 0.5) * 2.4, l: 0, w: 2.4, g: 0 })); let t = 0;
+        while (tips.length && t < 200) { const nt = []; for (const p of tips) { p.a += (r() - 0.5) * 0.45; p.a += (Math.PI / 2 - p.a) * 0.02; const nx = p.x + Math.cos(p.a) * 7, ny = p.y + Math.sin(p.a) * 5.6; if (ny < gy || ny > H || nx < 0 || nx > W) { p.l = 1e9; continue; } segs.push([p.x, p.y, nx, ny, p.w, t, k, p.g]); p.x = nx; p.y = ny; p.l++; if (r() < 0.07 && p.g < 4 && tips.length + nt.length < 30) nt.push({ x: p.x, y: p.y, a: p.a + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.9), l: 0, w: p.w * 0.7, g: p.g + 1 }); } tips = tips.concat(nt).filter((p) => p.l < 90 - p.g * 14); t++; }
         void ni; });
     };
     const paint = () => {
       x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
-      for (const [x1, y1, x2, y2, w, t, k, g] of segs) { if (t > prog || layers[k] === false) continue; const c = COL[k]; const fresh = Math.max(0, 1 - (prog - t) / 30);
-        x.strokeStyle = `rgba(${c},${(g > 1 ? 0.16 : 0.3) + fresh * 0.5})`; x.lineWidth = w * 3.2; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
-        x.strokeStyle = `rgba(${c.map((v) => Math.min(255, v + 70))},${0.55 + fresh * 0.45})`; x.lineWidth = Math.max(0.5, w * 0.55); x.stroke(); }
+      for (const [x1, y1, x2, y2, w, t, k, g] of segs) { if (t > prog || layers[k] === false) continue; const c = COL[k]; const fresh = Math.max(0, 1 - (prog - t) / 30); const deep = 1 - 0.75 * ((y1 - gy) / (H - gy)); // threads fade with depth, the text below stays readable
+        x.strokeStyle = `rgba(${c},${((g > 1 ? 0.16 : 0.3) + fresh * 0.5) * deep})`; x.lineWidth = w * 3.2; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
+        x.strokeStyle = `rgba(${c.map((v) => Math.min(255, v + 70))},${(0.55 + fresh * 0.45) * deep})`; x.lineWidth = Math.max(0.5, w * 0.55); x.stroke(); }
       // pulses travelling along the network, like nutrients
       if (prog > 60) { for (let k = 0; k < segs.length; k += 37) { const s = segs[(k + glowT * 3) % segs.length]; if (!s || layers[s[6]] === false || s[5] > prog) continue; const c = COL[s[6]]; const g = x.createRadialGradient(s[2], s[3], 0, s[2], s[3], 7); g.addColorStop(0, `rgba(${c},.9)`); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; x.beginPath(); x.arc(s[2], s[3], 7, 0, 7); x.fill(); } }
       x.globalCompositeOperation = 'source-over';
