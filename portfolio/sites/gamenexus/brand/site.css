@@ -631,3 +631,4 @@ a.cv:hover{transform:translateY(-3px)}a.cv:hover .cv-img{transform:scale(1.05)}
 .deal-want{position:absolute;inset-block-start:10px;inset-inline-end:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(11,12,22,.78);color:#fff;cursor:pointer;transition:transform .15s}
 .deal-want svg{width:18px;height:18px}.deal-want:hover{transform:scale(1.08)}.deal-want[aria-pressed=true]{background:var(--red);color:#fff}.deal-want[aria-pressed=true] svg{fill:currentColor}
 .deal-art+.deal-want{position:absolute}
+.gdesc{font-size:17px;line-height:1.6;color:var(--ink);margin:0 0 12px;max-width:70ch}

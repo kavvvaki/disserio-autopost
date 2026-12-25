@@ -20,6 +20,10 @@ export const v6 = (loc) => merge(V6.en, V6[loc]);
 export const GAMES = load('games.json');
 export const TABLE = load('tabletop.json');
 export const UPCOMING = load('upcoming.json');
+// Store descriptions per language (data/desc/<loc>.json, filled daily by data/steam_desc.py); English is the fallback.
+const DESCDIR = new URL('./data/desc/', import.meta.url);
+const DESC = existsSync(DESCDIR) ? Object.fromEntries(readdirSync(DESCDIR).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, DESCDIR), 'utf8'))])) : {};
+const descOf = (m, loc) => { const k = String(m?.st || ''); const own = DESC[loc]?.[k]; return own ? [own, loc] : DESC.en?.[k] ? [DESC.en[k], 'en'] : null; };
 // Steam new releases, refreshed daily in CI by data/steam_new.py (last 120 days).
 export const STEAMNEW = existsSync(new URL('./data/steam_new.json', import.meta.url)) ? load('steam_new.json') : { at: null, g: [] };
 export const MEDIA = existsSync(new URL('./data/media.json', import.meta.url)) ? load('media.json') : {};
@@ -319,7 +323,7 @@ ${m?.mv ? `<button type="button" class="trailer" data-trailer="${esc(hlsOf(m))}"
 ${stats ? `<div class="stats">${stats}</div>` : ''}
 <p class="g-links">${links}</p>
 ${statusBox(ctx, g)}</div></div></section>
-<div class="g-about wrapn"><p class="lead">${esc(about)}</p>
+<div class="g-about wrapn"><p class="lead">${esc(about)}</p>${(() => { const d = descOf(m, loc); return d ? `<p class="gdesc" lang="${d[1]}">${esc(d[0])}</p>` : ''; })()}
 <p>${esc(fill(Gm.sessionLine, { t: dur(L, s), len: low(L.len[len], loc) }))} ${esc(fill(Gm.playLine, { modes: list(loc, mlist) }))} ${esc(g.a != null ? fill(Gm.ageLine, { a: g.a }) : Gm.noAge)}</p></div>
 ${media}
 <section class="sec">${facts([[Gm.session, `${esc(dur(L, s))} <small>${esc(L.common.est)}</small>`], [Gm.length, `${esc(L.len[len])} <small>${esc(L.common.est)}</small>`], [Gm.modes, esc(modes(L, g).join(' · '))], [Gm.platforms, g.p.map((p) => (p === 'retro' ? esc(pname(L, p)) : `<a href="${urls.platform(loc, p)}">${esc(pname(L, p))}</a>`)).join(', ')], [Gm.released, esc(fmtDate(loc, g.d))], g.a != null && [Gm.age, esc(fill(L.common.age, { n: g.a }))], g.dev && [Gm.dev, esc(g.dev)], g.ser && [Gm.series, esc(g.ser)]])}<p class="hint">${esc(Gm.estNote)}${m ? ` ${esc(W.img)}` : ''}</p></section>
