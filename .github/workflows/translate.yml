@@ -28,6 +28,7 @@ jobs:
           for i in $(seq 120); do curl -sf localhost:8080/health && exit 0; sleep 5; done; tail -40 ~/l/server.log; exit 1
       - run: |
           node adapter.mjs > ~/l/adapter.log 2>&1 &
+          git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
           mkdir -p m/portfolio/sites/$S/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$S/i18n/work/ 2>/dev/null || true
           (while sleep 420; do bash save.sh; done) > ~/l/save.log 2>&1 &
           echo local > /tmp/t; sleep 1; cd m/portfolio
