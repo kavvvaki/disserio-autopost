@@ -6,3 +6,5 @@
 2026-12-25T14:03:47.331Z schema 48/48 stop 1256 tok 4.4/s 
 2026-12-25T14:28:01.967Z schema BROKEN Unterminated string in JSON at position 1072 (line 1 column 1073) 0/43 length 6000 tok 4.3/s RAW {"play.try":"Võitlus {i} / {n}","play.check":"Kontrolli","play.placed":"Õiges kohas: {a}. Olemas, kuid mujul: {b}.","play.opened":"Kood on avatud!","play.closed":"Kood oli:","play.goal":"Näide","play.peg":"Tapp","play.moves":"Liigutust: {n}. Võimalik {m} ajaga.","play.tone":"Värv","play.sat":"Kõrgus","play.light":"Heleus","play.yours":"Sinu","play.was":"Oli","play.match":"Sarnasus: {n} / 100","pla
 2026-12-25T14:30:29.775Z schema 30/30 stop 438 tok 4.3/s 
+2026-12-25T14:32:59.374Z schema 15/15 stop 460 tok 4.0/s 
+2026-12-25T14:33:19.785Z schema 1/1 stop 36 tok 3.8/s 
