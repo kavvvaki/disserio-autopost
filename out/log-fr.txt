@@ -6,3 +6,6 @@ gemma-4-31b-it 503
 gemma-4-26b-a4b-it Unexpected non-whitespace character after JSON at position 340 (line 1 column 34
 gemma-4-31b-it Unexpected non-whitespace character after JSON at position 340 (line 1 column 34
 gemma-4-26b-a4b-it Unexpected non-whitespace character after JSON at position 340 (line 1 column 34
+gemma-4-31b-it Unexpected non-whitespace character after JSON at position 32 (line 1 column 33)
+gemma-4-26b-a4b-it Unexpected non-whitespace character after JSON at position 340 (line 1 column 34
+gemma-4-26b-a4b-it 503
