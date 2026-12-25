@@ -3,7 +3,7 @@ name: deploy-mechanica
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/mechanica/**', 'portfolio/tools/mechanica/**', 'portfolio/deploy/mechanica/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-mechanica.yml']
+    paths: ['portfolio/sites/mechanica/**', 'portfolio/tools/mechanica/**', 'portfolio/deploy/mechanica/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/fit.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-mechanica.yml']
   workflow_dispatch:
 concurrency: { group: deploy-mechanica, cancel-in-progress: false }
 permissions: { contents: read }

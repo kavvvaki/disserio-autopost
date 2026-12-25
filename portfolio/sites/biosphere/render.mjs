@@ -1,5 +1,6 @@
 // BioSphere: the kelp forest. The simulator is the first page; every number comes from sim/kelp.mjs.
 import { readFileSync, readdirSync } from 'node:fs';
+import { fitTitle, fitText } from '../../tools/fit.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { popOnly } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
@@ -26,7 +27,8 @@ const I = { // icons drawn for this site
 };
 const pic = (n, w, h, alt = '', lazy = true) => `<img src="/img/${n}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
 
-function shell(ctx, { title, description, path, f, body, ld = [], page = '', robots, script, cfg, ads = false }) {
+function shell(ctx, { title: fullTitle, description: fullText, path, f, body, ld = [], page = '', robots, script, cfg, ads = false }) {
+  const title = fitTitle(fullTitle, 'BioSphere'), description = fitText(fullText);
   const { loc, L, origin, assets } = ctx, N = L.nav, alts = f ? ctx.locales.map((l) => [l, f(l)]) : null;
   const link = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${f('en')}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
@@ -39,7 +41,7 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', rob
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${origin}${path}">${link}
 <meta property="og:type" content="website"><meta property="og:site_name" content="BioSphere"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/og.png"><meta property="og:locale" content="${loc}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#031e23"><link rel="icon" href="/favicon.svg" type="image/svg+xml">${font}
+<meta name="theme-color" content="#031e23"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="manifest" href="/img/app.webmanifest">${font}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense && ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
@@ -113,7 +115,7 @@ function results(ctx) {
 }
 function simple(ctx, p) {
   const { loc, L } = ctx, [h, ...ps] = L.pages[p]; let html = ps.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join(''); if (p === 'privacy') html = adPrivacy(html, loc, 'BioSphere');
-  return shell(ctx, { title: `${h} | BioSphere`, description: ps[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<div class="w txt plain"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple' });
+  return shell(ctx, { title: `${h} | BioSphere`, description: ps.join(' '), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<div class="w txt plain"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple', ld: [crumbs(ctx, h, urls.page(loc, p)), { '@context': 'https://schema.org', '@type': { about: 'AboutPage', contact: 'ContactPage' }[p] || 'WebPage', name: h, description: fitText(ps.join(' ')), inLanguage: loc, url: `${ctx.origin}${urls.page(loc, p)}`, publisher: { '@type': 'Organization', name: 'BioSphere', url: `${ctx.origin}/`, logo: `${ctx.origin}/img/icon-512.png` } }] });
 }
 export function notFound(ctx) { const { loc, L } = ctx, [h, t, b] = L.nf; return shell(ctx, { title: `${h} | BioSphere`, description: t, path: `/${loc}/404/`, robots: 'noindex', page: 'nf', body: `${hero(h, t, 'barren')}<div class="w"><p><a class="cta" href="${urls.home(loc)}">${esc(b)}</a></p></div>` }); }
 const PAGES = { ecosystem, science, results };
