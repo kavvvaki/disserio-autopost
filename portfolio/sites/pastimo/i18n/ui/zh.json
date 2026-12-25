@@ -74,7 +74,10 @@
   "cheapAll": "所有平价爱好",
   "freeT": "零成本起步",
   "catsT": "按分类浏览",
-  "quickT": "按心情挑选"
+  "quickT": "按心情挑选",
+  "dayT": "今日爱好",
+  "dayGo": "查看爱好",
+  "contT": "继续你的计划"
  },
  "card": {
   "from": "起价 {p}",

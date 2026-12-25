@@ -74,7 +74,10 @@
   "cheapAll": "Kaikki edulliset harrastukset",
   "freeT": "Ilmainen aloittaa",
   "catsT": "Selaa kategorioittain",
-  "quickT": "Valitse fiiliksen mukaan"
+  "quickT": "Valitse fiiliksen mukaan",
+  "dayT": "Päivän harrastus",
+  "dayGo": "Avaa harrastus",
+  "contT": "Jatka suunnitelmaasi"
  },
  "card": {
   "from": "{p} alkaen",

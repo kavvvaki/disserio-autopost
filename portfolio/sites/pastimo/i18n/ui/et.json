@@ -74,7 +74,10 @@
   "cheapAll": "Kõik soodsad hobid",
   "freeT": "Alustamine on tasuta",
   "catsT": "Sirvi kategooriate järgi",
-  "quickT": "Vali tunde järgi"
+  "quickT": "Vali tunde järgi",
+  "dayT": "Päeva hobi",
+  "dayGo": "Ava hobi",
+  "contT": "Jätka oma plaaniga"
  },
  "card": {
   "from": "alates {p}",

@@ -74,7 +74,10 @@
   "cheapAll": "Svi jeftini hobiji",
   "freeT": "Besplatno za početak",
   "catsT": "Pretraži po kategoriji",
-  "quickT": "Izaberi po raspoloženju"
+  "quickT": "Izaberi po raspoloženju",
+  "dayT": "Хоби дана",
+  "dayGo": "Отвори хоби",
+  "contT": "Настави свој план"
  },
  "card": {
   "from": "od {p}",

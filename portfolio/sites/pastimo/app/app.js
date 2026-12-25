@@ -73,9 +73,19 @@ if (plan) { const s = plan.dataset.plan; const boxes = $$('[data-step]', plan); 
 // ——— my hobbies ———
 const box = $('[data-mine]');
 if (box) { const H = new Map(JSON.parse($('[data-hobs]').textContent).map(([s, c, min, h, ph, steps]) => [s, { s, c, min, h, ph, steps }]));
-  const draw = () => { const m = mine().filter((s) => H.has(s)); $('[data-empty]').hidden = m.length > 0;
+  const lim = +box.dataset.lim || 999, wrap = box.closest('[data-cont]');
+  const draw = () => { let m = mine().filter((s) => H.has(s)); const em = $('[data-empty]'); if (em) em.hidden = m.length > 0; if (wrap) wrap.hidden = !m.length; m = m.slice(0, lim);
     box.innerHTML = m.map((s) => { const h = H.get(s); const d = planOf(s).length; return `<li class="hr"><a class="hr-a" href="${C.url.hobby}${s}/">${h.ph === 1 ? `<img class="ph" src="/img/h/${s}.webp" alt="" loading="lazy" width="720" height="480">` : `<span class="ph ph-ico"><img src="/img/${h.ph === 2 ? `e/${s}` : `cat/${h.c}`}.webp" alt="" width="256" height="256"></span>`}<span class="hr-b"><b>${esc(C.hob[s].n)}</b><span class="tags"><em>${esc(fill(C.my.done, { d, t: h.steps }))}</em></span><span class="pbar"><i style="width:${h.steps ? (d / h.steps) * 100 : 0}%"></i></span></span></a><button type="button" class="btn sec sm" data-rm="${s}">${esc(C.my.remove)}</button></li>`; }).join(''); };
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { toggle(b.dataset.rm); draw(); } }); draw(); }
+
+// ——— hobby of the day (same for everyone on a given date) ———
+const td = $('[data-today]');
+if (td && C.hob) { const all = JSON.parse($('[data-hobs]').textContent); const day = Math.floor(Date.now() / 864e5); const [s, c, min, hh, ph, , days] = all[(day * 37) % all.length];
+  const u = `${C.url.hobby}${s}/`; $('[data-t-name]').textContent = C.hob[s].n; $('[data-t-desc]').textContent = C.hob[s].d;
+  $('[data-t-tags]').innerHTML = [min ? fill(C.card.from, { p: usd(min) }) : C.card.free, fill(C.card.hrs, { n: hh }), fill(C.card.first, { d: C.days[days] || C.days[30] })].map((t) => `<em>${esc(t)}</em>`).join('');
+  const im = $('[data-t-ph]'); im.href = u; $('[data-t-go]').href = u;
+  im.innerHTML = ph === 1 ? `<img src="/img/h/${s}.webp" alt="" width="720" height="480" loading="lazy">` : `<span class="ph-ico"><img src="/img/${ph === 2 ? `e/${s}` : `cat/${c}`}.webp" alt="" width="256" height="256" loading="lazy"></span>`;
+  td.hidden = false; }
 
 // ——— toast ———
 function toast(t) { let el = $('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }

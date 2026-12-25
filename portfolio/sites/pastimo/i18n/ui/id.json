@@ -74,7 +74,10 @@
   "cheapAll": "Semua hobi murah",
   "freeT": "Gratis untuk dimulai",
   "catsT": "Telusuri berdasarkan kategori",
-  "quickT": "Pilih berdasarkan suasana hati"
+  "quickT": "Pilih berdasarkan suasana hati",
+  "dayT": "Hobi hari ini",
+  "dayGo": "Buka hobi",
+  "contT": "Lanjutkan rencanamu"
  },
  "card": {
   "from": "dari {p}",

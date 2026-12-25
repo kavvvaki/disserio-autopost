@@ -74,7 +74,10 @@
   "cheapAll": "Visi lētie hobiji",
   "freeT": "Bez maksas",
   "catsT": "Pārlūkot pēc kategorijas",
-  "quickT": "Izvēlēties pēc garastāvokļa"
+  "quickT": "Izvēlēties pēc garastāvokļa",
+  "dayT": "Dienas hobijs",
+  "dayGo": "Atvērt hobiju",
+  "contT": "Turpini savu plānu"
  },
  "card": {
   "from": "no {p}",

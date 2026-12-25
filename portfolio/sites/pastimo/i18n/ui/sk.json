@@ -74,7 +74,10 @@
   "cheapAll": "Všetky lacné koníčky",
   "freeT": "Zadarmo na štart",
   "catsT": "Prehľadávať podľa kategórie",
-  "quickT": "Vybrať podľa nálady"
+  "quickT": "Vybrať podľa nálady",
+  "dayT": "Koníček dňa",
+  "dayGo": "Zobraziť koníček",
+  "contT": "Pokračuj vo svojom pláne"
  },
  "card": {
   "from": "od {p}",

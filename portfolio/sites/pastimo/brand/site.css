@@ -153,3 +153,11 @@ html:is([lang=ar],[lang=fa],[lang=he],[lang=hi],[lang=bn],[lang=th],[lang=ja],[l
 @media (max-width:1100px){[dir=rtl] .logo{margin-right:0;margin-left:auto}}
 .skip{left:12px;top:-80px}.skip:focus{top:12px}
 .lang-m{right:auto;inset-inline-end:0}
+
+/* hobby of the day + continue plan (home) */
+.today-in{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;background:#fff;border-radius:var(--r2);padding:18px;box-shadow:var(--sh)}
+.today-ph{display:block;border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:linear-gradient(135deg,#EDE6FF,#FFE9D8)}.today-ph>img{width:100%;height:100%;object-fit:cover}
+.today-ph .ph-ico{display:grid;place-items:center;width:100%;height:100%}.today-ph .ph-ico img{width:42%;height:auto}
+.today-k{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--vio);margin:0 0 6px}.today-txt h2{font-size:clamp(28px,3vw,42px);letter-spacing:-.03em;margin:0 0 8px;font-weight:800}.today-txt .lead{color:var(--ink2);font-size:18px;margin:0 0 12px}.today-txt .tags{margin:0 0 18px}
+@media (max-width:760px){.today-in{grid-template-columns:1fr;padding:12px;gap:14px}}
+[data-cont] [data-rm]{display:none}
