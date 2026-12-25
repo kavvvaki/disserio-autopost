@@ -1,4 +1,8 @@
 // Tintory renderer: static pages for every color, family lists and client-side tools.
+import { ogPng } from '../../tools/ogpng.mjs';
+import { ogLocale, isRtl, NATIVE as NAMES, loadWords } from '../../tools/words.mjs';
+import X_EN from './extra/i18n/en.mjs';
+import X_RU from './extra/i18n/ru.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import HX from './i18n/hero.mjs';
@@ -6,7 +10,8 @@ import COLORS from './data/colors.json' with { type: 'json' };
 import { hexToRgb, rgbToHex, rgbToHsl, oklch, contrast, tints, shades, harmonies, simulate, CVD_TYPES, FAMILIES, textOn, fmt, distance, oklabToRgb } from './color.mjs';
 
 export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
-const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
+const NATIVE = NAMES;
+const EXTRA = { en: X_EN, ru: X_RU, ...(await loadWords(new URL('./extra/i18n/', import.meta.url))) };
 const PAGE_SLUGS = ['about', 'privacy', 'terms', 'contact'];
 export const TOOLS = { palette: 'palette-generator', contrast: 'contrast-checker', converter: 'color-converter', picker: 'image-color-picker', gradient: 'gradient-maker' };
 const MAIL = 'info@soavtor.org';
@@ -40,7 +45,7 @@ export const urls = {
 // ---------- shell ----------
 const MARK = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="3" y="6" width="9" height="20" rx="2" fill="#e8553d"/><rect x="11.5" y="4" width="9" height="24" rx="2" fill="#f2c14e" transform="rotate(8 16 16)"/><rect x="20" y="6" width="9" height="20" rx="2" fill="#3a7bd5" transform="rotate(16 24 16)"/></svg>';
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-export function shell(ctx, { title, description, path, alts, body, ld = [], robots, accent, toolScript, fluid }) {
+export function shell(ctx, { title, description, path, alts, body, ld = [], robots, accent, og = '/og.png', toolScript, fluid }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
   const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
@@ -48,14 +53,14 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
   const sub = ['ru', 'uk', 'kk'].includes(loc) ? 'cyrillic' : loc === 'vi' ? 'vietnamese' : 'latin';
   const cfg = { loc, none: S.none, copied: S.copied, colors: assets['colors.json'] };
   return `<!doctype html>
-<html lang="${loc}" data-theme="dark">
+<html lang="${loc}"${isRtl(loc) ? ' dir="rtl"' : ''} data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${canon}">${altLinks}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tintory"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${L.meta.og}"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tintory"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${ogLocale(loc)}"><meta property="og:image" content="${origin}${og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${accent || '#17181d'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/unbounded-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -147,7 +152,7 @@ function colorPage(ctx, c) {
   const codes = ['hex', 'rgb', 'hsl', 'hsv', 'cmyk', 'lab', 'oklch'].map((k) => `<div><dt>${k.toUpperCase()}</dt><dd><code>${esc(fmt[k](rgb))}</code><button type="button" class="cp" data-copy="${esc(fmt[k](rgb))}">${esc(L.site.copy)}</button></dd></div>`).join('');
   const cw = contrast(rgb, [255, 255, 255]), cb = contrast(rgb, [0, 0, 0]);
   const mark = (ok) => `<span class="${ok ? 'ok' : 'no'}">${esc(ok ? P.pass : P.fail)}</span>`;
-  const textCard = (name, fg, r) => `<figure class="tx" style="--c:${hex};--t:${fg}"><p>Aa</p><figcaption><b>${esc(name)}</b> ${esc(fill(P.ratio, { r: r.toFixed(2) }))}<ul><li>${esc(P.aa)} ${mark(r >= 4.5)}</li><li>${esc(P.aaa)} ${mark(r >= 7)}</li><li>${esc(P.large)} ${mark(r >= 3)}</li></ul></figcaption></figure>`;
+  const textCard = (name, fg, r) => `<figure class="txc" style="--c:${hex};--t:${fg}"><p>Aa</p><figcaption><b>${esc(name)}</b> ${esc(fill(P.ratio, { r: r.toFixed(2) }))}<ul><li>${esc(P.aa)} ${mark(r >= 4.5)}</li><li>${esc(P.aaa)} ${mark(r >= 7)}</li><li>${esc(P.large)} ${mark(r >= 3)}</li></ul></figcaption></figure>`;
   const H = harmonies(rgb);
   const harm = Object.entries(H).map(([k, list]) => `<div class="harm"><h3>${esc(P.h[k])}</h3><ul class="row">${sw(ctx, rgb, { link: false, cls: 'base' })}${list.map((x) => sw(ctx, x)).join('')}</ul></div>`).join('');
   const cvd = [...CVD_TYPES, 'achromatopsia'].map((k) => { const x = simulate(rgb, k); return `<li><span class="cvd-sw" style="--c:${fmt.hex(x)}"></span><small>${esc(P.cv[k])}</small><code>${fmt.hex(x)}</code></li>`; }).join('');
@@ -175,7 +180,7 @@ function colorPage(ctx, c) {
 <section class="panel faq"><h2>${esc(L.site.faq)}</h2>${qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</section>
 </div>`;
   const ld = [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) }];
-  return shell(ctx, { title: `${fill(P.title, { name: c.n, hex })} — Tintory`, description: fill(P.desc, { name: c.n, hex, rgb: fmt.rgb(rgb).slice(4, -1), hsl: fmt.hsl(rgb).slice(4, -1) }), path: urls.color(loc, c), alts: alt(ctx, (lc) => urls.color(lc, c)), body, ld, accent: hex });
+  return shell(ctx, { title: `${fill(P.title, { name: c.n, hex })} — Tintory`, description: fill(P.desc, { name: c.n, hex, rgb: fmt.rgb(rgb).slice(4, -1), hsl: fmt.hsl(rgb).slice(4, -1) }), path: urls.color(loc, c), alts: alt(ctx, (lc) => urls.color(lc, c)), body, ld, accent: hex, og: `/og/${c.id}.png` });
 }
 
 // ---------- family ----------
@@ -186,12 +191,12 @@ function familyPage(ctx, f, p) {
   const title = p > 1 ? `${L.fam[f]} — ${fill(L.site.page, { n: p })}` : L.fam[f];
   const nav = pages > 1 ? `<nav class="pager">${Array.from({ length: pages }, (_, i) => (i + 1 === p ? `<span aria-current="page">${i + 1}</span>` : `<a href="${urls.family(loc, f, i + 1)}">${i + 1}</a>`)).join('')}</nav>` : '';
   const body = `<div class="wrap">${crumbs(items)}<header class="list-head"><h1>${esc(title)}</h1><p class="lead">${esc(fill(L.famDesc, { n: list.length, f: L.fam[f] }))}</p></header><ul class="tiles big">${list.slice((p - 1) * PER, p * PER).map((c) => tile(ctx, c)).join('')}</ul>${nav}</div>`;
-  return shell(ctx, { title: `${title} — Tintory`, description: fill(L.famDesc, { n: list.length, f: L.fam[f] }), path: urls.family(loc, f, p), alts: p === 1 ? alt(ctx, (lc) => urls.family(lc, f)) : null, body, ld: [crumbLd(ctx, items)], robots: p > 1 ? 'noindex,follow' : undefined });
+  return shell(ctx, { og: `/og/${f}.png`, title: `${title} — Tintory`, description: fill(L.famDesc, { n: list.length, f: L.fam[f] }), path: urls.family(loc, f, p), alts: p === 1 ? alt(ctx, (lc) => urls.family(lc, f)) : null, body, ld: [crumbLd(ctx, items)], robots: p > 1 ? 'noindex,follow' : undefined });
 }
 
 // ---------- tools (markup only; behaviour in app/tools.js) ----------
 function toolPage(ctx, t) {
-  const { loc, L } = ctx; const T = L.tools; const [name, lead] = T[t];
+  const { loc, L } = ctx; const T = L.tools; const [name, lead] = T[t]; const E = EXTRA[loc], more = E?.tools[t];
   const ui = {
     palette: `<div class="tool" data-tool="palette"><div class="tool-bar"><label>${esc(T.base)} <input type="color" value="#3a7bd5" data-base></label><label>${esc(T.mode)} <select data-mode>${Object.entries(T.modes).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><button class="btn" type="button" data-gen>${esc(T.generate)}</button></div><ol class="palette" data-out></ol></div>`,
     contrast: `<div class="tool" data-tool="contrast"><div class="tool-bar"><label>${esc(T.text)} <input type="color" value="#1b1b1f" data-fg></label><label>${esc(T.background)} <input type="color" value="#f2c14e" data-bg></label><button class="btn ghost" type="button" data-swap>${esc(T.swap)}</button></div><div class="preview" data-prev><p class="pv-big">${esc(T.sample)}</p><p>${esc(T.sample)}</p></div><p class="ratio" data-ratio></p><ul class="checks" data-checks></ul></div>`,
@@ -200,8 +205,8 @@ function toolPage(ctx, t) {
     gradient: `<div class="tool" data-tool="gradient"><div class="tool-bar"><label>${esc(T.from)} <input type="color" value="#e8553d" data-a></label><label>${esc(T.via)} <input type="color" value="#f2c14e" data-b></label><label>${esc(T.to)} <input type="color" value="#3a7bd5" data-c></label><label>${esc(T.angle)} <input type="range" min="0" max="360" value="90" data-angle></label><label>${esc(T.space)} <select data-space><option value="oklch">OKLCH</option><option value="srgb">sRGB</option></select></label></div><div class="grad" data-grad></div><pre><code data-css></code></pre><button class="btn" type="button" data-copy-css>${esc(L.site.copy)}</button></div>`,
   }[t];
   const items = [[L.site.home, urls.home(loc)], [name, urls.tool(loc, t)]];
-  const body = `<div class="wrap">${crumbs(items)}<header class="list-head"><h1>${esc(name)}</h1><p class="lead">${esc(lead)}</p></header>${ui}</div>`;
-  return shell(ctx, { title: `${name} — Tintory`, description: lead, path: urls.tool(loc, t), alts: alt(ctx, (lc) => urls.tool(lc, t)), body, ld: [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'WebApplication', name, applicationCategory: 'DesignApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0' } }], toolScript: true });
+  const body = `<div class="wrap">${crumbs(items)}<header class="list-head"><h1>${esc(name)}</h1><p class="lead">${esc(lead)}</p></header>${ui}${more ? `<section class="tool-how"><h2>${esc(E.how)}</h2>${more.p.map((x) => `<p>${esc(x)}</p>`).join('')}</section><section class="faq tool-how"><h2>${esc(E.faq)}</h2>${more.q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}</div>`;
+  return shell(ctx, { title: `${name} — Tintory`, description: lead, path: urls.tool(loc, t), alts: alt(ctx, (lc) => urls.tool(lc, t)), body, ld: [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'WebApplication', name, applicationCategory: 'DesignApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0' } }, ...(more ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: more.q.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])], toolScript: true });
 }
 
 function simplePage(ctx, p) {
@@ -252,3 +257,12 @@ export function sitemapFiles(origin, locales, built) {
   return files;
 }
 export { rgbToHex };
+
+// Share pictures: the color itself with its lighter and darker steps, a family as a fan, the site as a spectrum.
+const strip5 = (list, y, h) => list.map((rgb, i) => [i * (1200 / list.length), y, 1200 / list.length + 1, h, rgb]);
+export const extraFiles = () => {
+  const out = { 'og.png': ogPng([[0, 0, 1200, 630, [20, 21, 26]], ...strip5(WALL.filter((c) => c.C > 0.12).filter((_, i, a) => i % Math.ceil(a.length / 60) === 0).map((c) => c.rgb), 0, 630)]) };
+  for (const f of FAMILIES) { const l = FAM[f]; const n = Math.min(24, l.length); out[`og/${f}.png`] = ogPng([[0, 0, 1200, 630, l[0].rgb], ...strip5(Array.from({ length: n }, (_, i) => l[Math.floor(i * l.length / n)].rgb), 0, 630)]); }
+  for (const c of ALL) out[`og/${c.id}.png`] = ogPng([[0, 0, 1200, 630, c.rgb], ...strip5([...tints(c.rgb).reverse().slice(-4), c.rgb, ...shades(c.rgb).slice(0, 4)], 500, 130)]);
+  return out;
+};
