@@ -1,0 +1,2 @@
+2026-12-25T07:28:01.775Z {"cache_n":0,"prompt_n":1731,"prompt_ms":92680.08,"prompt_per_token_ms":53.54135181975737,"prompt_per_second":18.6771526308566,"predicted_n":992,"predicted_ms":203589.378,"predicted_per_token_ms":205.4383229061554,"predicted_per_second":4.867640982723568}
+2026-12-25T07:32:54.916Z {"cache_n":218,"prompt_n":1548,"prompt_ms":82147.035,"prompt_per_token_ms":53.066560077519384,"prompt_per_second":18.844258955907538,"predicted_n":1015,"predicted_ms":210815.755,"predicted_per_token_ms":207.90508382642997,"predicted_per_second":4.809887192729025}
