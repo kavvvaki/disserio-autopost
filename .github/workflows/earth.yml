@@ -1,5 +1,5 @@
 name: earth
-on: { push: { branches: [claude/earth] } }
+on: { push: { branches: [claude/earth], paths: ['fetch.py'] } }
 permissions: { contents: write }
 jobs:
   fetch:
