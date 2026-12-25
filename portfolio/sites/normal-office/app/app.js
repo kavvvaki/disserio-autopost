@@ -1,6 +1,8 @@
 // Normal Life Office in the browser: the ticket kiosk, forms, stamped decisions, appeals, certificates, the queue
 // and hold music. Nothing typed here leaves the browser except through a link the visitor chooses to share.
 
+import { initTheme } from '../../../tools/theme.mjs';
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cfg = JSON.parse($('#nlo-config').textContent); const { loc, L } = cfg; const D = L.doc;
@@ -8,6 +10,7 @@ const cfg = JSON.parse($('#nlo-config').textContent); const { loc, L } = cfg; co
 const P = cfg.D; const { APPS, DEPTS, CERTS, TEST, LEVELS, MAZE } = P;
 const REASONS = { [loc]: P.reasons }, CLAUSES = { [loc]: P.clauses }, NEXT = { [loc]: P.next }, APPEAL_LEVELS = { [loc]: P.appeal }, STEPS = { [loc]: P.steps };
 const XS = { [loc]: P.x, en: P.x }; const XL0 = P.x;
+initTheme('nlo.theme', { dark: '#0c1f19', light: '#f1f5ec' });
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tr = (o) => (o && (o[loc] ?? o.en ?? Object.values(o)[0])) || '';
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -64,7 +67,7 @@ function decide(app, ref, g) {
 const ping = (path, body) => { try { fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => {}); } catch {} };
 const verdictText = (v) => (v.kind === 'rejected' ? D.rejected : v.kind === 'pending' ? fill(D.pending, { y: v.year }) : D.approved);
 const newRef = (form) => `NLO-${new Date().getFullYear()}-${form.replace('-', '')}-${pad(Math.floor(Math.random() * 1e6), 6)}`;
-const sealSvg = (size = 150) => `<svg class="doc-seal" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><defs><path id="dsp" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="2.5"/><text font-family="Oswald,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="currentColor"><textPath href="#dsp" textLength="268" lengthAdjust="spacingAndGlyphs">${esc(D.stampText)} ★ ${esc(D.stampText)} ★</textPath></text><path d="M60 41l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L60 69.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="currentColor"/></svg>`;
+const sealSvg = (size = 150) => `<svg class="doc-seal" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><defs><path id="dsp" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="2.5"/><text font-family="Sora,Manrope,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="currentColor"><textPath href="#dsp" textLength="268" lengthAdjust="spacingAndGlyphs">${esc(D.stampText)} ★ ${esc(D.stampText)} ★</textPath></text><path d="M60 41l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L60 69.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="currentColor"/></svg>`;
 // A barcode made from the reference number: decorative, but every document gets its own.
 const barcode = (ref) => { const r = rng(hash(ref)); let x = 0, bars = ''; while (x < 200) { const w = 1 + Math.floor(r() * 3); if (r() > 0.4) bars += `<rect x="${x}" y="0" width="${w}" height="34"/>`; x += w + 1; } return `<svg class="barcode" viewBox="0 0 200 34" width="200" height="34" aria-hidden="true" fill="currentColor">${bars}</svg>`; };
 
@@ -87,28 +90,50 @@ const shareUrl = (s) => `${location.origin}/${loc}/decision/#${btoa(unescape(enc
 async function shareLink(url, title) { try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch { return; } try { await navigator.clipboard.writeText(url); toast(L.form.copied); } catch { prompt('', url); } }
 function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.append(el); setTimeout(() => el.remove(), 2200); }
 
-// Render any document element to a PNG through a canvas: we draw the text again rather than screenshotting the DOM.
+// ---------- documents as pictures ----------
+// The page's own fonts, any script: words are split by Intl.Segmenter (Chinese, Japanese and Thai have no spaces), Arabic, Hebrew
+// and Persian run from the right, long verdicts shrink to fit and the sheet grows when the text needs it.
+const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || 'sans-serif';
+const RTL = document.documentElement.dir === 'rtl';
+const words = (t) => { try { return [...new Intl.Segmenter(loc, { granularity: 'word' }).segment(t)].map((x) => x.segment); } catch { return t.split(/(?<= )/); } };
+const START = /^[,.;:!?…%)\]»”’、。，；：！？）」』ー۔؟،।]+$/;
+function lines(g, text, max) { const out = []; let line = ''; for (const w of words(String(text))) { if (line && g.measureText(line + w).width > max && w.trim() && !START.test(w)) { out.push(line.trim()); line = w; } else line += w; } if (line.trim()) out.push(line.trim()); return out; }
+const fitFont = (g, text, max, size, css) => { let n = size; do { g.font = css(n); n -= 2; } while (n > 10 && g.measureText(text).width > max); };
+async function ready(text) { const fams = [cssv('--sign'), cssv('--sans'), cssv('--mono')]; await Promise.all(fams.flatMap((f) => ['400', '700'].map((w) => document.fonts?.load(`${w} 40px ${f}`, text).catch(() => {})))); return { sign: fams[0], sans: fams[1], mono: fams[2] }; }
+const toBlob = (c) => new Promise((res) => c.toBlob(res, 'image/png'));
 async function docPng(s) {
-  const app = APP.get(s.a); const dept = DEPT.get(app.dept); const v = decide(app, s.r);
-  await document.fonts?.ready; const W = 1240, H = 1754, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-  g.fillStyle = '#e9eee2'; g.fillRect(0, 0, W, H); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(60,80,60,${Math.random() * 0.05})`; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
-  g.strokeStyle = '#2b3a7a'; g.lineWidth = 4; g.strokeRect(60, 60, W - 120, H - 120); g.lineWidth = 1; g.strokeRect(74, 74, W - 148, H - 148);
-  g.fillStyle = '#2b3a7a'; g.font = '600 30px Oswald, sans-serif'; g.fillText(tr(dept.t).toUpperCase(), 120, 170); g.font = '600 76px Oswald, sans-serif'; g.fillText(D.heading.toUpperCase(), 120, 260);
-  g.font = '500 26px "IBM Plex Mono", monospace'; g.fillText(`${D.ref}: ${s.r}`, 120, 320); g.fillText(`${D.date}: ${fmtDate(new Date(s.d || Date.now()))}`, 120, 360);
-  const wrap = (text, x, y, max, lh) => { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? `${line} ${w}` : w; if (g.measureText(t).width > max) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } g.fillText(line, x, y); return y + lh; };
-  let y = 450; const row = (k, val) => { g.font = '600 24px Oswald, sans-serif'; g.fillStyle = '#5b6a5e'; g.fillText(k.toUpperCase(), 120, y); y += 40; g.font = '400 32px "IBM Plex Sans", sans-serif'; g.fillStyle = '#1b2440'; y = wrap(val, 120, y, W - 240, 44) + 18; };
-  row(D.applicant, s.n); row(D.request, `${tr(app.t)} (${app.form})`); g.font = '400 30px "IBM Plex Sans", sans-serif'; g.fillStyle = '#1b2440'; y = wrap(D.rejectedLead, 120, y + 10, W - 240, 42) + 10;
-  g.font = '700 92px Oswald, sans-serif'; g.fillStyle = v.kind === 'approved' ? '#1f6b3a' : '#c4232c'; g.fillText(verdictText(v), 120, y + 70); y += 150;
-  row(D.reason, `${v.reason.charAt(0).toUpperCase()}${v.reason.slice(1)}.`); row(D.basis, v.clause); row(D.next, v.next);
-  if (v.kind === 'approved') { g.font = 'italic 400 24px "IBM Plex Sans", sans-serif'; g.fillStyle = '#5b6a5e'; y = wrap(D.approvedNote, 120, y, W - 240, 34); }
-  for (let i = 0; i < Math.min(s.p || 0, 3); i++) { const rr = rng(hash(`${s.r}#${i}`)); g.font = '600 22px Oswald, sans-serif'; g.fillStyle = '#c4232c'; y = wrap(fill(D.appealed, { level: APPEAL_LEVELS[loc][Math.min(i, APPEAL_LEVELS[loc].length - 1)] }), 120, y, W - 240, 32); g.font = '400 24px "IBM Plex Sans", sans-serif'; g.fillStyle = '#1b2440'; y = wrap(fill(D.appealResult, { reason: pick(rr, REASONS[loc]) }), 120, y, W - 520, 32) + 8; }
-  g.font = '600 24px Oswald, sans-serif'; g.fillStyle = '#5b6a5e'; g.fillText(D.officer.toUpperCase(), 120, H - 260); g.font = '400 32px "IBM Plex Sans", sans-serif'; g.fillStyle = '#1b2440'; g.fillText(v.officer, 120, H - 215);
-  g.strokeStyle = '#2b3a7a'; g.lineWidth = 3; g.beginPath(); g.moveTo(120, H - 150); for (let i = 0; i < 18; i++) g.quadraticCurveTo(140 + i * 22, H - 190 + (i % 2) * 60, 150 + i * 22, H - 150 - (i % 3) * 12); g.stroke();
-  // stamp
-  g.save(); g.translate(W - 330, H - 330); g.rotate(-0.22); g.globalAlpha = 0.85; g.strokeStyle = g.fillStyle = v.kind === 'approved' ? '#1f6b3a' : '#c4232c'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 190, 0, Math.PI * 2); g.stroke(); g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 150, 0, Math.PI * 2); g.stroke();
-  g.font = '700 54px Oswald, sans-serif'; g.textAlign = 'center'; g.fillText(verdictText(v).slice(0, 14), 0, 18); g.font = '600 22px Oswald, sans-serif'; g.fillText(D.stampText, 0, -70); g.fillText(s.r.slice(-6), 0, 90); g.restore();
-  g.font = '400 20px "IBM Plex Sans", sans-serif'; g.fillStyle = '#7a867c'; g.textAlign = 'left'; g.fillText(`${location.host} · satire`, 120, H - 90);
-  return new Promise((res) => c.toBlob(res, 'image/png'));
+  const app = APP.get(s.a), dept = DEPT.get(app.dept), v = decide(app, s.r, s.g), title = D.heading, verdict = verdictText(v), red = v.kind === 'approved' ? '#1f6b3a' : v.kind === 'pending' ? '#a4531a' : '#c4232c';
+  const F = await ready(`${tr(dept.t)}${title}${s.n}${v.reason}${verdict}`), W = 1240, M = 120, IN = W - 2 * M, x = RTL ? W - M : M, cap = (t) => (RTL ? t : t.toLocaleUpperCase(loc));
+  const draw = (g, H) => {
+    g.direction = RTL ? 'rtl' : 'ltr'; g.textAlign = 'start'; g.fillStyle = '#f6f3e8'; g.fillRect(0, 0, W, H);
+    const r = rng(hash(s.r)); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(60,80,60,${r() * 0.05})`; g.fillRect(r() * W, r() * H, 2, 2); }
+    g.strokeStyle = '#1d4a38'; g.lineWidth = 4; g.strokeRect(60, 60, W - 120, H - 120); g.lineWidth = 1; g.strokeRect(74, 74, W - 148, H - 148);
+    const para = (t, y, lh, max = IN) => { for (const l of lines(g, t, max)) { g.fillText(l, x, y); y += lh; } return y; };
+    g.fillStyle = '#1d4a38'; g.font = `600 28px ${F.sign}`; let y = para(cap(tr(dept.t)), 165, 38); fitFont(g, title, IN, 72, (n) => `700 ${n}px ${F.sign}`); y = para(title, y + 52, 80) - 22;
+    g.font = `500 25px ${F.mono}`; g.fillText(`${D.ref}: \u2066${s.r}\u2069`, x, y + 14); g.fillText(`${D.date}: ${fmtDate(new Date(s.d || Date.now()))}`, x, y + 52); y += 124;
+    const row = (k, val) => { g.font = `600 22px ${F.sign}`; g.fillStyle = '#5b6a5e'; y = para(cap(k), y, 30) + 10; g.font = `500 31px ${F.sans}`; g.fillStyle = '#15241d'; y = para(val, y, 43) + 20; };
+    row(D.applicant, s.n); row(D.request, `${tr(app.t)} (\u2066${app.form}\u2069)`); g.font = `400 29px ${F.sans}`; y = para(D.rejectedLead, y + 4, 41);
+    fitFont(g, verdict, IN, 92, (n) => `800 ${n}px ${F.sign}`); g.fillStyle = red; g.fillText(verdict, x, y + 74); y += 140;
+    row(D.reason, `${v.reason.charAt(0).toUpperCase()}${v.reason.slice(1)}.`); row(D.basis, v.clause); row(D.next, v.next);
+    if (v.kind !== 'rejected') { g.font = `400 24px ${F.sans}`; g.fillStyle = '#5b6a5e'; y = para(v.kind === 'approved' ? D.approvedNote : D.pendingNote, y, 34) + 12; }
+    for (let i = Math.max(0, (s.p || 0) - 3); i < (s.p || 0); i++) { const rr = rng(hash(`${s.r}#${i}`)); g.font = `700 23px ${F.sans}`; g.fillStyle = '#c4232c'; y = para(fill(D.appealed, { level: APPEAL_LEVELS[loc][Math.min(i, APPEAL_LEVELS[loc].length - 1)] }), y + 6, 32); g.font = `400 24px ${F.sans}`; g.fillStyle = '#15241d'; y = para(fill(D.appealResult, { reason: pick(rr, REASONS[loc]) }), y, 33) + 10; }
+    const end = y; if (!H) return end;
+    const fx = RTL ? W - M : M, dir = RTL ? -1 : 1; y = H - 270; g.font = `600 22px ${F.sign}`; g.fillStyle = '#5b6a5e'; g.fillText(cap(D.officer), x, y); g.font = `500 31px ${F.sans}`; g.fillStyle = '#15241d'; para(v.officer, y + 44, 38, 620);
+    g.strokeStyle = '#1d4a38'; g.lineWidth = 3; g.beginPath(); g.moveTo(fx, H - 140); for (let i = 0; i < 18; i++) g.quadraticCurveTo(fx + dir * (20 + i * 22), H - 180 + (i % 2) * 60, fx + dir * (30 + i * 22), H - 140 - (i % 3) * 12); g.stroke();
+    g.save(); g.translate(RTL ? 300 : W - 300, H - 290); g.rotate(-0.2); g.globalAlpha = 0.82; g.strokeStyle = g.fillStyle = red; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 165, 0, 7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 138, 0, 7); g.stroke(); g.textAlign = 'center';
+    fitFont(g, verdict, 262, 48, (n) => `800 ${n}px ${F.sign}`); g.fillText(verdict, 0, 14); g.lineWidth = 3; g.beginPath(); g.moveTo(-120, -44); g.lineTo(120, -44); g.moveTo(-120, 40); g.lineTo(120, 40); g.stroke(); fitFont(g, D.stampText, 176, 22, (n) => `600 ${n}px ${F.sign}`); g.fillText(D.stampText, 0, -62); g.font = `500 24px ${F.mono}`; g.fillText(s.r.slice(-6), 0, 78); g.restore();
+    g.font = `400 20px ${F.sans}`; g.fillStyle = '#6b776d'; g.textAlign = 'center'; g.fillText(location.host, W / 2, H - 86); return end;
+  };
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = W; c.height = 10; const H = Math.max(1754, Math.ceil(draw(g, 0) + 520)); c.height = H; draw(g, H); return toBlob(c);
+}
+async function certPng(c, cur) {
+  const title = tr(c.t), F = await ready(`${title}${cur.n}${tr(c.b)}`), W = 1754, H = 1240, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.direction = RTL ? 'rtl' : 'ltr';
+  g.fillStyle = '#fbf6e2'; g.fillRect(0, 0, W, H); g.strokeStyle = '#a8893a'; g.lineWidth = 14; g.strokeRect(50, 50, W - 100, H - 100); g.lineWidth = 3; g.strokeRect(84, 84, W - 168, H - 168); g.textAlign = 'center';
+  const mid = (t, y, lh, max) => { for (const l of lines(g, t, max)) { g.fillText(l, W / 2, y); y += lh; } return y; };
+  g.fillStyle = '#1d4a38'; g.font = `600 32px ${F.sign}`; g.fillText(D.stampText, W / 2, 200); g.font = `700 68px ${F.sign}`; let y = mid(title, 320, 84, W - 320) + 24;
+  g.font = `400 32px ${F.sans}`; g.fillStyle = '#334'; g.fillText(L.cert.certifies, W / 2, y); y += 104; g.fillStyle = '#15241d'; fitFont(g, cur.n, W - 360, 84, (n) => `800 ${n}px ${F.sign}`); g.fillText(cur.n, W / 2, y); y += 76; g.font = `400 31px ${F.sans}`; g.fillStyle = '#334'; mid(tr(c.b), y, 45, W - 460);
+  g.save(); g.translate(RTL ? 330 : W - 330, H - 270); g.rotate(-0.18); g.strokeStyle = g.fillStyle = '#1f6b3a'; g.globalAlpha = 0.85; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 130, 0, 7); g.stroke(); fitFont(g, L.cert.granted, 220, 48, (n) => `800 ${n}px ${F.sign}`); g.fillText(L.cert.granted, 0, 16); g.restore();
+  g.font = `500 25px ${F.mono}`; g.fillStyle = '#556'; g.textAlign = 'start'; const x = RTL ? W - 150 : 150; g.fillText(`\u2066${cur.r}\u2069`, x, H - 150); g.fillText(fmtDate(new Date()), x, H - 112); return toBlob(cv);
 }
 async function download(blob, name) { const u = URL.createObjectURL(blob); const a = Object.assign(document.createElement('a'), { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
 
@@ -152,17 +177,7 @@ if (certDesk) {
   const pre = new URLSearchParams(location.hash.slice(1)).get('n'); if (pre) { f.name.value = pre; cur = { n: pre, r: new URLSearchParams(location.hash.slice(1)).get('r') || `NLO-C-${pad(hash(pre) % 1e6, 6)}` }; setName(cur.n, cur.r); }
   f.addEventListener('submit', (e) => { e.preventDefault(); const n = f.name.value.trim(); if (!n) return; cur = { n, r: `NLO-C-${pad(Math.floor(Math.random() * 1e6), 6)}` }; setName(n, cur.r); });
   $('[data-cert-share]').onclick = () => cur && shareLink(`${location.origin}${location.pathname}#n=${encodeURIComponent(cur.n)}&r=${cur.r}`, tr(c.t));
-  $('[data-cert-dl]').onclick = async () => {
-    if (!cur) return; await document.fonts?.ready; const W = 1754, H = 1240, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
-    g.fillStyle = '#eef0e6'; g.fillRect(0, 0, W, H); g.strokeStyle = '#a8893a'; g.lineWidth = 14; g.strokeRect(50, 50, W - 100, H - 100); g.lineWidth = 3; g.strokeRect(84, 84, W - 168, H - 168);
-    g.textAlign = 'center'; g.fillStyle = '#2b3a7a'; g.font = '600 34px Oswald, sans-serif'; g.fillText(cfg.L.doc.stampText, W / 2, 200); g.font = '700 74px Oswald, sans-serif';
-    const title = tr(c.t); const lines = []; let line = ''; for (const w of title.split(' ')) { const t = line ? `${line} ${w}` : w; if (g.measureText(t).width > W - 300) { lines.push(line); line = w; } else line = t; } lines.push(line); lines.forEach((l, i) => g.fillText(l, W / 2, 330 + i * 86));
-    let y = 330 + lines.length * 86 + 40; g.font = '400 34px "IBM Plex Sans", sans-serif'; g.fillStyle = '#334'; g.fillText(L.cert.certifies, W / 2, y); y += 110; g.font = '700 88px Oswald, sans-serif'; g.fillStyle = '#1b2440'; g.fillText(cur.n, W / 2, y); y += 80;
-    g.font = '400 32px "IBM Plex Sans", sans-serif'; g.fillStyle = '#334'; line = ''; for (const w of tr(c.b).split(' ')) { const t = line ? `${line} ${w}` : w; if (g.measureText(t).width > W - 420) { g.fillText(line, W / 2, y); y += 46; line = w; } else line = t; } g.fillText(line, W / 2, y);
-    g.save(); g.translate(W - 340, H - 300); g.rotate(-0.18); g.strokeStyle = g.fillStyle = '#1f6b3a'; g.globalAlpha = 0.85; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 140, 0, 7); g.stroke(); g.font = '700 50px Oswald, sans-serif'; g.fillText(L.cert.granted, 0, 18); g.restore();
-    g.font = '500 26px "IBM Plex Mono", monospace'; g.fillStyle = '#556'; g.textAlign = 'left'; g.fillText(cur.r, 150, H - 150); g.fillText(fmtDate(new Date()), 150, H - 110);
-    cv.toBlob((b) => download(b, `${c.slug}.png`), 'image/png');
-  };
+  $('[data-cert-dl]').onclick = async () => cur && download(await certPng(c, cur), `${c.slug}.png`);
 }
 
 // ---------- the queue ----------

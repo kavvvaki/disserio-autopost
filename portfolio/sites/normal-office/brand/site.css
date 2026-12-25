@@ -1,11 +1,11 @@
 /* Normal Life Office — the night shift at a ministry: linoleum desk, fluorescent tube, mint form paper, carbon ink, red stamps. */
 :root{--desk:#0f1713;--wall:#16211b;--wall2:#1d2a23;--line:rgba(205,230,210,.12);--text:#e6ece3;--mute:#93a397;--paper:#e9eee2;--paper2:#dfe6d6;--ink:#24306e;--ink2:#3b4a8f;--stamp:#d0262f;--ok:#1f7a45;--board:#0b0d0c;--amber:#f6d26b;--tube:#f4f8d2;
---sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--sign:'Oswald','Arial Narrow',sans-serif}
+--sans:system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--sign:system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--desk);color:var(--text);font:400 16px/1.6 var(--sans);overflow-x:clip;
 background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 120px),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 120px),radial-gradient(1200px 600px at 50% -10%,rgba(244,248,210,.08),transparent 70%)}
-a{color:var(--amber);text-underline-offset:3px}
+a{color:var(--hi);text-underline-offset:3px}
 img,svg{max-width:100%}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .narrow{width:min(760px,100% - 40px)}
@@ -28,13 +28,13 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 .logo small{display:block;color:var(--mute);font-size:.72rem;line-height:1.2}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{color:var(--text);text-decoration:none;font:500 .95rem var(--sans);padding:8px 12px;border-radius:8px}
-.nav a:hover,.nav a[aria-current]{background:rgba(246,210,107,.1);color:var(--amber)}
+.nav a:hover,.nav a[aria-current]{background:rgba(246,210,107,.1);color:var(--hi)}
 .top-tools{display:flex;gap:8px;align-items:center}
 .music,.lang summary{display:grid;place-items:center;height:38px;min-width:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;font:600 .8rem var(--sans);list-style:none}
-.music[aria-pressed=true]{color:var(--amber);border-color:var(--amber);box-shadow:0 0 14px rgba(246,210,107,.3)}
+.music[aria-pressed=true]{color:var(--hi);border-color:var(--amber);box-shadow:0 0 14px rgba(246,210,107,.3)}
 .lang{position:relative}.lang summary::-webkit-details-marker{display:none}
 .lang-menu{position:absolute;right:0;top:44px;background:var(--wall2);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:150px;display:grid}
-.lang-menu a{color:var(--text);text-decoration:none;padding:8px 10px;border-radius:6px}.lang-menu a[aria-current]{color:var(--amber)}
+.lang-menu a{color:var(--text);text-decoration:none;padding:8px 10px;border-radius:6px}.lang-menu a[aria-current]{color:var(--hi)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--wall2);color:var(--text);font:600 1rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -46,7 +46,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 /* hall: the waiting room with the ticket kiosk */
 .hall{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--wall),transparent)}
 .hall-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding:64px 0 56px}
-.kicker{font:500 .9rem var(--mono);color:var(--amber);margin:0 0 14px}
+.kicker{font:500 .9rem var(--mono);color:var(--hi);margin:0 0 14px}
 .hall h1{font-size:clamp(2.4rem,5.2vw,4.3rem);line-height:.98;margin-bottom:.35em}
 .hall h1 span{display:block;color:var(--mute);font-weight:400}
 .hall-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -54,7 +54,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 .board{display:grid;gap:4px;padding:16px 18px;background:var(--board);border-radius:12px;border:1px solid #000;box-shadow:inset 0 0 24px rgba(0,0,0,.9)}
 .board.wide{max-width:520px}
 .board-label{font:500 .72rem var(--mono);color:#7f8a83;text-transform:uppercase;letter-spacing:.1em}
-.flip{font:500 clamp(2.4rem,7vw,3.4rem)/1 var(--mono);color:var(--amber);text-shadow:0 0 12px rgba(246,210,107,.55);letter-spacing:.06em}
+.flip{font:500 clamp(2.4rem,7vw,3.4rem)/1 var(--mono);color:var(--hi);text-shadow:0 0 12px rgba(246,210,107,.55);letter-spacing:.06em}
 .flip.flipping{animation:flip .5s}
 @keyframes flip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:none;opacity:1}}
 .board-wait{font:500 1.35rem var(--mono);color:#ff8f6b;text-shadow:0 0 10px rgba(255,120,90,.5)}
@@ -73,7 +73,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 .band{padding:44px 0 8px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;padding:0;margin-top:34px;overflow:hidden}
 .stats div{padding:18px 22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
-.stats dt{color:var(--mute);font-size:.85rem}.stats dd{margin:4px 0 0;font:500 1.8rem var(--mono);color:var(--amber)}
+.stats dt{color:var(--mute);font-size:.85rem}.stats dd{margin:4px 0 0;font:500 1.8rem var(--mono);color:var(--hi)}
 
 /* forms as paper slips scattered on the desk */
 .slips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
@@ -146,7 +146,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 .processing{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(6,9,7,.86);backdrop-filter:blur(4px)}
 .proc-card{width:min(460px,100% - 40px);padding:26px;border-radius:16px;background:var(--board);border:1px solid #2b322d;text-align:center;box-shadow:0 0 60px rgba(246,210,107,.12)}
 .proc-title{font:600 .85rem var(--mono);color:#7f8a83;text-transform:uppercase;letter-spacing:.14em;margin:0}
-.proc-step{font:500 1.1rem/1.4 var(--mono);color:var(--amber);min-height:3em;margin:14px 0}
+.proc-step{font:500 1.1rem/1.4 var(--mono);color:var(--hi);min-height:3em;margin:14px 0}
 .proc-bar{height:10px;border-radius:6px;background:#1c221e;overflow:hidden}.proc-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--amber) 0 10px,#d9b24c 10px 20px);transition:width .5s}
 .proc-ref{font:400 .8rem var(--mono);color:#6b766f;margin:12px 0 0}
 
@@ -196,7 +196,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 /* certificate */
 .cert-desk{grid-template-columns:300px minmax(0,1fr)}
 .cert-form{position:sticky;top:90px;display:grid;gap:12px;padding:20px;border:1px solid var(--line);border-radius:14px}
-.cert-form .field>span{color:var(--amber)}.cert-form input{color:var(--text);border-color:var(--amber)}
+.cert-form .field>span{color:var(--hi)}.cert-form input{color:var(--text);border-color:var(--amber)}
 .certificate{padding:18px;background:radial-gradient(circle at 70% 20%,#fffbe6,#f1e7c4 70%,#e3d3a1)}
 .cert-border{border:6px double #a8893a;padding:clamp(20px,4vw,48px);text-align:center;color:#2b2410}
 .cert-office{font:600 .9rem var(--sign);letter-spacing:.2em;color:var(--ink);text-transform:uppercase}
@@ -212,7 +212,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 .queue-me .facts{grid-template-columns:1fr 1fr;display:grid;gap:12px}
 .q-log{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-family:var(--mono)}
 .q-log li{padding:10px 14px;border-left:3px solid var(--amber);background:rgba(246,210,107,.06);animation:in .3s}
-.q-log li:first-child{color:var(--amber)}
+.q-log li:first-child{color:var(--hi)}
 @keyframes in{from{opacity:0;transform:translateX(-8px)}}
 
 .prose{font-size:1.06rem;max-width:68ch;color:color-mix(in srgb,var(--text) 88%,transparent)}
@@ -246,7 +246,7 @@ h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 @media (max-width:900px){.cert-desk .doc-actions{grid-column:1}}
 
 /* ===== v2: photographs of the building, poster headings, notice board, complaint book ===== */
-:root{--poster:'Ruslan Display','Oswald',serif;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--ease:cubic-bezier(.22,1,.36,1)}
 h1,h2{font-family:var(--poster);font-weight:400;letter-spacing:.01em;text-transform:none}
 .hall{position:relative;isolation:isolate;overflow:visible;min-height:min(820px,92vh);display:grid;align-items:center;padding-bottom:120px}
 .hall-clip{position:absolute;inset:0;z-index:-2;overflow:hidden}
@@ -265,7 +265,7 @@ h1,h2{font-family:var(--poster);font-weight:400;letter-spacing:.01em;text-transf
 .window-pic{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:1;background:var(--wall2)}
 .window-pic img{width:100%;height:100%;object-fit:cover;display:block}
 .window-pic figcaption{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:2px;padding:12px 16px;background:rgba(11,13,12,.82);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(4px)}
-.window-pic b{font:600 1.1rem var(--sign);color:var(--amber)}.window-pic span{color:var(--mute);font-size:.9rem}
+.window-pic b{font:600 1.1rem var(--sign);color:var(--hi)}.window-pic span{color:var(--mute);font-size:.9rem}
 .notices{padding:26px;border-radius:18px;background:#5a4632 radial-gradient(circle at 20% 30%,#6b5440,transparent 60%);box-shadow:inset 0 0 0 10px #3c2d1f,inset 0 0 40px rgba(0,0,0,.5)}
 .notices h2,.notices .sub{color:#f3e9d6}
 .board-pins{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
@@ -281,7 +281,7 @@ h1,h2{font-family:var(--poster);font-weight:400;letter-spacing:.01em;text-transf
 .complaint-in{max-width:560px;display:grid;gap:12px}
 .complaint textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:#1d2621;font:400 1rem/1.5 var(--mono);resize:vertical}
 .complaint form{display:grid;gap:12px;justify-items:start}
-.filed{color:var(--amber);min-height:1.5em;margin:0}.archive-count{color:var(--mute);font:500 .9rem var(--mono);margin:0}
+.filed{color:var(--hi);min-height:1.5em;margin:0}.archive-count{color:var(--mute);font:500 .9rem var(--mono);margin:0}
 .c-sheet{position:relative;max-width:420px;padding:16px 18px;background:var(--paper);color:#1d2621;font:400 .9rem/1.45 var(--mono);box-shadow:0 14px 30px -12px #000;transition:transform .9s var(--ease),opacity .9s}
 .c-sheet p{margin:0}
 .c-stamp{position:absolute;right:10px;top:50%;padding:6px 12px;border:3px solid var(--stamp);color:var(--stamp);font:700 1rem var(--sign);letter-spacing:.06em;transform:translateY(-50%) rotate(-10deg) scale(2.4);opacity:0;transition:transform .25s cubic-bezier(.5,0,.75,0),opacity .2s;mix-blend-mode:multiply}

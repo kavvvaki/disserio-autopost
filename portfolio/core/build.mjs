@@ -33,7 +33,7 @@ async function buildSite(id) {
     const b = await esbuild({ entryPoints: [join(dir, entry)], bundle: true, minify: true, format: 'esm', target: 'es2020', write: false });
     await put(name, Buffer.from(b.outputFiles[0].contents));
   }
-  for (const f of ['favicon.svg']) await writeFile(join(out, f), await readFile(join(dir, 'brand', f)));
+  for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) await writeFile(join(out, f), await readFile(join(dir, 'brand', f)));
   await writeFile(join(out, 'site.webmanifest'), JSON.stringify({ name: cfg.brand.name, short_name: cfg.brand.name, start_url: '/', display: 'standalone', background_color: '#0a0e13', theme_color: '#0a0e13', icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }));
   // AI assistants and search engines are welcome (ChatGPT, Claude, Perplexity, Gemini, Copilot, Yandex, Apple);
   // only mass SEO scrapers that bring no visitors are turned away.

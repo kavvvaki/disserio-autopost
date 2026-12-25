@@ -239,12 +239,6 @@
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Meditation_and_Cadlelight.jpg"
  },
- "board-games": {
-  "file": "File:Double gameboard - Game of Twenty and Senet Game, wood - Museo Egizio (Turin) S 8451 01 p05.jpg",
-  "author": "",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Double_gameboard_-_Game_of_Twenty_and_Senet_Game,_wood_-_Museo_Egizio_(Turin)_S_8451_01_p05.jpg"
- },
  "puzzles": {
   "file": "File:Palace of Westminster from the dome on Methodist Central Hall - 1000 piece jigsaw puzzle.jpg",
   "author": "Colin",
@@ -257,53 +251,17 @@
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Rubiks_cube_by_keqs.jpg"
  },
- "video-games": {
-  "file": "File:Fez (video game) cover art.png",
-  "author": "Bryan Lee O'Malley",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Fez_(video_game)_cover_art.png"
- },
  "drawing": {
   "file": "File:Pav playing guitar, pencil drawing by Sally Wickham Mollomo.jpg",
   "author": "Sally Wickham Mollomo\n\nPaul Mollomo Jr.",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pav_playing_guitar,_pencil_drawing_by_Sally_Wickham_Mollomo.jpg"
  },
- "pottery": {
-  "file": "File:Grncarija iz Zlakuse 01.jpg",
-  "author": "Milica Buha",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Grncarija_iz_Zlakuse_01.jpg"
- },
  "embroidery": {
   "file": "File:Blue mural embroidery, Udaipur, Rajasthan, India.jpg",
   "author": "Yann (talk)",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Blue_mural_embroidery,_Udaipur,_Rajasthan,_India.jpg"
- },
- "candle-making": {
-  "file": "File:Happy candle-making monk.jpg",
-  "author": "Photogoddle",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Happy_candle-making_monk.jpg"
- },
- "soap-making": {
-  "file": "File:Making of Alata Samina (traditional soap of the Ghanaian people).jpg",
-  "author": "Duncanoff",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Making_of_Alata_Samina_(traditional_soap_of_the_Ghanaian_people).jpg"
- },
- "scale-models": {
-  "file": "File:Hyper III on ramp with single-piece pivot wing installed & Princeton sailwing on ground, with Da DVIDS738879.jpg",
-  "author": "NASA/Glenn Research Center",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Hyper_III_on_ramp_with_single-piece_pivot_wing_installed_%26_Princeton_sailwing_on_ground,_with_Da_DVIDS738879.jpg"
- },
- "miniature-painting": {
-  "file": "File:The figures of King Sebert and King Henry III ,Painted on the North Front of the Monument of King Sebert in Westminster Abbey.jpg",
-  "author": "SpeakingArch",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:The_figures_of_King_Sebert_and_King_Henry_III_,Painted_on_the_North_Front_of_the_Monument_of_King_Sebert_in_Westminster_Abbey.jpg"
  },
  "electronics": {
   "file": "File:Noname clone of Arduino Uno vs. genuine Arduino Duemilanove.jpg",
@@ -323,35 +281,11 @@
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Linear_video_editing_console.jpg"
  },
- "singing": {
-  "file": "File:Playing a hand-forged Nepalese singing bowl with a felt mallet during studio recording in Bratislava.jpg",
-  "author": "JAMBATI eu",
-  "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Playing_a_hand-forged_Nepalese_singing_bowl_with_a_felt_mallet_during_studio_recording_in_Bratislava.jpg"
- },
- "drums": {
-  "file": "File:Fire breathing 2 Luc Viatour.jpg",
-  "author": "Luc Viatour",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Fire_breathing_2_Luc_Viatour.jpg"
- },
- "music-production": {
-  "file": "File:Ozcan Music Production Logo-3.jpg",
-  "author": "OzcanMusicProduction",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ozcan_Music_Production_Logo-3.jpg"
- },
  "running": {
   "file": "File:Running Styles (8049103309).jpg",
   "author": "Chris Hunkeler from Carlsbad, California, USA",
   "license": "CC BY-SA 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Running_Styles_(8049103309).jpg"
- },
- "football": {
-  "file": "File:Larry Fitzgerald catches TD at 2009 Pro Bowl.jpg",
-  "author": "Mass Communication Specialist 2nd Class Michael A. Lantron, USN",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Larry_Fitzgerald_catches_TD_at_2009_Pro_Bowl.jpg"
  },
  "basketball": {
   "file": "File:2011-06-07 Basketball in hoop still shot.jpg",
@@ -359,41 +293,11 @@
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2011-06-07_Basketball_in_hoop_still_shot.jpg"
  },
- "tennis": {
-  "file": "File:2013 Australian Open - Guillaume Rufin.jpg",
-  "author": "Brendan Dennis",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2013_Australian_Open_-_Guillaume_Rufin.jpg"
- },
  "fishing": {
   "file": "File:Fishing rod & reel, Mahamaya Lake (01).jpg",
   "author": "Moheen Reeyad",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fishing_rod_%26_reel,_Mahamaya_Lake_(01).jpg"
- },
- "foraging": {
-  "file": "File:Mushroom collector in a forest, south of Berlin in Brandenburg, 2012-10-21 140012.jpg",
-  "author": "onnola",
-  "license": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mushroom_collector_in_a_forest,_south_of_Berlin_in_Brandenburg,_2012-10-21_140012.jpg"
- },
- "geocaching": {
-  "file": "File:Geocaching surprises (14523216167).jpg",
-  "author": "vastateparksstaff",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Geocaching_surprises_(14523216167).jpg"
- },
- "travel": {
-  "file": "File:Augustus Leopold Egg - The Travelling Companions - Google Art Project.jpg",
-  "author": "Augustus Egg",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Augustus_Leopold_Egg_-_The_Travelling_Companions_-_Google_Art_Project.jpg"
- },
- "baking": {
-  "file": "File:Baking oatmeal chocolate chip cookies 39.jpg",
-  "author": "Wheeler Cowperthwaite",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Baking_oatmeal_chocolate_chip_cookies_39.jpg"
  },
  "tea": {
   "file": "File:Japan tea ceremony 1165.jpg",
@@ -406,18 +310,6 @@
   "author": "Evan Bench from paris, france",
   "license": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Books_in_a_stack_(a_stack_of_books)_-_Flickr_-_austinevan.jpg"
- },
- "history": {
-  "file": "File:Genealogical Tree of Ballantyne Family.png",
-  "author": "Canaryman123$",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Genealogical_Tree_of_Ballantyne_Family.png"
- },
- "public-speaking": {
-  "file": "File:Stage Box (16 XRLs for microphones, 4 Phones for returns) with tangled microphone cables - 2014-11-02 (by David Mulder).jpg",
-  "author": "David Mulder",
-  "license": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Stage_Box_(16_XRLs_for_microphones,_4_Phones_for_returns)_with_tangled_microphone_cables_-_2014-11-02_(by_David_Mulder).jpg"
  },
  "volunteering": {
   "file": "File:Morro Bay, CA Sandspit Coastal Cleanup Day (CCD), Saturday, September 17, 2011 10.jpg",
@@ -437,10 +329,112 @@
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:12in-Vinyl-LP-Record-Angle.jpg"
  },
- "cards": {
-  "file": "File:Pyrkon 2022 Pokemon Trading Card Game.jpg",
-  "author": "Klapi",
+ "board-games": {
+  "file": "File:Double gameboard - Game of Twenty and Senet Game, wood - Museo Egizio (Turin) S 8451 01 p02.jpg",
+  "author": "",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Double_gameboard_-_Game_of_Twenty_and_Senet_Game,_wood_-_Museo_Egizio_(Turin)_S_8451_01_p02.jpg"
+ },
+ "video-games": {
+  "file": "File:IncredipedeScreenshot35.jpg",
+  "author": "Colin Northway",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:IncredipedeScreenshot35.jpg"
+ },
+ "calligraphy": {
+  "file": "File:Folio from a Koran (8th-9th century).jpg",
+  "author": "Unknown in Abbasid dynasty",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Folio_from_a_Koran_(8th-9th_century).jpg"
+ },
+ "film-photography": {
+  "file": "File:Kodachrome II - Film for colour slides.jpg",
+  "author": "Dnalor 01",
+  "license": "CC BY-SA 3.0 at",
+  "page": "https://commons.wikimedia.org/wiki/File:Kodachrome_II_-_Film_for_colour_slides.jpg"
+ },
+ "pottery": {
+  "file": "File:Pottery wares at Sidi Bousaid 3.jpg",
+  "author": "Emna Mizouni",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pyrkon_2022_Pokemon_Trading_Card_Game.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Pottery_wares_at_Sidi_Bousaid_3.jpg"
+ },
+ "woodworking": {
+  "file": "File:Woodworking Tools at the Women's Woodshop in Minneapolis, MN.jpg",
+  "author": "Terasaface",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Woodworking_Tools_at_the_Women%27s_Woodshop_in_Minneapolis,_MN.jpg"
+ },
+ "candle-making": {
+  "file": "File:Handmade Pillar Candles 02.jpeg",
+  "author": "Indrajit Das",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Handmade_Pillar_Candles_02.jpeg"
+ },
+ "soap-making": {
+  "file": "File:Fairy Soap - For toilet and bath - Advertisement.jpg",
+  "author": "Various",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Fairy_Soap_-_For_toilet_and_bath_-_Advertisement.jpg"
+ },
+ "miniature-painting": {
+  "file": "File:Oval portrait miniature of girl oil painting by Valentine Manchon Duchesne - with scale.jpg",
+  "author": "Valentine Manchon Duchesne",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Oval_portrait_miniature_of_girl_oil_painting_by_Valentine_Manchon_Duchesne_-_with_scale.jpg"
+ },
+ "piano": {
+  "file": "File:Steinway & Sons concert grand piano, model D-274, manufactured at Steinway's factory in Hamburg, Germany.png",
+  "author": "Steinway &amp; Sons, 10 Rondenbarg, Hamburg D-22525, Germany, eu.steinway.com.Steinway &amp; Sons, 1 Steinway Place, Lon",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Steinway_%26_Sons_concert_grand_piano,_model_D-274,_manufactured_at_Steinway%27s_factory_in_Hamburg,_Germany.png"
+ },
+ "singing": {
+  "file": "File:Studio acoustic recording setup for hand-forged Nepalese singing bowls in Bratislava.jpg",
+  "author": "JAMBATI eu",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Studio_acoustic_recording_setup_for_hand-forged_Nepalese_singing_bowls_in_Bratislava.jpg"
+ },
+ "music-production": {
+  "file": "File:Keyboards and computer.jpg",
+  "author": "Mitchschneider88",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keyboards_and_computer.jpg"
+ },
+ "yoga": {
+  "file": "File:Yoga Mat Made of Carpet Underlay.jpg",
+  "author": "Ian Alexander",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yoga_Mat_Made_of_Carpet_Underlay.jpg"
+ },
+ "football": {
+  "file": "File:Local football exercise.jpg",
+  "author": "Adewuyi Israel",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Local_football_exercise.jpg"
+ },
+ "tennis": {
+  "file": "File:Tennis Racket and Balls.jpg",
+  "author": "Vladsinger at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tennis_Racket_and_Balls.jpg"
+ },
+ "foraging": {
+  "file": "File:Basket full of mushrooms (54817225577).jpg",
+  "author": "AS Photography from Poland",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Basket_full_of_mushrooms_(54817225577).jpg"
+ },
+ "baking": {
+  "file": "File:Oven for baking bread at Jexhof, Bavaria 02.jpg",
+  "author": "Kritzolina",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oven_for_baking_bread_at_Jexhof,_Bavaria_02.jpg"
+ },
+ "history": {
+  "file": "File:Family tree of the Phlegyans and Lapiths.png",
+  "author": "Krank-Hover",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Family_tree_of_the_Phlegyans_and_Lapiths.png"
  }
 }
