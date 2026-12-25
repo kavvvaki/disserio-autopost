@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
       - run: npm ci
+      # Steam art copied to our domain (.media/), cached between runs; only new files are downloaded.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with: { path: portfolio/sites/gamenexus/.media, key: 'gn-media-${{ github.run_id }}', restore-keys: 'gn-media-' }
+      - run: pip install --quiet pillow && python3 sites/gamenexus/data/media_fetch.py
       - run: node --test tests/gamenexus.test.mjs tests/paid-sites-ads.test.mjs
       - run: node tools/static/export.mjs gamenexus
       - name: Deploy

@@ -16,6 +16,11 @@ export const GAMES = load('games.json');
 export const TABLE = load('tabletop.json');
 export const UPCOMING = load('upcoming.json');
 export const MEDIA = existsSync(new URL('./data/media.json', import.meta.url)) ? load('media.json') : {};
+// Mark which Steam art has a local copy in .media/ (built in CI by data/media_fetch.py; absent locally means CDN links).
+const MD = new URL('./.media/', import.meta.url);
+const have = (d) => (existsSync(new URL(`${d}/`, MD)) ? new Set(readdirSync(new URL(`${d}/`, MD))) : new Set());
+{ const c = have('c'), w = have('w'), h = have('h'), s = have('s');
+  for (const m of Object.values(MEDIA)) { if (!m.st) continue; const k = `${m.st}.webp`; if (c.has(k)) m.lc = 1; if (w.has(k)) m.lw = 1; if (h.has(k)) m.lh = 1; let n = 0; while (s.has(`${m.st}-${n}.webp`)) n++; if (n) m.ls = n; } }
 export const META = existsSync(new URL('./data/media_meta.json', import.meta.url)) ? load('media_meta.json') : { on: null, pr: null };
 const PAGE_GAMES = 450, PAGE_TABLE = 120; // the best known get their own page; the rest open in the catalog sheet
 const GPAGE = new Set(GAMES.slice(0, PAGE_GAMES).map((g) => g.s));
@@ -529,12 +534,13 @@ export function extraFiles(locales) {
   // Store art, Metacritic, players and US prices for the browser (no titles: those come per language above).
   const X = {}; const SH = {};
   for (const [id, m] of Object.entries(MEDIA)) {
-    const o = {}; for (const k of ['st', 'lib', 'hero', 'hd', 'nohd', 'mc', 'rec', 'on', 'free', 'usd', 'mv', 'box', 'wide', 'src', 'url', 'f']) if (m[k] != null) o[k] = m[k];
-    X[id] = o; if (m.ss?.length >= 3) SH[id] = m.ss.slice(0, 6); else if (m.shots?.length >= 3) SH[id] = m.shots.slice(0, 6);
+    const o = {}; for (const k of ['st', 'lib', 'hero', 'hd', 'nohd', 'lc', 'lw', 'lh', 'ls', 'mc', 'rec', 'on', 'free', 'usd', 'mv', 'box', 'wide', 'src', 'url', 'f']) if (m[k] != null) o[k] = m[k];
+    X[id] = o; if (m.ss?.length >= 3) SH[id] = m.ss.slice(0, m.ls || 6); else if (m.shots?.length >= 3) SH[id] = m.shots.slice(0, 6);
   }
   files['data/x.json'] = JSON.stringify(X); files['data/shots.json'] = JSON.stringify(SH);
   const pdir = new URL('./data/prices/', import.meta.url);
   if (existsSync(pdir)) for (const f of readdirSync(pdir)) if (f.endsWith('.json')) files[`data/prices/${f}`] = readFileSync(new URL(f, pdir));
+  if (existsSync(MD)) for (const d of ['c', 'w', 'h', 's']) { const dir = new URL(`${d}/`, MD); if (existsSync(dir)) for (const f of readdirSync(dir)) files[`media/${d}/${f}`] = readFileSync(new URL(f, dir)); }
   files['vendor/hls.light.min.js'] = readFileSync(new URL('./vendor/hls.light.min.js', import.meta.url));
   return files;
 }

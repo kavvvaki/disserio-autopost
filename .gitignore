@@ -10,3 +10,4 @@ ecosystem/dist-workers/
 tests/e2e/out/
 tools/visual_qa/node_modules/
 portfolio/sites/*/i18n/work/
+portfolio/sites/gamenexus/.media/

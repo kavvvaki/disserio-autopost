@@ -355,7 +355,7 @@ const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 +
 const steamPool = (D, min = 3) => D.games.filter((g) => g.m3?.st && (SHOTS?.[g.id]?.length || 0) >= min);
 let SHOTS = null;
 const loadShots = async () => SHOTS || (SHOTS = await fetch(C.shots).then((r) => r.json()).catch(() => ({})));
-const shotOf = (g, i, big) => { const s = SHOTS?.[g.id]; if (!s?.[i]) return null; return s[i].startsWith('http') ? s[i] : shot({ st: g.m3.st, ss: s }, i, big); };
+const shotOf = (g, i, big) => { const s = SHOTS?.[g.id]; if (!s?.[i]) return null; return s[i].startsWith('http') ? s[i] : shot({ st: g.m3.st, ss: s, ls: g.m3.ls }, i, big); };
 
 // =================== Mini-game: Guess the game ===================
 const gapp = $('[data-app=guess]');
