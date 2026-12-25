@@ -9,7 +9,7 @@ const HOST = 'https://bauval.org';
 // Owner, 25.12.2026 (final): no window, frame, cross or cover of ours. Look, size, place and clicks belong to the network.
 // The one thing added: the script repeats on the same page by itself ("5 shows in 2 hours, 10 seconds after closing"), so after its
 // first show on a page its own first-party cookies sb_idelay_<key> and sb_delay_<key> tell it to wait; the next page or a refresh
-// clears them and it comes again. The cap of 5 per 2 hours is set in the Adsterra panel, not here: never reset sb_main or sb_count.
+// clears them and it comes again. The cap of 5 per 2 hours is set by Adsterra, not here: never reset sb_main or sb_count.
 const bar = `function(h,k){var ck=function(v,s){['sb_idelay_','sb_delay_'].forEach(function(n){document.cookie=n+k+'='+v+'; path=/; max-age='+s+'; SameSite=Lax';});},g=function(){var c=document.cookie.match(new RegExp('sb_count_'+k+'=([0-9]+)'));return c?+c[1]:0;},b=document.cookie.indexOf('sb_main_'+k+'=')>=0?g():0;ck('',0);var x=document.createElement('script');x.setAttribute('data-cfasync','false');x.src=h+'/14/'+k;document.body.appendChild(x);var w=setInterval(function(){if(g()<=b)return;clearInterval(w);ck(1,86400);setInterval(function(){ck(1,86400);},6e4);},200);}`;
 // Consent gate removed by owner decision 23.12.2026 (ads show to everyone). Was: visitors in Europe (EEA, UK, Switzerland and neighbours, judged by the browser's time zone) see a short
 // question first, and ads load only after "Accept". The answer is kept in the browser for 6 months.

@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import CFG from './site.config.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
+import { adNote } from '../../tools/adtext.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import EN from './i18n/en.mjs';
 import { GOODS, GROUPS, SLUGS } from './engine/goods.mjs';
@@ -74,7 +75,7 @@ function land(ctx, c) {
 }
 const LINK = { baci: 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37', sea: 'https://github.com/eurostat/searoute', wb: 'https://data.worldbank.org/indicator/SP.POP.TOTL', ne: 'https://www.naturalearthdata.com/', ic: 'https://github.com/microsoft/fluentui-emoji' };
 const how = (ctx) => { const { loc, L } = ctx, X = L.how, path = urls.page(loc, 'how'); return shell(ctx, { title: `${X.title} | Stowaria`, description: X.description, path, f: (l) => urls.page(l, 'how'), page: 'txt', ld: [crumbs(ctx, [[X.h, path]])], body: `<div class="w pg"><h1>${esc(X.h)}</h1>${X.secs.map(([h, p]) => `<section><h2>${esc(h)}</h2>${p.map((x) => `<p>${esc(fill(x, { y: YEAR }))}</p>`).join('')}</section>`).join('')}<section><h2>${esc(X.src)}</h2><ul class="src">${Object.entries(X.list).map(([k, t]) => `<li><a href="${LINK[k]}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}<li>Gaulier, G., Zignago, S. (2010). <i>BACI: International Trade Database at the Product-Level. The 1994-2007 Version.</i> CEPII Working Paper 2010-23</li></ul></section><section><h2>${esc(X.codes)}</h2><ul class="codes">${SLUGS.map((g) => `<li><b>${esc(Up(L.g[g][0]))}</b> <span dir="ltr">${GOODS[g][1].join(', ')}</span></li>`).join('')}</ul></section></div>` }); };
-const simple = (ctx, p) => { const { loc, L } = ctx, [h, t] = L.pages[p]; return shell(ctx, { title: `${h} | Stowaria`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'txt', body: `<div class="w pg"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}</div>` }); };
+const simple = (ctx, p) => { const { loc, L } = ctx, [h, t] = L.pages[p]; return shell(ctx, { title: `${h} | Stowaria`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'txt', body: `<div class="w pg"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}${adNote(CFG, loc, p)}</div>` }); };
 export const notFound = (ctx) => shell(ctx, { title: '404 | Stowaria', description: ctx.L.home.description, path: urls.home(ctx.loc), body: `<div class="w pg"><h1>${esc(ctx.L.ui.nf)}</h1><p>${esc(ctx.L.ui.nfT)}</p><p><a class="btn" href="${urls.home(ctx.loc)}">${esc(ctx.L.ui.back)}</a></p></div>`, page: 'txt', robots: 'noindex' });
 
 const PAGE = { day, straits, guess, goods, country, how };

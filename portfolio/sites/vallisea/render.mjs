@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import CFG from './site.config.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
+import { adNote } from '../../tools/adtext.mjs';
 import { SPECIES, BY } from './data/species.mjs';
 import { COMMON } from './data/common.mjs';
 import { judge } from './engine/tank.mjs';
@@ -84,7 +85,7 @@ function diary(ctx) {
 <section><h2>${esc(D.rem)}</h2><p class="mu">${esc(D.remT)}</p><form id="rem">${r('change', 7)}${r('test', 7)}${r('filter', 30)}<p class="acts"><button class="btn">${esc(D.ics)}</button></p></form></section></div>`, ld: [crumbs(ctx, [[D.h, urls.page(loc, 'diary')]])] });
 }
 const how = (ctx) => { const { loc, L } = ctx, W = L.how; return shell(ctx, { title: `${W.title} | Vallisea`, description: W.description, path: urls.page(loc, 'how'), f: (l) => urls.page(l, 'how'), page: 'how', body: `<div class="w pg txt"><h1>${esc(W.h)}</h1>${W.secs.map(([h, p]) => `<section><h2>${esc(h)}</h2>${p.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`).join('')}<section><h2>${esc(W.srcH)}</h2><ul>${SRC.map(([n, u]) => `<li><a href="${u}" rel="noopener" dir="ltr" lang="en">${esc(n)}</a></li>`).join('')}</ul></section></div>`, ld: [crumbs(ctx, [[W.h, urls.page(loc, 'how')]])] }); };
-const simple = (ctx, p) => { const { loc, L } = ctx, [h, ...t] = L.pages[p]; return shell(ctx, { title: `${h} | Vallisea`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'simple', body: `<div class="w pg txt"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}</div>` }); };
+const simple = (ctx, p) => { const { loc, L } = ctx, [h, ...t] = L.pages[p]; return shell(ctx, { title: `${h} | Vallisea`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'simple', body: `<div class="w pg txt"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}${adNote(CFG, loc, p)}</div>` }); };
 export const notFound = (ctx) => shell(ctx, { title: '404 | Vallisea', description: ctx.L.home.description, path: urls.home(ctx.loc), body: `<div class="w pg"><h1>404</h1><p><a class="btn" href="${urls.home(ctx.loc)}">${esc(ctx.L.nav.home)}</a></p></div>`, page: 'simple', robots: 'noindex' });
 export async function route(ctx, path) { const p = path.replace(`/${ctx.loc}/`, '').replace(/\/$/, ''), P = { '': home, fish: list, water, diary, how }; if (P[p]) return { html: P[p](ctx) }; if (FOOT.includes(p)) return { html: simple(ctx, p) }; if (BY.has(p)) return { html: one(ctx, BY.get(p)) }; return { status: 404, html: notFound(ctx) }; }
 const pageUrls = (l) => [urls.home(l), ...['fish', 'water', 'diary', 'how'].map((p) => urls.page(l, p)), ...SPECIES.map((s) => urls.page(l, s.id)), ...FOOT.map((p) => urls.page(l, p))];

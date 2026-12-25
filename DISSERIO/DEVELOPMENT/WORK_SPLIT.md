@@ -54,15 +54,11 @@
 **Как подключить сайт.** Одна строка в шаблоне после `</main>`: `${siteAds(CFG, loc, path)}` из `portfolio/tools/siteads.mjs` (где блоки мешают инструменту — `popOnly()`). Ключи в `site.config.mjs`: `ads: { adsterra: { native, b300, b728, b320, social } }`. На платном сайте достаточно `native` и `social`. Когда ключи появились, добавить абзац о рекламе в политику приватности (`tools/adtext.mjs`).
 **Проверка:** `node tools/pop-check.mjs`, `tests/adpop.test.mjs`, `tests/paid-sites-ads.test.mjs`, затем живой сайт.
 
-**Где есть:** Faunary, planner, BioSphere, Mycora, Stellary, Tintory, Corporate BS, Spend It All, Normal Life Office, Onomia. У Herbaria ключи есть, сайт не опубликован.
-
-**Задание Клоду Б, Adsterra (категория Other, без рекламы для взрослых, новые условия без владельца не принимать):**
-- создать Social Bar для amoria, mechanica, personascope;
-- добавить сайты и создать Native и Social Bar: gamenexus, orbiddle, nadiroc, evolunda, stowaria, mindaltis, meridoa, vallisea, pulsaterra, strutvia, atomerra, brickyear;
-- затем то же для 26 сайтов услуг и инструментов: science, engineering, software, automation, social, business, 3d, technical, write, images, video, convert, cad, seo, post, shop, dev, plant, study, bots, store, studio, room, passport, visibility, grow (`.disserio.com`). В их шаблон код встроит Клод А, когда будут ключи;
-- посмотреть, какому сайту принадлежит Social Bar `9898e5057babee5adccac60cb7ab5fa2` (владелец помнит его как правильный, в наших сайтах его нет) и чем его настройки отличаются от блоков Stellary и Faunary;
-- частота Social Bar сейчас «5 показов за 2 часа», поэтому после пятого обновления реклама пропадает. Если в кабинете частоту можно увеличить, сделать это: владельцу нужен показ при каждом обновлении.
-Ключи записать в раздел 8. Свои сайты Клод Б вписывает сам, остальные вписывает Клод А.
+**Где есть (25.12.2026):** все сайты, кроме `disserio.com`. Клод А создал в кабинете Adsterra Social Bar для Amoria, Mechanica, GameNexus, 11 новых сайтов и 26 сайтов услуг и вписал ключи в `site.config.mjs` и `ecosystem/ads.json`. У PersonaScope Social Bar уже был: `9898e5057babee5adccac60cb7ab5fa2`. У Herbaria ключи есть, сайт не опубликован.
+**Сайты услуг:** код вставляет `ecosystem/ads.py` при сборке, руками в страницы не писать.
+**Новый сайт:** в кабинете ADD WEBSITE, категория Other, отметить Native Banner и Social Bar, Adult ads и Popunder не включать. Кабинет принимает не больше 5 блоков в минуту.
+**Частота** «5 показов за 2 часа» в кабинете не настраивается, её меняет только поддержка Adsterra. Без решения владельца не писать.
+**Задания Клоду Б по Adsterra больше нет**, блоки созданы.
 
 AdSense: `ca-pub-6333627116855311`. Доход Adsterra почти нулевой из-за малого числа показов (181 за 26.11–25.12.2026).
 

@@ -54,3 +54,28 @@ export function adPrivacy(body, loc, brand) {
   if (/<h2>/.test(body)) return body.replace(/(<h2>[^<]*<\/h2>)<p>(?:(?!<\/p>)[\s\S])*?AdSense[\s\S]*?<\/p>/, (m, h) => h + p);
   return `${body.replace(/ [^.]*(?:cookie|çerez)[^.]*\.<\/p>$/i, '</p>')}<h2>${LABEL[loc]}</h2>${p}`;
 }
+// One sentence for sites that show Adsterra only (no Google): the pop-up and one native block.
+const NOTE = {
+  en: 'This site shows Adsterra ads, which may use cookies. You can block or delete cookies in your browser settings.', ru: 'На сайте есть реклама Adsterra, она может использовать cookie. Cookie можно запретить или удалить в настройках браузера.',
+  uk: 'На сайті є реклама Adsterra, вона може використовувати cookie. Cookie можна заборонити або видалити в налаштуваннях браузера.', kk: 'Сайтта Adsterra жарнамасы бар, ол cookie қолдануы мүмкін. Cookie-ді браузер баптауларында тыйып немесе өшіруге болады.',
+  es: 'Este sitio muestra anuncios de Adsterra, que pueden usar cookies. Puedes bloquearlas o borrarlas en tu navegador.', pt: 'Este site exibe anúncios da Adsterra, que podem usar cookies. Você pode bloqueá-los ou apagá-los no navegador.',
+  de: 'Diese Website zeigt Anzeigen von Adsterra, die Cookies verwenden können. Cookies kannst du im Browser blockieren oder löschen.', fr: 'Ce site affiche des publicités Adsterra, qui peuvent utiliser des cookies. Vous pouvez les bloquer ou les supprimer dans votre navigateur.',
+  it: 'Questo sito mostra annunci Adsterra, che possono usare cookie. Puoi bloccarli o cancellarli nel browser.', nl: 'Deze site toont advertenties van Adsterra, die cookies kunnen gebruiken. Je kunt cookies in je browser blokkeren of wissen.',
+  pl: 'Serwis wyświetla reklamy Adsterra, które mogą używać plików cookie. Możesz je zablokować lub usunąć w przeglądarce.', tr: 'Bu sitede çerez kullanabilen Adsterra reklamları gösterilir. Çerezleri tarayıcı ayarlarından engelleyebilir veya silebilirsiniz.',
+  vi: 'Trang này hiển thị quảng cáo Adsterra, có thể dùng cookie. Bạn có thể chặn hoặc xóa cookie trong trình duyệt.', id: 'Situs ini menampilkan iklan Adsterra yang dapat memakai cookie. Anda bisa memblokir atau menghapus cookie di peramban.',
+  zh: '本站展示 Adsterra 广告，广告可能使用 Cookie。你可以在浏览器设置中阻止或删除 Cookie。', ja: 'このサイトには Adsterra の広告が表示され、Cookie が使われることがあります。Cookie はブラウザの設定でブロックまたは削除できます。',
+  ko: '이 사이트에는 쿠키를 사용할 수 있는 Adsterra 광고가 표시됩니다. 쿠키는 브라우저 설정에서 차단하거나 삭제할 수 있습니다.', ar: 'يعرض هذا الموقع إعلانات Adsterra التي قد تستخدم ملفات تعريف الارتباط. يمكنك حظرها أو حذفها من إعدادات المتصفح.',
+  hi: 'इस साइट पर Adsterra के विज्ञापन दिखते हैं, जो कुकी का उपयोग कर सकते हैं। आप ब्राउज़र सेटिंग में कुकी रोक या हटा सकते हैं।', th: 'เว็บไซต์นี้แสดงโฆษณาของ Adsterra ซึ่งอาจใช้คุกกี้ คุณบล็อกหรือลบคุกกี้ได้ในการตั้งค่าเบราว์เซอร์',
+  cs: 'Tento web zobrazuje reklamy Adsterra, které mohou používat soubory cookie. Můžete je zablokovat nebo smazat v prohlížeči.', sv: 'Webbplatsen visar annonser från Adsterra som kan använda cookies. Du kan blockera eller radera cookies i webbläsaren.',
+  he: 'באתר מוצגות פרסומות של Adsterra, שעשויות להשתמש בקובצי Cookie. אפשר לחסום או למחוק אותם בהגדרות הדפדפן.', fa: 'این سایت تبلیغات Adsterra را نشان می‌دهد که ممکن است از کوکی استفاده کنند. می‌توانید کوکی‌ها را در تنظیمات مرورگر مسدود یا حذف کنید.',
+  ro: 'Acest site afișează reclame Adsterra, care pot folosi cookie-uri. Le poți bloca sau șterge din browser.', hu: 'Az oldalon Adsterra-hirdetések jelennek meg, amelyek sütiket használhatnak. A sütiket a böngészőben tilthatja le vagy törölheti.',
+  el: 'Ο ιστότοπος εμφανίζει διαφημίσεις της Adsterra, που μπορεί να χρησιμοποιούν cookies. Μπορείτε να τα αποκλείσετε ή να τα διαγράψετε στον περιηγητή σας.', fi: 'Sivustolla näytetään Adsterran mainoksia, jotka voivat käyttää evästeitä. Voit estää tai poistaa evästeet selaimessa.',
+  da: 'Siden viser annoncer fra Adsterra, som kan bruge cookies. Du kan blokere eller slette cookies i browseren.', nb: 'Nettstedet viser annonser fra Adsterra, som kan bruke informasjonskapsler. Du kan blokkere eller slette dem i nettleseren.',
+  sk: 'Táto stránka zobrazuje reklamy Adsterra, ktoré môžu používať súbory cookie. Môžete ich zablokovať alebo vymazať v prehliadači.', hr: 'Ova stranica prikazuje oglase mreže Adsterra, koji mogu koristiti kolačiće. Možete ih blokirati ili izbrisati u pregledniku.',
+  sr: 'Сајт приказује огласе мреже Adsterra, који могу да користе колачиће. Можете да их блокирате или обришете у прегледачу.', bg: 'Сайтът показва реклами от Adsterra, които може да използват бисквитки. Можете да ги блокирате или изтриете в браузъра.',
+  ms: 'Laman ini memaparkan iklan Adsterra yang mungkin menggunakan kuki. Anda boleh menyekat atau memadam kuki dalam pelayar.', lt: 'Svetainėje rodomos „Adsterra“ reklamos, kurios gali naudoti slapukus. Juos galite užblokuoti arba ištrinti naršyklėje.',
+  lv: 'Vietnē tiek rādītas Adsterra reklāmas, kas var izmantot sīkdatnes. Tās var bloķēt vai dzēst pārlūkā.', et: 'Sait näitab Adsterra reklaame, mis võivad kasutada küpsiseid. Küpsised saab brauseris blokeerida või kustutada.',
+  bn: 'এই সাইটে Adsterra-র বিজ্ঞাপন দেখানো হয়, যা কুকি ব্যবহার করতে পারে। আপনি ব্রাউজারে কুকি আটকাতে বা মুছতে পারেন।', sw: 'Tovuti hii inaonyesha matangazo ya Adsterra, ambayo yanaweza kutumia vidakuzi. Unaweza kuzuia au kufuta vidakuzi kwenye kivinjari.',
+};
+export const adNote = (cfg, loc, p) => (p === 'privacy' && cfg.ads?.adsterra ? `<p>${NOTE[loc] || NOTE.en}</p>` : '');
+export const NOTE_LOCALES = Object.keys(NOTE);
