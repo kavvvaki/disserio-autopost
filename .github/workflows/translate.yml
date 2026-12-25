@@ -5,17 +5,19 @@ concurrency: { group: translate-2, cancel-in-progress: true }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { langs: '${{ steps.p.outputs.langs }}', site: '${{ steps.p.outputs.site }}' }
+    outputs: { jobs: '${{ steps.p.outputs.jobs }}' }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - id: p
-        run: echo "langs=$(jq -c .langs job.json)" >> $GITHUB_OUTPUT; echo "site=$(jq -r .site job.json)" >> $GITHUB_OUTPUT
+        run: |
+          for x in $(jq -r '.jobs[] | .s+"/"+.l' job.json); do [ -f "out/$x.mjs" ] || echo "$x"; done | jq -Rnc '[inputs | split("/") | {s: .[0], l: .[1]}]' > /tmp/j; echo "jobs=$(cat /tmp/j)" >> $GITHUB_OUTPUT
   tr:
+    name: ${{ matrix.s }} ${{ matrix.l }}
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { l: '${{ fromJSON(needs.plan.outputs.langs) }}' } }
-    env: { S: '${{ needs.plan.outputs.site }}', L: '${{ matrix.l }}' }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: '${{ fromJSON(needs.plan.outputs.jobs) }}' } }
+    env: { S: '${{ matrix.s }}', L: '${{ matrix.l }}' }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
