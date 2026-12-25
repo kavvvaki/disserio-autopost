@@ -31,7 +31,7 @@ async function buildSite(id) {
   for (const d of ['media', 'geo']) if (await stat(join(dir, d)).catch(() => null)) await cp(join(dir, d), join(AS, d), { recursive: true });
   for (const [name, entry] of Object.entries(cfg.bundles || {})) {
     // Browser scripts may reuse the page renderer; its server-only parts (language files read from disk, site settings) become empty there.
-    const serverOnly = { name: 'server-only', setup(b) { b.onResolve({ filter: /(more\/index|site\.config|tools\/words)\.mjs$/ }, (a) => ({ path: a.path, namespace: 'empty' })); b.onLoad({ filter: /.*/, namespace: 'empty' }, () => ({ contents: 'export default {}; export const HERO = {}, CARDS = {}, PROFILE = {}, NATIVE = {}, ogLocale = String, isRtl = () => false;' })); } };
+    const serverOnly = { name: 'server-only', setup(b) { b.onResolve({ filter: /(more\/index|site\.config|tools\/words)\.mjs$/ }, (a) => ({ path: a.path, namespace: 'empty' })); b.onLoad({ filter: /.*/, namespace: 'empty' }, () => ({ contents: 'export default {}; export const HERO = {}, CARDS = {}, PROFILE = {}, NATIVE = {}, ogLocale = String, fitTitle = String, isRtl = () => false;' })); } };
     const b = await esbuild({ entryPoints: [join(dir, entry)], bundle: true, minify: true, format: 'esm', target: 'es2020', write: false, plugins: [serverOnly] });
     await put(name, Buffer.from(b.outputFiles[0].contents));
   }

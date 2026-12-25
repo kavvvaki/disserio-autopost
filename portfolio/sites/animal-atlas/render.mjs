@@ -4,7 +4,7 @@ import { QUIET } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import { HERO, CARDS as X18 } from './more/index.mjs';
 import cfg from './site.config.mjs';
-import { NATIVE, ogLocale, isRtl } from '../../tools/words.mjs';
+import { NATIVE, ogLocale, isRtl, fitTitle } from '../../tools/words.mjs';
 import { entitySlug, idFromSlug, shardOf, RANK } from './slug.mjs';
 import { profilePage } from './profile-render.mjs';
 import PROFILES from './profiles/index.mjs';
@@ -84,6 +84,7 @@ export const eUrl = (loc, r) => { const l = hasName(r, loc) ? loc : 'en'; return
 const LOGO = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d58b"/><stop offset=".5" stop-color="#e8a95b"/><stop offset="1" stop-color="#b06ab3"/></linearGradient></defs><rect x="7" y="3" width="17" height="24" rx="3" transform="rotate(-12 16 16)" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".55"/><rect x="8" y="4" width="17" height="24" rx="3" fill="#0f1714" stroke="url(#lg)" stroke-width="1.8"/><path d="M16.5 10.5c2.6 0 4.5 2.2 4.5 4.8 0 3.9-4.5 7.2-4.5 7.2s-4.5-3.3-4.5-7.2c0-2.6 1.9-4.8 4.5-4.8z" fill="url(#lg)"/><circle cx="16.5" cy="15.2" r="1.6" fill="#0f1714"/></svg>';
 
 export function shell(ctx, { title, description, path, alts, body, ld = [], robots, ogImage, bodyClass = '', preloadImg, extraHead = '', extraScripts = '' }) {
+  title = fitTitle(title);
   const { loc, L, origin, assets, site } = ctx;
   const S = L.site;
   const canon = `${origin}${path}`;

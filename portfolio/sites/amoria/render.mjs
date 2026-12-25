@@ -1,3 +1,4 @@
+import { fitTitle } from '../../tools/words.mjs';
 // AMORIA v2: couple compatibility. Editorial design (owner's reference, 24.12.2026): warm milk and powder, deep wine,
 // plum text, Noto Serif Display headlines with Mulish text. Pages are static; the tools run in app/app.js.
 import { themeHead, themeButton } from '../../tools/theme.mjs';
@@ -47,6 +48,7 @@ const HEART = '<svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d
 const GLYPH = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'].map((g) => `${g}\uFE0E`);
 
 function shell(ctx, { title, description, path, body, ld = [], page = '', robots, cfg = {}, alts }) {
+  title = fitTitle(title);
   const { loc, L, origin, assets } = ctx; const N = L.nav;
   const canon = `${origin}${path}`;
   const al = alts || ctx.locales.map((l) => [l, path.replace(`/${loc}/`, `/${l}/`)]);

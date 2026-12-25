@@ -14,7 +14,7 @@ import { fitText } from './app/fittext.js';
 import { throughDoor, aroundCorner, standUp, PRESETS } from './app/fitcheck.js';
 import V2 from './v2/index.mjs';
 import cfg from './site.config.mjs';
-import { NATIVE, ogLocale, isRtl } from '../../tools/words.mjs';
+import { NATIVE, ogLocale, isRtl, fitTitle } from '../../tools/words.mjs';
 import { TYPES, TYPE_SLUGS, metricSizes, imperialSizes, sizeSlug, parseSizeSlug, key, toCm, unitsFor, typeFromSlug, FT } from './rooms.mjs';
 
 export const ALL_LOCALES = cfg.locales;
@@ -57,6 +57,7 @@ export function roomPlan(data, type, units, w, l) {
 
 // ---------- shell ----------
 function shell(ctx, { title, description, path, alts, body, ld = [], robots, config, ogImage, bodyClass = '' }) {
+  title = fitTitle(title);
   const { loc, L, origin, assets, site } = ctx;
   const canon = `${origin}${path}`;
   const altLinks = alts && alts.length > 1 ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${(alts.find(([l]) => l === 'en') || alts[0])[1]}">` : '';

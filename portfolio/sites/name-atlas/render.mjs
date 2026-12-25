@@ -1,3 +1,4 @@
+import { fitTitle } from '../../tools/words.mjs';
 // Onomia v3 — the living atlas of names. Static renderer for tools/static/export.mjs (assets-only Workers).
 // Design: an encyclopedia (white page, Literata + Inter) with a living world map as its main picture.
 // Pages per locale: home, name article (documented names), client article (all other names), letters of the
@@ -151,6 +152,7 @@ ${modes}<div class="sbox">${icon('search')}<input name="q" type="search" autocom
 
 // ---------- page shell ----------
 export function shell(ctx, { title, description, path, alts, body, ld = [], robots, section = '', extra = {} }) {
+  title = fitTitle(title);
   const { loc, origin, assets } = ctx; const U = ui(loc); const V = U.v3;
   const canon = `${origin}${path}`;
   const alt = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${(alts.find(([l]) => l === 'en') || alts[0])[1]}">` : '';
