@@ -10,14 +10,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - id: p
         run: |
-          for x in $(jq -r '.jobs[] | .s+"/"+.l' job.json); do [ -f "out/$x.mjs" ] || echo "$x"; done | jq -Rnc '[inputs | split("/") | {s: .[0], l: .[1]}]' > /tmp/j; jq -c '.[0:250]' /tmp/j > /tmp/k; echo "jobs=$(cat /tmp/k)" >> $GITHUB_OUTPUT
+          jq -c '.jobs[]' job.json | while read -r j; do l=$(echo "$j" | jq -r .l); n=''; for x in $(echo "$j" | jq -r .s); do [ -f "out/$x/$l.mjs" ] || n="$n $x"; done; [ -n "$n" ] && jq -nc --arg l "$l" --arg s "${n# }" '{l: $l, s: $s}'; done | jq -sc . > /tmp/k; echo "jobs=$(cat /tmp/k)" >> $GITHUB_OUTPUT
   tr:
-    name: ${{ matrix.s }} ${{ matrix.l }}
+    name: ${{ matrix.l }}
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 345
     strategy: { fail-fast: false, max-parallel: 4, matrix: { include: '${{ fromJSON(needs.plan.outputs.jobs) }}' } }
-    env: { S: '${{ matrix.s }}', L: '${{ matrix.l }}' }
+    env: { SITES: '${{ matrix.s }}', L: '${{ matrix.l }}' }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -31,11 +31,12 @@ jobs:
       - run: |
           node adapter.mjs > ~/l/adapter.log 2>&1 &
           git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
-          mkdir -p m/portfolio/sites/$S/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$S/i18n/work/ 2>/dev/null || true
+          # one model load serves every site of the language, one after another; packs live in a subfolder of their site
+          for S in $SITES; do case $S in *-goods) D=${S%-goods}/goods;; *-words) D=${S%-words}/words;; *) D=$S;; esac; echo "$S $D" >> /tmp/dirs; mkdir -p m/portfolio/sites/$D/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$D/i18n/work/ 2>/dev/null || true; done
           (while sleep 420; do bash save.sh; done) > ~/l/save.log 2>&1 &
           echo local > /tmp/t; sleep 1; cd m/portfolio
           export TR_URL=http://localhost:8090 TR_TOKEN_FILE=/tmp/t TR_CAP=1e12 TR_WAIT=1500000 TR_JOBS=1
-          timeout 280m node tools/translate.mjs $S $L || true
+          T0=$(date +%s); for S in $SITES; do LEFT=$((19200 - $(date +%s) + T0)); [ $LEFT -gt 300 ] || break; timeout ${LEFT}s node tools/translate.mjs $S $L || true; done
           tail -5 ~/l/adapter.log
       - if: always()
         run: bash save.sh
