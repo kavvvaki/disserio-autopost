@@ -53,7 +53,8 @@
   "days": "{n}일 전",
   "today": "오늘 출시",
   "week": "이번 주",
-  "month": "이번 달"
+  "month": "이번 달",
+  "hits": "대작 출시작"
  },
  "pulse": {
   "t": "오늘의 GameNexus",

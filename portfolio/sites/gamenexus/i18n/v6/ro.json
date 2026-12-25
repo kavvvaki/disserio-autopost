@@ -53,7 +53,8 @@
   "days": "Acum {n} zile",
   "today": "Lansare azi",
   "week": "Săptămâna aceasta",
-  "month": "Luna aceasta"
+  "month": "Luna aceasta",
+  "hits": "Lansări majore"
  },
  "pulse": {
   "t": "Azi pe GameNexus",

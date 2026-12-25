@@ -53,7 +53,8 @@
   "days": "{n} napja",
   "today": "Ma jelent meg",
   "week": "Ezen a héten",
-  "month": "Ebben a hónapban"
+  "month": "Ebben a hónapban",
+  "hits": "A nagy megjelenések"
  },
  "pulse": {
   "t": "Ma a GameNexuson",
