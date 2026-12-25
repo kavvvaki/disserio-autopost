@@ -134,7 +134,7 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], [v6(loc).news.t, urls.news(loc), 'news', 'spark'], [W.nav.play, urls.play(loc), 'play', 'joy'], [L.v4.nav.tables, urls.tables(loc), 'tables', 'users'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
   const tabs = [nav[0], nav[3], nav[4], nav[5], nav[9]]; // home, deals, new releases, mini-games, library
   const cur = (k) => (page === k || (k === 'catalog' && page === 'game') || (k === 'tabletop' && page === 'table') || (k === 'explore' && ['genre', 'platform', 'list', 'calendar', 'tools', 'swipe', 'roulette', 'tier', 'compare'].includes(page)) || (k === 'play' && ['guess', 'hl', 'year'].includes(page)) ? ' aria-current="page"' : '');
-  const conf = { v6a: v6(loc).auth, loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
+  const conf = { v6a: v6(loc).auth, v6d: { save: v6(loc).deals.save.replace('{s}', '%s'), buy: v6(loc).deals.buy, key: v6(loc).deals.key }, loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
   const ad = NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? (POP_ONLY.has(page) ? { native: ctx.adsterra.native, b728: ctx.adsterra.b728, b300: ctx.adsterra.b300, b320: ctx.adsterra.b320, social: ctx.adsterra.social } : ctx.adsterra) : null, loc, { top: POP_ONLY.has(page) });
   const langBox = `<details class="lang"><summary aria-label="${esc(Nv.lang)}">${ico('globe')}<b>${NATIVE[loc] || loc}</b></summary><div class="lang-menu">${langs}</div></details>`;
   return `<!doctype html>
@@ -213,13 +213,17 @@ export const deals = () => withM((m) => m.usd?.[2] > 0).sort((a, b) => (MEDIA[b.
 function heroSlides(ctx) {
   const { loc, L } = ctx; const W = L.v3;
   const pool = withM((m) => m.hero && m.mv && m.on).sort((a, b) => MEDIA[b.id].on * (1 + (MEDIA[b.id].mc || 70) / 100) - MEDIA[a.id].on * (1 + (MEDIA[a.id].mc || 70) / 100));
+  // the year's big releases come first, even without Steam data (GTA VI is on consoles only): popular in our base and out in the last 120 days
+  const today = new Date().toISOString().slice(0, 10); const since = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  const big = GAMES.slice(0, 80).filter((g) => g.d >= since && g.d <= today && heroOf(MEDIA[g.id]));
+  pool.unshift(...big);
   const picks = []; const seen = new Set(); for (const g of pool) { if (picks.length >= 5) break; const k = g.ser || g.id; if (!seen.has(k)) { seen.add(k); picks.push(g); } }
   return picks.map((g, i) => {
     const m = MEDIA[g.id]; const t = title(g, loc);
     return `<div class="slide${i === 0 ? ' on' : ''}" role="group" aria-roledescription="slide" aria-label="${esc(fill(L.v2.slide, { n: i + 1 }))}"${i ? ' aria-hidden="true"' : ''}><img src="${esc(heroOf(m))}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} referrerpolicy="no-referrer">
 <div class="slide-in"><ul class="chips-s"><li>${esc(L.groups[lead(g)][0])}</li><li>${esc(g.d.slice(0, 4))}</li>${m.mc ? `<li class="mc ${mcTone(m.mc)}">${esc(fill(W.hero.mc, { n: m.mc }))}</li>` : ''}</ul>
 <h2>${esc(t)}</h2>${onLine(ctx, m)}
-<div class="slide-a"><button type="button" class="btn violet lg" data-trailer="${esc(hlsOf(m))}" data-title="${esc(t)}" data-poster="${esc(heroOf(m))}"${i ? ' tabindex="-1"' : ''}>${ico('play')}${esc(W.hero.trailer)}</button><a class="btn glass lg" href="${gameHref(ctx, g)}"${i ? ' tabindex="-1"' : ''}>${esc(W.hero.open)}${ARROW}</a></div></div></div>`;
+<div class="slide-a">${m.mv ? `<button type="button" class="btn violet lg" data-trailer="${esc(hlsOf(m))}" data-title="${esc(t)}" data-poster="${esc(heroOf(m))}"${i ? ' tabindex="-1"' : ''}>${ico('play')}${esc(W.hero.trailer)}</button>` : ''}<a class="btn glass lg" href="${gameHref(ctx, g)}"${i ? ' tabindex="-1"' : ''}>${esc(W.hero.open)}${ARROW}</a></div></div></div>`;
   });
 }
 
@@ -497,7 +501,7 @@ function dealCard(ctx, g, big = false) {
 }
 function dealsPage(ctx) {
   const { loc, L } = ctx; const W = L.v3; const D = W.deals; const S = v6(loc).deals;
-  const gs = deals(); const max = Math.max(0, ...gs.map((g) => MEDIA[g.id].usd[2]));
+  const gs = [...deals()].sort((a, b) => MEDIA[b.id].usd[2] - MEDIA[a.id].usd[2] || dealScore(b) - dealScore(a)); const max = Math.max(0, ...gs.map((g) => MEDIA[g.id].usd[2]));
   const best = [...gs].filter((g) => MEDIA[g.id].on || MEDIA[g.id].rec).sort((a, b) => dealScore(b) - dealScore(a)).slice(0, 3);
   const free = withM((m) => m.free && m.on).sort((a, b) => MEDIA[b.id].on - MEDIA[a.id].on).slice(0, 18);
   const caps = [500, 1000, 2000];
@@ -511,7 +515,9 @@ ${best.length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}$
 <label class="budget">${esc(S.budget)} <select name="b"><option value="0">${esc(S.budgetAny)}</option>${caps.map((c) => `<option value="${c}">${esc(fill(S.budgetUnder, { p: money(c, 'USD', loc) }))}</option>`).join('')}</select></label>
 <select name="s" aria-label="${esc(L.catalog.filters)}">${Object.entries(D.sort).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select>${regionSel(ctx)}</div></form>
 <p class="count" data-dcount>${esc(fill(S.count, { n: gs.length }))}</p>
-<ul class="deals" data-dgrid>${gs.map((g) => dealCard(ctx, g)).join('')}</ul><p class="deal-none" data-dnone hidden>${esc(D.none)}</p>
+<ul class="deals" data-dgrid>${gs.slice(0, 48).map((g) => dealCard(ctx, g)).join('')}</ul><p class="deal-none" data-dnone hidden>${esc(D.none)}</p>
+<p class="more-row"><button type="button" class="btn glass lg" data-dmore>${esc(L.catalog.more)}</button></p>
+<script type="application/json" data-deals>${JSON.stringify(gs.map((g) => { const m = MEDIA[g.id]; return [m.st, title(g, loc), gameHref(ctx, g), m.usd[2], m.usd[0], m.usd[1], m.on || 0, m.mc || 0, (L.groups[lead(g)] || [''])[0], headerOf(m) || coverOf(m)?.src || '', igUrl(title(g, 'en'), loc)]; })).replace(/</g, '\\u003c')}</script>
 <details class="howbox"><summary>${esc(L.v4.deals.howT)}</summary>${[...L.v4.deals.how, L.v5.aff.note].map((x) => `<p>${esc(x)}</p>`).join('')}</details>
 ${free.length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(D.free)}</h2></div>${rail(ctx, free.map((g) => railTile(ctx, g, onLine(ctx, MEDIA[g.id]))).join(''))}</section>` : ''}`;
   return shell(ctx, { title: `${S.h1}: ${fill(S.upto, { n: max })} | GameNexus`, description: fill(S.lead, { max }), path: urls.deals(loc), body, page: 'deals', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [D.t, urls.deals(loc)]])] });
@@ -532,7 +538,10 @@ ${x.about ? `<p class="nw-about" lang="en">${esc(x.about)}</p>` : ''}<p class="d
 function newsPage(ctx) {
   const { loc, L } = ctx; const S = v6(loc).news; const gs = [...(STEAMNEW.g || [])].sort((a, b) => b.on - a.on || (a.d < b.d ? 1 : -1));
   const top = [...gs].filter((x) => Date.now() - Date.parse(x.d) < 31 * 864e5).sort((a, b) => b.on - a.on).slice(0, 3);
+  const today = new Date().toISOString().slice(0, 10); const since = new Date(Date.now() - 150 * 864e5).toISOString().slice(0, 10);
+  const hits = GAMES.slice(0, 300).filter((g) => g.d >= since && g.d <= today && heroOf(MEDIA[g.id])).slice(0, 8);
   const body = `${head3(ctx, S.h1, S.lead, S.t, STEAMNEW.at ? `<p class="hint">${esc(fill(v6(loc).deals.upd, { d: fmtSnap(loc, STEAMNEW.at) }))}</p>` : '', bigHero())}
+${hits.length ? `<section class="sec"><div class="sec-head"><h2>${ico('flame')}${esc(S.hits)}</h2></div><div class="rail-in hits">${hits.map((g) => `<a class="hit" href="${gameHref(ctx, g)}" data-tilt><img src="${esc(heroOf(MEDIA[g.id]))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><small>${esc(fmtDate(loc, g.d))}</small><b>${esc(title(g, loc))}</b><em>${esc(g.p.map((p) => pname(L, p)).filter(Boolean).slice(0, 4).join(' · '))}</em></span></a>`).join('')}</div></section>` : ''}
 ${top.length ? `<ul class="deals best">${top.map((x) => newCard(ctx, x).replace('class="deal nw"', 'class="deal nw big"')).join('')}</ul>` : ''}
 <form class="dbar" data-nfilter onsubmit="return false"><div class="chips">${[['all', L.common.any], ['7', S.week], ['31', S.month]].map(([k, v], i) => `<label class="chip"><input type="radio" name="w" value="${k}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join('')}</div>
 <div class="dbar-r"><select name="s"><option value="on">${esc(L.v3.deals.sort.on)}</option><option value="d">${esc(S.t)}</option></select></div></form>

@@ -318,22 +318,31 @@ async function paintPrices() {
   for (const el of els) { const p = P[el.dataset.price]; if (p) el.innerHTML = priceHtml(p); const t = el.closest('[data-st]'); if (t && p) { t.dataset.p = p[0]; t.dataset.d = p[2];
     const pc = t.querySelector('[data-pct]'); if (pc) pc.textContent = `−${p[2]}%`; const sv = t.querySelector('[data-save]'); if (sv && el.dataset.saveTpl) sv.textContent = el.dataset.saveTpl.replace('%s', money(Math.max(0, p[1] - p[0]), p[3], C.loc)); } }
   $$('[data-region]').forEach((s) => { s.value = region(); });
-  dealsRun?.();
 }
-document.addEventListener('change', (e) => { if (e.target.matches('[data-region]')) { store.set(REGK, e.target.value); paintPrices(); cmpRender?.(); } });
+document.addEventListener('change', (e) => { if (e.target.matches('[data-region]')) { store.set(REGK, e.target.value); paintPrices(); cmpRender?.(); dealsRun?.(); } });
 let dealsRun = null; let cmpRender = null;
 const df = $('[data-dfilter]');
 if (df) {
-  const grid = $('[data-dgrid]'); const cnt = $('[data-dcount]'); const none = $('[data-dnone]'); const tpl = cnt.textContent.replace(/\d[\d\s.,\u00a0\u202f]*\d|\d/, '{n}');
-  dealsRun = () => { const q = norm(df.q.value.trim()); const s = df.s.value; const items = $$('li[data-st]', grid);
-    items.sort((a, b) => (s === 'p' ? +a.dataset.p - +b.dataset.p : s === 'on' ? +b.dataset.on - +a.dataset.on : s === 'mc' ? +b.dataset.mc - +a.dataset.mc : +b.dataset.d - +a.dataset.d));
-    const c = df.c?.value || 'all'; const b = +(df.b?.value || 0); // the budget is in US dollars: compared with the card's US price (data-usd), whatever region is shown
-    let n = 0; for (const li of items) { const d = +li.dataset.d, on = +li.dataset.on, mc = +li.dataset.mc;
-      const usd = +(li.dataset.usd || li.dataset.p);
-      const ok = (!q || norm(li.dataset.n).includes(q)) && d > 0 && (c !== 'd50' || d >= 50) && (c !== 'd75' || d >= 75) && (c !== 'mc' || mc >= 80) && (c !== 'hit' || on >= 1000) && (!b || usd <= b);
-      li.hidden = !ok; if (ok) n++; grid.appendChild(li); }
-    cnt.textContent = fill(tpl, { n }); none.hidden = n > 0; };
-  df.addEventListener('input', dealsRun); df.addEventListener('change', (e) => { if (!e.target.matches('[data-region]')) dealsRun(); });
+  // Deals: the page carries the first 48 cards; every deal is in [data-deals] as compact JSON and drawn here
+  // 48 at a time (owner, 25.12.2026: the page hung with 860 cards in it).
+  const grid = $('[data-dgrid]'); const cnt = $('[data-dcount]'); const none = $('[data-dnone]'); const more = $('[data-dmore]');
+  const tpl = cnt.textContent.replace(/\d[\d\s.,\u00a0\u202f]*\d|\d/, '{n}');
+  const ALL = JSON.parse($('[data-deals]').textContent); const first = grid.innerHTML; const T = C.v6d || {};
+  const card = ([st, t, href, pct, now, was, on, mc, gen, img, ig]) => `<li class="deal" data-st="${st}" data-tilt><a class="deal-art" href="${esc(href)}"><img src="${esc(img)}" alt="${esc(t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="deal-pct" data-pct>−${pct}%</span></a>
+<div class="deal-b"><a class="deal-t" href="${esc(href)}">${esc(t)}</a><p class="deal-price" data-price="${st}" data-save-tpl="${esc(T.save || '')}"><s>${esc(money(was, 'USD', C.loc))}</s> <b>${esc(money(now, 'USD', C.loc))}</b></p>
+<p class="deal-save" data-save>${esc((T.save || '%s').replace('%s', money(was - now, 'USD', C.loc)))}</p><p class="deal-meta">${mc ? `<span class="mc ${mcTone(mc)}">${mc}</span>` : ''}${on ? `<span><i class="live"></i>${esc(compact(on, C.loc))}</span>` : ''}<span>${esc(gen)}</span></p>
+<div class="deal-cta"><a class="btn orange sm" href="https://store.steampowered.com/app/${st}/" rel="noopener nofollow" target="_blank">${esc(T.buy || 'Steam')}</a><a class="btn key sm" href="${esc(ig)}" rel="sponsored nofollow noopener" target="_blank">${esc(T.key || '')}</a></div></div></li>`;
+  let shown = 48, list = ALL, dirty = false;
+  dealsRun = async () => { const q = norm(df.q.value.trim()); const s = df.s.value; const c = df.c?.value || 'all'; const b = +(df.b?.value || 0);
+    const P = await loadPrices(region()); const reg = (x) => P[x[0]] || [x[4], x[5], x[3]];
+    list = ALL.filter((x) => { const [d, on, mc] = [reg(x)[2], x[6], x[7]]; return d > 0 && (!q || norm(x[1]).includes(q)) && (c !== 'd50' || d >= 50) && (c !== 'd75' || d >= 75) && (c !== 'mc' || mc >= 80) && (c !== 'hit' || on >= 1000) && (!b || x[4] <= b); });
+    list.sort((a, b2) => (s === 'p' ? reg(a)[0] - reg(b2)[0] : s === 'on' ? b2[6] - a[6] : s === 'mc' ? b2[7] - a[7] : reg(b2)[2] - reg(a)[2]));
+    draw(); };
+  const draw = () => { const isDefault = !dirty; grid.innerHTML = isDefault && shown === 48 ? first : list.slice(0, shown).map(card).join(''); cnt.textContent = fill(tpl, { n: list.length }); none.hidden = list.length > 0; more.hidden = shown >= list.length; paintVisible(); };
+  const paintVisible = async () => { const P = await loadPrices(region()); for (const el of $$('[data-price]', grid)) { const p = P[el.dataset.price]; if (!p) continue; el.innerHTML = priceHtml(p); const t = el.closest('[data-st]'); const pc = t?.querySelector('[data-pct]'); if (pc) pc.textContent = `−${p[2]}%`; const sv = t?.querySelector('[data-save]'); if (sv && el.dataset.saveTpl) sv.textContent = el.dataset.saveTpl.replace('%s', money(Math.max(0, p[1] - p[0]), p[3], C.loc)); } };
+  more.onclick = () => { dirty = true; shown += 48; draw(); };
+  df.addEventListener('input', () => { dirty = true; shown = 48; dealsRun(); }); df.addEventListener('change', (e) => { if (!e.target.matches('[data-region]')) { dirty = true; shown = 48; dealsRun(); } });
+  more.hidden = ALL.length <= 48;
 }
 paintPrices();
 
