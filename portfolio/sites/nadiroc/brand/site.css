@@ -19,3 +19,4 @@
 @media (max-width:560px){.cards,.six{grid-template-columns:1fr}.cards a{padding-bottom:34px}.plots{grid-template-columns:1fr}.plots svg{max-width:330px}.ask .btn{flex:1}#book li{grid-template-columns:14px 1fr auto;gap:4px 12px}#book li span{grid-column:2}#book li em{grid-row:1;grid-column:3}#cmp li{grid-template-columns:7.4em 1fr 4em}.stop .sm{font-size:14px}}
 @media (max-height:760px) and (max-width:900px){.stop h2{font-size:44px}.stop p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#ball{display:none}}
+.live .adx{position:relative;z-index:5}.live .adx:not(.adx-mid){background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-32px -100vmax -8px)}
