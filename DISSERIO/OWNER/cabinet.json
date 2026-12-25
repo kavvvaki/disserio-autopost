@@ -1,0 +1,39 @@
+{
+  "_rules": "Кабинет владельца admin.disserio.com (закрыт Cloudflare Access: kavvvaki@gmail.com и soavtorapp@gmail.com). Оба Клода дописывают сюда каждую новую оплату, рекламу, партнёрку, секрет и задачу владельца. Паролей, кодов и значений секретов здесь не бывает никогда: репозиторий публичный.",
+  "updated": "2026-12-25",
+  "links": [
+    ["Деньги: таблица (события, начисления)", "https://claude.ai/artifact/CDfY3FBw3ums8JaebzD6gr"],
+    ["Google Диск: папка Disserio", "https://drive.google.com/drive/folders/1zM7A56UeqyQXP_C7rS5dZM9vrlPLmMEs"],
+    ["Пароли (Google Менеджер паролей)", "https://passwords.google.com/"],
+    ["Исходники на GitHub", "https://github.com/kavvvaki/disserio-autopost"],
+    ["Секреты GitHub (ключи)", "https://github.com/kavvvaki/disserio-autopost/settings/secrets/actions"],
+    ["Google Search Console", "https://search.google.com/search-console?resource_id=sc-domain%3Adisserio.com"],
+    ["Cloudflare", "https://dash.cloudflare.com/"]
+  ],
+  "todo": [
+    ["Kinguin Up: дождаться письма об одобрении (до 01.01.2027), войти и прислать партнёрский ID", "Kinguin"],
+    ["Paddle: дождаться одобрения домена gamenexus.disserio.com (оплата картой включится сама)", "Paddle"],
+    ["Robokassa: завершить активацию магазина Mechanica", "Robokassa"],
+    ["Вписать почты входа в кабинетах, где стоит «уточнить»", "Кабинет"]
+  ],
+  "accounts": [
+    {"name": "Paddle", "what": "Карты, PayPal, Apple Pay по всему миру (продавец за вас, налоги на нём)", "status": "Работает", "sites": "mechanica, gamenexus", "login": "уточнить", "url": "https://vendors.paddle.com/", "code": "GameNexus Pro: pri_01manx6s2cycrbgt1g5vkbzbqv", "pays": "Выплаты на счёт раз в месяц"},
+    {"name": "Kaspi Pay (ссылка)", "what": "Оплата Pro из Казахстана, подтверждаете в админке GameNexus", "status": "Работает", "sites": "gamenexus", "login": "Kaspi Business", "url": "https://pay.kaspi.kz/pay/e9ekrftl", "code": "", "pays": "Сразу на Kaspi"},
+    {"name": "Adsterra", "what": "Реклама: Social Bar и баннеры", "status": "Работает", "sites": "все, кроме disserio.com", "login": "уточнить", "url": "https://beta.publishers.adsterra.com/", "code": "", "pays": "От $5"},
+    {"name": "Google AdSense", "what": "Реклама Google", "status": "Код стоит", "sites": "сайты портфеля", "login": "уточнить", "url": "https://adsense.google.com/", "code": "ca-pub-6333627116855311", "pays": "От $100 на банковский счёт"},
+    {"name": "Robokassa.kz", "what": "Оплаты в Казахстане и СНГ", "status": "Не активирован", "sites": "mechanica", "login": "уточнить", "url": "https://robokassa.kz/", "code": "", "pays": "На счёт ИП"},
+    {"name": "Instant Gaming", "what": "Партнёрка: доля с покупок по кнопкам «Купить дешевле»", "status": "Работает", "sites": "gamenexus", "login": "ваш аккаунт Instant Gaming", "url": "https://www.instant-gaming.com/en/partnership/", "code": "igr=gamer-bd16337", "pays": "Баланс в кабинете"},
+    {"name": "Kinguin Up", "what": "Партнёрка ключей Kinguin", "status": "Заявка на проверке", "sites": "gamenexus", "login": "kavvvaki@gmail.com", "url": "https://affiliate.kinguin.net/affiliates/login.php", "code": "после одобрения", "pays": "Из кабинета партнёра"},
+    {"name": "Cloudflare", "what": "Хостинг всех сайтов, защита этого кабинета", "status": "Работает (бесплатно)", "sites": "все", "login": "уточнить", "url": "https://dash.cloudflare.com/", "code": "", "pays": "—"}
+  ],
+  "secrets": [
+    ["GN_PADDLE_SECRET", "Оплата картой GameNexus", true],
+    ["GN_DISCORD_CLIENT_ID / GN_DISCORD_CLIENT_SECRET", "Вход через Discord на GameNexus", false],
+    ["GN_GOOGLE_CLIENT_ID / GN_GOOGLE_CLIENT_SECRET", "Вход через Google на GameNexus", false],
+    ["CLOUDFLARE_API_TOKEN", "Деплой всех сайтов", true]
+  ],
+  "admins": [
+    ["GameNexus: заявки Kaspi, жалобы, блокировки", "https://gamenexus.disserio.com/admin/"],
+    ["Normal Life Office: модерация жалоб", "https://normallife.disserio.com/api/admin"]
+  ]
+}
