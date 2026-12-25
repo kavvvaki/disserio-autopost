@@ -1,5 +1,6 @@
 // Roomtrace server-side renderer (runs in the Worker; also importable in Node for tests).
 import { adxBlock } from '../../tools/adx.mjs';
+import { QUIET } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import { CATALOG } from './app/catalog.js';
 import { isoSVG, tracePath } from './app/iso.js';
@@ -71,7 +72,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, con
 <link rel="canonical" href="${canon}">${altLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Roomtrace"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${OG[loc]}"><meta property="og:image" content="${origin}${ogImage || `/og/${loc}.png`}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E9EEE7">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/piazzolla-${cyr ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-${cyr ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets['site.css']}">
@@ -89,7 +90,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 </div>
 </div></header>
 <main id="main">${body}</main>
-${adxBlock(ctx.site?.adsterra, ctx.loc)}
+${QUIET.test(path) ? '' : adxBlock(ctx.site?.adsterra, ctx.loc)}
 <footer class="foot"><div class="wrap">
 <div class="foot-brand">${LOGO}<div><b>Roomtrace</b><p>${esc(S.footer)}</p></div></div>
 <nav>${Object.entries(S.legal).map(([k, v]) => `<a href="${urls.page(loc, k)}">${esc(v)}</a>`).join('')}<a href="${urls.rooms(loc)}">${esc(S.nav.rooms)}</a><a href="mailto:info@soavtor.org">info@soavtor.org</a></nav>

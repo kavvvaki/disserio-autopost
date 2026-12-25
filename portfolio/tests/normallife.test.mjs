@@ -51,3 +51,20 @@ test('complaint screening rejects links, phone numbers, insults and accepts plai
   assert.equal(screen('call me +7 912 345 67 89 tonight'), 'number');
   assert.equal(screen('this office is shit and slow'), 'words');
 });
+test('service pages carry no ad code, other pages do', async () => {
+  const c = { locales: cfg.locales, loc: 'en', L: en, assets: {}, origin: 'https://x', adsterra: cfg.ads.adsterra, adsense: cfg.ads.adsense };
+  for (const p of ['privacy', 'terms', 'contact']) { const h = (await R.route(c, `/en/${p}/`)).html; assert.ok(!/data-adx|adsbygoogle/.test(h), p); }
+  assert.ok(!/data-adx|adsbygoogle/.test(R.notFound(c))); assert.match((await R.route(c, '/en/')).html, /data-adx/);
+});
+test('the home page does not deny the public complaint book', async () => {
+  const h = (await R.route({ locales: cfg.locales, loc: 'en', L: en, assets: {}, origin: 'https://x' }, '/en/')).html.replace(/<script[\s\S]*?<\/script>/g, '');
+  assert.ok(!/not published anywhere/.test(h)); assert.match(h, /class="c-book"><a href="\/en\/complaints\/"/);
+});
+test('the picture of a decision uses the same answers as the page', async () => {
+  const { readFileSync } = await import('node:fs'); const s = readFileSync(new URL('../sites/normal-office/app/app.js', import.meta.url), 'utf8');
+  assert.equal((s.match(/decide\(app, s\.r, s\.g\)/g) || []).length, 2); assert.ok(!/Oswald|Plex Sans/.test(s));
+});
+test('dark and light theme: button and early choice on every page, labels in every language', async () => {
+  const { THEME_LABEL } = await import('../tools/theme.mjs'); assert.deepEqual(Object.keys(THEME_LABEL).sort(), [...cfg.locales].sort());
+  const h = (await R.route({ locales: cfg.locales, loc: 'en', L: en, assets: {}, origin: 'https://x' }, '/en/about/')).html; assert.match(h, /data-theme-btn/); assert.ok(h.indexOf("getItem('nlo.theme')") < h.indexOf('rel="stylesheet"'));
+});

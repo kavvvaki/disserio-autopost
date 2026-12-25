@@ -1,5 +1,6 @@
 // Normal Life Office: a satirical ministry. Static pages; the forms, queue and documents run in app/app.js.
-import { adxBlock } from '../../tools/adx.mjs';
+import { siteAds } from '../../tools/siteads.mjs';
+import { themeHead, themeButton } from '../../tools/theme.mjs';
 import './lang.mjs';
 import { DEPTS, APPS, CERTS, REASONS, CLAUSES, NEXT, APPEAL_LEVELS, STEPS } from './data.mjs';
 import { CASES, TEST, LEVELS, MAZE } from './extra.mjs';
@@ -41,9 +42,12 @@ const ICON = {
 };
 const icon = (k, s = 28) => `<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 // The office seal: double ring, text on a circle, star. Used as logo, favicon and on every document.
-export const seal = (text, size = 120, cls = 'seal') => { const id = `s${Math.abs([...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}`; return `<svg class="${cls}" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><defs><path id="${id}" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="2"/><text font-family="Oswald,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="currentColor"><textPath href="#${id}" textLength="268" lengthAdjust="spacingAndGlyphs">${esc(text)} ★ ${esc(text)} ★</textPath></text><path d="M60 41l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L60 69.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="currentColor"/></svg>`; };
+export const seal = (text, size = 120, cls = 'seal') => { const id = `s${Math.abs([...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}`; return `<svg class="${cls}" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><defs><path id="${id}" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="2"/><text font-family="Sora,Manrope,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1" fill="currentColor"><textPath href="#${id}" textLength="268" lengthAdjust="spacingAndGlyphs">${esc(text)} ★ ${esc(text)} ★</textPath></text><path d="M60 41l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L60 69.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="currentColor"/></svg>`; };
 
 const pic = (name, cls = '', w = 896, h = 896, eager = false) => `<img class="${cls}" src="/img/${name}.webp" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="this.classList.add('img-off')">`;
+// "Written by the editors." only: the second sentence ("your complaints are not published anywhere") is untrue since the public book opened.
+const first = (t) => /^[^.。।]+[.。।]/.exec(t)?.[0] || t.split(' ')[0];
+const NO_ADS = /\/(privacy|terms|contact|404)\/$/; // no ad code at all on service pages
 function shell(ctx, { title, description, path, alts, body, ld = [], robots, page = '' }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
   const canon = `${origin}${path}`;
@@ -64,8 +68,8 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
 <meta name="theme-color" content="#0c1f19">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/${CYR.has(loc) ? 'manrope-cyrillic' : 'sora-latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>${page === 'home' ? '<link rel="preload" href="/img/hero.webp" as="image">' : ''}
-<link rel="stylesheet" href="${assets['site.css']}">
-${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
+${themeHead('nlo.theme')}<link rel="stylesheet" href="${assets['site.css']}">
+${ctx.adsense && !NO_ADS.test(path) ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 </head>
 <body>
@@ -74,13 +78,13 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <header class="top"><div class="wrap top-in">
 <a class="logo" href="${urls.home(loc)}">${seal('N·L·O', 34, 'logo-seal')}<span><b>${esc(S.name)}</b><small>${esc(S.tagline)}</small></span></a>
 <nav class="nav" aria-label="main">${nav.map(([k, h, t]) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
-<div class="top-tools"><button class="music" type="button" data-music aria-pressed="false" title="${esc(S.music)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span class="sr">${esc(S.music)}</span></button>
+<div class="top-tools">${themeButton(loc, 'music')}<button class="music" type="button" data-music aria-pressed="false" title="${esc(S.music)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg><span class="sr">${esc(S.music)}</span></button>
 <details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div class="lang-menu">${langs}</div></details></div>
 </div></header>
 <main id="main">
 ${body}
 </main>
-${adxBlock(ctx.adsterra, loc)}
+${NO_ADS.test(path) ? '' : siteAds({ ads: { adsterra: ctx.adsterra } }, loc, path)}
 <footer class="foot"><div class="wrap foot-in">
 <div class="foot-brand">${seal(L.doc.stampText, 64, 'foot-seal')}<p>${esc(S.footer)}</p><p class="hours" data-hours><b>${esc(S.hours)}:</b> ${esc(S.hoursText)} · <span data-hours-state>${esc(S.closed)}</span></p></div>
 <nav aria-label="footer"><a href="${urls.certs(loc)}">${esc(S.nav.certs)}</a><a href="${urls.queue(loc)}">${esc(S.nav.queue)}</a><a href="${urls.board(loc)}">${esc(X.nav.board)}</a><a href="${urls.wizard(loc)}">${esc(X.nav.wizard)}</a><a href="${urls.gni(loc)}">${esc(X.nav.gni)}</a><a href="${urls.book(loc)}">${esc(X.nav.book)}</a>${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}<a href="https://disserio.com/">${esc(S.more)}</a></nav>
@@ -124,7 +128,7 @@ function home(ctx) {
 <section class="wrap band hall2"><figure class="window-pic">${pic('window', '', 896, 896)}<figcaption><b>${esc(F.window)}</b><span>${esc(F.windowLead)}</span></figcaption></figure>
 <div class="notices"><h2>${esc(F.notices)}</h2><p class="sub">${esc(F.noticesLead)}</p><ul class="board-pins" data-notes>${F.notes.map((n, i) => `<li style="--r:${[-3, 2, -1.5, 3.5, -2.5, 1, -4, 2.5][i]}deg">${esc(n)}</li>`).join('')}</ul></div></section>
 <section class="wrap band complaint v2"><div class="complaint-in"><h2>${esc(F.complaint)}</h2><p>${esc(F.complaintLead)}</p><form data-complaint><textarea name="c" rows="3" maxlength="400" placeholder="${esc(F.complaintPh)}" required></textarea><button class="btn stamp-btn" type="submit">${esc(F.complaintBtn)}</button></form><p class="filed" data-filed aria-live="polite"></p><p class="archive-n" data-archive>${esc(XC.mine0)}</p></div>
-<div class="c-wall"><h3>${esc(XC.ed)}</h3><ul>${XC.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="c-note">${esc(XC.edNote)}</p></div></section>
+<div class="c-wall"><h3>${esc(XC.ed)}</h3><ul>${XC.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="c-note">${esc(first(XC.edNote))}</p><p class="c-book"><a href="${urls.book(loc)}">${esc(XH.bookT)} →</a></p></div></section>
 <section class="wrap band"><h2>${esc(H.how)}</h2><ol class="steps">${H.steps.map(([t, d]) => `<li><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('')}</ol></section>
 <section class="wrap band"><h2>${esc(H.certs)}</h2><p class="sub">${esc(H.certsLead)}</p><ul class="certs">${CERTS.slice(0, 8).map((c) => certCard(loc, c)).join('')}</ul></section>`;
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: L.site.name, url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
@@ -220,7 +224,7 @@ function decisionPage(ctx) {
 function testPage(ctx) {
   const { loc, L } = ctx; const T = (XS[loc] || XS.en).test;
   const body = `<div class="wrap narrow page-head">${crumbs([[L.site.name, urls.home(loc)], [T.h1, urls.test(loc)]])}<h1>${esc(T.h1)}</h1><p class="lead">${esc(T.lead)}</p></div>
-<section class="wrap narrow quiz" data-test><noscript><p>JavaScript is required for the test.</p></noscript></section>`;
+<section class="wrap narrow quiz" data-test><noscript><p><a href="${urls.apply(loc)}">${esc(L.site.nav.apply)}</a></p></noscript></section>`;
   return shell(ctx, { title: T.title, description: T.description, path: urls.test(loc), alts: alt(ctx, urls.test), body, page: 'test' });
 }
 function appealPage(ctx) {
@@ -334,7 +338,7 @@ export function llmsTxt(origin, locales) {
 
 > A satirical "government office" where you apply for things that ought to be normal (affordable rent, a weekend, a doctor before 2040) and get an official-looking rejection with a stamp, a case number and a legal-sounding reason. Made by Disserio. Nothing here is a real agency, form or decision.
 
-Everything runs in the visitor's browser: names and text typed into forms are not sent to a server. Shared decision links carry only the form type, the typed name and the case number. Available in ${locales.length} languages; each page has a language switcher and hreflang links.
+Everything runs in the visitor's browser: names and text typed into applications and certificates are not sent to a server. The exceptions: anonymous counters for the Normality Index and complaints a visitor sends to the public book. Shared decision links carry only the form type, the typed name and the case number. Available in ${locales.length} languages; each page has a language switcher and hreflang links.
 
 ## Tools
 

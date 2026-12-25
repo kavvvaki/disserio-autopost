@@ -10,7 +10,7 @@
 - `mark-tile.svg` / `favicon.svg` — знак на плитке; `mark.svg` — только блоки; `favicon.ico` — 16/32/48.
 - `png/` — иконки 16–1024, apple-touch-icon (180, на всю площадь), maskable 192/512, логотипы со словом, og-image 1200×630.
 - `logo-horizontal-*.svg` — знак со словом (шрифт Unbounded, OFL).
-- `units/*.svg` — у всех сайтов один знак.
+- `units/` — свой значок у каждого сайта услуг и инструментов (с 25.12.2026): `.svg`, `.ico`, `-180.png`. Рисует `make_unit_icons.py`; знак Disserio остаётся у портала и в шапке.
 - Собрать заново: `python3 v3/make_mark.py && python3 v3/build_assets.py` (нужен Playwright).
 - `archive-v2/`, `archive-cube-v1/` — прошлые варианты.
 

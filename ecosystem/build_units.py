@@ -324,7 +324,10 @@ def main():
                 shutil.copytree(os.path.join(ROOT, "sites", uid, "assets"), os.path.join(d, "assets"))
             idx = {"/": page_indexable(u, u.get("home"))}
         src = os.path.join(BRAND, "units", f"{uid}.svg"); shutil.copy(src if os.path.exists(src) else os.path.join(BRAND, "mark-tile.svg"), os.path.join(d, "favicon.svg"))
-        shutil.copy(os.path.join(BRAND, "favicon.ico"), os.path.join(d, "favicon.ico"))   # знак v3: иконка для поисковиков (48/32/16)
+        # свой значок у каждого сайта (владелец, 25.12.2026): его берут Google, Яндекс, Bing и экран телефона. Рисует DISSERIO/BRAND/make_unit_icons.py
+        ico = os.path.join(BRAND, "units", f"{uid}.ico"); shutil.copy(ico if os.path.exists(ico) else os.path.join(BRAND, "favicon.ico"), os.path.join(d, "favicon.ico"))
+        tch = os.path.join(BRAND, "units", f"{uid}-180.png")
+        if os.path.exists(tch): os.makedirs(os.path.join(d, "assets"), exist_ok=True); shutil.copy(tch, os.path.join(d, "assets", "apple-touch-icon.png")); shutil.copy(tch, os.path.join(d, "apple-touch-icon.png"))
         # для отдельного Worker «только статика» на каждый сайт (D-P0-7): заголовки и страница 404 — файлами
         open(os.path.join(d, "_headers"), "w", encoding="utf-8").write(headers_file(u["host"]))
         own = bool(sb and getattr(sb, "OWN_PAGES", False))   # сайт сам собирает все свои страницы (и свою 404)
