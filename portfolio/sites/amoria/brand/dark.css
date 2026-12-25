@@ -16,6 +16,9 @@
 .foot :is(p,a){--mut:#6F5A63}[data-theme=dark] .foot :is(p,a){--mut:#C9B2B6}
 [data-theme=dark] :is(.logo .mark,.btn.light,.chip.light,.sign-row .gl,.more-links a,.zgrid .gl,.gl.huge,.pair-list .gl,.key-msg,.convo li.locked,.steps.dark li::before,.strengths .spark,.foot nav a:hover){color:var(--rose-d)}
 [data-theme=dark] :is(.cat-art,.metric-art,.tl-art,.th-art) svg{stroke:var(--rose-d)}[data-theme=dark] :is(.cat-art,.tl-art,.th-art) .t{fill:var(--rose-d)}
-[data-theme=dark] .btn.light{color:#5A1A2E}
+[data-theme=dark] :is(.btn,.chip).light{color:#5A1A2E!important}
 [data-theme=dark] .sign-row .el-fire .gl{color:#F0957F}[data-theme=dark] .sign-row .el-earth .gl{color:#CFC98A}[data-theme=dark] .sign-row .el-air .gl{color:#A9BDE0}[data-theme=dark] .sign-row .el-water .gl{color:#8CC3D6}
 .cat-n{color:var(--plum-2)}
+/* longer texts */
+.duo-x{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-bottom:34px}.who{padding:26px 28px;border-radius:var(--r-l);background:var(--card);border:1px solid var(--line)}.who h2{font:400 26px/1.1 var(--serif);margin:0 0 10px}.who p{margin:0 0 10px}.who ul{margin:0;padding-inline-start:18px}.who li{margin:8px 0}
+.note-x{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;margin-block:44px}.note-x h2{margin:0}.note-x p{margin:0 0 12px;max-width:66ch}@media (max-width:760px){.note-x{grid-template-columns:1fr}}

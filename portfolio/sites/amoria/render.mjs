@@ -18,6 +18,10 @@ export const ALL_LOCALES = [...BASE, ...MORE].filter((l) => existsSync(new URL(`
 const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia', ja: '日本語', zh: '中文', ko: '한국어', ar: 'العربية', hi: 'हिन्दी', he: 'עברית', fa: 'فارسی', th: 'ไทย', bn: 'বাংলা', cs: 'Čeština', sv: 'Svenska', da: 'Dansk', nb: 'Norsk', fi: 'Suomi', hu: 'Magyar', ro: 'Română', el: 'Ελληνικά', bg: 'Български', sk: 'Slovenčina', hr: 'Hrvatski', sr: 'Српски', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', ms: 'Bahasa Melayu', sw: 'Kiswahili' };
 const RTL = new Set(['ar', 'he', 'fa']);
 const OG = { en: 'en_US', ru: 'ru_RU', uk: 'uk_UA', kk: 'kk_KZ', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', nl: 'nl_NL', pl: 'pl_PL', tr: 'tr_TR', vi: 'vi_VN', id: 'id_ID' };
+// Longer texts live apart from the interface: a language gets these sections as soon as its file exists.
+const X = {}; for (const f of readdirSync(new URL('./extra/i18n/', import.meta.url))) if (f.endsWith('.mjs')) X[f.slice(0, -4)] = (await import(new URL(`./extra/i18n/${f}`, import.meta.url).href)).default;
+const note = (loc, k) => { const x = X[loc]?.pages[k]; return x ? `<section class="wrap note-x"><h2>${esc(x[0])}</h2><div>${x[1].map((p) => `<p>${esc(p)}</p>`).join('')}</div></section>` : ''; };
+const yearsOf = (i) => [0, 1, 2, 3, 4, 5].map((k) => 1960 + i + k * 12).join(', '); // 1960 was a year of the Rat
 const PAGES = ['about', 'privacy', 'terms', 'contact'];
 export const CATS = ['zodiac', 'names', 'love', 'values', 'money', 'home', 'closeness', 'goals', 'intimacy'];
 
@@ -223,9 +227,9 @@ function secretPage(ctx, deck = 'all') {
   const items = [['Amoria', urls.home(loc)], [h1, path]];
   const body = `<section class="page-head wrap secret-head">${crumbs(items)}<div class="sh-grid"><div><h1>${esc(h1)}${adult ? ` <span class="badge">${esc(L.common.adult)}</span>` : ''}</h1><p class="lead">${esc(adult ? L.cats.intimacy[1] : S.lead)}</p>
 <ol class="steps dark">${S.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p class="meta">${esc(S.privacy)}</p></div>${img(adult ? 'intimacy' : 'secret', '', 'sh-img')}</div></section>
-<section class="wrap secret" data-secret="${deck}"${adult ? ' data-adult' : ''}><noscript>${esc(S.error)}</noscript></section>`;
+<section class="wrap secret" data-secret="${deck}"${adult ? ' data-adult' : ''}><noscript>${esc(S.error)}</noscript></section>${note(loc, adult ? 'intimacy' : 'secret')}`;
   const cfg = { t: { secret: S, wishes: L.wishes, report: { more: S.more } }, deck, free: FREE_WISHES, total: WISHES };
-  return shell(ctx, { title: adult ? `${L.cats.intimacy[0]} 18+ — ${S.title}` : S.title, description: S.description, path, body, page: 'secret', ld: [crumbLd(ctx, items)], cfg });
+  return shell(ctx, { title: adult ? `${L.cats.intimacy[0]} 18+ — ${S.title}` : S.title, description: adult ? `${L.cats.intimacy[1]} ${S.description}`.slice(0, 200) : S.description, path, body, page: 'secret', ld: [crumbLd(ctx, items)], cfg });
 }
 
 // ---------- zodiac ----------
@@ -275,9 +279,11 @@ ${checkBlock(ctx)}`;
 function cpairPage(ctx, a, b) {
   const { loc, L } = ctx; const Z = L.signs; const r = chinesePair(a, b); const A = L.animal[a], B = L.animal[b];
   const title = fill(Z.animalPairTitle, { a: A, b: B });
+  const E = X[loc]; const who = E && [...new Set([a, b])].map((i) => { const t = E.animal[ANIMALS[i]]; return `<div class="who"><h2>${esc(L.animal[i])}</h2><p>${esc(t[0])}</p><p><b>${esc(E.inLove)}.</b> ${esc(t[1])} ${esc(t[2])}</p><p class="meta">${esc(E.years)}: ${yearsOf(i)}</p></div>`; }).join('');
+  const more = E ? `<section class="wrap duo-x">${who}<div class="who"><h2>${esc(E.together)}</h2><p>${esc(E.rel[r.rel][0])}</p></div><div class="who"><h2>${esc(E.ask)}</h2><ul>${E.rel[r.rel][1].map((q) => `<li>${esc(q)}</li>`).join('')}</ul></div></section><section class="wrap note-x"><h2>${esc(E.whyT)}</h2><div><p>${esc(E.why)}</p><p>${esc(E.yearsNote)}</p></div></section>` : '';
   const items = [['Amoria', urls.home(loc)], [Z.chineseTitle, urls.chinese(loc)], [`${A} + ${B}`, urls.cpair(loc, a, b)]];
   const body = `<section class="page-head wrap">${crumbs(items)}<div class="pair-hero"><div><h1>${esc(title)}</h1><p class="lead">${esc(L.chineseRel[r.rel])}</p></div>${bond(r.score, { a: A, b: B, size: 'm' })}</div></section>
-<section class="wrap pair-text"><article><h2>${esc(Z.tip)}</h2><p>${esc(L.tips[(a * 5 + b) % L.tips.length])}</p></article><aside class="tip"><b>${esc(L.cats.zodiac[0])}</b><p>${esc(L.cats.zodiac[1])}</p><a class="btn wine" href="${urls.signs(loc)}">${esc(Z.h1)}${ARROW}</a></aside></section>
+${more}<section class="wrap pair-text"><article><h2>${esc(Z.tip)}</h2><p>${esc(L.tips[(a * 5 + b) % L.tips.length])}</p></article><aside class="tip"><b>${esc(L.cats.zodiac[0])}</b><p>${esc(L.cats.zodiac[1])}</p><a class="btn wine" href="${urls.signs(loc)}">${esc(Z.h1)}${ARROW}</a></aside></section>
 <section class="wrap"><h2 class="h2s">${esc(Z.other)}</h2><ul class="pair-list compact">${L.animal.map((m, j) => j === b ? '' : `<li><a href="${urls.cpair(loc, a, j)}"><b>${esc(A)} + ${esc(m)}</b><strong>${chinesePair(a, j).score}%</strong></a></li>`).join('')}</ul></section>`;
   return shell(ctx, { title: `${title} — Amoria`, description: fill(Z.animalPairDesc, { a: A, b: B, n: r.score }), path: urls.cpair(loc, a, b), body, page: 'signs', ld: [crumbLd(ctx, items)] });
 }
@@ -287,7 +293,7 @@ function gamePage(ctx) {
   const { loc, L } = ctx; const G = L.game;
   const items = [['Amoria', urls.home(loc)], [G.h1, urls.game(loc)]];
   const body = `<section class="page-head wrap game-head">${crumbs(items)}<div class="th-grid"><div><h1>${esc(G.h1)}</h1><p class="lead">${esc(G.lead)}</p></div>${img('game', '', 'gh-img')}</div></section>
-<section class="wrap game" data-game><div class="g-stats">${['love', 'money', 'calm'].map((k) => `<div class="g-stat g-${k}"><span>${esc(G.stats[k])}</span><span class="g-bar"><i style="width:50%"></i></span></div>`).join('')}</div><div class="g-stage"><button class="btn wine big" type="button" data-gstart>${esc(G.start)}${ARROW}</button></div></section>`;
+<section class="wrap game" data-game><div class="g-stats">${['love', 'money', 'calm'].map((k) => `<div class="g-stat g-${k}"><span>${esc(G.stats[k])}</span><span class="g-bar"><i style="width:50%"></i></span></div>`).join('')}</div><div class="g-stage"><button class="btn wine big" type="button" data-gstart>${esc(G.start)}${ARROW}</button></div></section>${note(loc, 'game')}`;
   return shell(ctx, { title: G.title, description: G.description, path: urls.game(loc), body, page: 'game', ld: [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'VideoGame', name: G.h1, genre: 'Simulation', gamePlatform: 'Web browser', inLanguage: loc, isAccessibleForFree: true }], cfg: { t: { game: G }, scenes: SCENES } });
 }
 function reportPage(ctx) {

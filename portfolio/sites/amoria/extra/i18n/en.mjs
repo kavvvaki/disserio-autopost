@@ -1,0 +1,31 @@
+export default {
+  who: 'What they are like', inLove: 'In love', years: 'Years of birth', yearsNote: 'The Chinese year begins at the new moon in late January or February. If you were born before it, take the previous animal.', together: 'Living together', ask: 'Talk about it tonight', whyT: 'Where the number comes from',
+  why: 'The score follows the traditional wheel of twelve animals: triads and secret friends get the most, animals that stand opposite each other the least. It is a custom and a game, not a prediction: for real answers take a test for two.',
+  animal: {
+    rat: ['Quick, observant, knows where everything is and what it costs.', 'Loves by taking care of details: remembers your size, your stop and your grandmother’s birthday.', 'Gets anxious when plans are vague and money is not discussed.'],
+    ox: ['Calm, stubborn and reliable: says little and does what was promised.', 'Loves by staying. Big words are rare, but the shelf is up and the car is washed.', 'Shuts down when rushed or when a decision is changed at the last minute.'],
+    tiger: ['Bold and warm-hearted, hates being told what to do.', 'Loves openly and loudly, defends you before asking who was right.', 'Burns out from routine and small rules.'],
+    rabbit: ['Gentle, tactful, with good taste and a dislike of quarrels.', 'Loves through comfort: tea, a blanket and a quiet evening are declarations.', 'Hides offence behind “everything is fine”, so it is better to ask twice.'],
+    dragon: ['Bright, generous, used to thinking big.', 'Loves with gestures: a trip instead of a postcard.', 'Needs admiration and is hurt by indifference more than by criticism.'],
+    snake: ['Thoughtful and intuitive, sees more than they say.', 'Loves deeply and privately, and chooses for a long time.', 'Cannot stand lies, even small and kind ones.'],
+    horse: ['Lively, sociable, always on the way somewhere.', 'Loves by sharing an adventure: the best date is a road.', 'Feels trapped when every hour is planned.'],
+    goat: ['Soft, creative, sensitive to the mood in the room.', 'Loves with tenderness and expects tenderness back, in words too.', 'Takes a sharp tone to heart even when the words were about dishes.'],
+    monkey: ['Witty, inventive, finds a way out of anything.', 'Loves by making you laugh, even in the middle of a quarrel.', 'Jokes when it is time to be serious.'],
+    rooster: ['Honest, organised, notices what is out of place.', 'Loves by improving your life, sometimes without asking.', 'Criticises easily and takes criticism hard.'],
+    dog: ['Loyal, fair, on the side of the weak.', 'Loves for good: a friend first, a partner forever.', 'Worries in advance and needs to hear that all is well.'],
+    pig: ['Kind, generous, enjoys food, home and people.', 'Loves wholeheartedly and forgives quickly.', 'Finds it hard to say no and gets tired in silence.'],
+  },
+  rel: {
+    trine: ['You will probably agree on the pace of life: when to save, when to go, whom to invite. The risk is another one: with so much agreement, nobody notices what has been put off for years.', ['What have we been putting off because everything is fine anyway?', 'What would we change if we lived in another city?', 'Who of us gives in more often, and do they mind?']],
+    secret: ['You help each other quietly and without scores. It is a good base for a home; just do not forget to say aloud what each of you thinks the other already knows.', ['What do you do for me that I have never thanked you for?', 'What do you wish I would notice myself?', 'When did you last feel completely at ease?']],
+    clash: ['Your instincts pull in different directions, so ordinary things need agreements: money, order, guests, silence. Couples like this last when they argue about the matter and not about character.', ['Which rule at home annoys you the most?', 'How do you want me to behave when you are angry?', 'What do we do better because we are different?']],
+    same: ['You understand each other at half a word and step on the same rake together. Share the duties you both dislike, otherwise they will be nobody’s.', ['Which habit of mine do you recognise in yourself?', 'What do we both avoid?', 'Who will be the calm one next time?']],
+    tension: ['What one calls care, the other may call control. It works if you explain what a gesture means instead of waiting for it to be guessed.', ['Which of my habits did you misunderstand at first?', 'What makes you feel respected?', 'What should we never joke about?']],
+    neutral: ['The wheel gives you neither a gift nor an obstacle: everything depends on habits. That is good news, because habits can be chosen.', ['Which tradition of our own shall we start?', 'What is one thing you want more of this month?', 'How do you like to make up after a quarrel?']],
+  },
+  pages: {
+    secret: ['Why it works', ['Many wishes stay unspoken not because they are strange, but because it is awkward to go first. Here nobody goes first: each of you answers alone, and only the points where both said yes are opened.', 'A “no” and a “maybe” are never shown to the other person, not even a count of them. If nothing matched, you will see just that, without details.', 'Do not turn the result into a contract. A match is a reason to talk: what exactly do you both mean, when and on what terms. Anyone may change their mind at any moment.']],
+    game: ['What the game is about', ['You live through ten years as a couple in a few minutes: the first flat, a job offer in another city, a sick parent, a forgotten anniversary. Every choice moves three scales: love, money and calm.', 'There is no perfect path. Money bought at the price of evenings together is missing somewhere else, and peace at any price also has a price.', 'Play it together and choose aloud: the places where you want different buttons are more interesting than the ending.']],
+    intimacy: ['How to talk about it', ['Choose a calm moment, not the bedroom and not the end of a quarrel. Agree beforehand that any answer is fine and that nothing has to happen.', 'Say “I would like” instead of “you never”. One wish at a time is enough.', 'A “no” is an answer to an idea, not to you. If the subject hurts every time, a couples therapist or a sexologist can help; this is an ordinary thing to ask for.']],
+  },
+};
