@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import CFG from './site.config.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
+import { adNote } from '../../tools/adtext.mjs';
 import EN from './i18n/en.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -55,7 +56,7 @@ function game(ctx, g) {
 <section class="w rules"><div><h2>${esc(T.rules)}</h2>${li(X.rules)}</div><div><h2>${esc(T.tips)}</h2>${li(X.tips)}</div></section><section class="w more"><h2>${esc(T.more)}</h2><div class="tiles">${GAMES.filter((x) => x !== g).map((x) => tile(ctx, x, 1)).join('')}</div></section>`, ld: [crumbs(ctx, [[n, path]]), { '@context': 'https://schema.org', '@type': ['VideoGame', 'WebApplication'], name: n, url: ctx.origin + path, description: X.description, inLanguage: loc, applicationCategory: 'GameApplication', operatingSystem: 'Any', gamePlatform: 'Web browser', playMode: 'SinglePlayer', isAccessibleForFree: true }] });
 }
 const how = (ctx) => { const { loc, L } = ctx, W = L.how; return shell(ctx, { title: `${W.title} | Orbiddle`, description: W.description, path: urls.page(loc, 'how'), f: (l) => urls.page(l, 'how'), page: 'how', body: `<div class="w pg txt"><h1>${esc(W.h)}</h1>${W.secs.map(([h, p]) => `<section><h2>${esc(h)}</h2>${p.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`).join('')}</div>`, ld: [crumbs(ctx, [[W.h, urls.page(loc, 'how')]])] }); };
-const simple = (ctx, p) => { const { loc, L } = ctx, [h, ...t] = L.pages[p]; return shell(ctx, { title: `${h} | Orbiddle`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'simple', body: `<div class="w pg txt"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}</div>` }); };
+const simple = (ctx, p) => { const { loc, L } = ctx, [h, ...t] = L.pages[p]; return shell(ctx, { title: `${h} | Orbiddle`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'simple', body: `<div class="w pg txt"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}${adNote(CFG, loc, p)}</div>` }); };
 export const notFound = (ctx) => shell(ctx, { title: '404 | Orbiddle', description: ctx.L.home.description, path: urls.home(ctx.loc), body: `<div class="w pg"><h1>404</h1><p><a class="btn" href="${urls.home(ctx.loc)}">${esc(ctx.L.nav.home)}</a></p></div>`, page: 'simple', robots: 'noindex' });
 
 export async function route(ctx, path) { const p = path.replace(`/${ctx.loc}/`, '').replace(/\/$/, ''), g = GAMES.find((x) => SLUG[x] === p); if (!p) return { html: home(ctx) }; if (g) return { html: game(ctx, g) }; if (p === 'how') return { html: how(ctx) }; if (FOOT.includes(p)) return { html: simple(ctx, p) }; return { status: 404, html: notFound(ctx) }; }

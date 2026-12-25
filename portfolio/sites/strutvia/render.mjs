@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import CFG from './site.config.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
+import { adNote } from '../../tools/adtext.mjs';
 import EN from './i18n/en.mjs';
 import { TASKS, RIDE } from './engine/tasks.mjs';
 import { KINDS } from './engine/kinds.mjs';
@@ -73,7 +74,7 @@ function why(ctx) {
 <div class="w pg after"><div id="mats" role="group" aria-label="${esc(L.build.matsL)}">${MATS.map((m) => `<button type="button" data-m="${m}" aria-pressed="${m === 'steel'}">${esc(L.build.mats[m])}</button>`).join('')}</div><div class="ctl"><label class="rng"><span>${esc(Y.length)} <b id="len"></b></span><input type="range" id="length" min="1" max="12" value="4" step="0.5"></label><label class="rng"><span>${esc(Y.force)} <b id="now"></b></span><input type="range" id="force" min="-100" max="100" value="0"><small><span>${esc(Y.push)}</span><span>${esc(Y.pull)}</span></small></label></div><dl class="lims"><div class="pl"><dt>${esc(Y.ft)}</dt><dd id="ft"></dd></div><div class="ps"><dt>${esc(Y.fc)}</dt><dd id="fc"></dd></div></dl><section class="half"><h2>${esc(Y.bendH)}</h2><p>${esc(Y.bend)}</p></section><section class="half"><div><h2>${esc(Y.triH)}</h2><p>${esc(Y.tri)}</p></div><div class="toys">${toy('sq', Y.sq)}${toy('tr', Y.tr)}</div></section></div>` });
 }
 const how = (ctx) => { const { loc, L } = ctx, W = L.how; return shell(ctx, { title: `${W.title} | Strutvia`, description: W.description, path: urls.page(loc, 'how'), f: (l) => urls.page(l, 'how'), page: 'how', body: `<div class="w pg txt"><h1>${esc(W.h)}</h1>${W.secs.map(([h, p]) => `<section><h2>${esc(h)}</h2>${p.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`).join('')}<section><h2>${esc(W.src)}</h2><ul class="src">${SRC.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></section></div>`, ld: [crumbs(ctx, [[W.h, urls.page(loc, 'how')]])] }); };
-const simple = (ctx, p) => { const { loc, L } = ctx, [h, t] = L.pages[p]; return shell(ctx, { title: `${h} | Strutvia`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'simple', body: `<div class="w pg txt"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}</div>` }); };
+const simple = (ctx, p) => { const { loc, L } = ctx, [h, t] = L.pages[p]; return shell(ctx, { title: `${h} | Strutvia`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'simple', body: `<div class="w pg txt"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}${adNote(CFG, loc, p)}</div>` }); };
 export const notFound = (ctx) => shell(ctx, { title: '404 | Strutvia', description: ctx.L.home.description, path: urls.home(ctx.loc), body: `<div class="w pg"><h1>${esc(ctx.L.ui.nf)}</h1><p>${esc(ctx.L.ui.nfT)}</p><p><a class="btn" href="${urls.home(ctx.loc)}">${esc(ctx.L.ui.back)}</a></p></div>`, page: 'simple', robots: 'noindex' });
 
 const PAGE = { build, kinds, why, how };

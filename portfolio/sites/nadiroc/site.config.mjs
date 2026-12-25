@@ -9,6 +9,6 @@ export default {
   css: ['brand/fonts.css', 'brand/site.css'],
   scripts: { 'home.js': 'app/home.js', 'under.js': 'app/under.js', 'through.js': 'app/through.js', 'depths.js': 'app/depths.js' },
   rootBg: '#cbe05a',
-  ads: {}, // the large pop-up window and the usual blocks come with the site's own Adsterra keys (see tools/siteads.mjs)
+  ads: { adsterra: { native: 'c62202c2ed4aeb1ab6ce72d2fba8af1d', social: '4453dd78e70242ee0eb45e4aea3aaaac' } }, // the pop-up and the usual blocks come with the site's own Adsterra keys (see tools/siteads.mjs)
   indexnow: true,
 };

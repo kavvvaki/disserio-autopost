@@ -2,6 +2,7 @@
 // plum text, Noto Serif Display headlines with Mulish text. Pages are static; the tools run in app/app.js.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
+import { popOnly } from '../../tools/siteads.mjs';
 // Paid site (owner's rule): one native block at the bottom, never a pop-up or banner, and none where people take a test,
 // play, see a result or pay.
 const NO_ADS = new Set(['compat', 'secret', 'test', 'game', 'report']);
@@ -75,7 +76,7 @@ ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead
 <details class="burger"><summary aria-label="${esc(N.menu)}"><i></i><i></i></summary><div class="burger-menu">${nav.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}<a href="${urls.report(loc)}">${esc(N.report)}</a></div></details>
 </div></div></header>
 <main id="main">${body}</main>
-${NO_ADS.has(page) ? '' : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, pop: ctx.adsterra.pop, social: ctx.adsterra.social } : null, loc)}
+${NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, social: ctx.adsterra.social } : null, loc)}
 <footer class="foot"><div class="wrap foot-in">
 <div class="foot-brand"><a class="logo" href="${urls.home(loc)}">${MARK}<span>Amoria</span></a><p>${esc(L.footer.about)}</p></div>
 <nav aria-label="${esc(L.footer.links)}"><b>${esc(L.footer.links)}</b><a href="${urls.compat(loc)}">${esc(N.compat)}</a>${TEST_KEYS.map((k) => `<a href="${urls.test(loc, k)}">${esc(L.cats[k][0])}</a>`).join('')}<a href="${urls.intimacy(loc)}">${esc(L.cats.intimacy[0])}</a></nav>

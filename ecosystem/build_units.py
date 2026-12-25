@@ -357,6 +357,9 @@ def main():
         open(os.path.join(d, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
         if urls: open(os.path.join(d, "llms.txt"), "w", encoding="utf-8", newline="\n").write(llms(d, u, urls, cl.get("title", title), cl.get("ru", lead)))
         open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /api/\n" + (f"Sitemap: https://{u['host']}/sitemap.xml\n" if urls else "")); n += 1; rep.append((u["host"], len(items)))
+    import ads
+    adn = {u["host"]: ads.inject(os.path.join(OUT, u["host"]), uid_of(u)) for u in UNITS if os.path.isdir(os.path.join(OUT, u["host"]))}
+    print("реклама (Social Bar):", sum(1 for v in adn.values() if v), "сайтов,", sum(adn.values()), "страниц")
     shared_files([h for h, _ in rep])
     json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"собрано сайтов: {n}"); [print(" ", h, c) for h, c in rep]

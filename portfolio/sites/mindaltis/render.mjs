@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import CFG from './site.config.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
+import { adNote } from '../../tools/adtext.mjs';
 import { matrix, rng, TESTS } from './engine/items.mjs';
 import { figure } from './engine/draw.mjs';
 import EN from './i18n/en.mjs';
@@ -83,7 +84,7 @@ function how(ctx) {
   return shell(ctx, { title: `${W.title}`, description: W.description, path, f: (l) => urls.page(l, 'how'), page: 'how', ads: true, ld: [crumbs(ctx, L.nav.how, path)], body: `<div class="w txt"><h1>${esc(W.h)}</h1><p class="lead">${esc(W.lead)}</p>${W.secs.map(([h, ps]) => `<section><h2>${esc(h)}</h2>${ps.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`).join('')}<section><h2>${esc(W.srcH)}</h2><ol class="srcs">${SOURCES.map((_, i) => `<li>${src(i)}</li>`).join('')}</ol></section></div>` });
 }
 function simple(ctx, p) {
-  const { loc, L } = ctx, [h, ...ps] = L.pages[p], html = ps.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('');
+  const { loc, L } = ctx, [h, ...ps] = L.pages[p], html = ps.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('') + adNote(CFG, loc, p);
   return shell(ctx, { title: `${h} | Mindaltis`, description: ps[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<div class="w txt"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple' });
 }
 export const notFound = (ctx) => { const { loc, L } = ctx; return shell(ctx, { title: '404 | Mindaltis', description: L.home.description, path: urls.home(loc), body: `<div class="w txt"><h1>404</h1><p><a class="cta" href="${urls.home(loc)}">${esc(L.nav.tests)}</a></p></div>`, page: 'simple', robots: 'noindex' }); };

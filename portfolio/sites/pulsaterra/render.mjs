@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import CFG from './site.config.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
+import { adNote } from '../../tools/adtext.mjs';
 import EN from './i18n/en.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -64,7 +65,7 @@ function climate(ctx) {
 }
 const safety = (ctx) => { const { loc, L } = ctx, F = L.safety, path = urls.page(loc, 'safety'); return shell(ctx, { title: `${F.title} | Pulsaterra`, description: F.description, path, f: (l) => urls.page(l, 'safety'), page: 'safety', ld: [crumbs(ctx, [[F.h, path]])], body: `<div class="w pg"><h1>${esc(F.h)}</h1><p class="lead">${esc(F.lead)}</p><nav class="jump">${F.items.map(([id, h]) => `<a class="btn" href="#${id}">${esc(h)}</a>`).join('')}</nav>${F.items.map(([id, h, a, u]) => `<section id="${id}"><h2>${esc(h)}</h2><ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><a href="${u}" target="_blank" rel="noopener">${esc(F.src)}: Ready.gov</a></p></section>`).join('')}</div>` }); };
 const how = (ctx) => { const { loc, L } = ctx, W = L.how; return shell(ctx, { title: `${W.title} | Pulsaterra`, description: W.description, path: urls.page(loc, 'how'), f: (l) => urls.page(l, 'how'), page: 'how', body: `<div class="w pg txt"><h1>${esc(W.h)}</h1>${W.secs.map(([h, p]) => `<section><h2>${esc(h)}</h2>${p.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`).join('')}</div>`, ld: [crumbs(ctx, [[W.h, urls.page(loc, 'how')]])] }); };
-const simple = (ctx, p) => { const { loc, L } = ctx, [h, ...t] = L.pages[p]; return shell(ctx, { title: `${h} | Pulsaterra`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'simple', body: `<div class="w pg txt"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}</div>` }); };
+const simple = (ctx, p) => { const { loc, L } = ctx, [h, ...t] = L.pages[p]; return shell(ctx, { title: `${h} | Pulsaterra`, description: t[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), page: 'simple', body: `<div class="w pg txt"><h1>${esc(h)}</h1>${t.map((x) => `<p>${esc(x).replace(/[\w.]+@[\w.]+\w/, (m) => `<a href="mailto:${m}" dir="ltr">${m}</a>`)}</p>`).join('')}${adNote(CFG, loc, p)}</div>` }); };
 export const notFound = (ctx) => shell(ctx, { title: '404 | Pulsaterra', description: ctx.L.home.description, path: urls.home(ctx.loc), body: `<div class="w pg"><h1>404</h1><p><a class="btn" href="${urls.home(ctx.loc)}">${esc(ctx.L.nav.home)}</a></p></div>`, page: 'simple', robots: 'noindex' });
 
 const PAGE = { near, power, climate, safety, how };

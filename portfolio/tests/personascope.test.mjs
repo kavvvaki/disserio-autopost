@@ -49,8 +49,8 @@ test('every page renders in every locale; ads follow the paid-site rules', async
     assert.ok(!/\{[a-z]+\}|undefined|NaN|\[object/.test(text), `${p}: leftovers`);
     assert.ok(r.html.includes('rel="canonical"') && (r.html.match(/hreflang=/g) || []).length >= cfg.locales.length, `${p}: canonical and hreflang`);
     const ad = (r.html.match(/data-adx='([^']+)'/) || [])[1];
-    if (/\/(test\/[a-z]+|my-map|compare|full-report)\/$/.test(p)) assert.ok(!ad, `${p}: no ads on tests, map, comparison or payment`);
-    if (ad) { const c = JSON.parse(ad); assert.ok(c.n && !c.b && !c.m && !c.s && !c.sb, `${p}: native block only`); }
+    if (/\/(test\/[a-z]+|my-map|compare|full-report)\/$/.test(p)) assert.ok(p.includes('full-report') ? !ad : !JSON.parse(ad).n, `${p}: no blocks on tests, map or comparison, nothing at all on payment`);
+    if (ad) { const c = JSON.parse(ad); assert.ok(!c.b && !c.m && !c.s && c.sb === 's', `${p}: native block and the Social Bar only`); }
   }
   const nf = R.notFound({ locales: cfg.locales, loc: 'en', L: (await import('../sites/personascope/i18n/en.mjs')).default, assets: { 'site.css': '/a.css', 'app.js': '/a.js' }, origin: 'x' });
   assert.ok(nf.includes('noindex'));
