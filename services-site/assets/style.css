@@ -462,3 +462,6 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .sec>.kicker:not(.light),.more summary{color:#b4510a}
 .rev-none{grid-column:1/-1;padding:26px 28px;border-radius:18px;background:#fff;border:1px solid var(--line)}.rev-none p{margin:0;max-width:70ch}
 .nav{align-items:center}.sec:not(#atlasy)>.lead{color:var(--muted)}
+
+/* 404 */
+.nf .page-hero{min-height:100svh;display:grid;align-items:center}.nf .brand{margin-bottom:34px;display:inline-flex}.nf-links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}.nf-links[hidden]{display:none}.nf-links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:11px 18px;font-weight:600}.nf-links a:hover{background:rgba(255,255,255,.12)}
