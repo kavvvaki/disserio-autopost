@@ -142,3 +142,8 @@ html,body{overflow-x:clip}
 [hidden]{display:none!important}.rc-a{align-items:center}
 .ph-ico{background:var(--g,linear-gradient(135deg,#EDE7FF,#FFE4CF))!important}.ph-ico img{width:46%;max-width:150px;height:auto;filter:drop-shadow(0 14px 18px rgba(60,40,140,.25));transition:transform .3s}.hc:hover .ph-ico img,.hr:hover .ph-ico img{transform:scale(1.08) rotate(-4deg)}
 .hc .ph-ico{place-items:start center!important;padding-top:6%}.hc .ph-ico img{width:40%}
+.logo,.logo .mark{flex:none}.logo .mark{width:44px;height:44px}
+@media (max-width:1100px){.logo{margin-right:auto}}
+@media (max-width:640px){.logo .mark{width:36px;height:36px}.cta .btn{white-space:nowrap;padding-left:14px;padding-right:14px;font-size:15px;min-height:52px}}
+.btn.sec{margin:0}
+@media (max-width:1500px){.top-in{gap:14px}.search{min-width:0;width:230px}.nav>a,.dd>summary{padding:10px 11px}}
