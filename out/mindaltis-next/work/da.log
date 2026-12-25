@@ -3,3 +3,6 @@
 2026-12-25T23:00:58.769Z schema 54/54 stop 1072 tok 5.2/s 
 2026-12-25T23:24:42.177Z schema BROKEN Unexpected end of JSON input 0/48 length 6000 tok 4.6/s RAW {"tests.prime.2":"Kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun kun ku
 2026-12-25T23:29:48.205Z schema 48/48 stop 988 tok 5.1/s 
+2026-12-25T23:35:30.830Z schema 70/70 stop 1111 tok 4.9/s 
+2026-12-25T23:38:04.661Z schema 24/24 stop 457 tok 4.9/s 
+2026-12-25T23:40:01.656Z schema 17/17 stop 326 tok 4.6/s 
