@@ -6,7 +6,7 @@ import cfg from '../sites/vallisea/site.config.mjs';
 import { SPECIES } from '../sites/vallisea/data/species.mjs';
 import { toCsv, fromCsv, ics } from '../sites/vallisea/engine/diary.mjs';
 import { route, staticPaths, sitemapFiles, llmsTxt, fishName } from '../sites/vallisea/render.mjs';
-const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'water.js': '/w.js', 'diary.js': '/d.js', 'one.js': '/o.js' };
+const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'water.js': '/w.js', 'diary.js': '/d.js', 'one.js': '/o.js', 'pair.js': '/p.js' };
 const L = Object.fromEntries(await Promise.all(cfg.locales.map(async (l) => [l, (await import(`../sites/vallisea/i18n/${l}.mjs`)).default])));
 const paths = staticPaths(null, cfg.locales), pages = new Map();
 for (const p of paths) { const loc = p.split('/')[1]; pages.set(p, (await route({ locales: cfg.locales, loc, L: L[loc], assets, origin, adsense: null, adsterra: null }, p)).html); }
