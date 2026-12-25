@@ -43,7 +43,9 @@ const RTL = new Set(['ar', 'he', 'fa']);
 const CYR = new Set(['ru', 'uk', 'kk', 'bg', 'sr']);
 const PAGES = ['method', 'about', 'privacy', 'terms', 'contact'];
 const LISTS = ['short', 'coop', 'kids', 'party'];
-const NO_ADS = new Set(['home', 'collection', 'pro', 'catalog', 'account']);
+// Owner, 25.12.2026: ads must be visible. Banners (mid-page + above the footer) and the native block go on every page
+// except Pro and the account; mini-game screens keep the play area clear (the block sits below the game).
+const NO_ADS = new Set(['pro', 'account']);
 const POP_ONLY = new Set(['tables', 'guess', 'hl', 'year', 'swipe', 'roulette', 'tier', 'compare']);
 const PNAME = { pc: 'PC', ps: 'PlayStation', xbox: 'Xbox', switch: 'Nintendo Switch' };
 const VIBES = ['action', 'rpg', 'racing', 'adventure', 'sim', 'strategy', 'sports', 'puzzle'];
@@ -121,7 +123,7 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   const tabs = [nav[0], nav[1], nav[4], nav[5], nav[8]];
   const cur = (k) => (page === k || (k === 'catalog' && page === 'game') || (k === 'tabletop' && page === 'table') || (k === 'explore' && ['genre', 'platform', 'list', 'calendar', 'tools', 'swipe', 'roulette', 'tier', 'compare'].includes(page)) || (k === 'play' && ['guess', 'hl', 'year'].includes(page)) ? ' aria-current="page"' : '');
   const conf = { loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
-  const ad = POP_ONLY.has(page) || NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, social: ctx.adsterra.social } : null, loc);
+  const ad = NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? (POP_ONLY.has(page) ? { native: ctx.adsterra.native, b728: ctx.adsterra.b728, b300: ctx.adsterra.b300, b320: ctx.adsterra.b320, social: ctx.adsterra.social } : ctx.adsterra) : null, loc, { top: POP_ONLY.has(page) });
   const langBox = `<details class="lang"><summary aria-label="${esc(Nv.lang)}">${ico('globe')}<b>${NATIVE[loc] || loc}</b></summary><div class="lang-menu">${langs}</div></details>`;
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">

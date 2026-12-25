@@ -53,8 +53,10 @@ test('every page renders in every locale; ads follow the paid-site rules', async
     assert.ok(!/\{[a-z]+\}|undefined|NaN|\[object/.test(text), `${p}: leftovers`);
     assert.ok(r.html.includes('rel="canonical"') && (r.html.match(/hreflang=/g) || []).length >= cfg.locales.length, `${p}: canonical and hreflang`);
     const ad = (r.html.match(/data-adx='([^']+)'/) || [])[1];
-    if (/^\/[a-z]+\/((my-games|pro|games)\/)?$/.test(p)) assert.ok(p.includes('/pro/') ? !ad : !JSON.parse(ad).n, `${p}: no blocks on the deal, the list or catalog, nothing at all on Pro`);
-    if (ad) { const c = JSON.parse(ad); assert.ok(!c.b && !c.m && !c.s && c.sb === 's', `${p}: native block and the Social Bar only`); }
+    // Owner, 25.12.2026: ads visible on every page (banners + native + Social Bar), none on Pro, only the pop-up on the account page.
+    if (/\/pro\/$/.test(p)) assert.ok(!ad, `${p}: nothing at all on Pro`);
+    else if (/\/account\/$/.test(p)) assert.ok(ad && !JSON.parse(ad).n && !JSON.parse(ad).b, `${p}: only the pop-up on the account page`);
+    else if (ad) { const c = JSON.parse(ad); assert.ok(c.n === 'n' && c.b === 'y' && c.m === 'x' && c.s === 'z' && c.sb === 's', `${p}: banners, native block and the Social Bar`); }
   }
   assert.ok(R.notFound({ locales: cfg.locales, loc: 'en', L: Ls.en, assets: { 'site.css': '/a.css', 'app.js': '/a.js' }, origin: 'x' }).includes('noindex'));
 });
