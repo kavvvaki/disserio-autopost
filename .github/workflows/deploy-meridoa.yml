@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths: ['portfolio/sites/meridoa/**', 'portfolio/tools/meridoa/**', 'portfolio/deploy/meridoa/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-meridoa.yml']
   workflow_dispatch:
-  schedule: [{ cron: '20 4 * * *' }] # official travel advice changes daily
+  schedule: [{ cron: '20 4 * * *' }] # official travel advice changes daily; the build also takes the current month and year
 concurrency: { group: deploy-meridoa, cancel-in-progress: false }
-permissions: { contents: read }
+permissions: { contents: write } # the daily run saves the fresh data
 jobs:
   deploy:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
@@ -17,10 +17,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
       - run: npm ci
-      - name: Fresh travel advice
-        if: github.event_name == 'schedule'
-        continue-on-error: true # the site then keeps the last saved advice with its own date
-        run: node tools/meridoa/more.mjs safety
+      - name: Fresh data (advice every day; holidays, prices, storms on Sundays)
+        if: github.event_name != 'push'
+        continue-on-error: true # a failed step keeps the last good data with its own date
+        run: |
+          npm i --silent --no-save --prefix "$RUNNER_TEMP/tz" tz-lookup@6.1.25
+          TZ_LOOKUP="$RUNNER_TEMP/tz/node_modules/tz-lookup/tz.js" node tools/meridoa/refresh.mjs
       - run: node tools/meridoa/build.mjs
       - run: node --test tests/meridoa-engine.test.mjs tests/meridoa-site.test.mjs tests/meridoa-smart.test.mjs
       - name: Deploy
@@ -28,6 +30,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy --config deploy/meridoa/wrangler.jsonc
+      - name: Keep the fresh data
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          git config user.name "meridoa-data"; git config user.email "noreply@anthropic.com"
+          git add sites/meridoa/data && (git diff --cached --quiet || (git commit -qm "Meridoa: fresh official data" && git pull -q --rebase && git push -q))
       - name: IndexNow
         if: github.event_name != 'schedule'
         continue-on-error: true
