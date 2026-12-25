@@ -74,7 +74,10 @@
   "cheapAll": "Burudani zote za bei nafuu",
   "freeT": "Bure kuanza",
   "catsT": "Vinjari kwa kategoria",
-  "quickT": "Chagua kwa hisia"
+  "quickT": "Chagua kwa hisia",
+  "dayT": "Hobi ya leo",
+  "dayGo": "Fungua hobi",
+  "contT": "Endelea na mpango wako"
  },
  "card": {
   "from": "kutoka {p}",

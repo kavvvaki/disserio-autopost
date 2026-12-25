@@ -74,7 +74,10 @@
   "cheapAll": "Alle goedkope hobby's",
   "freeT": "Gratis te beginnen",
   "catsT": "Blader per categorie",
-  "quickT": "Kies op stemming"
+  "quickT": "Kies op stemming",
+  "dayT": "Hobby van de dag",
+  "dayGo": "Bekijk de hobby",
+  "contT": "Ga verder met je plan"
  },
  "card": {
   "from": "vanaf {p}",

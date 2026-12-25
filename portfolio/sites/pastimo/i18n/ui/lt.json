@@ -74,7 +74,10 @@
   "cheapAll": "Visi pigūs hobiai",
   "freeT": "Nemokama pradžia",
   "catsT": "Naršyti pagal kategoriją",
-  "quickT": "Rinkis pagal nuotaiką"
+  "quickT": "Rinkis pagal nuotaiką",
+  "dayT": "Dienos pomėgis",
+  "dayGo": "Atidaryti pomėgį",
+  "contT": "Tęsk savo planą"
  },
  "card": {
   "from": "nuo {p}",

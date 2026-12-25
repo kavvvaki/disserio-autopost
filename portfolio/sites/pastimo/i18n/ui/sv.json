@@ -74,7 +74,10 @@
   "cheapAll": "Alla billiga hobbys",
   "freeT": "Gratis att starta",
   "catsT": "Bläddra efter kategori",
-  "quickT": "Välj efter humör"
+  "quickT": "Välj efter humör",
+  "dayT": "Dagens hobby",
+  "dayGo": "Öppna hobbyn",
+  "contT": "Fortsätt med din plan"
  },
  "card": {
   "from": "från {p}",

@@ -74,7 +74,10 @@
   "cheapAll": "Tüm ucuz hobiler",
   "freeT": "Başlaması ücretsiz",
   "catsT": "Kategoriye göre göz at",
-  "quickT": "Ruh haline göre seç"
+  "quickT": "Ruh haline göre seç",
+  "dayT": "Günün hobisi",
+  "dayGo": "Hobiyi aç",
+  "contT": "Planına devam et"
  },
  "card": {
   "from": "{p} başlangıçla",

@@ -74,7 +74,10 @@
   "cheapAll": "Toate hobby-urile ieftine",
   "freeT": "Gratuit de început",
   "catsT": "Răsfoiește după categorie",
-  "quickT": "Alege după dispoziție"
+  "quickT": "Alege după dispoziție",
+  "dayT": "Hobby-ul zilei",
+  "dayGo": "Vezi hobby-ul",
+  "contT": "Continuă-ți planul"
  },
  "card": {
   "from": "de la {p}",

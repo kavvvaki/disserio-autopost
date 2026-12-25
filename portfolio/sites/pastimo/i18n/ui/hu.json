@@ -74,7 +74,10 @@
   "cheapAll": "Minden olcsó hobbi",
   "freeT": "Ingyen kezdhető",
   "catsT": "Böngészés kategória szerint",
-  "quickT": "Válassz hangulat szerint"
+  "quickT": "Válassz hangulat szerint",
+  "dayT": "A nap hobbija",
+  "dayGo": "Hobbi megnyitása",
+  "contT": "Folytasd a terved"
  },
  "card": {
   "from": "{p} ártól",

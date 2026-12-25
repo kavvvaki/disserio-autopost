@@ -74,7 +74,10 @@
   "cheapAll": "Todos os hobbies baratos",
   "freeT": "Grátis para começar",
   "catsT": "Navegar por categoria",
-  "quickT": "Escolher pelo humor"
+  "quickT": "Escolher pelo humor",
+  "dayT": "Hobby do dia",
+  "dayGo": "Ver o hobby",
+  "contT": "Continue seu plano"
  },
  "card": {
   "from": "a partir de {p}",

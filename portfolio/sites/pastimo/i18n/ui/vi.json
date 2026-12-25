@@ -74,7 +74,10 @@
   "cheapAll": "Tất cả sở thích giá rẻ",
   "freeT": "Miễn phí bắt đầu",
   "catsT": "Duyệt theo danh mục",
-  "quickT": "Chọn theo tâm trạng"
+  "quickT": "Chọn theo tâm trạng",
+  "dayT": "Sở thích của ngày",
+  "dayGo": "Xem sở thích",
+  "contT": "Tiếp tục kế hoạch của bạn"
  },
  "card": {
   "from": "từ {p}",
