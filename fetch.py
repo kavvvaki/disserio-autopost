@@ -30,3 +30,5 @@ def one(x):
     G[id]=L; json.dump(G,open(O+'cand.json','w',encoding='utf8'),ensure_ascii=False); print(id,len(L),flush=True)
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(1) as x: list(x.map(one,Q))
+
+# another pass
