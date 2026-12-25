@@ -1,0 +1,57 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuizSphere — A «Колода»</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#1B1B3A;--ink2:#55557A;--paper:#FAFAF7;--sky:#8EC9FF;--tom:#FF5A4E;--but:#FFD84D;--mint:#7ED9B5;--line:#E6E4F0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.5 Onest,system-ui,sans-serif}
+h1,h2,h3,.u{font-family:Unbounded,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.top{display:flex;align-items:center;gap:28px;height:76px}.logo{font:800 24px Unbounded;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--tom);display:grid;place-items:center;color:#fff;font-style:normal;transform:rotate(-8deg);box-shadow:5px 4px 0 var(--sky)}
+.top nav{display:flex;gap:22px;font-weight:600}.top nav a{color:var(--ink);text-decoration:none}.top .r{margin-left:auto;display:flex;gap:12px;align-items:center}
+.streak{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:36px 0 56px}
+.no{display:inline-block;background:var(--but);border:2px solid var(--ink);padding:6px 12px;border-radius:10px;font-weight:700;transform:rotate(-2deg)}
+h1{font-size:68px;line-height:1.02;margin:18px 0 18px;font-weight:800}
+.lead{font-size:20px;color:var(--ink2);max-width:30ch}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 18px Onest;padding:18px 28px;border-radius:16px;border:2px solid var(--ink);text-decoration:none;color:var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn.go{background:var(--tom);color:#fff}.cta{display:flex;gap:14px;margin-top:26px}
+.deck{position:relative;height:440px}
+.card{position:absolute;inset:30px 40px;background:#fff;border:2px solid var(--ink);border-radius:26px;padding:28px;box-shadow:6px 6px 0 var(--ink)}
+.c3{transform:rotate(9deg) translate(40px,10px);background:var(--mint)}.c2{transform:rotate(-6deg) translate(-30px,6px);background:var(--sky)}
+.c1 .q{font:700 30px Unbounded;margin:14px 0 18px}.qk{display:flex;justify-content:space-between;font-weight:700;color:var(--ink2)}
+.flag{width:120px;height:80px;border:2px solid var(--ink);border-radius:8px;display:grid;grid-template-columns:1fr 1fr 1fr;overflow:hidden}.flag i:nth-child(odd){background:#D91023}.flag i:nth-child(2){background:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.opt{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;background:#fff}
+.opt b{font:800 14px Unbounded;width:26px;height:26px;border-radius:8px;background:var(--but);display:grid;place-items:center;border:2px solid var(--ink)}
+.opt.ok{background:#DFF7EC}.opt.ok b{background:var(--mint)}
+.sec{padding:30px 0}.sec h2{font-size:34px;margin:0 0 20px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tab{position:relative;background:#fff;border:2px solid var(--ink);border-radius:0 18px 18px 18px;padding:22px 20px 20px;margin-top:22px}
+.tab::before{content:attr(data-t);position:absolute;left:-2px;top:-24px;background:inherit;border:2px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;padding:2px 14px;font:700 13px Onest}
+.tab h3{margin:0 0 6px;font-size:21px}.tab p{margin:0;color:var(--ink2);font-size:15px}
+.bar{height:10px;border:2px solid var(--ink);border-radius:999px;margin-top:14px;overflow:hidden;background:#fff}.bar i{display:block;height:100%;background:var(--tom)}
+.t1{background:var(--sky)}.t2{background:var(--but)}.t3{background:var(--mint)}.t4{background:#FFC9C4}
+/* mobile question */
+.phone{width:390px;min-height:844px;background:var(--sky);padding:16px;display:flex;flex-direction:column;gap:14px}
+.ph-top{display:flex;justify-content:space-between;align-items:center;font-weight:700}.dots{display:flex;gap:6px}.dots i{width:22px;height:8px;border-radius:9px;background:#fff;border:2px solid var(--ink)}.dots i.d{background:var(--ink)}.dots i.x{background:var(--tom)}
+.big{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:22px;box-shadow:5px 5px 0 var(--ink)}
+.big .q{font:700 26px Unbounded;margin:16px 0 4px}.timer{background:var(--but);border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
+.mopts{display:flex;flex-direction:column;gap:10px}.mopts .opt{padding:16px;font-size:18px;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}h1{font-size:42px}.tabs{grid-template-columns:1fr 1fr}.top nav{display:none}.deck{height:380px}.card{inset:20px 10px}}
+</style></head><body>
+<section id="home"><div class="wrap">
+<header class="top"><div class="logo"><i>?</i>QuizSphere</div><nav><a>Сегодня</a><a>Темы</a><a>Учить</a><a>Вызов другу</a></nav><div class="r"><span class="streak">🔥 12 дней</span><span class="streak">RU</span></div></header>
+<div class="hero"><div><span class="no">Викторина № 357 · 25 декабря</span><h1>Десять вопросов. Каждый день новые.</h1><p class="lead">Одна колода на всех. Сыграйте, сравните результат с друзьями и выучите то, в чём ошиблись.</p>
+<div class="cta"><a class="btn go">Играть сегодня →</a><a class="btn">Выбрать тему</a></div></div>
+<div class="deck"><div class="card c3"></div><div class="card c2"></div><div class="card c1"><div class="qk"><span>Вопрос 3 из 10</span><span>⏱ 14 с</span></div><div class="q">Флаг какой страны?</div><div class="flag"><i></i><i></i><i></i></div>
+<div class="opts"><div class="opt"><b>A</b>Канада</div><div class="opt ok"><b>B</b>Перу</div><div class="opt"><b>C</b>Австрия</div><div class="opt"><b>D</b>Ливан</div></div></div></div></div>
+<div class="sec"><h2>Учите по темам</h2><div class="tabs">
+<div class="tab t1" data-t="География"><h3>Столицы мира</h3><p>197 стран · выучено 64</p><div class="bar"><i style="width:32%"></i></div></div>
+<div class="tab t2" data-t="Флаги"><h3>Флаги Азии</h3><p>48 флагов · выучено 30</p><div class="bar"><i style="width:62%"></i></div></div>
+<div class="tab t3" data-t="Наука"><h3>Химические элементы</h3><p>118 элементов · выучено 12</p><div class="bar"><i style="width:10%"></i></div></div>
+<div class="tab t4" data-t="Космос"><h3>Планеты и луны</h3><p>40 вопросов · новая тема</p><div class="bar"><i style="width:0"></i></div></div>
+</div></div></div></section>
+<section id="q" class="phone"><div class="ph-top"><span class="u" style="font-weight:800">QuizSphere</span><div class="dots"><i class="d"></i><i class="d"></i><i class="x"></i><i></i><i></i><i></i></div></div>
+<div class="big"><div class="qk"><span>Вопрос 4 из 10</span><span class="timer">⏱ 11 с</span></div><div class="q">Столица Казахстана?</div><p style="margin:0;color:var(--ink2)">География · средний уровень</p></div>
+<div class="mopts"><div class="opt"><b>A</b>Алматы</div><div class="opt ok"><b>B</b>Астана</div><div class="opt"><b>C</b>Шымкент</div><div class="opt"><b>D</b>Караганда</div></div>
+<a class="btn go" style="justify-content:center">Дальше →</a></section>
+</body></html>

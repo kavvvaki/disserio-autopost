@@ -1,0 +1,57 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuizSphere — B «Орбита»</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#0B1640;--ink2:#5A6386;--bg:#F5F7FD;--co:#2540FF;--cor:#FF6F59;--sky:#E3E9FF;--line:#DDE3F5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Golos,system-ui,sans-serif}
+h1,h2,h3{font-family:Geologica,sans-serif;letter-spacing:-.03em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.top{display:flex;align-items:center;gap:30px;height:74px}.logo{font:800 22px Geologica;display:flex;gap:10px;align-items:center}
+.logo svg{width:32px;height:32px}.top nav{display:flex;gap:24px;color:var(--ink2);font-weight:500}.top .r{margin-left:auto;display:flex;gap:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:center;padding:20px 0 40px}
+.kick{color:var(--co);font-weight:700}h1{font-size:64px;line-height:1.03;margin:10px 0 18px;font-weight:800}
+.lead{font-size:20px;color:var(--ink2);max-width:32ch;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 18px Golos;padding:17px 26px;border-radius:999px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff}
+.btn.go{background:var(--co);color:#fff;border-color:var(--co)}.cta{display:flex;gap:12px}
+.orb{position:relative;width:100%;aspect-ratio:1;max-width:600px;margin-left:auto}
+.orb svg{width:100%;height:100%}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;aspect-ratio:1;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
+.core b{font:800 54px Geologica;display:block;line-height:1}.core span{font-size:15px;opacity:.85}
+.node{position:absolute;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;white-space:nowrap}
+.node i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;background:var(--sky)}
+.node.done i{background:var(--cor);color:#fff}
+.stats{display:flex;gap:34px;margin-top:34px}.stats b{font:800 30px Geologica;display:block}.stats span{color:var(--ink2);font-size:15px}
+.sec{padding:30px 0 50px}.sec h2{font-size:32px;margin:0 0 18px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.topic{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.ring{width:64px;height:64px}.topic h3{margin:0;font-size:19px}.topic p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+/* phone */
+.phone{width:390px;min-height:844px;background:#fff;padding:18px;display:flex;flex-direction:column;gap:16px}
+.pt{display:flex;justify-content:space-between;align-items:center}.pt .chip{font-size:14px}
+.qring{position:relative;width:150px;height:150px;margin:6px auto 0}.qring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 40px Geologica}.qring small{display:block;font:500 13px Golos;color:var(--ink2)}
+.qt{font:700 27px Geologica;text-align:center;margin:4px 0 0;letter-spacing:-.02em}.qm{text-align:center;color:var(--ink2);margin:0}
+.mo{display:flex;flex-direction:column;gap:10px}.o{border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-weight:600;font-size:18px;display:flex;justify-content:space-between}
+.o.ok{border-color:var(--co);background:var(--sky)}.o.no{border-color:var(--cor);background:#FFF0ED}
+@media(max-width:700px){.hero{grid-template-columns:1fr}h1{font-size:42px}.map{grid-template-columns:1fr}.top nav{display:none}}
+</style></head><body>
+<section id="home"><div class="wrap">
+<header class="top"><div class="logo"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="#2540FF"/><ellipse cx="16" cy="16" rx="15" ry="6" fill="none" stroke="#FF6F59" stroke-width="2.5" transform="rotate(-20 16 16)"/></svg>QuizSphere</div><nav><span>Викторина дня</span><span>Темы</span><span>Мой прогресс</span><span>Вызов</span></nav><div class="r"><span class="chip">🔥 12</span><span class="chip">RU</span></div></header>
+<div class="hero"><div><div class="kick">Выпуск № 357 · сегодня</div><h1>Весь мир в десяти вопросах</h1><p class="lead">Каждая тема — точка на вашей орбите. Отвечайте, и она загорается. Сегодня: столицы, флаги, космос.</p>
+<div class="cta"><a class="btn go">Начать викторину дня</a><a class="btn">Все темы</a></div>
+<div class="stats"><div><b>40</b><span>языков</span></div><div><b>3 мин</b><span>на выпуск</span></div><div><b>0</b><span>регистраций</span></div></div></div>
+<div class="orb"><svg viewBox="0 0 600 600" fill="none"><ellipse cx="300" cy="300" rx="285" ry="120" stroke="#C9D2F5" stroke-width="1.5" transform="rotate(-18 300 300)"/><ellipse cx="300" cy="300" rx="285" ry="120" stroke="#C9D2F5" stroke-width="1.5" transform="rotate(38 300 300)"/><ellipse cx="300" cy="300" rx="200" ry="200" stroke="#DDE3F5" stroke-width="1.5" stroke-dasharray="4 8"/></svg>
+<div class="core"><div><b>№ 357</b><span>10 вопросов · 3 мин</span></div></div>
+<div class="node done" style="left:2%;top:30%"><i>✓</i>Столицы</div><div class="node done" style="right:4%;top:18%"><i>✓</i>Флаги Азии</div><div class="node" style="right:0;top:62%"><i>🪐</i>Планеты</div><div class="node" style="left:8%;top:72%"><i>⚗️</i>Элементы</div><div class="node" style="left:38%;top:4%"><i>🎨</i>Художники</div><div class="node" style="left:40%;bottom:2%"><i>🦁</i>Животные</div></div></div>
+<div class="sec"><h2>Ваша карта знаний</h2><div class="map">
+<div class="topic"><svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="#E3E9FF" stroke-width="8" fill="none"/><circle cx="32" cy="32" r="26" stroke="#2540FF" stroke-width="8" fill="none" stroke-dasharray="53 163" transform="rotate(-90 32 32)" stroke-linecap="round"/></svg><div><h3>Столицы мира</h3><p>64 из 197</p></div></div>
+<div class="topic"><svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="#E3E9FF" stroke-width="8" fill="none"/><circle cx="32" cy="32" r="26" stroke="#2540FF" stroke-width="8" fill="none" stroke-dasharray="102 163" transform="rotate(-90 32 32)" stroke-linecap="round"/></svg><div><h3>Флаги Азии</h3><p>30 из 48</p></div></div>
+<div class="topic"><svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="#E3E9FF" stroke-width="8" fill="none"/><circle cx="32" cy="32" r="26" stroke="#FF6F59" stroke-width="8" fill="none" stroke-dasharray="17 163" transform="rotate(-90 32 32)" stroke-linecap="round"/></svg><div><h3>Элементы</h3><p>12 из 118</p></div></div>
+<div class="topic"><svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="#E3E9FF" stroke-width="8" fill="none"/></svg><div><h3>Планеты</h3><p>новая тема</p></div></div>
+</div></div></div></section>
+<section id="q" class="phone"><div class="pt"><span class="chip">4 / 10</span><span class="chip">🔥 12</span></div>
+<div class="qring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" stroke="#E3E9FF" stroke-width="10" fill="none"/><circle cx="75" cy="75" r="66" stroke="#2540FF" stroke-width="10" fill="none" stroke-dasharray="290 415" stroke-linecap="round"/></svg><div><span>11<small>секунд</small></span></div></div>
+<p class="qt">Столица Казахстана?</p><p class="qm">География · средний уровень</p>
+<div class="mo"><div class="o">Алматы</div><div class="o ok">Астана <span>✓</span></div><div class="o">Шымкент</div><div class="o">Караганда</div></div>
+<a class="btn go" style="justify-content:center">Дальше</a></section>
+</body></html>

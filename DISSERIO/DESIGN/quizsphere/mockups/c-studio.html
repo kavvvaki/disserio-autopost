@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuizSphere — C «Студия»</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--teal:#0E6E6E;--teal2:#0A5656;--must:#F2B233;--tom:#D9472B;--off:#FFF6E8;--brown:#2A1A12;--sky:#9ED8D2}
+*{box-sizing:border-box}body{margin:0;background:var(--teal);color:var(--off);font:500 17px/1.5 Rubik,system-ui,sans-serif}
+h1,h2,h3,.d{font-family:'Dela Gothic One',sans-serif;font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.top{display:flex;align-items:center;gap:28px;height:78px}.logo{font:24px 'Dela Gothic One';color:var(--must)}
+.top nav{display:flex;gap:22px;font-weight:600}.top .r{margin-left:auto;display:flex;gap:10px}
+.pill{background:var(--brown);color:var(--must);border-radius:12px;padding:7px 14px;font-weight:700}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:24px 0 50px}
+.ep{color:var(--must);font-weight:700;letter-spacing:.08em}h1{font-size:62px;line-height:1.05;margin:12px 0 18px}
+.lead{font-size:20px;opacity:.85;max-width:30ch}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 19px Rubik;padding:18px 30px;border-radius:14px;text-decoration:none;color:var(--brown);background:var(--off);border:0;box-shadow:0 6px 0 var(--brown)}
+.btn.go{background:var(--must)}.cta{display:flex;gap:14px;margin-top:26px}
+.tv{background:var(--brown);border-radius:38px;padding:22px;box-shadow:0 10px 0 #1a0f0a}
+.screen{background:var(--off);color:var(--brown);border-radius:24px;padding:26px;text-align:center}
+.screen .d{font-size:30px;line-height:1.15;margin:8px 0 6px}.sm{font-weight:700;color:var(--tom);letter-spacing:.06em;font-size:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{background:var(--teal2);color:var(--off);border-radius:16px;padding:14px 16px;font-weight:700;font-size:18px;display:flex;gap:12px;align-items:center;border:3px solid #0d4a4a}
+.tile b{font:20px 'Dela Gothic One';color:var(--must)}.tile.ok{background:var(--must);color:var(--brown);border-color:#c78f20}.tile.ok b{color:var(--brown)}
+.score{display:flex;justify-content:space-between;margin-top:16px;color:var(--must);font:22px 'Dela Gothic One'}
+.board{padding:24px 0 60px}.board h2{font-size:34px;margin:0 0 18px;color:var(--must)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.col h3{background:var(--brown);color:var(--must);border-radius:12px;margin:0 0 10px;padding:14px 10px;font-size:16px;text-align:center;min-height:64px;display:grid;place-items:center}
+.val{background:var(--teal2);border:3px solid #0d4a4a;border-radius:12px;text-align:center;padding:16px 0;margin-bottom:10px;font:26px 'Dela Gothic One';color:var(--must)}
+.val.p{background:transparent;color:#5fa8a3;border-style:dashed}
+/* phone */
+.phone{width:390px;min-height:844px;background:var(--teal);padding:16px;display:flex;flex-direction:column;gap:14px}
+.ph-t{display:flex;justify-content:space-between;align-items:center}.ph-t .logo{font-size:19px}
+.life{display:flex;gap:10px}.life span{flex:1;text-align:center;background:var(--brown);color:var(--must);border-radius:12px;padding:10px 0;font-weight:700}
+.mt{display:flex;flex-direction:column;gap:10px}.mt .tile{font-size:19px;padding:16px}
+@media(max-width:700px){.stage{grid-template-columns:1fr}h1{font-size:40px}.grid{grid-template-columns:repeat(2,1fr)}.top nav{display:none}}
+</style></head><body>
+<section id="home"><div class="wrap">
+<header class="top"><div class="logo">QuizSphere</div><nav><span>Выпуск дня</span><span>Табло тем</span><span>Учить</span><span>Дуэль</span></nav><div class="r"><span class="pill">🔥 12</span><span class="pill">RU</span></div></header>
+<div class="stage"><div><div class="ep">ВЫПУСК № 357 · В ЭФИРЕ СЕГОДНЯ</div><h1>Игра начинается. Вы — главный участник.</h1><p class="lead">Десять вопросов, четыре варианта, одна попытка. Как в телевикторине, только без ведущего и очереди.</p>
+<div class="cta"><a class="btn go">В эфир →</a><a class="btn">Табло тем</a></div></div>
+<div class="tv"><div class="screen"><div class="sm">ВОПРОС 7 · НАУКА</div><div class="d">Какой химический знак у золота?</div></div>
+<div class="tiles"><div class="tile"><b>A</b>Ag</div><div class="tile ok"><b>B</b>Au</div><div class="tile"><b>C</b>Gd</div><div class="tile"><b>D</b>Go</div></div>
+<div class="score"><span>6 / 7</span><span>⏱ 09</span></div></div></div>
+<div class="board"><h2>Табло тем</h2><div class="grid">
+<div class="col"><h3>Столицы</h3><div class="val">100</div><div class="val">200</div><div class="val p">300</div></div>
+<div class="col"><h3>Флаги</h3><div class="val">100</div><div class="val p">200</div><div class="val p">300</div></div>
+<div class="col"><h3>Космос</h3><div class="val">100</div><div class="val">200</div><div class="val">300</div></div>
+<div class="col"><h3>Элементы</h3><div class="val p">100</div><div class="val p">200</div><div class="val p">300</div></div>
+<div class="col"><h3>Животные</h3><div class="val">100</div><div class="val p">200</div><div class="val p">300</div></div>
+</div></div></div></section>
+<section id="q" class="phone"><div class="ph-t"><span class="logo">QuizSphere</span><span class="pill">4 / 10 · ⏱ 11</span></div>
+<div class="tv"><div class="screen"><div class="sm">ВОПРОС 4 · ГЕОГРАФИЯ</div><div class="d" style="font-size:26px">Столица Казахстана?</div></div></div>
+<div class="mt"><div class="tile"><b>A</b>Алматы</div><div class="tile ok"><b>B</b>Астана</div><div class="tile"><b>C</b>Шымкент</div><div class="tile"><b>D</b>Караганда</div></div>
+<div class="life"><span>50 / 50</span><span>Подсказка</span><span>Пропуск</span></div>
+<a class="btn go" style="justify-content:center">Следующий вопрос →</a></section>
+</body></html>

@@ -1,0 +1,12 @@
+@font-face{font-family:'Unbounded';font-weight:200 900;src:url(fonts/unbounded-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Unbounded';font-weight:200 900;src:url(fonts/unbounded-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Onest';font-weight:100 900;src:url(fonts/onest-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Onest';font-weight:100 900;src:url(fonts/onest-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Geologica';font-weight:400 800;src:url(fonts/geologica-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Geologica';font-weight:400 800;src:url(fonts/geologica-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Golos';font-weight:400 700;src:url(fonts/golos-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Golos';font-weight:400 700;src:url(fonts/golos-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Dela Gothic One';src:url(fonts/dela-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Dela Gothic One';src:url(fonts/dela-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Rubik';font-weight:400 800;src:url(fonts/rubik-cyrillic.woff2) format('woff2');unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:'Rubik';font-weight:400 800;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
