@@ -9,8 +9,8 @@ def get(url):
         except Exception as e:
             time.sleep(int(getattr(e,'headers',None) and e.headers.get('retry-after') or 3)+1)
 def tx(s): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',s or '')).strip()[:60]
-for id,q in Q:
-    L=[]
+def one(x):
+    id,q=x; L=[]
     for extra in (' hastemplate:"QualityImage"',''):
         if len(L)>=6: break
         r=get('https://commons.wikimedia.org/w/api.php?'+up.urlencode(dict(action='query',format='json',generator='search',gsrnamespace=6,gsrlimit=14,gsrsearch=q+' filemime:image/jpeg filew:>1500'+extra,prop='imageinfo',iiprop='size|url|extmetadata',iiurlwidth=960,iiextmetadatafilter='LicenseShortName|Artist|LicenseUrl')))
@@ -27,3 +27,5 @@ for id,q in Q:
             L.append(dict(file=f,by=tx(e.get('Artist',{}).get('value')),lic=lic,lu=e.get('LicenseUrl',{}).get('value','')))
             time.sleep(.3)
     G[id]=L; json.dump(G,open(O+'cand.json','w',encoding='utf8'),ensure_ascii=False); print(id,len(L),flush=True)
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(3) as x: list(x.map(one,Q))
