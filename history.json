@@ -2639,6 +2639,34 @@
    "palette": "magenta",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-25T19:17+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Ваши данные — наш анализ",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "mint",
+   "service": "statistika",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-25T19:19+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Сделаем ваш проект ярким",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "kursovaya",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2877,12 +2905,14 @@
   "бизнесіңізге автопилот шешімі",
   "ваш бренд работает автоматически",
   "рецензия керек пе",
-  "сделайте свой бизнес автопилотом"
+  "сделайте свой бизнес автопилотом",
+  "ваши данные  наш анализ",
+  "сделаем ваш проект ярким"
  ],
  "cf_budget": {
-  "day": "2026-12-25",
-  "lucid": 2,
-  "cheap": 2,
+  "day": "2026-12-26",
+  "lucid": 0,
+  "cheap": 0,
   "dead": true
  },
  "creative": [
@@ -4425,6 +4455,28 @@
    "palette": "magenta",
    "idea": "Цифровой маяк, который сам привлекает клиентов",
    "headline": "Сделайте свой бизнес автопилотом"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "statistika",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "mint",
+   "idea": "Многослойный кристалл данных собирает разрозненные цифры в яркую визуализацию за считанные дни.",
+   "headline": "Ваши данные — наш анализ"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "kursovaya",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Призма, собирающая разрозненные части курсовой в единый луч знаний",
+   "headline": "Сделаем ваш проект ярким"
   }
  ],
  "music": [
