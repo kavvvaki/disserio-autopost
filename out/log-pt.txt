@@ -4,3 +4,5 @@ gemini-flash-latest 429
 gemini-flash-lite-latest 429
 gemma-4-31b-it 503
 gemma-4-26b-a4b-it 503
+gemma-4-31b-it 429
+gemma-4-26b-a4b-it Unexpected non-whitespace character after JSON at position 340 (line 1 column 34
