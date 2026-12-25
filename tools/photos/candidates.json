@@ -1,0 +1,406 @@
+{
+"spend-it-all/items/ambulance-ride": {
+"q": "ambulance car",
+"c": []
+},
+"spend-it-all/items/animal-shelter-1y": {
+"q": "shelter dog looking",
+"c": []
+},
+"spend-it-all/items/art-painting": {
+"q": "painting in art gallery",
+"c": []
+},
+"spend-it-all/items/beach-week": {
+"q": "tropical beach umbrella",
+"c": []
+},
+"spend-it-all/items/cabin-in-woods": {
+"q": "wooden cabin forest",
+"c": []
+},
+"spend-it-all/items/car-insurance-10y": {
+"q": "toy car umbrella insurance",
+"c": []
+},
+"spend-it-all/items/celebrity-birthday-video": {
+"q": "filming video phone celebrity",
+"c": []
+},
+"spend-it-all/items/city-bike": {
+"q": "city bicycle",
+"c": []
+},
+"spend-it-all/items/clothes-1y": {
+"q": "clothes on rack",
+"c": []
+},
+"spend-it-all/items/coffee-every-day-1y": {
+"q": "coffee cup latte",
+"c": []
+},
+"spend-it-all/items/concert-front-row": {
+"q": "concert crowd stage lights",
+"c": []
+},
+"spend-it-all/items/confidence-pack": {
+"q": "superhero cape person",
+"c": []
+},
+"spend-it-all/items/cooking-class": {
+"q": "cooking class kitchen chef",
+"c": []
+},
+"spend-it-all/items/dental-crown": {
+"q": "dentist teeth model",
+"c": []
+},
+"spend-it-all/items/designer-handbag": {
+"q": "luxury leather handbag",
+"c": []
+},
+"spend-it-all/items/diamond-ring": {
+"q": "diamond ring",
+"c": []
+},
+"spend-it-all/items/dog-lifetime": {
+"q": "golden retriever puppy",
+"c": []
+},
+"spend-it-all/items/eight-hours-sleep-1y": {
+"q": "cozy bed pillows",
+"c": []
+},
+"spend-it-all/items/electric-car": {
+"q": "electric car charging",
+"c": []
+},
+"spend-it-all/items/family-car": {
+"q": "family suv car road",
+"c": []
+},
+"spend-it-all/items/family-house-suburbs": {
+"q": "suburban house lawn",
+"c": []
+},
+"spend-it-all/items/financial-freedom": {
+"q": "piggy bank coins",
+"c": []
+},
+"spend-it-all/items/first-class-flight": {
+"q": "first class airplane seat",
+"c": []
+},
+"spend-it-all/items/football-club": {
+"q": "football stadium",
+"c": []
+},
+"spend-it-all/items/free-time-bundle": {
+"q": "hammock relax",
+"c": []
+},
+"spend-it-all/items/furniture-set": {
+"q": "modern living room sofa",
+"c": []
+},
+"spend-it-all/items/golden-toilet": {
+"q": "golden toilet",
+"c": []
+},
+"spend-it-all/items/groceries-1y": {
+"q": "grocery bag vegetables",
+"c": []
+},
+"spend-it-all/items/gym-1y-used": {
+"q": "dumbbells gym",
+"c": []
+},
+"spend-it-all/items/health-insurance-1y": {
+"q": "stethoscope doctor",
+"c": []
+},
+"spend-it-all/items/helicopter": {
+"q": "helicopter flying",
+"c": []
+},
+"spend-it-all/items/home-renovation": {
+"q": "home renovation paint tools",
+"c": []
+},
+"spend-it-all/items/inbox-zero": {
+"q": "laptop empty desk minimal",
+"c": []
+},
+"spend-it-all/items/internet-10y": {
+"q": "wifi router",
+"c": []
+},
+"spend-it-all/items/language-lessons-1y": {
+"q": "dictionary books language",
+"c": []
+},
+"spend-it-all/items/luxury-watch": {
+"q": "luxury watch",
+"c": []
+},
+"spend-it-all/items/mba": {
+"q": "business school graduates",
+"c": []
+},
+"spend-it-all/items/michelin-dinner": {
+"q": "fine dining plate",
+"c": []
+},
+"spend-it-all/items/month-no-bills": {
+"q": "empty mailbox",
+"c": []
+},
+"spend-it-all/items/no-boss-subscription": {
+"q": "empty office chair",
+"c": []
+},
+"spend-it-all/items/one-year-rent-city": {
+"q": "apartment keys",
+"c": []
+},
+"spend-it-all/items/online-course": {
+"q": "online course laptop student",
+"c": []
+},
+"spend-it-all/items/parking-space": {
+"q": "parking lot empty space",
+"c": []
+},
+"spend-it-all/items/pay-off-friend-debt": {
+"q": "friends hugging happy",
+"c": []
+},
+"spend-it-all/items/penthouse-terrace": {
+"q": "penthouse terrace city view",
+"c": []
+},
+"spend-it-all/items/phone-latest": {
+"q": "smartphone on table",
+"c": []
+},
+"spend-it-all/items/plant-trees": {
+"q": "planting tree seedling",
+"c": []
+},
+"spend-it-all/items/private-island-weekend": {
+"q": "small tropical island aerial",
+"c": []
+},
+"spend-it-all/items/private-jet-hour": {
+"q": "private jet",
+"c": []
+},
+"spend-it-all/items/private-school-1y": {
+"q": "school uniform backpack books",
+"c": []
+},
+"spend-it-all/items/quiet-neighbours": {
+"q": "apartment doors hallway",
+"c": []
+},
+"spend-it-all/items/raising-child-18y": {
+"q": "baby toys",
+"c": []
+},
+"spend-it-all/items/reply-from-landlord": {
+"q": "handwritten letter envelope",
+"c": []
+},
+"spend-it-all/items/right-to-sleep": {
+"q": "sleeping cat",
+"c": []
+},
+"spend-it-all/items/scholarship": {
+"q": "graduation cap",
+"c": []
+},
+"spend-it-all/items/skydive": {
+"q": "skydiving",
+"c": []
+},
+"spend-it-all/items/space-tourist-seat": {
+"q": "astronaut space",
+"c": []
+},
+"spend-it-all/items/streaming-all-1y": {
+"q": "popcorn tv remote",
+"c": []
+},
+"spend-it-all/items/studio-big-city": {
+"q": "tiny studio apartment",
+"c": []
+},
+"spend-it-all/items/supercar": {
+"q": "red supercar",
+"c": []
+},
+"spend-it-all/items/surprise-party": {
+"q": "birthday party balloons",
+"c": []
+},
+"spend-it-all/items/therapy-1y": {
+"q": "therapy armchair",
+"c": []
+},
+"spend-it-all/items/tip-everyone": {
+"q": "tip jar coins cafe",
+"c": []
+},
+"spend-it-all/items/university-degree": {
+"q": "university campus building",
+"c": []
+},
+"spend-it-all/items/utilities-1y": {
+"q": "light bulb",
+"c": []
+},
+"spend-it-all/items/vintage-wine-case": {
+"q": "wine bottles cellar",
+"c": []
+},
+"spend-it-all/items/wedding": {
+"q": "wedding table outdoor",
+"c": []
+},
+"spend-it-all/items/weekend-city-break": {
+"q": "european old town street",
+"c": []
+},
+"spend-it-all/items/weekend-extension": {
+"q": "calendar desk",
+"c": []
+},
+"spend-it-all/items/world-trip-1y": {
+"q": "suitcase passport map",
+"c": []
+},
+"spend-it-all/items/yacht": {
+"q": "yacht sea",
+"c": []
+},
+"corporate-bs/burnout": {
+"q": "tired office worker head on desk",
+"c": []
+},
+"corporate-bs/crisis": {
+"q": "stressed business team meeting",
+"c": []
+},
+"corporate-bs/interview": {
+"q": "job interview office",
+"c": []
+},
+"corporate-bs/job-ad-decoder": {
+"q": "reading document magnifying glass",
+"c": []
+},
+"corporate-bs/kpi-generator": {
+"q": "business presentation chart growth",
+"c": []
+},
+"corporate-bs/meeting-bingo": {
+"q": "bored people meeting",
+"c": []
+},
+"corporate-bs/meeting-cost": {
+"q": "conference room meeting table people",
+"c": []
+},
+"corporate-bs/performance-review": {
+"q": "manager employee talk desk",
+"c": []
+},
+"corporate-bs/pivot": {
+"q": "businessman jumping office",
+"c": []
+},
+"corporate-bs/reply-generator": {
+"q": "woman typing laptop office",
+"c": []
+},
+"corporate-bs/standup": {
+"q": "team standing meeting office",
+"c": []
+},
+"corporate-bs/synergy": {
+"q": "business team hands together",
+"c": []
+},
+"corporate-bs/translator": {
+"q": "businessman talking whiteboard",
+"c": []
+},
+"amoria/home": {
+"q": "couple cooking together kitchen",
+"c": []
+},
+"amoria/goals": {
+"q": "couple walking sunset hills",
+"c": []
+},
+"amoria/money": {
+"q": "couple budget planning table",
+"c": []
+},
+"amoria/names": {
+"q": "love letter handwriting flowers",
+"c": []
+},
+"normal-office/clerk": {
+"q": "office clerk desk retro",
+"c": []
+},
+"normal-office/stamp": {
+"q": "rubber stamp document",
+"c": []
+},
+"normal-office/archive": {
+"q": "archive shelves files",
+"c": []
+},
+"normal-office/approved": {
+"q": "stack of papers documents desk",
+"c": []
+},
+"normal-office/queue": {
+"q": "waiting room chairs",
+"c": []
+},
+"normal-office/dept-sleep": {
+"q": "unmade bed dark room",
+"c": []
+},
+"normal-office/dept-money": {
+"q": "calculator receipts",
+"c": []
+},
+"normal-office/dept-health": {
+"q": "empty hospital corridor",
+"c": []
+},
+"normal-office/dept-tech": {
+"q": "old computers server room",
+"c": []
+},
+"normal-office/dept-people": {
+"q": "mailboxes apartment building",
+"c": []
+},
+"normal-office/dept-housing": {
+"q": "empty room window",
+"c": []
+},
+"normal-office/dept-time": {
+"q": "wall clock office",
+"c": []
+},
+"normal-office/dept-work": {
+"q": "empty office desks",
+"c": []
+}
+}
