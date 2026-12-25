@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--grape:#5B2EFF;--lemon:#FFE14D;--mint:#2EE6A6;--coral:#FF6B6B;--ink:#111;--white:#FFFDF7}
+*{box-sizing:border-box}body{margin:0;background:var(--white);color:var(--ink);font:500 17px/1.5 'Manrope',system-ui}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 40px}.logo{font:400 26px 'Dela Gothic One'}.logo span{background:var(--lemon);padding:0 6px;border-radius:6px}
+nav a{margin-left:22px;font-weight:800}
+.hero{margin:10px 40px;border-radius:28px;background:var(--grape);color:#fff;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:30px;position:relative;overflow:hidden}
+h1{font:400 58px/1.02 'Dela Gothic One';margin:0 0 16px}.lead{font-size:19px;opacity:.9}
+.slider{margin-top:24px;background:#ffffff1f;border-radius:16px;padding:16px}.slider b{font:400 40px 'Dela Gothic One';color:var(--lemon)}
+.range{height:12px;border-radius:9px;background:#ffffff40;margin:10px 0;position:relative}.range i{position:absolute;left:0;top:0;bottom:0;width:35%;background:var(--lemon);border-radius:9px}.range u{position:absolute;left:35%;top:-7px;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--lemon);transform:translateX(-50%)}
+.box{background:var(--white);color:var(--ink);border-radius:20px;padding:20px;transform:rotate(2deg);box-shadow:10px 12px 0 var(--ink)}
+.box h3{font:400 24px 'Dela Gothic One';margin:0 0 10px}.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:2px dashed #1111]}
+.item{border-bottom:2px dashed #11111122}.item span{display:flex;gap:10px;align-items:center}.sw{width:34px;height:34px;border-radius:10px;display:inline-block}
+.total{display:flex;justify-content:space-between;font:400 26px 'Dela Gothic One';margin-top:12px}
+.stick{position:absolute;right:30px;top:24px;background:var(--mint);color:var(--ink);font:400 18px 'Dela Gothic One';padding:10px 16px;border-radius:999px;transform:rotate(8deg)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 40px}.day{border-radius:18px;padding:18px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.day b{font:400 20px 'Dela Gothic One';display:block}
+@media(max-width:700px){header{padding:14px 18px}nav{display:none}.hero{grid-template-columns:1fr;margin:8px 12px;padding:24px}h1{font-size:36px}.days{grid-template-columns:1fr 1fr;margin:20px 12px}.stick{display:none}}
+</style></head><body>
+<header><div class="logo">Pastim<span>o</span></div><nav><a>Подбор</a><a>Наборы</a><a>30 дней</a><a>Мои хобби</a></nav></header>
+<section class="hero"><div class="stick">Без лишних трат</div><div><h1>Начни хобби с правильным набором</h1><p class="lead">Двигай бюджет — набор пересобирается сам. Только то, что реально нужно в первый месяц.</p>
+<div class="slider">Бюджет на старт <b>$35</b><div class="range"><i></i><u></u></div><small>$0 · можно начать бесплатно</small></div></div>
+<div class="box"><h3>Акварель: набор на $35</h3>
+<div class="item"><span><i class="sw" style="background:var(--coral)"></i>Краски, 12 цветов</span><b>$12</b></div>
+<div class="item"><span><i class="sw" style="background:var(--mint)"></i>2 кисти: круглая и плоская</span><b>$8</b></div>
+<div class="item"><span><i class="sw" style="background:var(--lemon)"></i>Бумага 300 г/м², 20 листов</span><b>$11</b></div>
+<div class="item"><span><i class="sw" style="background:#9AD"></i>Скотч и банка для воды</span><b>$4</b></div>
+<div class="total"><span>Итого</span><span>$35</span></div></div></section>
+<section class="days"><div class="day" style="background:var(--lemon)"><b>День 1</b>Разводы и градиенты, 20 минут</div><div class="day" style="background:var(--mint)"><b>День 3</b>Небо за 3 слоя</div><div class="day" style="background:#C8B8FF"><b>День 7</b>Первый пейзаж</div><div class="day" style="background:#FFC2C2"><b>День 30</b>Открытка в подарок</div></section>
+</body></html>
