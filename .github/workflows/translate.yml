@@ -16,7 +16,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 345
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { include: '${{ fromJSON(needs.plan.outputs.jobs) }}' } }
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { include: '${{ fromJSON(needs.plan.outputs.jobs) }}' } }
     env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', MISTRAL_API_KEY: '${{ secrets.MISTRAL_API_KEY }}', SITES: '${{ matrix.s }}', L: '${{ matrix.l }}' }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -29,7 +29,7 @@ jobs:
           for S in $SITES; do case $S in *-goods) D=${S%-goods}/goods;; *-words) D=${S%-words}/words;; *-extra) D=${S%-extra}/extra;; *-hero) D=${S%-hero}/hero;; *-more) D=${S%-more}/more;; *-v2) D=${S%-v2}/v2;; u-*) D=../../ecosystem/sites/${S#u-};; *) D=$S;; esac; echo "$S $D" >> /tmp/dirs; mkdir -p m/portfolio/sites/$D/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$D/i18n/work/ 2>/dev/null || true; done
           (while sleep 90; do bash save.sh; done) > ~/l/save.log 2>&1 &
           echo local > /tmp/t; sleep 1; cd m/portfolio
-          export TR_URL=http://localhost:8090 TR_TOKEN_FILE=/tmp/t TR_CAP=1e12 TR_WAIT=1500000 TR_JOBS=3
+          export TR_URL=http://localhost:8090 TR_TOKEN_FILE=/tmp/t TR_CAP=1e12 TR_WAIT=1500000 TR_JOBS=4 TR_PACK=7000
           T0=$(date +%s); for S in $SITES; do LEFT=$((19200 - $(date +%s) + T0)); [ $LEFT -gt 300 ] || break; timeout ${LEFT}s node tools/translate.mjs $S $L || true; done
           tail -15 ~/l/adapter.log
       - if: always()
