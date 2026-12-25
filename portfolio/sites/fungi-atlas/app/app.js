@@ -1,12 +1,15 @@
 // Mycora client: search, menu, and the tools of each page. Everything runs in the browser; nothing is sent anywhere
 // except read-only requests to GBIF (maps, season radar) and iNaturalist open-data photos.
 import { $, $$, C, esc, fill, nf, loadCat, reduce } from './core.js';
+import { initTheme } from '../../../tools/theme.mjs';
 import { initMycelium } from './mycelium.js';
 import { initCatalogue } from './catalogue.js';
 import { initIdk } from './idk.js';
 import { initMaps } from './map.js';
 import { initHome } from './home.js';
 import { initSporeLab, initCompare, initJournal, initRadar, initAnatomy, initSpecies, store } from './tools.js';
+
+initTheme('myc.theme', { light: '#F1F5ED', dark: '#0F1C18' });
 
 // ---------- menu ----------
 const top = $('[data-top]'); const mb = $('[data-menu]');
@@ -69,7 +72,7 @@ $$('[data-find]').forEach((form) => {
   let n = 0; x.lineCap = 'round';
   const step = () => {
     for (let k = 0; k < 6; k++) { const nt = []; for (const t of tips) { const s = 2.2 * dpr; t.a += (Math.random() - 0.5) * 0.35; const nx = t.x + Math.cos(t.a) * s, ny = t.y + Math.sin(t.a) * s * 0.7;
-      x.strokeStyle = t.g < 2 ? 'rgba(24,58,50,.15)' : 'rgba(24,58,50,.07)'; x.lineWidth = Math.max(0.5 * dpr, t.w); x.beginPath(); x.moveTo(t.x, t.y); x.lineTo(nx, ny); x.stroke(); t.x = nx; t.y = ny; t.l++;
+      x.strokeStyle = document.documentElement.dataset.theme === 'dark' ? (t.g < 2 ? 'rgba(185,230,74,.16)' : 'rgba(185,230,74,.08)') : t.g < 2 ? 'rgba(24,58,50,.15)' : 'rgba(24,58,50,.07)'; x.lineWidth = Math.max(0.5 * dpr, t.w); x.beginPath(); x.moveTo(t.x, t.y); x.lineTo(nx, ny); x.stroke(); t.x = nx; t.y = ny; t.l++;
       if (Math.random() < 0.012 && tips.length + nt.length < 110) nt.push({ x: t.x, y: t.y, a: t.a + (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.6), l: 0, w: t.w * 0.75, g: t.g + 1 });
       if (Math.random() < 0.002) { x.fillStyle = '#B9E64A'; x.beginPath(); x.arc(t.x, t.y, 2.4 * dpr, 0, 7); x.fill(); } }
     tips = tips.concat(nt).filter((t) => t.x > 0 && t.x < c.width && t.y > 0 && t.y < c.height && t.l < 520); }

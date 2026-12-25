@@ -83,3 +83,9 @@ test('safety corrections only make a rating more cautious, name a source, and re
   for (const s of data.filter((x) => x.m.med && ['deadly', 'poisonous', 'psychoactive', 'caution', 'inedible'].includes(x.m.edib?.[0]))) assert.ok(!(await page(s.slug)).includes(L.sp.medicinal), s.slug);
   const h = await page('amanita-phalloides'); assert.ok(h.indexOf('class="warnbox"') < h.indexOf('<article'));
 });
+
+test('dark theme: a switch on every page, no flash, and drawings readable in both themes', () => {
+  const css = _rf(new URL('../sites/fungi-atlas/brand/dark.css', import.meta.url), 'utf8'), main = _rf(new URL('../sites/fungi-atlas/brand/myco.css', import.meta.url), 'utf8'), r = _rf(new URL('../sites/fungi-atlas/render.mjs', import.meta.url), 'utf8');
+  assert.match(r, /themeHead\('myc\.theme'\)/); assert.match(r, /themeButton\(loc, 'th'\)/); assert.match(css, /:root\[data-theme=dark\]\{color-scheme:dark/); assert.match(css, /svg\[stroke="#183A32"\]/);
+  assert.match(main, /\[hidden\]\{display:none!important\}/, 'a hidden button must not show up as an empty pill');
+});

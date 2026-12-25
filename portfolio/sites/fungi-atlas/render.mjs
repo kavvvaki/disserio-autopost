@@ -1,5 +1,6 @@
 // Mycora v3 — "living fungi intelligence". Light mineral field lab, specimen photos, living mycelium.
 // Static pages; photos are hotlinked from iNaturalist open data (CC0 / CC BY / CC BY-SA only), seasons and maps from GBIF.
+import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import DATA from './data/fungi.json' with { type: 'json' };
@@ -140,7 +141,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
   const col = (h, items) => `<nav aria-label="${esc(h)}"><b>${esc(h)}</b>${items.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</nav>`;
   const cyr = ['ru', 'uk', 'kk', 'bg', 'sr'].includes(loc);
   return `<!doctype html>
-<html lang="${loc}"${RTL.has(loc) ? ' dir="rtl"' : ''}>
+<html lang="${loc}"${RTL.has(loc) ? ' dir="rtl"' : ''} data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -152,7 +153,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://inaturalist-open-data.s3.amazonaws.com">
 <link rel="preload" href="/assets/fonts/${cyr ? 'onest-cyrillic' : 'space-grotesk-latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${assets['site.css']}">
+${themeHead('myc.theme')}<link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 </head>
@@ -163,7 +164,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <nav class="nav" id="nav" aria-label="main">${nav.map(([k, h, t]) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
 <div class="top-tools">
 <form class="find" role="search" data-find><label class="field"><span class="sr">${esc(S.search)}</span>${ICON_SEARCH}<input type="search" autocomplete="off" spellcheck="false" placeholder="${esc(S.search)}"></label><ul class="find-res" role="listbox"></ul></form>
-<details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div class="lang-menu">${langMenu}</div></details>
+${themeButton(loc, 'th')}<details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div class="lang-menu">${langMenu}</div></details>
 <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="${esc(U.nav.menu)}" data-menu>${ICON_MENU}</button>
 </div>
 </div></header>
@@ -242,7 +243,7 @@ function home(ctx) {
   const idStipe = VALUES.stipe;
   const opt = (f, v) => `<button class="opt" type="button" data-f="${f}" data-v="${v}" aria-pressed="false">${icon(f, v)}<span>${esc(term(L, f, v))}</span></button>`;
   const under = [['myco', '#45B9AC', ECO_NODES.mycorrhiza.slice(0, 2), [14, 40]], ['sapro', '#F17845', ECO_NODES.saprobiont.slice(0, 2), [52, 68]], ['para', '#B794F6', ECO_NODES.parasitism.slice(0, 1), [86]]];
-  const uNodes = under.flatMap(([k, c, l, xs]) => l.map((s, i) => `<a class="node" data-eco="${k}" href="${urls.sp(loc, s)}" style="left:${xs[i]}%;top:30%;--g:${c}"><img src="${img(s, 'small')}" alt="" loading="lazy" width="92" height="92"><span>${esc(nameOf(s, loc))}</span></a>`)).join('');
+  const uNodes = under.flatMap(([k, c, l, xs]) => l.map((s, i) => `<a class="node${i ? ' more' : ''}" data-eco="${k}" href="${urls.sp(loc, s)}" style="left:${xs[i]}%;top:30%;--g:${c}"><img src="${img(s, 'small')}" alt="" loading="lazy" width="92" height="92"><span>${esc(nameOf(s, loc))}</span></a>`)).join('');
   const dbls = DOUBLES.slice(0, 4);
   const dblData = dbls.map(([a, b]) => { const row = (f) => [L.facets[f], a.m[f] ? term(L, f, a.m[f][0]) : '—', b.m[f] ? term(L, f, b.m[f][0]) : '—']; return { a: [nameOf(a, loc), img(a, 'large'), urls.sp(loc, a), a.ed, L.terms.edib[a.ed]], b: [nameOf(b, loc), img(b, 'large'), urls.sp(loc, b), b.ed, L.terms.edib[b.ed]], rows: ['hym', 'stipe', 'spore', 'cap'].map(row), cmp: `${urls.tool(loc, 'compare')}?s=${a.slug},${b.slug}`, g: a.gen }; });
   const D0 = dblData[0];
