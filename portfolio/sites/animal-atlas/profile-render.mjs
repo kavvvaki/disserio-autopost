@@ -1,8 +1,7 @@
 // Rich species profile ("Nature Intelligence Interface"). Server-rendered; app/profile.js adds motion, charts, map, graph, lightbox.
 import { shell, card, thumb, nameOf, urls, esc, fill, cap, low, nf, accOf, eUrl, crumbs, crumbLd, faqLd, faqHtml, iucnScale, fmtMass, fmtLen, fmtLife, SPECIES } from './render.mjs';
-import PI18N from './i18n/profile.mjs';
+import { PROFILE as PI18N } from './more/index.mjs';
 
-const SPEED = { en: 'Speed', ru: 'Скорость', uk: 'Швидкість', kk: 'Жылдамдық', es: 'Velocidad', de: 'Tempo', fr: 'Vitesse', pt: 'Velocidade', it: 'Velocità', nl: 'Snelheid', pl: 'Prędkość', tr: 'Hız', vi: 'Tốc độ', id: 'Kecepatan' };
 const SMALL = { hunt: 960 };
 const media = (key, w) => `/assets/media/lion/${key}-${w === 640 && SMALL[key] ? SMALL[key] : w}.webp`;
 const SPAN = { pride: 'm-74', appearance: 'm-52', roar: 'm-52', hunt: 'm-123', cub: 'm-43', lioness: 'm-43', lionesses: 'm-43', tree: 'm-74', 'cub-etosha': 'm-52', yawn: 'm-52', asiatic: 'm-63', portrait: 'm-63' };
@@ -87,7 +86,7 @@ export function profilePage(ctx, r, P, PD, canonical) {
   const factV = (x) => (x.unit === 'km' && L.meta.units === 'imperial' ? [String(Math.round(+x.v / 1.609)), 'mi'] : [x.v, x.unit === 'km' ? (loc === 'ru' || loc === 'uk' || loc === 'kk' ? 'км' : 'km') : x.unit === '%' ? '%' : '']);
   const facts = X ? P.facts.map((x) => { const [v, u] = factV(x); return `<div class="fact"><b data-count="${esc(v)}">${esc(v)}</b><span class="u">${esc(u)}</span><p>${esc(X.facts[x.k])}${sup(x.ref)}</p></div>`; }).join('') : '';
   const chartTabs = ['weight', 'length', 'lifespan', 'speed'];
-  const chTabs = chartTabs.map((k, i) => `<button role="tab" id="ctab-${k}" aria-controls="cpan-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(k === 'speed' ? SPEED[loc] || SPEED.en : f[k])}</button>`).join('');
+  const chTabs = chartTabs.map((k, i) => `<button role="tab" id="ctab-${k}" aria-controls="cpan-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(k === 'speed' ? (PI18N[loc] || PI18N.en).speed : f[k])}</button>`).join('');
   const chPans = chartTabs.map((k, i) => `<div role="tabpanel" id="cpan-${k}" aria-labelledby="ctab-${k}" class="cpan"${i ? ' hidden' : ''}>${chart(ctx, P, k, T)}</div>`).join('');
   const rangeData = { present: P.range.present, former: Object.fromEntries(Object.entries(P.range.former).map(([k, v]) => [k, X?.range?.[v] || P.text.en.range[v]])), cells: PD.geo, focus: P.range.focus, loc, t: { present: T.present, former: T.former, recent: T.recent, historic: T.historic, records: T.records } };
   const recentTotal = Object.values(PD.geo?.byIso || {}).reduce((a, [x]) => a + x, 0);

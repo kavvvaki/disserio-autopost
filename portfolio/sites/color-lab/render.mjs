@@ -1,6 +1,6 @@
 // Tintory renderer: static pages for every color, family lists and client-side tools.
 import { ogPng } from '../../tools/ogpng.mjs';
-import { ogLocale, isRtl, NATIVE as NAMES, loadWords } from '../../tools/words.mjs';
+import { ogLocale, isRtl, NATIVE as NAMES, loadWords, fitTitle } from '../../tools/words.mjs';
 import X_EN from './extra/i18n/en.mjs';
 import X_RU from './extra/i18n/ru.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
@@ -50,7 +50,7 @@ const MARK = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 export function shell(ctx, { title, description, path, alts, body, ld = [], robots, accent, og = '/og.png', toolScript, fluid }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
-  const canon = `${origin}${path}`;
+  title = fitTitle(title); const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langMenu = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}><b>${l.toUpperCase()}</b> ${NATIVE[l]}</a>`).join('');
   const sub = ['ru', 'uk', 'kk'].includes(loc) ? 'cyrillic' : loc === 'vi' ? 'vietnamese' : 'latin';

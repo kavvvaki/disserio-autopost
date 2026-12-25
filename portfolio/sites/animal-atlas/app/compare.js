@@ -8,7 +8,7 @@ if (cmp) {
     if (!pick.a || !pick.b) return;
     out.classList.add('loading');
     const [a, b] = await Promise.all([rec(pick.a), rec(pick.b)]);
-    if (a && b) out.innerHTML = cmpHtml({ loc, L: JSON.parse(document.getElementById('cmp-l').textContent) }, a, b);
+    if (a && b) { const L = JSON.parse(document.getElementById('cmp-l').textContent); out.innerHTML = cmpHtml({ loc, L, X: L.X }, a, b); }
     out.classList.remove('loading');
   };
   cmp.querySelectorAll('[data-cmp]').forEach((inp) => {

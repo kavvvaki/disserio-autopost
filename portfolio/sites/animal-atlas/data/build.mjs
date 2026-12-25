@@ -14,6 +14,7 @@ const CONT = { Q15: 'af', Q48: 'as', Q46: 'eu', Q49: 'na', Q18: 'sa', Q55643: 'o
 import PROFILES from '../profiles/index.mjs';
 import { rangeCells } from '../profiles/geo.mjs';
 
+const FIRST = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'], MORE_PER_LANGUAGE = 1200;
 const RAW = new URL('./raw/', import.meta.url);
 // raw/ is a gitignored cache; the committed snapshot raw.tar.xz restores it (CI).
 if (!existsSync(new URL('ids.json', RAW)) && existsSync(new URL('./raw.tar.xz', import.meta.url))) {
@@ -29,6 +30,9 @@ const RANKS = { Q34740: 'genus', Q164280: 'subfamily', Q35409: 'family', Q36602:
 
 export async function buildAnimalData({ out, locales, log = console.log }) {
   const ids = read('ids.json'); const props = read('props.json'); const labels = read('labels.json'); const taxa = read('taxa.json'); const tl = read('taxa-labels.json'); const refl = read('ref-labels.json'); const credits = read('credits.json'); const quant = read('quant.json'); const extra = read('extra.json'); const cont = read('continents.json'); const exl = read('extra-labels.json');
+  // Languages after the first 14: names from more.json (data/fetch-more.mjs), real names only, never the Latin one.
+  const extraLocales = locales.filter((l) => !FIRST.includes(l)); const more = existsSync(new URL('./more.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('./more.json', import.meta.url))) : {};
+  if (extraLocales.length) for (const [q, o] of Object.entries(more)) for (const t of [labels, tl, refl, exl]) if (t[q]) t[q].l = { ...t[q].l, ...Object.fromEntries(extraLocales.filter((l) => o[l]).map((l) => [l, o[l]])) };
   const groupOf = {}; const slOf = {};
   for (const entry of GROUPS) for (const [q, sl] of ids[gkey(entry)] || []) { const g = entry[0]; { groupOf[q] = groupOf[q] || g; slOf[q] = Math.max(slOf[q] || 0, sl); } }
   for (const [b] of BREEDS) for (const [q, sl] of ids[`breed:${b}`] || []) { groupOf[q] = groupOf[q] || b; slOf[q] = Math.max(slOf[q] || 0, sl); }
@@ -67,6 +71,7 @@ export async function buildAnimalData({ out, locales, log = console.log }) {
     const facts = [r.m, r.len, r.h, r.life, r.o, r.ct, r.hb, r.fd, r.map, r.s && r.s !== 'NE' && r.s !== 'LC'].filter(Boolean).length;
     if (facts < 2) { r.l = { ...r.l }; for (const loc of locales) if (loc !== 'en' && r.l[loc] && r.l[loc].toLowerCase() === r.tn.toLowerCase()) delete r.l[loc]; }
   }
+  for (const loc of extraLocales) { let n = 0; for (const r of Object.values(recs).sort((a, b) => b.sl - a.sl)) if (r.l[loc] && ++n > MORE_PER_LANGUAGE) { r.l = { ...r.l }; delete r.l[loc]; } }
   // related: same genus, then family; breeds: same group by popularity
   const byKey = {};
   for (const r of Object.values(recs)) { const k = r.b ? `b:${r.g}` : r.tax?.genus?.[0] || r.tax?.family?.[0]; if (k) (byKey[k] = byKey[k] || []).push(r); }
