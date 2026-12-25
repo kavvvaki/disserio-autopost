@@ -158,9 +158,9 @@ body[data-page="home"] .top.open .nav a{color:var(--ink)}
 .split2 .b{clip-path:inset(0 0 0 var(--x))}
 .split2 .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
 .split2 .knob{position:absolute;top:50%;left:var(--x);z-index:3;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);cursor:ew-resize;border:0;color:#183A32;direction:ltr}.split2 .knob svg{width:16px;flex:none}
-.split2 .lab{position:absolute;top:14px;z-index:2;display:grid;gap:4px;max-width:44%}
+.split2 .lab{grid-template-columns:auto;position:absolute;top:14px;z-index:2;display:grid;gap:4px;max-width:44%}
 .split2 .lab.a{left:14px;text-align:left;justify-items:start;direction:ltr}.split2 .lab.b2{right:14px;text-align:right;justify-items:end;direction:ltr}
-@media (max-width:640px){.split2{aspect-ratio:4/5}.split2 .lab b{font-size:15px;overflow-wrap:anywhere}.split2 .lab{max-width:42%}}
+@media (max-width:640px){.split2{aspect-ratio:4/5}.split2 .lab b{font-size:15px!important;overflow-wrap:anywhere}.split2 .lab{max-width:42%}}
 .split2 .lab b{font:700 18px/1.15 var(--h);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .dbl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .dbl-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
