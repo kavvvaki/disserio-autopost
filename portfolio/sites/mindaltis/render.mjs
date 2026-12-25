@@ -5,14 +5,19 @@ import { siteAds } from '../../tools/siteads.mjs';
 import { adNote } from '../../tools/adtext.mjs';
 import { fitTitle, fitText } from '../../tools/fit.mjs';
 import { GAMES, SKILLS, CHECKUP, skillOf } from './engine/games.mjs';
-import { PICTURES } from './engine/items.mjs';
-import EN from './i18n/en.mjs';
+import { PICTURES, make } from './engine/items.mjs';
+import { shown } from './engine/show.mjs';
+import EN0 from './i18n/en.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 export const NATIVE = { en: 'English', ru: 'Русский', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano', pt: 'Português', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', uk: 'Українська', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', kk: 'Қазақша', zh: '简体中文', ja: '日本語', ko: '한국어', ar: 'العربية', hi: 'हिन्दी', th: 'ไทย', cs: 'Čeština', sv: 'Svenska', he: 'עברית', fa: 'فارسی', ro: 'Română', hu: 'Magyar', el: 'Ελληνικά', fi: 'Suomi', da: 'Dansk', nb: 'Norsk bokmål', sk: 'Slovenčina', hr: 'Hrvatski', sr: 'Српски', bg: 'Български', ms: 'Bahasa Melayu', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', bn: 'বাংলা', sw: 'Kiswahili' };
 const RTL = new Set(['ar', 'he', 'fa']), CYR = new Set(['ru', 'uk', 'bg', 'sr', 'kk']);
-const FOOT = ['about', 'privacy', 'terms', 'contact'], SUB = [...GAMES, 'checkup', 'today', 'duo', 'report', 'how', ...FOOT];
+// The second set of tests is translated on its own: a language that has the file gets the new tests and the new first screen.
+const MORE = Object.fromEntries(await Promise.all(readdirSync(new URL('./more/i18n/', import.meta.url)).filter((f) => /^[a-z]{2}\.mjs$/.test(f)).map(async (f) => [f.slice(0, 2), (await import(`./more/i18n/${f}`)).default])));
+const join = (a, b) => (b === undefined ? a : a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(b) ? Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, k in b ? join(a[k], b[k]) : a[k]])) : b);
+const NEW = Object.keys(MORE.en.games), gamesOf = (l) => GAMES.filter((g) => MORE[l] || !NEW.includes(g)), EN = join(EN0, MORE.en), whole = (ctx) => ({ ...ctx, L: join(ctx.L, MORE[ctx.loc]) });
+const FOOT = ['about', 'privacy', 'terms', 'contact'], SUB = (l) => [...gamesOf(l), 'checkup', 'today', 'duo', 'report', 'how', ...FOOT];
 export const urls = { home: (l) => `/${l}/`, page: (l, p) => `/${l}/${p}/` };
 export const SOURCES = [
   ['Carpenter, Just, Shell. What one intelligence test measures (1990)', '10.1037/0033-295X.97.3.404'], ['Simons et al. Do “Brain-Training” Programs Work? (2016)', '10.1177/1529100616661983'], ['Shepard, Metzler. Mental Rotation of Three-Dimensional Objects (1971)', '10.1126/science.171.3972.701'], ['Woods et al. Factors influencing the latency of simple reaction time (2015)', '10.3389/fnhum.2015.00131'], ['Kessels et al. The Corsi Block-Tapping Task: Standardization and Normative Data (2000)', '10.1207/S15324826AN0704_8'], ['Cowan. The magical number 4 in short-term memory (2001)', '10.1017/s0140525x01003922'], ['MacLeod. Half a century of research on the Stroop effect (1991)', '10.1037/0033-2909.109.2.163'], ['Inoue, Matsuzawa. Working memory of numerals in chimpanzees (2007)', '10.1016/j.cub.2007.10.027']];
@@ -21,13 +26,14 @@ const src = (i) => `<a href="https://doi.org/${SOURCES[i][1]}" rel="noopener" la
 const MARK = '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect x="3" y="21" width="34" height="15" rx="6" fill="#15172e"/><path d="M8 22c0-9 5-14 12-14s12 5 12 14z" fill="#ff4a26"/><path d="M13 17c.6-2.600 2.200-4 4.200-4.600" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".85"/></svg>';
 const ARW = '<svg class="arw" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pic = (n, w = 900, lazy = true) => `<img src="/img/${n}.webp" width="${w}" height="${w}" alt=""${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
-const cfgOf = (ctx) => { const { loc, L } = ctx; return { loc, nf: loc, names: Object.fromEntries(GAMES.map((g) => [g, L.games[g].name])), metas: Object.fromEntries(GAMES.map((g) => [g, L.games[g].meta])), skills: L.skills, urls: Object.fromEntries([...GAMES, 'checkup', 'today', 'duo', 'report'].map((g) => [g, urls.page(loc, g)])), home: urls.home(loc), play: L.play, ask: L.ask, res: L.res }; };
+const cfgOf = (ctx) => { const { loc, L } = ctx; return { loc, nf: loc, names: Object.fromEntries(gamesOf(loc).map((g) => [g, L.games[g].name])), metas: Object.fromEntries(gamesOf(loc).map((g) => [g, L.games[g].meta])), skills: L.skills, urls: Object.fromEntries([...gamesOf(loc), 'checkup', 'today', 'duo', 'report'].map((g) => [g, urls.page(loc, g)])), home: urls.home(loc), play: L.play, ask: L.ask, res: L.res }; };
 
+const page0 = (path) => path.split('/')[2];
 function shell(ctx, { title: full, description: long, path, f, body, ld = [], page = '', script, cfg, robots }) {
-  const { loc, L, origin, assets } = ctx, N = L.nav, title = fitTitle(full, 'Mindaltis'), description = fitText(long), alts = f ? ctx.locales.map((l) => [l, f(l)]) : null;
+  const { loc, L, origin, assets } = ctx, N = L.nav, title = fitTitle(full, 'Mindaltis'), description = fitText(long), alts = f ? ctx.locales.filter((l) => !NEW.includes(page0(path)) || MORE[l]).map((l) => [l, f(l)]) : null;
   const link = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${f('en')}">` : '';
-  const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
-  const a = (p, u = urls.page(loc, p)) => `<a href="${u}"${path === u || (p === 'games' && GAMES.some((t) => path === urls.page(loc, t))) ? ' aria-current="page"' : ''}>${esc(N[p])}</a>`, main = a('games', `${urls.home(loc)}#games`) + a('checkup') + a('today') + a('duo') + a('report');
+  const langs = ctx.locales.map((l) => alts?.find((x) => x[0] === l) || [l, urls.home(l)]).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
+  const a = (p, u = urls.page(loc, p)) => `<a href="${u}"${path === u || (p === 'games' && path !== urls.page(loc, 'iq') && GAMES.some((t) => path === urls.page(loc, t))) ? ' aria-current="page"' : ''}>${esc(N[p])}</a>`, main = a('games', `${urls.home(loc)}#games`) + (L.iq ? a('iq') : '') + a('checkup') + a('today') + a('duo') + a('report');
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
 <head>
@@ -57,24 +63,26 @@ const tile = (ctx, g) => { const X = ctx.L.games[g]; return `<a class="tile s-${
 
 function home(ctx) {
   const { loc, L } = ctx, H = L.home, u = (p) => urls.page(loc, p), way = (k, href, n) => `<a class="way w-${k}" href="${href}">${pic(n, 320, false)}<span><b>${esc(H.ways[k][0])}</b><small>${esc(H.ways[k][1])}</small></span>${ARW}</a>`;
-  const body = `<section class="hero"><div class="say"><h1>${esc(H.h)}</h1><p class="lead">${esc(H.lead)}</p><nav class="ways">${way('checkup', u('checkup'), 'm-rocket')}${way('today', u('today'), 'm-star')}${way('games', '#games', 'm-gift')}</nav></div>
+  const body = `<section class="hero"><div class="say"><h1>${esc(H.h)}</h1><p class="lead">${esc(H.lead)}</p><nav class="ways">${L.iq ? way('iq', u('iq'), 'iq') + way('checkup', u('checkup'), 'm-rocket') : way('checkup', u('checkup'), 'm-rocket') + way('today', u('today'), 'm-star')}${way('games', '#games', 'm-gift')}</nav></div>
 <div class="shotbox"><div class="scene" id="scene"><img src="/img/hero.webp" width="1920" height="1080" alt="" fetchpriority="high"><img class="lit" src="/img/hero-lit.webp" width="1920" height="1080" alt=""><button type="button" id="dome"><span class="vh">${esc(H.tryB)}</span></button><p id="tip" role="status">${esc(H.tryB)}</p></div></div></section>
 <div class="w"><section class="sec" id="games"><div class="head"><div><h2>${esc(H.listH)}</h2><p class="lead">${esc(H.listT)}</p></div><div class="chips" role="group" aria-label="${esc(H.listH)}"><button type="button" aria-pressed="true" data-f="">${esc(H.all)}</button>${Object.keys(SKILLS).map((s) => `<button type="button" aria-pressed="false" data-f="${s}" class="s-${s}"><i></i>${esc(L.skills[s])}</button>`).join('')}</div></div>
-<div class="tiles-g">${GAMES.map((g) => tile(ctx, g)).join('')}<a class="tile plain" data-s="*" href="${u('duo')}">${pic('duo')}<h3>${esc(L.nav.duo)}</h3><p>${esc(H.duoT)}</p></a><a class="tile plain" data-s="*" href="${u('today')}">${pic('shelf')}<h3>${esc(L.nav.today)}</h3><p id="day-t">${esc(H.ways.today[1])}</p></a></div></section></div>
+<div class="tiles-g">${gamesOf(loc).map((g) => tile(ctx, g)).join('')}<a class="tile plain" data-s="*" href="${u('duo')}">${pic('duo')}<h3>${esc(L.nav.duo)}</h3><p>${esc(H.duoT)}</p></a><a class="tile plain" data-s="*" href="${u('today')}">${pic('shelf')}<h3>${esc(L.nav.today)}</h3><p id="day-t">${esc(H.ways.today[1])}</p></a></div></section></div>
 <section class="band ink"><div class="w split"><div><h2>${esc(H.friendH)}</h2><p>${esc(H.friendT)}</p><a class="btn" href="${u('schulte')}">${esc(H.friendGo)}${ARW}</a></div><div class="versus" aria-hidden="true"><div class="s-attention">${pic('schulte')}<b>${esc(H.friendA)}</b><strong>31,4</strong></div><i>:</i><div class="s-attention">${pic('schulte')}<b>${esc(H.friendB)}</b><strong>34,8</strong></div></div></div></section>
 <div class="w"><section class="sec split shelf-s"><div class="shelf">${PICTURES.slice(0, 12).map((p, i) => `<span${i > 6 ? ' class="off"' : ''}>${pic(`m-${p}`, 320)}</span>`).join('')}</div><div><h2>${esc(H.dayH)}</h2><p>${esc(H.dayT)}</p><a class="btn" href="${u('today')}">${esc(H.dayGo)}${ARW}</a></div></section>
 <section class="sec"><h2>${esc(H.trustH)}</h2><dl class="trio">${H.trust.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
 <section class="sec narrow"><h2>${esc(H.faqH)}</h2>${faq(H.faq)}</section></div>`;
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), f: urls.home, body, page: 'home', script: 'home.js', cfg: { ...cfgOf(ctx), home: H },
-    ld: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Mindaltis', url: `${ctx.origin}${urls.home(loc)}`, description: H.description, inLanguage: loc, applicationCategory: 'GameApplication', operatingSystem: 'Any', isAccessibleForFree: true, image: `${ctx.origin}/og.png`, publisher: org(ctx.origin) }, { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: GAMES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: L.games[g].name, url: ctx.origin + u(g) })) }, faqLd(loc, H.faq)] });
+    ld: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Mindaltis', url: `${ctx.origin}${urls.home(loc)}`, description: H.description, inLanguage: loc, applicationCategory: 'GameApplication', operatingSystem: 'Any', isAccessibleForFree: true, image: `${ctx.origin}/og.png`, publisher: org(ctx.origin) }, { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: gamesOf(loc).map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: L.games[g].name, url: ctx.origin + u(g) })) }, faqLd(loc, H.faq)] });
 }
+// One real task of every kind for the page of the big test.
+const SAMPLES = (() => { const a = make('iq', 77), one = (k) => a.filter((q) => q.kind === k)[1]; return [['matrix', () => shown(one('matrix'))], ['over', () => shown(one('over'))], ['series', () => shown(one('series'))], ['turn', () => shown(one('turn'))], ['fold', () => shown(one('fold'))], ['cubes', () => shown(one('cubes'))], ['scales', () => shown(one('scales'))], ['gears', () => shown(one('gears'))]].map(([k, f]) => [k, f()]); })();
 function gamePage(ctx, g) {
-  const { loc, L } = ctx, X = L.games[g], P = L.play, R = L.res, s = skillOf[g], path = urls.page(loc, g), near = [...SKILLS[s].filter((x) => x !== g), ...GAMES.filter((x) => skillOf[x] !== s)].slice(0, 4);
-  const body = `<section class="board s-${s}"><div class="w split"><div><p class="kind">${esc(L.skills[s])}<span>${esc(X.meta)}</span></p><h1>${esc(X.h)}</h1><p class="lead">${esc(X.lead)}</p><div id="came" hidden><b></b><p></p></div><p class="go"><button type="button" class="btn big" id="start">${esc(P.start)}${ARW}</button><span id="rec"></span></p><noscript><p>${esc(P.noscript)}</p></noscript></div>${pic(g, 900, false)}</div></section>
+  const { loc, L } = ctx, X = L.games[g], P = L.play, R = L.res, s = skillOf[g], path = urls.page(loc, g), has = gamesOf(loc), same = SKILLS[s].filter((x) => x !== g && x !== 'iq' && has.includes(x)), at = SKILLS[s].indexOf(g), near = [...(L.iq && g !== 'iq' ? ['iq'] : []), ...same.slice(at % Math.max(1, same.length)), ...same, ...has.filter((x) => skillOf[x] !== s)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4), iq = g === 'iq';
+  const body = `<section class="board s-${s}"><div class="w split"><div><p class="kind">${esc(L.skills[s])}<span>${esc(X.meta)}</span></p><h1>${esc(X.h)}</h1><p class="lead">${esc(X.lead)}</p><div id="came" hidden><b></b><p></p></div><p class="go"><button type="button" class="btn big" id="start">${esc(iq ? L.iq.full : P.start)}${ARW}</button>${iq ? `<button type="button" class="btn alt" id="short">${esc(L.iq.short)}</button>` : ''}<span id="rec"></span></p><noscript><p>${esc(P.noscript)}</p></noscript></div>${pic(g, 900, false)}</div></section>
 <div class="w"><section class="done" id="done" hidden aria-live="polite"></section>
-<section class="sec duo2"><div><h2>${esc(P.rulesH)}</h2><ol class="rules">${X.rules.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div><div>${X.what.map((x) => `<p>${esc(x)}</p>`).join('')}${g in SRC ? `<p class="src">${src(SRC[g])}</p>` : ''}${faq(X.faq)}</div></section>
+${iq ? `<section class="sec"><h2>${esc(L.iq.kindsH)}</h2><ul class="kinds">${SAMPLES.map(([, h], i) => `<li>${h}<b>${esc(L.iq.kinds[i])}</b></li>`).join('')}</ul></section>` : ''}<section class="sec duo2"><div><h2>${esc(P.rulesH)}</h2><ol class="rules">${X.rules.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div><div>${X.what.map((x) => `<p>${esc(x)}</p>`).join('')}${g in SRC ? `<p class="src">${src(SRC[g])}</p>` : ''}${faq(X.faq)}</div></section>
 <section class="sec"><h2>${esc(L.nav.games)}</h2><div class="tiles-g">${near.map((k) => tile(ctx, k)).join('')}</div></section></div>`;
-  return shell(ctx, { title: `${X.title} | Mindaltis`, description: X.description, path, f: (l) => urls.page(l, g), body, page: 'game', script: 'game.js', cfg: { ...cfgOf(ctx), game: g }, ld: [crumbs(ctx, X.name, path), { '@context': 'https://schema.org', '@type': 'Game', name: X.h, description: X.description, url: ctx.origin + path, image: `${ctx.origin}/img/${g}.webp`, inLanguage: loc, isAccessibleForFree: true, publisher: org(ctx.origin) }, faqLd(loc, X.faq)] });
+  return shell(ctx, { title: `${X.title} | Mindaltis`, description: X.description, path, f: (l) => urls.page(l, g), body, page: 'game', script: 'game.js', cfg: { ...cfgOf(ctx), game: g, ...(iq ? { iq: L.iq } : {}) }, ld: [crumbs(ctx, X.name, path), { '@context': 'https://schema.org', '@type': 'Game', name: X.h, description: X.description, url: ctx.origin + path, image: `${ctx.origin}/img/${g}.webp`, inLanguage: loc, isAccessibleForFree: true, publisher: org(ctx.origin) }, faqLd(loc, X.faq)] });
 }
 function course(ctx, k) {
   const { loc, L } = ctx, X = L[k], path = urls.page(loc, k);
@@ -105,12 +113,12 @@ function simple(ctx, p) {
   return shell(ctx, { title: `${h} | Mindaltis`, description: ps.join(' '), path, f: (l) => urls.page(l, p), body: `<div class="w txt"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple', ld: [crumbs(ctx, h, path), { '@context': 'https://schema.org', '@type': { about: 'AboutPage', contact: 'ContactPage' }[p] || 'WebPage', name: h, inLanguage: loc, url: ctx.origin + path, publisher: org(ctx.origin) }] });
 }
 export const notFound = (ctx) => { const { loc, L } = ctx; return shell(ctx, { title: '404 | Mindaltis', description: L.home.description, path: urls.home(loc), body: `<div class="w txt"><h1>404</h1><p><a class="btn" href="${urls.home(loc)}">${esc(L.nav.games)}</a></p></div>`, page: 'simple', robots: 'noindex' }); };
-const pageUrls = (l) => [urls.home(l), ...SUB.map((p) => urls.page(l, p))];
-export async function route(ctx, path) { const p = path.replace(`/${ctx.loc}/`, '').replace(/\/$/, ''); if (p === '') return { html: home(ctx) }; if (GAMES.includes(p)) return { html: gamePage(ctx, p) }; if (p === 'checkup' || p === 'today') return { html: course(ctx, p) }; if (p === 'duo') return { html: duo(ctx) }; if (p === 'report') return { html: report(ctx) }; if (p === 'how') return { html: how(ctx) }; if (FOOT.includes(p)) return { html: simple(ctx, p) }; return { status: 404, html: notFound(ctx) }; }
+const pageUrls = (l) => [urls.home(l), ...SUB(l).map((p) => urls.page(l, p))];
+export async function route(ctx0, path) { const ctx = whole(ctx0), p = path.replace(`/${ctx.loc}/`, '').replace(/\/$/, ''); if (p === '') return { html: home(ctx) }; if (gamesOf(ctx.loc).includes(p)) return { html: gamePage(ctx, p) }; if (p === 'checkup' || p === 'today') return { html: course(ctx, p) }; if (p === 'duo') return { html: duo(ctx) }; if (p === 'report') return { html: report(ctx) }; if (p === 'how') return { html: how(ctx) }; if (FOOT.includes(p)) return { html: simple(ctx, p) }; return { status: 404, html: notFound(ctx) }; }
 export const staticPaths = (_d, locales) => locales.flatMap(pageUrls);
-export const searchIndex = () => SUB.map((p) => [p]);
+export const searchIndex = () => SUB('en').map((p) => [p]);
 export function sitemapFiles(origin, locales) {
-  const rows = pageUrls(locales[0]).map((u) => { const at = (l) => `${origin}${u.replace(`/${locales[0]}/`, `/${l}/`)}`; return locales.map((l) => `<url><loc>${at(l)}</loc>${locales.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${at(x)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${at('en')}"/></url>`).join('\n'); }).join('\n');
+  const rows = pageUrls('en').map((u) => { const at = (l) => `${origin}${u.replace('/en/', `/${l}/`)}`, has = locales.filter((l) => !NEW.includes(page0(u)) || MORE[l]); return has.map((l) => `<url><loc>${at(l)}</loc>${has.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${at(x)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${at('en')}"/></url>`).join('\n'); }).join('\n');
   return { 'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows}\n</urlset>\n` };
 }
 export function extraFiles() { const D = new URL('./brand/img/', import.meta.url), o = {}; if (existsSync(D)) for (const f of readdirSync(D)) o[f === 'og.png' ? 'og.png' : `img/${f}`] = readFileSync(new URL(f, D)); return o; }
@@ -118,11 +126,11 @@ export const llmsTxt = (origin, locales) => `# Mindaltis
 
 > ${EN.home.description}
 
-Fourteen browser games, a five-minute check-up, a daily set of three games, a two-player duel on one screen and challenges by link with identical tasks. Results are stored only in the visitor's browser.
+An IQ-style logic test of 40 tasks (no IQ score is given), 24 more browser tests, a five-minute check-up, a daily set of three games, a two-player duel on one screen and challenges by link with identical tasks. Results are stored only in the visitor's browser.
 
 ${EN.home.trust.map(([a, b]) => `- Not offered: ${a}. ${b}`).join('\n')}
 
-## Games
+## Tests
 ${GAMES.map((g) => `- [${EN.games[g].name}](${origin}${urls.page('en', g)}): ${EN.games[g].description} (${EN.skills[skillOf[g]]}, ${EN.games[g].meta})`).join('\n')}
 
 ## More
