@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Koop games voor minder",
+  "h1": "Gameddeals",
+  "lead": "De Steam-kortingen van vandaag op bekende games, tot −{max}%, plus goedkopere keys bij partnerwinkels. Prijzen zijn voor jouw regio.",
+  "count": "{n} games in de aanbieding",
+  "upto": "tot −{n}%",
+  "upd": "geüpdatet {d}",
+  "best": "Beste deals van vandaag",
+  "bestLead": "Flinke kortingen op games die mensen nu echt spelen.",
+  "save": "Je bespaart {s}",
+  "buy": "Kopen op Steam",
+  "key": "Goedkopere key",
+  "free": "Gratis",
+  "play": "Speel gratis op Steam",
+  "chips": {
+   "all": "Alle deals",
+   "d50": "−50% of meer",
+   "d75": "−75% of meer",
+   "mc": "Metacritic 80+",
+   "hit": "Meest gespeeld"
+  },
+  "budget": "Mijn budget",
+  "budgetAny": "Elke prijs",
+  "budgetUnder": "onder {p}",
+  "homeT": "Gamedeals: koop voor minder",
+  "homeLead": "Steam-kortingen worden elke dag geüpdatet",
+  "homeAll": "Alle {n} deals"
+ },
+ "auth": {
+  "title": "Inloggen bij GameNexus",
+  "lead": "Je bibliotheek, XP en Tafels op elk apparaat.",
+  "steam": "Doorgaan met Steam",
+  "or": "of met een bijnaam",
+  "nick": "Bijnaam",
+  "pw": "Wachtwoord",
+  "in": "Inloggen",
+  "new": "Nieuw hier?",
+  "create": "Account aanmaken",
+  "createLead": "Kies een bijnaam en wachtwoord. Geen e-mailadres nodig.",
+  "make": "Aanmaken en inloggen",
+  "passkey": "Inloggen met passkey",
+  "close": "Sluiten",
+  "hi": "Ingelogd als {n}",
+  "out": "Uitloggen",
+  "acc": "Mijn account"
+ },
+ "news": {
+  "t": "Nieuwe releases",
+  "h1": "Nieuwe gamereleases",
+  "lead": "Games die de afgelopen weken zijn uitgekomen, nieuwste eerst, met de populairste bovenaan.",
+  "home": "Net uit",
+  "days": "{n} dagen geleden",
+  "today": "Vandaag uitgekomen",
+  "week": "Deze week",
+  "month": "Deze maand"
+ },
+ "pulse": {
+  "t": "Vandaag op GameNexus",
+  "hot": "Nu het meest gespeeld",
+  "deal": "Grootste korting",
+  "fresh": "Nieuwste release",
+  "gotd": "Game van de dag",
+  "gotdLead": "Eén keuze per dag, dezelfde voor iedereen. Kom morgen terug voor de volgende.",
+  "online": "{n} spelen nu"
+ },
+ "budget": {
+  "t": "Wat kan ik kopen voor…",
+  "lead": "Stel een budget in en zie de beste games in de aanbieding die daarbij passen.",
+  "total": "{n} games passen binnen je budget"
+ }
+}

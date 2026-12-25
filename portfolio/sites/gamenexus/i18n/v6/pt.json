@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Compre jogos mais barato",
+  "h1": "Promoções de jogos",
+  "lead": "Descontos de hoje na Steam em jogos famosos, até −{max}%, mais chaves mais baratas em lojas parceiras. Preços para a sua região.",
+  "count": "{n} jogos em promoção",
+  "upto": "até −{n}%",
+  "upd": "atualizado {d}",
+  "best": "Melhores ofertas de hoje",
+  "bestLead": "Grandes descontos em jogos que a galera está jogando agora.",
+  "save": "Você economiza {s}",
+  "buy": "Comprar na Steam",
+  "key": "Chave mais barata",
+  "free": "Grátis",
+  "play": "Jogar grátis na Steam",
+  "chips": {
+   "all": "Todas as promoções",
+   "d50": "−50% ou mais",
+   "d75": "−75% ou mais",
+   "mc": "Metacritic 80+",
+   "hit": "Mais jogados"
+  },
+  "budget": "Meu orçamento",
+  "budgetAny": "Qualquer preço",
+  "budgetUnder": "até {p}",
+  "homeT": "Promoções: compre mais barato",
+  "homeLead": "Descontos da Steam atualizados todo dia",
+  "homeAll": "Todas as {n} promoções"
+ },
+ "auth": {
+  "title": "Entrar no GameNexus",
+  "lead": "Sua biblioteca, XP e Mesas em qualquer dispositivo.",
+  "steam": "Continuar com a Steam",
+  "or": "ou com um apelido",
+  "nick": "Apelido",
+  "pw": "Senha",
+  "in": "Entrar",
+  "new": "Novo por aqui?",
+  "create": "Criar uma conta",
+  "createLead": "Escolha um apelido e uma senha. Sem precisar de e-mail.",
+  "make": "Criar e entrar",
+  "passkey": "Entrar com chave-mestra",
+  "close": "Fechar",
+  "hi": "Conectado como {n}",
+  "out": "Sair",
+  "acc": "Minha conta"
+ },
+ "news": {
+  "t": "Lançamentos",
+  "h1": "Novos lançamentos de jogos",
+  "lead": "Jogos que saíram nas últimas semanas, do mais recente ao mais antigo, com os mais jogados no topo.",
+  "home": "Lançado agora",
+  "days": "Há {n} dias",
+  "today": "Sai hoje",
+  "week": "Esta semana",
+  "month": "Este mês"
+ },
+ "pulse": {
+  "t": "Hoje no GameNexus",
+  "hot": "Mais jogados agora",
+  "deal": "Maior desconto",
+  "fresh": "Lançamento mais recente",
+  "gotd": "Jogo do dia",
+  "gotdLead": "Uma escolha por dia, igual para todo mundo. Volte amanhã para a próxima.",
+  "online": "{n} jogando agora"
+ },
+ "budget": {
+  "t": "O que dá para comprar por…",
+  "lead": "Defina um orçamento e veja os melhores jogos em promoção que cabem nele.",
+  "total": "{n} jogos cabem no seu orçamento"
+ }
+}

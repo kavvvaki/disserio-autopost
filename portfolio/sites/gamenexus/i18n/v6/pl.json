@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Kupuj gry taniej",
+  "h1": "Promocje",
+  "lead": "Dzisiejsze zniżki na Steamie na znane gry do −{max}%, plus tańsze klucze w partnerskich sklepach. Ceny dla Twojego regionu.",
+  "count": "{n} gier w promocji",
+  "upto": "do −{n}%",
+  "upd": "zaktualizowano {d}",
+  "best": "Najlepsze oferty dzisiaj",
+  "bestLead": "Duże zniżki na gry, w które ludzie naprawdę teraz grają.",
+  "save": "Oszczędzasz {s}",
+  "buy": "Kup na Steam",
+  "key": "Tańszy klucz",
+  "free": "Za darmo",
+  "play": "Zagraj za darmo na Steam",
+  "chips": {
+   "all": "Wszystkie oferty",
+   "d50": "−50% lub więcej",
+   "d75": "−75% lub więcej",
+   "mc": "Metacritic 80+",
+   "hit": "Najczęściej grane"
+  },
+  "budget": "Mój budżet",
+  "budgetAny": "Dowolna cena",
+  "budgetUnder": "poniżej {p}",
+  "homeT": "Promocje: kupuj taniej",
+  "homeLead": "Zniżki na Steam aktualizowane codziennie",
+  "homeAll": "Wszystkie {n} oferty"
+ },
+ "auth": {
+  "title": "Zaloguj się do GameNexus",
+  "lead": "Twoja biblioteka, XP i Stoły na każdym urządzeniu.",
+  "steam": "Kontynuuj ze Steam",
+  "or": "lub przez pseudonim",
+  "nick": "Pseudonim",
+  "pw": "Hasło",
+  "in": "Zaloguj się",
+  "new": "Nowy tutaj?",
+  "create": "Utwórz konto",
+  "createLead": "Wybierz pseudonim i hasło. E-mail nie jest potrzebny.",
+  "make": "Utwórz i zaloguj się",
+  "passkey": "Zaloguj się za pomocą klucza dostępu",
+  "close": "Zamknij",
+  "hi": "Zalogowano jako {n}",
+  "out": "Wyloguj się",
+  "acc": "Moje konto"
+ },
+ "news": {
+  "t": "Nowości",
+  "h1": "Nowe wydania gier",
+  "lead": "Gry, które wyszły w ostatnich tygodniach, od najnowszych, z tymi najchętniej granymi na górze.",
+  "home": "Właśnie wyszło",
+  "days": "{n} dni temu",
+  "today": "Premiera dzisiaj",
+  "week": "W tym tygodniu",
+  "month": "W tym miesiącu"
+ },
+ "pulse": {
+  "t": "Dzisiaj w GameNexus",
+  "hot": "Najczęściej grane teraz",
+  "deal": "Największa zniżka",
+  "fresh": "Najnowsze wydanie",
+  "gotd": "Gra dnia",
+  "gotdLead": "Jedna propozycja dziennie, ta sama dla każdego. Wpadnij jutro po kolejną.",
+  "online": "{n} gra teraz"
+ },
+ "budget": {
+  "t": "Co mogę kupić za…",
+  "lead": "Ustaw budżet i zobacz najlepsze przecenione gry, które się w nim mieszczą.",
+  "total": "{n} gier mieści się w Twoim budżecie"
+ }
+}

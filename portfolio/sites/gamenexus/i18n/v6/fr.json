@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Acheter des jeux moins cher",
+  "h1": "Bons plans jeux",
+  "lead": "Les soldes Steam du jour sur des jeux connus, jusqu'à −{max}%, et des clés moins chères chez nos boutiques partenaires. Prix adaptés à votre région.",
+  "count": "{n} jeux en promo",
+  "upto": "jusqu'à −{n}%",
+  "upd": "mis à jour le {d}",
+  "best": "Meilleures offres du jour",
+  "bestLead": "Gros rabais sur des jeux auxquels les gens jouent vraiment en ce moment.",
+  "save": "Vous économisez {s}",
+  "buy": "Acheter sur Steam",
+  "key": "Clé moins chère",
+  "free": "Gratuit",
+  "play": "Jouer gratuitement sur Steam",
+  "chips": {
+   "all": "Tous les bons plans",
+   "d50": "−50% ou plus",
+   "d75": "−75% ou plus",
+   "mc": "Metacritic 80+",
+   "hit": "Les plus joués"
+  },
+  "budget": "Mon budget",
+  "budgetAny": "Tous les prix",
+  "budgetUnder": "moins de {p}",
+  "homeT": "Bons plans jeux : achetez moins cher",
+  "homeLead": "Soldes Steam mis à jour chaque jour",
+  "homeAll": "Les {n} offres"
+ },
+ "auth": {
+  "title": "Se connecter à GameNexus",
+  "lead": "Votre bibliothèque, votre XP et vos Tables sur tous vos appareils.",
+  "steam": "Continuer avec Steam",
+  "or": "ou avec un pseudo",
+  "nick": "Pseudo",
+  "pw": "Mot de passe",
+  "in": "Se connecter",
+  "new": "Nouveau ici ?",
+  "create": "Créer un compte",
+  "createLead": "Choisissez un pseudo et un mot de passe. Aucun e-mail requis.",
+  "make": "Créer et se connecter",
+  "passkey": "Se connecter avec une passkey",
+  "close": "Fermer",
+  "hi": "Connecté en tant que {n}",
+  "out": "Se déconnecter",
+  "acc": "Mon compte"
+ },
+ "news": {
+  "t": "Nouveautés",
+  "h1": "Nouvelles sorties de jeux",
+  "lead": "Jeux sortis ces dernières semaines, du plus récent au plus ancien, avec les plus joués en haut.",
+  "home": "Tout juste sorti",
+  "days": "il y a {n} jours",
+  "today": "Sortie aujourd'hui",
+  "week": "Cette semaine",
+  "month": "Ce mois-ci"
+ },
+ "pulse": {
+  "t": "Aujourd'hui sur GameNexus",
+  "hot": "Les plus joués en ce moment",
+  "deal": "Plus grosse réduc",
+  "fresh": "Dernière sortie",
+  "gotd": "Jeu du jour",
+  "gotdLead": "Un choix par jour, le même pour tout le monde. Revenez demain pour le suivant.",
+  "online": "{n} en jeu"
+ },
+ "budget": {
+  "t": "Qu'est-ce que je peux m'offrir pour…",
+  "lead": "Définissez un budget et découvrez les meilleurs jeux en promo qui correspondent.",
+  "total": "{n} jeux correspondent à votre budget"
+ }
+}

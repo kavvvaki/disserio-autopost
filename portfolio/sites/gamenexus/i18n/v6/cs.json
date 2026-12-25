@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Kupuj hry levněji",
+  "h1": "Herní slevy",
+  "lead": "Dnešní slevy na Steamu na známé hry až −{max}%, plus levnější klíče od partnerských obchodů. Ceny jsou pro tvoji oblast.",
+  "count": "{n} her ve slevě",
+  "upto": "až −{n}%",
+  "upd": "aktualizováno {d}",
+  "best": "Nejlepší dnešní slevy",
+  "bestLead": "Parádní slevy na hry, které lidé opravdu hrají.",
+  "save": "Ušetříš {s}",
+  "buy": "Koupit na Steamu",
+  "key": "Levnější klíč",
+  "free": "Zdarma",
+  "play": "Hrát zdarma na Steamu",
+  "chips": {
+   "all": "Všechny slevy",
+   "d50": "−50 % a více",
+   "d75": "−75 % a více",
+   "mc": "Metacritic 80+",
+   "hit": "Nejhranější"
+  },
+  "budget": "Můj rozpočet",
+  "budgetAny": "Libovolná cena",
+  "budgetUnder": "do {p}",
+  "homeT": "Herní slevy: kupuj levněji",
+  "homeLead": "Slevy na Steamu aktualizované každý den",
+  "homeAll": "Všech {n} slev"
+ },
+ "auth": {
+  "title": "Přihlásit se do GameNexus",
+  "lead": "Tvá knihovna, XP a stoly na každém zařízení.",
+  "steam": "Pokračovat přes Steam",
+  "or": "nebo pomocí přezdívky",
+  "nick": "Přezdívka",
+  "pw": "Heslo",
+  "in": "Přihlásit se",
+  "new": "Nováček?",
+  "create": "Vytvořit účet",
+  "createLead": "Zvol si přezdívku a heslo. E-mail není potřeba.",
+  "make": "Vytvořit a přihlásit se",
+  "passkey": "Přihlásit se pomocí passkey",
+  "close": "Zavřít",
+  "hi": "Přihlášen jako {n}",
+  "out": "Odhlásit se",
+  "acc": "Můj účet"
+ },
+ "news": {
+  "t": "Nové vydání",
+  "h1": "Nové herní tituly",
+  "lead": "Hry, které vyšly během posledních týdnů (od nejnovějších), nahoře s těmi, které lidé hrají nejvíc.",
+  "home": "Právě vyšlo",
+  "days": "Před {n} dny",
+  "today": "Vychází dnes",
+  "week": "Tento týden",
+  "month": "Tento měsíc"
+ },
+ "pulse": {
+  "t": "Dnes na GameNexus",
+  "hot": "Právě nejhranější",
+  "deal": "Největší sleva",
+  "fresh": "Nejnovější vydání",
+  "gotd": "Hra dne",
+  "gotdLead": "Jeden tip denně, pro všechny stejný. Vrať se zítra pro další.",
+  "online": "{n} hraje teď"
+ },
+ "budget": {
+  "t": "Co si můžu koupit za…",
+  "lead": "Nastav si rozpočet a podívej se na nejlepší hry ve slevě, které se do něj vejdou.",
+  "total": "{n} her se vejde do tvého rozpočtu"
+ }
+}
