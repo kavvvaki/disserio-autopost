@@ -18,7 +18,8 @@
    "d50": "−50% 或更高",
    "d75": "−75% or 更多",
    "mc": "Metacritic 80+",
-   "hit": "最多人玩"
+   "hit": "最多人玩",
+   "mine": "在我的库中"
   },
   "budget": "我的预算",
   "budgetAny": "任何价格",
@@ -53,7 +54,8 @@
   "days": "{n} 天前",
   "today": "今天发售",
   "week": "本周",
-  "month": "本月"
+  "month": "本月",
+  "hits": "热门大作"
  },
  "pulse": {
   "t": "GameNexus 今日推荐",

@@ -18,7 +18,8 @@
    "d50": "−50% või rohkem",
    "d75": "−75% või rohkem",
    "mc": "Metacritic 80+",
-   "hit": "Kõige mängitumad"
+   "hit": "Kõige mängitumad",
+   "mine": "Minu kogus"
   },
   "budget": "Minu eelarve",
   "budgetAny": "Mis tahes hind",
@@ -53,7 +54,8 @@
   "days": "{n} päeva tagasi",
   "today": "Ilmub täna",
   "week": "Sel nädalal",
-  "month": "Sel kuul"
+  "month": "Sel kuul",
+  "hits": "Suured uued väljalasked"
  },
  "pulse": {
   "t": "Täna GameNexusis",

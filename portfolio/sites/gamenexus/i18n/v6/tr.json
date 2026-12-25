@@ -18,7 +18,8 @@
    "d50": "%-50 veya daha fazla",
    "d75": "%-75 veya daha fazla",
    "mc": "Metacritic 80+",
-   "hit": "En çok oynananlar"
+   "hit": "En çok oynananlar",
+   "mine": "Kütüphanemde"
   },
   "budget": "Bütçem",
   "budgetAny": "Herhangi bir fiyat",
@@ -53,7 +54,8 @@
   "days": "{n} gün önce",
   "today": "Bugün çıktı",
   "week": "Bu hafta",
-  "month": "Bu ay"
+  "month": "Bu ay",
+  "hits": "Büyük çıkışlar"
  },
  "pulse": {
   "t": "GameNexus'ta bugün",

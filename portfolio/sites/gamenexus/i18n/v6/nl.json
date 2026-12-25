@@ -18,7 +18,8 @@
    "d50": "−50% of meer",
    "d75": "−75% of meer",
    "mc": "Metacritic 80+",
-   "hit": "Meest gespeeld"
+   "hit": "Meest gespeeld",
+   "mine": "In mijn bibliotheek"
   },
   "budget": "Mijn budget",
   "budgetAny": "Elke prijs",
@@ -53,7 +54,8 @@
   "days": "{n} dagen geleden",
   "today": "Vandaag uitgekomen",
   "week": "Deze week",
-  "month": "Deze maand"
+  "month": "Deze maand",
+  "hits": "Grote releases"
  },
  "pulse": {
   "t": "Vandaag op GameNexus",

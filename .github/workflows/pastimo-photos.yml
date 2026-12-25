@@ -1,0 +1,23 @@
+name: pastimo-photos
+# Pastimo: one Wikimedia Commons photo per hobby (free licences, author kept). Commits only new photos; each is
+# reviewed by eye afterwards (wrong ones go to BLOCK in the script and are fetched again).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['portfolio/sites/pastimo/data/photo_fetch.py', 'portfolio/sites/pastimo/data/hobbies.tsv']
+permissions: { contents: write }
+concurrency: { group: pastimo-photos, cancel-in-progress: false }
+jobs:
+  photos:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: pip install --quiet pillow && python3 portfolio/sites/pastimo/data/photo_fetch.py
+      - run: |
+          git config user.name "pastimo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add portfolio/sites/pastimo/brand/img/h
+          git diff --cached --quiet && exit 0
+          git commit -m "Pastimo: hobby photos from Wikimedia Commons"
+          for _ in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

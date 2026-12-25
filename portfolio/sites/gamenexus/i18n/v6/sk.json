@@ -18,7 +18,8 @@
    "d50": "−50% alebo viac",
    "d75": "−75% alebo viac",
    "mc": "Metacritic 80+",
-   "hit": "Najhranejšie"
+   "hit": "Najhranejšie",
+   "mine": "V mojej knižnici"
   },
   "budget": "Môj rozpočet",
   "budgetAny": "Akákoľvek cena",
@@ -53,7 +54,8 @@
   "days": "pred {n} dňami",
   "today": "Vychádza dnes",
   "week": "Tento týždeň",
-  "month": "Tento mesiac"
+  "month": "Tento mesiac",
+  "hits": "Veľké vydania"
  },
  "pulse": {
   "t": "Dnes na GameNexus",

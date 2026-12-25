@@ -18,7 +18,8 @@
    "d50": "−50% ili više",
    "d75": "−75% ili više",
    "mc": "Metacritic 80+",
-   "hit": "Najigranije"
+   "hit": "Najigranije",
+   "mine": "U mojoj knjižnici"
   },
   "budget": "Moj budžet",
   "budgetAny": "Bilo koja cijena",
@@ -53,7 +54,8 @@
   "days": "Prije {n} dana",
   "today": "Izlazi danas",
   "week": "Ovaj tjedan",
-  "month": "Ovaj mjesec"
+  "month": "Ovaj mjesec",
+  "hits": "Velika izdanja"
  },
  "pulse": {
   "t": "Danas na GameNexus",

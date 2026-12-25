@@ -18,7 +18,8 @@
    "d50": "−50% vai vairāk",
    "d75": "−75% vai vairāk",
    "mc": "Metacritic 80+",
-   "hit": "Visvairāk spēlētās"
+   "hit": "Visvairāk spēlētās",
+   "mine": "Manā bibliotēkā"
   },
   "budget": "Mans budžets",
   "budgetAny": "Jebkura cena",
@@ -53,7 +54,8 @@
   "days": "Pirms {n} dienām",
   "today": "Iznāk šodien",
   "week": "Šonedēļ",
-  "month": "Šomēnes"
+  "month": "Šomēnes",
+  "hits": "Lielākās relīzes"
  },
  "pulse": {
   "t": "Šodien GameNexus",

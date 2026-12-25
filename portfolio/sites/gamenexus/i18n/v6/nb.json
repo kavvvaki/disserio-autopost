@@ -18,7 +18,8 @@
    "d50": "−50 % eller mer",
    "d75": "−75 % eller mer",
    "mc": "Metacritic 80+",
-   "hit": "Mest spilte"
+   "hit": "Mest spilte",
+   "mine": "I biblioteket mitt"
   },
   "budget": "Mitt budsjett",
   "budgetAny": "Alle priser",
@@ -53,7 +54,8 @@
   "days": "{n} dager siden",
   "today": "Ute i dag",
   "week": "Denne uken",
-  "month": "Denne måneden"
+  "month": "Denne måneden",
+  "hits": "Storslippene"
  },
  "pulse": {
   "t": "I dag på GameNexus",

@@ -18,7 +18,8 @@
    "d50": "−50% tai enemmän",
    "d75": "−75% tai enemmän",
    "mc": "Metacritic 80+",
-   "hit": "Pelatuimmat"
+   "hit": "Pelatuimmat",
+   "mine": "Kirjastossani"
   },
   "budget": "Oma budjetti",
   "budgetAny": "Mikä tahansa hinta",
@@ -53,7 +54,8 @@
   "days": "{n} päivää sitten",
   "today": "Ulkona tänään",
   "week": "Tällä viikolla",
-  "month": "Tässä kuussa"
+  "month": "Tässä kuussa",
+  "hits": "Uudet suurjulkaisut"
  },
  "pulse": {
   "t": "Tänään GameNexusissa",

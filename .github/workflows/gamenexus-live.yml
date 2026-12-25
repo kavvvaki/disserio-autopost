@@ -8,16 +8,21 @@ concurrency: { group: gamenexus-live, cancel-in-progress: false }
 jobs:
   refresh:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 60
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: python3 portfolio/sites/gamenexus/data/live_update.py
       # new releases from Steam (owner, 25.12.2026); a hiccup there never blocks the players and prices refresh
       - run: python3 portfolio/sites/gamenexus/data/steam_new.py
         continue-on-error: true
+      # store descriptions in each language, a slice per day (resumes where it stopped)
+      - run: python3 portfolio/sites/gamenexus/data/steam_desc.py
+        continue-on-error: true
+        timeout-minutes: 40
       - run: |
           git config user.name "gamenexus-bot"; git config user.email "actions@users.noreply.github.com"
-          git add portfolio/sites/gamenexus/data/media.json portfolio/sites/gamenexus/data/media_meta.json portfolio/sites/gamenexus/data/prices portfolio/sites/gamenexus/data/steam_new.json 2>/dev/null || git add portfolio/sites/gamenexus/data/media.json portfolio/sites/gamenexus/data/media_meta.json portfolio/sites/gamenexus/data/prices
+          git add portfolio/sites/gamenexus/data/media.json portfolio/sites/gamenexus/data/media_meta.json portfolio/sites/gamenexus/data/prices
+          git add portfolio/sites/gamenexus/data/steam_new.json portfolio/sites/gamenexus/data/desc 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "GameNexus: daily players and prices"
           for _ in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

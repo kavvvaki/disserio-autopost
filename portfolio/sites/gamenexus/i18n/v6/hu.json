@@ -18,7 +18,8 @@
    "d50": "−50% vagy több",
    "d75": "−75% vagy több",
    "mc": "Metacritic 80+",
-   "hit": "Legtöbbet játszott"
+   "hit": "Legtöbbet játszott",
+   "mine": "A könyvtáramban"
   },
   "budget": "A keretem",
   "budgetAny": "Bármilyen ár",
@@ -53,7 +54,8 @@
   "days": "{n} napja",
   "today": "Ma jelent meg",
   "week": "Ezen a héten",
-  "month": "Ebben a hónapban"
+  "month": "Ebben a hónapban",
+  "hits": "A nagy megjelenések"
  },
  "pulse": {
   "t": "Ma a GameNexuson",

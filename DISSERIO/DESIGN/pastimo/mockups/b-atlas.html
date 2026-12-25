@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E8F0F2;--ink:#12284A;--sea:#C9DCE3;--land:#F6F1E4;--orange:#FF5A1F;--teal:#1D8A7E}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 'Golos Text',system-ui}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;border-bottom:1.5px solid #12284A22}.logo{font:800 26px 'Literata'}
+nav a{margin-left:24px;font-weight:600}
+.hero{display:grid;grid-template-columns:.9fr 1.3fr;gap:36px;padding:36px 40px}
+h1{font:800 60px/1.04 'Literata';margin:0 0 16px;letter-spacing:-.02em}.lead{font-size:19px;max-width:32ch;color:#12284Acc}
+.map{position:relative;height:500px;border-radius:20px;background:var(--sea);overflow:hidden;border:1.5px solid #12284A33}
+.ax{position:absolute;font-size:13px;font-weight:600;color:#12284A99}.grid{position:absolute;inset:0;background-image:linear-gradient(#12284A14 1px,transparent 1px),linear-gradient(90deg,#12284A14 1px,transparent 1px);background-size:50px 50px}
+.isle{position:absolute;background:var(--land);border:1.5px solid #12284A55;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;padding:14px 16px;font-weight:600;box-shadow:6px 8px 0 #12284A18}
+.isle b{display:block;font:800 18px 'Literata'}.isle small{color:#12284A99}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px}
+.pin{position:absolute;left:44%;top:46%;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--orange);box-shadow:0 0 0 8px #FF5A1F33}
+.you{position:absolute;left:calc(44% + 26px);top:calc(46% - 6px);background:var(--ink);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px}
+.q{margin-top:24px;background:#fff;border-radius:16px;padding:18px;border:1.5px solid #12284A22}.q p{margin:0 0 10px;font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts span{padding:8px 14px;border-radius:999px;border:1.5px solid #12284A33}.opts .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{display:inline-block;margin-top:16px;padding:15px 22px;border-radius:12px;background:var(--orange);color:#fff;font-weight:700}
+@media(max-width:700px){header{padding:14px 18px}nav{display:none}.hero{grid-template-columns:1fr;padding:18px}h1{font-size:36px}.map{height:360px}}
+</style></head><body>
+<header><div class="logo">Pastimo</div><nav><a>Карта хобби</a><a>Подбор</a><a>Стартовые наборы</a><a>Дневник</a></nav></header>
+<section class="hero"><div><h1>Карта из 640 увлечений. Найдите своё место на ней</h1><p class="lead">Ответьте на вопросы — и мы поставим вас на карту рядом с хобби, которые подходят именно вам.</p>
+<div class="q"><p>Сколько готовы потратить на старт?</p><div class="opts"><span>$0</span><span class="on">до $30</span><span>до $100</span><span>не важно</span></div><a class="btn">Показать мои острова →</a></div></div>
+<div class="map"><div class="grid"></div><span class="ax" style="left:14px;top:50%">один</span><span class="ax" style="right:14px;top:50%">с людьми</span><span class="ax" style="left:50%;top:10px">спокойно</span><span class="ax" style="left:50%;bottom:10px">активно</span>
+<div class="isle" style="left:8%;top:14%"><b>Вязание</b><small><span class="dot"></span>≈ $18 · дома</small></div>
+<div class="isle" style="left:40%;top:18%"><b>Шахматы</b><small><span class="dot"></span>$0 · онлайн</small></div>
+<div class="isle" style="left:66%;top:32%"><b>Настольные игры</b><small><span class="dot"></span>≈ $35 · компания</small></div>
+<div class="isle" style="left:14%;top:58%"><b>Бег</b><small><span class="dot"></span>$0 · улица</small></div>
+<div class="isle" style="left:60%;top:68%"><b>Скалолазание</b><small><span class="dot"></span>≈ $60 · зал</small></div>
+<div class="pin"></div><span class="you">Вы здесь</span></div></section></body></html>

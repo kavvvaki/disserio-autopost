@@ -18,7 +18,8 @@
    "d50": "−50% atau lebih",
    "d75": "−75% atau lebih",
    "mc": "Metacritic 80+",
-   "hit": "Paling banyak dimainkan"
+   "hit": "Paling banyak dimainkan",
+   "mine": "Di pustaka saya"
   },
   "budget": "Budget-ku",
   "budgetAny": "Harga apa saja",
@@ -53,7 +54,8 @@
   "days": "{n} hari lalu",
   "today": "Rilis hari ini",
   "week": "Minggu ini",
-  "month": "Bulan ini"
+  "month": "Bulan ini",
+  "hits": "Rilisan besar"
  },
  "pulse": {
   "t": "Hari ini di GameNexus",

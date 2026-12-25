@@ -18,7 +18,8 @@
    "d50": "−50 % a více",
    "d75": "−75 % a více",
    "mc": "Metacritic 80+",
-   "hit": "Nejhranější"
+   "hit": "Nejhranější",
+   "mine": "V mé knihovně"
   },
   "budget": "Můj rozpočet",
   "budgetAny": "Libovolná cena",
@@ -53,7 +54,8 @@
   "days": "Před {n} dny",
   "today": "Vychází dnes",
   "week": "Tento týden",
-  "month": "Tento měsíc"
+  "month": "Tento měsíc",
+  "hits": "Velké novinky"
  },
  "pulse": {
   "t": "Dnes na GameNexus",

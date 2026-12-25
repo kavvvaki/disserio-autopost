@@ -18,7 +18,8 @@
    "d50": "−50% o más",
    "d75": "−75% o más",
    "mc": "Metacritic 80+",
-   "hit": "Más jugados"
+   "hit": "Más jugados",
+   "mine": "En mi biblioteca"
   },
   "budget": "Mi presupuesto",
   "budgetAny": "Cualquier precio",
@@ -53,7 +54,8 @@
   "days": "hace {n} días",
   "today": "Sale hoy",
   "week": "Esta semana",
-  "month": "Este mes"
+  "month": "Este mes",
+  "hits": "Los grandes lanzamientos"
  },
  "pulse": {
   "t": "Hoy en GameNexus",

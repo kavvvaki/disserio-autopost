@@ -628,3 +628,7 @@ a.cv:hover{transform:translateY(-3px)}a.cv:hover .cv-img{transform:scale(1.05)}
 .hit{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;text-decoration:none;background:var(--surface-2)}
 .hit img{width:100%;height:100%;object-fit:cover}.hit span{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:2px;padding:16px;background:linear-gradient(0deg,rgba(11,12,22,.95),transparent)}
 .hit small{color:var(--orange-d);font-weight:800}.hit b{font:400 24px/1.15 var(--disp)}.hit em{font-style:normal;color:var(--ink-2);font-size:13px}
+.deal-want{position:absolute;inset-block-start:10px;inset-inline-end:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(11,12,22,.78);color:#fff;cursor:pointer;transition:transform .15s}
+.deal-want svg{width:18px;height:18px}.deal-want:hover{transform:scale(1.08)}.deal-want[aria-pressed=true]{background:var(--red);color:#fff}.deal-want[aria-pressed=true] svg{fill:currentColor}
+.deal-art+.deal-want{position:absolute}
+.gdesc{font-size:17px;line-height:1.6;color:var(--ink);margin:0 0 12px;max-width:70ch}

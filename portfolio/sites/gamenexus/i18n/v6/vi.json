@@ -18,7 +18,8 @@
    "d50": "−50% trở lên",
    "d75": "−75% trở lên",
    "mc": "Metacritic 80+",
-   "hit": "Chơi nhiều nhất"
+   "hit": "Chơi nhiều nhất",
+   "mine": "Trong thư viện của tôi"
   },
   "budget": "Ngân sách của tôi",
   "budgetAny": "Mọi mức giá",
@@ -53,7 +54,8 @@
   "days": "{n} ngày trước",
   "today": "Ra mắt hôm nay",
   "week": "Tuần này",
-  "month": "Tháng này"
+  "month": "Tháng này",
+  "hits": "Các tựa game bom tấn"
  },
  "pulse": {
   "t": "Hôm nay trên GameNexus",
