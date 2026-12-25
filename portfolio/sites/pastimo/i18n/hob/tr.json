@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Satranç",
+  "d": "64 kare üzerinde çevrimiçi veya gerçek tahtada strateji ve mantık.",
+  "kit": {
+   "0": "Satranç tahtası ve taşları",
+   "1": "Satranç saati"
+  },
+  "plan": {
+   "0": "Her taşın nasıl hareket ettiğini öğren",
+   "1": "Bilgisayara karşı 5 maç yap",
+   "2": "İki açılış öğren",
+   "3": "Çevrimiçi dereceli bir maç oyna"
+  }
+ },
+ "board-games": {
+  "n": "Masa oyunları",
+  "d": "Arkadaşlarla masa başında geçen akşamlar: strateji, parti ve co-op oyunlar.",
+  "kit": {
+   "0": "Giriş seviyesi bir oyun (Ticket to Ride, Carcassonne)",
+   "1": "Kart kılıfları"
+  },
+  "plan": {
+   "0": "Kuralları arkadaşlarla sesli oku",
+   "1": "Bir akşamda üç oyun oyna",
+   "2": "Bir co-op oyun dene",
+   "3": "İlk oyun gecene ev sahipliği yap"
+  }
+ },
+ "puzzles": {
+  "n": "Yapboz",
+  "d": "Parça parça birleşen sakin bir manzara.",
+  "kit": {
+   "0": "500 parçalık yapboz",
+   "1": "Yapboz matı"
+  },
+  "plan": {
+   "0": "Kenar parçalarını ayıkla",
+   "1": "Çerçeveyi tamamla",
+   "2": "Günde bir renk bloğunu bitir",
+   "3": "Biten resmi çerçevele veya yapıştır"
+  }
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Küpü çöz, ardından daha da hızlı çözmeyi öğren.",
+  "kit": {
+   "0": "Manyetik hız küpü",
+   "1": "Kronometre uygulaması"
+  },
+  "plan": {
+   "0": "Yeni başlayanlar yöntemini öğren",
+   "1": "Notlara bakmadan çöz",
+   "2": "2 dakikanın altına düş",
+   "3": "İlk F2L taktiklerini öğren"
+  }
+ },
+ "crosswords": {
+  "n": "Bulmacalar ve mantık bulmacaları",
+  "d": "Kelimeler, sayılar ve mantık: sudoku, bulmaca, nonogram.",
+  "kit": {
+   "0": "Bulmaca kitabı",
+   "1": "İyi bir kurşun kalem"
+  },
+  "plan": {
+   "0": "Günde bir kolay bulmaca çöz",
+   "1": "Üç bulmaca türü dene",
+   "2": "Orta seviyeye geç",
+   "3": "İpucu almadan zor birini çöz"
+  }
+ },
+ "video-games": {
+  "n": "Video oyunları",
+  "d": "PC, konsol veya telefonda hikayeler, dünyalar ve rekabet.",
+  "kit": {
+   "0": "Başlangıç için ücretsiz bir oyun",
+   "1": "Oyun kolu"
+  },
+  "plan": {
+   "0": "Ruh haline göre bir oyun seç",
+   "1": "İlk bölümü bitir",
+   "2": "Bir arkadaşınla co-op oyna",
+   "3": "İlk oyununu bitir"
+  }
+ },
+ "drawing": {
+  "n": "Çizim",
+  "d": "Kalem ve kağıt: karalamalardan gerçek eskizlere.",
+  "kit": {
+   "0": "Eskiz defteri",
+   "1": "HB-6B kurşun kalemler",
+   "2": "Silgi ve kalemtıraş"
+  },
+  "plan": {
+   "0": "Her gün basit şekiller çiz",
+   "1": "Canlıdan bir nesneyi kopyala",
+   "2": "Orantılara dikkat ederek bir yüz çiz",
+   "3": "Bir eskiz defteri sayfasını doldur"
+  }
+ },
+ "watercolor": {
+  "n": "Suluboya",
+  "d": "Islak kağıtta yayılan hafif, parlayan renkler.",
+  "kit": {
+   "0": "Boya, 12 renk",
+   "1": "İki fırça",
+   "2": "300 g kağıt",
+   "3": "Bant ve su kavanozu"
+  },
+  "plan": {
+   "0": "Tonlamalar ve geçişler çalış",
+   "1": "Üç katmanda bir gökyüzü boya",
+   "2": "İlk manzaranı boya",
+   "3": "Hediye olarak bir kart yap"
+  }
+ },
+ "oil-painting": {
+  "n": "Yağlı boya",
+  "d": "Günlerce üzerinde çalışabileceğin zengin, yavaş kuruyan boya.",
+  "kit": {
+   "0": "Başlangıç yağlı boya seti",
+   "1": "Fırçalar ve palet bıçağı",
+   "2": "Tuval panoları",
+   "3": "Kokusuz tiner"
+  },
+  "plan": {
+   "0": "Bir renk tablosu karıştır",
+   "1": "Basit bir natürmort boya",
+   "2": "Alla prima boyama dene",
+   "3": "Duvara asmak için küçük bir tablo bitir"
+  }
+ },
+ "digital-art": {
+  "n": "Dijital sanat",
+  "d": "Sınırsız geri alma seçeneğiyle tablette veya telefonda çiz.",
+  "kit": {
+   "0": "Ücretsiz uygulama (Krita, Ibis Paint)",
+   "1": "Grafik tablet"
+  },
+  "plan": {
+   "0": "Katmanları ve fırçaları öğren",
+   "1": "Bir fotoğrafın üzerinden geçip yeniden renklendir",
+   "2": "Bir karakter çiz",
+   "3": "Biten bir çalışmanı paylaş"
+  }
+ },
+ "calligraphy": {
+  "n": "Kaligrafi",
+  "d": "Fırça kalem veya daldırma uçla güzel harfler.",
+  "kit": {
+   "0": "Fırça uçlu kalemler",
+   "1": "Pratik defteri"
+  },
+  "plan": {
+   "0": "Temel vuruşlar çalış",
+   "1": "Alfabeyi yaz",
+   "2": "Bir alıntı yaz",
+   "3": "Bir karta veya postere yazı yaz"
+  }
+ },
+ "photography": {
+  "n": "Fotoğrafçılık",
+  "d": "Dünyayı farklı gör: ışık, kompozisyon ve anlar.",
+  "kit": {
+   "0": "Telefonunun kamerası",
+   "1": "Telefon tripod",
+   "2": "Düzenleme uygulaması"
+  },
+  "plan": {
+   "0": "Üçte bir kuralına göre 20 fotoğraf çek",
+   "1": "Altın saati yakala",
+   "2": "En iyi beş fotoğrafını düzenle",
+   "3": "9 fotoğraflık bir seri yap"
+  }
+ },
+ "film-photography": {
+  "n": "Film fotoğrafçılığı",
+  "d": "Yavaş fotoğrafçılık: 36 kare ve beklemenin heyecanı.",
+  "kit": {
+   "0": "İkinci el analog kamera",
+   "1": "Film ruloları",
+   "2": "Banyo etme"
+  },
+  "plan": {
+   "0": "İlk filmini tak",
+   "1": "Bir haftada bütün bir filmi bitir",
+   "2": "Banyo ettir",
+   "3": "Basılacak en iyi kareyi seç"
+  }
+ },
+ "pottery": {
+  "n": "Seramik",
+  "d": "Ellerinde kil: kaseler, kupalar ve gerçekten kullandığın şeyler.",
+  "kit": {
+   "0": "Bir stüdyoda deneme dersi",
+   "1": "Evde denemek için hava kurutmalı kil"
+  },
+  "plan": {
+   "0": "Deneme dersine katıl",
+   "1": "Çimdikleme tekniğiyle çanak yap",
+   "2": "Kili çarkta ortala",
+   "3": "İlk kupanı sırla ve fırınla"
+  }
+ },
+ "sculpting": {
+  "n": "Kil heykel",
+  "d": "Polimer veya hava kuruyan kil ile figürler ve minyatürler.",
+  "kit": {
+   "0": "Polimer kil seti",
+   "1": "Heykel aletleri"
+  },
+  "plan": {
+   "0": "Basit şekiller şekillendir",
+   "1": "Küçük bir hayvan yap",
+   "2": "Pişir ve boya",
+   "3": "Hediye olarak bir figür yap"
+  }
+ },
+ "writing": {
+  "n": "Yaratıcı yazarlık",
+  "d": "Hikayeler, şiirler veya bir roman, her seferinde bir sayfa.",
+  "kit": {
+   "0": "Defter veya ücretsiz uygulama",
+   "1": "Yazarlık zanaatı kitabı"
+  },
+  "plan": {
+   "0": "Günde 300 kelime yaz",
+   "1": "Bir sayfalık bir hikaye bitir",
+   "2": "Bir kez yeniden yaz",
+   "3": "Tek bir okuyucuyla paylaş"
+  }
+ },
+ "journaling": {
+  "n": "Günlük tutma",
+  "d": "Zihnini boşaltan her gün birkaç satır.",
+  "kit": {
+   "0": "Defter",
+   "1": "Kalem"
+  },
+  "plan": {
+   "0": "Her akşam 3 satır yaz",
+   "1": "Şükran listesini dene",
+   "2": "Tek bir hedef hakkında yaz",
+   "3": "Ayı gözden geçir"
+  }
+ },
+ "knitting": {
+  "n": "Örgü örme",
+  "d": "Kendi yaptığın atkılar, bereler ve kazaklar.",
+  "kit": {
+   "0": "5 mm şişler",
+   "1": "İki yumak yün"
+  },
+  "plan": {
+   "0": "İlmek atmayı ve düz örgü örmeyi öğren",
+   "1": "Bir kare ör",
+   "2": "Ters örgü örmeyi öğren",
+   "3": "Bir atkı bitir"
+  }
+ },
+ "crochet": {
+  "n": "Tığ işi",
+  "d": "Tek bir tığ, sonsuz şekiller: oyuncaklar, çantalar, battaniyeler.",
+  "kit": {
+   "0": "Tığ seti",
+   "1": "Pamuk iplik"
+  },
+  "plan": {
+   "0": "Zincir çekmeyi ve sık iğne yapmayı öğren",
+   "1": "Bir bardak altlığı tığla",
+   "2": "Hanım eli motifi (granny square) yap",
+   "3": "Küçük bir oyuncak bitir"
+  }
+ },
+ "embroidery": {
+  "n": "Nakış",
+  "d": "Kumaş üzerine iplikle resimler, basitten muhteşeme.",
+  "kit": {
+   "0": "Kasnak",
+   "1": "Nakış ipi seti",
+   "2": "Kumaş ve iğneler"
+  },
+  "plan": {
+   "0": "Beş temel dikişi öğren",
+   "1": "Küçük bir çiçek işle",
+   "2": "Bir şablon dene",
+   "3": "İlk eserini çerçevele"
+  }
+ },
+ "sewing": {
+  "n": "Dikiş dikme",
+  "d": "Kendi kıyafetlerini onar, düzenle ve dik.",
+  "kit": {
+   "0": "Temel dikiş seti",
+   "1": "Kumaş",
+   "2": "İkinci el dikiş makinesi"
+  },
+  "plan": {
+   "0": "Düz dikiş dik",
+   "1": "Bir pantolon paçası kıvır",
+   "2": "Bez çanta yap",
+   "3": "Basit bir üst dik"
+  }
+ },
+ "woodworking": {
+  "n": "Ahşap işleri",
+  "d": "Gerçek ahşaptan raflar, kutular ve mobilyalar.",
+  "kit": {
+   "0": "El testeresi",
+   "1": "İşkence (mengene)",
+   "2": "Zımpara kağıdı ve tutkal",
+   "3": "Koruyucu gözlük"
+  },
+  "plan": {
+   "0": "Güvenli kesim yapmayı öğren",
+   "1": "Basit bir kutu inşa et",
+   "2": "Bir raf yap",
+   "3": "Yağ veya vernik ile bitir"
+  }
+ },
+ "woodcarving": {
+  "n": "Ahşap oyma",
+  "d": "Hafta sonuna kadar bir bıçak, bir blok ahşap ve bir kaşık.",
+  "kit": {
+   "0": "Oyma bıçağı",
+   "1": "Ihlamur ağacı blokları",
+   "2": "Kesime dayanıklı eldiven"
+  },
+  "plan": {
+   "0": "Güvenli tutuşları öğren",
+   "1": "Basit bir şekil oymak",
+   "2": "Bir kaşık oy",
+   "3": "Yağ ile bitir"
+  }
+ },
+ "leathercraft": {
+  "n": "Deri işleme",
+  "d": "Yıllarca dayanan cüzdanlar, kemerler ve kılıflar.",
+  "kit": {
+   "0": "Başlangıç alet seti",
+   "1": "Artık deri parçaları",
+   "2": "İplik ve iğneler"
+  },
+  "plan": {
+   "0": "Saraç dikişi öğren",
+   "1": "Anahtarlık yap",
+   "2": "Kartlık cüzdan yap",
+   "3": "Kenarları parlat ve bitir"
+  }
+ },
+ "jewelry": {
+  "n": "Takı tasarımı",
+  "d": "Boncuk ve tellerle bilezikler, küpeler ve kolyeler.",
+  "kit": {
+   "0": "Pense seti",
+   "1": "Boncuklar ve takı bulguları"
+  },
+  "plan": {
+   "0": "Esnek bileklik yap",
+   "1": "Basit halkalar yapmayı öğren",
+   "2": "Küpe yap",
+   "3": "Bir kolye tasarla"
+  }
+ },
+ "candle-making": {
+  "n": "Mum yapımı",
+  "d": "Bir akşamda yapılan kavanozlarda kokulu mumlar.",
+  "kit": {
+   "0": "Soya mumu",
+   "1": "Fitiller ve kavanozlar",
+   "2": "Esans yağı"
+  },
+  "plan": {
+   "0": "İlk kavanoz mumunu yap",
+   "1": "İki koku dene",
+   "2": "Renk ekle",
+   "3": "Hediye olarak bir set yap"
+  }
+ },
+ "soap-making": {
+  "n": "Sabun yapımı",
+  "d": "Renkler ve kokularla erit-ve-dök sabun.",
+  "kit": {
+   "0": "Sabun bazı",
+   "1": "Kalıplar",
+   "2": "Renkler ve kokular"
+  },
+  "plan": {
+   "0": "Sade bir kalıp sabun yap",
+   "1": "Renk ve koku ekle",
+   "2": "Katmanlı sabun yap",
+   "3": "Hediye seti paketi haznele"
+  }
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Bir kağıt kare turnaya, kutuya, yıldıza dönüşür.",
+  "kit": {
+   "0": "Origami kağıdı"
+  },
+  "plan": {
+   "0": "Turna kuşu katla",
+   "1": "Kutu katla",
+   "2": "Modüler origami dene",
+   "3": "20'li çelenk katla"
+  }
+ },
+ "scale-models": {
+  "n": "Maket yapımı",
+  "d": "Uçaklar, tanklar ve gemiler, elle yapıştırılmış ve boyanmış.",
+  "kit": {
+   "0": "Başlangıç model seti",
+   "1": "Yan keski ve yapıştırıcı",
+   "2": "Boya ve fırça"
+  },
+  "plan": {
+   "0": "Geçmeli model birleştir",
+   "1": "Küçük parçaları boya",
+   "2": "Eskitme efekti dene",
+   "3": "Rafa koymak için modeli bitir"
+  }
+ },
+ "miniature-painting": {
+  "n": "Minyatür boyama",
+  "d": "Küçük figürler, devasa detaylar: fantastik, bilimkurgu, tarih.",
+  "kit": {
+   "0": "Başlangıç boya seti",
+   "1": "İnce uçlu fırçalar",
+   "2": "Astar"
+  },
+  "plan": {
+   "0": "Figüre astar at",
+   "1": "Temel renkleri boya",
+   "2": "Wash ve dry-brush (kuru fırça) tekniklerini öğren",
+   "3": "Vitrinlik bir figürü bitir"
+  }
+ },
+ "lego": {
+  "n": "LEGO yapımı",
+  "d": "Tuğla tuğla setler veya kendi tasarımlarını inşa et.",
+  "kit": {
+   "0": "Orta boy set",
+   "1": "Karışık LEGO tuğlaları"
+  },
+  "plan": {
+   "0": "Kılavuza bakarak bir set kur",
+   "1": "Onu söküp yepyeni bir şeye dönüştür",
+   "2": "Kendi sahneni tasarla",
+   "3": "Yaptığın eseri paylaş"
+  }
+ },
+ "3d-printing": {
+  "n": "3D baskı",
+  "d": "Parçalar, oyuncaklar ve ev için pratik çözümler bas.",
+  "kit": {
+   "0": "Giriş seviyesi 3D yazıcı",
+   "1": "PLA flaman makarası"
+  },
+  "plan": {
+   "0": "Test modeli bas",
+   "1": "İşe yarar bir şey bas",
+   "2": "Dilimleme (slicing) ayarlarını öğren",
+   "3": "Kendi parçanı tasarla ve bas"
+  }
+ },
+ "electronics": {
+  "n": "Elektronik ve Arduino",
+  "d": "Yanıp sönen ışıklar, sensörler ve mini robotlar.",
+  "kit": {
+   "0": "Arduino başlangıç seti",
+   "1": "Havyası"
+  },
+  "plan": {
+   "0": "Bir LED yak",
+   "1": "Sensör verisi oku",
+   "2": "Gece lambası yap",
+   "3": "Ev için küçük bir proje geliştir"
+  }
+ },
+ "programming": {
+  "n": "Yazılım geliştirme",
+  "d": "Kod yazarak oyunlar, web siteleri ve araçlar yarat.",
+  "kit": {
+   "0": "Ücretsiz kurs ve editör"
+  },
+  "plan": {
+   "0": "İlk programını yaz",
+   "1": "Küçük bir oyun yap",
+   "2": "Web sayfası oluştur",
+   "3": "Bir projeyi internette yayınla"
+  }
+ },
+ "drones": {
+  "n": "Drone uçurma",
+  "d": "Uçur, havadan çekim yap ve kapılardan geçerek yarış.",
+  "kit": {
+   "0": "Mini kameralı drone",
+   "1": "Yedek bataryalar"
+  },
+  "plan": {
+   "0": "Yerel kuralları öğren",
+   "1": "Havada sabit kal ve güvenli iniş yap",
+   "2": "Kısa bir video çek",
+   "3": "Havadan çekilen videoyu kurgula"
+  }
+ },
+ "astronomy": {
+  "n": "Astronomi",
+  "d": "Arka bahçeden Ay, gezegenler ve galaksiler.",
+  "kit": {
+   "0": "Yıldız haritası uygulaması",
+   "1": "10x50 dürbün",
+   "2": "Başlangıç teleskobu"
+  },
+  "plan": {
+   "0": "Beş takımyıldız bul",
+   "1": "Jüpiter'in uydularını gör",
+   "2": "Ay'ın kraterlerini incele",
+   "3": "Bir gökyüzü gözlem etkinliğine katıl"
+  }
+ },
+ "video-editing": {
+  "n": "Video kurgu",
+  "d": "Müzik ve kesimlerle ham görüntüleri hikayeye dönüştür.",
+  "kit": {
+   "0": "Ücretsiz editör (DaVinci, CapCut)",
+   "1": "Ses için mikrofon"
+  },
+  "plan": {
+   "0": "30 saniyelik bir klip kes",
+   "1": "Müzik ve yazılar ekle",
+   "2": "Seyahat videosu yap",
+   "3": "Bitmiş videoyu yayınla"
+  }
+ },
+ "guitar": {
+  "n": "Gitar",
+  "d": "İlk akorlardan kamp ateşi şarkılarına.",
+  "kit": {
+   "0": "İkinci el akustik gitar",
+   "1": "Akort cihazı (tuner) ve capo",
+   "2": "Plectrum (penalar)"
+  },
+  "plan": {
+   "0": "Dört akor öğren",
+   "1": "Ritimle akor değiştir",
+   "2": "İlk şarkını çal",
+   "3": "Birine şarkı çal"
+  }
+ },
+ "piano": {
+  "n": "Piyano ve klavye",
+  "d": "Melodiler, akorlar ve hep çalmak istediğin o müzik.",
+  "kit": {
+   "0": "61 tuşlu klavye",
+   "1": "Kulaklık",
+   "2": "Öğrenme uygulaması"
+  },
+  "plan": {
+   "0": "Tuşlardaki notaları öğren",
+   "1": "İki elle çal",
+   "2": "Basit bir parça çal",
+   "3": "Sevdiğin bir şarkıyı öğren"
+  }
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Küçük, neşeli ve şarkı çalmayı en hızlı öğrenilen enstrüman.",
+  "kit": {
+   "0": "Soprano ukulele",
+   "1": "Akort cihazı"
+  },
+  "plan": {
+   "0": "C, Am, F, G akorlarını öğren",
+   "1": "Ritimle çal",
+   "2": "Tam bir şarkı çal",
+   "3": "Çalarken şarkı söyle"
+  }
+ },
+ "singing": {
+  "n": "Şarkı söyleme",
+  "d": "Nefes kontrolü, ses tonu ve en sevdiğin şarkılar.",
+  "kit": {
+   "0": "Ücretsiz ses uygulaması",
+   "1": "Kayıt için mikrofon"
+  },
+  "plan": {
+   "0": "Nefes egzersizleri öğren",
+   "1": "Her gün ses egzersizi (solfej) yap",
+   "2": "Şarkı kaydet",
+   "3": "Karaoke yap"
+  }
+ },
+ "drums": {
+  "n": "Bateri",
+  "d": "Tüm vücudunda hissettiğin ritim.",
+  "kit": {
+   "0": "Çalışma pedi ve bagetler",
+   "1": "İleride ders veya elektronik bateri"
+  },
+  "plan": {
+   "0": "Bagetleri doğru tut",
+   "1": "Temel bir ritim çal",
+   "2": "Bir şarkıya eşlik ederek çal",
+   "3": "Stüdyoda gerçek bateri dene"
+  }
+ },
+ "music-production": {
+  "n": "Müzik üretimi",
+  "d": "Enstrümana gerek kalmadan dizüstü bilgisayarda beat ve parçalar yap.",
+  "kit": {
+   "0": "Ücretsiz DAW (GarageBand, LMMS)",
+   "1": "Kulaklık",
+   "2": "MIDI klavye"
+  },
+  "plan": {
+   "0": "4 ölçülük (4-bar) bir döngü (loop) yap",
+   "1": "Tam bir beat yap",
+   "2": "Parça miksele",
+   "3": "İlk parçanı yayınla"
+  }
+ },
+ "djing": {
+  "n": "DJ'lik",
+  "d": "Parçaları miksele ve ortalığı sallamaya devam et.",
+  "kit": {
+   "0": "Ücretsiz DJ uygulaması",
+   "1": "Giriş seviyesi kontrolcü"
+  },
+  "plan": {
+   "0": "Beatmatching öğren",
+   "1": "İki parçayı miksele",
+   "2": "20 dakikalık bir mix kaydet",
+   "3": "Arkadaşların için çal"
+  }
+ },
+ "running": {
+  "n": "Koşu",
+  "d": "En basit spor: ayakkabıları giy ve dışarı çık.",
+  "kit": {
+   "0": "Koşu ayakkabısı",
+   "1": "Ücretsiz koşu uygulaması"
+  },
+  "plan": {
+   "0": "20 dakika yürü-koş",
+   "1": "10 dakika aralıksız koş",
+   "2": "3 km koş",
+   "3": "5 km'lik bir parkrun koş"
+  }
+ },
+ "cycling": {
+  "n": "Bisiklet",
+  "d": "Şehirde veya dağlarda sandığından daha uzaklara sür.",
+  "kit": {
+   "0": "Mevcut bisikletin veya kiralık",
+   "1": "Kask",
+   "2": "Işıklar"
+  },
+  "plan": {
+   "0": "30 dakika sür",
+   "1": "20 km'lik bir rota planla",
+   "2": "Grup sürüşüne katıl",
+   "3": "Günde 50 km sür"
+  }
+ },
+ "swimming": {
+  "n": "Yüzme",
+  "d": "Eklem dostu tam vücut antrenmanı.",
+  "kit": {
+   "0": "Havuz kartı",
+   "1": "Gözlük ve bone"
+  },
+  "plan": {
+   "0": "4 boy yüz",
+   "1": "Serbest stil nefes almayı öğren",
+   "2": "500 m yüz",
+   "3": "Durmadan 1 km yüz"
+  }
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Tek mat üzerinde güç, denge ve huzur.",
+  "kit": {
+   "0": "Yoga matı",
+   "1": "Ücretsiz video dersleri"
+  },
+  "plan": {
+   "0": "15 dakikalık bir ders yap",
+   "1": "Bir dakika boyunca plank yap",
+   "2": "Güneşe selam pozunu öğren",
+   "3": "30 günden 20 gün pratik yap"
+  }
+ },
+ "climbing": {
+  "n": "Tırmanış",
+  "d": "Tırmanış duvarında tüm vücudunla bulmaca çözmece.",
+  "kit": {
+   "0": "Günlük bilet ve tırmanış ayakkabısı kiralama",
+   "1": "Daha sonra kendi ayakkabın"
+  },
+  "plan": {
+   "0": "Bouldering dene",
+   "1": "Beş kolay rota tırman",
+   "2": "Güvenli düşmeyi öğren",
+   "3": "Daha zor bir rotayı tamamla"
+  }
+ },
+ "hiking": {
+  "n": "Doğa Yürüyüşü",
+  "d": "Patikalar, manzaralar ve zirvede bir termos çay.",
+  "kit": {
+   "0": "Rahat ayakkabılar",
+   "1": "Sırt çantası",
+   "2": "Su matarası"
+  },
+  "plan": {
+   "0": "5 km'lik patikada yürü",
+   "1": "Harita uygulamasıyla rota planla",
+   "2": "12 km yürüyüş yap",
+   "3": "Grup yürüyüşüne katıl"
+  }
+ },
+ "football": {
+  "n": "Futbol",
+  "d": "İş çıkışı arkadaşlarla dünyanın en popüler oyunu.",
+  "kit": {
+   "0": "Top",
+   "1": "Kramponlar"
+  },
+  "plan": {
+   "0": "10 kez top sektir",
+   "1": "Halı saha maçına katıl",
+   "2": "Bir ay boyunca her hafta oyna",
+   "3": "Amatör bir lige katıl"
+  }
+ },
+ "basketball": {
+  "n": "Basketbol",
+  "d": "Tek başına şut at veya arkadaşlarla 3x3 oyna.",
+  "kit": {
+   "0": "Top",
+   "1": "Yakınlarda saha"
+  },
+  "plan": {
+   "0": "20 serbest atış sok",
+   "1": "Basket atmayı (layup) öğren",
+   "2": "3x3 maç yap",
+   "3": "Haftalık maçlara katıl"
+  }
+ },
+ "tennis": {
+  "n": "Tenis",
+  "d": "Ömür boyu oynayabileceğin hızlı bir düello.",
+  "kit": {
+   "0": "Raket",
+   "1": "Toplar",
+   "2": "Saha saati"
+  },
+  "plan": {
+   "0": "Art arda 20 forehand vuruşu yap",
+   "1": "Servis atmayı öğren",
+   "2": "Bir set oyna",
+   "3": "Kulüp ligine katıl"
+  }
+ },
+ "table-tennis": {
+  "n": "Masa Tenisi",
+  "d": "Hızlı refleksler, küçük masa, büyük eğlence.",
+  "kit": {
+   "0": "Paddle çifti ve toplar"
+  },
+  "plan": {
+   "0": "30 kez rallide kal",
+   "1": "Topspin öğren",
+   "2": "11'lik tam bir oyun oyna",
+   "3": "Kulüp akşamında oyna"
+  }
+ },
+ "skateboarding": {
+  "n": "Kaykay",
+  "d": "Denge, hareketler ve oyun parkurun olarak şehir.",
+  "kit": {
+   "0": "Komple kaykay",
+   "1": "Kask ve korumalıklar"
+  },
+  "plan": {
+   "0": "Güvenli bir şekilde it ve dur",
+   "1": "Hafif bir eğimden aşağı kay",
+   "2": "Ollie öğren",
+   "3": "Kaykay parkında sür"
+  }
+ },
+ "martial-arts": {
+  "n": "Dövüş Sanatları",
+  "d": "Disiplin, kondisyon ve öz savunma.",
+  "kit": {
+   "0": "Deneme dersi",
+   "1": "Üniforma sonra"
+  },
+  "plan": {
+   "0": "Deneme dersine katıl",
+   "1": "Temel duruş ve hareketleri öğren",
+   "2": "Haftada iki kez antrenman yap",
+   "3": "İlk kemer/derece sınavını geç"
+  }
+ },
+ "dance": {
+  "n": "Dans",
+  "d": "Salsa, hip-hop veya modern dans: müziğin ritmine ayak uydur.",
+  "kit": {
+   "0": "Deneme dersi",
+   "1": "Rahat ayakkabılar"
+  },
+  "plan": {
+   "0": "Deneme dersine katıl",
+   "1": "Temel adımı öğren",
+   "2": "Kısa bir koreografi dans et",
+   "3": "Sosyal dans gecesine git"
+  }
+ },
+ "fishing": {
+  "n": "Balıkçılık",
+  "d": "Su kenarında sessiz sabahlar ve ilk av.",
+  "kit": {
+   "0": "Olta ve makine kombinasyonu",
+   "1": "İğneler ve yemler",
+   "2": "Gerekli yerlerde lisans"
+  },
+  "plan": {
+   "0": "Yerel kuralları öğren",
+   "1": "İki düğüm at",
+   "2": "İlk balığını yakala",
+   "3": "Yeni bir merada balık tut"
+  }
+ },
+ "gardening": {
+  "n": "Balkon bahçeciliği",
+  "d": "Saksılarda otlar, domatesler ve çiçekler.",
+  "kit": {
+   "0": "Saksılar ve toprak",
+   "1": "Tohumlar",
+   "2": "Sulama kabı"
+  },
+  "plan": {
+   "0": "Ot tohumu ek",
+   "1": "Fideleri başka saksıya al",
+   "2": "Besle ve buda",
+   "3": "İlk yapraklarını hasat et"
+  }
+ },
+ "houseplants": {
+  "n": "Ev bitkileri",
+  "d": "Yeşil bir ev ve seninle birlikte büyüyen bitkiler.",
+  "kit": {
+   "0": "İki kolay bitki",
+   "1": "Saksılar ve toprak"
+  },
+  "plan": {
+   "0": "Bakımı kolay bitkiler seç",
+   "1": "Doğru ışığı bul",
+   "2": "Çelik al",
+   "3": "Bir bitkiyi başka saksıya al"
+  }
+ },
+ "birdwatching": {
+  "n": "Kuş gözlemciliği",
+  "d": "Çevrendeki kuşları öğren ve nadir ziyaretçileri fark et.",
+  "kit": {
+   "0": "Ücretsiz kuş tanıma uygulaması",
+   "1": "8x42 dürbün"
+  },
+  "plan": {
+   "0": "Evinin etrafındaki 5 kuş türünü tanı",
+   "1": "3 kuş sesi öğren",
+   "2": "Şafak vakti bir parka git",
+   "3": "30 türe ulaş"
+  }
+ },
+ "foraging": {
+  "n": "Mantar toplama",
+  "d": "Orman yürüyüşleri ve sepet dolusu mantarlar, dikkatli bir şekilde.",
+  "kit": {
+   "0": "Sepet ve bıçak",
+   "1": "Saha rehberi"
+  },
+  "plan": {
+   "0": "Deneyimli bir toplayıcıyla git",
+   "1": "Yenilebilir 3 güvenli türü öğren",
+   "2": "İlk meranı bul",
+   "3": "Emin olduğun şeyi pişir"
+  }
+ },
+ "aquarium": {
+  "n": "Akvaryum",
+  "d": "Rarfında küçük, yaşayan bir dünya.",
+  "kit": {
+   "0": "Filtreli 30 litrelik tank",
+   "1": "Bitkiler ve çakıl",
+   "2": "Test kiti"
+  },
+  "plan": {
+   "0": "Tankı döngüye sok",
+   "1": "Bitkileri ekle",
+   "2": "İlk balığını ekle",
+   "3": "Haftalık bakım rutini oluştur"
+  }
+ },
+ "camping": {
+  "n": "Kamp",
+  "d": "Yıldızların altında geceler ve ateş başında sabah kahvesi.",
+  "kit": {
+   "0": "Önce çadır kirala",
+   "1": "Uyku tulumu",
+   "2": "Kafa lambası"
+  },
+  "plan": {
+   "0": "Evde çadır kur",
+   "1": "Yakınlarda bir gece kamp yap",
+   "2": "Ocakta yemek pişir",
+   "3": "İki gece süren bir gezi yap"
+  }
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Telefonunla dünya çapında bir hazine avı.",
+  "kit": {
+   "0": "Ücretsiz geocaching uygulaması"
+  },
+  "plan": {
+   "0": "İlk önbelleğini bul",
+   "1": "Bir haftada beş tane bul",
+   "2": "Bulmacalı bir önbellek bul",
+   "3": "Kendi önbelleğini sakla"
+  }
+ },
+ "travel": {
+  "n": "Hafta sonu gezileri",
+  "d": "Eve yakın yeni yerler, bir akşama planlanan.",
+  "kit": {
+   "0": "Tren veya otobüs biletleri",
+   "1": "Harita uygulaması"
+  },
+  "plan": {
+   "0": "3 saatlik mesafede üç yer seç",
+   "1": "Günübirlik bir gezi planla",
+   "2": "Konaklamalı bir gezi yap",
+   "3": "Fotoğraf hikayesi oluştur"
+  }
+ },
+ "cooking": {
+  "n": "Yemek yapma",
+  "d": "Sıfırdan gerçek yemekler, paket yemekten çok daha iyi.",
+  "kit": {
+   "0": "İyi bir bıçak",
+   "1": "Ücretsiz tarif uygulaması"
+  },
+  "plan": {
+   "0": "3 basit akşam yemeği pişir",
+   "1": "Bir sosu ustalıkla yap",
+   "2": "Arkadaşların için yemek pişir",
+   "3": "Tarifsiz bir yemek yap"
+  }
+ },
+ "baking": {
+  "n": "Fırıncılık",
+  "d": "Evi kokuyla dolduran ekmekler, kekler ve kurabiyeler.",
+  "kit": {
+   "0": "Mutfak terazisi",
+   "1": "Fırın tepsisi ve pişirme kağıdı",
+   "2": "Karıştırma kabı"
+  },
+  "plan": {
+   "0": "Kurabiye pişir",
+   "1": "Bir somun ekmek pişir",
+   "2": "Kek yap",
+   "3": "Bir parti için hamur işi pişir"
+  }
+ },
+ "sourdough": {
+  "n": "Ekşi mayalı ekmek",
+  "d": "Canlı maya, yavaş hamur ve çıtır bir kabuk.",
+  "kit": {
+   "0": "Maya kavanozu",
+   "1": "Un",
+   "2": "Mayalandırma sepeti"
+  },
+  "plan": {
+   "0": "Maya büyüt",
+   "1": "İlk ekmeğini pişir",
+   "2": "Şekil vermeyi öğren",
+   "3": "Üzerine desen çentiği at"
+  }
+ },
+ "coffee": {
+  "n": "Ev baristalığı",
+  "d": "Evde pour-over, French press veya espresso.",
+  "kit": {
+   "0": "Pour-over süzgeci",
+   "1": "El değirmeni",
+   "2": "Taze kahve çekirdekleri"
+  },
+  "plan": {
+   "0": "Pour-over demle",
+   "1": "Öğütme boyutunu ayarla",
+   "2": "Üç farklı coğrafyadan kahve tad",
+   "3": "Latte art yap"
+  }
+ },
+ "fermentation": {
+  "n": "Fermantasyon",
+  "d": "Canlı kültürlerle kombucha, kimchi ve turşular.",
+  "kit": {
+   "0": "Kavanozlar",
+   "1": "Tuz ve baharatlar"
+  },
+  "plan": {
+   "0": "Lahana turşusu yap",
+   "1": "Kombucha demle",
+   "2": "Kimchi yap",
+   "3": "Bir kavanoz paylaş"
+  }
+ },
+ "tea": {
+  "n": "Çay seremonisi",
+  "d": "Dökme yapraklı çay, yavaş demleme ve huzur.",
+  "kit": {
+   "0": "Gaiwan veya çaydanlık",
+   "1": "Tadımlık üç çay"
+  },
+  "plan": {
+   "0": "Yeşil çayı doğru demle",
+   "1": "Oolong dene",
+   "2": "Pu-erh çayının tadına bak",
+   "3": "Çay gecesi düzenle"
+  }
+ },
+ "languages": {
+  "n": "Dil öğrenmek",
+  "d": "Yeni bir dil, yeni insanlar ve yerler kapısı aralar.",
+  "kit": {
+   "0": "Ücretsiz uygulama (Duolingo, Anki)",
+   "1": "Ders kitabı"
+  },
+  "plan": {
+   "0": "100 kelime öğren",
+   "1": "5 dakikalık sohbet et",
+   "2": "Altyazılı bir dizi izle",
+   "3": "Anadili olan biriyle konuş"
+  }
+ },
+ "reading": {
+  "n": "Kitap okuma",
+  "d": "Ayda bir kitap ya da bir ayda bir kitap.",
+  "kit": {
+   "0": "Kütüphane kartı",
+   "1": "İleride e-okuyucu"
+  },
+  "plan": {
+   "0": "Günde 20 sayfa oku",
+   "1": "Bir kitabı bitir",
+   "2": "Kısa bir inceleme yaz",
+   "3": "Bir kitap kulübüne katıl"
+  }
+ },
+ "history": {
+  "n": "Tarih ve şecere",
+  "d": "Soy ağacın ve arkasındaki hikayeler.",
+  "kit": {
+   "0": "Ücretsiz soy ağacı sitesi",
+   "1": "Arşiv talepleri"
+  },
+  "plan": {
+   "0": "Akrabalara isimleri sor",
+   "1": "Üç nesil oluştur",
+   "2": "Bir arşiv kaydı bul",
+   "3": "Bir aile hikayesi yaz"
+  }
+ },
+ "public-speaking": {
+  "n": "Topluluk önünde konuşma",
+  "d": "İnsanların önünde net ve özgüvenli konuş.",
+  "kit": {
+   "0": "Bir konuşma kulübünü ziyaret et"
+  },
+  "plan": {
+   "0": "2 dakikalık bir konuşma kaydet",
+   "1": "Bir konuşma kulübüne git",
+   "2": "Kısa bir konuşma yap",
+   "3": "Bir etkinlikte konuş"
+  }
+ },
+ "volunteering": {
+  "n": "Gönüllülük",
+  "d": "Başkalarına yardım et ve önemseyen insanlarla tanış.",
+  "kit": {
+   "0": "Satın alacak bir şey yok"
+  },
+  "plan": {
+   "0": "Bir amaç seç",
+   "1": "Bir etkinliğe katıl",
+   "2": "Bir ay boyunca haftalık yardım et",
+   "3": "Bir arkadaşını getir"
+  }
+ },
+ "meditation": {
+  "n": "Meditasyon",
+  "d": "Bütün günü değiştiren on sessiz dakika.",
+  "kit": {
+   "0": "Ücretsiz uygulama veya zamanlayıcı"
+  },
+  "plan": {
+   "0": "5 dakika otur",
+   "1": "10 gün üst üste medite et",
+   "2": "Yürüyüş meditasyonu dene",
+   "3": "20 dakika otur"
+  }
+ },
+ "coin-collecting": {
+  "n": "Madeni para koleksiyonu",
+  "d": "Cebindeki bozuk paralardan antik paralara elindeki tarih.",
+  "kit": {
+   "0": "Para albümü",
+   "1": "Büyüteç"
+  },
+  "plan": {
+   "0": "Cebindeki bozuk paraları ayıkla",
+   "1": "Bir tema seç",
+   "2": "Bir para fuarını ziyaret et",
+   "3": "Bir seti tamamla"
+  }
+ },
+ "stamp-collecting": {
+  "n": "Pul koleksiyonu",
+  "d": "Her ülkeden ve dönemden mini sanat eserleri.",
+  "kit": {
+   "0": "Pul defteri",
+   "1": "Pul maşası",
+   "2": "Karışık paket"
+  },
+  "plan": {
+   "0": "Karışık paketi ayıkla",
+   "1": "Bir tema seç",
+   "2": "Bir koleksiyoncuyla takas yap",
+   "3": "Bir sayfayı doldur"
+  }
+ },
+ "vinyl": {
+  "n": "Plaklar",
+  "d": "Tutup çevirdiğin ve baştan sona dinlediğin müzik.",
+  "kit": {
+   "0": "Giriş seviyesi pikap",
+   "1": "İki plak"
+  },
+  "plan": {
+   "0": "Pikapı kur",
+   "1": "İkinci el bir plak satın al",
+   "2": "Plakları düzgünce temizle",
+   "3": "Plak pazarını ziyaret et"
+  }
+ },
+ "cards": {
+  "n": "Koleksiyon kartları",
+  "d": "Toplayıp takas etmek için spor, Pokémon veya Magic kartları.",
+  "kit": {
+   "0": "Başlangıç destesi veya paketleri",
+   "1": "Klasör ve koruyucu kılıflar"
+  },
+  "plan": {
+   "0": "İlk paketlerini aç",
+   "1": "Kart değerlerini öğren",
+   "2": "Yerel bir dükkanda takas yap",
+   "3": "Bir seti tamamla"
+  }
+ }
+}

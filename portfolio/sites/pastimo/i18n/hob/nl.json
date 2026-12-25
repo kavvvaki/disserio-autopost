@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Schaken",
+  "d": "Strategie en logica op 64 velden, online of op een echt bord.",
+  "kit": {
+   "0": "Bord en stukken",
+   "1": "Schaakklok"
+  },
+  "plan": {
+   "0": "Leer hoe elk stuk beweegt",
+   "1": "Speel 5 potjes tegen de computer",
+   "2": "Leer twee openingen",
+   "3": "Speel een potje met rating online"
+  }
+ },
+ "board-games": {
+  "n": "Bordspellen",
+  "d": "Avonden met vrienden rond de tafel: strategie, party- en coöp-games.",
+  "kit": {
+   "0": "Een instapspel (Ticket to Ride, Carcassonne)",
+   "1": "Kaartjeshoezen"
+  },
+  "plan": {
+   "0": "Lees de regels hardop door met vrienden",
+   "1": "Speel drie spellen op één avond",
+   "2": "Probeer een coöp-spel",
+   "3": "Organiseer je eerste spelletjesavond"
+  }
+ },
+ "puzzles": {
+  "n": "Legpuzzels",
+  "d": "Een rustig plaatje dat stukje bij beetje vorm krijgt.",
+  "kit": {
+   "0": "Puzzel van 500 stukjes",
+   "1": "Puzzelmat"
+  },
+  "plan": {
+   "0": "Sorteer de randstukjes",
+   "1": "Maak de rand af",
+   "2": "Voltooi één kleurblok per dag",
+   "3": "Lijm of plak het voltooide plaatje in"
+  }
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Los de kubus op, en leer het daarna steeds sneller te doen.",
+  "kit": {
+   "0": "Magnetische speedcube",
+   "1": "Timer-app"
+  },
+  "plan": {
+   "0": "Leer de beginnersmethode",
+   "1": "Los hem op zonder notities",
+   "2": "Duik onder de 2 minuten",
+   "3": "Leer de eerste F2L-trucs"
+  }
+ },
+ "crosswords": {
+  "n": "Kruiswoordraadsels en logische puzzels",
+  "d": "Woorden, getallen en logica: sudoku, kruiswoordraadsels, nonogrammen.",
+  "kit": {
+   "0": "Puzzelboek",
+   "1": "Goed potlood"
+  },
+  "plan": {
+   "0": "Los elke dag één makkelijke puzzel op",
+   "1": "Probeer drie puzzelstypes",
+   "2": "Ga door naar de gemiddelde stand",
+   "3": "Los een moeilijke op zonder hints"
+  }
+ },
+ "video-games": {
+  "n": "Video games",
+  "d": "Verhalen, werelden en competitie op pc, console of telefoon.",
+  "kit": {
+   "0": "Een gratis game om te beginnen",
+   "1": "Controller"
+  },
+  "plan": {
+   "0": "Kies een game op basis van je stemming",
+   "1": "Speel het eerste hoofdstuk uit",
+   "2": "Speel coöp met een vriend",
+   "3": "Speel je eerste game uit"
+  }
+ },
+ "drawing": {
+  "n": "Tekenen",
+  "d": "Potlood en papier: van krabbels tot echte schetsen.",
+  "kit": {
+   "0": "Schetsboek",
+   "1": "Potloden HB-6B",
+   "2": "Gum en puntenslijper"
+  },
+  "plan": {
+   "0": "Teken elke dag simpele vormen",
+   "1": "Teken één voorwerp na vanuit het echt",
+   "2": "Teken een gezicht in de juiste verhoudingen",
+   "3": "Vul een dubbele pagina in je schetsboek"
+  }
+ },
+ "watercolor": {
+  "n": "Aquarel",
+  "d": "Lichte, stralende kleuren die in elkaar overlopen op nat papier.",
+  "kit": {
+   "0": "Verf, 12 kleuren",
+   "1": "Twee kwasten",
+   "2": "Papier van 300 gram",
+   "3": "Tape en een pot water"
+  },
+  "plan": {
+   "0": "Oefen wassingen en kleurovergangen",
+   "1": "Schilder een lucht in drie lagen",
+   "2": "Schilder je eerste landschap",
+   "3": "Maak een kaart als cadeautje"
+  }
+ },
+ "oil-painting": {
+  "n": "Olieverf",
+  "d": "Rijke, langzaam drogende verf die je dagenlang kunt aanpassen.",
+  "kit": {
+   "0": "Startersset olieverf",
+   "1": "Penselen en plamuurmes",
+   "2": "Schildersdoeken",
+   "3": "Geurloos oplosmiddel"
+  },
+  "plan": {
+   "0": "Meng een kleurenschema",
+   "1": "Schilder een eenvoudig stilleven",
+   "2": "Probeer nat-in-nat te schilderen",
+   "3": "Maak een klein schilderij voor aan de muur"
+  }
+ },
+ "digital-art": {
+  "n": "Digitaal tekenen",
+  "d": "Teken op een tablet of telefoon met eindeloos 'ongedaan maken'.",
+  "kit": {
+   "0": "Gratis app (Krita, Ibis Paint)",
+   "1": "Tekentablet"
+  },
+  "plan": {
+   "0": "Leer werken met lagen en penselen",
+   "1": "Trek een foto over en geef hem andere kleuren",
+   "2": "Teken een personage",
+   "3": "Deel je voltooide werk online"
+  }
+ },
+ "calligraphy": {
+  "n": "Kalligrafie",
+  "d": "Prachtige letters met een brushpen of kroontjespen.",
+  "kit": {
+   "0": "Brushpennen",
+   "1": "Oefenblok"
+  },
+  "plan": {
+   "0": "Oefen de basisstreken",
+   "1": "Schrijf het alfabet",
+   "2": "Schrijf een citaat op",
+   "3": "Maak een kaart of poster met handlettering"
+  }
+ },
+ "photography": {
+  "n": "Fotografie",
+  "d": "Bekijk de wereld door een andere lens: licht, kadrering en momenten.",
+  "kit": {
+   "0": "De camera van je telefoon",
+   "1": "Telefoonstatief",
+   "2": "Bewerkings-app"
+  },
+  "plan": {
+   "0": "Maak 20 foto's volgens de regel van derden",
+   "1": "Leg het gouden uur vast",
+   "2": "Bewerk je vijf beste foto's",
+   "3": "Maak een serie van 9 foto's"
+  }
+ },
+ "film-photography": {
+  "n": "Analoge fotografie",
+  "d": "Trage fotografie: 36 opnames en de spanning van het wachten.",
+  "kit": {
+   "0": "Tweedehands analoge camera",
+   "1": "Rolletjes film",
+   "2": "Ontwikkelen"
+  },
+  "plan": {
+   "0": "Leg je eerste rolletje in de camera",
+   "1": "Schiet een hele rol binnen een week vol",
+   "2": "Laat de film ontwikkelen",
+   "3": "Kies de beste foto om af te drukken"
+  }
+ },
+ "pottery": {
+  "n": "Keramiek",
+  "d": "Kleispuiterij in je handen: kommen, kopjes en spullen die je echt gebruikt.",
+  "kit": {
+   "0": "Proefles in een keramiekstudio",
+   "1": "Zelfdrogende klei om thuis te proberen"
+  },
+  "plan": {
+   "0": "Volg een proefles",
+   "1": "Maak een knijpkommetje",
+   "2": "Centreer klei op de draaischijf",
+   "3": "Glazuur en bak je eerste kopje"
+  }
+ },
+ "sculpting": {
+  "n": "Kleisculpturen",
+  "d": "Figuren en miniaturen van polymeer- of luchtdrogende klei.",
+  "kit": {
+   "0": "Set polymeerklei",
+   "1": "Boetseergereedschap"
+  },
+  "plan": {
+   "0": "Boetseer simpele vormen",
+   "1": "Maak een klein diertje",
+   "2": "Bak en verf het",
+   "3": "Maak een figuurtje als cadeau"
+  }
+ },
+ "writing": {
+  "n": "Creatief schrijven",
+  "d": "Verhalen, gedichten of een romannetje, pagina voor pagina.",
+  "kit": {
+   "0": "Notitieboekje of gratis app",
+   "1": "Boek over het vak"
+  },
+  "plan": {
+   "0": "Schrijf elke dag 300 woorden",
+   "1": "Schrijf een verhaal van één pagina",
+   "2": "Herschrijf het één keer",
+   "3": "Deel het met één lezer"
+  }
+ },
+ "journaling": {
+  "n": "Journaling",
+  "d": "Een paar regels per dag om je hoofd leeg te maken.",
+  "kit": {
+   "0": "Notitieboekje",
+   "1": "Pen"
+  },
+  "plan": {
+   "0": "Schrijf elke avond 3 regels",
+   "1": "Probeer een dankbaarheidslijstje",
+   "2": "Schrijf over één doel",
+   "3": "Lees de maand terug"
+  }
+ },
+ "knitting": {
+  "n": "Breien",
+  "d": "Sjaals, mutsen en truien die je zelf hebt gemaakt.",
+  "kit": {
+   "0": "Breinaalden 5 mm",
+   "1": "Twee bollen wol"
+  },
+  "plan": {
+   "0": "Leer opzetten en recht breien",
+   "1": "Brei een vierkant",
+   "2": "Leer averecht breien",
+   "3": "Maak een sjaal af"
+  }
+ },
+ "crochet": {
+  "n": "Haken",
+  "d": "Eén haaknaald, eindeloze vormen: knuffels, tassen, dekens.",
+  "kit": {
+   "0": "Set haaknaalden",
+   "1": "Katoengaren"
+  },
+  "plan": {
+   "0": "Leer losse en vaste steken",
+   "1": "Haak een onderzetter",
+   "2": "Maak een granny square",
+   "3": "Maak een klein knuffeltje"
+  }
+ },
+ "embroidery": {
+  "n": "Borduren",
+  "d": "Plaatjes borduren op stof, van simpel tot prachtig.",
+  "kit": {
+   "0": "Borduurring",
+   "1": "Borduurgarenset",
+   "2": "Stof en naalden"
+  },
+  "plan": {
+   "0": "Leer vijf basissteken",
+   "1": "Borduurt een klein bloemetje",
+   "2": "Probeer een patroon",
+   "3": "Lijst je eerste werkje in"
+  }
+ },
+ "sewing": {
+  "n": "Naaien",
+  "d": "Repareer, vermaak en maak je eigen kleding.",
+  "kit": {
+   "0": "Basisset om te naaien",
+   "1": "Stof",
+   "2": "Tweedehands naaimachine"
+  },
+  "plan": {
+   "0": "Naai een rechte naad",
+   "1": "Zoom een broek in",
+   "2": "Maak een tote bag",
+   "3": "Naai een simpele top"
+  }
+ },
+ "woodworking": {
+  "n": "Houtbewerking",
+  "d": "Planken, kistjes en meubels van echt hout.",
+  "kit": {
+   "0": "Handzaag",
+   "1": "Lijmklemmen",
+   "2": "Schuurpapier en lijm",
+   "3": "Veiligheidsbril"
+  },
+  "plan": {
+   "0": "Leer veilig zagen",
+   "1": "Bouw een simpele kist",
+   "2": "Maak een plank",
+   "3": "Werk af met olie of lak"
+  }
+ },
+ "woodcarving": {
+  "n": "Houtsnijden",
+  "d": "Een mes, een blok hout en een lepel voor het weekend.",
+  "kit": {
+   "0": "Houtsnijmes",
+   "1": "Lindehouten blokken",
+   "2": "Snijbestendige handschoen"
+  },
+  "plan": {
+   "0": "Leer veilige grepen",
+   "1": "Snijd een simpele vorm",
+   "2": "Snijd een lepel",
+   "3": "Werk af met olie"
+  }
+ },
+ "leathercraft": {
+  "n": "Leerbewerking",
+  "d": "Portemonnees, riemen en hoesjes die jaren meegaan.",
+  "kit": {
+   "0": "Starterset gereedschap",
+   "1": "Leerresten",
+   "2": "Garen en naalden"
+  },
+  "plan": {
+   "0": "Leer de zadelsteek",
+   "1": "Maak een sleutelhanger",
+   "2": "Maak een pashouder",
+   "3": "Polijst en werk randen af"
+  }
+ },
+ "jewelry": {
+  "n": "Sieraden maken",
+  "d": "Armbanden, oorbellen en kettingen met kraaltjes en draad.",
+  "kit": {
+   "0": "Tangetjesset",
+   "1": "Kralen en onderdelen"
+  },
+  "plan": {
+   "0": "Maak een elastische armband",
+   "1": "Leer simpele lussen",
+   "2": "Maak oorbellen",
+   "3": "Ontwerp een ketting"
+  }
+ },
+ "candle-making": {
+  "n": "Kaarsen maken",
+  "d": "Geurkaarsen in potjes, in één avond gemaakt.",
+  "kit": {
+   "0": "Sojawas",
+   "1": "Lonten en potjes",
+   "2": "Geurolie"
+  },
+  "plan": {
+   "0": "Maak je eerste potjeskaars",
+   "1": "Probeer twee geuren",
+   "2": "Voeg kleur toe",
+   "3": "Maak een setje als cadeau"
+  }
+ },
+ "soap-making": {
+  "n": "Zeep maken",
+  "d": "Smelt-en-stort-zeep met kleuren en geuren.",
+  "kit": {
+   "0": "Zeepbasis",
+   "1": "Mallen",
+   "2": "Kleuren en geuren"
+  },
+  "plan": {
+   "0": "Maak een simpele bar",
+   "1": "Voeg kleur en geur toe",
+   "2": "Maak gelaagde zeep",
+   "3": "Pak een cadeauset in"
+  }
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Een vierkant papiertje wordt een kraanvogel, een doosje, een ster.",
+  "kit": {
+   "0": "Origamipapier"
+  },
+  "plan": {
+   "0": "Vouw een kraanvogel",
+   "1": "Vouw een doosje",
+   "2": "Probeer modulair origami",
+   "3": "Vouw een slingers van 20"
+  }
+ },
+ "scale-models": {
+  "n": "Modelbouw",
+  "d": "Vliegtuigen, tanks en schepen, met de hand gelijmd en geverfd.",
+  "kit": {
+   "0": "Beginner modelbouwkit",
+   "1": "Mesjes en lijm",
+   "2": "Verf en kwast"
+  },
+  "plan": {
+   "0": "Bouw een snap-fit kit",
+   "1": "Verf kleine onderdelen",
+   "2": "Probeer weathering uit",
+   "3": "Maak een model klaar voor de kast"
+  }
+ },
+ "miniature-painting": {
+  "n": "Miniatuur schilderen",
+  "d": "Kleine poppetjes, mega veel detail: fantasy, sci-fi, history.",
+  "kit": {
+   "0": "Starterset verf",
+   "1": "Fijne penselen",
+   "2": "Primer"
+  },
+  "plan": {
+   "0": "Prime een mini",
+   "1": "Zet de basiskleuren erop",
+   "2": "Leer wash en dry-brush",
+   "3": "Maak een display-mini af"
+  }
+ },
+ "lego": {
+  "n": "LEGO bouwen",
+  "d": "Bouw sets of je eigen creaties, steen voor steen.",
+  "kit": {
+   "0": "Een middelgrote set",
+   "1": "Losse stenen"
+  },
+  "plan": {
+   "0": "Bouw een set volgens de handleiding",
+   "1": "Bouw hem om tot iets nieuws",
+   "2": "Bouw je eigen diorama",
+   "3": "Deel je creatie"
+  }
+ },
+ "3d-printing": {
+  "n": "3D-printen",
+  "d": "Print onderdelen, toys en handige tools voor thuis.",
+  "kit": {
+   "0": "Instap 3D-printer",
+   "1": "Spoel PLA-filament"
+  },
+  "plan": {
+   "0": "Print een testmodel",
+   "1": "Print iets nuttigs",
+   "2": "Leer je eigen slicer-instellingen",
+   "3": "Ontwerp en print je eigen onderdeel"
+  }
+ },
+ "electronics": {
+  "n": "Elektronica en Arduino",
+  "d": "Knipperende lampjes, sensoren en kleine robots.",
+  "kit": {
+   "0": "Arduino starterskit",
+   "1": "Soldeerbout"
+  },
+  "plan": {
+   "0": "Laat een ledje knipperen",
+   "1": "Lees een sensor uit",
+   "2": "Bouw een nachtlampje",
+   "3": "Maak een klein project voor in huis"
+  }
+ },
+ "programming": {
+  "n": "Programmeren",
+  "d": "Maak games, websites en tools met code.",
+  "kit": {
+   "0": "Gratis cursus en editor"
+  },
+  "plan": {
+   "0": "Schrijf je eerste programma",
+   "1": "Maak een simpele game",
+   "2": "Bouw een webpagina",
+   "3": "Publiceer een project online"
+  }
+ },
+ "drones": {
+  "n": "Drone vliegen",
+  "d": "Vlieg, film vanuit de lucht en race door gates.",
+  "kit": {
+   "0": "Mini-cameradrone",
+   "1": "Extra accu's"
+  },
+  "plan": {
+   "0": "Leer de lokale regels",
+   "1": "Hover en land veilig",
+   "2": "Film een korte clip",
+   "3": "Monteer een dronevideo"
+  }
+ },
+ "astronomy": {
+  "n": "Astronomie",
+  "d": "De Maan, planeten en sterrenstelsels vanuit je achtertuin.",
+  "kit": {
+   "0": "Sterrenkaart-app",
+   "1": "Verrekijker 10x50",
+   "2": "Beginnerstelescoop"
+  },
+  "plan": {
+   "0": "Vind vijf sterrenbeelden",
+   "1": "Bekijk Jupiters manen",
+   "2": "Spot de kraters op de Maan",
+   "3": "Bezoek een sterrenkijkavond"
+  }
+ },
+ "video-editing": {
+  "n": "Video editing",
+  "d": "Tover clips om tot toffe verhalen met muziek en cuts.",
+  "kit": {
+   "0": "Gratis editor (DaVinci, CapCut)",
+   "1": "Microfoon voor voice-overs"
+  },
+  "plan": {
+   "0": "Knip een clip van 30 seconden",
+   "1": "Voeg muziek en titels toe",
+   "2": "Maak een travelvideo",
+   "3": "Post een afgeronde video"
+  }
+ },
+ "guitar": {
+  "n": "Gitaar",
+  "d": "Van eerste akkoorden tot meezingers bij het kampvuur.",
+  "kit": {
+   "0": "Tweedehands akoestische gitaar",
+   "1": "Stemapparaat en capo",
+   "2": "Plectrums"
+  },
+  "plan": {
+   "0": "Leer vier akkoorden",
+   "1": "Wissel van akkoord in het juiste ritme",
+   "2": "Speel je eerste liedje",
+   "3": "Speel een song voor iemand anders"
+  }
+ },
+ "piano": {
+  "n": "Piano en keyboard",
+  "d": "Melodieën, akkoorden en de muziek die je altijd al wilde spelen.",
+  "kit": {
+   "0": "61-toetsen keyboard",
+   "1": "Koptelefoon",
+   "2": "Leerapp"
+  },
+  "plan": {
+   "0": "Leer de noten op de toetsen",
+   "1": "Speel met beide handen",
+   "2": "Speel een simpel stukje",
+   "3": "Leer een nummer waar je van houdt"
+  }
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Compact, vrolijk en het snelste instrument om liedjes op te spelen.",
+  "kit": {
+   "0": "Sopraan-ukulele",
+   "1": "Stemapparaat"
+  },
+  "plan": {
+   "0": "Leer C, Am, F, G",
+   "1": "Strum een ritme",
+   "2": "Speel een heel liedje",
+   "3": "Zing mee tijdens het spelen"
+  }
+ },
+ "singing": {
+  "n": "Zingen",
+  "d": "Ademhaling, pitch en je favoriete tracks.",
+  "kit": {
+   "0": "Gratis zang-app",
+   "1": "Microfoon om op te nemen"
+  },
+  "plan": {
+   "0": "Leer ademhalingsoefeningen",
+   "1": "Zing dagelijks toonsoorten",
+   "2": "Neem een song op",
+   "3": "Zing bij karaoke"
+  }
+ },
+ "drums": {
+  "n": "Drums",
+  "d": "Ritme dat je door je hele lijf voelt.",
+  "kit": {
+   "0": "Oefenpad en stokken",
+   "1": "Les of e-kit voor later"
+  },
+  "plan": {
+   "0": "Houd je stokken goed vast",
+   "1": "Speel een basisbeat",
+   "2": "Drum mee met een track",
+   "3": "Probeer een echte kit in een studio"
+  }
+ },
+ "music-production": {
+  "n": "Muziekproductie",
+  "d": "Beats en tracks op je laptop, geen instrument nodig.",
+  "kit": {
+   "0": "Gratis DAW (GarageBand, LMMS)",
+   "1": "Koptelefoon",
+   "2": "MIDI-keyboard"
+  },
+  "plan": {
+   "0": "Maak een loop van 4 maten",
+   "1": "Bouw een volledige beat",
+   "2": "Mix een track",
+   "3": "Release je eerste track"
+  }
+ },
+ "djing": {
+  "n": "DJ-en",
+  "d": "Mix tracks en laat de vloer niet stilstaan.",
+  "kit": {
+   "0": "Gratis DJ-app",
+   "1": "Instapcontroller"
+  },
+  "plan": {
+   "0": "Leer beatmatchen",
+   "1": "Mix twee tracks",
+   "2": "Neem een mix van 20 minuten op",
+   "3": "Draai voor vrienden"
+  }
+ },
+ "running": {
+  "n": "Hardlopen",
+  "d": "De simpelste sport: schoenen aan en naar buiten.",
+  "kit": {
+   "0": "Hardloopschoenen",
+   "1": "Gratis hardloopapp"
+  },
+  "plan": {
+   "0": "Wissel 20 minuten wandelen en hardlopen af",
+   "1": "Loop 10 minuten non-stop",
+   "2": "Loop 3 km",
+   "3": "Loop een parkrun van 5 km"
+  }
+ },
+ "cycling": {
+  "n": "Fietsen",
+  "d": "Fiets verder dan je denkt, in de stad of door de heuvels.",
+  "kit": {
+   "0": "Eigen fiets of huurfiets",
+   "1": "Helm",
+   "2": "Verlichting"
+  },
+  "plan": {
+   "0": "Fiets 30 minuten",
+   "1": "Plan een route van 20 km",
+   "2": "Ga mee met een groepsrit",
+   "3": "Fiets 50 km op een dag"
+  }
+ },
+ "swimming": {
+  "n": "Zwemmen",
+  "d": "Een fulltime-workout die je gewrichten ontziet.",
+  "kit": {
+   "0": "Zwembadabonnement",
+   "1": "Zwembril en badmuts"
+  },
+  "plan": {
+   "0": "Zwem 4 banen",
+   "1": "Leer ademhalen bij de borstcrawl",
+   "2": "Zwem 500 m",
+   "3": "Zwem 1 km zonder te stoppen"
+  }
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Kracht, balans en rust op één matje.",
+  "kit": {
+   "0": "Yogamat",
+   "1": "Gratis videolessen"
+  },
+  "plan": {
+   "0": "Doe een les van 15 minuten",
+   "1": "Houd een planking een minuut vol",
+   "2": "Leer de zonnegroet",
+   "3": "Oefen 20 van de 30 dagen"
+  }
+ },
+ "climbing": {
+  "n": "Klimmen",
+  "d": "Puzzelen met je hele lichaam op een klimmuur.",
+  "kit": {
+   "0": "Dagpas en huurschoenen",
+   "1": "Eigen schoenen voor later"
+  },
+  "plan": {
+   "0": "Probeer boulderen",
+   "1": "Klim vijf makkelijke routes",
+   "2": "Leer veilig vallen",
+   "3": "Voltooi een moeilijkere route"
+  }
+ },
+ "hiking": {
+  "n": "Wandelen",
+  "d": "Paden, uitzichten en een thermoskan op de top.",
+  "kit": {
+   "0": "Comfortabele schoenen",
+   "1": "Dagrugzak",
+   "2": "Waterfles"
+  },
+  "plan": {
+   "0": "Wandel een route van 5 km",
+   "1": "Plan een route met een kaart-app",
+   "2": "Wandel 12 km",
+   "3": "Ga mee met een groepswandeling"
+  }
+ },
+ "football": {
+  "n": "Voetbal",
+  "d": "s Werelds populairste sport met vrienden na het werk.",
+  "kit": {
+   "0": "Bal",
+   "1": "Schoenen"
+  },
+  "plan": {
+   "0": "Hou de bal 10 keer hoog",
+   "1": "Doe mee met een potje straatvoetbal",
+   "2": "Speel een maand lang wekelijks",
+   "3": "Sluit je aan bij een amateurliga"
+  }
+ },
+ "basketball": {
+  "n": "Basketbal",
+  "d": "Gooi een balletje of speel 3x3 met vrienden.",
+  "kit": {
+   "0": "Bal",
+   "1": "Veld in de buurt"
+  },
+  "plan": {
+   "0": "Scoor 20 vrije worpen",
+   "1": "Leer de layup",
+   "2": "Speel een potje 3x3",
+   "3": "Speel elke week een potje"
+  }
+ },
+ "tennis": {
+  "n": "Tennis",
+  "d": "Een snel duel dat je je hele leven kunt spelen.",
+  "kit": {
+   "0": "Racket",
+   "1": "Ballen",
+   "2": "Baanhuur"
+  },
+  "plan": {
+   "0": "Sla 20 forehands op rij",
+   "1": "Leer serveren",
+   "2": "Speel een set",
+   "3": "Doe mee met een clubladder"
+  }
+ },
+ "table-tennis": {
+  "n": "Tafeltennis",
+  "d": "Snelle reflexen, kleine tafel, groot plezier.",
+  "kit": {
+   "0": "Batjes en ballen"
+  },
+  "plan": {
+   "0": "Speel een rally van 30 slagen",
+   "1": "Leer topspin",
+   "2": "Speel een volledige game tot 11",
+   "3": "Speel mee op een clubavond"
+  }
+ },
+ "skateboarding": {
+  "n": "Skateboarden",
+  "d": "Balans, tricks en de stad als je speeltuin.",
+  "kit": {
+   "0": "Compleet skateboard",
+   "1": "Helm en bescherming"
+  },
+  "plan": {
+   "0": "Leer remmen en veilig afstappen",
+   "1": "Rol van een lichte helling af",
+   "2": "Leer een ollie",
+   "3": "Skate in een skatepark"
+  }
+ },
+ "martial-arts": {
+  "n": "Vechtsport",
+  "d": "Discipline, conditie en zelfverdediging.",
+  "kit": {
+   "0": "Proefles",
+   "1": "Pak voor later"
+  },
+  "plan": {
+   "0": "Volg een proefles",
+   "1": "Leer een basishouding en bewegingen",
+   "2": "Train twee keer per week",
+   "3": "Haal je eerste gradatie"
+  }
+ },
+ "dance": {
+  "n": "Dansen",
+  "d": "Salsa, hiphop of modern: beweeg op de muziek.",
+  "kit": {
+   "0": "Proefles",
+   "1": "Comfortabele schoenen"
+  },
+  "plan": {
+   "0": "Volg een proefles",
+   "1": "Leer een basisstap",
+   "2": "Dans een korte choreografie",
+   "3": "Ga naar een dansavond"
+  }
+ },
+ "fishing": {
+  "n": "Vissen",
+  "d": "Stille ochtenden aan het water en de eerste vangst.",
+  "kit": {
+   "0": "Vishengel en molen",
+   "1": "Haken en aas",
+   "2": "Vergunning indien nodig"
+  },
+  "plan": {
+   "0": "Leer de lokale regels",
+   "1": "Knoop twee knopen",
+   "2": "Vang je eerste vis",
+   "3": "Vis op een nieuwe stek"
+  }
+ },
+ "gardening": {
+  "n": "Balkontuinieren",
+  "d": "Kruiden, tomaten en bloemen in potten.",
+  "kit": {
+   "0": "Potten en potgrond",
+   "1": "Zaden",
+   "2": "Gietkan"
+  },
+  "plan": {
+   "0": "Zaai kruiden",
+   "1": "Verpot zaailingen",
+   "2": "Geef voeding en snoei",
+   "3": "Oogst je eerste blaadjes"
+  }
+ },
+ "houseplants": {
+  "n": "Kamerplanten",
+  "d": "Een groen huis en planten die met je mee-groeien.",
+  "kit": {
+   "0": "Twee makkelijke planten",
+   "1": "Potten en potgrond"
+  },
+  "plan": {
+   "0": "Kies makkelijke planten",
+   "1": "Vind de juiste lichtplek",
+   "2": "Neem een stekje",
+   "3": "Verpot een plant"
+  }
+ },
+ "birdwatching": {
+  "n": "Vogels spotten",
+  "d": "Leer de vogels om je heen kennen en spot zeldzame gasten.",
+  "kit": {
+   "0": "Gratis vogel-app",
+   "1": "Verrekijker 8x42"
+  },
+  "plan": {
+   "0": "Identificeer 5 vogels rond je huis",
+   "1": "Leer 3 zangstromen",
+   "2": "Bezoek een park in alle vroegte",
+   "3": "Bereik 30 soorten"
+  }
+ },
+ "foraging": {
+  "n": "Paddenstoelen plukken",
+  "d": "Boswandelingen en manden vol paddenstoelen, met beleid.",
+  "kit": {
+   "0": "Mand en mes",
+   "1": "Veldgids"
+  },
+  "plan": {
+   "0": "Ga op pad met een ervaren plukker",
+   "1": "Leer 3 veilige soorten",
+   "2": "Vind je eerste stekje",
+   "3": "Kook wat je zeker weet"
+  }
+ },
+ "aquarium": {
+  "n": "Aquarium",
+  "d": "Een kleine levende wereld op je plank.",
+  "kit": {
+   "0": "30 liter bak met filter",
+   "1": "Planten en grind",
+   "2": "Testset"
+  },
+  "plan": {
+   "0": "Draai het aquarium in",
+   "1": "Voeg planten toe",
+   "2": "Voeg je eerste vissen toe",
+   "3": "Houd een wekelijkse onderhoudsroutine aan"
+  }
+ },
+ "camping": {
+  "n": "Kamperen",
+  "d": "Nachten onder de sterren en ochtendkoffie bij het vuur.",
+  "kit": {
+   "0": "Huur eerst een tent",
+   "1": "Slaapzak",
+   "2": "Hoofdlamp"
+  },
+  "plan": {
+   "0": "Zet een tent op in de tuin",
+   "1": "Kampeer een nachtje in de buurt",
+   "2": "Kook op een brander",
+   "3": "Maak een trip van twee nachten"
+  }
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Een wereldwijde schatzoektocht met je telefoon.",
+  "kit": {
+   "0": "Gratis geocaching-app"
+  },
+  "plan": {
+   "0": "Vind je eerste cache",
+   "1": "Vind er vijf in een week",
+   "2": "Vind een puzzelcache",
+   "3": "Verstop je eigen cache"
+  }
+ },
+ "travel": {
+  "n": "Weekendtripjes",
+  "d": "Nieuwe plekken dicht bij huis, gepland in een avond.",
+  "kit": {
+   "0": "Trein- of bustickets",
+   "1": "Kaart-app"
+  },
+  "plan": {
+   "0": "Kies drie plekken binnen 3 uur",
+   "1": "Plan een dagtrip",
+   "2": "Doe een trip met overnachting",
+   "3": "Maak een fotoverhaal"
+  }
+ },
+ "cooking": {
+  "n": "Koken",
+  "d": "Echte maaltijden vanaf nul, beter dan afhaal.",
+  "kit": {
+   "0": "Goed mes",
+   "1": "Gratis recepten-app"
+  },
+  "plan": {
+   "0": "Kook 3 simpele avondmaaltijden",
+   "1": "Beheers één saus",
+   "2": "Kook voor vrienden",
+   "3": "Maak een gerecht zonder recept"
+  }
+ },
+ "baking": {
+  "n": "Bakken",
+  "d": "Brood, taart en koekjes die het huis vullen met geur.",
+  "kit": {
+   "0": "Keukenweegschaal",
+   "1": "Bakplaat en bakpapier",
+   "2": "Mengkom"
+  },
+  "plan": {
+   "0": "Bak koekjes",
+   "1": "Bak een brood",
+   "2": "Maak een taart",
+   "3": "Bak voor een feestje"
+  }
+ },
+ "sourdough": {
+  "n": "Zuurdesembrood",
+  "d": "Levende starter, traag deeg en een knapperige korst.",
+  "kit": {
+   "0": "Pot voor de starter",
+   "1": "Bloem",
+   "2": "Rijsmandje"
+  },
+  "plan": {
+   "0": "Kweek een starter",
+   "1": "Bak je eerste brood",
+   "2": "Leer het vormen",
+   "3": "Snijd een patroon in het deeg"
+  }
+ },
+ "coffee": {
+  "n": "Thuis-barista",
+  "d": "Pour-over, French press of espresso thuis.",
+  "kit": {
+   "0": "Pour-over dripper",
+   "1": "Handmolen",
+   "2": "Verse bonen"
+  },
+  "plan": {
+   "0": "Zet een pour-over",
+   "1": "Stel de maalgraad goed af",
+   "2": "Proef drie herkomstgebieden",
+   "3": "Maak latte art"
+  }
+ },
+ "fermentation": {
+  "n": "Fermenteren",
+  "d": "Kombucha, kimchi en pickles met levende culturen.",
+  "kit": {
+   "0": "Glazen potten",
+   "1": "Zout en specerijen"
+  },
+  "plan": {
+   "0": "Maak zuurkool",
+   "1": "Brouw kombucha",
+   "2": "Maak kimchi",
+   "3": "Deel een pot"
+  }
+ },
+ "tea": {
+  "n": "Theeceremonie",
+  "d": "Losse thee, langzaam trekken en rust.",
+  "kit": {
+   "0": "Gaiwan of theepot",
+   "1": "Drie theesoorten om te proeven"
+  },
+  "plan": {
+   "0": "Zet groene thee precies goed",
+   "1": "Probeer oolong",
+   "2": "Proef een pu-erh",
+   "3": "Organiseer een thee-avond"
+  }
+ },
+ "languages": {
+  "n": "Een taal leren",
+  "d": "Een nieuwe taal opent de deur naar nieuwe mensen en plekken.",
+  "kit": {
+   "0": "Gratis app (Duolingo, Anki)",
+   "1": "Leerboek"
+  },
+  "plan": {
+   "0": "Leer 100 woorden",
+   "1": "Voer een gesprek van 5 minuten",
+   "2": "Kijk een show met ondertiteling",
+   "3": "Praat met een native speaker"
+  }
+ },
+ "reading": {
+  "n": "Lezen",
+  "d": "Eén boek per maand, of een maand over één boek.",
+  "kit": {
+   "0": "Bibliotheekpas",
+   "1": "E-reader voor later"
+  },
+  "plan": {
+   "0": "Lees 20 pagina's per dag",
+   "1": "Lees één boek uit",
+   "2": "Schrijf een korte recensie",
+   "3": "Sluit je aan bij een boekenclub"
+  }
+ },
+ "history": {
+  "n": "Geschiedenis en genealogie",
+  "d": "Je stamboom en de verhalen erachter.",
+  "kit": {
+   "0": "Gratis stamboomwebsite",
+   "1": "Archiefverzoeken"
+  },
+  "plan": {
+   "0": "Vraag familieleden naar namen",
+   "1": "Bouw drie generaties op",
+   "2": "Vind één archiefstuk",
+   "3": "Schrijf een familieverhaal"
+  }
+ },
+ "public-speaking": {
+  "n": "Spreken in het openbaar",
+  "d": "Duidelijk en zelfverzekerd praten voor een groep.",
+  "kit": {
+   "0": "Bezoek een spreekclub"
+  },
+  "plan": {
+   "0": "Neem een praatje van 2 minuten op",
+   "1": "Bezoek een spreekclub",
+   "2": "Geef een korte speech",
+   "3": "Spreken op een evenement"
+  }
+ },
+ "volunteering": {
+  "n": "Vrijwilligerswerk",
+  "d": "Help anderen en ontmoet betrokken mensen.",
+  "kit": {
+   "0": "Niets te koop"
+  },
+  "plan": {
+   "0": "Kies een goed doel",
+   "1": "Doe mee aan één evenement",
+   "2": "Help een maand lang wekelijks",
+   "3": "Neem een vriend mee"
+  }
+ },
+ "meditation": {
+  "n": "Meditatie",
+  "d": "Tien rustige minuten die je hele dag veranderen.",
+  "kit": {
+   "0": "Gratis app of timer"
+  },
+  "plan": {
+   "0": "Zit 5 minuten stil",
+   "1": "Mediteer 10 dagen op rij",
+   "2": "Probeer wandelende meditatie",
+   "3": "Zit 20 minuten stil"
+  }
+ },
+ "coin-collecting": {
+  "n": "Munten verzamelen",
+  "d": "Geschiedenis in je hand, van kleingeld tot antieke munten.",
+  "kit": {
+   "0": "Muntalbum",
+   "1": "Vergrootglas"
+  },
+  "plan": {
+   "0": "Sorteer je kleingeld",
+   "1": "Kies een thema",
+   "2": "Bezoek een muntenbeurs",
+   "3": "Maak één set compleet"
+  }
+ },
+ "stamp-collecting": {
+  "n": "Postzegels verzamelen",
+  "d": "Kleine kunstwerkjes uit elk land en tijdperk.",
+  "kit": {
+   "0": "Insteekboek",
+   "1": "Pincet",
+   "2": "Gemengd pakket"
+  },
+  "plan": {
+   "0": "Sorteer een gemengd pakket",
+   "1": "Kies een thema",
+   "2": "Ruil met een verzamelaar",
+   "3": "Vul een pagina"
+  }
+ },
+ "vinyl": {
+  "n": "Vinylplaten",
+  "d": "Muziek die je kunt vasthouden, omdraaien en van begin tot eind beluisteren.",
+  "kit": {
+   "0": "Instapprecorders",
+   "1": "Twee platen"
+  },
+  "plan": {
+   "0": "Stel de platenspeler af",
+   "1": "Koop een tweedehands plaat",
+   "2": "Maak platen goed schoon",
+   "3": "Bezoek een platenbeurs"
+  }
+ },
+ "cards": {
+  "n": "Ruilkaarten",
+  "d": "Sport-, Pokémon- of Magic-kaarten om te verzamelen en te ruilen.",
+  "kit": {
+   "0": "Starterdeck of boosterpacks",
+   "1": "Map en hoesjes"
+  },
+  "plan": {
+   "0": "Open je eerste packs",
+   "1": "Leer de waarde van kaarten kennen",
+   "2": "Ruil bij een lokale winkel",
+   "3": "Maak een set compleet"
+  }
+ }
+}
