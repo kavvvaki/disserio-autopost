@@ -68,6 +68,11 @@ def family_footer(uid, lang):
     return cols
 
 
+# Working areas that scripts fill on start: they stay invisible (and keep their place) until the scripts have run, so nothing jumps.
+GATE = {"bots": ".b-app", "dev": "#bench", "grow": ".g-app", "passport": ".pp-app", "plant": ".pl-stage,.pl-work", "post": ".p-plan", "store": ".s-cat", "video": ".v-studio", "visibility": ".v-app", "write": "#check"}
+USED = []
+
+
 def doc(*, site, lang, path, title, desc, body, robots, langs, ahash, nav=(), ld=(), extra_head="", body_class=""):
     """Полная страница. site: dict(uid, name{lang}, light, dark, fonts[preload], theme_color(light,dark))."""
     uid = site["uid"]; h = host(uid)
@@ -75,7 +80,11 @@ def doc(*, site, lang, path, title, desc, body, robots, langs, ahash, nav=(), ld
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://{h}{url(l, path)}">' for l in langs)
     if len(langs) > 1: alts += f'<link rel="alternate" hreflang="x-default" href="https://{h}{url(langs[0], path)}">'
     ld_html = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>" for x in ld)
-    pre = "".join(f'<link rel="preload" href="/assets/f/{f}" as="font" type="font/woff2" crossorigin>' for f in site.get("preload", []))
+    # Fonts of the page's own alphabet come first: a Russian page used to preload only Latin letters and then jumped.
+    want = [f"{g}-{x}.woff2" for g in USED[:2] for x in (("cyrillic", "latin") if lang in ("ru", "kk", "uk", "bg", "sr") else ("latin",))] or site.get("preload", [])
+    pre = "".join(f'<link rel="preload" href="/assets/f/{f}" as="font" type="font/woff2" crossorigin>' for f in want if os.path.exists(os.path.join(KIT, "fonts", f)))
+    gate = GATE.get(uid)
+    if gate: pre += "<script>document.documentElement.classList.add('js')</script><style>" + ",".join(f"html.js:not(.up) {q}" for q in gate.split(",")) + "{visibility:hidden;min-height:92vh}</style>"
     navh = "".join(f'<a href="{E(hr)}">{E(lb)}</a>' for hr, lb in nav)
     lang_menu = ""
     if len(langs) > 1:
@@ -141,6 +150,7 @@ RANGES = {
 
 def fonts(families):
     """families: [(имя в CSS, префикс в пуле)]. Возвращает (CSS @font-face, список файлов для копирования)."""
+    USED[:] = [pre for _, pre in families]
     pool = os.path.join(KIT, "fonts"); css = []; files = []
     for name, pre in families:
         for sub in ("cyrillic-ext", "cyrillic", "latin-ext", "latin"):

@@ -2,6 +2,7 @@
    хранилище, заявка через функцию submit_lead — таблица заявок посетителям недоступна). */
 (() => {
   "use strict";
+  document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.add("up")); // all deferred scripts have run
   const K = window.__K || {}, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const L = { ru: { t: { auto: "как в системе", light: "светлая", dark: "тёмная" }, theme: "Тема", sending: "Отправляю…", upl: "Загружаю файлы…", ok: "Заявка принята", okd: "Номер заявки: {n}. Ответим на указанный контакт.", err: "Не получилось отправить. Проверьте подключение и попробуйте ещё раз — или напишите нам на главном сайте.", big: "Файл {f} больше {m} МБ.", rate: "Слишком много заявок подряд. Попробуйте через час.", need: "Заполните обязательные поля.", consent: "Нужно согласие на обработку данных." },
@@ -15,6 +16,15 @@
   apply(store.get("theme") || "auto");
   $$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => { const t = order[(order.indexOf(b.dataset.t) + 1) % 3]; store.set("theme", t); apply(t); document.dispatchEvent(new CustomEvent("k:theme", { detail: t })); }));
   $$("[data-setlang]").forEach((a) => a.addEventListener("click", () => store.set("lang", a.dataset.setlang)));
+  // A visitor who came from a search to a page in another language is offered the same page in the language of the phone: a button, never a forced move.
+  if (!store.get("lang") && !store.get("lang-offer")) {
+    const c = String((navigator.languages || [navigator.language || ""])[0]).toLowerCase().split(/[-_]/)[0].replace(/^(no|nn)$/, "nb"), a = c !== document.documentElement.lang && $(`[data-setlang="${c}"]`);
+    if (a) {
+      const d = document.createElement("div"); d.className = "k-offer"; d.lang = c; d.dir = /^(ar|he|fa)$/.test(c) ? "rtl" : "ltr";
+      const g = a.cloneNode(true), x = document.createElement("button"); g.removeAttribute("aria-current"); g.textContent = `${a.textContent} →`; g.addEventListener("click", () => store.set("lang", c)); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "×"); x.onclick = () => { store.set("lang-offer", "1"); d.remove(); };
+      d.append(g, x); document.body.append(d);
+    }
+  }
 
   // меню на телефоне
   const burger = $("[data-burger]"), nav = $(".k-nav");
