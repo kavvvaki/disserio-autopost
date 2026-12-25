@@ -12,7 +12,7 @@
 | Сейчас | BioSphere: 38 языков, приёмка | Amoria: довести до конца (платный отчёт пары, 4,99 $ / 2 490 ₸) |
 | Затем | Mechanica: оплата и оставшиеся языки | Adsterra: статистика, блоки (раздел 4) |
 | Новые сайты | очередь в файле владельца «МАСТЕР-ПЛАН-САЙТОВ» | там же |
-| Существующие | Faunary, Mycora, Stellary, Onomia, Normal Life Office, Herbaria, 26 сайтов услуг и инструментов, disserio.com | Roomtrace (planner), Tintory, Corporate BS, Spend It All |
+| Существующие | Faunary, Mycora, Stellary, Onomia, Normal Life Office, Herbaria, 26 сайтов услуг и инструментов, disserio.com | Roomtrace (planner), Tintory, Corporate BS, Spend It All, GameNexus, Pastimo |
 
 Очередь новых сайтов, цены и разбор идей лежат только у владельца в файле «МАСТЕР-ПЛАН-САЙТОВ»: этот репозиторий публичный.
 
