@@ -1,10 +1,10 @@
 // raw/*.json → dist/<host>/{d,g,sitemaps} + small worker index. Called by core/build.mjs.
-import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { slugify, entitySlug, shardOf, SHARDS, IUCN } from '../slug.mjs';
+import { slugify, entitySlug, shardOf, SHARDS, cshardOf, CSHARDS, IUCN } from '../slug.mjs';
 import { GROUPS, BREEDS, gkey } from './fetch.mjs';
 import { theme } from '../themes.mjs';
 // No fossils, extinct taxa, hominins, hybrids or pictures of bones/specimens/drawings.
@@ -59,6 +59,14 @@ export async function buildAnimalData({ out, locales, log = console.log }) {
     if (hb) r.hb = hb; if (fd) r.fd = fd;
     recs[id] = r;
   }
+  // A translated page needs something of its own: a real name in that language, or at least two facts. Most labels in Wikidata
+  // are just the Latin name repeated in every language: 440k such pages only copied the English one and Google left them out.
+  // The record keeps its English page; in other languages search and cards lead there (eUrl in render.mjs).
+  for (const r of Object.values(recs)) {
+    if (r.b) continue;
+    const facts = [r.m, r.len, r.h, r.life, r.o, r.ct, r.hb, r.fd, r.map, r.s && r.s !== 'NE' && r.s !== 'LC'].filter(Boolean).length;
+    if (facts < 2) { r.l = { ...r.l }; for (const loc of locales) if (loc !== 'en' && r.l[loc] && r.l[loc].toLowerCase() === r.tn.toLowerCase()) delete r.l[loc]; }
+  }
   // related: same genus, then family; breeds: same group by popularity
   const byKey = {};
   for (const r of Object.values(recs)) { const k = r.b ? `b:${r.g}` : r.tax?.genus?.[0] || r.tax?.family?.[0]; if (k) (byKey[k] = byKey[k] || []).push(r); }
@@ -68,12 +76,17 @@ export async function buildAnimalData({ out, locales, log = console.log }) {
     const seen = new Set([r.id]); r.rel = [];
     for (const x of pool.sort((a, b) => b.sl - a.sl)) { if (seen.has(x.id)) continue; seen.add(x.id); r.rel.push(x.id); if (r.rel.length >= 8) break; }
   }
-  // shards
+  // shards (each folder starts empty: a file left from an earlier build would list pages that are gone)
+  for (const p of ['d', 'c', 'g', 's', 'p', 'sitemaps']) rmSync(join(out, p), { recursive: true, force: true });
   const dir = (p) => { mkdirSync(join(out, p), { recursive: true }); return join(out, p); };
   const shards = Array.from({ length: SHARDS }, () => ({}));
   const mini = (r) => ({ id: r.id, g: r.g, b: r.b, tn: r.tn, s: r.s, l: r.l, img: r.img, ih: r.ih, m: r.m, len: r.len, h: r.h, life: r.life, fa: r.tax?.family?.[1], th: r.th, ct: r.ct });
   for (const r of Object.values(recs)) { const { rel, sl, ...rest } = r; shards[shardOf(r.id)][r.id] = { ...rest, relc: rel.map((id) => { const x = recs[id]; return { id: x.id, g: x.g, b: x.b, tn: x.tn, s: x.s, l: x.l, img: x.img, ih: x.ih, m: x.m, len: x.len, life: x.life, fa: x.tax?.family?.[1], th: x.th, ct: x.ct }; }) }; }
   const dDir = dir('d'); shards.forEach((s, i) => writeFileSync(join(dDir, `${i}.json`), JSON.stringify(s)));
+  // Small records for the browser: the compare tool and old addresses on the 404 page (no code runs on the server).
+  const cDir = dir('c'); const small = Array.from({ length: CSHARDS }, () => ({}));
+  for (const r of Object.values(recs)) small[cshardOf(r.id)][r.id] = Object.fromEntries(Object.entries({ ...mini(r), fa: undefined }).filter(([, v]) => v));
+  small.forEach((s, i) => writeFileSync(join(cDir, `${i}.json`), JSON.stringify(s)));
   // group lists per locale (sorted by popularity); entities without a label in a locale are left out of that locale
   const gDir = dir('g'); const counts = {}; const urls = {};
   const groups = [...new Set([...GROUPS.map(([g]) => g), ...BREEDS.map(([b]) => b)])];
@@ -106,8 +119,8 @@ export async function buildAnimalData({ out, locales, log = console.log }) {
   for (const loc of locales) {
     const b = {};
     for (const r of Object.values(recs).sort((a, z) => z.sl - a.sl)) {
-      const n = nameIn(r, loc); if (!n) continue;
-      const row = [r.id, n, r.tn, r.g, r.ih ? `${r.ih}|${r.img}` : ''];
+      const own = nameIn(r, loc); const n = own || nameIn(r, 'en'); if (!n || (!own && loc === 'kk')) continue; // kk has a small list of its own
+      const row = [r.id, n, r.tn, r.g, r.ih ? `${r.ih}|${r.img}` : '', ...(own ? [] : [1])]; // 1: only the English page exists
       const ks = new Set([key1(n), r.tn && key1(r.tn)].filter(Boolean));
       for (const k of ks) (b[k] = b[k] || []).push(row);
     }

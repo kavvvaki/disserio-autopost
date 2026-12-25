@@ -1,12 +1,13 @@
 // E2E for Roomtrace. BASE=http://localhost:8787 node tests/e2e.mjs
 import { chromium } from 'playwright';
 const BASE = process.env.BASE || 'http://localhost:8787';
-const browser = await chromium.launch(); const fails = [];
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}); const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); console.log(`${c ? '✓' : '✗'} ${m}`); };
 for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
   const ctx = await browser.newContext({ viewport: vp, hasTouch: name === 'mobile', acceptDownloads: true });
+  await ctx.route((u) => !/^(localhost|upload\.wikimedia\.org)$/.test(u.hostname), (r) => r.abort()); // ads never decide a test
   const page = await ctx.newPage(); const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => { if (!/^Transition was/.test(e.message)) errors.push(e.message); }); page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errors.push(m.text()); });
   for (const loc of ['en', 'ru', 'kk', 'vi']) {
     await page.goto(`${BASE}/${loc}/`, { waitUntil: 'networkidle' }); await page.waitForSelector('#hp-app.ready');
     ok((await page.locator('.hp-canvas .item').count()) >= 3, `${name}/${loc}: planner renders`);

@@ -9,5 +9,7 @@ export const entitySlug = (name, id) => `${slugify(name)}-${id}`;
 export const idFromSlug = (s) => { const m = /-(\d{1,10})$/.exec(s || ''); return m ? +m[1] : null; };
 export const SHARDS = 2048;
 export const shardOf = (id) => id % SHARDS;
+export const CSHARDS = 512;
+export const cshardOf = (id) => id % CSHARDS;
 export const IUCN = { Q211005: 'LC', Q719675: 'NT', Q278113: 'VU', Q11394: 'EN', Q96377276: 'EN', Q219127: 'CR', Q239509: 'EW', Q237350: 'EX', Q3245245: 'DD' };
 export const RANK = ['LC', 'NT', 'VU', 'EN', 'CR', 'EW', 'EX'];

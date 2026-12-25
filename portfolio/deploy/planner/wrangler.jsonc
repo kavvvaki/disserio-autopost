@@ -1,0 +1,13 @@
+// Assets-only Worker: no script runs per request, so page views are free and unlimited. /api/* goes to disserio-portfolio.
+{
+  "name": "site-planner",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "../../dist-static/planner.disserio.com",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // The route keeps the zone-wide *.disserio.com/* route (26 services) from catching this host.
+  "routes": [{ "pattern": "planner.disserio.com", "custom_domain": true }, { "pattern": "planner.disserio.com/*", "zone_name": "disserio.com" }],
+  "workers_dev": false
+}

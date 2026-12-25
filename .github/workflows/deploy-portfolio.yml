@@ -1,36 +1,71 @@
 name: deploy-portfolio
+# Faunary and Roomtrace: plain files on assets-only Workers (page views run no code, no daily limit),
+# plus the small disserio-portfolio Worker for /api/* (contact form, error reports).
 on:
   push:
     branches: [main]
-    paths: ['portfolio/**', '.github/workflows/deploy-portfolio.yml']
+    paths: ['portfolio/sites/animal-atlas/**', 'portfolio/sites/home-planner/**', 'portfolio/core/**', 'portfolio/worker/**', 'portfolio/wrangler.jsonc', 'portfolio/deploy/faunary/**', 'portfolio/deploy/planner/**', 'portfolio/tools/static/export-atlas.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/adtext.mjs', '.github/workflows/deploy-portfolio.yml']
   workflow_dispatch:
-concurrency: { group: deploy-portfolio, cancel-in-progress: false }
+permissions: { contents: read }
 jobs:
-  deploy:
+  site:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    defaults: { run: { working-directory: portfolio } }
+    concurrency: { group: 'deploy-portfolio-${{ matrix.site }}', cancel-in-progress: false }
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { site: home-planner, deploy: planner, host: planner.disserio.com, unit: roomtrace, e2e: e2e.mjs }
+          - { site: animal-atlas, deploy: faunary, host: faunary.disserio.com, unit: faunary, e2e: e2e-faunary.mjs }
+    env:
+      SITES: ${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: node core/build.mjs
+      - run: node --test tests/${{ matrix.unit }}.test.mjs tests/portfolio-api.test.mjs
+      - run: node tools/static/export-atlas.mjs ${{ matrix.site }}
+      - run: npx playwright install --with-deps chromium
+      - name: Browser tests and link preview pictures on the exported files
+        env:
+          BASE: http://localhost:8788
+          HOST: ${{ matrix.host }}
+        run: |
+          (node tools/static/serve-atlas.mjs ${{ matrix.site }} 8788 &) ; sleep 2
+          node tests/${{ matrix.e2e }}
+          node tools/og.mjs
+          cp -r "dist/$HOST/og" "dist-static/$HOST/og"
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          C=deploy/${{ matrix.deploy }}/wrangler.jsonc
+          # The main Worker holds the shared scripts and styles, so it goes first; the page shards follow.
+          node tools/static/keep-assets.mjs ${{ matrix.host }}
+          moving=$(node tools/static/take-routes.mjs start "$C" disserio-portfolio | tee /dev/stderr | tail -1)
+          if [ "$moving" != moving ]; then npx wrangler deploy --config "$C"; fi
+          for c in dist-static/_shards/*.jsonc; do node tools/static/free-routes.mjs "$c"; npx wrangler deploy --config "$c"; done
+          if [ "$moving" = moving ]; then node tools/static/take-routes.mjs finish "$C" disserio-portfolio; npx wrangler deploy --config "$C"; fi
+      - name: Ping IndexNow (Bing, Yandex)
+        continue-on-error: true
+        run: sleep 20 && node tools/indexnow.mjs ${{ matrix.host }}
+  # After the pages have moved: from here on this Worker answers /api/* only.
+  api:
+    needs: site
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     defaults: { run: { working-directory: portfolio } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
-      - run: npm ci || npm i
-      - run: node core/build.mjs
-      - run: node --test tests/*.test.mjs
-      - run: npx playwright install --with-deps chromium
-      - name: OG images + e2e against local worker
-        run: |
-          npx wrangler d1 execute disserio-portfolio --local --file db/schema.sql
-          (npx wrangler dev --local --port 8787 &) ; sleep 15
-          (npx wrangler dev --local --port 8788 --inspector-port 9330 --local-upstream faunary.disserio.com --persist-to .wrangler/state-faunary &) ; sleep 15
-          node tests/e2e.mjs
-          BASE=http://localhost:8788 node tests/e2e-faunary.mjs
-          node tools/og.mjs
-          BASE=http://localhost:8788 HOST=faunary.disserio.com node tools/og.mjs
+      - run: npm ci
+      - run: node --test tests/portfolio-api.test.mjs
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
-      - name: Ping IndexNow (Bing, Yandex)
-        continue-on-error: true
-        run: sleep 20 && node tools/indexnow.mjs

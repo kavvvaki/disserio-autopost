@@ -11,8 +11,24 @@ export default {
   css: ['brand/fonts.css', 'brand/site.css', 'brand/profile.css', 'brand/v2.css'],
   app: 'app/faunary.js',
   siteJs: 'brand/site.js',
-  bundles: { 'profile.js': 'app/profile.js', 'map.js': 'app/map.js' },
+  bundles: { 'profile.js': 'app/profile.js', 'map.js': 'app/map.js', 'compare.js': 'app/compare.js' },
   data: 'data.mjs',
+  // Plain files on assets-only Workers (tools/static/export-atlas.mjs), up to 20,000 files each. What is not listed here stays in
+  // the main Worker site-faunary. Before adding languages: node tools/static/export-atlas.mjs animal-atlas --sizes
+  shards: [
+    { worker: 'site-faunary-s2', prefixes: ['/en/birds/', '/en/butterflies/'] },
+    { worker: 'site-faunary-s3', prefixes: ['/en/fish/', '/en/reptiles/'] },
+    { worker: 'site-faunary-s4', prefixes: ['/en/insects/', '/en/arachnids/', '/en/amphibians/', '/en/mammals/', '/nl/mammals/'] },
+    { worker: 'site-faunary-s5', prefixes: ['/de/'] },
+    { worker: 'site-faunary-s6', prefixes: ['/fr/'] },
+    { worker: 'site-faunary-s7', prefixes: ['/nl/'] },
+    { worker: 'site-faunary-s8', prefixes: ['/pl/'] },
+    { worker: 'site-faunary-s9', prefixes: ['/ru/', '/tr/'] },
+    { worker: 'site-faunary-s10', prefixes: ['/vi/', '/uk/birds/'] },
+    { worker: 'site-faunary-s11', prefixes: ['/pt/', '/uk/'] },
+    { worker: 'site-faunary-s12', prefixes: ['/es/', '/id/'] },
+    { worker: 'site-faunary-s13', prefixes: ['/it/'] },
+  ],
   analytics: { ga4: null, cfBeacon: null },
   ads: { adsense: 'ca-pub-6333627116855311', adsterra: { native: '3b460cd1140b01a6ac707891f68b2ffd', b300: '4c9d07ce1aa632ef783d8bc4c36a87c1', b728: 'b3982ccfefc7991d3105cb7bb74680ba', b320: '677526bb9676ece2538d7815796ca77e', social: '87d65012ec37e7bb375cd61bdaec892c' } },
 };
