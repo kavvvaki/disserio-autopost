@@ -365,7 +365,7 @@ export default {
    "50-nél nagyobb játékkészletek",
    "A listád minden eszközödön"
   ],
-  "price": "{p} havonta",
+  "price": "{p} 30 napra",
   "off": "A fizetés hamarosan nyílik. Minden más az oldalon ingyenes.",
   "refund": "Ha valami elromlik, írj az info@soavtor.org címre 14 napon belül a visszatérítésért."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Feltételek",
    "A GameNexus játékok kiválasztására és lista vezetésére szolgál. Az időtartamok becslések. A játéknevek és védjegyek a tulajdonosaikéi; borítóképeket nem jelenítünk meg.",
-   "A Pro egy havi előfizetés, amelyet bármikor lemondhatsz; a fizetéstől számított 14 napon belül írhatsz a visszatérítésért."
+   "A Pro egy egyszeri fizetés 30 napra. Nem újul meg automatikusan, így nem vonunk le semmit újra. A fizetéstől számított 14 napon belül kérhetsz visszatérítést."
   ],
   "contact": [
    "Kapcsolat",

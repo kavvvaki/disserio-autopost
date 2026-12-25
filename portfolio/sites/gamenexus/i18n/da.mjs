@@ -365,7 +365,7 @@ export default {
    "Samlinger med over 50 spil",
    "Din liste på alle dine enheder"
   ],
-  "price": "{p} om måneden",
+  "price": "{p} i 30 dage",
   "off": "Betalinger åbner snart. Alt andet på sitet er gratis.",
   "refund": "Hvis noget går galt, kan du skrive til info@soavtor.org inden for 14 dage for at få pengene tilbage."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Vilkår",
    "GameNexus er til at vælge spil og holde styr på en liste. Varigheder er skøn. Spilnavne og varemærker tilhører deres ejere; vi viser ikke coverart.",
-   "Pro er et månedligt abonnement, du til enhver tid kan opsige; skriv inden for 14 dage efter en betaling for at få pengene tilbage."
+   "Pro er en engangsbetaling for 30 dage. Den fornyer ikke sig selv, så der trækkes ikke penge igen. Skriv inden for 14 dage efter betaling for at få pengene tilbage."
   ],
   "contact": [
    "Kontakt",
@@ -806,7 +806,7 @@ export default {
     "Dit bibliotek, XP og Borde på alle dine enheder",
     "Et Pro-badge i Borde og tidlig adgang til nye værktøjer"
    ],
-   "price": "{p} om måneden",
+   "price": "{p} i 30 dage",
    "kaspi": "Betal med Kaspi",
    "kaspiNote": "Efter betaling i Kaspi skal du sende en anmodning nedenfor med navnet eller telefonnummeret fra betalingen. Vi slår Pro til inden for en dag.",
    "kaspiAsk": "Navn eller telefonnummer fra Kaspi-betalingen",

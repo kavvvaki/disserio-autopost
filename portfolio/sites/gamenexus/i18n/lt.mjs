@@ -365,7 +365,7 @@ export default {
    "Kolekcijos, didesnės nei 50 žaidimų",
    "Jūsų sąrašas visuose įrenginiuose"
   ],
-  "price": "{p} mėn.",
+  "price": "{p} 30 dienų",
   "off": "Mokėjimai atsidarys netrukus. Visa kita svetainėje yra nemokama.",
   "refund": "Jei kažkas negerai, per 14 dienų parašykite adresu info@soavtor.org dėl pinigų grąžinimo."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Sąlygos",
    "GameNexus skirtas rinktis žaidimus ir vesti sąrašą. Trukmės yra apytikslės. Žaidimų pavadinimai ir prekių ženklai priklauso jų savininkams; mes nerodome viršelių.",
-   "Pro yra mėnesinė prenumerata, kurią galite bet kada nutraukti; parašykite per 14 dienų nuo mokėjimo dėl pinigų grąžinimo."
+   "Pro yra vienkartinis mokėjimas už 30 dienų. Jis neprasitęsia automatiškai, todėl jokių papildomų mokesčių nebus. Dėl pinigų grąžinimo kreipkitės per 14 dienų nuo apmokėjimo."
   ],
   "contact": [
    "Kontaktai",

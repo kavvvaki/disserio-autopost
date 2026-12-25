@@ -365,7 +365,7 @@ export default {
    "Yli 50 pelin kokoelmat",
    "Listasi kaikilla laitteillasi"
   ],
-  "price": "{p} kuukaudessa",
+  "price": "{p} 30 päiväksi",
   "off": "Maksut aukeavat pian. Kaikki muu sivustolla on ilmaista.",
   "refund": "Jos jokin menee pieleen, kirjoita osoitteeseen info@soavtor.org 14 päivän kuluessa palautusta varten."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Käyttöehdot",
    "GameNexus on tarkoitettu pelien valintaan ja listan ylläpitoon. Kestot ovat arvioita. Pelien nimet ja tavaramerkit kuuluvat niiden omistajille; emme näytä kansikuvia.",
-   "Pro on kuukausitilaus, jonka voit perua milloin tahansa. Kirjoita 14 päivän kuluessa maksusta, jos haluat palautuksen."
+   "Pro on kertamaksu 30 päiväksi. Se ei uusiudu automaattisesti, joten sinulta ei veloiteta mitään uudelleen. Ota yhteyttä 14 päivän kuluessa maksusta, jos haluat palautuksen."
   ],
   "contact": [
    "Ota yhteyttä",
@@ -806,7 +806,7 @@ export default {
     "Kirjastosi, XP ja Pöydät kaikilla laitteillasi",
     "Pro-merkki Pöydissä ja ennakkopääsy uusiin työkaluihin"
    ],
-   "price": "{p} kuukaudessa",
+   "price": "{p} 30 päiväksi",
    "kaspi": "Maksa Kaspi-palvelulla",
    "kaspiNote": "Kun olet maksanut Kaspissa, lähetä alla pyyntö maksussa käytetyllä nimellä tai puhelinnumerolla. Laitamme Pron päälle vuorokauden kuluessa.",
    "kaspiAsk": "Kaspi-maksun nimi tai puhelinnumero",

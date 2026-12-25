@@ -365,7 +365,7 @@ export default {
    "Colecții de peste 50 de jocuri",
    "Lista ta pe toate dispozitivele tale"
   ],
-  "price": "{p} pe lună",
+  "price": "{p} pentru 30 de zile",
   "off": "Plățile se deschid în curând. Tot ce e în rest pe site este gratuit.",
   "refund": "Dacă ceva nu merge, scrie la info@soavtor.org în termen de 14 zile pentru rambursare."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Termeni",
    "GameNexus este pentru alegerea jocurilor și menținerea unei liste. Duratele sunt estimări. Numele jocurilor și mărcile aparțin proprietarilor lor; nu afișăm imagini de copertă.",
-   "Pro este un abonament lunar pe care îl poți anula oricând; scrie în termen de 14 zile de la o plată pentru rambursare."
+   "Pro este o plată unică pentru 30 de zile. Nu se reînnoiește automat, așa că nu ți se va lua nicio sumă suplimentară. Scrie-ne în termen de 14 zile de la plată pentru rambursare."
   ],
   "contact": [
    "Contact",
@@ -806,7 +806,7 @@ export default {
     "Biblioteca, XP-ul și Mesele tale pe toate dispozitivele",
     "Un insig Pro în Mese și acces timpuriu la unelte noi"
    ],
-   "price": "{p} pe lună",
+   "price": "{p} pentru 30 de zile",
    "kaspi": "Plătește cu Kaspi",
    "kaspiNote": "După plata în Kaspi, trimite o cerere mai jos cu numele sau telefonul de la plată. Activăm Pro în decurs de o zi.",
    "kaspiAsk": "Numele sau telefonul de la plata Kaspi",

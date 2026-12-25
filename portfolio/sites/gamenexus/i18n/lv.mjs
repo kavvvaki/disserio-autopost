@@ -365,7 +365,7 @@ export default {
    "Kolekcijas, kurās ir vairāk nekā 50 spēles",
    "Tavs saraksts visās tavās ierīcēs"
   ],
-  "price": "{p} mēnesī",
+  "price": "{p} uz 30 dienām",
   "off": "Maksājumi drīz tiks atvērti. Viss pārējais vietnē ir bez maksas.",
   "refund": "Ja kaut kas noiet greizi, raksti uz info@soavtor.org 14 dienu laikā, lai saņemtu naudas atmaksu."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Noteikumi",
    "GameNexus ir paredzēts spēļu izvēlei un saraksta veidošanai. Ilgumi ir aplēses. Spēļu nosaukumi un preču zīmes pieder to īpašniekiem; mēs nerādām vāciņu attēlus.",
-   "Pro ir ikmēneša abonements, ko vari jebkurā laikā atcelt; raksti 14 dienu laikā pēc maksājuma, lai saņemtu atmaksu."
+   "Pro ir vienreizējs maksājums uz 30 dienām. Tas automātiski neatjaunojas, tāpēc nekas netiks iekasēts atkārtoti. Rakstiet 14 dienu laikā pēc maksājuma, lai saņemtu atmaksu."
   ],
   "contact": [
    "Kontakti",
@@ -806,7 +806,7 @@ export default {
     "Tava bibliotēka, XP un Galdi uz visām tavām ierīcēm",
     "Pro žetons Galdos un agrīna piekļuve jauniem rīkiem"
    ],
-   "price": "{p} mēnesī",
+   "price": "{p} uz 30 dienām",
    "kaspi": "Maksāt ar Kaspi",
    "kaspiNote": "Pēc apmaksas Kaspi, nosūti pieprasījumu zemāk ar vārdu vai tālruni no maksājuma. Mēs ieslēgsim Pro dienas laikā.",
    "kaspiAsk": "Vārds vai tālrunis no Kaspi maksājuma",

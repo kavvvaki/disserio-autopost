@@ -365,7 +365,7 @@ export default {
    "Koleksi lebih daripada 50 permainan",
    "Senarai anda pada semua peranti anda"
   ],
-  "price": "{p} sebulan",
+  "price": "{p} selama 30 hari",
   "off": "Pembayaran dibuka tidak lama lagi. Semua yang lain di tapak ini adalah percuma.",
   "refund": "Jika ada yang tidak kena, tulis ke info@soavtor.org dalam masa 14 hari untuk bayaran balik."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Syarat",
    "GameNexus adalah untuk memilih permainan dan menyimpan senarai. Tempoh adalah anggaran. Nama permainan dan tanda dagangan adalah milik pemilik masing-masing; kami tidak menunjukkan seni kulit.",
-   "Pro adalah langganan bulanan yang boleh anda batalkan pada bila-bila masa; tulis dalam masa 14 hari selepas pembayaran untuk bayaran balik."
+   "Pro ialah bayaran sekali untuk 30 hari. Ia tidak diperbaharui secara automatik, jadi tiada caj lain akan dikenakan. Hubungi kami dalam masa 14 hari selepas pembayaran jika anda mahukan bayaran balik."
   ],
   "contact": [
    "Hubungi",
@@ -806,7 +806,7 @@ export default {
     "Pustaka, XP dan Meja anda pada semua peranti anda",
     "Lencana Pro dalam Meja dan akses awal ke alatan baharu"
    ],
-   "price": "{p} sebulan",
+   "price": "{p} selama 30 hari",
    "kaspi": "Bayar dengan Kaspi",
    "kaspiNote": "Selepas membayar di Kaspi, hantar permintaan di bawah dengan nama atau telefon daripada bayaran tersebut. Kami mengaktifkan Pro dalam masa sehari.",
    "kaspiAsk": "Nama atau telefon daripada bayaran Kaspi",

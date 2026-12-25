@@ -365,7 +365,7 @@ export default {
    "Kolekcije veće od 50 igara",
    "Tvoja lista na svim tvojim uređajima"
   ],
-  "price": "{p} mjesečno",
+  "price": "{p} na 30 dana",
   "off": "Plaćanja se uskoro otvaraju. Sve ostalo na stranici je besplatno.",
   "refund": "Ako nešto pođe po zlu, piši na info@soavtor.org unutar 14 dana za povrat novca."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Uvjeti",
    "GameNexus služi za odabir igara i vođenje liste. Trajanja su procjene. Nazivi igara i zaštitni znakovi pripadaju svojim vlasnicima; ne prikazujemo naslovnice.",
-   "Pro je mjesečna pretplata koju možeš otkazati u bilo kojem trenutku; piši unutar 14 dana od uplate za povrat novca."
+   "Pro je jednokratna uplata za 30 dana. Ne obnavlja se automatski, tako da se ništa ne naplaćuje ponovno. Javi nam se unutar 14 dana od uplate za povrat novca."
   ],
   "contact": [
    "Kontakt",
@@ -806,7 +806,7 @@ export default {
     "Tvoja biblioteka, XP i Stolovi na svim uređajima",
     "Pro bedž u Stolovima i rani pristup novim alatima"
    ],
-   "price": "{p} mjesečno",
+   "price": "{p} na 30 dana",
    "kaspi": "Plati putem Kaspija",
    "kaspiNote": "Nakon uplate u Kaspiju, pošalji zahtjev ispod s imenom ili brojem s uplate. Aktivirat ćemo Pro unutar 24 sata.",
    "kaspiAsk": "Ime ili broj mobitela s Kaspi uplate",

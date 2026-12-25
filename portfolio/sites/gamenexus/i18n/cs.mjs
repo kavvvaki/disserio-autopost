@@ -365,7 +365,7 @@ export default {
    "Sbírky s více než 50 hrami",
    "Tvůj seznam na všech zařízeních"
   ],
-  "price": "{p} měsíčně",
+  "price": "{p} na 30 dní",
   "off": "Platby spustíme brzy. Všechno ostatní na webu je zdarma.",
   "refund": "Pokud něco nebude sedět, napiš do 14 dnů na info@soavtor.org a vrátíme ti peníze."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Podmínky",
    "GameNexus slouží k výběru her a vedení vlastního seznamu. Herní doby jsou odhady. Názvy her a ochranné známky patří jejich vlastníkům; obaly her nezobrazujeme.",
-   "Pro je měsíční předplatné, které můžeš kdykoli zrušit; o vrácení peněz napiš do 14 dnů od platby."
+   "Pro je jednorázová platba na 30 dní. Automaticky se neobnovuje, takže ti nic dalšího strženo nebude. V případě vrácení peněz napiš do 14 dnů od platby."
   ],
   "contact": [
    "Kontakt",
@@ -806,7 +806,7 @@ export default {
     "Tvá knihovna, XP a stoly na všech tvých zařízeních",
     "Odznak Pro ve stolech a přednostní přístup k novým nástrojům"
    ],
-   "price": "{p} měsíčně",
+   "price": "{p} na 30 dní",
    "kaspi": "Zaplatit přes Kaspi",
    "kaspiNote": "Po zaplacení v Kaspi pošli níže požadavek se jménem nebo telefonem z platby. Pro aktivujeme do jednoho dne.",
    "kaspiAsk": "Jméno nebo telefon z platby přes Kaspi",

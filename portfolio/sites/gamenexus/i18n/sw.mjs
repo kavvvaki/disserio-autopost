@@ -365,7 +365,7 @@ export default {
    "Mikusanyiko kubwa kuliko michezo 50",
    "Orodha yako kwenye vifaa vyako vyote"
   ],
-  "price": "{p} kwa mwezi",
+  "price": "{p} kwa siku 30",
   "off": "Malipo yatafunguliwa hivi karibuni. Kila kitu kingine kwenye tovuti ni bure.",
   "refund": "Kama kuna kinachoharibika, andika kwa info@soavtor.org ndani ya siku 14 kwa ajili ya kurejeshewa pesa."
  },
@@ -389,7 +389,7 @@ export default {
   "terms": [
    "Masharti",
    "GameNexus ni kwa ajili ya kuchagua michezo na kuweka orodha. Muda ni makadirio. Majina ya michezo na alama za biashara ni mali ya wamiliki wao; hatuonyeshi jalada lolote la picha.",
-   "Pro ni usajili wa kila mwezi unaoweza kuusitisha wakati wowote; andika ndani ya siku 14 za malipo kwa ajili ya kurejeshewa pesa."
+   "Pro ni malipo ya mara moja kwa siku 30. Haiongezeki yenyewe, kwa hiyo hakuna malipo ya ziada yatakayochukuliwa. Andika ndani ya siku 14 tangu ulipofanya malipo ili kupata marejesho."
   ],
   "contact": [
    "Wasiliana",
@@ -806,7 +806,7 @@ export default {
     "Maktaba yako, XP na Meza kwenye vifaa vyako vyote",
     "Baji ya Pro kwenye Meza na ufikiaji wa mapema wa zana mpya"
    ],
-   "price": "{p} kwa mwezi",
+   "price": "{p} kwa siku 30",
    "kaspi": "Lipa na Kaspi",
    "kaspiNote": "Baada ya kulipa katika Kaspi, tuma ombi hapa chini na jina au simu kutoka kwa malipo. Tunawasha Pro ndani ya siku moja.",
    "kaspiAsk": "Jina au simu kutoka kwa malipo ya Kaspi",
