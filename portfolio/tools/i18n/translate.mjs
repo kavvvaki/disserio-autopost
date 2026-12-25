@@ -90,7 +90,7 @@ if (JSONDIR) {
     if (!todo.length) { console.log(`${loc}: up to date`); continue; }
     const res = {};
     for (let i = 0; i < todo.length; i += 120) { Object.assign(res, await ask(EN_NAME[loc], Object.fromEntries(todo.slice(i, i + 120).map(([p, v], j) => [`k${i + j}`, v])))); await sleep(1500); }
-    todo.forEach(([p, v], i) => { let o = cur; p.slice(0, -1).forEach((k) => { o[k] ??= {}; o = o[k]; }); o[p.at(-1)] = res[`k${i}`] ?? v; });
+    todo.forEach(([p, v], i) => { let o = cur; p.slice(0, -1).forEach((k, j) => { o[k] ??= Array.isArray(get(src, p.slice(0, j + 1))) ? [] : {}; o = o[k]; }); o[p.at(-1)] = res[`k${i}`] ?? v; });
     writeFileSync(f, JSON.stringify(cur, null, 1) + '\n'); console.log(`${loc}: ${todo.length} strings`);
   }
   process.exit(0);

@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Čeština",
+  "og": "cs_CZ"
+ },
+ "site": {
+  "tagline": "Najdi si nový koníček",
+  "skip": "Přejít na obsah",
+  "search": "Hledat koníčky…",
+  "lang": "Jazyk",
+  "my": "Moje koníčky",
+  "menu": "Menu",
+  "nav": {
+   "home": "Domů",
+   "cats": "Kategorie",
+   "top": "Top koníčky",
+   "match": "Test koníčků",
+   "cheap": "Do 200 Kč"
+  },
+  "foot": {
+   "about": "O projektu",
+   "privacy": "Soukromí",
+   "terms": "Podmínky",
+   "contact": "Kontakt",
+   "note": "Počáteční náklady jsou naše odhady pro základní sadu v amerických dolarech; ceny u vás se mohou lišit.",
+   "part": "Součást Disserio"
+  }
+ },
+ "cats": {
+  "games": "Hry a hlavolamy",
+  "art": "Umění a tvořivost",
+  "craft": "Řemesla a DIY",
+  "tech": "Tech a kutilství",
+  "music": "Hudba",
+  "sport": "Sport a pohyb",
+  "nature": "Příroda a zahrada",
+  "travel": "Cestování a venkov",
+  "cooking": "Vaření a recepty",
+  "learn": "Učení a rozvoj",
+  "collect": "Sběratelství"
+ },
+ "home": {
+  "title": "Pastimo: najdi si nový koníček za 2 minuty",
+  "description": "Šest otázek a tři koníčky, které sednou tvému rozpočtu, domovu i času, včetně reálných nákladů na start, startovací sady a 30denního plánu. Zdarma, bez registrace.",
+  "badge": "Objev svět koníčků",
+  "h1a": "Začni se svému",
+  "h1b": "koníčku naplno věnovat",
+  "lead": "Šest otázek a tři koníčky, které sednou tvému rozpočtu, prostoru i času. S odhadem nákladů na start a plánem na první víkend.",
+  "go": "Spustit test",
+  "how": "Jak to funguje?",
+  "s1": "{n} koníčků",
+  "s1s": "s náklady a plány",
+  "s2": "{n} kategorií",
+  "s2s": "od šachu po keramiku",
+  "s3": "Zdarma",
+  "s3s": "bez nutnosti registrace",
+  "script": "Najdi si koníček!",
+  "popular": "Populární koníčky",
+  "allCats": "Všechny kategorie",
+  "howT": "Jak to funguje",
+  "how1": {
+   "0": "Odpověz na šest otázek",
+   "1": "Rozpočet, čas, prostor, o samotě nebo s lidmi, rukama nebo hlavou, doma nebo venku."
+  },
+  "how2": {
+   "0": "Získej tři koníčky",
+   "1": "Každý s náklady na start, dobou, za jakou uvidíš výsledky, a obtížností."
+  },
+  "how3": {
+   "0": "Začni tenhle víkend",
+   "1": "Startovací sada s přesnou cenou a plánem na prvních 30 dní, uložené v tvém zařízení."
+  },
+  "cheapT": "Začni za méně než $10",
+  "cheapAll": "Všechny levné koníčky",
+  "freeT": "Zdarma na start",
+  "catsT": "Procházet podle kategorie",
+  "quickT": "Vybrat podle nálady"
+ },
+ "card": {
+  "from": "od {p}",
+  "free": "zdarma",
+  "first": "první výsledek za {d}",
+  "hrs": "{n} h týdně",
+  "lvl": {
+   "0": "snadné",
+   "1": "střední",
+   "2": "chce to praxi"
+  },
+  "pl": {
+   "h": "doma",
+   "o": "venku",
+   "s": "ve studiu nebo klubu"
+  },
+  "so": {
+   "0": "",
+   "1": "o samotě",
+   "2": "s lidmi",
+   "3": "o samotě nebo s ostatními"
+  },
+  "mo": {
+   "h": "ruce",
+   "m": "hlava",
+   "b": "tělo"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "den",
+  "3": "3 dny",
+  "7": "týden",
+  "14": "2 týdny",
+  "30": "měsíc"
+ },
+ "match": {
+  "title": "Výběr koníčku: šest otázek | Pastimo",
+  "description": "Odpověz na šest rychlých otázek a získej tři koníčky, které odpovídají tvému rozpočtu, času i prostoru.",
+  "h1": "Najdi si koníček",
+  "lead": "Šest otázek, dvě minuty. Vybereme pro tebe koníčky z nabídky {n} možností a vysvětlíme proč.",
+  "q": {
+   "0": {
+    "0": "Kolik můžeš utratit na začátku?",
+    "1": {
+     "0": "Nic",
+     "1": "Až 30 $",
+     "2": "Až 100 $",
+     "3": "Nezáleží na tom"
+    }
+   },
+   "1": {
+    "0": "Kolik času týdně?",
+    "1": {
+     "0": "1–2 hodiny",
+     "1": "3–4 hodiny",
+     "2": "5 a více hodin"
+    }
+   },
+   "2": {
+    "0": "Kde se tomu budeš věnovat?",
+    "1": {
+     "0": "Doma",
+     "1": "Venku",
+     "2": "Kdekoliv"
+    }
+   },
+   "3": {
+    "0": "O samotě nebo s lidmi?",
+    "1": {
+     "0": "O samotě",
+     "1": "S lidmi",
+     "2": "Je to jedno"
+    }
+   },
+   "4": {
+    "0": "Co chceš zapojit?",
+    "1": {
+     "0": "Ruce: něco vytvářet",
+     "1": "Hlava: přemýšlet a učit se",
+     "2": "Tělo: hýbat se"
+    }
+   },
+   "5": {
+    "0": "Jak brzy chceš vidět výsledky?",
+    "1": {
+     "0": "Dnes",
+     "1": "Do týdne či dvou",
+     "2": "Jsem trpělivý/á"
+    }
+   }
+  },
+  "back": "Zpět",
+  "next": "Další",
+  "result": "Tvoje tři koníčky",
+  "why": "Proč se ti hodí",
+  "again": "Začít znovu",
+  "share": "Sdílet můj výběr",
+  "copied": "Odkaz zkopírován",
+  "save": "Přidat do mojich koníčků",
+  "saved": "V mojich koníčcích",
+  "open": "Otevřít",
+  "fit": {
+   "budget": "sedí na tvůj rozpočet",
+   "time": "sedí do tvého týdne",
+   "place": "správné místo",
+   "social": "společnost, kterou chceš",
+   "mode": "co chceš používat",
+   "fast": "rychlý první výsledek"
+  }
+ },
+ "cat": {
+  "title": "{c}: koníčky s náklady na start | Pastimo",
+  "description": "{n} koníčků v kategorii {c} s náklady na start, časem za týden a 30denním plánem.",
+  "lead": "{n} koníčků. Seřazeno od nejlevnějších na start."
+ },
+ "list": {
+  "title": "Všechny koníčky: náklady, čas a plány | Pastimo",
+  "description": "Každý koníček na Pastimo s náklady na start, hodinami týdně, obtížností a tím, kde se provádí.",
+  "h1": "Nejlepší koníčky",
+  "lead": "{n} koníčků s férovou cenou na start. Filtruj podle toho, na čem ti záleží.",
+  "f": {
+   "all": "Všechny",
+   "cost": "Náklady na start",
+   "c0": "Zdarma",
+   "c30": "Do $30",
+   "c100": "Do $100",
+   "place": "Kde",
+   "so": "Společnost",
+   "mode": "Vybavení",
+   "cat": "Kategorie"
+  },
+  "sort": {
+   "pop": "Populární",
+   "cheap": "Nejlevnější",
+   "fast": "Nejrychlejší výsledek",
+   "easy": "Nejjednodušší"
+  },
+  "count": "{n} koníčků",
+  "none": "Nic neodpovídá. Zkus zmírnit filtr.",
+  "search": "Hledat podle názvu"
+ },
+ "cheap": {
+  "title": "Koníčky pod $10 a zdarma | Pastimo",
+  "description": "Koníčky, které můžeš začít zdarma nebo za méně než deset dolarů, s tím, co koupit, a plánem na první měsíc.",
+  "h1": "Začni za méně než $10",
+  "lead": "Žádné velké nákupy nejsou potřeba. {n} koníčků, které můžeš začít tento týden za $10 nebo méně."
+ },
+ "hobby": {
+  "title": "{h}: jak začít, náklady a 30denní plán | Pastimo",
+  "description": "{h}: co potřebuješ na start (cca {p}), kolik hodin týdně, kdy uvidíš výsledek a plán na první měsíc.",
+  "facts": "Rychlý přehled",
+  "cost": "Náklady na start",
+  "min": "nutné minimum",
+  "ok": "pohodový start",
+  "time": "Čas za týden",
+  "first": "První výsledek",
+  "lvl": "Obtížnost",
+  "where": "Kde",
+  "who": "Společnost",
+  "kit": "Startovací sada",
+  "kitLead": "Co opravdu potřebuješ na první měsíc. Odhady v amerických dolarech.",
+  "total": "Celkem",
+  "plan": "Tvých prvních 30 dní",
+  "planLead": "Odškrtávej kroky: postup zůstává uložený na tomto zařízení.",
+  "steps": {
+   "0": "1. den",
+   "1": "3. den",
+   "2": "7. den",
+   "3": "30. den"
+  },
+  "add": "Přidat do mých koníčků",
+  "added": "V mých koníčcích",
+  "similar": "Podobné koníčky",
+  "same": "Více v {c}",
+  "est": "odhad",
+  "photo": "Ilustrační obrázek"
+ },
+ "my": {
+  "title": "Moje koníčky | Pastimo",
+  "description": "Tvé koníčky a postup, uložené na tomto zařízení.",
+  "h1": "Moje koníčky",
+  "lead": "Koníčky, které sis vybral/a, a splněné kroky. Uloženo v tomto prohlížeči, není potřeba účet.",
+  "empty": "Zatím tu nic není. Udělej si test nebo otevři libovolný koníček a přidej si ho.",
+  "go": "Spustit test",
+  "done": "{d} z {t} kroků",
+  "remove": "Odebrat"
+ },
+ "pages": {
+  "about": {
+   "0": "O projektu Pastimo",
+   "1": "Pastimo ti pomůže vybrat koníček, který tě fakt baví a vydržíš u něj. Každý koníček má férovou cenu na start, zabere určitý čas a má plán na první měsíc. Součást rodiny bezplatných webů Disserio."
+  },
+  "privacy": {
+   "0": "Soukromí",
+   "1": "Pastimo nepotřebuje účet. Tvoje odpovědi, uložené koníčky a postup zůstávají v tvém prohlížeči (localStorage) a nikdy se nám neposílají. Reklamy od našich partnerů mohou používat cookies."
+  },
+  "terms": {
+   "0": "Podmínky",
+   "1": "Náklady a časy jsou orientační odhady, které ti pomohou s plánováním, ne závazné ceny. U aktivních a venkovních koníčků dodržuj bezpečnostní pravidla a místní předpisy pro rybaření, drony nebo sběr plodů."
+  },
+  "contact": {
+   "0": "Kontakt",
+   "1": "Napiš na info@soavtor.org. Čteme každou zprávu a rychle opravujeme chyby."
+  }
+ },
+ "nf": {
+  "title": "Stránka nenalezena | Pastimo",
+  "h1": "Tato stránka se vydala hledat koníček",
+  "lead": "Zkus test nebo prozkoumej všechny koníčky.",
+  "home": "Domů"
+ }
+}

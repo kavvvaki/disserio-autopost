@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Polski",
+  "og": "pl_PL"
+ },
+ "site": {
+  "tagline": "Znajdź nowe hobby",
+  "skip": "Przejdź do treści",
+  "search": "Szukaj hobby…",
+  "lang": "Język",
+  "my": "Moje hobby",
+  "menu": "Menu",
+  "nav": {
+   "home": "Strona główna",
+   "cats": "Kategorie",
+   "top": "Top hobby",
+   "match": "Dobór hobby",
+   "cheap": "Poniżej $10"
+  },
+  "foot": {
+   "about": "O nas",
+   "privacy": "Prywatność",
+   "terms": "Regulamin",
+   "contact": "Kontakt",
+   "note": "Koszty startowe to nasze szacunki dla podstawowego zestawu w dolarach amerykańskich; ceny w Twojej okolicy mogą się różnić.",
+   "part": "Część Disserio"
+  }
+ },
+ "cats": {
+  "games": "Gry i łamigłówki",
+  "art": "Sztuka i kreatywność",
+  "craft": "Rękodzieło i DIY",
+  "tech": "Tech i majsterkowanie",
+  "music": "Muzyka",
+  "sport": "Sport i aktywność",
+  "nature": "Natura i ogród",
+  "travel": "Podróże i outdoor",
+  "cooking": "Gotowanie i przepisy",
+  "learn": "Nauka i rozwój",
+  "collect": "Kolekcjonerstwo"
+ },
+ "home": {
+  "title": "Pastimo: znajdź nowe hobby w 2 minuty",
+  "description": "Sześć pytań i trzy hobby dopasowane do Twojego budżetu, domu i czasu, z rzeczywistym kosztem startowym, zestawem startowym i 30-dniowym planem. Darmowe, bez rejestracji.",
+  "badge": "Odkryj świat hobby",
+  "h1a": "Weź swoje nowe hobby",
+  "h1b": "prosto z półki",
+  "lead": "Sześć pytań i trzy hobby dopasowane do Twojego budżetu, przestrzeni i czasu. Z kosztem startowym i planem na pierwszy weekend.",
+  "go": "Rozpocznij dopasowywanie",
+  "how": "Jak to działa?",
+  "s1": "{n} hobby",
+  "s1s": "z kosztami i planami",
+  "s2": "{n} kategorii",
+  "s2s": "od szachów po ceramikę",
+  "s3": "Darmowe",
+  "s3s": "bez potrzeby rejestracji",
+  "script": "Znajdź swoje hobby!",
+  "popular": "Popularne hobby",
+  "allCats": "Wszystkie kategorie",
+  "howT": "Jak to działa",
+  "how1": {
+   "0": "Odpowiedz na sześć pytań",
+   "1": "Budżet, czas, przestrzeń, samemu czy z ludźmi, ręce czy głowa, w domu czy na zewnątrz."
+  },
+  "how2": {
+   "0": "Otrzymaj trzy hobby",
+   "1": "Każde z kosztem startowym, czasem oczekiwania na efekt i stopniem trudności."
+  },
+  "how3": {
+   "0": "Zacznij w ten weekend",
+   "1": "Zestaw startowy co do dolara i plan na pierwsze 30 dni, zapisane na Twoim urządzeniu."
+  },
+  "cheapT": "Zacznij za mniej niż $10",
+  "cheapAll": "Wszystkie tanie hobby",
+  "freeT": "Darmowe na start",
+  "catsT": "Przeglądaj według kategorii",
+  "quickT": "Wybierz według nastroju"
+ },
+ "card": {
+  "from": "od {p}",
+  "free": "za darmo",
+  "first": "pierwszy efekt w {d}",
+  "hrs": "{n} godz. tygodniowo",
+  "lvl": {
+   "0": "łatwe",
+   "1": "średnie",
+   "2": "wymaga praktyki"
+  },
+  "pl": {
+   "h": "w domu",
+   "o": "na zewnątrz",
+   "s": "studio lub klub"
+  },
+  "so": {
+   "0": "",
+   "1": "samemu",
+   "2": "z ludźmi",
+   "3": "samemu lub z innymi"
+  },
+  "mo": {
+   "h": "ręce",
+   "m": "głowa",
+   "b": "ciało"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "dzień",
+  "3": "3 dni",
+  "7": "tydzień",
+  "14": "2 tygodnie",
+  "30": "miesiąc"
+ },
+ "match": {
+  "title": "Dobór hobby: sześć pytań | Pastimo",
+  "description": "Odpowiedz na sześć szybkich pytań i otrzymaj trzy hobby dopasowane do Twojego budżetu, czasu i przestrzeni.",
+  "h1": "Znajdź swoje hobby",
+  "lead": "Sześć pytań, dwie minuty. Dobieramy spośród {n} hobby i wyjaśniamy dlaczego.",
+  "q": {
+   "0": {
+    "0": "Ile możesz wydać na start?",
+    "1": {
+     "0": "Nic",
+     "1": "Do $30",
+     "2": "Do $100",
+     "3": "Nie ma znaczenia"
+    }
+   },
+   "1": {
+    "0": "Ile czasu tygodniowo?",
+    "1": {
+     "0": "1–2 godziny",
+     "1": "3–4 godziny",
+     "2": "5 godzin lub więcej"
+    }
+   },
+   "2": {
+    "0": "Gdzie chcesz to robić?",
+    "1": {
+     "0": "W domu",
+     "1": "Na zewnątrz",
+     "2": "Obojętnie"
+    }
+   },
+   "3": {
+    "0": "Samemu czy z ludźmi?",
+    "1": {
+     "0": "Samemu",
+     "1": "Z ludźmi",
+     "2": "Obojętnie"
+    }
+   },
+   "4": {
+    "0": "Czego chcesz używać?",
+    "1": {
+     "0": "Rąk: tworzyć rzeczy",
+     "1": "Głowy: myśleć i uczyć się",
+     "2": "Ciała: ruszać się"
+    }
+   },
+   "5": {
+    "0": "Jak szybko chcesz zobaczyć efekt?",
+    "1": {
+     "0": "Dzisiaj",
+     "1": "W ciągu tygodnia lub dwóch",
+     "2": "Mam cierpliwość"
+    }
+   }
+  },
+  "back": "Wstecz",
+  "next": "Dalej",
+  "result": "Twoje trzy hobby",
+  "why": "Dlaczego pasuje",
+  "again": "Zacznij od nowa",
+  "share": "Udostępnij mój wybór",
+  "copied": "Skopiowano link",
+  "save": "Dodaj do moich hobby",
+  "saved": "W moich hobby",
+  "open": "Otwórz",
+  "fit": {
+   "budget": "pasuje do budżetu",
+   "time": "pasuje do Twojego tygodnia",
+   "place": "odpowiednie miejsce",
+   "social": "w wybranym towarzystwie",
+   "mode": "czego chcesz używać",
+   "fast": "szybki pierwszy wynik"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobbystyczne koszty startowe | Pastimo",
+  "description": "{n} hobby w kategorii {c} wraz z kosztami startowymi, czasem w tygodniu i 30-dniowym planem.",
+  "lead": "{n} hobby. Posortowane od najtańszych na start."
+ },
+ "list": {
+  "title": "Wszystkie hobby: koszty, czas i plany | Pastimo",
+  "description": "Każde hobby w serwisie Pastimo z kosztem startowym, godzinami tygodniowo, trudnością i miejscem wykonywania.",
+  "h1": "Topowe hobby",
+  "lead": "{n} hobby z uczciwym kosztem startowym. Filtruj według tego, co dla Ciebie ważne.",
+  "f": {
+   "all": "Wszystkie",
+   "cost": "Koszt startowy",
+   "c0": "Za darmo",
+   "c30": "Do $30",
+   "c100": "Do $100",
+   "place": "Gdzie",
+   "so": "Towarzystwo",
+   "mode": "Użycie",
+   "cat": "Kategoria"
+  },
+  "sort": {
+   "pop": "Popularne",
+   "cheap": "Najtańsze",
+   "fast": "Najszybszy wynik",
+   "easy": "Najłatwiejsze"
+  },
+  "count": "{n} hobby",
+  "none": "Nic nie pasuje. Poluzuj filtr.",
+  "search": "Szukaj po nazwie"
+ },
+ "cheap": {
+  "title": "Hobby poniżej $10 i darmowe | Pastimo",
+  "description": "Hobby, które możesz zacząć za darmo lub za mniej niż dziesięć dolarów, z listą zakupów i planem na pierwszy miesiąc.",
+  "h1": "Zacznij za mniej niż $10",
+  "lead": "Bez wielkich zakupów. {n} hobby, które możesz zacząć w tym tygodniu za $10 lub mniej."
+ },
+ "hobby": {
+  "title": "{h}: jak zacząć, koszt i 30-dniowy plan | Pastimo",
+  "description": "{h}: czego potrzebujesz na start (ok. {p}), ile godzin tygodniowo, kiedy zobaczysz wynik i plan na pierwszy miesiąc.",
+  "facts": "W skrócie",
+  "cost": "Koszt startowy",
+  "min": "absolutne minimum",
+  "ok": "wygodny start",
+  "time": "Czas w tygodniu",
+  "first": "Pierwszy wynik",
+  "lvl": "Trudność",
+  "where": "Gdzie",
+  "who": "Towarzystwo",
+  "kit": "Zestaw startowy",
+  "kitLead": "Czego naprawdę potrzebujesz na pierwszy miesiąc. Szacunki w dolarach amerykańskich.",
+  "total": "Razem",
+  "plan": "Twoje pierwsze 30 dni",
+  "planLead": "Zaznaczaj kroki w trakcie: postęp zostaje na tym urządzeniu.",
+  "steps": {
+   "0": "Dzień 1",
+   "1": "Dzień 3",
+   "2": "Dzień 7",
+   "3": "Dzień 30"
+  },
+  "add": "Dodaj do moich hobby",
+  "added": "W moich hobby",
+  "similar": "Podobne hobby",
+  "same": "Więcej w {c}",
+  "est": "szacunek",
+  "photo": "Ilustracja poglądowa"
+ },
+ "my": {
+  "title": "Moje hobby | Pastimo",
+  "description": "Twoje hobby i postępy zapisane na tym urządzeniu.",
+  "h1": "Moje hobby",
+  "lead": "Wybrane przez Ciebie hobby i ukończone kroki. Zapisane w tej przeglądarce, bez potrzeby zakładania konta.",
+  "empty": "Jeszcze nic tu nie ma. Rozwiąż quiz dopasowujący lub otwórz dowolne hobby i je dodaj.",
+  "go": "Znajdź hobby",
+  "done": "Krok {d} z {t}",
+  "remove": "Usuń"
+ },
+ "pages": {
+  "about": {
+   "0": "O Pastimo",
+   "1": "Pastimo pomaga wybrać hobby, przy którym naprawdę zostaniesz. Każde hobby ma uczciwy koszt startowy, określa czas trwania i zawiera plan na pierwszy miesiąc. Część rodziny darmowych stron Disserio."
+  },
+  "privacy": {
+   "0": "Prywatność",
+   "1": "Pastimo nie wymaga konta. Twoje odpowiedzi, zapisane hobby i postępy pozostają w Twojej przeglądarce (localStorage) i nigdy nie są nam wysyłane. Reklamy naszych partnerów mogą używać plików cookie."
+  },
+  "terms": {
+   "0": "Regulamin",
+   "1": "Koszty i czasy mają charakter szacunkowy, aby ułatwić planowanie, a nie są cenami ani gwarancjami. Sprawdź zasady bezpieczeństwa dla hobby aktywnych i plenerowych oraz lokalne przepisy dotyczące wędkarstwa, dronów i zbierania grzybów/ziół."
+  },
+  "contact": {
+   "0": "Kontakt",
+   "1": "Napisz na info@soavtor.org. Czytamy każdą wiadomość i szybko naprawiamy błędy."
+  }
+ },
+ "nf": {
+  "title": "Nie znaleziono strony | Pastimo",
+  "h1": "Ta strona poszła poszukać hobby",
+  "lead": "Wypróbuj dopasowanie lub przeglądaj wszystkie hobby.",
+  "home": "Strona główna"
+ }
+}

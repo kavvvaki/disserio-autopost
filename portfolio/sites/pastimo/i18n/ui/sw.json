@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Swahili",
+  "og": "sw"
+ },
+ "site": {
+  "tagline": "Tafuta burudani yako mpya",
+  "skip": "Rukia maudhui",
+  "search": "Tafuta burudani...",
+  "lang": "Lugha",
+  "my": "Burudani zangu",
+  "menu": "Menyu",
+  "nav": {
+   "home": "Nyumbani",
+   "cats": "Kategoria",
+   "top": "Burudani maarufu",
+   "match": "Ulinganisho wa burudani",
+   "cheap": "Chini ya $10"
+  },
+  "foot": {
+   "about": "Kuhusu",
+   "privacy": "Faragha",
+   "terms": "Masharti",
+   "contact": "Wasiliana",
+   "note": "Gharama za kuanzia ni makadirio yetu kwa kifaa cha msingi kwa dola za Marekani; bei zinaweza kutofautiana katika eneo lako.",
+   "part": "Sehemu ya Disserio"
+  }
+ },
+ "cats": {
+  "games": "Michezo na mafumbo",
+  "art": "Sanaa na ubunifu",
+  "craft": "Ufundi na DIY",
+  "tech": "Teknolojia na uundaji",
+  "music": "Muziki",
+  "sport": "Michezo na mazoezi",
+  "nature": "Asili na bustani",
+  "travel": "Usafiri na nje",
+  "cooking": "Upishi na mapishi",
+  "learn": "Kujifunza na kukua",
+  "collect": "Kukusanya vitu"
+ },
+ "home": {
+  "title": "Pastimo: pata burudani yako mpya kwa dakika 2",
+  "description": "Maswali sita na burudani tatu zinazolingana na bajeti, nyumba na muda wako, pamoja na gharama halisi ya kuanza, kifaa cha kuanzia na mpango wa siku 30. Bure, hakuna kujisajili.",
+  "badge": "Gundua ulimwengu wa burudani",
+  "h1a": "Anza burudani yako mpya",
+  "h1b": "bila kusita",
+  "lead": "Maswali sita na burudani tatu zinazolingana na bajeti, nafasi na muda wako. Ikiwa na gharama ya kuanza na mpango wa wikendi ya kwanza.",
+  "go": "Anza ulinganisho",
+  "how": "Inafanya kazi vipi?",
+  "s1": "Burudani {n}",
+  "s1s": "zenye gharama na mipango",
+  "s2": "Kategoria {n}",
+  "s2s": "kutoka chess hadi ufinyanzi",
+  "s3": "Bure",
+  "s3s": "hakuna haja ya kujisajili",
+  "script": "Tafuta burudani yako!",
+  "popular": "Burudani maarufu",
+  "allCats": "Kategoria zote",
+  "howT": "Jinsi inavyofanya kazi",
+  "how1": {
+   "0": "Jibu maswali sita",
+   "1": "Bajeti, muda, nafasi, peke yako au na watu, mikono au kichwa, nyumbani au nje."
+  },
+  "how2": {
+   "0": "Pata burudani tatu",
+   "1": "Kila moja ikiwa na gharama ya kuanza, muda wa kuona matokeo na ugumu wake."
+  },
+  "how3": {
+   "0": "Anza wikendi hii",
+   "1": "Kifaa cha kuanzia kilichohesabiwa hadi dola na mpango wa siku 30 za kwanza, umehifadhiwa kwenye kifaa chako."
+  },
+  "cheapT": "Anza kwa chini ya $10",
+  "cheapAll": "Burudani zote za bei nafuu",
+  "freeT": "Bure kuanza",
+  "catsT": "Vinjari kwa kategoria",
+  "quickT": "Chagua kwa hisia"
+ },
+ "card": {
+  "from": "kutoka {p}",
+  "free": "bure",
+  "first": "matokeo ya kwanza katika {d}",
+  "hrs": "{n} saa kwa wiki",
+  "lvl": {
+   "0": "rahisi",
+   "1": "wastani",
+   "2": "inahitaji mazoezi"
+  },
+  "pl": {
+   "h": "nyumbani",
+   "o": "nje",
+   "s": "studio au klabu"
+  },
+  "so": {
+   "0": "",
+   "1": "peke yako",
+   "2": "na watu",
+   "3": "peke yako au na wengine"
+  },
+  "mo": {
+   "h": "mikono",
+   "m": "kichwa",
+   "b": "mwili"
+  },
+  "top": "Juu"
+ },
+ "days": {
+  "1": "kwa siku",
+  "3": "siku 3",
+  "7": "wiki",
+  "14": "wiki 2",
+  "30": "mwezi"
+ },
+ "match": {
+  "title": "Ulinganisho wa burudani: maswali sita | Pastimo",
+  "description": "Jibu maswali sita ya haraka na upate burudani tatu zinazolingana na bajeti, muda na nafasi yako.",
+  "h1": "Tafuta burudani yako",
+  "lead": "Maswali sita, dakika mbili. Tunalinganisha kutoka burudani {n} na kueleza kwa nini.",
+  "q": {
+   "0": {
+    "0": "Unaweza kutumia kiasi gani kuanza?",
+    "1": {
+     "0": "Hakuna",
+     "1": "Hadi $30",
+     "2": "Hadi $100",
+     "3": "Haijalishi"
+    }
+   },
+   "1": {
+    "0": "Muda gani kwa wiki?",
+    "1": {
+     "0": "Saa 1–2",
+     "1": "Saa 3–4",
+     "2": "Saa 5 au zaidi"
+    }
+   },
+   "2": {
+    "0": "Ungefanyia wapi?",
+    "1": {
+     "0": "Nyumbani",
+     "1": "Nje",
+     "2": "Vyovyote sawa"
+    }
+   },
+   "3": {
+    "0": "Peke yako au na watu?",
+    "1": {
+     "0": "Peke yako",
+     "1": "Na watu",
+     "2": "Vyovyote"
+    }
+   },
+   "4": {
+    "0": "Unataka kutumia nini?",
+    "1": {
+     "0": "Mikono: tengeneza vitu",
+     "1": "Kichwa: fikiria na ujifunze",
+     "2": "Mwili: enda"
+    }
+   },
+   "5": {
+    "0": "Unataka matokeo lini?",
+    "1": {
+     "0": "Leo",
+     "1": "Ndani ya wiki moja au mbili",
+     "2": "Nina subira"
+    }
+   }
+  },
+  "back": "Rudi",
+  "next": "Ifuatayo",
+  "result": "Burudani zako tatu",
+  "why": "Kwa nini inafaa",
+  "again": "Anza upya",
+  "share": "Shiriki chaguo langu",
+  "copied": "Kiungo kimenakiliwa",
+  "save": "Ongeza kwenye burudani zangu",
+  "saved": "Katika burudani zangu",
+  "open": "Fungua",
+  "fit": {
+   "budget": "inaendana na bajeti yako",
+   "time": "inafaa wiki yako",
+   "place": "mahali pazuri",
+   "social": "watu unaotaka kuwa nao",
+   "mode": "unachotaka kutumia",
+   "fast": "matokeo ya haraka"
+  }
+ },
+ "cat": {
+  "title": "{c}: burudani zenye gharama za kuanza | Pastimo",
+  "description": "Burudani {n} katika {c} zenye gharama ya kuanza, muda wa wiki na mpango wa siku 30.",
+  "lead": "Burudani {n}. Zimepangwa kuanzia za bei nafuu zaidi."
+ },
+ "list": {
+  "title": "Burudani zote: gharama, muda na mipango | Pastimo",
+  "description": "Kila burudani kwenye Pastimo pamoja na gharama ya kuanza, saa kwa wiki, ugumu na mahali unapofanyia.",
+  "h1": "Burudani kali",
+  "lead": "Burudani {n} zenye gharama halisi za kuanza. Chagua kulingana na kile kinachokuhusu.",
+  "f": {
+   "all": "Zote",
+   "cost": "Gharama ya kuanza",
+   "c0": "Bure",
+   "c30": "Hadi $30",
+   "c100": "Hadi $100",
+   "place": "Wapi",
+   "so": "Kampani",
+   "mode": "Tumia",
+   "cat": "Kategoria"
+  },
+  "sort": {
+   "pop": "Maarufu",
+   "cheap": "Nafuu zaidi",
+   "fast": "Matokeo ya haraka",
+   "easy": "Rahisi zaidi"
+  },
+  "count": "Burudani {n}",
+  "none": "Hakuna kinachofaa. Punguza masharti.",
+  "search": "Tafuta kwa jina"
+ },
+ "cheap": {
+  "title": "Burudani chini ya $10 na za bure | Pastimo",
+  "description": "Burudani unazoweza kuanza bure au chini ya dola kumi, ukiwa na vitu vya kununua na mpango wa mwezi wa kwanza.",
+  "h1": "Anza kwa chini ya $10",
+  "lead": "Hakuna haja ya kwenda kununua vitu vingi. Burudani {n} unazoweza kuanza wiki hii kwa $10 au chini."
+ },
+ "hobby": {
+  "title": "{h}: jinsi ya kuanza, gharama na mpango wa siku 30 | Pastimo",
+  "description": "{h}: unachohitaji kuanza (takriban {p}), saa ngapi kwa wiki, utakapona matokeo, na mpango wa mwezi wa kwanza.",
+  "facts": "kwa ufupi",
+  "cost": "Gharama ya kuanza",
+  "min": "kiwango cha chini kabisa",
+  "ok": "mwanzo mzuri",
+  "time": "Muda kwa wiki",
+  "first": "Matokeo ya kwanza",
+  "lvl": "Ugumu",
+  "where": "Wapi",
+  "who": "Kampani",
+  "kit": "Kifaa cha kuanzia",
+  "kitLead": "Unachohitaji hasa kwa mwezi wa kwanza. Makadirio katika dola za Marekani.",
+  "total": "Jumla",
+  "plan": "Siku zako 30 za kwanza",
+  "planLead": "Weka alama kwenye hatua unapoendelea: maendeleo yanabaki kwenye kifaa hiki.",
+  "steps": {
+   "0": "Siku 1",
+   "1": "Siku 3",
+   "2": "Siku 7",
+   "3": "Siku 30"
+  },
+  "add": "Weka kwenye burudani zangu",
+  "added": "Kwenye burudani zangu",
+  "similar": "Burudani zinazofanana",
+  "same": "Zaidi katika {c}",
+  "est": "makadirio",
+  "photo": "Picha ya mfano"
+ },
+ "my": {
+  "title": "Burudani zangu | Pastimo",
+  "description": "Burudani zako na maendeleo yako, yamehifadhiwa kwenye kifaa hiki.",
+  "h1": "Burudani zangu",
+  "lead": "Burudani ulizochagua na hatua ulizofanya. Zimehifadhiwa kwenye kivinjari hiki, huhitaji akaunti.",
+  "empty": "Hakuna kitu hapa bado. Fanya jaribio au fungua burudani yoyote na uiweke.",
+  "go": "Fanya jaribio",
+  "done": "Hatua {d} kati ya {t}",
+  "remove": "Ondoa"
+ },
+ "pages": {
+  "about": {
+   "0": "Kuhusu Pastimo",
+   "1": "Pastimo inakusaidia kuchagua burudani ambayo utaendelea nayo kweli. Kila burudani ina gharama halisi za kuanza, muda inayochukua na mpango wa mwezi wa kwanza. Sehemu ya familia ya Disserio ya tovuti za bure."
+  },
+  "privacy": {
+   "0": "Faragha",
+   "1": "Pastimo haihitaji akaunti. Majibu yako, burudani zilizohifadhiwa na maendeleo yanabaki kwenye kivinjari chako (localStorage) na hayatumwi kwetu kamwe. Matangazo kutoka kwa washirika wetu yanaweza kutumia vidakuzi (cookies)."
+  },
+  "terms": {
+   "0": "Sheria",
+   "1": "Gharama na muda ni makadirio ya kukusaidia kupanga, sio bei au ahadi. Angalia sheria za usalama kwa burudani za nje na sheria za eneo lako kwa uvuvi, drones na uokotaji."
+  },
+  "contact": {
+   "0": "Wasiliana",
+   "1": "Andika kupitia info@soavtor.org. Tunasoma kila ujumbe na kurekebisha makosa haraka."
+  }
+ },
+ "nf": {
+  "title": "Ukurasa haupatikani | Pastimo",
+  "h1": "Ukurasa huu ukaenda kutafuta burudani",
+  "lead": "Jaribu kuchagua au angalia burudani zote.",
+  "home": "Nyumbani"
+ }
+}

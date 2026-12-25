@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Tiếng Việt",
+  "og": "vi_VN"
+ },
+ "site": {
+  "tagline": "Tìm sở thích mới của bạn",
+  "skip": "Chuyển đến nội dung chính",
+  "search": "Tìm kiếm sở thích…",
+  "lang": "Ngôn ngữ",
+  "my": "Sở thích của tôi",
+  "menu": "Menu",
+  "nav": {
+   "home": "Trang chủ",
+   "cats": "Danh mục",
+   "top": "Sở thích hàng đầu",
+   "match": "Gợi ý sở thích",
+   "cheap": "Dưới $10"
+  },
+  "foot": {
+   "about": "Giới thiệu",
+   "privacy": "Quyền riêng tư",
+   "terms": "Điều khoản",
+   "contact": "Liên hệ",
+   "note": "Chi phí khởi đầu là ước tính của chúng tôi cho một bộ cơ bản tính bằng đô la Mỹ; giá ở khu vực của bạn có thể khác.",
+   "part": "Một phần của Disserio"
+  }
+ },
+ "cats": {
+  "games": "Trò chơi và câu đố",
+  "art": "Nghệ thuật và sáng tạo",
+  "craft": "Thủ công và DIY",
+  "tech": "Công nghệ và chế tạo",
+  "music": "Âm nhạc",
+  "sport": "Thể thao và vận động",
+  "nature": "Thiên nhiên và làm vườn",
+  "travel": "Du lịch và dã ngoại",
+  "cooking": "Nấu ăn và công thức",
+  "learn": "Học tập và phát triển",
+  "collect": "Sưu tầm"
+ },
+ "home": {
+  "title": "Pastimo: tìm sở thích mới trong 2 phút",
+  "description": "Sáu câu hỏi và ba sở thích phù hợp với ngân sách, không gian và thời gian của bạn, kèm theo chi phí thực tế để bắt đầu, bộ khởi đầu và lộ trình 30 ngày. Miễn phí, không cần đăng ký.",
+  "badge": "Khám phá thế giới sở thích",
+  "h1a": "Bắt đầu sở thích mới",
+  "h1b": "ngay thôi",
+  "lead": "Sáu câu hỏi và ba sở thích phù hợp với ngân sách, không gian và thời gian của bạn. Kèm theo chi phí khởi đầu và kế hoạch cho cuối tuần đầu tiên.",
+  "go": "Bắt đầu khảo sát",
+  "how": "Nó hoạt động thế nào?",
+  "s1": "{n} sở thích",
+  "s1s": "kèm chi phí và kế hoạch",
+  "s2": "{n} danh mục",
+  "s2s": "từ cờ vua đến làm gốm",
+  "s3": "Miễn phí",
+  "s3s": "không cần đăng ký",
+  "script": "Tìm sở thích của bạn!",
+  "popular": "Sở thích phổ biến",
+  "allCats": "Tất cả danh mục",
+  "howT": "Cách hoạt động",
+  "how1": {
+   "0": "Trả lời sáu câu hỏi",
+   "1": "Ngân sách, thời gian, không gian, một mình hay nhiều người, dùng tay hay trí óc, ở nhà hay ngoài trời."
+  },
+  "how2": {
+   "0": "Nhận ba sở thích",
+   "1": "Mỗi sở thích đều có chi phí bắt đầu, thời gian thấy kết quả và độ khó."
+  },
+  "how3": {
+   "0": "Bắt đầu cuối tuần này",
+   "1": "Bộ khởi đầu chi tiết đến từng đô la và kế hoạch cho 30 ngày đầu tiên, được lưu trên thiết bị của bạn."
+  },
+  "cheapT": "Bắt đầu với dưới $10",
+  "cheapAll": "Tất cả sở thích giá rẻ",
+  "freeT": "Miễn phí bắt đầu",
+  "catsT": "Duyệt theo danh mục",
+  "quickT": "Chọn theo tâm trạng"
+ },
+ "card": {
+  "from": "từ {p}",
+  "free": "miễn phí",
+  "first": "kết quả đầu tiên trong {d}",
+  "hrs": "{n} giờ một tuần",
+  "lvl": {
+   "0": "dễ",
+   "1": "trung bình",
+   "2": "cần luyện tập"
+  },
+  "pl": {
+   "h": "tại nhà",
+   "o": "ngoài trời",
+   "s": "phòng thu hoặc CLB"
+  },
+  "so": {
+   "0": "",
+   "1": "một mình",
+   "2": "với mọi người",
+   "3": "một mình hoặc với người khác"
+  },
+  "mo": {
+   "h": "thủ công",
+   "m": "trí óc",
+   "b": "thể chất"
+  },
+  "top": "Hàng đầu"
+ },
+ "days": {
+  "1": "một ngày",
+  "3": "3 ngày",
+  "7": "một tuần",
+  "14": "2 tuần",
+  "30": "một tháng"
+ },
+ "match": {
+  "title": "Gợi ý sở thích: sáu câu hỏi | Pastimo",
+  "description": "Trả lời sáu câu hỏi nhanh và nhận ba sở thích phù hợp với ngân sách, thời gian và không gian của bạn.",
+  "h1": "Tìm sở thích của bạn",
+  "lead": "Sáu câu hỏi, hai phút. Chúng tôi chọn lọc từ {n} sở thích và giải thích lý do.",
+  "q": {
+   "0": {
+    "0": "Bạn có thể chi bao nhiêu để bắt đầu?",
+    "1": {
+     "0": "Không mất gì",
+     "1": "Lên đến $30",
+     "2": "Lên đến $100",
+     "3": "Không quan trọng"
+    }
+   },
+   "1": {
+    "0": "Bạn dành bao nhiêu thời gian một tuần?",
+    "1": {
+     "0": "1–2 giờ",
+     "1": "3–4 giờ",
+     "2": "5 giờ trở lên"
+    }
+   },
+   "2": {
+    "0": "Bạn sẽ làm nó ở đâu?",
+    "1": {
+     "0": "Ở nhà",
+     "1": "Ngoài trời",
+     "2": "Ở đâu cũng được"
+    }
+   },
+   "3": {
+    "0": "Một mình hay cùng mọi người?",
+    "1": {
+     "0": "Một mình",
+     "1": "Cùng mọi người",
+     "2": "Cả hai đều được"
+    }
+   },
+   "4": {
+    "0": "Bạn muốn sử dụng gì?",
+    "1": {
+     "0": "Tay: làm đồ vật",
+     "1": "Trí óc: suy nghĩ và học hỏi",
+     "2": "Cơ thể: vận động"
+    }
+   },
+   "5": {
+    "0": "Bạn muốn có kết quả sớm cỡ nào?",
+    "1": {
+     "0": "Hôm nay",
+     "1": "Trong vòng một hoặc hai tuần",
+     "2": "Tôi rất kiên nhẫn"
+    }
+   }
+  },
+  "back": "Quay lại",
+  "next": "Tiếp theo",
+  "result": "Ba sở thích của bạn",
+  "why": "Tại sao nó phù hợp",
+  "again": "Làm lại từ đầu",
+  "share": "Chia sẻ lựa chọn của tôi",
+  "copied": "Đã sao chép liên kết",
+  "save": "Thêm vào sở thích của tôi",
+  "saved": "Trong danh sách sở thích",
+  "open": "Mở",
+  "fit": {
+   "budget": "đúng ngân sách",
+   "time": "vừa thời gian trong tuần",
+   "place": "đúng chỗ",
+   "social": "đúng cạ",
+   "mode": "đúng món bạn muốn dùng",
+   "fast": "có kết quả nhanh"
+  }
+ },
+ "cat": {
+  "title": "{c}: các sở thích kèm chi phí bắt đầu | Pastimo",
+  "description": "{n} sở thích trong {c} kèm chi phí khởi điểm, thời gian mỗi tuần và kế hoạch 30 ngày.",
+  "lead": "{n} sở thích. Xếp từ rẻ nhất để bắt đầu."
+ },
+ "list": {
+  "title": "Tất cả sở thích: chi phí, thời gian và kế hoạch | Pastimo",
+  "description": "Mọi sở thích trên Pastimo kèm chi phí bắt đầu, số giờ mỗi tuần, độ khó và nơi chơi.",
+  "h1": "Sở thích hot",
+  "lead": "{n} sở thích kèm chi phí khởi điểm thực tế. Lọc theo ý bạn thích.",
+  "f": {
+   "all": "Tất cả",
+   "cost": "Chi phí bắt đầu",
+   "c0": "Miễn phí",
+   "c30": "Dưới $30",
+   "c100": "Dưới $100",
+   "place": "Nơi chơi",
+   "so": "Cạ cứng",
+   "mode": "Dùng",
+   "cat": "Danh mục"
+  },
+  "sort": {
+   "pop": "Phổ biến",
+   "cheap": "Rẻ nhất",
+   "fast": "Ra kết quả nhanh nhất",
+   "easy": "Dễ nhất"
+  },
+  "count": "{n} sở thích",
+  "none": "Không tìm thấy. Thử nới lỏng bộ lọc xem.",
+  "search": "Tìm theo tên"
+ },
+ "cheap": {
+  "title": "Sở thích dưới $10 và miễn phí | Pastimo",
+  "description": "Các sở thích chơi miễn phí hoặc dưới 10 đô, có sẵn danh sách cần mua và kế hoạch tháng đầu tiên.",
+  "h1": "Bắt đầu dưới $10",
+  "lead": "Khỏi cần mua sắm linh tinh. {n} sở thích bạn có thể bắt đầu ngay tuần này với dưới $10."
+ },
+ "hobby": {
+  "title": "{h}: cách bắt đầu, chi phí và kế hoạch 30 ngày | Pastimo",
+  "description": "{h}: cần chuẩn bị gì (khoảng {p}), mấy tiếng một tuần, khi nào có kết quả, và kế hoạch cho tháng đầu tiên.",
+  "facts": "Nhìn nhanh",
+  "cost": "Chi phí bắt đầu",
+  "min": "tối giản nhất",
+  "ok": "bắt đầu thoải mái",
+  "time": "Thời gian mỗi tuần",
+  "first": "Kết quả đầu tiên",
+  "lvl": "Độ khó",
+  "where": "Nơi chơi",
+  "who": "Cạ cứng",
+  "kit": "Bộ đồ nghề khởi đầu",
+  "kitLead": "Thứ bạn thực sự cần cho tháng đầu tiên. Ước tính bằng USD.",
+  "total": "Tổng cộng",
+  "plan": "30 ngày đầu tiên của bạn",
+  "planLead": "Tích vào các bước khi làm: tiến độ được lưu trên thiết bị này.",
+  "steps": {
+   "0": "Ngày 1",
+   "1": "Ngày 3",
+   "2": "Ngày 7",
+   "3": "Ngày 30"
+  },
+  "add": "Thêm vào sở thích của tôi",
+  "added": "Trong sở thích của tôi",
+  "similar": "Sở thích tương tự",
+  "same": "Xem thêm trong {c}",
+  "est": "ước tính",
+  "photo": "Hình minh họa"
+ },
+ "my": {
+  "title": "Sở thích của tôi | Pastimo",
+  "description": "Sở thích và tiến độ của bạn, được lưu trên thiết bị này.",
+  "h1": "Sở thích của tôi",
+  "lead": "Các sở thích bạn đã chọn và các bước đã hoàn thành. Lưu trực tiếp trên trình duyệt, không cần tài khoản.",
+  "empty": "Chưa có gì ở đây cả. Hãy làm bài test hoặc chọn bất kỳ sở thích nào để thêm vào.",
+  "go": "Làm bài test hợp cạ",
+  "done": "{d} trên {t} bước",
+  "remove": "Xóa"
+ },
+ "pages": {
+  "about": {
+   "0": "Về Pastimo",
+   "1": "Pastimo giúp bạn chọn một sở thích mà bạn sẽ thực sự gắn bó lâu dài. Mỗi sở thích đều có chi phí khởi điểm thực tế, thời gian cần thiết và kế hoạch cho tháng đầu tiên. Thuộc hệ sinh thái web miễn phí Disserio."
+  },
+  "privacy": {
+   "0": "Bảo mật",
+   "1": "Pastimo không cần tài khoản. Câu trả lời, sở thích đã lưu và tiến độ của bạn nằm ngay trên trình duyệt (localStorage) và không bao giờ gửi đi đâu cả. Quảng cáo từ đối tác có thể dùng cookie."
+  },
+  "terms": {
+   "0": "Điều khoản",
+   "1": "Chi phí và thời gian chỉ là ước tính để bạn dễ lên kế hoạch, không phải giá cố định hay lời hứa hẹn. Nhớ kiểm tra quy tắc an toàn với các môn vận động, ngoài trời và luật địa phương khi câu cá, bay drone hay hái lượm."
+  },
+  "contact": {
+   "0": "Liên hệ",
+   "1": "Nhắn về info@soavtor.org. Chúng mình đọc mọi tin nhắn và sửa lỗi rất nhanh."
+  }
+ },
+ "nf": {
+  "title": "Không tìm thấy trang | Pastimo",
+  "h1": "Trang này bận đi tìm sở thích mới mất tiêu rồi",
+  "lead": "Thử làm bài test hoặc khám phá tất cả sở thích xem sao.",
+  "home": "Trang chủ"
+ }
+}
