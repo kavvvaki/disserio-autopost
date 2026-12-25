@@ -29,7 +29,7 @@ jobs:
       - run: |
           node adapter.mjs > ~/l/adapter.log 2>&1 &
           mkdir -p m/portfolio/sites/$S/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$S/i18n/work/ 2>/dev/null || true
-          (while sleep 600; do bash save.sh; done) > ~/l/save.log 2>&1 &
+          (while sleep 420; do bash save.sh; done) > ~/l/save.log 2>&1 &
           echo local > /tmp/t; sleep 1; cd m/portfolio
           TR_URL=http://localhost:8090 TR_TOKEN_FILE=/tmp/t TR_CAP=1e12 TR_WAIT=1500000 TR_JOBS=1 timeout 280m node tools/translate.mjs $S $L || true
           tail -5 ~/l/adapter.log
