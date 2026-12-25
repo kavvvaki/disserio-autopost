@@ -16,7 +16,7 @@ http.createServer((q, res) => { let s = ''; q.on('data', (d) => (s += d)).on('en
   for (let a = 0; a < 40; a++) {
     const now = Date.now(), i = cool.findIndex((c) => c <= now); if (i < 0) { await sleep(Math.min(...cool) - now + 300); continue; }
     try { const r = await call(P[i], b); if (r.status) { if (!(n.first ||= {})[P[i][1] + r.status]) { n.first[P[i][1] + r.status] = 1; console.log(P[i][1], r.status); } n[`${P[i][1]} ${r.status}`] = (n[`${P[i][1]} ${r.status}`] || 0) + 1; cool[i] = Date.now() + (r.status === 429 ? 12000 * Math.min(8, 1 + (n[`${P[i][1]} 429`] || 0) / 4) : r.status >= 500 ? 15000 : 36e5); continue; }
-      const o = plain(r.text, ids); n[P[i][1]] = (n[P[i][1]] || 0) + 1; n[`${P[i][1]} 429`] = 0; delete n.first?.x; if (Object.keys(o).length) { console.log(new Date().toISOString().slice(11, 19), P[i][1], `${Object.keys(o).length}/${ids.length}`, JSON.stringify({ ...n, first: undefined })); return end({ text: JSON.stringify(o), usage: {} }); } cool[i] = Date.now() + 2000;
+      let o; try { o = plain(r.text, ids); } catch { o = {}; for (const m of r.text.matchAll(/"((?:[^"\\]|\\.)+)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)) if (ids.includes(m[1])) try { o[m[1]] = JSON.parse(`"${m[2]}"`); } catch {} } n[P[i][1]] = (n[P[i][1]] || 0) + 1; n[`${P[i][1]} 429`] = 0; delete n.first?.x; if (Object.keys(o).length) { console.log(new Date().toISOString().slice(11, 19), P[i][1], `${Object.keys(o).length}/${ids.length}`, JSON.stringify({ ...n, first: undefined })); return end({ text: JSON.stringify(o), usage: {} }); } cool[i] = Date.now() + 2000;
     } catch (e) { console.log(P[i][1], String(e.message).slice(0, 80)); cool[i] = Date.now() + 8000; }
   }
   end({ error: 'no provider' });
