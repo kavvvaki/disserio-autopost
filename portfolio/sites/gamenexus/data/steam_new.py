@@ -22,19 +22,24 @@ def date(s):
     return None
 
 ids = []
-for start in (0, 100, 200):
-    j = get(f'https://store.steampowered.com/search/results/?query&start={start}&count=100&filter=popularnew&infinite=1&json=1&cc=us&l=english')
-    for it in (j or {}).get('items', []):
-        m = re.search(r'/apps/(\d+)/', it.get('logo', ''))
-        if m: ids.append(int(m.group(1)))
+# 1) Steam's own monthly "Top releases" lists (the newest months first)
+tr = get('https://api.steampowered.com/ISteamChartsService/GetTopReleasesPages/v1/') or {}
+for pg in sorted((tr.get('response') or {}).get('pages', []), key=lambda p: -p.get('start_of_month', 0))[:4]:
+    ids += [it['appid'] for it in pg.get('item_ids', [])]
+# 2) popular new releases and top sellers from the store search (results come as HTML with data-ds-appid)
+for flt in ('popularnew&sort_by=Released_DESC', 'popularnew', 'topsellers'):
+    for start in (0, 100):
+        j = get(f'https://store.steampowered.com/search/results/?query&start={start}&count=100&filter={flt}&infinite=1&json=1&cc=us&l=english')
+        ids += [int(x) for x in re.findall(r'data-ds-appid="(\d+)"', (j or {}).get('results_html', ''))]
 fc = get('https://store.steampowered.com/api/featuredcategories?cc=us&l=english') or {}
-for k in ('new_releases', 'top_sellers', 'specials'):
+for k in ('new_releases', 'top_sellers'):
     for it in (fc.get(k) or {}).get('items', []): ids.append(int(it['id']))
 seen = set(); ids = [x for x in ids if not (x in seen or seen.add(x))]
 print(len(ids), 'candidate apps')
 
 today = datetime.date.today(); out = []
-for a in ids[:260]:
+import os
+for a in ids[:int(os.environ.get('GN_NEW_MAX', '320'))]:
     d = (get(f'https://store.steampowered.com/api/appdetails?appids={a}&cc=us&l=english') or {}).get(str(a), {})
     time.sleep(1.4)
     if not d.get('success'): continue
@@ -54,7 +59,7 @@ for a in ids[:260]:
                 'hd': x.get('header_image', '').split('/')[-1].split('?')[0] or 'header.jpg'})
 out.sort(key=lambda g: (g['d'], g['on']), reverse=True)
 if len(out) >= 10:
-    OUT.write_text(json.dumps({'at': datetime.datetime.utcnow().isoformat(timespec='minutes') + 'Z', 'g': out}, ensure_ascii=False, separators=(',', ':')))
+    OUT.write_text(json.dumps({'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'g': out}, ensure_ascii=False, separators=(',', ':')))
     print(len(out), 'new releases written')
 else:
     print('too few new releases, file kept as it was:', len(out))

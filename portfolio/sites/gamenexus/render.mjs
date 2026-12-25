@@ -37,8 +37,10 @@ const have = (d) => (existsSync(new URL(`${d}/`, MD)) ? new Set(readdirSync(new 
 const BCRED = existsSync(new URL('b/credits.json', MD)) ? JSON.parse(readFileSync(new URL('b/credits.json', MD), 'utf8')) : {};
 for (const q of Object.keys(BCRED)) if (!existsSync(new URL(`b/${q}.webp`, MD)) || BOARD_BLOCK.has(q)) delete BCRED[q];
 export const META = existsSync(new URL('./data/media_meta.json', import.meta.url)) ? load('media_meta.json') : { on: null, pr: null };
-const PAGE_GAMES = 450, PAGE_TABLE = 120; // the best known get their own page; the rest open in the catalog sheet
-const GPAGE = new Set(GAMES.slice(0, PAGE_GAMES).map((g) => g.s));
+// Owner, 25.12.2026 ("too few pages"): every game with store art gets its own page, plus the 450 best known; every board game too.
+const PAGE_GAMES = 450, PAGE_TABLE = Infinity;
+const PAGED = GAMES.filter((g, i) => i < PAGE_GAMES || MEDIA[g.id]);
+const GPAGE = new Set(PAGED.map((g) => g.s));
 const TPAGE = new Set(TABLE.slice(0, PAGE_TABLE).map((g) => g.s));
 const BY_SLUG = new Map(GAMES.map((g) => [g.s, g]));
 const TBY_SLUG = new Map(TABLE.map((g) => [g.s, g]));
@@ -526,12 +528,12 @@ ${x.about ? `<p class="nw-about" lang="en">${esc(x.about)}</p>` : ''}<p class="d
 <div class="deal-cta"><a class="btn orange sm" href="https://store.steampowered.com/app/${x.st}/" rel="noopener nofollow" target="_blank">${esc(x.free ? S.deals.play : S.deals.buy)}</a>${x.free ? '' : `<a class="btn key sm" href="${esc(igUrl(x.n, loc))}" rel="sponsored nofollow noopener" target="_blank" title="${esc(L.v5.aff.note)}">${esc(S.deals.key)}</a>`}</div></div></li>`;
 }
 function newsPage(ctx) {
-  const { loc, L } = ctx; const S = v6(loc).news; const gs = STEAMNEW.g || [];
+  const { loc, L } = ctx; const S = v6(loc).news; const gs = [...(STEAMNEW.g || [])].sort((a, b) => b.on - a.on || (a.d < b.d ? 1 : -1));
   const top = [...gs].filter((x) => Date.now() - Date.parse(x.d) < 31 * 864e5).sort((a, b) => b.on - a.on).slice(0, 3);
   const body = `${head3(ctx, S.h1, S.lead, S.t, STEAMNEW.at ? `<p class="hint">${esc(fill(v6(loc).deals.upd, { d: fmtSnap(loc, STEAMNEW.at) }))}</p>` : '', bigHero())}
 ${top.length ? `<ul class="deals best">${top.map((x) => newCard(ctx, x).replace('class="deal nw"', 'class="deal nw big"')).join('')}</ul>` : ''}
 <form class="dbar" data-nfilter onsubmit="return false"><div class="chips">${[['all', v6(loc).deals.chips.all], ['7', S.week], ['31', S.month]].map(([k, v], i) => `<label class="chip"><input type="radio" name="w" value="${k}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join('')}</div>
-<div class="dbar-r"><select name="s"><option value="d">${esc(S.t)}</option><option value="on">${esc(L.v3.deals.sort.on)}</option></select></div></form>
+<div class="dbar-r"><select name="s"><option value="on">${esc(L.v3.deals.sort.on)}</option><option value="d">${esc(S.t)}</option></select></div></form>
 <ul class="deals" data-ngrid>${gs.map((x) => newCard(ctx, x)).join('')}</ul>
 <p class="sec-note">${esc(L.v3.img || '')}</p>`;
   return shell(ctx, { title: `${S.h1} | GameNexus`, description: S.lead, path: urls.news(loc), body, page: 'news', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [S.t, urls.news(loc)]])] });
@@ -583,7 +585,7 @@ export function notFound(ctx) {
   return shell(ctx, { title: `${h} — GameNexus`, description: t, path: `/${loc}/404/`, body: `<section class="nf"><h1>${esc(h)}</h1><p class="lead">${esc(t)}</p><a class="btn violet lg" href="${urls.home(loc)}">${esc(b)}</a></section>`, robots: 'noindex', page: 'nf' });
 }
 
-const indexUrls = (l) => [urls.home(l), urls.news(l), urls.tabletop(l), urls.calendar(l), urls.catalog(l), urls.explore(l), urls.top(l), urls.deals(l), urls.play(l), urls.tables(l), urls.guess(l), urls.hl(l), urls.year(l), urls.swipe(l), urls.roulette(l), urls.tier(l), urls.compare(l), urls.pro(l), ...GROUPS.map((g) => urls.genre(l, g)), ...['pc', 'ps', 'xbox', 'switch', 'mobile'].map((p) => urls.platform(l, p)), ...LISTS.map((k) => urls.list(l, k)), ...PAGES.map((p) => urls.page(l, p)), ...GAMES.slice(0, PAGE_GAMES).map((g) => urls.game(l, g.s)), ...TABLE.slice(0, PAGE_TABLE).map((g) => urls.table(l, g.s))];
+const indexUrls = (l) => [urls.home(l), urls.news(l), urls.tabletop(l), urls.calendar(l), urls.catalog(l), urls.explore(l), urls.top(l), urls.deals(l), urls.play(l), urls.tables(l), urls.guess(l), urls.hl(l), urls.year(l), urls.swipe(l), urls.roulette(l), urls.tier(l), urls.compare(l), urls.pro(l), ...GROUPS.map((g) => urls.genre(l, g)), ...['pc', 'ps', 'xbox', 'switch', 'mobile'].map((p) => urls.platform(l, p)), ...LISTS.map((k) => urls.list(l, k)), ...PAGES.map((p) => urls.page(l, p)), ...PAGED.map((g) => urls.game(l, g.s)), ...TABLE.slice(0, PAGE_TABLE).map((g) => urls.table(l, g.s))];
 const pageUrls = (l) => [...indexUrls(l), urls.collection(l), urls.account(l)];
 export async function route(ctx, path) {
   ctx.L.meta.loc = ctx.loc;
