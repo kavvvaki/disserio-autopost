@@ -1,0 +1,8 @@
+// Owner cabinet: static page only, behind Cloudflare Access (app "Disserio admin": kavvvaki@gmail.com, soavtorapp@gmail.com).
+{
+  "name": "disserio-owner",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "../../dist-static/owner", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "routes": [{ "pattern": "admin.disserio.com", "custom_domain": true }],
+  "workers_dev": false
+}
