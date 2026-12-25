@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Kupuj hry výhodnejšie",
+  "h1": "Herné zľavy",
+  "lead": "Dnešné zľavy na Steam pre známe hry, až do −{max}%, plus lacnejšie kľúče od partnerských obchodov. Ceny sú pre tvoj región.",
+  "count": "{n} hier v zľave",
+  "upto": "až do −{n}%",
+  "upd": "aktualizované {d}",
+  "best": "Najlepšie zľavy dnes",
+  "bestLead": "Poriadne zľavy na hry, ktoré ľudia práve teraz naozaj hrajú.",
+  "save": "Ušetríš {s}",
+  "buy": "Kúpiť na Steam",
+  "key": "Lacnejší kľúč",
+  "free": "Zadarmo",
+  "play": "Hraj zadarmo na Steam",
+  "chips": {
+   "all": "Všetky zľavy",
+   "d50": "−50% alebo viac",
+   "d75": "−75% alebo viac",
+   "mc": "Metacritic 80+",
+   "hit": "Najhranejšie"
+  },
+  "budget": "Môj rozpočet",
+  "budgetAny": "Akákoľvek cena",
+  "budgetUnder": "do {p}",
+  "homeT": "Herné zľavy: kúp výhodnejšie",
+  "homeLead": "Zľavy na Steam aktualizované každý deň",
+  "homeAll": "Všetkých {n} zliav"
+ },
+ "auth": {
+  "title": "Prihlásiť sa do GameNexus",
+  "lead": "Tvoja knižnica, XP a stoly na každom zariadení.",
+  "steam": "Pokračovať cez Steam",
+  "or": "alebo cez prezývku",
+  "nick": "Prezývka",
+  "pw": "Heslo",
+  "in": "Prihlásiť sa",
+  "new": "Nový tu?",
+  "create": "Vytvoriť účet",
+  "createLead": "Zvoľ si prezývku a heslo. E-mail nie je potrebný.",
+  "make": "Vytvoriť a prihlásiť sa",
+  "passkey": "Prihlásiť sa kľúčom passkey",
+  "close": "Zavrieť",
+  "hi": "Prihlásený ako {n}",
+  "out": "Odhlásiť sa",
+  "acc": "Môj účet"
+ },
+ "news": {
+  "t": "Nové vydania",
+  "h1": "Nové vydania hier",
+  "lead": "Hry, ktoré vyšli za posledných pár týždňov, od najnovších, pričom tie najhranejšie sú navrchu.",
+  "home": "Práve vyšlo",
+  "days": "pred {n} dňami",
+  "today": "Vychádza dnes",
+  "week": "Tento týždeň",
+  "month": "Tento mesiac"
+ },
+ "pulse": {
+  "t": "Dnes na GameNexus",
+  "hot": "Teraz najhranejšie",
+  "deal": "Najväčšia zľava",
+  "fresh": "Najnovšie vydanie",
+  "gotd": "Hra dňa",
+  "gotdLead": "Jeden výber denne, rovnaký pre každého. Vráť sa zajtra pre ďalší.",
+  "online": "{n} hralo teraz"
+ },
+ "budget": {
+  "t": "Čo môžem kúpiť za…",
+  "lead": "Nastav si rozpočet a pozri si najlepšie hry v zľave, ktoré sa doň zmestia.",
+  "total": "{n} hier sa zmestí do tvojho rozpočtu"
+ }
+}

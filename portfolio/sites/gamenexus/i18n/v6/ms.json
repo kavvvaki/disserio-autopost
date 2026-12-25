@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Beli game lebih murah",
+  "h1": "Diskaun game",
+  "lead": "Diskaun Steam hari ini untuk game popular, sehingga −{max}%, berserta key lebih murah daripada kedai rakan niaga. Harga adalah untuk wilayah anda.",
+  "count": "{n} game sedang diskaun",
+  "upto": "sehingga −{n}%",
+  "upd": "dikemas kini {d}",
+  "best": "Diskaun terbaik hari ini",
+  "bestLead": "Diskaun hebat untuk game yang orang ramai main sekarang.",
+  "save": "Anda jimat {s}",
+  "buy": "Beli di Steam",
+  "key": "Key lebih murah",
+  "free": "Percuma",
+  "play": "Main percuma di Steam",
+  "chips": {
+   "all": "Semua diskaun",
+   "d50": "−50% atau lebih",
+   "d75": "−75% atau lebih",
+   "mc": "Metacritic 80+",
+   "hit": "Paling ramai main"
+  },
+  "budget": "Bajet saya",
+  "budgetAny": "Sebarang harga",
+  "budgetUnder": "di bawah {p}",
+  "homeT": "Diskaun game: beli lebih murah",
+  "homeLead": "Diskaun Steam dikemas kini setiap hari",
+  "homeAll": "Semua {n} diskaun"
+ },
+ "auth": {
+  "title": "Log masuk ke GameNexus",
+  "lead": "Pustaka, XP dan Meja anda pada setiap peranti.",
+  "steam": "Teruskan dengan Steam",
+  "or": "atau guna nama samaran",
+  "nick": "Nama samaran",
+  "pw": "Kata laluan",
+  "in": "Log masuk",
+  "new": "Baru di sini?",
+  "create": "Cipta akaun",
+  "createLead": "Pilih nama samaran dan kata laluan. Tiada e-mel diperlukan.",
+  "make": "Cipta dan log masuk",
+  "passkey": "Log masuk dengan passkey",
+  "close": "Tutup",
+  "hi": "Log masuk sebagai {n}",
+  "out": "Log keluar",
+  "acc": "Akaun saya"
+ },
+ "news": {
+  "t": "Keluaran baharu",
+  "h1": "Keluaran game baharu",
+  "lead": "Game yang keluar dalam beberapa minggu lepas, yang terbaharu di atas, dengan yang paling ramai main diletakkan di puncak.",
+  "home": "Baharu sahaja keluar",
+  "days": "{n} hari lalu",
+  "today": "Keluar hari ini",
+  "week": "Minggu ini",
+  "month": "Bulan ini"
+ },
+ "pulse": {
+  "t": "Hari ini di GameNexus",
+  "hot": "Paling ramai main sekarang",
+  "deal": "Diskaun terbesar",
+  "fresh": "Keluaran terbaharu",
+  "gotd": "Game hari ini",
+  "gotdLead": "Satu pilihan sehari, sama untuk semua orang. Datang lagi esok untuk seterusnya.",
+  "online": "{n} sedang main"
+ },
+ "budget": {
+  "t": "Apa yang saya boleh beli dengan…",
+  "lead": "Tetapkan bajet dan lihat game diskaun terbaik yang sesuai.",
+  "total": "{n} game menepati bajet anda"
+ }
+}

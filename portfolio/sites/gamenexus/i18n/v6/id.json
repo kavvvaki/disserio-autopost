@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Beli game lebih murah",
+  "h1": "Diskon game",
+  "lead": "Diskon Steam hari ini untuk game populer, hingga −{max}%, plus key lebih murah dari toko mitra. Harga disesuaikan dengan wilayahmu.",
+  "count": "{n} game diskon",
+  "upto": "hingga −{n}%",
+  "upd": "diperbarui {d}",
+  "best": "Diskon terbaik hari ini",
+  "bestLead": "Diskon besar untuk game yang sedang ramai dimainkan sekarang.",
+  "save": "Kamu hemat {s}",
+  "buy": "Beli di Steam",
+  "key": "Key lebih murah",
+  "free": "Gratis",
+  "play": "Main gratis di Steam",
+  "chips": {
+   "all": "Semua diskon",
+   "d50": "−50% atau lebih",
+   "d75": "−75% atau lebih",
+   "mc": "Metacritic 80+",
+   "hit": "Paling banyak dimainkan"
+  },
+  "budget": "Budget-ku",
+  "budgetAny": "Harga apa saja",
+  "budgetUnder": "di bawah {p}",
+  "homeT": "Diskon game: beli lebih murah",
+  "homeLead": "Diskon Steam diperbarui setiap hari",
+  "homeAll": "Semua {n} diskon"
+ },
+ "auth": {
+  "title": "Masuk ke GameNexus",
+  "lead": "Pustaka, XP, dan Tabel milikmu di setiap perangkat.",
+  "steam": "Lanjutkan dengan Steam",
+  "or": "atau pakai nama panggilan",
+  "nick": "Nama panggilan",
+  "pw": "Kata sandi",
+  "in": "Masuk",
+  "new": "Baru di sini?",
+  "create": "Buat akun",
+  "createLead": "Pilih nama panggilan dan kata sandi. Tanpa email.",
+  "make": "Buat dan masuk",
+  "passkey": "Masuk dengan passkey",
+  "close": "Tutup",
+  "hi": "Masuk sebagai {n}",
+  "out": "Keluar",
+  "acc": "Akun saya"
+ },
+ "news": {
+  "t": "Rilis baru",
+  "h1": "Rilis game baru",
+  "lead": "Game yang rilis beberapa minggu terakhir, dari yang paling baru, dengan yang paling banyak dimainkan di urutan atas.",
+  "home": "Baru rilis",
+  "days": "{n} hari lalu",
+  "today": "Rilis hari ini",
+  "week": "Minggu ini",
+  "month": "Bulan ini"
+ },
+ "pulse": {
+  "t": "Hari ini di GameNexus",
+  "hot": "Paling banyak dimainkan sekarang",
+  "deal": "Diskon terbesar",
+  "fresh": "Rilis terbaru",
+  "gotd": "Game hari ini",
+  "gotdLead": "Satu pilihan per hari, sama untuk semuanya. Datang lagi besok untuk pilihan berikutnya.",
+  "online": "{n} sedang bermain"
+ },
+ "budget": {
+  "t": "Apa yang bisa kubeli dengan…",
+  "lead": "Atur budget dan temukan game diskon terbaik yang pas di kantong.",
+  "total": "{n} game sesuai budgetmu"
+ }
+}

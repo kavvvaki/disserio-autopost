@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Compra juegos más baratos",
+  "h1": "Ofertas de juegos",
+  "lead": "Descuentos de hoy en Steam para juegos conocidos, hasta −{max}%, más claves baratas en tiendas asociadas. Precios para tu región.",
+  "count": "{n} juegos en oferta",
+  "upto": "hasta −{n}%",
+  "upd": "actualizado el {d}",
+  "best": "Mejores ofertas de hoy",
+  "bestLead": "Grandes descuentos en juegos que la gente juega de verdad ahora mismo.",
+  "save": "Te ahorras {s}",
+  "buy": "Comprar en Steam",
+  "key": "Clave más barata",
+  "free": "Gratis",
+  "play": "Jugar gratis en Steam",
+  "chips": {
+   "all": "Todas las ofertas",
+   "d50": "−50% o más",
+   "d75": "−75% o más",
+   "mc": "Metacritic 80+",
+   "hit": "Más jugados"
+  },
+  "budget": "Mi presupuesto",
+  "budgetAny": "Cualquier precio",
+  "budgetUnder": "por menos de {p}",
+  "homeT": "Ofertas de juegos: cómpralos más baratos",
+  "homeLead": "Descuentos de Steam actualizados todos los días",
+  "homeAll": "Las {n} ofertas"
+ },
+ "auth": {
+  "title": "Iniciar sesión en GameNexus",
+  "lead": "Tu biblioteca, XP y Mesas en cualquier dispositivo.",
+  "steam": "Continuar con Steam",
+  "or": "o con un apodo",
+  "nick": "Apodo",
+  "pw": "Contraseña",
+  "in": "Iniciar sesión",
+  "new": "¿Nuevo por aquí?",
+  "create": "Crear una cuenta",
+  "createLead": "Elige un apodo y una contraseña. Sin correo.",
+  "make": "Crear y entrar",
+  "passkey": "Entrar con una passkey",
+  "close": "Cerrar",
+  "hi": "Conectado como {n}",
+  "out": "Cerrar sesión",
+  "acc": "Mi cuenta"
+ },
+ "news": {
+  "t": "Novedades",
+  "h1": "Nuevos lanzamientos de juegos",
+  "lead": "Juegos que han salido en las últimas semanas, de más nuevo a más antiguo, con los más jugados arriba.",
+  "home": "Recién salido",
+  "days": "hace {n} días",
+  "today": "Sale hoy",
+  "week": "Esta semana",
+  "month": "Este mes"
+ },
+ "pulse": {
+  "t": "Hoy en GameNexus",
+  "hot": "Más jugados ahora",
+  "deal": "Mayor descuento",
+  "fresh": "Último lanzamiento",
+  "gotd": "Juego del día",
+  "gotdLead": "Una recomendación al día, la misma para todos. Vuelve mañana para la siguiente.",
+  "online": "{n} jugando ahora"
+ },
+ "budget": {
+  "t": "¿Qué puedo comprar por…?",
+  "lead": "Fija un presupuesto y descubre los mejores juegos en oferta que encajan en él.",
+  "total": "{n} juegos entran en tu presupuesto"
+ }
+}

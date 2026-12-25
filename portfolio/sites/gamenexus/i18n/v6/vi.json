@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Mua game giá hời",
+  "h1": "Ưu đãi game",
+  "lead": "Giảm giá Steam hôm nay cho các tựa game nổi tiếng, lên đến −{max}%, kèm key giá rẻ từ các cửa hàng đối tác. Giá hiển thị theo khu vực của bạn.",
+  "count": "{n} game đang giảm giá",
+  "upto": "lên đến −{n}%",
+  "upd": "đã cập nhật {d}",
+  "best": "Ưu đãi tốt nhất hôm nay",
+  "bestLead": "Giảm giá lớn cho những tựa game đang được chơi nhiều nhất hiện nay.",
+  "save": "Bạn tiết kiệm được {s}",
+  "buy": "Mua trên Steam",
+  "key": "Key rẻ hơn",
+  "free": "Miễn phí",
+  "play": "Chơi miễn phí trên Steam",
+  "chips": {
+   "all": "Tất cả ưu đãi",
+   "d50": "−50% trở lên",
+   "d75": "−75% trở lên",
+   "mc": "Metacritic 80+",
+   "hit": "Chơi nhiều nhất"
+  },
+  "budget": "Ngân sách của tôi",
+  "budgetAny": "Mọi mức giá",
+  "budgetUnder": "dưới {p}",
+  "homeT": "Ưu đãi game: mua giá hời",
+  "homeLead": "Giảm giá Steam được cập nhật mỗi ngày",
+  "homeAll": "Tất cả {n} ưu đãi"
+ },
+ "auth": {
+  "title": "Đăng nhập vào GameNexus",
+  "lead": "Thư viện, XP và Bàn chơi của bạn trên mọi thiết bị.",
+  "steam": "Tiếp tục với Steam",
+  "or": "hoặc bằng biệt danh",
+  "nick": "Biệt danh",
+  "pw": "Mật khẩu",
+  "in": "Đăng nhập",
+  "new": "Mới đến đây?",
+  "create": "Tạo tài khoản",
+  "createLead": "Chọn biệt danh và mật khẩu. Không cần email.",
+  "make": "Tạo và đăng nhập",
+  "passkey": "Đăng nhập bằng mã khóa",
+  "close": "Đóng",
+  "hi": "Đăng nhập với tên {n}",
+  "out": "Đăng xuất",
+  "acc": "Tài khoản của tôi"
+ },
+ "news": {
+  "t": "Game mới ra mắt",
+  "h1": "Các tựa game mới phát hành",
+  "lead": "Các game ra mắt trong vài tuần qua, mới nhất lên đầu, ưu tiên những game được chơi nhiều nhất.",
+  "home": "Vừa phát hành",
+  "days": "{n} ngày trước",
+  "today": "Ra mắt hôm nay",
+  "week": "Tuần này",
+  "month": "Tháng này"
+ },
+ "pulse": {
+  "t": "Hôm nay trên GameNexus",
+  "hot": "Đang chơi nhiều nhất",
+  "deal": "Giảm giá sâu nhất",
+  "fresh": "Phát hành mới nhất",
+  "gotd": "Game của ngày",
+  "gotdLead": "Mỗi ngày một lựa chọn, giống nhau cho tất cả mọi người. Quay lại vào ngày mai để xem game tiếp theo.",
+  "online": "{n} người đang chơi"
+ },
+ "budget": {
+  "t": "Tôi có thể mua gì với…",
+  "lead": "Đặt ngân sách và xem các game đang giảm giá phù hợp với túi tiền của bạn.",
+  "total": "{n} game phù hợp với ngân sách của bạn"
+ }
+}

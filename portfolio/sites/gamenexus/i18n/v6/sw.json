@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Nunua michezo kwa bei nafuu",
+  "h1": "Ofa za michezo",
+  "lead": "Punguzo la leo la Steam kwenye michezo maarufu, hadi −{max}%, pamoja na funguo za bei nafuu kutoka maduka washirika. Bei ni za eneo lako.",
+  "count": "michezo {n} iko kwenye punguzo",
+  "upto": "hadi −{n}%",
+  "upd": "imesasishwa {d}",
+  "best": "Ofa bora leo",
+  "bestLead": "Punguzo kubwa kwenye michezo ambayo watu hucheza sasa hivi.",
+  "save": "Unaokoa {s}",
+  "buy": "Nunua Steam",
+  "key": "Ufunguo wa bei nafuu",
+  "free": "Bure",
+  "play": "Cheza bure kwenye Steam",
+  "chips": {
+   "all": "Ofa zote",
+   "d50": "−50% au zaidi",
+   "d75": "−75% au zaidi",
+   "mc": "Metacritic 80+",
+   "hit": "Inayochezwa zaidi"
+  },
+  "budget": "Bajeti yangu",
+  "budgetAny": "Bei yoyote",
+  "budgetUnder": "chini ya {p}",
+  "homeT": "Ofa za michezo: nunua kwa bei nafuu",
+  "homeLead": "Punguzo la Steam linasasishwa kila siku",
+  "homeAll": "Ofa zote {n}"
+ },
+ "auth": {
+  "title": "Ingia kwenye GameNexus",
+  "lead": "Maktaba yako, XP na Meza kwenye kila kifaa.",
+  "steam": "Endelea na Steam",
+  "or": "au kwa jina la utani",
+  "nick": "Jina la utani",
+  "pw": "Nenosiri",
+  "in": "Ingia",
+  "new": "Mpya hapa?",
+  "create": "Fungua akaunti",
+  "createLead": "Chagua jina la utani na nenosiri. Barua pepe haihitajiki.",
+  "make": "Unda na uingie",
+  "passkey": "Ingia na ufunguo wa kupitisha",
+  "close": "Funga",
+  "hi": "Umeingia kama {n}",
+  "out": "Toka nje",
+  "acc": "Akaunti yangu"
+ },
+ "news": {
+  "t": "Matoleo mapya",
+  "h1": "Matoleo mapya ya michezo",
+  "lead": "Games that came out in the last few weeks, newest first, with the ones people play most on top.",
+  "home": "Imetoka tu",
+  "days": "siku {n} zilizopita",
+  "today": "Imetoka leo",
+  "week": "Wiki hii",
+  "month": "Mwezi huu"
+ },
+ "pulse": {
+  "t": "Leo kwenye GameNexus",
+  "hot": "Inayochezwa zaidi sasa",
+  "deal": "Punguzo kubwa zaidi",
+  "fresh": "Toleo jipya zaidi",
+  "gotd": "Mchezo wa leo",
+  "gotdLead": "Chaguo moja kwa siku, sawa kwa kila mtu. Rudi kesho kwa jingine.",
+  "online": "{n} wanacheza sasa"
+ },
+ "budget": {
+  "t": "Naweza kununua nini kwa…",
+  "lead": "Weka bajeti na uone michezo bora kwenye punguzo inayotoshea.",
+  "total": "michezo {n} inatoshea bajeti yako"
+ }
+}

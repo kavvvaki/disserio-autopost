@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Køb spil billigere",
+  "h1": "Spiltilbud",
+  "lead": "Dagens Steam-rabatter på kendte spil, op til −{max}%, plus billigere nøgler fra partnerbutikker. Priserne gælder for din region.",
+  "count": "{n} spil på tilbud",
+  "upto": "op til −{n}%",
+  "upd": "opdateret {d}",
+  "best": "Bedste tilbud i dag",
+  "bestLead": "Store rabatter på spil, folk rent faktisk spiller lige nu.",
+  "save": "Du sparer {s}",
+  "buy": "Køb på Steam",
+  "key": "Billigere nøgle",
+  "free": "Gratis",
+  "play": "Spil gratis på Steam",
+  "chips": {
+   "all": "Alle tilbud",
+   "d50": "−50% eller mere",
+   "d75": "−75% eller mere",
+   "mc": "Metacritic 80+",
+   "hit": "Mest spillede"
+  },
+  "budget": "Mit budget",
+  "budgetAny": "Enhver pris",
+  "budgetUnder": "under {p}",
+  "homeT": "Spiltilbud: køb billigere",
+  "homeLead": "Steam-rabatter opdateres hver dag",
+  "homeAll": "Alle {n} tilbud"
+ },
+ "auth": {
+  "title": "Log ind på GameNexus",
+  "lead": "Dit bibliotek, XP og borde på alle enheder.",
+  "steam": "Fortsæt med Steam",
+  "or": "eller med et kaldenavn",
+  "nick": "Kaldenavn",
+  "pw": "Adgangskode",
+  "in": "Log ind",
+  "new": "Ny her?",
+  "create": "Opret en konto",
+  "createLead": "Vælg et kaldenavn og en adgangskode. Ingen e-mail påkrævet.",
+  "make": "Opret og log ind",
+  "passkey": "Log ind med passkey",
+  "close": "Luk",
+  "hi": "Logget ind som {n}",
+  "out": "Log ud",
+  "acc": "Min konto"
+ },
+ "news": {
+  "t": "Nye udgivelser",
+  "h1": "Nye spiludgivelser",
+  "lead": "Spil der udkom de sidste par uger, nyeste først, med dem folk spiller mest øverst.",
+  "home": "Lige udkommet",
+  "days": "{n} dage siden",
+  "today": "Ude i dag",
+  "week": "Denne uge",
+  "month": "Denne måned"
+ },
+ "pulse": {
+  "t": "I dag på GameNexus",
+  "hot": "Mest spillede nu",
+  "deal": "Største rabat",
+  "fresh": "Nyeste udgivelse",
+  "gotd": "Dagens spil",
+  "gotdLead": "Ét valg om dagen, det samme for alle. Kom tilbage i morgen for det næste.",
+  "online": "{n} spiller nu"
+ },
+ "budget": {
+  "t": "Hvad kan jeg købe for…",
+  "lead": "Sæt et budget og se de bedste spil på tilbud, der passer til det.",
+  "total": "{n} spil passer til dit budget"
+ }
+}

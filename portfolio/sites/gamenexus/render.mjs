@@ -128,7 +128,7 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   const langs = al.map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l] || l}</a>`).join('');
   const W = L.v3;
   const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], [v6(loc).news.t, urls.news(loc), 'news', 'spark'], [W.nav.play, urls.play(loc), 'play', 'joy'], [L.v4.nav.tables, urls.tables(loc), 'tables', 'users'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
-  const tabs = [nav[0], nav[1], nav[4], nav[5], nav[8]];
+  const tabs = [nav[0], nav[3], nav[4], nav[5], nav[9]]; // home, deals, new releases, mini-games, library
   const cur = (k) => (page === k || (k === 'catalog' && page === 'game') || (k === 'tabletop' && page === 'table') || (k === 'explore' && ['genre', 'platform', 'list', 'calendar', 'tools', 'swipe', 'roulette', 'tier', 'compare'].includes(page)) || (k === 'play' && ['guess', 'hl', 'year'].includes(page)) ? ' aria-current="page"' : '');
   const conf = { v6a: v6(loc).auth, loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
   const ad = NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? (POP_ONLY.has(page) ? { native: ctx.adsterra.native, b728: ctx.adsterra.b728, b300: ctx.adsterra.b300, b320: ctx.adsterra.b320, social: ctx.adsterra.social } : ctx.adsterra) : null, loc, { top: POP_ONLY.has(page) });
@@ -136,7 +136,7 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="yandex-verification" content="455663ab5b0a2ae9">
 <title>${esc(tt)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
@@ -499,7 +499,7 @@ function dealsPage(ctx) {
   const caps = [500, 1000, 2000];
   const body = `<header class="dhero"><img src="${esc(bigHero() || '')}" alt="" referrerpolicy="no-referrer"><div class="dh-in"><p class="crumb"><a href="${urls.home(loc)}">GameNexus</a> / ${esc(D.t)}</p>
 <p class="dh-k">${ico('tag')}${esc(S.kicker)}</p><h1>${esc(S.h1)}</h1><p class="lead">${esc(fill(S.lead, { max }))}</p>
-<ul class="dh-stats"><li><b data-countup="${gs.length}">${gs.length}</b><span>${esc(fill(S.count, { n: '' }).trim())}</span></li><li><b>−${max}%</b><span>${esc(fill(S.upto, { n: max }).replace(`−${max}%`, '').trim() || D.sort.d)}</span></li><li><span data-upd>${esc(fill(S.upd, { d: fmtSnap(loc, META.pr || META.on) }))}</span></li></ul></div></header>
+<ul class="dh-stats"><li><b data-countup="${gs.length}">${gs.length}</b><span>${esc(fill(S.count, { n: '' }).trim())}</span></li><li><b>${esc(fill(S.upto, { n: max }))}</b></li><li><span data-upd>${esc(fill(S.upd, { d: fmtSnap(loc, META.pr || META.on) }))}</span></li></ul></div></header>
 ${best.length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(S.best)}</h2></div><p class="sec-lead">${esc(S.bestLead)}</p><ul class="deals best">${best.map((g) => dealCard(ctx, g, true)).join('')}</ul></section>` : ''}
 <form class="dbar" data-dfilter onsubmit="return false">
 <div class="chips" role="radiogroup">${Object.entries(S.chips).map(([k, v], i) => `<label class="chip"><input type="radio" name="c" value="${k}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join('')}</div>

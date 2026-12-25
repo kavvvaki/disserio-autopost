@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Olcsóbb játékok",
+  "h1": "Játékajánlatok",
+  "lead": "A mai Steam kedvezmények a népszerű játékokra akár −{max}%-kal, plusz olcsóbb kulcsok partnerboltokból. Az árak a te régiódra vonatkoznak.",
+  "count": "{n} játék akciós",
+  "upto": "akár −{n}%",
+  "upd": "frissítve: {d}",
+  "best": "A mai legjobb ajánlatok",
+  "bestLead": "Nagy kedvezmények olyan játékokra, amivel most tényleg játszanak.",
+  "save": "Megtakarítás: {s}",
+  "buy": "Vásárlás a Steamen",
+  "key": "Olcsóbb kulcs",
+  "free": "Ingyenes",
+  "play": "Ingyenes játék a Steamen",
+  "chips": {
+   "all": "Minden ajánlat",
+   "d50": "−50% vagy több",
+   "d75": "−75% vagy több",
+   "mc": "Metacritic 80+",
+   "hit": "Legtöbbet játszott"
+  },
+  "budget": "A keretem",
+  "budgetAny": "Bármilyen ár",
+  "budgetUnder": "{p} alatt",
+  "homeT": "Játékajánlatok: olcsóbb vétel",
+  "homeLead": "Minden nap frissülő Steam kedvezmények",
+  "homeAll": "Mind a(z) {n} ajánlat"
+ },
+ "auth": {
+  "title": "Bejelentkezés a GameNexusra",
+  "lead": "A könyvtárad, XP-d és asztalaid minden eszközön.",
+  "steam": "Folytatás a Steammel",
+  "or": "vagy becenévvel",
+  "nick": "Becenév",
+  "pw": "Jelszó",
+  "in": "Bejelentkezés",
+  "new": "Új vagy itt?",
+  "create": "Fiók létrehozása",
+  "createLead": "Válassz egy becenevet és egy jelszót. Email nem szükséges.",
+  "make": "Létrehozás és bejelentkezés",
+  "passkey": "Bejelentkezés kulcskulccsal",
+  "close": "Bezárás",
+  "hi": "Bejelentkezve mint {n}",
+  "out": "Kijelentkezés",
+  "acc": "Fiókom"
+ },
+ "news": {
+  "t": "Újdonságok",
+  "h1": "Új játékkiadások",
+  "lead": "Az elmúlt hetekben megjelent játékok, a legújabbal kezdve, a legnépszerűbbekkel a tetején.",
+  "home": "Most jelent meg",
+  "days": "{n} napja",
+  "today": "Ma jelent meg",
+  "week": "Ezen a héten",
+  "month": "Ebben a hónapban"
+ },
+ "pulse": {
+  "t": "Ma a GameNexuson",
+  "hot": "Most a legtöbbet játszott",
+  "deal": "Legnagyobb kedvezmény",
+  "fresh": "Legújabb kiadás",
+  "gotd": "A nap játéka",
+  "gotdLead": "Napi egy választás, mindenkinek ugyanaz. Gyere vissza holnap a következőért.",
+  "online": "{n} játszanak most"
+ },
+ "budget": {
+  "t": "Mit vehetek…",
+  "lead": "Állíts be egy keretet, és nézd meg a beleférő legjobb akciókat.",
+  "total": "{n} játék fér bele a keretedbe"
+ }
+}
