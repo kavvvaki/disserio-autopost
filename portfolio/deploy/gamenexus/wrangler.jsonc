@@ -1,14 +1,21 @@
-// GameNexus: assets-only Worker (root, shared data, sitemaps and the 14 base locales). The other 26 locales live in
-// the shard Worker site-gamenexus-s2, whose config the export writes to dist-static/_shards/.
+// GameNexus: static assets (root, shared data, media, sitemaps and the 14 base locales) plus a small Worker for /api/*
+// (accounts, Tables, Pro) with one SQLite Durable Object. The other 26 locales live in the assets-only shard Worker
+// site-gamenexus-s2, whose config the export writes to dist-static/_shards/.
 {
   "name": "site-gamenexus",
+  "main": "worker.mjs",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "../../dist-static/gamenexus.disserio.com",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
   // The route keeps the zone-wide *.disserio.com/* route from catching this host.
   "routes": [{ "pattern": "gamenexus.disserio.com", "custom_domain": true }, { "pattern": "gamenexus.disserio.com/*", "zone_name": "disserio.com" }],
+  "observability": { "enabled": true },
   "workers_dev": false
 }

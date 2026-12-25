@@ -36,8 +36,8 @@ const RTL = new Set(['ar', 'he', 'fa']);
 const CYR = new Set(['ru', 'uk', 'kk', 'bg', 'sr']);
 const PAGES = ['method', 'about', 'privacy', 'terms', 'contact'];
 const LISTS = ['short', 'coop', 'kids', 'party'];
-const NO_ADS = new Set(['home', 'collection', 'pro', 'catalog']);
-const POP_ONLY = new Set(['guess', 'hl', 'year', 'swipe', 'roulette', 'tier', 'compare']);
+const NO_ADS = new Set(['home', 'collection', 'pro', 'catalog', 'account']);
+const POP_ONLY = new Set(['tables', 'guess', 'hl', 'year', 'swipe', 'roulette', 'tier', 'compare']);
 const PNAME = { pc: 'PC', ps: 'PlayStation', xbox: 'Xbox', switch: 'Nintendo Switch' };
 const VIBES = ['action', 'rpg', 'racing', 'adventure', 'sim', 'strategy', 'sports', 'puzzle'];
 
@@ -47,7 +47,7 @@ const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 export const urls = {
   home: (l) => `/${l}/`, game: (l, s) => `/${l}/game/${s}/`, tabletop: (l) => `/${l}/board-games/`, table: (l, s) => `/${l}/board-games/${s}/`,
   genre: (l, g) => `/${l}/genre/${g}/`, platform: (l, p) => `/${l}/platform/${p}/`, list: (l, k) => `/${l}/for/${k}/`, explore: (l) => `/${l}/explore/`,
-  calendar: (l) => `/${l}/coming-soon/`, top: (l) => `/${l}/top/`, deals: (l) => `/${l}/deals/`, play: (l) => `/${l}/play/`, guess: (l) => `/${l}/play/guess/`, hl: (l) => `/${l}/play/higher-lower/`, year: (l) => `/${l}/play/year/`, swipe: (l) => `/${l}/swipe/`, roulette: (l) => `/${l}/roulette/`, tier: (l) => `/${l}/tier-list/`, compare: (l) => `/${l}/compare/`, collection: (l) => `/${l}/my-games/`, catalog: (l) => `/${l}/games/`, pro: (l) => `/${l}/pro/`, page: (l, p) => `/${l}/${p}/`,
+  calendar: (l) => `/${l}/coming-soon/`, account: (l) => `/${l}/account/`, tables: (l) => `/${l}/tables/`, top: (l) => `/${l}/top/`, deals: (l) => `/${l}/deals/`, play: (l) => `/${l}/play/`, guess: (l) => `/${l}/play/guess/`, hl: (l) => `/${l}/play/higher-lower/`, year: (l) => `/${l}/play/year/`, swipe: (l) => `/${l}/swipe/`, roulette: (l) => `/${l}/roulette/`, tier: (l) => `/${l}/tier-list/`, compare: (l) => `/${l}/compare/`, collection: (l) => `/${l}/my-games/`, catalog: (l) => `/${l}/games/`, pro: (l) => `/${l}/pro/`, page: (l, p) => `/${l}/${p}/`,
 };
 const price = (loc) => (['ru', 'kk', 'uk'].includes(loc) ? `${PLANS.pro.kzt.toLocaleString('ru-RU')} ₸ · $${PLANS.pro.usd}` : `$${PLANS.pro.usd}`);
 const title = (g, loc) => { const t = (g.t && g.t[loc]) || g.n; return g.pmin ? t.charAt(0).toLocaleUpperCase(loc) + t.slice(1) : t; };
@@ -110,10 +110,10 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   const altLinks = al.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${path.replace(`/${loc}/`, '/en/')}">`;
   const langs = al.map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l] || l}</a>`).join('');
   const W = L.v3;
-  const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], [W.nav.play, urls.play(loc), 'play', 'joy'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
-  const tabs = [nav[0], nav[1], nav[4], nav[3], nav[7]];
+  const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], [W.nav.play, urls.play(loc), 'play', 'joy'], [L.v4.nav.tables, urls.tables(loc), 'tables', 'users'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
+  const tabs = [nav[0], nav[1], nav[4], nav[5], nav[8]];
   const cur = (k) => (page === k || (k === 'catalog' && page === 'game') || (k === 'tabletop' && page === 'table') || (k === 'explore' && ['genre', 'platform', 'list', 'calendar', 'tools', 'swipe', 'roulette', 'tier', 'compare'].includes(page)) || (k === 'play' && ['guess', 'hl', 'year'].includes(page)) ? ' aria-current="page"' : '');
-  const conf = { loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc) }, ...cfg };
+  const conf = { loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
   const ad = POP_ONLY.has(page) || NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, social: ctx.adsterra.social } : null, loc);
   const langBox = `<details class="lang"><summary aria-label="${esc(Nv.lang)}">${ico('globe')}<b>${NATIVE[loc] || loc}</b></summary><div class="lang-menu">${langs}</div></details>`;
   return `<!doctype html>
@@ -126,7 +126,8 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
 <link rel="canonical" href="${canon}">${altLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="GameNexus"><meta property="og:title" content="${esc(tt)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C16">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(+localStorage.getItem('gn-pro')>Date.now()){window.ADX_OFF=1;document.documentElement.classList.add('pro')}}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/russo-one-${CYR.has(loc) ? 'cyrillic' : 'latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://shared.akamai.steamstatic.com" crossorigin>
 ${preload ? `<link rel="preload" href="${preload}" as="image" fetchpriority="high">` : ''}
 <link rel="stylesheet" href="${assets['site.css']}">
@@ -137,14 +138,14 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <aside class="side" aria-label="${esc(Nv.menu)}">
 <a class="brand" href="${urls.home(loc)}">${MARK_()}<b>GameNexus</b><small>${esc(V.tagline)}</small></a>
 <nav class="snav">${nav.map(([t, u, k, i]) => `<a href="${u}"${cur(k)}>${ico(i)}<span>${esc(t)}</span>${k === 'collection' ? '<i class="badge" data-count hidden></i>' : ''}</a>`).join('')}</nav>
-<hr><a class="pro-link" href="${urls.pro(loc)}">${ico('crown')}<span>${esc(Nv.pro)}</span></a>
+<hr><a class="pro-link" href="${urls.pro(loc)}">${ico('crown')}<span><b>${esc(Nv.pro)}</b><small>${esc(L.v4.pro.banner)}</small></span></a>
 <div class="side-foot">${langBox}</div>
 </aside>
 <div class="main">
 <header class="topbar">
 <a class="m-brand" href="${urls.home(loc)}" aria-label="GameNexus">${MARK_()}<span>GameNexus</span></a>
 <form class="search" role="search" action="${urls.catalog(loc)}" data-search>${ico('search')}<input type="search" name="q" placeholder="${esc(V.search.ph)}" aria-label="${esc(L.common.search)}" autocomplete="off" enterkeyhint="search"><div class="sugg" data-sugg hidden role="listbox"></div></form>
-<a class="lvl" href="${urls.play(loc)}" data-lvl hidden><i></i><b data-lvl-n></b></a>
+<a class="lvl" href="${urls.play(loc)}" data-lvl hidden><i></i><b data-lvl-n></b></a><a class="acc-btn" href="${urls.account(loc)}" data-acc>${ico('users2')}<span data-acc-n>${esc(L.v4.nav.login)}</span></a>
 ${langBox}
 </header>
 <main id="main" class="page">${body}</main>
@@ -233,6 +234,8 @@ ${hot.length ? `<section class="sec"><div class="sec-head"><h2>${ico('tag')}${es
 <div class="sec home-mid"><section><div class="sec-head"><h2>${ico('trophy')}${esc(W.top.tabs.mc)}</h2><a class="more" href="${urls.top(loc)}#mc">${esc(W.online.all)}${ARROW}</a></div>${mosaic(ctx, best)}</section>
 <section class="toplist"><div class="sec-head"><h2>${ico('crown')}${esc(V.top.t)}</h2></div><p class="sec-note">${esc(V.top.note)}</p><ol>${top.map((g) => { const cv = coverOf(MEDIA[g.id]); return `<li><a href="${gameHref(ctx, g)}"><img src="${esc(cv ? cv.src : IMG(`g-${lead(g)}`))}" alt="" loading="lazy" width="42" height="56" referrerpolicy="no-referrer"><span><b>${esc(title(g, loc))}</b><small>${esc(L.groups[lead(g)][0])} · ${esc(g.d.slice(0, 4))}</small></span><i class="go">${ico('arrow')}</i></a></li>`; }).join('')}</ol></section></div>
 <section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(W.tools.t)}</h2></div><div class="tools">${tools.map(([i, t, d, u]) => `<a class="tool" href="${u}"><span class="tool-i">${ico(i)}</span><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div></section>
+<a class="sec proband" href="${urls.pro(loc)}">${ico('crown')}<span><b>GameNexus Pro</b><small>${esc(L.v4.pro.banner)}</small></span><em class="btn orange">${esc(L.v4.pro.bannerBtn)}${ARROW}</em></a>
+<a class="sec proband tables-band" href="${urls.tables(loc)}">${ico('users')}<span><b>${esc(L.v4.tbl.h1)}</b><small>${esc(L.v4.tbl.lead)}</small></span><em class="btn violet">${esc(L.v4.tbl.create)}${ARROW}</em></a>
 <div class="sec banners"><a class="banner" href="${urls.tabletop(loc)}"><img src="${IMG('board')}" alt="" loading="lazy" width="1376" height="768"><h2>${esc(V.board.t)}</h2><p>${esc(V.board.s)}</p><span class="btn white">${esc(V.board.c)}${ARROW}</span></a>
 <a class="banner violet" href="${urls.pro(loc)}"><img src="${IMG('pro')}" alt="" loading="lazy" width="1376" height="768"><h2>${esc(V.pro.t)}</h2><p>${esc(V.pro.s)}</p><span class="btn orange">${esc(V.pro.c)}${ARROW}</span></a></div>
 <section class="sec"><div class="sec-head"><h2>${ico('cal')}${esc(H.upTitle)}</h2><a class="more" href="${urls.calendar(loc)}">${esc(H.upAll)}${ARROW}</a></div><p class="sec-note">${esc(H.upLead)}</p>
@@ -391,15 +394,36 @@ function catalogPage(ctx) {
 }
 
 function proPage(ctx) {
-  const { loc, L } = ctx; const P2 = L.pro;
-  const body = `<header class="phead img"><img src="${IMG('pro')}" alt="" width="1376" height="768"><h1>${esc(P2.h1)}</h1><p class="lead">${esc(P2.lead)}</p></header>
-<div class="wrapn"><div class="rbox"><ul class="ticks">${P2.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-<div class="rprice"><b>${esc(fill(P2.price, { p: price(loc) }))}</b>${PAY.on ? '' : `<p class="off">${esc(P2.off)}</p>`}</div></div><p class="hint" style="margin-top:14px">${esc(P2.refund)}</p></div>`;
-  return shell(ctx, { title: P2.title, description: P2.description, path: urls.pro(loc), body, page: 'pro' });
+  const { loc, L } = ctx; const P4 = L.v4.pro; const kz = PAY.kaspi;
+  const body = `<header class="phead img"><img src="${IMG('pro')}" alt="" width="1376" height="768"><h1>${esc(P4.h1)}</h1><p class="lead">${esc(P4.lead)}</p></header>
+<div class="pro-grid" data-pro>
+<section class="rbox pro-box"><ul class="ticks">${P4.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="rprice"><b>${esc(fill(P4.price, { p: price(loc) }))}</b><p class="hint" data-pro-state></p></div></section>
+<section class="pay-box"><p class="pay-need hint" data-pay-need hidden>${esc(P4.needLogin)} <a href="${urls.account(loc)}">${esc(L.v4.nav.login)}</a></p>
+${kz ? `<div class="pay kaspi"><h2>${esc(P4.kaspi)} · ${esc(PLANS.pro.kzt.toLocaleString('ru-RU'))} ₸</h2><p>${esc(P4.kaspiNote)}</p><a class="btn kaspi-btn lg" href="${esc(kz)}" target="_blank" rel="noopener">${esc(P4.kaspi)}${ARROW}</a>
+<form class="kaspi-form" data-kaspi><input name="note" maxlength="200" required placeholder="${esc(P4.kaspiAsk)}" aria-label="${esc(P4.kaspiAsk)}"><button class="btn soft">${esc(P4.kaspiSend)}</button></form><p class="hint" data-kaspi-ok hidden>${esc(P4.kaspiSent)}</p></div>` : ''}
+<div class="pay card"><h2>${esc(P4.card)} · $${PLANS.pro.usd}</h2>${PAY.on && PAY.paddle?.pro ? `<button type="button" class="btn violet lg" data-paddle>${esc(P4.cardBtn)}${ARROW}</button>` : `<p class="hint">${esc(P4.cardSoon)}</p>`}</div>
+<p class="hint">${esc(P4.refund)}</p></section></div>`;
+  return shell(ctx, { title: `${P4.title} | GameNexus`, description: `${P4.lead} ${P4.items.join('. ')}.`.slice(0, 300), path: urls.pro(loc), body, page: 'pro' });
+}
+
+function accountPage(ctx) {
+  const { loc, L } = ctx; const A = L.v4.acc;
+  const body = `<header class="phead slim"><h1>${esc(A.h1)}</h1><p class="lead">${esc(A.lead)}</p></header>
+<section class="app acc" data-app="account"><div class="acc-load gq-skel" style="position:relative;height:120px;border-radius:18px"></div></section>`;
+  return shell(ctx, { title: `${A.title} | GameNexus`, description: A.lead, path: urls.account(loc), body, page: 'account', robots: 'noindex,follow' });
+}
+
+function tablesPage(ctx) {
+  const { loc, L } = ctx; const T4 = L.v4.tbl; const pg = byOnline().filter((g) => MEDIA[g.id]?.hero);
+  const body = `<header class="phead img">${pg[6] ? `<img src="${esc(heroOf(MEDIA[pg[6].id]))}" alt="">` : ''}<p class="crumb"><a href="${urls.home(loc)}">GameNexus</a> / ${esc(T4.t)}</p><h1>${esc(T4.h1)}</h1><p class="lead">${esc(T4.lead)}</p></header>
+<ol class="how3">${T4.how.map((x, i) => `<li><b>${i + 1}</b><span>${esc(x)}</span></li>`).join('')}</ol>
+<section class="app tbl" data-app="tables"><div class="gq-skel" style="position:relative;height:120px;border-radius:18px"></div></section>
+<p class="hint">${esc(T4.rules)}</p>`;
+  return shell(ctx, { title: `${T4.h1} | GameNexus`, description: T4.lead, path: urls.tables(loc), body, page: 'tables', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [T4.t, urls.tables(loc)]])] });
 }
 
 function simplePage(ctx, p) {
-  const { loc, L } = ctx; const [h, ...paras] = L.pages[p];
+  const { loc, L } = ctx; const [h, ...paras] = (p === 'privacy' || p === 'terms') && L.v4?.[p] ? L.v4[p] : L.pages[p];
   const extra = p === 'method' ? [L.v2.ai] : [];
   return shell(ctx, { title: `${h} — GameNexus`, description: paras[0].slice(0, 160), path: urls.page(loc, p), body: `<header class="phead"><h1>${esc(h)}</h1></header><div class="prose wrapn">${[...paras, ...extra].map((x) => `<p>${esc(x)}</p>`).join('')}</div>`, page: 'simple' });
 }
@@ -429,6 +453,7 @@ function dealsPage(ctx) {
   const body = `${head3(ctx, D.h1, D.lead, D.t, `<p class="hint" data-upd>${esc(fill(D.upd, { d: fmtSnap(loc, META.pr || META.on) }))}</p>`, bigHero())}
 <form class="fbar" data-dfilter onsubmit="return false"><input type="search" name="q" placeholder="${esc(D.search)}" aria-label="${esc(D.search)}"><select name="s" aria-label="${esc(L.catalog.filters)}">${Object.entries(D.sort).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select>${regionSel(ctx)}</form>
 <p class="count" data-dcount>${esc(fill(L.genre.count, { n: gs.length }))}</p>
+<details class="howbox"><summary>${esc(L.v4.deals.howT)}</summary>${L.v4.deals.how.map((x) => `<p>${esc(x)}</p>`).join('')}</details>
 <ul class="tiles" data-dgrid>${gs.map(dtile).join('')}</ul><p class="deal-none" data-dnone hidden>${esc(D.none)}</p>
 ${free.length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(D.free)}</h2></div>${rail(ctx, free.map((g) => railTile(ctx, g, onLine(ctx, MEDIA[g.id]))).join(''))}</section>` : ''}`;
   return shell(ctx, { title: `${D.h1} | GameNexus`, description: D.lead, path: urls.deals(loc), body, page: 'deals', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [D.t, urls.deals(loc)]])] });
@@ -480,8 +505,8 @@ export function notFound(ctx) {
   return shell(ctx, { title: `${h} — GameNexus`, description: t, path: `/${loc}/404/`, body: `<section class="nf"><h1>${esc(h)}</h1><p class="lead">${esc(t)}</p><a class="btn violet lg" href="${urls.home(loc)}">${esc(b)}</a></section>`, robots: 'noindex', page: 'nf' });
 }
 
-const indexUrls = (l) => [urls.home(l), urls.tabletop(l), urls.calendar(l), urls.catalog(l), urls.explore(l), urls.top(l), urls.deals(l), urls.play(l), urls.guess(l), urls.hl(l), urls.year(l), urls.swipe(l), urls.roulette(l), urls.tier(l), urls.compare(l), urls.pro(l), ...GROUPS.map((g) => urls.genre(l, g)), ...['pc', 'ps', 'xbox', 'switch', 'mobile'].map((p) => urls.platform(l, p)), ...LISTS.map((k) => urls.list(l, k)), ...PAGES.map((p) => urls.page(l, p)), ...GAMES.slice(0, PAGE_GAMES).map((g) => urls.game(l, g.s)), ...TABLE.slice(0, PAGE_TABLE).map((g) => urls.table(l, g.s))];
-const pageUrls = (l) => [...indexUrls(l), urls.collection(l)];
+const indexUrls = (l) => [urls.home(l), urls.tabletop(l), urls.calendar(l), urls.catalog(l), urls.explore(l), urls.top(l), urls.deals(l), urls.play(l), urls.tables(l), urls.guess(l), urls.hl(l), urls.year(l), urls.swipe(l), urls.roulette(l), urls.tier(l), urls.compare(l), urls.pro(l), ...GROUPS.map((g) => urls.genre(l, g)), ...['pc', 'ps', 'xbox', 'switch', 'mobile'].map((p) => urls.platform(l, p)), ...LISTS.map((k) => urls.list(l, k)), ...PAGES.map((p) => urls.page(l, p)), ...GAMES.slice(0, PAGE_GAMES).map((g) => urls.game(l, g.s)), ...TABLE.slice(0, PAGE_TABLE).map((g) => urls.table(l, g.s))];
+const pageUrls = (l) => [...indexUrls(l), urls.collection(l), urls.account(l)];
 export async function route(ctx, path) {
   ctx.L.meta.loc = ctx.loc;
   const rest = path.replace(`/${ctx.loc}/`, '').replace(/\/$/, '');
@@ -492,6 +517,8 @@ export async function route(ctx, path) {
   if (rest === 'games') return { html: catalogPage(ctx) };
   if (rest === 'explore') return { html: explorePage(ctx) };
   if (rest === 'top') return { html: topPage(ctx) };
+  if (rest === 'account') return { html: accountPage(ctx) };
+  if (rest === 'tables') return { html: tablesPage(ctx) };
   if (rest === 'deals') return { html: dealsPage(ctx) };
   if (rest === 'play') return { html: playHub(ctx) };
   if (rest === 'play/guess') return { html: guessPage(ctx) };
@@ -524,6 +551,8 @@ export function llmsTxt(origin, locales) {
 export function extraFiles(locales) {
   const files = {};
   try { files['og.png'] = readFileSync(new URL('./brand/og.png', import.meta.url)); } catch { /* made later */ }
+  for (const f of ['favicon.ico', 'apple-touch-icon.png']) files[f] = readFileSync(new URL(`./brand/${f}`, import.meta.url));
+  files['admin/index.html'] = readFileSync(new URL('./app/admin.html', import.meta.url));
   const dir = new URL('./brand/img/', import.meta.url);
   for (const f of readdirSync(dir)) if (f.endsWith('.webp')) files[`img/${f}`] = readFileSync(new URL(f, dir));
   for (const l of locales) {

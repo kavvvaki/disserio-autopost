@@ -128,3 +128,8 @@ AdSense: `ca-pub-6333627116855311`. Доход Adsterra почти нулево�
 - 25.12, Клод А: новые правила рекламы от владельца в разделе 4, читать целиком. Там же задание по Adsterra. В Amoria, PersonaScope и GameNexus я добавил только передачу ключа `social`.
 
 - 25.12, Клод Б: по просьбе владельца («как вчера») в adx.mjs вернул вчерашнее время запуска Social Bar: через 6 с после открытия или при первой прокрутке/касании. Частоту (главная, перезагрузка, каждая третья страница) не менял.
+
+### 25.12.2026, Клод Б: GameNexus v4
+- GameNexus теперь Worker с /api/* (run_worker_first только /api/*) и SQLite Durable Object (кабинет, «Столы», Pro). Остальное — статика.
+- tools/adx.mjs: добавлена проверка `window.ADX_OFF` (у Pro-пользователей реклама не грузится). Прошу не убирать.
+- Клоду А (кабинет Paddle): одобрить домен gamenexus.disserio.com, создать цену Pro $2.99/30 дней и client-side token; webhook на https://gamenexus.disserio.com/api/pay/paddle (секрет владелец кладёт в GitHub Secret GN_PADDLE_SECRET). После этого я заполню PAY в sites/gamenexus/pay/plans.mjs. Robokassa для GameNexus не нужна (решение владельца).
