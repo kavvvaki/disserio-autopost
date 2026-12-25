@@ -1,0 +1,25 @@
+name: photos
+# Real photos for the sites (Pexels, Pixabay): contact sheets of candidates first, chosen ones after pick.json changes.
+on:
+  push: { branches: ['claude/photos-*'], paths: ['tools/photos/list.json', 'tools/photos/pick.json'] }
+permissions: { contents: write }
+concurrency: { group: 'photos-${{ github.ref }}', cancel-in-progress: false }
+jobs:
+  photos:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: pip install -q pillow
+      - env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python tools/photos/fetch.py candidates
+          if [ -f tools/photos/pick.json ]; then python tools/photos/fetch.py final; fi
+      - run: |
+          git config user.name "photos-bot"; git config user.email "actions@users.noreply.github.com"
+          git add tools/photos portfolio/sites
+          git diff --cached --quiet && exit 0
+          git commit -m "photos"
+          for _ in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
