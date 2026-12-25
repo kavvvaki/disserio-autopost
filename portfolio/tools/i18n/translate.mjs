@@ -27,12 +27,16 @@ const tags = (s) => (String(s).match(/<[^>]+>/g) || []).length;
 const entries = flat(en).filter(([p]) => p[0] !== 'meta');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const SYSTEM = (lang) => `You translate the interface of GameNexus, a free site that helps people pick video games and board games for tonight (charts, deals, mini-games, board-game tables with friends, a one-time Pro upgrade).
+const ABOUT = {
+  gamenexus: 'GameNexus, a free site that helps people pick video games and board games for tonight (charts, deals, mini-games, board-game tables with friends, a one-time Pro upgrade)',
+  pastimo: 'Pastimo, a free site that helps people choose a hobby they will keep: a six-question match, honest start costs, starter kits and a 30-day plan for each hobby. Texts include hobby names, short descriptions, kit items and plan steps; translate hobby names with the usual name in that language',
+};
+const SYSTEM = (lang) => `You translate the interface and content of ${ABOUT[site] || site}.
 Translate every value of the JSON object from English into ${lang}. Return a JSON object with exactly the same keys.
 Rules:
 - Natural, friendly, short UI language a native gamer would write; not literal, not formal. Keep button labels short.
 - Keep every {placeholder} exactly as is (same braces and name). Keep HTML tags, URLs, emoji and punctuation symbols like → as they are.
-- Do not translate brand and product names: GameNexus, Steam, PlayStation, Xbox, Switch, Pro, Kaspi, Paddle, Discord, Google, Wikidata, BoardGameGeek, Wikimedia Commons, Instant Gaming, CC0, CC BY-SA.
+- Do not translate brand and product names: Pastimo, GameNexus, Steam, PlayStation, Xbox, Switch, Pro, Kaspi, Paddle, Discord, Google, Wikidata, BoardGameGeek, Wikimedia Commons, Instant Gaming, CC0, CC BY-SA.
 - Use the usual gaming terms of that language (for genres such as roguelike, use the term players actually use).
 - Values that are only a symbol, number or code stay unchanged.`;
 
