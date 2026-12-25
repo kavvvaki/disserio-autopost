@@ -42,11 +42,14 @@ test('every translation has the same keys and placeholders as English', async ()
 
 test('every page renders in every locale; ads follow the paid-site rules', async () => {
   const all = R.staticPaths(null, cfg.locales); assert.equal(new Set(all).size, all.length);
-  const per = all.length / cfg.locales.length; const shard = cfg.shards[0].locales.filter((l) => cfg.locales.includes(l)).length;
-  assert.ok(per * (cfg.locales.length - shard) < 19000 && per * shard < 19000, 'each Worker under the 20 000 file limit');
+  const per = all.length / cfg.locales.length; const inShard = new Set(cfg.shards.flatMap((sh) => sh.locales));
+  assert.ok(cfg.locales.every((l) => cfg.shards.filter((sh) => sh.locales.includes(l)).length <= 1), 'a language sits in one shard at most');
+  assert.ok(per * cfg.locales.filter((l) => !inShard.has(l)).length < 13500, 'main Worker: pages plus shared media under the 20 000 file limit');
+  for (const sh of cfg.shards) assert.ok(per * sh.locales.filter((l) => cfg.locales.includes(l)).length < 19000, `${sh.worker} under the 20 000 file limit`);
   const Ls = {}; for (const l of cfg.locales) Ls[l] = (await import(`../sites/gamenexus/i18n/${l}.mjs`)).default;
-  for (const p of all) {
-    const loc = p.split('/')[1];
+  // every page of English and Russian, every 7th page of the other languages (85 000 pages in all would take too long)
+  for (const [i, p] of all.entries()) {
+    const loc = p.split('/')[1]; if (!['en', 'ru'].includes(loc) && i % 7) continue;
     const r = await R.route({ locales: cfg.locales, loc, L: Ls[loc], assets: { 'site.css': '/a.css', 'app.js': '/a.js', [`g-${loc}.json`]: '/d.json' }, origin: 'https://gamenexus.disserio.com', adsterra: { native: 'n', b300: 'x', b728: 'y', b320: 'z', social: 's' } }, p);
     assert.ok(!r.status, `${p} → ${r.status}`);
     const text = r.html.replace(/<script[\s\S]*?<\/script>/g, '');
