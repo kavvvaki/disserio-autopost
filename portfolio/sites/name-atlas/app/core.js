@@ -36,7 +36,7 @@ export const icon = (n) => ({
   stop: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>',
   x: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
 }[n] || '');
-export const SERIES = ['#2F5BEA', '#7A5AF8', '#E4572E', '#1B1F2A'];
+export const SERIES = ['#4C74F5', '#9A7BFF', '#E4572E', '#7C8497'];
 
 // ---- local storage (collections, compare) ----
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };

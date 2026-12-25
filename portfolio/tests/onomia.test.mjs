@@ -95,5 +95,5 @@ test('one locale per Worker, each under 19,500 files', () => {
   const main = cfg.locales.filter((l) => !cfg.shards.some((s) => s.locales.includes(l)));
   assert.deepEqual(main, ['en']);
   assert.ok(per.get('en') + 1600 < 19500, 'main worker with shared data');
-  for (const s of cfg.shards) { assert.equal(s.locales.length, 1); assert.ok(per.get(s.locales[0]) + 300 < 19500, s.worker); }
+  for (const s of cfg.shards) { assert.ok(s.locales.length <= 4); assert.ok(s.locales.reduce((a, l) => a + per.get(l) + 170, 0) < 19500, s.worker); }
 });

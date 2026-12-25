@@ -3,10 +3,12 @@
 // Pages per locale: home, name article (documented names), client article (all other names), letters of the
 // locale's alphabet, countries, collections, data stories, today, map / trends / sound / network / finder /
 // compare / shortlist tools, search results, info pages, 404. Browser data comes from extraFiles().
+import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { readFileSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import { ui, hasUI } from './i18n/ui.mjs';
+import { kept } from './kept.mjs';
 import { RECORDS, BY, PAGES, POPMETA, GEO, popFacts, shardOf, SHARDS, syllables, fold, originCounts } from './data.mjs';
 import { countries, countryBy, latestTop, registersOf, REG_ISO, COUNTRY_LANG, collections, collectionBy, stories, storyBy, dailyList, dayIndex } from './insights.mjs';
 
@@ -25,7 +27,7 @@ const _lf = new Map();
 export const listJoin = (arr, loc) => { if (!arr.length) return ''; let f = _lf.get(loc); if (!f) { try { f = new Intl.ListFormat(loc, { style: 'long', type: 'conjunction' }); } catch { f = { format: (a) => a.join(', ') }; } _lf.set(loc, f); } return f.format(arr); };
 
 export const urls = {
-  home: (l) => `/${l}/`, name: (l, k) => `/${l}/name/${k}/`, shell: (l, k) => `/${l}/name/?n=${encodeURIComponent(k)}`,
+  home: (l) => `/${l}/`, name: (l, k) => (kept(l).has(k) ? `/${l}/name/${k}/` : urls.shell(l, k)), shell: (l, k) => `/${l}/name/?n=${encodeURIComponent(k)}`,
   tool: (l, t) => `/${l}/${t}/`, letter: (l, x) => `/${l}/names/${x}/`, names: (l) => `/${l}/names/`,
   countries: (l) => `/${l}/countries/`, country: (l, iso) => `/${l}/country/${iso.toLowerCase()}/`,
   collections: (l) => `/${l}/collections/`, collection: (l, s) => `/${l}/collection/${s}/`,
@@ -159,14 +161,14 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
   const F = U.foot;
   const col = (h, items) => `<nav aria-label="${esc(h)}"><b>${esc(h)}</b>${items.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</nav>`;
   return `<!doctype html>
-<html lang="${loc}"${RTL.has(loc) ? ' dir="rtl"' : ''}>
+<html lang="${loc}"${RTL.has(loc) ? ' dir="rtl"' : ''} data-theme="light">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}"><link rel="canonical" href="${canon}">${alt}
 ${robots ? `<meta name="robots" content="${robots}">` : ''}<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:site_name" content="Onomia"><meta property="og:locale" content="${U.meta.og}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/literata-${locScript(loc) === 'Cyrl' ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${assets['site.css']}">
+${themeHead('ono.theme')}<link rel="stylesheet" href="${assets['site.css']}">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}
 </head>
 <body class="${section ? `s-${section}` : ''}">
@@ -176,7 +178,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <nav class="nav" id="nav" aria-label="${esc(U.site.menu)}">${nav.map(([k, u, t]) => `<a href="${u}"${section === k ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
 <div class="tsearch">${section === 'home' || section === 'search' ? '' : searchForm(U, loc, false)}</div>
 <a class="savedlink" href="${urls.tool(loc, 'saved')}" aria-label="${esc(U.nav.saved)}">${icon('save')}<span data-saved-count></span></a>
-<details class="lang"><summary aria-label="${esc(U.site.lang)}">${icon('globe')}<span>${loc.toUpperCase()}</span></summary><div class="langs">${langMenu}</div></details>
+${themeButton(loc, 'th')}<details class="lang"><summary aria-label="${esc(U.site.lang)}">${icon('globe')}<span>${loc.toUpperCase()}</span></summary><div class="langs">${langMenu}</div></details>
 <button class="burger" type="button" aria-label="${esc(U.site.menu)}" aria-controls="nav" aria-expanded="false" data-burger>${icon('menu')}</button>
 </div></header>
 <main id="main">${body}</main>
@@ -391,7 +393,7 @@ ${faq.length ? `<section class="pblock pfaq"><h2>${esc(V.prof.faq)}</h2>${faq.ma
   const description = fill(P.description, { name, gender: GL(U, r.g).toLocaleLowerCase(loc), origin: lng.length ? fill(P.descOrigin, { lng: listJoin(lng.slice(0, 3), loc) }) : '', pop: popCCs.length ? fill(P.descPop, { cc: listJoin(popCCs.map((cc) => regLabel(cc, loc, U)), loc) }) : '' });
   const ld = [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'DefinedTerm', name, inDefinedTermSet: 'Onomia', url: ctx.origin + urls.name(loc, r.k), sameAs: r.q.slice(0, 3).map((q) => `https://www.wikidata.org/wiki/${q}`), ...(wpLoc ? { description: wpLoc[1][1].slice(0, 300) } : {}) }];
   if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  return shell(ctx, { title: fill(P.title, { name }), description, path: urls.name(loc, r.k), alts: alt(ctx, (l) => urls.name(l, r.k)), body, ld, section: 'profile' });
+  return shell(ctx, { title: fill(P.title, { name }), description, path: urls.name(loc, r.k), alts: ctx.locales.filter((l) => kept(l).has(r.k)).map((l) => [l, urls.name(l, r.k)]), body, ld, section: 'profile' });
 }
 function shellProfile(ctx) {
   const { loc } = ctx; const U = ui(loc);
@@ -624,7 +626,8 @@ function methodExtra(loc, U) {
 }
 export function notFound(ctx) {
   const U = ui(ctx.loc);
-  const body = `<section class="info nf"><div class="wrap narrow"><p class="nfword" aria-hidden="true">404</p><h1>${esc(U.nf.h1)}</h1><p>${esc(U.nf.body)}</p>${searchForm(U, ctx.loc, true)}<p><a class="btn" href="${urls.home(ctx.loc)}">${esc(U.nf.home)}</a></p></div></section>`;
+  // A name without a page in this language opens in the live profile of the same language.
+  const body = `<script>(function(m){if(m)location.replace('/'+m[1]+'/name/?n='+encodeURIComponent(decodeURIComponent(m[2])))})(/^\\/([a-z]{2})\\/name\\/([^/]+)\\/?$/.exec(location.pathname))</script><section class="info nf"><div class="wrap narrow"><p class="nfword" aria-hidden="true">404</p><h1>${esc(U.nf.h1)}</h1><p>${esc(U.nf.body)}</p>${searchForm(U, ctx.loc, true)}<p><a class="btn" href="${urls.home(ctx.loc)}">${esc(U.nf.home)}</a></p></div></section>`;
   return shell(ctx, { title: U.nf.title, description: U.nf.body, path: `/${ctx.loc}/404/`, body, robots: 'noindex' });
 }
 
@@ -667,7 +670,7 @@ export function staticPaths(_, locales) {
     for (const s of stories()) out.push(`/${l}/story/${s.slug}/`);
     for (const t of TOOLS) out.push(`/${l}/${t}/`);
     for (const p of PAGE_SLUGS) out.push(`/${l}/${p}/`);
-    for (const r of PAGES) out.push(`/${l}/name/${r.k}/`);
+    for (const r of PAGES) if (kept(l).has(r.k)) out.push(`/${l}/name/${r.k}/`);
   }
   return out;
 }

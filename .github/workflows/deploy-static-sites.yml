@@ -3,7 +3,7 @@ name: deploy-static-sites
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/color-lab/**', 'portfolio/sites/space-atlas/**', 'portfolio/sites/fungi-atlas/**', 'portfolio/sites/normal-office/**', 'portfolio/sites/corporate-bs/**', 'portfolio/sites/spend-it-all/**', 'portfolio/sites/amoria/**', 'portfolio/sites/name-atlas/**', 'portfolio/tools/static/export.mjs', 'portfolio/tools/adtext.mjs', 'portfolio/tools/adx.mjs', 'portfolio/deploy/**', '.github/workflows/deploy-static-sites.yml']
+    paths: ['portfolio/sites/color-lab/**', 'portfolio/sites/space-atlas/**', 'portfolio/sites/fungi-atlas/**', 'portfolio/sites/normal-office/**', 'portfolio/sites/corporate-bs/**', 'portfolio/sites/spend-it-all/**', 'portfolio/sites/amoria/**', 'portfolio/sites/name-atlas/**', 'portfolio/tools/static/export.mjs', 'portfolio/tools/adtext.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/words.mjs', 'portfolio/tools/locale.mjs', 'portfolio/deploy/**', '.github/workflows/deploy-static-sites.yml']
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
@@ -34,9 +34,9 @@ jobs:
       - run: node --test tests/${{ matrix.test }}.test.mjs
       - run: node tools/static/export.mjs ${{ matrix.site }}
         if: ${{ !matrix.perlocale }}
-      # Big sites: one locale at a time (each locale is its own Worker), so the runner never holds the whole site.
-      # The first locale is the main Worker's: it carries the shared data, sitemaps and the root.
-      - name: Build and deploy one locale at a time
+      # Big sites: one Worker at a time (the locales of a shard are built together), so the runner never holds the whole site.
+      # The first group is the main Worker's: it carries the shared data, sitemaps and the root.
+      - name: Build and deploy one Worker at a time
         if: ${{ matrix.perlocale }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -45,7 +45,7 @@ jobs:
           DEPLOY: ${{ matrix.deploy }}
         run: |
           first=1
-          for l in $(node -e "import('./sites/' + process.env.SITE + '/site.config.mjs').then((m) => console.log(m.default.locales.join(' ')))"); do
+          for l in $(node -e "import('./sites/' + process.env.SITE + '/site.config.mjs').then((m) => { const c = m.default, s = c.shards.map((x) => x.locales); console.log([c.locales.filter((l) => !s.flat().includes(l)), ...s].map((x) => x.join()).join(' ')); })"); do
             RENDER_LOCALES=$l node tools/static/export.mjs "$SITE"
             if [ -n "$first" ]; then npx wrangler deploy --config "deploy/$DEPLOY/wrangler.jsonc"; first=; fi
             for c in dist-static/_shards/*.jsonc; do if [ -f "$c" ]; then node tools/static/free-routes.mjs "$c"; npx wrangler deploy --config "$c"; fi; done

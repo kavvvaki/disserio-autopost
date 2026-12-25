@@ -1,8 +1,8 @@
 import { ALL_LOCALES } from './render.mjs';
 // Onomia v3: static export to assets-only Workers (tools/static/export.mjs). Later locales move to shard Workers
 // bound to /<locale>/* routes so every Worker stays under the 20,000-file limit.
-// v3: ~13,600 files per locale, so one locale per Worker (limit 20,000 files).
-const per = 1; const main = ALL_LOCALES.slice(0, 1); const rest = ALL_LOCALES.slice(1);
+// English has all 13,100 names; the other languages ~4,200 each (kept.mjs), so four of them fit one Worker (limit 20,000 files).
+const per = 4; const main = ALL_LOCALES.slice(0, 1); const rest = ALL_LOCALES.slice(1);
 const shards = []; for (let i = 0; i < rest.length; i += per) shards.push({ worker: `site-onomia-s${shards.length + 2}`, locales: rest.slice(i, i + per) });
 export default {
   id: 'name-atlas',

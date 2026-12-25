@@ -199,6 +199,8 @@ const rows = (list) => `<dl class="facts">${list.filter(([, v]) => v != null && 
 const liveBox = (L, ra, dec) => `<section class="live" data-live data-ra="${ra}" data-dec="${dec}"><h2>${esc(L.live.title)}</h2><p class="live-where" data-where></p><dl class="live-grid"><div><dt>${esc(L.live.rise)}</dt><dd data-rise>—</dd></div><div><dt>${esc(L.live.transit)}</dt><dd data-transit>—</dd></div><div><dt>${esc(L.live.set)}</dt><dd data-set>—</dd></div><div><dt>${esc(L.live.alt)}</dt><dd data-alt>—</dd></div></dl><p class="live-note" data-note>${esc(L.live.today)}</p><button class="btn ghost" type="button" data-locate>${esc(L.home.locate)}</button></section>`;
 
 // ---------- star page ----------
+// Two parts of one double star may share a name: their titles carry the catalogue number.
+const TWINS = {}; const twin = (loc) => (TWINS[loc] ||= (() => { const seen = new Set(), two = new Set(); for (const s of STARS) { const n = nameOf(s, loc); (seen.has(n) ? two : seen).add(n); } return two; })());
 function starPage(ctx, s) {
   const { loc, L } = ctx; const T = L.star; const c = CON[s.con]; const name = nameOf(s, loc); const cn = conName(s.con, loc);
   const ly = lyOf(s); const { cls, lum: lc } = spec(s); const temp = tempOf(s); const rad = radiusOf(s); const vis = visibility(s.dec);
@@ -311,7 +313,7 @@ ${moonExtra}</div>
 <aside class="obj-side"><section><h2>${esc(T.facts)}</h2>${facts}</section></aside>
 </div>
 <section class="wrap band"><h2>${esc(Y.grid)}</h2><ul class="bodies">${others.map((x) => bodyTile(ctx, x)).join('')}</ul></section></article>`;
-  return shell(ctx, { title: fill(T.title, { name }), description: fill(T.description, { name }), path: urls.body(loc, b), alts: alt(ctx, (l) => urls.body(l, b)), body, accent: ACCENT[b], obs: ORDER.includes(b), ld: [crumbLd(ctx, items)], live: { ecl: ECL, ...(ORDER.includes(b) ? { obs: obsCfg(ctx, 'planet', b) } : {}) } });
+  return shell(ctx, { title: b === 'earth' ? `${name}: ${[T.rows.diam, T.rows.sunDist, T.rows.year, T.rows.day].map((x) => x.replace(/\s*[(（].*/, '')).join(', ').toLocaleLowerCase(loc)} — Stellary` : fill(T.title, { name }), description: fill(T.description, { name }), path: urls.body(loc, b), alts: alt(ctx, (l) => urls.body(l, b)), body, accent: ACCENT[b], obs: ORDER.includes(b), ld: [crumbLd(ctx, items)], live: { ecl: ECL, ...(ORDER.includes(b) ? { obs: obsCfg(ctx, 'planet', b) } : {}) } });
 }
 const PLANET_SET = new Set(PLANETS);
 const bodyTile = (ctx, b) => { const F = BODY[b]; return `<li><a class="body-tile${b === 'earth' ? ' home' : ''}" href="${urls.body(ctx.loc, b)}">${orb(b, 200, 'sm')}<b>${esc(ctx.L.planets.names[b])}</b><small>${nf(ctx.loc, F.diam)} ${esc(ctx.L.units.km)}</small></a></li>`; };
