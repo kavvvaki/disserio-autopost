@@ -140,3 +140,5 @@ body{padding-bottom:74px}.tabbar{display:grid;grid-template-columns:repeat(5,1fr
 .sec-h{flex-wrap:wrap}@media (max-width:640px){.more{white-space:normal;font-size:14px;padding:8px 14px}}
 html,body{overflow-x:clip}
 [hidden]{display:none!important}.rc-a{align-items:center}
+.ph-ico{background:var(--g,linear-gradient(135deg,#EDE7FF,#FFE4CF))!important}.ph-ico img{width:46%;max-width:150px;height:auto;filter:drop-shadow(0 14px 18px rgba(60,40,140,.25));transition:transform .3s}.hc:hover .ph-ico img,.hr:hover .ph-ico img{transform:scale(1.08) rotate(-4deg)}
+.hc .ph-ico{place-items:start center!important;padding-top:6%}.hc .ph-ico img{width:40%}

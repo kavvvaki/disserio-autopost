@@ -48,7 +48,7 @@ if (quiz) {
     if (['h', 'm', 'b'][a[4]] === h.mo) { s += 3; why.push('mode'); }
     const fast = [1, 14, 99][a[5]]; if (h.days <= fast) { s += 1.5; if (a[5] < 2) why.push('fast'); } else s -= 1.5;
     return [s - h.lvl * 0.3, why]; };
-  const card = (h, why) => `<article class="rc">${h.ph ? `<img src="/img/h/${h.s}.webp" alt="" loading="lazy" width="720" height="480">` : `<span class="ph-ico"><img src="/img/cat/${h.c}.webp" alt="" width="96" height="96"></span>`}
+  const card = (h, why) => `<article class="rc">${h.ph === 1 ? `<img src="/img/h/${h.s}.webp" alt="" loading="lazy" width="720" height="480">` : `<span class="ph-ico"><img src="/img/${h.ph === 2 ? `e/${h.s}` : `cat/${h.c}`}.webp" alt="" width="256" height="256"></span>`}
 <div><h3>${esc(C.hob[h.s].n)}</h3><p class="tags"><em>${esc(h.min ? fill(C.card.from, { p: usd(h.min) }) : C.card.free)}</em><em>${esc(fill(C.card.hrs, { n: h.h }))}</em><em>${esc(fill(C.card.first, { d: C.days[h.days] || C.days[30] }))}</em></p>
 <p class="why"><b>${esc(M.why)}:</b> ${why.map((w) => esc(M.fit[w])).join(', ')}</p><div class="rc-a"><a class="btn pri" href="${C.url.hobby}${h.s}/">${esc(M.open)}</a><button type="button" class="btn sec" data-save="${h.s}" aria-pressed="false"><span data-save-t>${esc(C.hobby.add)}</span></button></div></div></article>`;
   const finish = () => { bar.style.width = '100%'; Q.forEach((q) => { q.hidden = true; }); back.hidden = true;
@@ -74,7 +74,7 @@ if (plan) { const s = plan.dataset.plan; const boxes = $$('[data-step]', plan); 
 const box = $('[data-mine]');
 if (box) { const H = new Map(JSON.parse($('[data-hobs]').textContent).map(([s, c, min, h, ph, steps]) => [s, { s, c, min, h, ph, steps }]));
   const draw = () => { const m = mine().filter((s) => H.has(s)); $('[data-empty]').hidden = m.length > 0;
-    box.innerHTML = m.map((s) => { const h = H.get(s); const d = planOf(s).length; return `<li class="hr"><a class="hr-a" href="${C.url.hobby}${s}/">${h.ph ? `<img class="ph" src="/img/h/${s}.webp" alt="" loading="lazy" width="720" height="480">` : `<span class="ph ph-ico"><img src="/img/cat/${h.c}.webp" alt="" width="96" height="96"></span>`}<span class="hr-b"><b>${esc(C.hob[s].n)}</b><span class="tags"><em>${esc(fill(C.my.done, { d, t: h.steps }))}</em></span><span class="pbar"><i style="width:${h.steps ? (d / h.steps) * 100 : 0}%"></i></span></span></a><button type="button" class="btn sec sm" data-rm="${s}">${esc(C.my.remove)}</button></li>`; }).join(''); };
+    box.innerHTML = m.map((s) => { const h = H.get(s); const d = planOf(s).length; return `<li class="hr"><a class="hr-a" href="${C.url.hobby}${s}/">${h.ph === 1 ? `<img class="ph" src="/img/h/${s}.webp" alt="" loading="lazy" width="720" height="480">` : `<span class="ph ph-ico"><img src="/img/${h.ph === 2 ? `e/${s}` : `cat/${h.c}`}.webp" alt="" width="256" height="256"></span>`}<span class="hr-b"><b>${esc(C.hob[s].n)}</b><span class="tags"><em>${esc(fill(C.my.done, { d, t: h.steps }))}</em></span><span class="pbar"><i style="width:${h.steps ? (d / h.steps) * 100 : 0}%"></i></span></span></a><button type="button" class="btn sec sm" data-rm="${s}">${esc(C.my.remove)}</button></li>`; }).join(''); };
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { toggle(b.dataset.rm); draw(); } }); draw(); }
 
 // ——— toast ———
