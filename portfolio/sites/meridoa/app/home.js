@@ -5,7 +5,7 @@ import { risks, blind } from '../engine/smart.mjs';
 import { unpack } from '../engine/plan.mjs';
 const H = C.hero, qm = +new URLSearchParams(location.search).get('m'), S = { m: qm >= 1 && qm <= 12 ? qm - 1 : new Date().getMonth(), want: 'mild' }, K = { cool: 0, mild: 1, hot: 2 };
 sky($('#sky'));
-const G = stage($('#earth'), { rad: innerWidth < 1021 ? 0.86 : Math.min(0.84, $('#earth').clientWidth / $('#earth').clientHeight * 0.9), month: S.m, hour: 11, yaw: 0.35, pit: 0.28, onpin: () => {} });
+const G = stage($('#earth'), { rad: innerWidth < 1021 ? 0.86 : Math.min(0.84, $('#earth').clientWidth / $('#earth').clientHeight * 1.08), month: S.m, hour: 11, yaw: 0.35, pit: 0.28, onpin: () => {} });
 world().then((L) => {
   const top = (m, want, n) => L.filter((c) => c.parts && !c.x && !risks(c, m).length).map((c) => [c, c.parts[K[want]][m * 3 + 1]]).sort((a, b) => b[1] - a[1] || b[0].s - a[0].s).slice(0, n);
   const spread = (R, n) => { const o = []; for (const x of R) { if (o.every(([c]) => Math.hypot(c.lat - x[0].lat, (c.lon - x[0].lon) * Math.cos(c.lat / 57.3)) > 9)) o.push(x); if (o.length >= n) break; } return o; };
