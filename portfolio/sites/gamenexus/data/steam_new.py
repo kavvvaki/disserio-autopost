@@ -56,7 +56,7 @@ for a in ids[:int(os.environ.get('GN_NEW_MAX', '320'))]:
                 'usd': [po.get('final', 0), po.get('initial', 0), po.get('discount_percent', 0)] if po else None,
                 'mc': (x.get('metacritic') or {}).get('score'), 'on': on, 'dev': (x.get('developers') or [''])[0],
                 'p': [k for k, v in (x.get('platforms') or {}).items() if v], 'about': re.sub(r'<[^>]+>', '', x.get('short_description', ''))[:300],
-                'hd': x.get('header_image', '').split('/')[-1].split('?')[0] or 'header.jpg'})
+                'hd': x.get('header_image', '').split('/')[-1].split('?')[0] or 'header.jpg', 'img': x.get('header_image', '').split('?')[0]})
 out.sort(key=lambda g: (g['d'], g['on']), reverse=True)
 if len(out) >= 10:
     OUT.write_text(json.dumps({'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'g': out}, ensure_ascii=False, separators=(',', ':')))
