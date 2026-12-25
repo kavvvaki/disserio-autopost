@@ -16,7 +16,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 345
-    strategy: { fail-fast: false, max-parallel: 4, matrix: { include: '${{ fromJSON(needs.plan.outputs.jobs) }}' } }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { include: '${{ fromJSON(needs.plan.outputs.jobs) }}' } }
     env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', MISTRAL_API_KEY: '${{ secrets.MISTRAL_API_KEY }}', SITES: '${{ matrix.s }}', L: '${{ matrix.l }}' }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
