@@ -17,6 +17,6 @@ jobs:
           git add portfolio/sites/gamenexus/data/media.json portfolio/sites/gamenexus/data/media_meta.json portfolio/sites/gamenexus/data/prices
           git diff --cached --quiet && exit 0
           git commit -m "GameNexus: daily players and prices"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          for _ in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
           gh workflow run deploy-gamenexus.yml --ref main
         env: { GH_TOKEN: '${{ github.token }}' }
