@@ -28,7 +28,7 @@
 
   function render(page, list, sc) {
     $("#o-res").hidden = false;
-    const when = new Date().toLocaleString(C.lang === "en" ? "en-GB" : C.lang === "kk" ? "kk-KZ" : "ru-RU");
+    const when = new Date().toLocaleString(({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[C.lang] || C.lang));
     $("#o-meta").innerHTML = `<span><b>${esc(T.final_url)}:</b> <a href="${esc(page.url)}" rel="noopener nofollow" target="_blank">${esc(page.url)}</a></span>` + (page.status ? `<span><b>${esc(T.response)}:</b> ${page.status} · ${page.ms} ms · ${Math.round(page.size / 1024)} KB</span>` : "") + `<span><b>${esc(T.checked_at)}:</b> ${esc(when)}</span>`;
     $("#o-total").innerHTML = gauge(sc.total, T.total, true);
     $("#o-gauges").innerHTML = O.CATS.map((c) => `<a href="#cat-${c}">${gauge(sc[c], T.cats[c])}</a>`).join("");

@@ -19,7 +19,7 @@
   const form = $("#s-form");
   if (form) {
     const out = $("#s-out"), status = $("#s-status"), addB = $("#s-add"), copyB = $("#s-copy"), q = $("#s-q");
-    let style = store.get("study:style") || (C.lang === "en" ? "apa" : "gost");
+    let style = store.get("study:style") || (!/^(ru|kk)$/.test(C.lang) ? "apa" : "gost");
     let editing = null; // индекс в списке
     let list = getJ("study:refs", []);
     const F = form.elements;
@@ -188,7 +188,7 @@
   // ================= статистика =================
   if (document.querySelector("[data-page=stats]")) {
     const res = $("#st-res"), ver = $("#st-verdict"), err = $("#st-err");
-    const loc = C.lang === "en" ? "en" : "ru";
+    const loc = !/^(ru|kk)$/.test(C.lang) ? "en" : "ru";
     const f = (x, d = 3) => (x === null || x === undefined || !Number.isFinite(x) ? "—" : Math.abs(x) < 1e-4 && x !== 0 ? x.toExponential(2) : x.toLocaleString(loc, { maximumFractionDigits: d }));
     const fp = (p) => (p < 0.001 ? "< 0,001".replace(",", loc === "en" ? "." : ",") : f(p, 3));
     const mode = () => document.querySelector("input[name=mode]:checked").value;
@@ -258,11 +258,11 @@
     const tot = (o) => Object.values(o).reduce((a, b) => a + b, 0), top = (o) => (Object.entries(o).sort((a, b) => b[1] - a[1])[0] || ["—"])[0];
     const share = (o, fn) => (tot(o) ? Math.round(Object.entries(o).filter(([k]) => fn(k)).reduce((a, [, v]) => a + v, 0) / tot(o) * 100) : 0);
     function show(r) {
-      const out = $("#th-out"); out.textContent = ""; const v = (i) => parseFloat($("#" + i).value), loc = C.lang === "en" ? "en" : "ru";
+      const out = $("#th-out"); out.textContent = ""; const v = (i) => parseFloat($("#" + i).value), loc = !/^(ru|kk)$/.test(C.lang) ? "en" : "ru";
       const row = (ok, t, d) => { const li = document.createElement("li"); li.className = ok === null ? "muted" : ok ? "ok" : "bad"; li.innerHTML = "<b></b><span></span>"; li.firstChild.textContent = t; li.lastChild.textContent = d || ""; out.append(li); };
       const n1 = (x) => x.toLocaleString(loc, { maximumFractionDigits: 1 });
       if (r.size) { const a4 = Math.abs(r.size.w - 11906) < 60 && Math.abs(r.size.h - 16838) < 60; row(a4, T.th_a4, a4 ? "" : `${Math.round(mm(r.size.w))}×${Math.round(mm(r.size.h))} mm`); }
-      if (r.margins) [["l", T.th_ml, "rl"], ["r", T.th_mr, "rr"], ["t", T.th_mt, "rt"], ["b", T.th_mb, "rb"]].forEach(([k, nm, id]) => row(r.margins[k] + 0.6 >= v(id), `${T.th_margin} ${nm} ${T.th_min} ${v(id)} мм`.replace("мм", C.lang === "en" ? "mm" : "мм"), `${T.th_in}: ${n1(r.margins[k])}`));
+      if (r.margins) [["l", T.th_ml, "rl"], ["r", T.th_mr, "rr"], ["t", T.th_mt, "rt"], ["b", T.th_mb, "rb"]].forEach(([k, nm, id]) => row(r.margins[k] + 0.6 >= v(id), `${T.th_margin} ${nm} ${T.th_min} ${v(id)} мм`.replace("мм", !/^(ru|kk)$/.test(C.lang) ? "mm" : "мм"), `${T.th_in}: ${n1(r.margins[k])}`));
       else row(null, T.th_nomargin);
       if (!r.paras) return row(null, T.th_nopara);
       row(null, `${T.th_paras}: ${r.paras}`);

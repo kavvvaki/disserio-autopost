@@ -8,7 +8,6 @@ from t_convert import S  # noqa: E402
 
 E = kit.E
 UID = "convert"
-LANGS = ["ru", "en", "kk"]
 REVIEWED = {"ru", "en", "kk"}
 PAGES = ["", "pdf", "image-format", "barcode"]
 OWN_PAGES = True   # все страницы сайта собирает этот сборщик (старые шаблоны build_units не используются)
@@ -123,3 +122,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

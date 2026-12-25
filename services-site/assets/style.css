@@ -450,3 +450,15 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .card.pf .sgo{color:var(--pf);margin-top:auto}.card.pf .sgo .muted{color:#7f90a2;font-weight:400;font-size:.85rem}
 .pf-dot{width:14px;height:14px;border-radius:50%;background:var(--pf);box-shadow:0 0 14px var(--pf)}
 @media (prefers-reduced-motion:reduce){.card.pf{transition:none}}
+
+/* v9: header without overlaps, readable small print */
+@media (max-width:1420px){.top .brand small{display:none}.nav{gap:13px}.nav a{font-size:14px}}
+@media (max-width:1240px){.nav a[href*="/specialnosti"],.nav a[href*="/voprosy"]{display:none}.nav.open a{display:block}}
+.page-hero .muted{color:rgba(255,255,255,.78)}
+.page-hero+.crumbs{margin-top:0}.crumbs{padding:16px 0}
+.btn.send{background:#ff8a1f;color:#1b0d00}
+.sgo,.card.show .sgo{color:#b4510a}
+
+.sec>.kicker:not(.light),.more summary{color:#b4510a}
+.rev-none{grid-column:1/-1;padding:26px 28px;border-radius:18px;background:#fff;border:1px solid var(--line)}.rev-none p{margin:0;max-width:70ch}
+.nav{align-items:center}.sec:not(#atlasy)>.lead{color:var(--muted)}

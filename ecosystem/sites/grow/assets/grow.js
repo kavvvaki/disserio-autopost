@@ -5,7 +5,7 @@
   const $ = (q) => document.querySelector(q);
   const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tpl = (k, o) => String(s[k] || "").replace(/\{(\w+)\}/g, (_, x) => o[x]);
-  const loc = lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU";
+  const loc = ({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[lang] || lang);
   const n0 = (x) => isFinite(x) ? Math.round(x).toLocaleString(loc) : "—";
   const pct = (x, d = 0) => isFinite(x) ? (x * 100).toLocaleString(loc, { maximumFractionDigits: d, minimumFractionDigits: d }) + " %" : "—";
   const sgn = (x) => isFinite(x) ? (x >= 0 ? "+" : "−") + Math.abs(Math.round(x * 100)) + " %" : "—";

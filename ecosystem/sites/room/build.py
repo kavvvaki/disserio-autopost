@@ -9,7 +9,6 @@ from t_room import S, BANK  # noqa: E402
 
 E = kit.E
 UID = "room"
-LANGS = ["ru", "en", "kk"]
 PAGES = [""]
 OWN_PAGES = True
 FONTS = [("Cormorant", "cormorant"), ("Onest", "onest")]
@@ -81,7 +80,7 @@ def build(d, u, page_indexable, tools=()):
         ok = is_indexable(u, rel, page_indexable)
         ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": title.split(" | ")[0], "url": f"https://{kit.host(UID)}{rel}", "inLanguage": lang,
                "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "description": desc}]
-        data = {"s": keep, "lang": lang, "bank": BANK[lang], "wl": {"ru": "russian", "en": "english", "kk": "kazakh"}[lang]}
+        data = {"s": keep, "lang": lang, "bank": BANK[lang], "wl": kit.WHISPER.get(lang, "")}
         site["scripts_html"] = (f'<script type="application/json" id="r-data">{json.dumps(data, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>'
                                 f'<script src="/assets/room-engine.js?v={ahash}" defer></script><script src="/assets/room.js?v={ahash}" defer></script>')
         html = kit.doc(site=site, lang=lang, path="", title=title, desc=desc, body=app(s, lang) + tail(s, lang) + related(s, lang), robots="index,follow" if ok else "noindex,nofollow",
@@ -91,3 +90,6 @@ def build(d, u, page_indexable, tools=()):
         out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

@@ -5,7 +5,7 @@
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tpl = (k, o) => String(s[k] || "").replace(/\{(\w+)\}/g, (_, x) => o[x]);
-  const loc = lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU";
+  const loc = ({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[lang] || lang);
   const today = () => new Date().toISOString().slice(0, 10);
   const fd = (iso) => iso ? new Date(iso + "T12:00:00Z").toLocaleDateString(loc) : "—";
   const ICON = { ok: "●", warn: "▲", down: "■", off: "○" };

@@ -8,7 +8,6 @@ from t_grow import S, DEMO_TITLES, DEMO_DEC  # noqa: E402
 
 E = kit.E
 UID = "grow"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "ab"]
 OWN_PAGES = True
 FONTS = [("Manrope", "manrope")]
@@ -89,3 +88,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

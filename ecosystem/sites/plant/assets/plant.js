@@ -4,7 +4,7 @@
   const P = window.PlantEngine, C = window.__PL || {}, s = C.s || {}, lang = C.lang || "ru";
   const $ = (q, r = document) => r.querySelector(q);
   const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const loc = lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU";
+  const loc = ({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[lang] || lang);
   const f = (x, d = 3) => isFinite(x) ? x.toLocaleString(loc, { maximumFractionDigits: d }) : "—";
   const page = ($("[data-page]") || {}).dataset?.page;
   function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
@@ -19,9 +19,9 @@
     const one = () => Object.fromEntries(F.map((k) => [k, $("#l-" + k).value.trim()]));
     const items = () => mode === "one" ? [one()] : P.rowsToItems(P.parseCsv($("#l-csv").value));
     const dims = () => $("#l-size").value.split("x").map(Number);
-    const short = { ru: { inv: "Инв. №", serial: "Зав. №", model: "Модель", year: "Год", place: "Место", owner: "Отв.", next: "ТО до", maker: "Изг." },
+    const short = ((o) => o[lang] || o.en)({ ru: { inv: "Инв. №", serial: "Зав. №", model: "Модель", year: "Год", place: "Место", owner: "Отв.", next: "ТО до", maker: "Изг." },
       en: { inv: "Asset", serial: "S/N", model: "Model", year: "Year", place: "Loc.", owner: "Resp.", next: "Service by", maker: "Mfr." },
-      kk: { inv: "Инв. №", serial: "Зауыт. №", model: "Моделі", year: "Жылы", place: "Орны", owner: "Жауапты", next: "ТҚ дейін", maker: "Өндір." } }[lang] || {};
+      kk: { inv: "Инв. №", serial: "Зауыт. №", model: "Моделі", year: "Жылы", place: "Орны", owner: "Жауапты", next: "ТҚ дейін", maker: "Өндір." } });
     // ширина текста меряется на canvas тем же шрифтом, что в бирке
     const mctx = document.createElement("canvas").getContext("2d");
     const tw_ = (t, size, bold) => { mctx.font = `${bold ? 700 : 400} ${size * 10}px Commissioner, Arial, sans-serif`; return mctx.measureText(t).width / 10; };
@@ -95,7 +95,7 @@
   if (page === "calc") {
     const v = (id) => { const x = $(id).value.trim().replace(",", "."); return x === "" ? null : +x; };
     const out = (k, rows) => { $("#o-" + k).innerHTML = rows.map(([a, b]) => `<span>${esc(a)}</span><b>${b}</b>`).join(""); };
-    const U = lang === "en" ? { V: "V", A: "A", O: "Ω", W: "W", kW: "kW", kVA: "kVA", kvar: "kvar", ms: "m/s", mm: "mm" } : { V: "В", A: "А", O: "Ом", W: "Вт", kW: "кВт", kVA: "кВ·А", kvar: "квар", ms: "м/с", mm: "мм" };
+    const U = !/^(ru|kk)$/.test(lang) ? { V: "V", A: "A", O: "Ω", W: "W", kW: "kW", kVA: "kVA", kvar: "kvar", ms: "m/s", mm: "mm" } : { V: "В", A: "А", O: "Ом", W: "Вт", kW: "кВт", kVA: "кВ·А", kvar: "квар", ms: "м/с", mm: "мм" };
     function ohm() {
       const r = P.ohm({ U: v("#c-u"), I: v("#c-i"), R: v("#c-r"), P: v("#c-p") });
       if (r.error) { $("#o-ohm").innerHTML = `<span class="pl-err">${esc(s["e_" + r.error])}</span>`; return; }

@@ -8,7 +8,6 @@ from t_bots import S, TEMPLATES  # noqa: E402
 
 E = kit.E
 UID = "bots"
-LANGS = ["ru", "en", "kk"]
 PAGES = [""]
 OWN_PAGES = True
 FONTS = [("Nunito", "nunito")]
@@ -77,3 +76,6 @@ def build(d, u, page_indexable, tools=()):
         out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

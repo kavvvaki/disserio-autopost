@@ -8,7 +8,6 @@ from t_video import S, LANGS_STT  # noqa: E402
 
 E = kit.E
 UID = "video"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "screen-recorder", "audio"]
 OWN_PAGES = True
 FONTS = [("Inter Tight", "inter-tight"), ("JetBrains Mono", "jetbrains-mono")]
@@ -39,7 +38,7 @@ def drop(s, idv="v-file", accept="video/*,audio/*,.mkv,.mov"):
 
 def editor(s, lang):
     langs = "".join(f'<option value="{k}">{E(v or s["stt_auto"])}</option>' for k, v in LANGS_STT)
-    default = {"ru": "russian", "en": "english", "kk": "kazakh"}[lang]
+    default = kit.WHISPER.get(lang, "")
     langs = langs.replace(f'value="{default}"', f'value="{default}" selected')
     return hero(s["h1"], s["lead"]) + f"""<section class="v-studio" data-page="sub">
 <div class="v-top">
@@ -117,3 +116,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

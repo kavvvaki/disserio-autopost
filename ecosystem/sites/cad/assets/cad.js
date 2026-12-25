@@ -4,10 +4,10 @@ import { THREE, OrbitControls, STLLoader, OBJLoader, GLTFLoader, PLYLoader, Thre
 const CE = window.CadEngine, C = window.__C || {}, s = C.s || {}, lang = C.lang || "ru";
 const $ = (q) => document.querySelector(q);
 const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const loc = lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU";
+const loc = ({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[lang] || lang);
 const f = (x, d = 1) => isFinite(x) ? x.toLocaleString(loc, { maximumFractionDigits: d }) : "—";
 const tpl = (k, o) => String(s[k] || "").replace(/\{(\w+)\}/g, (_, x) => o[x]);
-const MM = lang === "en" ? "mm" : "мм", CM3 = lang === "en" ? "cm³" : "см³", CM2 = lang === "en" ? "cm²" : "см²", G = lang === "en" ? "g" : "г";
+const MM = !/^(ru|kk)$/.test(lang) ? "mm" : "мм", CM3 = !/^(ru|kk)$/.test(lang) ? "cm³" : "см³", CM2 = !/^(ru|kk)$/.test(lang) ? "cm²" : "см²", G = !/^(ru|kk)$/.test(lang) ? "g" : "г";
 
 const vp = $("#c-vp"), cv = $("#c-cv"), msg = $("#c-msg");
 let renderer;

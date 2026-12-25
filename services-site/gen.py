@@ -370,7 +370,7 @@ def reviews_block(lang, r='./'):
             av = f'<img src="{r}assets/{E(photo)}" alt="" width="48" height="48" loading="lazy">' if photo else f'<span class="av">{E(n[:1])}</span>'
             cards += f'<figure class="rev"><div class="stars">{stars}</div><blockquote>{E(text)}</blockquote><figcaption>{av}<span><b>{E(n)}</b><small>{E(who)}</small></span></figcaption></figure>'
     else:
-        cards = ''.join(f'<figure class="rev empty"><div class="stars">{stars}</div><blockquote>{E(t["rev_empty"])}</blockquote><figcaption><span class="av ph">?</span><span><b>{E(t["rev_place"])}</b><small>{E(t["rev_who"])}</small></span></figcaption></figure>' for _ in range(3))
+        cards = f'<div class="rev-none"><p>{E(t["rev_empty"])}</p></div>'
     return f'<section class="wrap sec"><p class="kicker">{t["rev_k"]}</p><h2 class="h2">{t["rev_h"]}</h2><div class="revs" data-live-reviews>{cards}</div><div class="rev-cta">{leave}</div></section>'
 
 
@@ -437,7 +437,15 @@ def svc_card(s, r, lang='ru', href=None):
             f'<div class="meta"><span>{T[lang]["from"]} {money(s["price"])}</span><span class="go">&rarr;</span></div></a>')
 
 
+# List pages came with the heading repeated as the lead: say what to do there instead.
+LIST_LEAD = {'ru': 'Выберите нужный раздел ниже. Не нашли свой? Пришлите задание: посмотрим методичку и бесплатно назовём цену и срок за 15 минут.',
+             'kk': 'Төменнен керекті бөлімді таңдаңыз. Таппадыңыз ба? Тапсырманы жіберіңіз: әдістемелікті қарап, баға мен мерзімді 15 минутта тегін айтамыз.',
+             'en': 'Choose a section below. Not on the list? Send us the assignment: we will read the guidelines and give you a price and a date within 15 minutes, free of charge.'}
+
+
 def page_hero(lang, eyebrow, h1, lead, ctx='', facts=''):
+    if lead == h1:
+        lead = LIST_LEAD.get(lang, lead)
     return f'''<section class="page-hero"><div class="wrap ph-grid"><div>
 <p class="eyebrow">{E(eyebrow)}</p><h1>{E(h1)}</h1><p class="lead">{E(lead)}</p>{hero_cta(lang, ctx)}</div>{facts}</div></section>'''
 
@@ -509,9 +517,9 @@ PORTFOLIO = [
     ('amoria.disserio.com', 'Amoria', '#ff6b8b',
      {'ru': 'Плюсы отношений, брака и развода, игра-симулятор брака и совместимость знаков', 'kk': 'Қарым-қатынас, неке және ажырасудың артықшылықтары, неке симуляторы ойыны', 'en': 'Pros of relationships, marriage and divorce, a marriage simulator game and zodiac compatibility'}),
 ]
-PF_T = {'ru': ('Бесплатные атласы и инструменты', 'Наши отдельные сайты на 14 языках: без регистрации, работают на телефоне и компьютере.', 'Открыть'),
-        'kk': ('Тегін атластар мен құралдар', 'Біздің 14 тілдегі жеке сайттарымыз: тіркелусіз, телефонда да, компьютерде де жұмыс істейді.', 'Ашу'),
-        'en': ('Free atlases and tools', 'Our standalone sites in 14 languages: no sign-up, work on phone and desktop.', 'Open')}
+PF_T = {'ru': ('Бесплатные атласы и инструменты', 'Наши отдельные сайты на 14–40 языках: без регистрации, работают на телефоне и компьютере.', 'Открыть'),
+        'kk': ('Тегін атластар мен құралдар', 'Біздің 14–40 тілдегі жеке сайттарымыз: тіркелусіз, телефонда да, компьютерде де жұмыс істейді.', 'Ашу'),
+        'en': ('Free atlases and tools', 'Our standalone sites in 14 to 40 languages: no sign-up, work on phone and desktop.', 'Open')}
 
 
 def portfolio_block(lang, h='h2'):

@@ -8,7 +8,6 @@ from t_vis import S, ENGINES, DEMO  # noqa: E402
 
 E = kit.E
 UID = "visibility"
-LANGS = ["ru", "en", "kk"]
 PAGES = [""]
 OWN_PAGES = True
 FONTS = [("Geologica", "geologica"), ("Fira Code", "fira-code")]
@@ -85,3 +84,6 @@ def build(d, u, page_indexable, tools=()):
         out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

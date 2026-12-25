@@ -8,7 +8,6 @@ from t_plant import S  # noqa: E402
 
 E = kit.E
 UID = "plant"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "eng-calc"]
 OWN_PAGES = True
 FONTS = [("Tektur", "tektur"), ("Commissioner", "commissioner")]
@@ -33,7 +32,7 @@ def tabs(s, lang, cur):
 
 def labels(s, lang):
     inp = lambda k, typ="text": f'<label class="pl-f pl-f-{k}"><span>{E(s["f_" + k])}</span><input id="l-{k}" type="{typ}" value="{E(s["v_" + k])}"{" inputmode=url spellcheck=false" if k == "url" else ""}></label>'
-    sizes = "".join(f'<option value="{w}x{h}"{" selected" if (w, h) == (70, 50) else ""}>{w} × {h} {"mm" if lang == "en" else "мм"}</option>' for w, h in ((58, 40), (70, 50), (100, 70), (100, 150)))
+    sizes = "".join(f'<option value="{w}x{h}"{" selected" if (w, h) == (70, 50) else ""}>{w} × {h} {"мм" if lang in ("ru", "kk") else "mm"}</option>' for w, h in ((58, 40), (70, 50), (100, 70), (100, 150)))
     return f"""<section class="pl-hero"><div class="pl-hero-t"><h1>{E(s['h1'])}</h1><p class="pl-lead">{E(s['lead'])}</p></div>
 <div class="pl-stage" id="l-stage"><div id="l-preview" class="pl-preview"></div><p class="pl-qrnote" id="l-qrnote"></p></div></section>
 <section class="pl-work" data-page="labels"><div class="pl-mode" role="tablist"><button type="button" role="tab" aria-selected="true" data-mode="one">{E(s['one'])}</button><button type="button" role="tab" aria-selected="false" data-mode="batch">{E(s['batch'])}</button></div>
@@ -47,11 +46,14 @@ def labels(s, lang):
 <p class="pl-note">{E(s['note'])}</p></section><div class="pl-sheet" id="l-sheet" aria-hidden="true"></div>"""
 
 
+UNITS_T = {"ru": ("U, В", "I, А", "R, Ом", "P, Вт"), "kk": ("U, В", "I, А", "R, Ом", "P, Вт"), "en": ("U, V", "I, A", "R, Ω", "P, W")}
+
+
 def calc(s, lang):
     numr = lambda lab, i, v="", st="any": f'<label class="pl-f"><span>{E(lab)}</span><input type="number" id="{i}" value="{v}" step="{st}" inputmode="decimal"></label>'
     num = lambda k, i, v="", st="any": numr(s[k], i, v, st)
     plate = lambda key, body, formula, note="": f'<article class="pl-plate" id="k-{key}"><header><i></i><h2>{E(s["k_" + key])}</h2><i></i></header>{body}<output class="pl-out" id="o-{key}" aria-live="polite"></output><p class="pl-formula">{E(formula)}</p>{f"<p class=pl-note>{E(note)}</p>" if note else ""}<i class="pl-rv"></i></article>'
-    U_ = {"ru": ("U, В", "I, А", "R, Ом", "P, Вт"), "kk": ("U, В", "I, А", "R, Ом", "P, Вт"), "en": ("U, V", "I, A", "R, Ω", "P, W")}[lang]
+    U_ = UNITS_T[lang]
     cats = "".join(f'<option value="{c}">{E(s["c_" + c])}</option>' for c in ("pressure", "flow", "power", "length", "torque", "temperature"))
     return f"""<section class="pl-chero"><h1>{E(s['c_h1'])}</h1><p class="pl-lead">{E(s['c_lead'])}</p></section><section class="pl-grid" data-page="calc">
 {plate("ohm", f'<p class="pl-hint">{E(s["k_ohm_n"])}</p><div class="pl-row4">' + numr(U_[0], "c-u", "230") + numr(U_[1], "c-i", "") + numr(U_[2], "c-r", "") + numr(U_[3], "c-p", "2300") + "</div>", s["fo"])}
@@ -99,3 +101,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

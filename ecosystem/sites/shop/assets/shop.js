@@ -6,7 +6,7 @@
   const store = window.__kit?.store || { get: () => null, set: () => {} };
   const getJ = (k, d) => { try { const v = store.get(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const setJ = (k, v) => store.set(k, JSON.stringify(v));
-  const loc = C.lang === "en" ? "en-US" : C.lang === "kk" ? "kk-KZ" : "ru-RU";
+  const loc = ({ kk: "kk-KZ", en: "en-US", ru: "ru-RU" }[C.lang] || C.lang);
   const esc = (t) => String(t ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
   const copy = (btn, text) => { navigator.clipboard?.writeText(text); const o = btn.textContent; btn.textContent = T.copied || "✓"; setTimeout(() => (btn.textContent = o), 1200); };
   const dl = (name, text, type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };

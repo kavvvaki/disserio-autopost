@@ -8,7 +8,6 @@ from t_dev import S, TOOLS, SAMPLES, DIFF_B  # noqa: E402
 
 E = kit.E
 UID = "dev"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "toolkit", "json", "jwt", "regex", "cron"]
 OWN_PAGES = True
 FONTS = [("JetBrains Mono", "jetbrains-mono"), ("Inter Tight", "inter-tight")]
@@ -85,3 +84,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

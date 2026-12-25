@@ -6,7 +6,7 @@
   const $ = (q) => document.querySelector(q);
   const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tpl = (k, o) => String(s[k] || "").replace(/\{(\w+)\}/g, (_, x) => o[x]);
-  const loc = lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU";
+  const loc = ({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[lang] || lang);
   const KEY = "disserio-room-v1";
   let st = null, timer = 0, stream = null, rec = null, chunks = [], seed = Date.now() % 100000;
   const cfg = () => ({ sc: (document.querySelector("[name=sc]:checked") || {}).value || "defense", count: +$("#r-count").value, limit: +$("#r-limit").value, mat: $("#r-mat").value, points: $("#r-points").value.split("\n").map((x) => x.trim()).filter(Boolean), voice: (document.querySelector("[name=mode]:checked") || {}).value === "voice" });
@@ -69,7 +69,7 @@
     let prev = null; try { prev = (JSON.parse(localStorage.getItem(KEY)) || {})["last_" + st.sc]; } catch { /* */ }
     const pauses = st.answers.reduce((x, a) => x + (a.vad ? a.vad.pauses : 0), 0), speech = st.answers.reduce((x, a) => x + (a.vad ? a.vad.speech : 0), 0);
     const tiles = [[s.r_answers, `${sum.answers} / ${st.answers.length}`], [s.r_wpm, sum.wpm || "—"], [s.r_fill, sum.answers ? sum.fillersPer100 : "—"], [s.r_points, sum.points ? `${sum.covered} / ${sum.points}` : "—"]];
-    if (voice) tiles.push([s.r_pauses, pauses], [s.r_speech, `${Math.round(speech)} ${lang === "en" ? "s" : "с"}`]);
+    if (voice) tiles.push([s.r_pauses, pauses], [s.r_speech, `${Math.round(speech)} ${!/^(ru|kk)$/.test(lang) ? "s" : "с"}`]);
     $("#r-kpi").innerHTML = tiles.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
     const cmp = sum.answers ? R.compare(prev, sum) : null;
     $("#r-vs").textContent = cmp ? `${s.r_vs}: ${s.r_wpm} ${cmp.wpm >= 0 ? "+" : ""}${cmp.wpm}; ${s.r_fill} ${cmp.fillersPer100 >= 0 ? "+" : ""}${cmp.fillersPer100.toLocaleString(loc)}` : "";
@@ -78,7 +78,7 @@
     $("#r-items").innerHTML = st.answers.map((a) => {
       const adv = a.m ? R.advice(a.m, st.limit) : [];
       return `<li><h3>${esc(a.q)}</h3>${a.skipped ? `<p class="r-mute">${esc(s.skip)}</p>` : a.text ? `<blockquote>${esc(a.text)}</blockquote>` : ""}
-<div class="r-meta">${a.m ? `<span>${a.m.words} ${lang === "en" ? "words" : "сл."}</span><span>${a.m.wpm} ${lang === "en" ? "wpm" : "сл./мин"}</span>` : ""}<span>${a.sec} ${lang === "en" ? "s" : "с"}</span>${a.vad ? `<span>${esc(s.r_pauses)}: ${a.vad.pauses}</span>` : ""}${a.m && a.m.fillersTotal ? `<span class="r-warn">${Object.entries(a.m.fillers).map(([k, v]) => `«${esc(k)}» ×${v}`).join(", ")}</span>` : ""}</div>
+<div class="r-meta">${a.m ? `<span>${a.m.words} ${!/^(ru|kk)$/.test(lang) ? "words" : "сл."}</span><span>${a.m.wpm} ${!/^(ru|kk)$/.test(lang) ? "wpm" : "сл./мин"}</span>` : ""}<span>${a.sec} ${!/^(ru|kk)$/.test(lang) ? "s" : "с"}</span>${a.vad ? `<span>${esc(s.r_pauses)}: ${a.vad.pauses}</span>` : ""}${a.m && a.m.fillersTotal ? `<span class="r-warn">${Object.entries(a.m.fillers).map(([k, v]) => `«${esc(k)}» ×${v}`).join(", ")}</span>` : ""}</div>
 ${a.m && a.m.coverage.length ? `<ul class="r-cov">${a.m.coverage.map((c) => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "—"} ${esc(c.p)} <small>${esc(c.ok ? s.heard : s.missed)}</small></li>`).join("")}</ul>` : ""}
 ${a.m ? `<p class="r-adv">${(adv.length ? adv : ["good"]).map((k) => esc(s["a_" + k])).join(" ")}</p>` : ""}</li>`;
     }).join("");

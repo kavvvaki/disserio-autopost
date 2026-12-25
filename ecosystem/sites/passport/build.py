@@ -8,7 +8,6 @@ from t_passport import S, DEMO, DEMO_EV  # noqa: E402
 
 E = kit.E
 UID = "passport"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "v"]
 OWN_PAGES = True
 FONTS = [("Inter Tight", "inter-tight")]
@@ -87,3 +86,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())

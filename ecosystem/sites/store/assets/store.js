@@ -4,7 +4,7 @@
   const SE = window.StoreEngine, D = JSON.parse(document.getElementById("s-data").textContent), s = D.s, lang = D.lang;
   const $ = (q) => document.querySelector(q);
   const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const loc = lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU";
+  const loc = ({ kk: "kk-KZ", en: "en-GB", ru: "ru-RU" }[lang] || lang);
   const today = new Date().toISOString().slice(0, 10);
   const fmtCell = (c) => {
     if (c == null || c === "") return "";

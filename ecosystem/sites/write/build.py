@@ -8,7 +8,6 @@ from t_write import S  # noqa: E402
 
 E = kit.E
 UID = "write"
-LANGS = ["ru", "en", "kk"]
 PAGES = ["", "counter", "text-utils", "translit"]   # text-utils — прежний адрес инструмента, сохраняем
 OWN_PAGES = True
 FONTS = [("Literata", "literata"), ("Onest", "onest")]
@@ -117,3 +116,6 @@ def build(d, u, page_indexable, tools=()):
             out[rel] = ok
     kit.write_404(d, site, ahash)
     return out
+
+
+LANGS = kit.languages(UID, globals())
