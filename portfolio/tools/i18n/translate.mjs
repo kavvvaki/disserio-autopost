@@ -1,9 +1,11 @@
 // Translates a site's English UI strings (sites/<site>/i18n/en.mjs) into new locale files with Gemini.
 // Usage: GEMINI_API_KEY=… [MISTRAL_API_KEY=…] node tools/i18n/translate.mjs <site> <loc,loc,…>
-// Keeps every key and {placeholder}; skips locales whose file already exists. Run in CI (the key is a GitHub Secret).
+// Keeps every key and {placeholder}; skips locales whose file already exists.
+// Patch mode: node translate.mjs <site> <locs|all> --patch a.b,c.d — re-translates those English values into existing locale files in place. Run in CI (the key is a GitHub Secret).
 import { existsSync, writeFileSync } from 'node:fs';
 
 const [site, list] = process.argv.slice(2);
+const PATCH = process.argv.includes('--patch') ? process.argv[process.argv.indexOf('--patch') + 1].split(',') : null;
 const KEY = process.env.GEMINI_API_KEY;
 if (!site || !list || !KEY) { console.error('usage: GEMINI_API_KEY=… node translate.mjs <site> <locs>'); process.exit(2); }
 // Free tiers only. Gemini first (best for Asian scripts); Mistral picks up when Gemini is rate-limited.
@@ -12,7 +14,7 @@ const PROVIDERS = [
   ...(process.env.MISTRAL_API_KEY ? [['mistral', 'mistral-medium-latest'], ['mistral', 'mistral-small-latest']] : []),
 ];
 const NAMES = { ar: 'العربية', hi: 'हिन्दी', th: 'ไทย', cs: 'Čeština', sv: 'Svenska', he: 'עברית', fa: 'فارسی', ro: 'Română', hu: 'Magyar', el: 'Ελληνικά', fi: 'Suomi', da: 'Dansk', nb: 'Norsk bokmål', sk: 'Slovenčina', hr: 'Hrvatski', sr: 'Српски', bg: 'Български', ms: 'Bahasa Melayu', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', bn: 'বাংলা', sw: 'Kiswahili' };
-const EN_NAME = { ar: 'Arabic', hi: 'Hindi', th: 'Thai', cs: 'Czech', sv: 'Swedish', he: 'Hebrew', fa: 'Persian (Farsi)', ro: 'Romanian', hu: 'Hungarian', el: 'Greek', fi: 'Finnish', da: 'Danish', nb: 'Norwegian Bokmål', sk: 'Slovak', hr: 'Croatian', sr: 'Serbian (Cyrillic script)', bg: 'Bulgarian', ms: 'Malay', lt: 'Lithuanian', lv: 'Latvian', et: 'Estonian', bn: 'Bengali', sw: 'Swahili' };
+const EN_NAME = { ru: 'Russian', es: 'Spanish', de: 'German', fr: 'French', pt: 'Portuguese (Brazil)', it: 'Italian', nl: 'Dutch', pl: 'Polish', tr: 'Turkish', uk: 'Ukrainian', kk: 'Kazakh', vi: 'Vietnamese', id: 'Indonesian', zh: 'Chinese (Simplified)', ja: 'Japanese', ko: 'Korean', ar: 'Arabic', hi: 'Hindi', th: 'Thai', cs: 'Czech', sv: 'Swedish', he: 'Hebrew', fa: 'Persian (Farsi)', ro: 'Romanian', hu: 'Hungarian', el: 'Greek', fi: 'Finnish', da: 'Danish', nb: 'Norwegian Bokmål', sk: 'Slovak', hr: 'Croatian', sr: 'Serbian (Cyrillic script)', bg: 'Bulgarian', ms: 'Malay', lt: 'Lithuanian', lv: 'Latvian', et: 'Estonian', bn: 'Bengali', sw: 'Swahili' };
 const RTL = new Set(['ar', 'he', 'fa']);
 const dir = new URL(`../../sites/${site}/i18n/`, import.meta.url);
 const en = (await import(new URL('en.mjs', dir))).default;
@@ -67,6 +69,28 @@ async function ask(lang, obj) {
     } catch (e) { console.log(`  ${p[1]}: ${e.message}`); cool.set(pi, Date.now() + 10000); }
   }
   throw new Error('translation failed');
+}
+
+if (PATCH) {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const locs = list === 'all' ? readdirSync(dir).filter((f) => f.endsWith('.mjs') && f !== 'en.mjs').map((f) => f.slice(0, -4)) : list.split(',');
+  const get = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
+  const lit = (v) => [`'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`, JSON.stringify(v), `"${v.replace(/"/g, '\\"')}"`];
+  for (const loc of locs) {
+    const file = new URL(`${loc}.mjs`, dir); let src = readFileSync(file, 'utf8');
+    const L = (await import(`${file.href}?t=${Date.now()}`)).default;
+    const obj = Object.fromEntries(PATCH.map((p, i) => [`k${i}`, get(en, p)]));
+    const out = await ask(EN_NAME[loc], obj); await sleep(1500);
+    PATCH.forEach((p, i) => {
+      const old = get(L, p), nu = out[`k${i}`];
+      if (typeof old !== 'string' || !nu) { console.log(`${loc} ${p}: skipped`); return; }
+      const hit = lit(old).find((x) => src.includes(x));
+      if (!hit) { console.log(`${loc} ${p}: old value not found in source`); return; }
+      src = src.split(hit).join(JSON.stringify(nu));
+    });
+    writeFileSync(file, src); console.log(`${loc}: patched`);
+  }
+  process.exit(0);
 }
 
 for (const loc of list.split(',')) {
