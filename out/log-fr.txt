@@ -1,0 +1,3 @@
+gemini-3.8-flash 429
+gemini-3.5-flash-lite 429
+gemini-flash-latest 429
