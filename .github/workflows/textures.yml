@@ -1,0 +1,27 @@
+name: textures
+# Fetches Stellary planet textures (Solar System Scope, CC BY 4.0) once and commits WebP copies.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/textures/fetch.py']
+permissions:
+  contents: write
+concurrency: { group: textures, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: '3.12' }
+      - run: pip install -q pillow
+      - run: python tools/textures/fetch.py
+      - name: Commit
+        run: |
+          git config user.name "textures-bot"; git config user.email "noreply@anthropic.com"
+          git add portfolio/sites/space-atlas/brand/tex || true
+          git diff --cached --quiet && exit 0
+          git commit -m "stellary: planet textures"
+          for _ in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done

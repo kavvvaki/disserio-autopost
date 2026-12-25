@@ -1,0 +1,6 @@
+// tools/translate.mjs speaks {system,user,temperature} -> {text,usage}; this passes it to the local llama-server.
+// Headers go out at once and spaces follow, so that a slow answer does not hit the client's five-minute header limit.
+import http from 'node:http';
+http.createServer((q, r) => { let s = ''; q.on('data', (d) => (s += d)).on('end', () => { const b = JSON.parse(s); r.writeHead(200, { 'content-type': 'application/json' }); r.write(' '); const t = setInterval(() => r.write(' '), 20000), end = (o) => { clearInterval(t); r.end(JSON.stringify(o)); };
+  const p = http.request({ port: 8080, path: '/v1/chat/completions', method: 'POST', headers: { 'content-type': 'application/json' } }, (a) => { let o = ''; a.on('data', (d) => (o += d)).on('end', () => { try { const j = JSON.parse(o); if (!j.choices) return end({ error: o.slice(0, 200) }); console.log(new Date().toISOString(), JSON.stringify(j.timings || j.usage)); end({ text: j.choices[0].message.content, usage: j.usage }); } catch (e) { end({ error: e.message }); } }); });
+  p.on('error', (e) => end({ error: e.message })); p.end(JSON.stringify({ messages: [{ role: 'system', content: b.system }, { role: 'user', content: b.user }], temperature: b.temperature, max_tokens: 5000, response_format: { type: 'json_object' }, chat_template_kwargs: { enable_thinking: false } })); }); }).listen(8090);

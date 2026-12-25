@@ -1,0 +1,51 @@
+name: deploy-gamenexus
+# GameNexus only: static files on two assets-only Workers (main + language shard). Kept apart from deploy-static-sites
+# so it neither waits behind the long per-language deploys nor redeploys the other sites.
+on:
+  push:
+    branches: [main]
+    paths: ['portfolio/sites/gamenexus/**', 'portfolio/deploy/gamenexus/**', 'portfolio/tests/gamenexus.test.mjs', 'portfolio/tests/gamenexus-api.test.mjs', 'portfolio/tools/adx.mjs', '.github/workflows/deploy-gamenexus.yml']
+  workflow_dispatch:
+concurrency: { group: deploy-gamenexus, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  deploy:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    defaults: { run: { working-directory: portfolio } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: npm ci
+      # Steam art copied to our domain (.media/), cached between runs; only new files are downloaded.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with: { path: portfolio/sites/gamenexus/.media, key: 'gn-media-${{ github.run_id }}', restore-keys: 'gn-media-' }
+      - run: pip install --quiet pillow && python3 sites/gamenexus/data/media_fetch.py
+      - run: node --test tests/gamenexus.test.mjs tests/paid-sites-ads.test.mjs
+      - run: node --test --no-warnings tests/gamenexus-api.test.mjs
+      - run: node tools/static/export.mjs gamenexus
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler deploy --config deploy/gamenexus/wrangler.jsonc
+          for c in dist-static/_shards/*.jsonc; do if [ -f "$c" ]; then node tools/static/free-routes.mjs "$c"; npx wrangler deploy --config "$c"; fi; done
+      # Worker secrets come only from GitHub Secrets; each is set only when the owner has added it.
+      - name: Worker secrets
+        env:
+          GN_ADMIN_TOKEN: ${{ secrets.GN_ADMIN_TOKEN }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GN_GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GN_GOOGLE_CLIENT_SECRET }}
+          PADDLE_SECRET: ${{ secrets.GN_PADDLE_SECRET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          put() { if [ -n "$2" ]; then printf '%s' "$2" | npx wrangler secret put "$1" --config deploy/gamenexus/wrangler.jsonc; else echo "$1 not set"; fi; }
+          put ADMIN_TOKEN "$GN_ADMIN_TOKEN"
+          put GOOGLE_CLIENT_ID "$GOOGLE_CLIENT_ID"
+          put GOOGLE_CLIENT_SECRET "$GOOGLE_CLIENT_SECRET"
+          put PADDLE_SECRET "$PADDLE_SECRET"
+      - name: IndexNow
+        continue-on-error: true
+        run: sleep 30 && node tools/indexnow.mjs gamenexus.disserio.com
