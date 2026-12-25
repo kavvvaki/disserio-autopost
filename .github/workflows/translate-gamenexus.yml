@@ -1,6 +1,6 @@
 name: translate-gamenexus
 # Machine-translates the GameNexus interface (en.mjs) into the missing languages with Gemini and pushes the files
-# to the branch claude/gn-i18n for review. Nothing goes live from here: a person or Claude merges after checking.
+# to a review branch claude/gn-i18n-<run id>. Nothing goes live from here: a person or Claude merges after checking.
 on:
   workflow_dispatch:
     inputs:
@@ -28,15 +28,15 @@ jobs:
           LOCS: ${{ inputs.locales || 'ar,hi,th,cs,sv,he,fa,ro,hu,el,fi,da,nb,sk,hr,sr,bg,ms,lt,lv,et,bn,sw' }}
         run: |
           git config user.name "disserio-bot"; git config user.email "bot@disserio.com"
-          git fetch -q origin claude/gn-i18n && git checkout -q -B claude/gn-i18n origin/claude/gn-i18n && git merge -q origin/main -m merge || git checkout -q -B claude/gn-i18n
+          BR=claude/gn-i18n-${{ github.run_id }}   # a fresh review branch from main for each run
           if [ -n "$PATCH" ]; then
             node tools/i18n/translate.mjs gamenexus "$LOCS" --patch "$PATCH"
-            git add sites/gamenexus/i18n; git diff --cached --quiet || { git commit -qm "GameNexus: re-translated $PATCH (for review)"; git push -q origin HEAD:claude/gn-i18n; }
+            git add sites/gamenexus/i18n; git diff --cached --quiet || { git commit -qm "GameNexus: re-translated $PATCH (for review)"; git push -q origin HEAD:$BR; }
             exit 0
           fi
           IFS=, read -ra A <<< "$LOCS"
           for part in "${A[@]}"; do
             node tools/i18n/translate.mjs gamenexus "$part" || echo "failed: $part"
             git add sites/gamenexus/i18n
-            git diff --cached --quiet || { git commit -qm "GameNexus: machine translation $part (for review)"; git push -q origin HEAD:claude/gn-i18n; }
+            git diff --cached --quiet || { git commit -qm "GameNexus: machine translation $part (for review)"; git push -q origin HEAD:$BR; }
           done
