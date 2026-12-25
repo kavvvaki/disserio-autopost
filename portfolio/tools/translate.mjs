@@ -4,7 +4,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
 import { LANGS } from './mechanica/terms.mjs'; import { flat, faults } from './mechanica/texts.mjs';
 const ABOUT = {
-  mindaltis: 'a site with thinking tests: memory, attention, logic, reaction. It is for self-knowledge, not a medical or official IQ test; keep every such warning exact',
+  mindaltis: 'free brain games in the browser: memory, attention, logic, speed, words and numbers, with scores and a daily set. The buttons and rules are read while playing, so keep them very short. It is play, not a medical or official IQ test; keep every such warning exact',
   meridoa: 'a travel planner with a world map: when the weather suits, how long the day is, a route and a budget',
   vallisea: 'an aquarium planner with a live 3D tank: which fish live together, water, volume and calculators. "tank" is an aquarium, "stocking" is the number of fish in it',
   orbiddle: 'a daily puzzle site: six small puzzles a day make a small planet grow',
