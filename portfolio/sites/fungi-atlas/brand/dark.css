@@ -1,0 +1,36 @@
+/* Dark theme: the same field lab at night. Deep forest paper, sage ink; lime becomes the button colour.
+   Photos, the soil scene and the footer are dark in both themes and keep their own colours. */
+:root[data-theme=dark]{color-scheme:dark;
+  --min:#0F1C18;--min2:#1B2F28;--min3:#264037;--paper:#162721;
+  --ink:#E8F1E4;--ink2:#A9BEB2;--ink3:#86A094;--line:rgba(232,241,228,.13);--line2:rgba(232,241,228,.24);
+  --lime2:#2C4418;--orange2:#4A2617;--teal2:#143F39;--coral2:#4B1E1E;--violet2:#32284F;--teal:#5CCDBF;--orange:#FF8E5E;--violet:#A98CF0;
+  --soil:#0A1410;--soil2:#14231D;--shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+/* what sits on lime stays dark ink; pressed buttons turn lime instead of near-white */
+[data-theme=dark] .btn{background:var(--lime);color:#10231D}
+[data-theme=dark] :is(.months button[aria-pressed="true"],.seg button[aria-pressed="true"],.chip[aria-pressed="true"],.chip.on,input:checked+.chip,.active-f button,.opt[aria-pressed="true"],.skip){background:var(--lime);color:#10231D}
+[data-theme=dark] .btn.ghost{background:var(--paper);color:var(--ink)}
+[data-theme=dark] :is(.btn.lime,.go,.cat-t:hover .arr,.idstrip li::before){color:#10231D}
+[data-theme=dark] .s-poisonous{color:#FFB3AB}[data-theme=dark] .s-psychoactive{color:#D9C9FF}[data-theme=dark] :is(.s-caution,.s-cooked){color:#FFC2A3}[data-theme=dark] :is(.s-edible,.s-choice){color:#D3F08A}[data-theme=dark] .s-lichen{color:#A9EBE1}
+[data-theme=dark] .s-deadly{background:#C93333}
+/* light scenes: names under the pictures keep dark text on white */
+[data-theme=dark] :is(.cut,.under) .node span,[data-theme=dark] .cut .legend button{color:#183A32}
+[data-theme=dark] .cut{background:linear-gradient(180deg,#1B2F28 0 58%,#0D1814 58% 100%)}
+[data-theme=dark] .marq a{-webkit-text-stroke-color:rgba(232,241,228,.42)}
+[data-theme=dark] .idlive .r{background:radial-gradient(circle at 50% 60%,#264037 0,#14231D 70%)}
+[data-theme=dark] .cmp .diff{background:#3A2A17}
+[data-theme=dark] .foot{border-top:1px solid var(--line)}
+/* the switch */
+.th{border:0;border-radius:999px;width:38px;height:36px;display:grid;place-items:center;cursor:pointer;color:inherit;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line2);flex:none}
+.th:hover{box-shadow:inset 0 0 0 2px var(--lime)}
+body:is([data-page="home"],[data-page="species"]) .top:not(.solid) .th{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+/* drawings: ink lines are written into the SVG, here they switch to light ink */
+[data-theme=dark] main svg[stroke="#183A32"],[data-theme=dark] main svg [stroke="#183A32"]{stroke:var(--ink)}
+[data-theme=dark] main svg [stroke="#7A9389"]{stroke:#A9BEB2}
+[data-theme=dark] main svg [fill="#fff"]:not(.mbtn path){fill:#F4F1EA}
+[data-theme=dark] main svg [fill="#E6F6C2"]{fill:#C9DD98}
+[data-theme=dark] main svg :is([fill="#E6F6C2"],[fill="#fff"])[stroke="#183A32"],[data-theme=dark] main svg [stroke="#183A32"] :is([fill="#E6F6C2"],[fill="#fff"]){stroke:#0F1C18}
+[data-theme=dark] .split2 .knob{color:#183A32}
+[data-theme=dark] .opt[aria-pressed="true"] svg,[data-theme=dark] .opt[aria-pressed="true"] svg *{stroke:#10231D}
+[data-theme=dark] .wheel .mbtn:not(.on) path{fill:#1E332B}
+[data-theme=dark] .wheel .mbtn.on text{fill:#10231D}
+[data-theme=dark] .wheel .ring circle{stroke:rgba(232,241,228,.16)}

@@ -83,12 +83,13 @@ export function initMycelium() {
     function paint() {
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
       x.save(); x.translate(ox, oy); x.scale(z, z);
-      x.fillStyle = '#F1F5ED'; x.fillRect(-W, -H, W * 3, sc.gy + H); x.fillStyle = '#CFD9C6'; x.fillRect(-W, sc.gy, W * 3, H * 2);
+      const night = document.documentElement.dataset.theme === 'dark'; const ink = night ? '#E8F1E4' : '#183A32';
+      x.fillStyle = night ? '#1B2F28' : '#F1F5ED'; x.fillRect(-W, -H, W * 3, sc.gy + H); x.fillStyle = night ? '#0C1612' : '#CFD9C6'; x.fillRect(-W, sc.gy, W * 3, H * 2);
       // trees and the log above ground
       x.fillStyle = '#7A5232'; for (const t of sc.trees) x.fillRect(t - 7, sc.gy - 140, 14, 140);
       x.fillStyle = 'rgba(69,185,172,.25)'; for (const t of sc.trees) { x.beginPath(); x.arc(t, sc.gy - 160, 52, 0, 7); x.fill(); }
       x.fillStyle = '#9B7350'; x.beginPath(); x.roundRect?.(W * 0.5, sc.gy - 22, W * 0.2, 22, 11); x.fill();
-      x.strokeStyle = '#183A32'; x.globalAlpha = 0.4; x.lineWidth = 1.5 / z; x.beginPath(); x.moveTo(-W, sc.gy); x.lineTo(W * 2, sc.gy); x.stroke(); x.globalAlpha = 1;
+      x.strokeStyle = ink; x.globalAlpha = 0.4; x.lineWidth = 1.5 / z; x.beginPath(); x.moveTo(-W, sc.gy); x.lineTo(W * 2, sc.gy); x.stroke(); x.globalAlpha = 1;
       draw(x, sc, layers, 1e9, z);
       for (const n of nodes) {
         if (layers[n.k] === false) continue; const r = R(); const i = imgs.get(n.im);
@@ -98,6 +99,7 @@ export function initMycelium() {
       }
       x.restore();
     }
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     const clampZ = (v) => Math.max(0.7, Math.min(5, v));
     const zoomAt = (f, px, py) => { const nz = clampZ(z * f); ox = px - ((px - ox) * nz) / z; oy = py - ((py - oy) * nz) / z; z = nz; paint(); };
     ex.addEventListener('click', (e) => {
