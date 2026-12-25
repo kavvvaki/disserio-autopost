@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Suomi",
+  "og": "fi_FI"
+ },
+ "site": {
+  "tagline": "Löydä uusi harrastus",
+  "skip": "Siirry sisältöön",
+  "search": "Hae harrastuksia…",
+  "lang": "Kieli",
+  "my": "Omat harrastukset",
+  "menu": "Valikko",
+  "nav": {
+   "home": "Etusivu",
+   "cats": "Kategoriat",
+   "top": "Suosituimmat",
+   "match": "Harrastustesti",
+   "cheap": "Alle 10 €"
+  },
+  "foot": {
+   "about": "Tietoa",
+   "privacy": "Tietosuoja",
+   "terms": "Ehdot",
+   "contact": "Ota yhteyttä",
+   "note": "Aloituskustannukset ovat arvioita perussetistä Yhdysvaltain dollareissa; hinnat voivat vaihdella paikallisesti.",
+   "part": "Osa Disseriota"
+  }
+ },
+ "cats": {
+  "games": "Pelit ja palapelit",
+  "art": "Taide ja luovuus",
+  "craft": "Käsityöt ja tee-se-itse",
+  "tech": "Tekniikka ja nikkarointi",
+  "music": "Musiikki",
+  "sport": "Urheilu ja liikunta",
+  "nature": "Luonto ja puutarha",
+  "travel": "Matkailu ja ulkoilu",
+  "cooking": "Ruoanlaitto ja reseptit",
+  "learn": "Oppiminen ja kehittyminen",
+  "collect": "Keräily"
+ },
+ "home": {
+  "title": "Pastimo: löydä uusi harrastus 2 minuutissa",
+  "description": "Kuusi kysymystä ja kolme harrastusta, jotka sopivat budjettiisi, kotiisi ja aikatauluusi. Todelliset aloustuskustannukset, aloituspaketti ja 30 päivän suunnitelma. Ilmainen, ei rekisteröitymistä.",
+  "badge": "Löydä harrastusten maailma",
+  "h1a": "Ota uusi harrastus",
+  "h1b": "haltuun",
+  "lead": "Kuusi kysymystä ja kolme harrastusta budjettisi, tilasi ja aikasi mukaan. Sisältää aloituskustannukset ja suunnitelman ensimmäiselle viikonlopulle.",
+  "go": "Aloita testi",
+  "how": "Miten tämä toimii?",
+  "s1": "{n} harrastusta",
+  "s1s": "hintoineen ja suunnitelmineen",
+  "s2": "{n} kategoriaa",
+  "s2s": "shakista keramiikkaan",
+  "s3": "Ilmainen",
+  "s3s": "ei vaadi rekisteröitymistä",
+  "script": "Löydä harrastuksesi!",
+  "popular": "Suositut harrastukset",
+  "allCats": "Kaikki kategoriat",
+  "howT": "Näin se toimii",
+  "how1": {
+   "0": "Vastaa kuuteen kysymykseen",
+   "1": "Budjetti, aika, tila, yksin vai porukassa, kädet vai pää, sisällä vai ulkona."
+  },
+  "how2": {
+   "0": "Saat kolme harrastusta",
+   "1": "Jokaisella on aloituskustannukset, tulosten näkymisen nopeus ja vaikeusaste."
+  },
+  "how3": {
+   "0": "Aloita tänä viikonloppuna",
+   "1": "Tarkka aloituspaketti ja suunnitelma ensimmäisille 30 päivälle, tallennettuna laitteellesi."
+  },
+  "cheapT": "Aloita alle 10 $:lla",
+  "cheapAll": "Kaikki edulliset harrastukset",
+  "freeT": "Ilmainen aloittaa",
+  "catsT": "Selaa kategorioittain",
+  "quickT": "Valitse fiiliksen mukaan"
+ },
+ "card": {
+  "from": "{p} alkaen",
+  "free": "ilmainen",
+  "first": "ensimmäinen tulos {d}",
+  "hrs": "{n} t viikossa",
+  "lvl": {
+   "0": "helppo",
+   "1": "keskitaso",
+   "2": "vaatii harjoittelua"
+  },
+  "pl": {
+   "h": "kotona",
+   "o": "ulkona",
+   "s": "studiossa tai klubilla"
+  },
+  "so": {
+   "0": "",
+   "1": "yksin",
+   "2": "porukassa",
+   "3": "yksin tai muiden kanssa"
+  },
+  "mo": {
+   "h": "kädet",
+   "m": "pää",
+   "b": "keho"
+  },
+  "top": "Parhaat"
+ },
+ "days": {
+  "1": "päivässä",
+  "3": "3 päivässä",
+  "7": "viikossa",
+  "14": "2 viikossa",
+  "30": "kuukaudessa"
+ },
+ "match": {
+  "title": "Harrastustesti: kuusi kysymystä | Pastimo",
+  "description": "Vastaa kuuteen nopeaab kysymykseen ja saat kolme budjettiisi, aikaasi ja tilaasi sopivaa harrastusta.",
+  "h1": "Löydä harrastuksesi",
+  "lead": "Kuusi kysymystä, kaksi minuuttia. Etsimme sopivat {n} harrastuksen joukosta ja kerromme miksi.",
+  "q": {
+   "0": {
+    "0": "Paljonko voit käyttää aloitukseen?",
+    "1": {
+     "0": "En yhtään mitään",
+     "1": "Enintään 30 $",
+     "2": "Enintään 100 $",
+     "3": "Ei väliä"
+    }
+   },
+   "1": {
+    "0": "Paljonko käytät aikaa viikossa?",
+    "1": {
+     "0": "1–2 tuntia",
+     "1": "3–4 tuntia",
+     "2": "5 tuntia tai enemmän"
+    }
+   },
+   "2": {
+    "0": "Missä harrastaisit?",
+    "1": {
+     "0": "Kotona",
+     "1": "Ulkona",
+     "2": "Kumpi tahansa käy"
+    }
+   },
+   "3": {
+    "0": "Yksin vai muiden kanssa?",
+    "1": {
+     "0": "Yksin",
+     "1": "Muiden kanssa",
+     "2": "Kumpi tahansa"
+    }
+   },
+   "4": {
+    "0": "Mitä haluat käyttää?",
+    "1": {
+     "0": "Käsiä: tee asioita",
+     "1": "Päätä: ajattele ja opi",
+     "2": "Kehoa: liiku"
+    }
+   },
+   "5": {
+    "0": "Kuinka nopeasti haluat tuloksia?",
+    "1": {
+     "0": "Tänään",
+     "1": "Viikon tai kahden sisällä",
+     "2": "Olen kärsivällinen"
+    }
+   }
+  },
+  "back": "Takaisin",
+  "next": "Seuraava",
+  "result": "Kolme harrastustasi",
+  "why": "Miksi tämä sopii",
+  "again": "Aloita alusta",
+  "share": "Jaa valintani",
+  "copied": "Linkki kopioitu",
+  "save": "Lisää omiin harrastuksiin",
+  "saved": "Omissa harrastuksissa",
+  "open": "Avaa",
+  "fit": {
+   "budget": "sopii budjettiisi",
+   "time": "sopii viikkoosi",
+   "place": "oikea paikka",
+   "social": "haluamasi seura",
+   "mode": "mitä haluat käyttää",
+   "fast": "nopea ensitulos"
+  }
+ },
+ "cat": {
+  "title": "{c}: harrastukset ja aloituskulut | Pastimo",
+  "description": "{n} harrastusta kategoriassa {c} sisältäen aloituskulut, viikoittaisen ajan ja 30 päivän suunnitelman.",
+  "lead": "{n} harrastusta. Järjestetty halvimman aloihinnan mukaan."
+ },
+ "list": {
+  "title": "Kaikki harrastukset: kulut, aika ja suunnitelmat | Pastimo",
+  "description": "Jokainen Pastimon harrastus, aloituskulut, viikoittaiset tunnit, vaikeusaste ja missä sitä tehdään.",
+  "h1": "Suosituimmat harrastukset",
+  "lead": "{n} harrastusta rehellisillä aloituskuluilla. Suodata sen mukaan, mikä on sulle tärkeää.",
+  "f": {
+   "all": "Kaikki",
+   "cost": "Aloituskulut",
+   "c0": "Ilmainen",
+   "c30": "Enintään 30 $",
+   "c100": "Enintään 100 $",
+   "place": "Paikka",
+   "so": "Seura",
+   "mode": "Käyttö",
+   "cat": "Kategoria"
+  },
+  "sort": {
+   "pop": "Suositut",
+   "cheap": "Halvimmat",
+   "fast": "Nopein tulos",
+   "easy": "Helpoimmat"
+  },
+  "count": "{n} harrastusta",
+  "none": "Ei osumia. Höllennä suodatinta.",
+  "search": "Hae nimellä"
+ },
+ "cheap": {
+  "title": "Harrastukset alle 10 $ ja ilmaiset | Pastimo",
+  "description": "Harrastukset, jotka voit aloittaa ilmaiseksi tai alle kympillä – mitä ostaa ja suunnitelma ensimmäiselle kuukaudelle.",
+  "h1": "Aloita alle 10 $",
+  "lead": "Ei isoja ostosreissuja. {n} harrastusta, jotka voit aloittaa tällä viikolla enintään 10 $ hintaan."
+ },
+ "hobby": {
+  "title": "{h}: aloitus, kulut ja 30 päivän suunnitelma | Pastimo",
+  "description": "{h}: mitä tarvitset aloitukseen (n. {p}), monta tuntia viikossa, milloin näet tuloksia ja suunnitelma ensimmäiselle kuukaudelle.",
+  "facts": "Yhdellä silmäyksellä",
+  "cost": "Aloituskulut",
+  "min": "ehdoton minimi",
+  "ok": "mukava aloitus",
+  "time": "Aikaa viikossa",
+  "first": "Ensitulos",
+  "lvl": "Vaikeusaste",
+  "where": "Paikka",
+  "who": "Seura",
+  "kit": "Aloituspaketti",
+  "kitLead": "Mitä oikeasti tarvitset ensimmäiselle kuukaudelle. Arviot Yhdysvaltain dollareissa.",
+  "total": "Yhteensä",
+  "plan": "Ensimmäiset 30 päivääsi",
+  "planLead": "Rastita vaiheet matkan varrella: edistyminen tallentuu tälle laitteelle.",
+  "steps": {
+   "0": "Päivä 1",
+   "1": "Päivä 3",
+   "2": "Päivä 7",
+   "3": "Päivä 30"
+  },
+  "add": "Lisää omiin harrastuksiin",
+  "added": "Omissa harrastuksissa",
+  "similar": "Samanlaiset harrastukset",
+  "same": "Lisää kategoriassa {c}",
+  "est": "arvio",
+  "photo": "Havainnekuva"
+ },
+ "my": {
+  "title": "Omat harrastukset | Pastimo",
+  "description": "Harrastuksesi ja edistymisesi tallennettuna tälle laitteelle.",
+  "h1": "Omat harrastukset",
+  "lead": "Valitsemasi harrastukset ja tehdyt vaiheet. Tallennettu tähän selaimeen, ei vaadi tiliä.",
+  "empty": "Täällä ei ole vielä mitään. Tee testi tai avaa jokin harrastus ja lisää se.",
+  "go": "Tee testi",
+  "done": "{d} / {t} vaihetta",
+  "remove": "Poista"
+ },
+ "pages": {
+  "about": {
+   "0": "Tietoa Pastimosta",
+   "1": "Pastimo auttaa sinua valitsemaan harrastuksen, josta oikeasti pidät kiinni. Jokaisella harrastuksella on rehelliset aloituskulut, arvio vaaditusta ajasta ja suunnitelma ensimmäiselle kuukaudelle. Osa Disserio-perheen ilmaisia sivustoja."
+  },
+  "privacy": {
+   "0": "Tietosuoja",
+   "1": "Pastimo ei vaadi tiliä. Vastauksesi, tallennetut harrastukset ja edistyminen pysyvät selaimessasi (localStorage) eikä niitä koskaan lähetetä meille. Kumppaniemme mainokset saattavat käyttää evästeitä."
+  },
+  "terms": {
+   "0": "Käyttöehdot",
+   "1": "Kulut ja ajat ovat suunnittelua helpottavia arvioita, eivät hintoja tai lupauksia. Tarkista aktiivisten ja ulkona tehtävien harrastusten turvallisuusmääräykset sekä kalastusta, droneja ja luonnon antimien keräilyä koskevat paikalliset lait."
+  },
+  "contact": {
+   "0": "Ota yhteyttä",
+   "1": "Kirjoita osoitteeseen info@soavtor.org. Luemme jokaisen viestin ja korjaamme virheet nopeasti."
+  }
+ },
+ "nf": {
+  "title": "Sivua ei löytynyt | Pastimo",
+  "h1": "Tämä sivu lähti etsimään harrastusta",
+  "lead": "Kokeile testiä tai selaa kaikkia harrastuksia.",
+  "home": "Etusivu"
+ }
+}

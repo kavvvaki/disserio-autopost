@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Slovenčina",
+  "og": "sk_SK"
+ },
+ "site": {
+  "tagline": "Nájdi si nový koníček",
+  "skip": "Preskočiť na obsah",
+  "search": "Hľadať koníčky…",
+  "lang": "Jazyk",
+  "my": "Moje koníčky",
+  "menu": "Menu",
+  "nav": {
+   "home": "Domov",
+   "cats": "Kategórie",
+   "top": "Najlepšie koníčky",
+   "match": "Výber koníčka",
+   "cheap": "Do 10 $"
+  },
+  "foot": {
+   "about": "O nás",
+   "privacy": "Súkromie",
+   "terms": "Podmienky",
+   "contact": "Kontakt",
+   "note": "Počiatočné náklady sú naše odhady pre základnú súpravu v USD; ceny u vás sa môžu líšiť.",
+   "part": "Súčasť Disserio"
+  }
+ },
+ "cats": {
+  "games": "Hry a hlavolamy",
+  "art": "Umenie a kreativita",
+  "craft": "Remeslá a DIY",
+  "tech": "Technológie a tvorba",
+  "music": "Hudba",
+  "sport": "Šport a pohyb",
+  "nature": "Príroda a záhrada",
+  "travel": "Cestovanie a vonku",
+  "cooking": "Varenie a recepty",
+  "learn": "Učenie a rast",
+  "collect": "Zberateľstvo"
+ },
+ "home": {
+  "title": "Pastimo: nájdi si nový koníček za 2 minúty",
+  "description": "Šesť otázok a tri koníčky, ktoré sa hodia k tvojmu rozpočtu, domovu a času, vrátane reálnych počiatočných nákladov, štartovacej súpravy a 30-dňového plánu. Zadarmo, bez registrácií.",
+  "badge": "Objav svet koníčkov",
+  "h1a": "Vezmi svoj nový koníček",
+  "h1b": "z poličky",
+  "lead": "Šesť otázok a tri koníčky, ktoré sa hodят k tvojmu rozpočtu, priestoru a času. S počiatočnými nákladmi a plánom na prvý víkend.",
+  "go": "Spustiť výber",
+  "how": "Ako to funguje?",
+  "s1": "{n} koníčkov",
+  "s1s": "s nákladmi a plánmi",
+  "s2": "{n} kategórií",
+  "s2s": "od šachu po keramiku",
+  "s3": "Zadarmo",
+  "s3s": "bez nutnosti registrácie",
+  "script": "Nájdi si koníček!",
+  "popular": "Populárne koníčky",
+  "allCats": "Všetky kategórie",
+  "howT": "Ako to funguje",
+  "how1": {
+   "0": "Odpovedz na šesť otázok",
+   "1": "Rozpočet, čas, priestor, sám alebo s ľuďmi, ruky alebo hlava, doma alebo vonku."
+  },
+  "how2": {
+   "0": "Získaj tri koníčky",
+   "1": "Každý s počiatočnými nákladmi, rýchlosťou prvých výsledkov a náročnosťou."
+  },
+  "how3": {
+   "0": "Začni tento víkend",
+   "1": "Štartovacia súprava do posledného centu a plán na prvých 30 dní, uložené v tvojom zariadení."
+  },
+  "cheapT": "Začni za menej ako 10 $",
+  "cheapAll": "Všetky lacné koníčky",
+  "freeT": "Zadarmo na štart",
+  "catsT": "Prehľadávať podľa kategórie",
+  "quickT": "Vybrať podľa nálady"
+ },
+ "card": {
+  "from": "od {p}",
+  "free": "zadarmo",
+  "first": "prvý výsledok za {d}",
+  "hrs": "{n} h týždenne",
+  "lvl": {
+   "0": "jednoduché",
+   "1": "stredné",
+   "2": "vyžaduje prax"
+  },
+  "pl": {
+   "h": "doma",
+   "o": "vonku",
+   "s": "v štúdiu alebo klube"
+  },
+  "so": {
+   "0": "",
+   "1": "sám",
+   "2": "s ľuďmi",
+   "3": "sám alebo s ostatnými"
+  },
+  "mo": {
+   "h": "ruky",
+   "m": "hlava",
+   "b": "telo"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "za deň",
+  "3": "3 dni",
+  "7": "za týždeň",
+  "14": "2 týždne",
+  "30": "za mesiac"
+ },
+ "match": {
+  "title": "Výber koníčka: šesť otázok | Pastimo",
+  "description": "Odpovedz na šesť rýchlych otázok a získaj tri koníčky, ktoré sa hodia k tvojmu rozpočtu, času a priestoru.",
+  "h1": "Nájdi si koníček",
+  "lead": "Šesť otázok, dve minúty. Vyberieme spomedzi {n} koníčkov a vysvetlíme prečo.",
+  "q": {
+   "0": {
+    "0": "Koľko môžeš minúť na štart?",
+    "1": {
+     "0": "Nic",
+     "1": "Do 30 $",
+     "2": "Do 100 $",
+     "3": "Nezáleží na tom"
+    }
+   },
+   "1": {
+    "0": "Koľko času týždenne?",
+    "1": {
+     "0": "1–2 hodiny",
+     "1": "3–4 hodiny",
+     "2": "5 a viac hodín"
+    }
+   },
+   "2": {
+    "0": "Kde by si to robil?",
+    "1": {
+     "0": "Doma",
+     "1": "Vonku",
+     "2": "Je to jedno"
+    }
+   },
+   "3": {
+    "0": "Sám alebo s ľuďmi?",
+    "1": {
+     "0": "Sám",
+     "1": "S ľuďmi",
+     "2": "Čokoľvek"
+    }
+   },
+   "4": {
+    "0": "Čo chceš zapojiť?",
+    "1": {
+     "0": "Ruky: niečo vytvárať",
+     "1": "Hlava: premýšľať a učiť sa",
+     "2": "Telo: hýbať sa"
+    }
+   },
+   "5": {
+    "0": "Ako rýchlo chceš výsledok?",
+    "1": {
+     "0": "Dnes",
+     "1": "Do týždňa alebo dvoch",
+     "2": "Mám trpezlivosť"
+    }
+   }
+  },
+  "back": "Späť",
+  "next": "Ďalej",
+  "result": "Tvoje tri koníčky",
+  "why": "Prečo sa to hodí",
+  "again": "Začať odznova",
+  "share": "Zdieľať môj výber",
+  "copied": "Odkaz skopírovaný",
+  "save": "Pridať do mojich koníčkov",
+  "saved": "V mojich koníčkoch",
+  "open": "Otvoriť",
+  "fit": {
+   "budget": "sedí na tvoj rozpočet",
+   "time": "sedí na tvoj týždeň",
+   "place": "správne miesto",
+   "social": "partia, akú chceš",
+   "mode": "čo chceš použiť",
+   "fast": "rýchly prvý výsledok"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobby s počiatočnými nákladmi | Pastimo",
+  "description": "{n} hobby v kategórii {c} s nákladmi na štart, časom za týždeň a 30-dňovým plánom.",
+  "lead": "{n} hobby. Zoradené od najlacnejších na štart."
+ },
+ "list": {
+  "title": "Všetky hobby: náklady, čas a plány | Pastimo",
+  "description": "Každé hobby na webe Pastimo s nákladmi na štart, hodinami týždenne, obtiažnosťou a miestom, kde ho robíš.",
+  "h1": "Top hobby",
+  "lead": "{n} hobby s férovými nákladmi na štart. Filtruj podľa toho, na čom ti záleží.",
+  "f": {
+   "all": "Všetky",
+   "cost": "Náklady na štart",
+   "c0": "Zadarmo",
+   "c30": "Do 30 $",
+   "c100": "Do 100 $",
+   "place": "Kde",
+   "so": "Spoločnosť",
+   "mode": "Použitie",
+   "cat": "Kategória"
+  },
+  "sort": {
+   "pop": "Populárne",
+   "cheap": "Najlacnejšie",
+   "fast": "Najrýchlejší výsledok",
+   "easy": "Najjednoduchšie"
+  },
+  "count": "{n} hobby",
+  "none": "Nič tomu nezodpovedá. Skús uvoľniť filter.",
+  "search": "Hľadať podľa názvu"
+ },
+ "cheap": {
+  "title": "Hobby do 10 $ a zadarmo | Pastimo",
+  "description": "Hobby, s ktorými môžeš začat zadarmo alebo za menej ako desať dolárov, vrátane nákupného zoznamu a plánu na prvý mesiac.",
+  "h1": "Začni za menej ako 10 $",
+  "lead": "Žiadne veľké nákupy nie sú nutné. {n} hobby, s ktorými môžeš začať tento týždeň za 10 $ alebo menej."
+ },
+ "hobby": {
+  "title": "{h}: ako začať, náklady a 30-dňový plán | Pastimo",
+  "description": "{h}: čo potrebuješ na štart (cca {p}), koľko hodín týždenne, kedy uvidíš výsledok a plán na prvý mesiac.",
+  "facts": "Prehľadne",
+  "cost": "Náklady na štart",
+  "min": "absolútne minimum",
+  "ok": "pohodový štart",
+  "time": "Čas za týždeň",
+  "first": "Prvý výsledok",
+  "lvl": "Obtiažnosť",
+  "where": "Kde",
+  "who": "Spoločnosť",
+  "kit": "Štartovacia výbava",
+  "kitLead": "Čo naozaj potrebuješ na prvý mesiac. Odhady v amerických dolároch.",
+  "total": "Spolu",
+  "plan": "Tvojich prvých 30 dní",
+  "planLead": "Klikaj na kroky postupne: tvoj pokrok zostáva uložený v tomto zariadení.",
+  "steps": {
+   "0": "1. deň",
+   "1": "3. deň",
+   "2": "7. deň",
+   "3": "30. deň"
+  },
+  "add": "Pridať do mojich hobby",
+  "added": "V mojich hobby",
+  "similar": "Podobné hobby",
+  "same": "Viac v {c}",
+  "est": "odhad",
+  "photo": "Ilustračný obrázok"
+ },
+ "my": {
+  "title": "Moje hobby | Pastimo",
+  "description": "Tvoje hobby a tvoj pokrok uložené v tomto zariadení.",
+  "h1": "Moje hobby",
+  "lead": "Hobby, ktoré si si vybral, a kroky, ktoré máš za sebou. Uložené v tomto prehliadači, netreba žiaden účet.",
+  "empty": "Zatiaľ tu nič nie je. Spusti výber alebo otvor ľubovoľné hobby a pridaj si ho.",
+  "go": "Spustiť výber",
+  "done": "{d} z {t} krokov",
+  "remove": "Odstrániť"
+ },
+ "pages": {
+  "about": {
+   "0": "O webe Pastimo",
+   "1": "Pastimo ti pomôže vybrať si hobby, ktoré ti fakt vydrží. Každé hobby má férové počiatočné náklady, časovú náročnosť a plán na prvý mesiac. Súčasť rodiny bezplatných webov Disserio."
+  },
+  "privacy": {
+   "0": "Súkromie",
+   "1": "Pastimo nepotrebuje účet. Tvoje odpovede, uložené hobby a pokrok zostávajú vo tvojom prehliadači (localStorage) a nikdy ich neodosielame. Reklamy od našich partnerov môžu používať cookies."
+  },
+  "terms": {
+   "0": "Podmienky",
+   "1": "Náklady a časy sú len orientačné odhady na plánovanie, nie presné ceny ani sľuby. Pri akčných a vonkajších hobby si over bezpečnostné pravidlá a pri rybolove, dronoch či zbere plodov aj miestne zákony."
+  },
+  "contact": {
+   "0": "Kontakt",
+   "1": "Napíš na info@soavtor.org. Prečítame si každú správu a rýchlo opravíme chyby."
+  }
+ },
+ "nf": {
+  "title": "Stránka sa nenašla | Pastimo",
+  "h1": "Táto stránka sa asi išla venovať nejakému hobby",
+  "lead": "Skús spustiť výber alebo prezeraj všetky hobby.",
+  "home": "Domov"
+ }
+}

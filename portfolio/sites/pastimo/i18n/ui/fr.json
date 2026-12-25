@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Français",
+  "og": "fr_FR"
+ },
+ "site": {
+  "tagline": "Trouve ton nouveau hobby",
+  "skip": "Aller au contenu",
+  "search": "Rechercher des hobbies…",
+  "lang": "Langue",
+  "my": "Mes hobbies",
+  "menu": "Menu",
+  "nav": {
+   "home": "Accueil",
+   "cats": "Catégories",
+   "top": "Top hobbies",
+   "match": "Match hobby",
+   "cheap": "Moins de 10 $"
+  },
+  "foot": {
+   "about": "À propos",
+   "privacy": "Confidentialité",
+   "terms": "Conditions",
+   "contact": "Contact",
+   "note": "Les coûts de départ sont nos estimations pour un kit de base en dollars US ; les prix dans ta région peuvent varier.",
+   "part": "Fait partie de Disserio"
+  }
+ },
+ "cats": {
+  "games": "Jeux et énigmes",
+  "art": "Art et créativité",
+  "craft": "Travaux manuels et DIY",
+  "tech": "Tech et bidouille",
+  "music": "Musique",
+  "sport": "Sport et activité",
+  "nature": "Nature et jardin",
+  "travel": "Voyage et plein air",
+  "cooking": "Cuisine et recettes",
+  "learn": "Apprentissage et développement",
+  "collect": "Collection"
+ },
+ "home": {
+  "title": "Pastimo : trouve ton nouveau hobby en 2 minutes",
+  "description": "Six questions et trois hobbies qui collent à ton budget, ton chez-toi et ton temps, avec le vrai coût de départ, un kit de démarrage et un plan sur 30 jours. Gratuit, sans inscription.",
+  "badge": "Découvre un monde de hobbies",
+  "h1a": "Passe ton nouveau hobby",
+  "h1b": "à la vitesse supérieure",
+  "lead": "Six questions et trois hobbies qui collent à ton budget, ton espace et ton temps. Avec le coût de départ et un plan pour le premier weekend.",
+  "go": "Lancer le match",
+  "how": "Comment ça marche ?",
+  "s1": "{n} hobbies",
+  "s1s": "avec coûts et plans",
+  "s2": "{n} catégories",
+  "s2s": "des échecs à la poterie",
+  "s3": "Gratuit",
+  "s3s": "sans inscription requise",
+  "script": "Trouve ton hobby !",
+  "popular": "Hobbies populaires",
+  "allCats": "Toutes les catégories",
+  "howT": "Comment ça marche",
+  "how1": {
+   "0": "Réponds à six questions",
+   "1": "Budget, temps, espace, seul ou avec du monde, mains ou tête, chez soi ou dehors."
+  },
+  "how2": {
+   "0": "Obtiens trois hobbies",
+   "1": "Chacun avec le coût de départ, la rapidité des résultats et la difficulté."
+  },
+  "how3": {
+   "0": "Commence ce weekend",
+   "1": "Un kit de démarrage au dollar près et un plan pour les 30 premiers jours, sauvegardé sur ton appareil."
+  },
+  "cheapT": "Commence pour moins de 10 $",
+  "cheapAll": "Tous les hobbies pas chers",
+  "freeT": "Gratuit pour commencer",
+  "catsT": "Parcourir par catégorie",
+  "quickT": "Choisir selon son mood"
+ },
+ "card": {
+  "from": "dès {p}",
+  "free": "gratuit",
+  "first": "premier résultat en {d}",
+  "hrs": "{n} h par semaine",
+  "lvl": {
+   "0": "facile",
+   "1": "moyen",
+   "2": "demande de la pratique"
+  },
+  "pl": {
+   "h": "à la maison",
+   "o": "en extérieur",
+   "s": "en studio ou club"
+  },
+  "so": {
+   "0": "",
+   "1": "seul",
+   "2": "avec du monde",
+   "3": "seul ou avec d'autres"
+  },
+  "mo": {
+   "h": "mains",
+   "m": "tête",
+   "b": "corps"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "par jour",
+  "3": "3 jours",
+  "7": "par semaine",
+  "14": "2 semaines",
+  "30": "un mois"
+ },
+ "match": {
+  "title": "Match hobby : six questions | Pastimo",
+  "description": "Réponds à six questions rapides et obtiens trois hobbies qui correspondent à ton budget, ton temps et ton espace.",
+  "h1": "Trouve ton hobby",
+  "lead": "Six questions, deux minutes. On trouve les meilleurs matchs parmi {n} hobbies avec explications.",
+  "q": {
+   "0": {
+    "0": "Combien peux-tu dépenser pour commencer ?",
+    "1": {
+     "0": "Rien",
+     "1": "Jusqu'à 30 $",
+     "2": "Jusqu'à 100 $",
+     "3": "Peu importe"
+    }
+   },
+   "1": {
+    "0": "Combien de temps par semaine ?",
+    "1": {
+     "0": "1 à 2 heures",
+     "1": "3 à 4 heures",
+     "2": "5 heures ou plus"
+    }
+   },
+   "2": {
+    "0": "Où aimerais-tu le pratiquer ?",
+    "1": {
+     "0": "Chez moi",
+     "1": "Dehors",
+     "2": "L'un ou l'autre"
+    }
+   },
+   "3": {
+    "0": "Seul ou avec du monde ?",
+    "1": {
+     "0": "Seul",
+     "1": "Avec du monde",
+     "2": "Peu importe"
+    }
+   },
+   "4": {
+    "0": "Qu'aimerais-tu utiliser ?",
+    "1": {
+     "0": "Mains : fabriquer des trucs",
+     "1": "Tête : réfléchir et apprendre",
+     "2": "Corps : bouger"
+    }
+   },
+   "5": {
+    "0": "À quelle vitesse veux-tu des résultats ?",
+    "1": {
+     "0": "Aujourd'hui",
+     "1": "D'ici une ou deux semaines",
+     "2": "Je suis patient"
+    }
+   }
+  },
+  "back": "Retour",
+  "next": "Suivant",
+  "result": "Tes trois hobbies",
+  "why": "Pourquoi ça te correspond",
+  "again": "Recommencer",
+  "share": "Partager ma sélection",
+  "copied": "Lien copié",
+  "save": "Ajouter à mes hobbies",
+  "saved": "Dans mes hobbies",
+  "open": "Ouvrir",
+  "fit": {
+   "budget": "correspond à ton budget",
+   "time": "gérable dans ta semaine",
+   "place": "le bon endroit",
+   "social": "avec qui tu veux",
+   "mode": "ce que tu veux utiliser",
+   "fast": "résultat rapide"
+  }
+ },
+ "cat": {
+  "title": "{c} : loisirs avec coûts de démarrage | Pastimo",
+  "description": "{n} loisirs dans {c} avec le coût de départ, le temps par semaine et un plan sur 30 jours.",
+  "lead": "{n} loisirs. Du moins cher au plus cher."
+ },
+ "list": {
+  "title": "Tous les loisirs : coûts, temps et plans | Pastimo",
+  "description": "Tous les loisirs sur Pastimo avec le coût de départ, les heures par semaine, la difficulté et l'endroit où tu le pratiques.",
+  "h1": "Top des loisirs",
+  "lead": "{n} loisirs avec un coût de départ honnête. Filtre selon ce qui compte pour toi.",
+  "f": {
+   "all": "Tous",
+   "cost": "Coût de départ",
+   "c0": "Gratuit",
+   "c30": "Jusqu'à 30 $",
+   "c100": "Jusqu'à 100 $",
+   "place": "Où",
+   "so": "Compagnie",
+   "mode": "Utilisation",
+   "cat": "Catégorie"
+  },
+  "sort": {
+   "pop": "Populaires",
+   "cheap": "Moins chers",
+   "fast": "Résultat le plus rapide",
+   "easy": "Plus faciles"
+  },
+  "count": "{n} loisirs",
+  "none": "Aucun résultat. Assouplis un filtre.",
+  "search": "Rechercher par nom"
+ },
+ "cheap": {
+  "title": "Loisirs à moins de 10 $ et loisirs gratuits | Pastimo",
+  "description": "Des loisirs à démarrer gratuitement ou pour moins de dix dollars, avec la liste d'achats et un plan pour le premier mois.",
+  "h1": "Démarrer pour moins de 10 $",
+  "lead": "Pas besoin de vider ton portefeuille. {n} loisirs à tester cette semaine pour 10 $ ou moins."
+ },
+ "hobby": {
+  "title": "{h} : comment commencer, coût et plan sur 30 jours | Pastimo",
+  "description": "{h} : ce dont tu as besoin pour commencer (environ {p}), le nombre d'heures par semaine, quand tu vois un résultat, et un plan pour le premier mois.",
+  "facts": "En un coup d'œil",
+  "cost": "Coût de départ",
+  "min": "strict minimum",
+  "ok": "départ confortable",
+  "time": "Temps par semaine",
+  "first": "Premier résultat",
+  "lvl": "Difficulté",
+  "where": "Où",
+  "who": "Compagnie",
+  "kit": "Kit de démarrage",
+  "kitLead": "Ce dont tu as vraiment besoin pour le premier mois. Estimations en dollars américains.",
+  "total": "Total",
+  "plan": "Tes 30 premiers jours",
+  "planLead": "Coche les étapes au fur et à mesure : ta progression est enregistrée sur cet appareil.",
+  "steps": {
+   "0": "Jour 1",
+   "1": "Jour 3",
+   "2": "Jour 7",
+   "3": "Jour 30"
+  },
+  "add": "Ajouter à mes loisirs",
+  "added": "Dans mes loisirs",
+  "similar": "Loisirs similaires",
+  "same": "Plus dans {c}",
+  "est": "estimation",
+  "photo": "Image d'illustration"
+ },
+ "my": {
+  "title": "Mes loisirs | Pastimo",
+  "description": "Tes loisirs et ta progression, enregistrés sur cet appareil.",
+  "h1": "Mes loisirs",
+  "lead": "Les loisirs que tu as choisis et les étapes accomplies. Enregistré dans ce navigateur, aucun compte requis.",
+  "empty": "Rien ici pour l'instant. Fais le test ou ouvre un loisir pour l'ajouter.",
+  "go": "Faire le test",
+  "done": "{d} sur {t} étapes",
+  "remove": "Supprimer"
+ },
+ "pages": {
+  "about": {
+   "0": "À propos de Pastimo",
+   "1": "Pastimo t'aide à choisir un loisir que tu vas vraiment garder. Chaque loisir affiche un coût de départ honnête, le temps que ça prend et un plan pour le premier mois. Fait partie de la famille de sites gratuits Disserio."
+  },
+  "privacy": {
+   "0": "Confidentialité",
+   "1": "Pastimo ne requiert aucun compte. Tes réponses, tes loisirs sauvegardés et ta progression restent dans ton navigateur (localStorage) et ne nous sont jamais envoyés. Les publicités de nos partenaires peuvent utiliser des cookies."
+  },
+  "terms": {
+   "0": "Conditions",
+   "1": "Les coûts et les durées sont des estimations pour t'aider à planifier, pas des prix fixes ou des promesses. Consulte les règles de sécurité pour les loisirs actifs et en extérieur, ainsi que la législation locale pour la pêche, les drones et la cueillette."
+  },
+  "contact": {
+   "0": "Contact",
+   "1": "Écris à info@soavtor.org. On lit chaque message et on corrige les erreurs rapidement."
+  }
+ },
+ "nf": {
+  "title": "Page introuvable | Pastimo",
+  "h1": "Cette page est partie se trouver un loisir",
+  "lead": "Essaie le test ou parcours tous les loisirs.",
+  "home": "Accueil"
+ }
+}

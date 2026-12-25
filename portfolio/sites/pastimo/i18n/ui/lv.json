@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Latvian",
+  "og": "lv_LV"
+ },
+ "site": {
+  "tagline": "Atrodi savu jauno hobiju",
+  "skip": "Pāriet uz saturu",
+  "search": "Meklēt hobijus…",
+  "lang": "Valoda",
+  "my": "Mani hobiji",
+  "menu": "Izvēlne",
+  "nav": {
+   "home": "Sākums",
+   "cats": "Kategorijas",
+   "top": "Populārākie hobiji",
+   "match": "Hobiju sakritība",
+   "cheap": "Līdz 10 €"
+  },
+  "foot": {
+   "about": "Par mums",
+   "privacy": "Privātums",
+   "terms": "Noteikumi",
+   "contact": "Kontakti",
+   "note": "Sākuma izmaksas ir mūsu aplēses pamata komplektam ASV dolāros; cenas tavā pilsētā var atšķirties.",
+   "part": "Daļa no Disserio"
+  }
+ },
+ "cats": {
+  "games": "Spēles un puzles",
+  "art": "Māksla un jaunrade",
+  "craft": "Amatniecība un DIY",
+  "tech": "Tehnoloģijas un meistarošana",
+  "music": "Mūzika",
+  "sport": "Sports un aktivitātes",
+  "nature": "Daba un dārzs",
+  "travel": "Ceļojumi unbrīvā dabā",
+  "cooking": "Gatavošana un receptes",
+  "learn": "Mācības un izaugsme",
+  "collect": "Kolekcionēšana"
+ },
+ "home": {
+  "title": "Pastimo: atrodi savu jauno hobiju 2 minūtēs",
+  "description": "Seši jautājumi un trīs hobiji, kas atbilst tavam budžetam, mājoklim un laikam, ar reālām sākuma izmaksām, sākuma komplektu un 30 dienu plānu. Bez maksas, bez reģistrācijas.",
+  "badge": "Atklāj hobiju pasauli",
+  "h1a": "Sāc savu jauno hobiju",
+  "h1b": "bez raizēm",
+  "lead": "Seši jautājumi un trīs hobiji, kas atbilst tavam budžetam, vietai un laikam. Ar sākuma izmaksām un plānu pirmajai nedēļas nogalei.",
+  "go": "Sākt testu",
+  "how": "Kā tas strādā?",
+  "s1": "{n} hobiji",
+  "s1s": "ar izmaksām un plāniem",
+  "s2": "{n} kategorijas",
+  "s2s": "no šaha līdz keramikai",
+  "s3": "Bezmaksas",
+  "s3s": "nav jāreģistrējas",
+  "script": "Atrodi savu hobiju!",
+  "popular": "Populāri hobiji",
+  "allCats": "Visas kategorijas",
+  "howT": "Kā tas darbojas",
+  "how1": {
+   "0": "Atbildi uz sešiem jautājumiem",
+   "1": "Budžets, laiks, vieta, vienatnē vai ar citiem, rokas vai prāts, mājās vai ārā."
+  },
+  "how2": {
+   "0": "Saņem trīs hobijus",
+   "1": "Katram ir sākuma izmaksas, rezultātu sasniegšanas ātrums un sarežģītība."
+  },
+  "how3": {
+   "0": "Sāc šajā nedēļas nogalē",
+   "1": "Sākuma komplekts līdz pēdējam centam un plāns pirmajām 30 dienām, saglabāts tavā ierīcē."
+  },
+  "cheapT": "Sāc par mazāk nekā 10 $",
+  "cheapAll": "Visi lētie hobiji",
+  "freeT": "Bez maksas",
+  "catsT": "Pārlūkot pēc kategorijas",
+  "quickT": "Izvēlēties pēc garastāvokļa"
+ },
+ "card": {
+  "from": "no {p}",
+  "free": "bez maksas",
+  "first": "pirmais rezultāts pēc {d}",
+  "hrs": "{n} st. nedēļā",
+  "lvl": {
+   "0": "viegli",
+   "1": "vidēji",
+   "2": "prasa praksi"
+  },
+  "pl": {
+   "h": "mājās",
+   "o": "brīvā dabā",
+   "s": "studijā vai klubā"
+  },
+  "so": {
+   "0": "",
+   "1": "vienatnē",
+   "2": "ar citiem",
+   "3": "vienatnē vai ar citiem"
+  },
+  "mo": {
+   "h": "rokas",
+   "m": "prāts",
+   "b": "ķermenis"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "dienā",
+  "3": "3 dienas",
+  "7": "nedēļā",
+  "14": "2 nedēļas",
+  "30": "mēnesī"
+ },
+ "match": {
+  "title": "Hobiju sakritība: seši jautājumi | Pastimo",
+  "description": "Atbildi uz sešiem ātriem jautājumiem un saņem trīs hobijus, kas atbilst tavam budžetam, laikam un vietai.",
+  "h1": "Atrodi savu hobiju",
+  "lead": "Seši jautājumi, divas minūtes. Mēs piemeklēsim variantus no {n} hobijiem un paskaidrosim kāpēc.",
+  "q": {
+   "0": {
+    "0": "Cik tu vari tērēt sākumam?",
+    "1": {
+     "0": "Neko",
+     "1": "Līdz 30 $",
+     "2": "Līdz 100 $",
+     "3": "Nav svarīgi"
+    }
+   },
+   "1": {
+    "0": "Cik daudz laika nedēļā?",
+    "1": {
+     "0": "1–2 stundas",
+     "1": "3–4 stundas",
+     "2": "5 stundas vai vairāk"
+    }
+   },
+   "2": {
+    "0": "Kur tu to darīsi?",
+    "1": {
+     "0": "Mājās",
+     "1": "Brīvā dabā",
+     "2": "Der abējādi"
+    }
+   },
+   "3": {
+    "0": "Vienatnē vai ar citiem?",
+    "1": {
+     "0": "Vienatnē",
+     "1": "Ar citiem",
+     "2": "Jebkā"
+    }
+   },
+   "4": {
+    "0": "Ko tu gribi nodarbināt?",
+    "1": {
+     "0": "Rokas: kaut ko radīt",
+     "1": "Prāts: domāt un mācīties",
+     "2": "Ķermenis: kustēties"
+    }
+   },
+   "5": {
+    "0": "Cik ātri tu vēlies rezultātu?",
+    "1": {
+     "0": "Šodien",
+     "1": "Nedēļas vai divu laikā",
+     "2": "Esmu pacietīgs"
+    }
+   }
+  },
+  "back": "Atpakaļ",
+  "next": "Tālāk",
+  "result": "Tavi trīs hobiji",
+  "why": "Kāpēc tas tev der",
+  "again": "Sākt no gala",
+  "share": "Kopīgot manu izvēli",
+  "copied": "Saite nokopēta",
+  "save": "Pievienot maniem hobijiem",
+  "saved": "Mani hobiji",
+  "open": "Atvērt",
+  "fit": {
+   "budget": "atbilst tavam budžetam",
+   "time": "atbilst tavam laikam",
+   "place": "īstā vieta",
+   "social": "kompānija, kādu vēlies",
+   "mode": "ko gribi izmantot",
+   "fast": "ātrs pirmais rezultāts"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobiji ar sākuma izmaksām | Pastimo",
+  "description": "{n} hobiji kategorijā {c} ar sākuma izmaksām, laiku nedēļā un 30 dienu plānu.",
+  "lead": "{n} hobiji. Sakārtoti no lētākajiem."
+ },
+ "list": {
+  "title": "Visi hobiji: izmaksas, laiks un plāni | Pastimo",
+  "description": "Katrs Pastimo hobijs ar sākuma izmaksām, stundām nedēļā, grūtības pakāpi un norises vietu.",
+  "h1": "Populārākie hobiji",
+  "lead": "{n} hobiji ar reālām sākuma izmaksām. Filtrē pēc tā, kas tev svarīgs.",
+  "f": {
+   "all": "Visi",
+   "cost": "Sākuma izmaksas",
+   "c0": "Bezmaksas",
+   "c30": "Līdz $30",
+   "c100": "Līdz $100",
+   "place": "Vieta",
+   "so": "Kompānija",
+   "mode": "Rīki",
+   "cat": "Kategorija"
+  },
+  "sort": {
+   "pop": "Populāri",
+   "cheap": "Lētākie",
+   "fast": "Ātrāks rezultāts",
+   "easy": "Vieglākie"
+  },
+  "count": "{n} hobiji",
+  "none": "Nekas neatbilst. Mīkstini filtrus.",
+  "search": "Meklēt pēc nosaukuma"
+ },
+ "cheap": {
+  "title": "Hobiji līdz $10 un bezmaksas hobiji | Pastimo",
+  "description": "Hobiji, ko varat sākt bez maksas vai par mazāk nekā desmit dolāriem, ar nepieciešamajiem pirkumiem un plānu pirmajam mēnesim.",
+  "h1": "Sāc par summu līdz $10",
+  "lead": "Nevajadzēs lielus iepirkumus. {n} hobiji, ko vari sākt šonedēļ par $10 vai lētāk."
+ },
+ "hobby": {
+  "title": "{h}: kā sākt, izmaksas un 30 dienu plāns | Pastimo",
+  "description": "{h}: kas nepieciešams sākumam (aptuveni {p}), cik stundas nedēļā, kad redzēsi rezultātu, un plāns pirmajam mēnesim.",
+  "facts": "Īsumā",
+  "cost": "Sākuma izmaksas",
+  "min": "pats minimums",
+  "ok": "ērts sākums",
+  "time": "Laiks nedēļā",
+  "first": "Pirmais rezultāts",
+  "lvl": "Grūtības pakāpe",
+  "where": "Vieta",
+  "who": "Kompānija",
+  "kit": "Sākuma komplekts",
+  "kitLead": "Tas, kas tev tiešām vajadzīgs pirmajam mēnesim. Aprēķini ASV dolāros.",
+  "total": "Kopā",
+  "plan": "Tavas pirmās 30 dienas",
+  "planLead": "Atzīmē soļus ejot: progress saglabājas šajā ierīcē.",
+  "steps": {
+   "0": "1. diena",
+   "1": "3. diena",
+   "2": "7. diena",
+   "3": "30. diena"
+  },
+  "add": "Pievienot maniem hobijiem",
+  "added": "Manos hobijos",
+  "similar": "Līdzīgi hobiji",
+  "same": "Vairāk kategorijā {c}",
+  "est": "aptuvenas izmaksas",
+  "photo": "Ilustratīvs attēls"
+ },
+ "my": {
+  "title": "Mani hobiji | Pastimo",
+  "description": "Tavi hobiji un progress, saglabāti šajā ierīcē.",
+  "h1": "Mani hobiji",
+  "lead": "Izvēlētie hobiji un paveiktie soļi. Saglabāti šajā pārlūkā, konts nav nepieciešams.",
+  "empty": "Te vēl nekā nav. Izpildi testu vai atver jebkuru hobiju un pievieno to.",
+  "go": "Atrast hobiju (tests)",
+  "done": "{d} no {t} soļiem",
+  "remove": "Noņemt"
+ },
+ "pages": {
+  "about": {
+   "0": "Par Pastimo",
+   "1": "Pastimo palīdz izvēlēties hobiju, ko tiešām turpināsi. Katram hobijam ir godīgas sākuma izmaksas, patēriņa laiks un plāns pirmajam mēnesim. Daļa no Disserio bezmaksas vietņu saimes."
+  },
+  "privacy": {
+   "0": "Privātums",
+   "1": "Pastimo neprasa kontu. Tavas atbildes, saglabātie hobiji un progress paliek tavā pārlūkā (localStorage) un nekad netiek sūtīti mums. Mūsu partneru reklāmas var izmantot sīkfailus."
+  },
+  "terms": {
+   "0": "Noteikumi",
+   "1": "Izmaksas un laiks ir aptuveni aprēķini plānošanai, tās nav cenas vai solījumi. Pārbaudi drošības noteikumus aktīvajiem un āra hobijiem, kā arī vietējos likumus makšķerēšanai, droniem un vākšanai dabā."
+  },
+  "contact": {
+   "0": "Kontakti",
+   "1": "Raksti uz info@soavtor.org. Mēs izlasām katru ziņu un ātri labojam kļūdas."
+  }
+ },
+ "nf": {
+  "title": "Lapa nav atrasta | Pastimo",
+  "h1": "Šī lapa devās meklēt hobiju",
+  "lead": "Izmēģini testu vai apskatīt visus hobijus.",
+  "home": "Sākums"
+ }
+}

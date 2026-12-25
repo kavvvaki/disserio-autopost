@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Nederlands",
+  "og": "nl_NL"
+ },
+ "site": {
+  "tagline": "Vind je nieuwe hobby",
+  "skip": "Naar inhoud springen",
+  "search": "Zoek hobby's…",
+  "lang": "Taal",
+  "my": "Mijn hobby's",
+  "menu": "Menu",
+  "nav": {
+   "home": "Home",
+   "cats": "Categorieën",
+   "top": "Populaire hobby's",
+   "match": "Hobby-match",
+   "cheap": "Onder € 10"
+  },
+  "foot": {
+   "about": "Over",
+   "privacy": "Privacy",
+   "terms": "Voorwaarden",
+   "contact": "Contact",
+   "note": "Startkosten zijn onze schattingen voor een basiskit in Amerikaanse dollars; prijzen in jouw buurt kunnen afwijken.",
+   "part": "Onderdeel van Disserio"
+  }
+ },
+ "cats": {
+  "games": "Games en puzzels",
+  "art": "Kunst en creativiteit",
+  "craft": "Knutselen en doe-het-zelf",
+  "tech": "Tech en maken",
+  "music": "Muziek",
+  "sport": "Sport en beweging",
+  "nature": "Natuur en tuin",
+  "travel": "Reizen en buiten",
+  "cooking": "Koken en recepten",
+  "learn": "Leren en groei",
+  "collect": "Verzamelen"
+ },
+ "home": {
+  "title": "Pastimo: vind je nieuwe hobby in 2 minuten",
+  "description": "Zes vragen en drie hobby's die passen bij je budget, huis en tijd, met de echte startkosten, een starterkit en een plan van 30 dagen. Gratis, geen registratie.",
+  "badge": "Ontdek een wereld aan hobby's",
+  "h1a": "Pak je nieuwe hobby",
+  "h1b": "er meteen bij",
+  "lead": "Zes vragen en drie hobby's die passen bij je budget, ruimte en tijd. Met de startkosten en een plan voor het eerste weekend.",
+  "go": "Start de match",
+  "how": "Hoe werkt het?",
+  "s1": "{n} hobby's",
+  "s1s": "met kosten en plannen",
+  "s2": "{n} categorieën",
+  "s2s": "van schaken tot pottenbakken",
+  "s3": "Gratis",
+  "s3s": "geen registratie nodig",
+  "script": "Vind je hobby!",
+  "popular": "Populaire hobby's",
+  "allCats": "Alle categorieën",
+  "howT": "Hoe het werkt",
+  "how1": {
+   "0": "Beantwoord zes vragen",
+   "1": "Budget, tijd, ruimte, alleen of met anderen, handen of hoofd, thuis of buiten."
+  },
+  "how2": {
+   "0": "Krijg drie hobby's",
+   "1": "Elk met de startkosten, hoe snel je resultaat ziet en hoe moeilijk het is."
+  },
+  "how3": {
+   "0": "Begin dit weekend",
+   "1": "Een starterkit tot op de cent en een plan voor de eerste 30 dagen, opgeslagen op je apparaat."
+  },
+  "cheapT": "Begin voor minder dan $10",
+  "cheapAll": "Alle goedkope hobby's",
+  "freeT": "Gratis te beginnen",
+  "catsT": "Blader per categorie",
+  "quickT": "Kies op stemming"
+ },
+ "card": {
+  "from": "vanaf {p}",
+  "free": "gratis",
+  "first": "eerste resultaat in {d}",
+  "hrs": "{n} u per week",
+  "lvl": {
+   "0": "makkelijk",
+   "1": "gemiddeld",
+   "2": "kost oefening"
+  },
+  "pl": {
+   "h": "thuis",
+   "o": "buiten",
+   "s": "studio of club"
+  },
+  "so": {
+   "0": "",
+   "1": "alleen",
+   "2": "met mensen",
+   "3": "alleen of met anderen"
+  },
+  "mo": {
+   "h": "handen",
+   "m": "hoofd",
+   "b": "lichaam"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "een dag",
+  "3": "3 dagen",
+  "7": "een week",
+  "14": "2 weken",
+  "30": "een maand"
+ },
+ "match": {
+  "title": "Hobby-match: zes vragen | Pastimo",
+  "description": "Beantwoord zes snelle vragen en krijg drie hobby's die passen bij je budget, tijd en ruimte.",
+  "h1": "Vind je hobby",
+  "lead": "Zes vragen, twee minuten. We matchen uit {n} hobby's en leggen uit waarom.",
+  "q": {
+   "0": {
+    "0": "Hoeveel kun je uitgeven om te starten?",
+    "1": {
+     "0": "Niets",
+     "1": "Tot $30",
+     "2": "Tot $100",
+     "3": "Maakt niet uit"
+    }
+   },
+   "1": {
+    "0": "Hoeveel tijd per week?",
+    "1": {
+     "0": "1–2 uur",
+     "1": "3–4 uur",
+     "2": "5 uur of meer"
+    }
+   },
+   "2": {
+    "0": "Waar zou je het doen?",
+    "1": {
+     "0": "Thuis",
+     "1": "Buiten",
+     "2": "Beide is goed"
+    }
+   },
+   "3": {
+    "0": "Alleen of met mensen?",
+    "1": {
+     "0": "Alleen",
+     "1": "Met mensen",
+     "2": "Beide"
+    }
+   },
+   "4": {
+    "0": "Wat wil je gebruiken?",
+    "1": {
+     "0": "Handen: dingen maken",
+     "1": "Hoofd: denken en leren",
+     "2": "Lichaam: bewegen"
+    }
+   },
+   "5": {
+    "0": "Hoe snel wil je resultaat?",
+    "1": {
+     "0": "Vandaag",
+     "1": "Binnen een week of twee",
+     "2": "Ik heb geduld"
+    }
+   }
+  },
+  "back": "Terug",
+  "next": "Volgende",
+  "result": "Jouw drie hobby's",
+  "why": "Waarom het past",
+  "again": "Opnieuw beginnen",
+  "share": "Deel mijn keuze",
+  "copied": "Link gekopieerd",
+  "save": "Toevoegen aan mijn hobby's",
+  "saved": "In mijn hobby's",
+  "open": "Openen",
+  "fit": {
+   "budget": "past binnen je budget",
+   "time": "past in je week",
+   "place": "de juiste plek",
+   "social": "het gezelschap dat je wilt",
+   "mode": "wat je wilt gebruiken",
+   "fast": "snel eerste resultaat"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobby's met startkosten | Pastimo",
+  "description": "{n} hobby's in {c} met de startkosten, tijd per week en een plan van 30 dagen.",
+  "lead": "{n} hobby's. Gesorteerd van goedkoopste start."
+ },
+ "list": {
+  "title": "Alle hobby's: kosten, tijd en plannen | Pastimo",
+  "description": "Elke hobby op Pastimo met de startkosten, uren per week, moeilijkheidsgraad en waar je het doet.",
+  "h1": "Populaire hobby's",
+  "lead": "{n} hobby's met eerlijke startkosten. Filter op wat jij belangrijk vindt.",
+  "f": {
+   "all": "Alles",
+   "cost": "Startkosten",
+   "c0": "Gratis",
+   "c30": "Tot $30",
+   "c100": "Tot $100",
+   "place": "Waar",
+   "so": "Gezelschap",
+   "mode": "Gebruik",
+   "cat": "Categorie"
+  },
+  "sort": {
+   "pop": "Populair",
+   "cheap": "Goedkoopste",
+   "fast": "Snelste resultaat",
+   "easy": "Makkelijkste"
+  },
+  "count": "{n} hobby's",
+  "none": "Geen resultaten. Maak een filter minder streng.",
+  "search": "Zoek op naam"
+ },
+ "cheap": {
+  "title": "Hobby's onder $10 en gratis hobby's | Pastimo",
+  "description": "Hobby's die je gratis of voor minder dan tien dollar kunt starten, inclusief benodigdheden en een plan voor de eerste maand.",
+  "h1": "Start voor minder dan $10",
+  "lead": "Geen grote winkeltocht nodig. {n} hobby's die je deze week kunt starten voor $10 of minder."
+ },
+ "hobby": {
+  "title": "{h}: hoe te starten, kosten en een plan van 30 dagen | Pastimo",
+  "description": "{h}: wat je nodig hebt om te starten (ongeveer {p}), hoeveel uur per week, wanneer je resultaat ziet en een plan voor de eerste maand.",
+  "facts": "In het kort",
+  "cost": "Kosten om te starten",
+  "min": "absoluut minimum",
+  "ok": "comfortabele start",
+  "time": "Tijd per week",
+  "first": "Eerste resultaat",
+  "lvl": "Moeilijkheidsgraad",
+  "where": "Waar",
+  "who": "Gezelschap",
+  "kit": "Starterspakket",
+  "kitLead": "Wat je echt nodig hebt voor de eerste maand. Schattingen in Amerikaanse dollar.",
+  "total": "Totaal",
+  "plan": "Je eerste 30 dagen",
+  "planLead": "Vink stappen af terwijl je bezig bent: je voortgang blijft op dit apparaat staan.",
+  "steps": {
+   "0": "Dag 1",
+   "1": "Dag 3",
+   "2": "Dag 7",
+   "3": "Dag 30"
+  },
+  "add": "Toevoegen aan mijn hobby's",
+  "added": "In mijn hobby's",
+  "similar": "Vergelijkbare hobby's",
+  "same": "Meer in {c}",
+  "est": "schatting",
+  "photo": "Illustratieve afbeelding"
+ },
+ "my": {
+  "title": "Mijn hobby's | Pastimo",
+  "description": "Je hobby's en voortgang, opgeslagen op dit apparaat.",
+  "h1": "Mijn hobby's",
+  "lead": "Hobby's die je hebt gekozen en de stappen die je hebt voltooid. Opgeslagen in deze browser, geen account nodig.",
+  "empty": "Hier is nog niets te zien. Doe de match of open een hobby om deze toe te voegen.",
+  "go": "Start de match",
+  "done": "{d} van {t} stappen",
+  "remove": "Verwijderen"
+ },
+ "pages": {
+  "about": {
+   "0": "Over Pastimo",
+   "1": "Pastimo helpt je een hobby te kiezen die je ook echt volhoudt. Elke hobby heeft eerlijke startkosten, laat zien hoeveel tijd het kost en heeft een plan voor de eerste maand. Onderdeel van de Disserio-familie van gratis websites."
+  },
+  "privacy": {
+   "0": "Privacy",
+   "1": "Pastimo heeft geen account nodig. Je antwoorden, opgeslagen hobby's en voortgang blijven in je browser (localStorage) en worden nooit naar ons verzonden. Advertenties van onze partners kunnen cookies gebruiken."
+  },
+  "terms": {
+   "0": "Voorwaarden",
+   "1": "Kosten en tijden zijn schattingen om je te helpen plannen, geen harde prijzen of beloftes. Controleer veiligheidsregels voor actieve en outdoor hobby's en lokale wetgeving voor vissen, drones en foerageren."
+  },
+  "contact": {
+   "0": "Contact",
+   "1": "Schrijf naar info@soavtor.org. We lezen elk bericht en lossen fouten snel op."
+  }
+ },
+ "nf": {
+  "title": "Pagina niet gevonden | Pastimo",
+  "h1": "Deze pagina is even een hobby zoeken",
+  "lead": "Probeer de match of bekijk alle hobby's.",
+  "home": "Home"
+ }
+}

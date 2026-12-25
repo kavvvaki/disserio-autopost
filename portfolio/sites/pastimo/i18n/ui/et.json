@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Eesti",
+  "og": "et_EE"
+ },
+ "site": {
+  "tagline": "Leia endale uus hobu",
+  "skip": "Otse sisu juurde",
+  "search": "Otsi hobisid…",
+  "lang": "Keel",
+  "my": "Minu hobid",
+  "menu": "Menüü",
+  "nav": {
+   "home": "Avaleht",
+   "cats": "Kategooriad",
+   "top": "Populaarsed hobid",
+   "match": "Hobi leidja",
+   "cheap": "Alla $10"
+  },
+  "foot": {
+   "about": "Teave",
+   "privacy": "Privaatsus",
+   "terms": "Tingimused",
+   "contact": "Kontakt",
+   "note": "Alustuskulud on meie hinnangud põhikomplektile USD-des; hinnad võivad piirkonniti erineda.",
+   "part": "Osa Disserio võrgustikust"
+  }
+ },
+ "cats": {
+  "games": "Mängud ja mõistatused",
+  "art": "Kunst ja loovus",
+  "craft": "Käsitöö ja nokitsemine",
+  "tech": "Tehnika ja meisterdamine",
+  "music": "Muusika",
+  "sport": "Sport ja liikumine",
+  "nature": "Loodus ja aed",
+  "travel": "Reisimine ja vabaõhutegevused",
+  "cooking": "Kokkamine ja retseptid",
+  "learn": "Õppimine ja areng",
+  "collect": "Kogumine"
+ },
+ "home": {
+  "title": "Pastimo: leia uus hobi 2 minutiga",
+  "description": "Kuus küsimust ja kolm hobust, mis sobivad sinu eelarve, kodu ja ajaga – koos alustuskulude, stardikomplekti ja 30 päeva plaaniga. Tasuta, ilma registreerimiseta.",
+  "badge": "Avasta hobide maailm",
+  "h1a": "Haara uus hobi",
+  "h1b": "tulipunkti",
+  "lead": "Kuus küsimust ja kolm hobust, mis sobivad sinu eelarve, ruumi ja ajaga. Koos alustuskulude ja esimese nädalavahetuse plaaniga.",
+  "go": "Alusta testi",
+  "how": "Kuidas see toimib?",
+  "s1": "{n} hobust",
+  "s1s": "koos kulude ja plaanidega",
+  "s2": "{n} kategooriat",
+  "s2s": "malest keraamikani",
+  "s3": "Tasuta",
+  "s3s": "pole vaja registreeruda",
+  "script": "Leia oma hobi!",
+  "popular": "Populaarsed hobid",
+  "allCats": "Kõik kategooriad",
+  "howT": "Kuidas see töötab",
+  "how1": {
+   "0": "Vasta kuuele küsimusele",
+   "1": "Eelarve, aeg, ruum, üksi või teistega, käed või pea, kodus või õues."
+  },
+  "how2": {
+   "0": "Saad kolm hobi",
+   "1": "Igal on kirjas alustuskulud, tulemuse saamise kiirus ja raskusaste."
+  },
+  "how3": {
+   "0": "Alusta sel nädalavahetusel",
+   "1": "Täpne stardikomplekt ja esimese 30 päeva plaan on salvestatud sinu seadmesse."
+  },
+  "cheapT": "Alusta alla $10 eest",
+  "cheapAll": "Kõik soodsad hobid",
+  "freeT": "Alustamine on tasuta",
+  "catsT": "Sirvi kategooriate järgi",
+  "quickT": "Vali tunde järgi"
+ },
+ "card": {
+  "from": "alates {p}",
+  "free": "tasuta",
+  "first": "esimene tulemus {d} jooksul",
+  "hrs": "{n} t nädalas",
+  "lvl": {
+   "0": "kerge",
+   "1": "keskmine",
+   "2": "nõuab harjutamist"
+  },
+  "pl": {
+   "h": "kodus",
+   "o": "õues",
+   "s": "stuudios või klubis"
+  },
+  "so": {
+   "0": "",
+   "1": "üksi",
+   "2": "teistega koos",
+   "3": "üksi või teistega"
+  },
+  "mo": {
+   "h": "käed",
+   "m": "pea",
+   "b": "keha"
+  },
+  "top": "Parimad"
+ },
+ "days": {
+  "1": "päevas",
+  "3": "3 päeva",
+  "7": "nädalas",
+  "14": "2 nädalat",
+  "30": "kuu"
+ },
+ "match": {
+  "title": "Hobi leidja: kuus küsimust | Pastimo",
+  "description": "Vasta kuuele kiirele küsimusele ja saa kolm hobi, mis sobivad sinu eelarve, aja ja ruumiga.",
+  "h1": "Leia oma hobi",
+  "lead": "Kuus küsimust, kaks minutit. Valime {n} hobi hulgast välja sobivad ja selgitame miks.",
+  "q": {
+   "0": {
+    "0": "Kui palju saad alustamiseks kulutada?",
+    "1": {
+     "0": "Mitte midagi",
+     "1": "Kuni $30",
+     "2": "Kuni $100",
+     "3": "Pole oluline"
+    }
+   },
+   "1": {
+    "0": "Kui palju aega nädalas?",
+    "1": {
+     "0": "1–2 tundi",
+     "1": "3–4 tundi",
+     "2": "5 tundi või rohkem"
+    }
+   },
+   "2": {
+    "0": "Kus sa seda teeksid?",
+    "1": {
+     "0": "Kodus",
+     "1": "Õues",
+     "2": "Kõlbab mõlemad"
+    }
+   },
+   "3": {
+    "0": "Kas üksi või teistega?",
+    "1": {
+     "0": "Üksi",
+     "1": "Teistega",
+     "2": "Ükskõik"
+    }
+   },
+   "4": {
+    "0": "Mida soovid kasutada?",
+    "1": {
+     "0": "Käsi: loo asju",
+     "1": "Pead: mõtle ja õpi",
+     "2": "Keha: liigu"
+    }
+   },
+   "5": {
+    "0": "Kui kiiresti soovid tulemust?",
+    "1": {
+     "0": "Täna",
+     "1": "Nädala või kahe jooksul",
+     "2": "Mul jagub kannatust"
+    }
+   }
+  },
+  "back": "Tagasi",
+  "next": "Edasi",
+  "result": "Sinu kolm hobi",
+  "why": "Miks see sobib",
+  "again": "Alusta uuesti",
+  "share": "Jaga minu valikut",
+  "copied": "Link kopeeritud",
+  "save": "Lisa minu hobidesse",
+  "saved": "Minu hobides",
+  "open": "Ava",
+  "fit": {
+   "budget": "sobib su eelarvega",
+   "time": "mahub su nädalasse",
+   "place": "õige koht",
+   "social": "seltskond, mida soovid",
+   "mode": "mida tahad kasutada",
+   "fast": "kiire esimene tulemus"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobid alustuskuludega | Pastimo",
+  "description": "{n} hobit kategoorias {c} koos alustuskulude, nädalase ajakulu ja 30 päeva plaaniga.",
+  "lead": "{n} hobit. Sorteeritud odavaima alustuse järgi."
+ },
+ "list": {
+  "title": "Kõik hobid: kulud, aeg ja plaanid | Pastimo",
+  "description": "Iga hobi Pastimos koos alustuskulude, nädalaste tundide, raskusastme ja asukohaga.",
+  "h1": "Populaarsed hobid",
+  "lead": "{n} hobi ausa alustuskuluga. Filtreeri selle järgi, mis on sinu jaoks oluline.",
+  "f": {
+   "all": "Kõik",
+   "cost": "Alustuskulu",
+   "c0": "Tasuta",
+   "c30": "Kuni $30",
+   "c100": "Kuni $100",
+   "place": "Kus",
+   "so": "Seltskond",
+   "mode": "Kasutus",
+   "cat": "Kategooria"
+  },
+  "sort": {
+   "pop": "Populaarsed",
+   "cheap": "Odavaimad",
+   "fast": "Kiireim tulemus",
+   "easy": "Lihtsaimad"
+  },
+  "count": "{n} hobi",
+  "none": "Sobivusi pole. Lõdvemaks filtrit.",
+  "search": "Otsi nime järgi"
+ },
+ "cheap": {
+  "title": "Hobid alla $10 ja tasuta hobid | Pastimo",
+  "description": "Hobid, mida saad alustada tasuta või alla kümne dollari eest – koos vajalike asjade ja esimese kuu plaaniga.",
+  "h1": "Alusta alla $10 eest",
+  "lead": "Suurt šoppamist pole vaja. {n} hobi, mida saad sel nädalal alustada $10 või vähema eest."
+ },
+ "hobby": {
+  "title": "{h}: kuidas alustada, kulu ja 30 päeva plaan | Pastimo",
+  "description": "{h}: mida vajad alustamiseks (umbes {p}), mitu tundi nädalas, millal näed tulemust ja esimese kuu plaan.",
+  "facts": "Lühidalt",
+  "cost": "Alustuskulu",
+  "min": "absoluutne miinimum",
+  "ok": "mugav start",
+  "time": "Aeg nädalas",
+  "first": "Esimene tulemus",
+  "lvl": "Raskusaste",
+  "where": "Kus",
+  "who": "Seltskond",
+  "kit": "Stardikomplekt",
+  "kitLead": "Mida esimeseks kuuks tegelikult vaja on. Hinnangud USA dollarites.",
+  "total": "Kokku",
+  "plan": "Sinu esimesed 30 päeva",
+  "planLead": "Märgi samme edenedes: progress püsib siin seadmes.",
+  "steps": {
+   "0": "1. päev",
+   "1": "3. päev",
+   "2": "7. päev",
+   "3": "30. päev"
+  },
+  "add": "Lisa minu hobidesse",
+  "added": "Minu hobides",
+  "similar": "Sarnased hobid",
+  "same": "Rohkem kategoorias {c}",
+  "est": "hinnanguline",
+  "photo": "Illustreeriv pilt"
+ },
+ "my": {
+  "title": "Minu hobid | Pastimo",
+  "description": "Sinu hobid ja progress on salvestatud siia seadmesse.",
+  "h1": "Minu hobid",
+  "lead": "Valitud hobid ja tehtud sammud. Salvestatud brauserisse, kontot pole vaja.",
+  "empty": "Siin pole veel midagi. Tee sobivustest või ava mõni hobi ja lisa see.",
+  "go": "Tee sobivustest",
+  "done": "{d} / {t} sammust",
+  "remove": "Eemalda"
+ },
+ "pages": {
+  "about": {
+   "0": "Teave Pastimo kohta",
+   "1": "Pastimo aitab sul valida hobi, mis jääbki kestma. Igal hobil on aus alustuskulu, ajakulu ja esimese kuu plaan. Osa Disserio tasuta lehtede perest."
+  },
+  "privacy": {
+   "0": "Privaatsus",
+   "1": "Pastimo ei vaja kontot. Sinu vastused, salvestatud hobid ja progress püsivad sinu brauseris (localStorage) ega jõua kunagi meieni. Partnerite reklaamid võivad kasutada küpsiseid."
+  },
+  "terms": {
+   "0": "Tingimused",
+   "1": "Kulud ja ajad on planeerimise hõlbustamiseks antud hinnangud, mitte täpsed hinnad või lubadused. Kontrolli aktiivsete ja välitegevuste ohutusreegleid ning kohalikke seadusi kalastuse, droonide ja korilusel käimise kohta."
+  },
+  "contact": {
+   "0": "Kontakt",
+   "1": "Kirjuta aadressile info@soavtor.org. Loeme iga sõnumit ja parandame vead kiiresti."
+  }
+ },
+ "nf": {
+  "title": "Lehte ei leitud | Pastimo",
+  "h1": "See leht läks endale hobit otsima",
+  "lead": "Proovi sobivustesti või sirvi kõiki hobisid.",
+  "home": "Avaleht"
+ }
+}
