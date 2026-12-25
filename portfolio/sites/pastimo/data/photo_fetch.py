@@ -18,7 +18,7 @@ Q = {'skateboarding': 'skateboard skatepark', 'basketball': 'basketball hoop bal
      'cooking': 'cooking vegetables kitchen', 'baking': 'baking bread oven', 'sourdough': 'sourdough bread loaf', 'coffee': 'pour over coffee', 'fermentation': 'fermented vegetables jars', 'tea': 'tea ceremony gaiwan',
      'languages': 'language learning flashcards', 'reading': 'stack of books reading', 'history': 'family tree genealogy', 'public-speaking': 'microphone stage audience', 'volunteering': 'beach cleanup volunteers gloves',
      'meditation': 'meditation candle cushion', 'coin-collecting': 'coin collection', 'stamp-collecting': 'postage stamp collection', 'vinyl': 'vinyl record turntable', 'cards': 'trading card collection'}
-BLOCK = set(['File:3D printing calibration – 3D printer belt tension and backlash.png', 'File:Amateur astronomers and telescopes.jpg', 'File:Hiking trail on Námafjall Mountain, Iceland, 20240716 1130 1348.jpg', 'File:039 Juvenile blue wildebeest covered in mud running in the Serengeti National Park Photo by Giles Laurent.jpg', 'File:Woodworking hand tools on timber planks 02.jpg', 'File:Patti Smith performing in Finland, 2007.jpg', 'File:Family playing a board game (1).jpg', 'File:Masai woman making beaded bracelet.jpg', 'File:Oregon-beach-cleanup-ocean-blue-project-volunteers.jpg', 'File:Terri Sewell at a lectern speaking about the Affordable Care Act.jpg', 'File:Boys playing street football in Egypt.jpg', 'File:Richèl Hogenkamp - Masters de Madrid 2015 - 11.jpg'])  # rejected after review on 25.12.2026: diagram, wrong subject, children, public figures, faces
+BLOCK = set(['File:Frances (Appleton) Longfellow to Isaac Appleton Jewett, 24 May 1838 (9ff1ba24-6051-4e29-baf8-89e12cbb1f3e).jpg'] + ['File:3D printing calibration – 3D printer belt tension and backlash.png', 'File:Amateur astronomers and telescopes.jpg', 'File:Hiking trail on Námafjall Mountain, Iceland, 20240716 1130 1348.jpg', 'File:039 Juvenile blue wildebeest covered in mud running in the Serengeti National Park Photo by Giles Laurent.jpg', 'File:Woodworking hand tools on timber planks 02.jpg', 'File:Patti Smith performing in Finland, 2007.jpg', 'File:Family playing a board game (1).jpg', 'File:Masai woman making beaded bracelet.jpg', 'File:Oregon-beach-cleanup-ocean-blue-project-volunteers.jpg', 'File:Terri Sewell at a lectern speaking about the Affordable Care Act.jpg', 'File:Boys playing street football in Egypt.jpg', 'File:Richèl Hogenkamp - Masters de Madrid 2015 - 11.jpg'])  # rejected after review on 25.12.2026: diagram, wrong subject, children, public figures, faces
 OK = re.compile(r'(cc0|cc[ -]by|public domain|^pd|attribution|gfdl)', re.I)
 def api(**p):
     p.update(format='json', formatversion=2)
@@ -30,9 +30,10 @@ credits = json.load(open(os.path.join(OUT, 'credits.json'))) if os.path.exists(o
 for r in csv.DictReader(open(os.path.join(HERE, 'hobbies.tsv')), delimiter='\t'):
     s = r['slug']; dst = os.path.join(OUT, f'{s}.webp')
     if os.path.exists(dst) and s in credits: continue
-    q = Q.get(s, r['en'])
-    j = api(action='query', generator='search', gsrsearch=f'{q} filetype:bitmap', gsrnamespace=6, gsrlimit=40, prop='imageinfo', iiprop='url|size|extmetadata|mime', iiurlwidth=1100)
-    pages = sorted((j.get('query') or {}).get('pages', []), key=lambda p: p.get('index', 99))
+    pages = []
+    for q in dict.fromkeys([Q.get(s, r['en']), r['en'], ' '.join(Q.get(s, r['en']).split()[:2])]):
+        j = api(action='query', generator='search', gsrsearch=q, gsrnamespace=6, gsrlimit=40, prop='imageinfo', iiprop='url|size|extmetadata|mime', iiurlwidth=1100)
+        pages += sorted((j.get('query') or {}).get('pages', []), key=lambda p: p.get('index', 99))
     for p in pages:
         ii = (p.get('imageinfo') or [{}])[0]; md = ii.get('extmetadata') or {}
         lic = re.sub('<[^>]+>', '', (md.get('LicenseShortName') or {}).get('value', '')).strip()
