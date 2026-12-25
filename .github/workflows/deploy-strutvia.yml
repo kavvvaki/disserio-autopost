@@ -3,7 +3,7 @@ name: deploy-strutvia
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/strutvia/**', 'portfolio/tools/strutvia/**', 'portfolio/deploy/strutvia/**', '.github/workflows/deploy-strutvia.yml']
+    paths: ['portfolio/sites/strutvia/**', 'portfolio/tools/strutvia/**', 'portfolio/deploy/strutvia/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-strutvia.yml']
   workflow_dispatch:
 concurrency: { group: deploy-strutvia, cancel-in-progress: false }
 permissions: { contents: read }

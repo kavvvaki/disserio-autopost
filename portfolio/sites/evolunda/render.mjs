@@ -1,5 +1,7 @@
 // Evolunda: how living things are related, with a natural selection game.
 import { existsSync, readFileSync } from 'node:fs';
+import CFG from './site.config.mjs';
+import { siteAds } from '../../tools/siteads.mjs';
 import EN from './i18n/en.mjs';
 import { NODES, LIFE, GROUPS, PAIRS, SLUGS, line, meet, joins, kin, mid } from './engine/tree.mjs';
 import { PLACES } from './engine/select.mjs';
@@ -31,7 +33,7 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', scr
 <body class="p-${page}" style="--c:${color}"><a class="skip" href="#main">${esc(I.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Evolunda</b></a><nav class="nav">${main}</nav>
 <details class="drop lang"><summary><span class="vh">${esc(I.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details><details class="drop menu"><summary><span class="vh">${esc(I.menu)}</span><i></i></summary><div>${main}${foot}</div></details></header>
-<main id="main">${body}</main>
+<main id="main">${body}</main>${siteAds(CFG, loc, path)}
 <footer><p>${esc(I.foot)}</p><nav>${main}${foot}</nav></footer>
 ${cfg ? `<script type="application/json" id="ev-config">${json(cfg)}</script>` : ''}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 <script>addEventListener('click',function(e){document.querySelectorAll('details.drop[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>

@@ -1,6 +1,7 @@
 // Mindaltis: six thinking tests on a glowing relief. Tasks and scores come from engine/, everything personal stays in the browser.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { adxBlock } from '../../tools/adx.mjs';
+import CFG from './site.config.mjs';
+import { siteAds } from '../../tools/siteads.mjs';
 import { matrix, rng, TESTS } from './engine/items.mjs';
 import { figure } from './engine/draw.mjs';
 import EN from './i18n/en.mjs';
@@ -37,7 +38,7 @@ ${ctx.adsense && ads ? `<script async src="https://pagead2.googlesyndication.com
 <header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Mindaltis</b></a><nav class="nav">${main}</nav>
 <details class="drop lang"><summary><span class="vh">${esc(N.lang)}: </span>${NATIVE[loc]}</summary><div class="glass" role="group" aria-label="${esc(N.lang)}">${langs}</div></details>
 <details class="drop menu"><summary><span class="vh">${esc(N.menu)}</span><i></i></summary><div class="glass">${main}${FOOT.map((p) => a(p)).join('')}</div></details></header>
-<main id="main">${body}</main>${ads ? adxBlock(ctx.adsterra, loc) : ''}
+<main id="main">${body}</main>${siteAds(CFG, loc, path)}
 <footer><p>${esc(N.foot)}</p><nav>${main}${FOOT.map((p) => a(p)).join('')}</nav></footer>
 ${cfg ? `<script type="application/json" id="mx-config">${json(cfg)}</script>` : ''}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 <script>addEventListener('click',function(e){document.querySelectorAll('details.drop[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>

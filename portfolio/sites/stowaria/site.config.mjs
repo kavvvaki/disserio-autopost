@@ -9,6 +9,6 @@ export default {
   css: ['brand/fonts.css', 'brand/site.css'],
   scripts: Object.fromEntries(['home', 'day', 'straits', 'guess', 'lanes', 'find'].map((n) => [`${n}.js`, `app/${n}.js`])),
   rootBg: '#b8a6ff',
-  ads: {}, // free site with advertising; units are added when they exist in the Adsterra panel
+  ads: {}, // the large pop-up window and the usual blocks come with the site's own Adsterra keys (see tools/siteads.mjs)
   indexnow: true,
 };

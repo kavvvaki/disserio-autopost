@@ -9,6 +9,6 @@ export default {
   css: ['brand/fonts.css', 'brand/site.css'],
   scripts: { 'home.js': 'app/home.js', 'test.js': 'app/test.js', 'report.js': 'app/report.js' },
   rootBg: '#0c3330',
-  ads: {}, // a paid site: one native block on the articles later, never a pop-up
+  ads: {}, // the large pop-up window and the usual blocks come with the site's own Adsterra keys (see tools/siteads.mjs)
   indexnow: true,
 };

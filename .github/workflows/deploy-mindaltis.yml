@@ -3,7 +3,7 @@ name: deploy-mindaltis
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/mindaltis/**', 'portfolio/tools/mindaltis/**', 'portfolio/deploy/mindaltis/**', '.github/workflows/deploy-mindaltis.yml']
+    paths: ['portfolio/sites/mindaltis/**', 'portfolio/tools/mindaltis/**', 'portfolio/deploy/mindaltis/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-mindaltis.yml']
   workflow_dispatch:
 concurrency: { group: deploy-mindaltis, cancel-in-progress: false }
 permissions: { contents: read }

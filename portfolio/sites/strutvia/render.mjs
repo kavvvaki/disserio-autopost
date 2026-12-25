@@ -1,5 +1,7 @@
 // Strutvia: build frames that carry a load and see what breaks first.
 import { existsSync, readFileSync } from 'node:fs';
+import CFG from './site.config.mjs';
+import { siteAds } from '../../tools/siteads.mjs';
 import EN from './i18n/en.mjs';
 import { TASKS, RIDE } from './engine/tasks.mjs';
 import { KINDS } from './engine/kinds.mjs';
@@ -30,7 +32,7 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', scr
 <body class="p-${page}"><a class="skip" href="#main">${esc(I.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Strutvia</b></a><nav class="nav">${main}</nav>
 <details class="drop lang"><summary><span class="vh">${esc(I.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details><details class="drop menu"><summary><span class="vh">${esc(I.menu)}</span><i></i></summary><div>${main}${foot}</div></details></header>
-<main id="main">${body}</main>
+<main id="main">${body}</main>${siteAds(CFG, loc, path)}
 <footer><p>${esc(I.foot)}</p><nav>${main}${foot}</nav></footer>
 ${cfg ? `<script type="application/json" id="sv-config">${json(cfg)}</script>` : ''}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 <script>addEventListener('click',function(e){document.querySelectorAll('details.drop[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>

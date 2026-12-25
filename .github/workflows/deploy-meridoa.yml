@@ -3,7 +3,7 @@ name: deploy-meridoa
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/meridoa/**', 'portfolio/tools/meridoa/**', 'portfolio/deploy/meridoa/**', '.github/workflows/deploy-meridoa.yml']
+    paths: ['portfolio/sites/meridoa/**', 'portfolio/tools/meridoa/**', 'portfolio/deploy/meridoa/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-meridoa.yml']
   workflow_dispatch:
 concurrency: { group: deploy-meridoa, cancel-in-progress: false }
 permissions: { contents: read }
