@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Cumpără jocuri mai ieftin",
+  "h1": "Reduceri la jocuri",
+  "lead": "Reducerile de azi de pe Steam la jocuri cunoscute, de până la −{max}%, plus chei mai ieftine de la magazine partenere. Prețurile sunt pentru regiunea ta.",
+  "count": "{n} jocuri la reducere",
+  "upto": "până la −{n}%",
+  "upd": "actualizat {d}",
+  "best": "Cele mai bune oferte azi",
+  "bestLead": "Reducerio mari la jocuri pe care le joacă lumea chiar acum.",
+  "save": "Economisești {s}",
+  "buy": "Cumpără pe Steam",
+  "key": "Cheie mai ieftină",
+  "free": "Gratuit",
+  "play": "Joacă gratuit pe Steam",
+  "chips": {
+   "all": "Toate reducerile",
+   "d50": "−50% sau mai mult",
+   "d75": "−75% sau mai mult",
+   "mc": "Metacritic 80+",
+   "hit": "Cele mai jucate"
+  },
+  "budget": "Bugetul meu",
+  "budgetAny": "Orice preț",
+  "budgetUnder": "sub {p}",
+  "homeT": "Reduceri: cumpără mai ieftin",
+  "homeLead": "Reduceri pe Steam actualizate zilnic",
+  "homeAll": "Toate cele {n} oferte"
+ },
+ "auth": {
+  "title": "Autentificare în GameNexus",
+  "lead": "Biblioteca ta, XP-ul și mesele pe orice dispozitiv.",
+  "steam": "Continuă cu Steam",
+  "or": "sau cu un poreclă",
+  "nick": "Poreclă",
+  "pw": "Parolă",
+  "in": "Autentificare",
+  "new": "Ești nou aici?",
+  "create": "Creează un cont",
+  "createLead": "Alege o poreclă și o parolă. Nu e nevoie de email.",
+  "make": "Creează și intră",
+  "passkey": "Autentificare cu cheie de acces",
+  "close": "Închide",
+  "hi": "Conectat ca {n}",
+  "out": "Deconectare",
+  "acc": "Contul meu"
+ },
+ "news": {
+  "t": "Lansări noi",
+  "h1": "Jocuri noi lansate",
+  "lead": "Jocuri apărute în ultimele săptămâni, cele mai noi primele, cu cele mai jucate în vârf.",
+  "home": "Abia lansat",
+  "days": "Acum {n} zile",
+  "today": "Lansare azi",
+  "week": "Săptămâna aceasta",
+  "month": "Luna aceasta"
+ },
+ "pulse": {
+  "t": "Azi pe GameNexus",
+  "hot": "Cele mai jucate acum",
+  "deal": "Cea mai mare reducere",
+  "fresh": "Cea mai nouă lansare",
+  "gotd": "Jocul zilei",
+  "gotdLead": "O singură alegere pe zi, aceeași pentru toți. Revino mâine pentru următoarea.",
+  "online": "{n} joacă acum"
+ },
+ "budget": {
+  "t": "Ce pot cumpăra de…",
+  "lead": "Setează un buget și vezi cele mai bune jocuri la reducere care se încadrează.",
+  "total": "{n} jocuri se încadrează în bugetul tău"
+ }
+}

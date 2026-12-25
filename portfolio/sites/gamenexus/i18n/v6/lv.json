@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Pērc spēles lētāk",
+  "h1": "Spēļu atlaides",
+  "lead": "Šodienas Steam atlaides zināmām spēlēm līdz −{max}%, plus lētākas atslēgas partneru veikalos. Cenas norādītas tavam reģionam.",
+  "count": "{n} spēles izpārdošanā",
+  "upto": "līdz −{n}%",
+  "upd": "atjaunināts {d}",
+  "best": "Labākās šodienas atlaides",
+  "bestLead": "Lielas atlaides spēlēm, kuras cilvēki tiešām spēlē šobrīd.",
+  "save": "Tu ietaupi {s}",
+  "buy": "Pirkt Steam",
+  "key": "Lētāka atslēga",
+  "free": "Bezmaksas",
+  "play": "Spēlē bez maksas Steam",
+  "chips": {
+   "all": "Visas atlaides",
+   "d50": "−50% vai vairāk",
+   "d75": "−75% vai vairāk",
+   "mc": "Metacritic 80+",
+   "hit": "Visvairāk spēlētās"
+  },
+  "budget": "Mans budžets",
+  "budgetAny": "Jebkura cena",
+  "budgetUnder": "līdz {p}",
+  "homeT": "Spēļu atlaides: pērc lētāk",
+  "homeLead": "Steam atlaides tiek atjauninātas katru dienu",
+  "homeAll": "Visas {n} atlaides"
+ },
+ "auth": {
+  "title": "Pieteikties GameNexus",
+  "lead": "Tava bibliotēka, XP un Galdi jebkurā ierīcē.",
+  "steam": "Turpināt ar Steam",
+  "or": "vai ar segvārdu",
+  "nick": "Segvārds",
+  "pw": "Parole",
+  "in": "Pieteikties",
+  "new": "Jauns šeit?",
+  "create": "Izveidot kontu",
+  "createLead": "Izvēlies segvārdu un paroli. E-pasts nav nepieciešams.",
+  "make": "Izveidot un pieteikties",
+  "passkey": "Pieteikties ar piekļuves atslēgu",
+  "close": "Aizvērt",
+  "hi": "Pieteicies kā {n}",
+  "out": "Izrakstīties",
+  "acc": "Mans konts"
+ },
+ "news": {
+  "t": "Jaunumi",
+  "h1": "Jaunas spēļu relīzes",
+  "lead": "Spēles, kas iznākušas pēdējo nedēļu laikā, jaunākās vispirms, augšgalā liekot tās, ko visvairāk spēlē.",
+  "home": "Tikko iznākušas",
+  "days": "Pirms {n} dienām",
+  "today": "Iznāk šodien",
+  "week": "Šonedēļ",
+  "month": "Šomēnes"
+ },
+ "pulse": {
+  "t": "Šodien GameNexus",
+  "hot": "Tagad visvairāk spēlētās",
+  "deal": "Lielākā atlaide",
+  "fresh": "Jaunākā relīze",
+  "gotd": "Dienas spēle",
+  "gotdLead": "Viena izvēle dienā, visiem vienāda. Atgriezies rīt pēc nākamās.",
+  "online": "{n} spēlē tagad"
+ },
+ "budget": {
+  "t": "Ko es varu nopirkt par…",
+  "lead": "Iestatī budžetu un skaties labākās spēles izpārdošanā, kas tajā ietilpst.",
+  "total": "{n} spēles atbilst tavam budžetam"
+ }
+}

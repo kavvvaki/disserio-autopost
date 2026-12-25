@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Pirk žaidimus pigiau",
+  "h1": "Žaidimų nuolaidos",
+  "lead": "Šiandienos Steam nuolaidos garsiems žaidimams, iki −{max}%, bei pigesni raktai iš partnerių parduotuvių. Kainos pateiktos jūsų regionui.",
+  "count": "{n} žaidimai(-ų) išpardavime",
+  "upto": "iki −{n}%",
+  "upd": "atnaujinta {d}",
+  "best": "Geriausios šiandienos nuolaidos",
+  "bestLead": "Didelės nuolaidos žaidimams, kuriuos žmonės iš tikrųjų žaidžia dabar.",
+  "save": "Sutaupote {s}",
+  "buy": "Pirkti per Steam",
+  "key": "Pigesnis raktas",
+  "free": "Nemokamai",
+  "play": "Žaisk nemokamai per Steam",
+  "chips": {
+   "all": "Visos nuolaidos",
+   "d50": "−50% ar daugiau",
+   "d75": "−75% ar daugiau",
+   "mc": "Metacritic 80+",
+   "hit": "Populiariausi"
+  },
+  "budget": "Mano biudžetas",
+  "budgetAny": "Bet kokia kaina",
+  "budgetUnder": "iki {p}",
+  "homeT": "Žaidimų nuolaidos: pirk pigiau",
+  "homeLead": "Steam nuolaidos atnaujinamos kasdien",
+  "homeAll": "Visos {n} nuolaidos"
+ },
+ "auth": {
+  "title": "Prisijunkite prie GameNexus",
+  "lead": "Jūsų biblioteka, XP ir Stalai bet kuriame įrenginyje.",
+  "steam": "Tęsti su Steam",
+  "or": "arba su slapyvardžiu",
+  "nick": "Slapyvardis",
+  "pw": "Slaptažodis",
+  "in": "Prisijungti",
+  "new": "Naujas čia?",
+  "create": "Sukurti paskyrą",
+  "createLead": "Pasirinkite slapyvardį ir slaptažodį. El. pašto nereikia.",
+  "make": "Sukurti ir prisijungti",
+  "passkey": "Prisijungti naudojant „passkey“",
+  "close": "Uždaryti",
+  "hi": "Prisijungta kaip {n}",
+  "out": "Atsijungti",
+  "acc": "Mano paskyra"
+ },
+ "news": {
+  "t": "Nauji leidimai",
+  "h1": "Nauji žaidimai",
+  "lead": "Žaidimai, pasirodę per pastarąsias kelias savaites (nuo naujausių), viršuje iškeliant tuos, kuriuos žaidžia daugiausiai.",
+  "home": "Ką tik išleisti",
+  "days": "Prieš {n} d.",
+  "today": "Išleidžiami šiandien",
+  "week": "Šią savaitę",
+  "month": "Šį mėnesį"
+ },
+ "pulse": {
+  "t": "Šiandien per GameNexus",
+  "hot": "Dabar labiausiai žaidžiami",
+  "deal": "Didžiausia nuolaida",
+  "fresh": "Naujausias leidimas",
+  "gotd": "Dienos žaidimas",
+  "gotdLead": "Vienas pasirinkimas per dieną, toks pat visiems. Užsukite rytoj dėl kito.",
+  "online": "Žaidžia dabar: {n}"
+ },
+ "budget": {
+  "t": "Ką galiu nusipirkti už…",
+  "lead": "Nustatykite biudžetą ir pamatysite geriausius akcijinius žaidimus, kurie į jį telpa.",
+  "total": "{n} žaidimai(-ų) atitinka jūsų biudžetą"
+ }
+}

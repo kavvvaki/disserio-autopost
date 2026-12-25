@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Ucuza oyun al",
+  "h1": "Oyun indirimleri",
+  "lead": "Popüler oyunlarda bugünün Steam indirimleri (%-{max} oranına kadar) ve iş ortaklarımızdan daha ucuz anahtarlar. Fiyatlar senin bölgen içindir.",
+  "count": "İndirimde {n} oyun var",
+  "upto": "%-{n} oranına kadar",
+  "upd": "güncellendi: {d}",
+  "best": "Bugünün en iyi indirimleri",
+  "bestLead": "İnsanların şu sıralar gerçekten oynadığı oyunlarda dev indirimler.",
+  "save": "{s} tasarruf ediyorsun",
+  "buy": "Steam'den al",
+  "key": "Daha ucuz anahtar",
+  "free": "Ücretsiz",
+  "play": "Steam'de ücretsiz oyna",
+  "chips": {
+   "all": "Tüm indirimler",
+   "d50": "%-50 veya daha fazla",
+   "d75": "%-75 veya daha fazla",
+   "mc": "Metacritic 80+",
+   "hit": "En çok oynananlar"
+  },
+  "budget": "Bütçem",
+  "budgetAny": "Herhangi bir fiyat",
+  "budgetUnder": "{p} altı",
+  "homeT": "Oyun indirimleri: ucuza al",
+  "homeLead": "Steam indirimleri her gün güncellenir",
+  "homeAll": "Tüm {n} indirim"
+ },
+ "auth": {
+  "title": "GameNexus'a giriş yap",
+  "lead": "Kütüphanen, XP'n ve Masaların her cihazda seninle.",
+  "steam": "Steam ile devam et",
+  "or": "veya takma adla",
+  "nick": "Takma ad",
+  "pw": "Şifre",
+  "in": "Giriş yap",
+  "new": "Burada yeni misin?",
+  "create": "Hesap oluştur",
+  "createLead": "Bir takma ad ve şifre seç. E-posta gerekmez.",
+  "make": "Oluştur ve giriş yap",
+  "passkey": "Geçiş anahtarı ile giriş yap",
+  "close": "Kapat",
+  "hi": "{n} olarak giriş yapıldı",
+  "out": "Çıkış yap",
+  "acc": "Hesabım"
+ },
+ "news": {
+  "t": "Yeni çıkanlar",
+  "h1": "Yeni çıkan oyunlar",
+  "lead": "Son birkaç hafta içinde çıkan oyunlar; en yeniler ve en çok oynananlar en üstte.",
+  "home": "Yeni çıktı",
+  "days": "{n} gün önce",
+  "today": "Bugün çıktı",
+  "week": "Bu hafta",
+  "month": "Bu ay"
+ },
+ "pulse": {
+  "t": "GameNexus'ta bugün",
+  "hot": "Şu an en çok oynananlar",
+  "deal": "En büyük indirim",
+  "fresh": "En yeni çıkan",
+  "gotd": "Günün oyunu",
+  "gotdLead": "Günde tek bir seçim, herkes için aynı. Sıradakiler için yarın tekrar gel.",
+  "online": "şu an {n} kişi oynuyor"
+ },
+ "budget": {
+  "t": "Ne alabilirim ki…",
+  "lead": "Bir bütçe belirle ve bütçene uyan en iyi indirimdeki oyunları gör.",
+  "total": "{n} oyun bütçene uyuyor"
+ }
+}

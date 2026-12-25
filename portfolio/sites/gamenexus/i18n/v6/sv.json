@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Köp spel billigare",
+  "h1": "Speldeals",
+  "lead": "Dagens Steam-rabatter på kända spel, upp till −{max}%, plus billigare nycklar från partnerbutiker. Priserna gäller din region.",
+  "count": "{n} spel på rea",
+  "upto": "upp till −{n}%",
+  "upd": "uppdaterad {d}",
+  "best": "Bästa dealen idag",
+  "bestLead": "Stora rabatter på spel folk faktiskt spelar just nu.",
+  "save": "Du sparar {s}",
+  "buy": "Köp på Steam",
+  "key": "Billigare nyckel",
+  "free": "Gratis",
+  "play": "Spela gratis på Steam",
+  "chips": {
+   "all": "Alla deals",
+   "d50": "−50% eller mer",
+   "d75": "−75% eller mer",
+   "mc": "Metacritic 80+",
+   "hit": "Mest spelade"
+  },
+  "budget": "Min budget",
+  "budgetAny": "Valfritt pris",
+  "budgetUnder": "under {p}",
+  "homeT": "Speldeals: köp billigare",
+  "homeLead": "Steam-rabatter uppdateras varje dag",
+  "homeAll": "Alla {n} deals"
+ },
+ "auth": {
+  "title": "Logga in på GameNexus",
+  "lead": "Ditt bibliotek, XP och Bord på alla enheter.",
+  "steam": "Fortsätt med Steam",
+  "or": "eller med ett smeknamn",
+  "nick": "Smeknamn",
+  "pw": "Lösenord",
+  "in": "Logga in",
+  "new": "Ny här?",
+  "create": "Skapa ett konto",
+  "createLead": "Välj ett smeknamn och ett lösenord. Ingen e-post behövs.",
+  "make": "Skapa och logga in",
+  "passkey": "Logga in med passkey",
+  "close": "Stäng",
+  "hi": "Inloggad som {n}",
+  "out": "Logga ut",
+  "acc": "Mitt konto"
+ },
+ "news": {
+  "t": "Nya släpp",
+  "h1": "Nya spelsläpp",
+  "lead": "Spel som släppts de senaste veckorna, nyast först, med de som spelas mestst i topp.",
+  "home": "Nyss släppt",
+  "days": "{n} dagar sedan",
+  "today": "Släpps idag",
+  "week": "Den här veckan",
+  "month": "Den här månaden"
+ },
+ "pulse": {
+  "t": "Idag på GameNexus",
+  "hot": "Mest spelat just nu",
+  "deal": "Största rabatt",
+  "fresh": "Senaste släpp",
+  "gotd": "Dagens spel",
+  "gotdLead": "Ett val om dagen, samma för alla. Kom tillbaka imorgon för nästa.",
+  "online": "{n} spelar nu"
+ },
+ "budget": {
+  "t": "Vad kan jag köpa för…",
+  "lead": "Sätt en budget och se de bästa spelen på rea som ryms inom den.",
+  "total": "{n} spel ryms inom din budget"
+ }
+}

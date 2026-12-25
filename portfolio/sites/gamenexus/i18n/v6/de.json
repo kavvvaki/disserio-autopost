@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Spiele günstiger kaufen",
+  "h1": "Game-Deals",
+  "lead": "Heutige Steam-Rabatte auf bekannte Spiele, bis zu −{max}%, plus günstigere Keys von Partner-Shops. Die Preise gelten für deine Region.",
+  "count": "{n} Spiele im Angebot",
+  "upto": "bis zu −{n}%",
+  "upd": "aktualisiert {d}",
+  "best": "Die besten Deals heute",
+  "bestLead": "Fette Rabatte auf Spiele, die gerade wirklich gespielt werden.",
+  "save": "Du sparst {s}",
+  "buy": "Auf Steam kaufen",
+  "key": "Günstigerer Key",
+  "free": "Kostenlos",
+  "play": "Kostenlos auf Steam spielen",
+  "chips": {
+   "all": "Alle Deals",
+   "d50": "−50% oder mehr",
+   "d75": "−75% oder mehr",
+   "mc": "Metacritic 80+",
+   "hit": "Meistgespielt"
+  },
+  "budget": "Mein Budget",
+  "budgetAny": "Jeder Preis",
+  "budgetUnder": "unter {p}",
+  "homeT": "Game-Deals: Günstiger zuschlagen",
+  "homeLead": "Steam-Rabatte täglich aktualisiert",
+  "homeAll": "Alle {n} Deals"
+ },
+ "auth": {
+  "title": "Bei GameNexus anmelden",
+  "lead": "Deine Bibliothek, XP und Tables auf allen Geräten.",
+  "steam": "Mit Steam fortfahren",
+  "or": "oder mit einem Nickname",
+  "nick": "Nickname",
+  "pw": "Passwort",
+  "in": "Anmelden",
+  "new": "Neu hier?",
+  "create": "Account erstellen",
+  "createLead": "Wähle einen Nicknamen und ein Passwort. Keine E-Mail erforderlich.",
+  "make": "Erstellen und anmelden",
+  "passkey": "Mit Passkey anmelden",
+  "close": "Schließen",
+  "hi": "Angemeldet als {n}",
+  "out": "Abmelden",
+  "acc": "Mein Account"
+ },
+ "news": {
+  "t": "Neuerscheinungen",
+  "h1": "Neue Spiele-Releases",
+  "lead": "Spiele der letzten Wochen, neueste zuerst – die am meisten gezockten stehen ganz oben.",
+  "home": "Frisch erschienen",
+  "days": "vor {n} Tagen",
+  "today": "Heute erschienen",
+  "week": "Diese Woche",
+  "month": "Diesen Monat"
+ },
+ "pulse": {
+  "t": "Heute auf GameNexus",
+  "hot": "Jetzt meistgespielt",
+  "deal": "Größter Rabatt",
+  "fresh": "Neuester Release",
+  "gotd": "Spiel des Tages",
+  "gotdLead": "Ein Tipp pro Tag, für alle der gleiche. Komm morgen für den nächsten vorbei.",
+  "online": "{n} spielen jetzt"
+ },
+ "budget": {
+  "t": "Was kriege ich für…",
+  "lead": "Setz dir ein Budget und sieh dir die besten reduzierten Spiele an, die dazu passen.",
+  "total": "{n} Spiele passen in dein Budget"
+ }
+}

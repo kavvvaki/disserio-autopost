@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Osta pelejä halvemmalla",
+  "h1": "Pelitarjoukset",
+  "lead": "Tämän päivän Steam-alennukset tunnetuista peleistä, jopa −{max}%, sekä halvempia avaimia kumppanikaupoista. Hinnat ovat alueellesi.",
+  "count": "{n} peliä alennuksessa",
+  "upto": "jopa −{n}%",
+  "upd": "päivitetty {d}",
+  "best": "Parhaat tarjoukset tänään",
+  "bestLead": "Kovia alennuksia peleistä, joita jengi oikeasti pelaa nyt.",
+  "save": "Säästät {s}",
+  "buy": "Osta Steamista",
+  "key": "Halvempi avain",
+  "free": "Ilmainen",
+  "play": "Pelaa ilmaiseksi Steamissa",
+  "chips": {
+   "all": "Kaikki tarjoukset",
+   "d50": "−50% tai enemmän",
+   "d75": "−75% tai enemmän",
+   "mc": "Metacritic 80+",
+   "hit": "Pelatuimmat"
+  },
+  "budget": "Oma budjetti",
+  "budgetAny": "Mikä tahansa hinta",
+  "budgetUnder": "alle {p}",
+  "homeT": "Pelitarjoukset: osta halvemmalla",
+  "homeLead": "Steam-alennukset päivitetään joka päivä",
+  "homeAll": "Kaikki {n} tarjousta"
+ },
+ "auth": {
+  "title": "Kirjaudu GameNexus-tilille",
+  "lead": "Kirjastosi, XP:si ja Pöytäsi kaikilla laitteilla.",
+  "steam": "Jatka Steamilla",
+  "or": "tai nimimerkillä",
+  "nick": "Nimimerkki",
+  "pw": "Salasana",
+  "in": "Kirjaudu sisään",
+  "new": "Uusi täällä?",
+  "create": "Luo tili",
+  "createLead": "Valitse nimimerkki ja salasana. Sähköpostia ei tarvita.",
+  "make": "Luo ja kirjaudu",
+  "passkey": "Kirjaudu avainavaimella",
+  "close": "Sulje",
+  "hi": "Kirjautuneena nimellä {n}",
+  "out": "Kirjaudu ulos",
+  "acc": "Oma tili"
+ },
+ "news": {
+  "t": "Uudet julkaisut",
+  "h1": "Uudet pelijulkaisut",
+  "lead": "Pelikolmikko parin viime viikon ajalta, uusimmat ensin, pelatuimmat kärjessä.",
+  "home": "Juuri julkaistu",
+  "days": "{n} päivää sitten",
+  "today": "Ulkona tänään",
+  "week": "Tällä viikolla",
+  "month": "Tässä kuussa"
+ },
+ "pulse": {
+  "t": "Tänään GameNexusissa",
+  "hot": "Pelatuimmat nyt",
+  "deal": "Suurin alennus",
+  "fresh": "Uusin julkaisu",
+  "gotd": "Päivän peli",
+  "gotdLead": "Yksi poiminta päivässä, sama kaikille. Tule huomenna takaisin hakemaan seuraava.",
+  "online": "{n} pelaa nyt"
+ },
+ "budget": {
+  "t": "Mitä saan hintaan…",
+  "lead": "Aseta budjetti ja tsekkaa parhaat alennuspelit, jotka mahtuvat siihen.",
+  "total": "{n} peliä sopii budjettiisi"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Kupi igre povoljnije",
+  "h1": "Popusti na igre",
+  "lead": "Današnji popusti na Steamu za poznate igre, do −{max}%, plus jeftiniji ključevi kod partnerskih trgovina. Cijene su za vašu regiju.",
+  "count": "{n} igara na popustu",
+  "upto": "do −{n}%",
+  "upd": "ažurirano {d}",
+  "best": "Najbolji popusti danas",
+  "bestLead": "Veliki popusti na igre koje ljudi stvarno igraju ovih dana.",
+  "save": "Ušteda {s}",
+  "buy": "Kupi na Steamu",
+  "key": "Jeftiniji ključ",
+  "free": "Besplatno",
+  "play": "Igraj besplatno na Steamu",
+  "chips": {
+   "all": "Svi popusti",
+   "d50": "−50% ili više",
+   "d75": "−75% ili više",
+   "mc": "Metacritic 80+",
+   "hit": "Najigranije"
+  },
+  "budget": "Moj budžet",
+  "budgetAny": "Bilo koja cijena",
+  "budgetUnder": "ispod {p}",
+  "homeT": "Popusti na igre: kupi povoljnije",
+  "homeLead": "Steam popusti ažurirani svaki dan",
+  "homeAll": "Svih {n} popusta"
+ },
+ "auth": {
+  "title": "Prijavi se na GameNexus",
+  "lead": "Tvoja knjižnica, XP i stolovi na svakom uređaju.",
+  "steam": "Nastavi sa Steamom",
+  "or": "ili s nadimkom",
+  "nick": "Nadimak",
+  "pw": "Lozinka",
+  "in": "Prijava",
+  "new": "Novi si ovdje?",
+  "create": "Izradi korisnički račun",
+  "createLead": "Odaberi nadimak i lozinku. Email nije potreban.",
+  "make": "Izradi i prijavi se",
+  "passkey": "Prijavi se ključem za pristup",
+  "close": "Zatvori",
+  "hi": "Prijavljen kao {n}",
+  "out": "Odjava",
+  "acc": "Moj račun"
+ },
+ "news": {
+  "t": "Nova izdanja",
+  "h1": "Nova izdanja igara",
+  "lead": "Igre koje su izašle zadnjih tjedana, najnovije prve, s onima koje se najviše igraju na vrhu.",
+  "home": "Upravo izašlo",
+  "days": "Prije {n} dana",
+  "today": "Izlazi danas",
+  "week": "Ovaj tjedan",
+  "month": "Ovaj mjesec"
+ },
+ "pulse": {
+  "t": "Danas na GameNexus",
+  "hot": "Trenutačno najigranije",
+  "deal": "Najveći popust",
+  "fresh": "Najnovije izdanje",
+  "gotd": "Igra dana",
+  "gotdLead": "Jedan odabir dnevno, isti za sve. Vrati se sutra po sljedeći.",
+  "online": "{n} igrača trenutačno"
+ },
+ "budget": {
+  "t": "Što mogu kupiti za…",
+  "lead": "Postavi budžet i provjeri najbolje igre na popustu koje stane u njega.",
+  "total": "{n} igara odgovara tvom budžetu"
+ }
+}

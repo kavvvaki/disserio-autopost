@@ -1,0 +1,72 @@
+{
+ "deals": {
+  "kicker": "Osta mänge soodsamalt",
+  "h1": "Mängude soodukad",
+  "lead": "Tänased Steami soodustused tuntud mängudele, kuni −{max}%, lisaks odavamad võtmed partnerite e-poodidest. Hinnad on sinu piirkonna järgi.",
+  "count": "{n} mängu sooduses",
+  "upto": "kuni −{n}%",
+  "upd": "uuendatud {d}",
+  "best": "Parimad soodukad täna",
+  "bestLead": "Suured allahindlused mängudele, mida päriselt praegu mängitakse.",
+  "save": "Säästad {s}",
+  "buy": "Osta Steamist",
+  "key": "Odavam võti",
+  "free": "Tasuta",
+  "play": "Mängi Steamis tasuta",
+  "chips": {
+   "all": "Kõik soodukad",
+   "d50": "−50% või rohkem",
+   "d75": "−75% või rohkem",
+   "mc": "Metacritic 80+",
+   "hit": "Kõige mängitumad"
+  },
+  "budget": "Minu eelarve",
+  "budgetAny": "Mis tahes hind",
+  "budgetUnder": "alla {p}",
+  "homeT": "Mängude soodukad: osta odavamalt",
+  "homeLead": "Steami soodustusi uuendatakse iga päev",
+  "homeAll": "Kõik {n} soodukat"
+ },
+ "auth": {
+  "title": "Logi GameNexusse sisse",
+  "lead": "Sinu kogu, XP ja lauad igas seadmes.",
+  "steam": "Jätka Steamiga",
+  "or": "või kasutajanimega",
+  "nick": "Kasutajanimi",
+  "pw": "Parool",
+  "in": "Logi sisse",
+  "new": "Uus siin?",
+  "create": "Loo konto",
+  "createLead": "Vali kasutajanimi ja parool. E-posti pole vaja.",
+  "make": "Loo konto ja logi sisse",
+  "passkey": "Logi sisse pääsuvõtmega",
+  "close": "Sulge",
+  "hi": "Sisse logitud kui {n}",
+  "out": "Logi välja",
+  "acc": "Minu konto"
+ },
+ "news": {
+  "t": "Uued väljalasked",
+  "h1": "Uued mängud",
+  "lead": "Viimaste nädalate jooksul ilmunud mängud, uued eespool, enim mängitud tipus.",
+  "home": "Just ilmus",
+  "days": "{n} päeva tagasi",
+  "today": "Ilmub täna",
+  "week": "Sel nädalal",
+  "month": "Sel kuul"
+ },
+ "pulse": {
+  "t": "Täna GameNexusis",
+  "hot": "Praegu mängituimad",
+  "deal": "Suurim soodukas",
+  "fresh": "Uusim väljalase",
+  "gotd": "Päeva mäng",
+  "gotdLead": "Üks valik päevas, kõigile sama. Tule homme tagasi uue järele.",
+  "online": "{n} mängib praegu"
+ },
+ "budget": {
+  "t": "Mida ma saan osta…",
+  "lead": "Määra eelarve ja vaata parimaid soodsaid mänge, mis sellesse mahuvad.",
+  "total": "{n} mängu mahub sinu eelarvesse"
+ }
+}
