@@ -262,3 +262,5 @@ a.cv{transition:transform .18s}a.cv:hover{transform:translateY(-3px) rotate(-.6d
 .tile.flash{outline:3px solid var(--orange);outline-offset:4px;border-radius:12px}
 @media (max-width:1080px){.home-mid .mosaic .tile:nth-child(n+10){display:none}}
 .sec-head .more,.sec-head .linkbtn{white-space:nowrap}
+.lang:not([open]) .lang-menu{display:none}
+.sec-head{flex-wrap:wrap;row-gap:4px}
