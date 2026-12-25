@@ -35,7 +35,7 @@ jobs:
         continue-on-error: true
         run: |
           git config user.name "meridoa-data"; git config user.email "noreply@anthropic.com"; cp -r sites/meridoa/data "$RUNNER_TEMP/data"
-          for i in 1 2 3 4 5; do # each try starts from the newest main, so other work is never touched
+          for _ in 1 2 3 4 5; do # each try starts from the newest main, so other work is never touched
             git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD && cp "$RUNNER_TEMP"/data/{safety,holidays,facts,storms,calc}.json sites/meridoa/data/
             git add sites/meridoa/data; git diff --cached --quiet && exit 0
             git commit -qm "Meridoa: fresh official data" && git push -q origin HEAD:main && exit 0; sleep 7

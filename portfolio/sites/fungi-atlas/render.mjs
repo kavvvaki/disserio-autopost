@@ -38,11 +38,13 @@ const MONTH_STANDALONE = (loc, m) => { const fmt = new Intl.DateTimeFormat(intl(
 const region = (loc) => { try { return new Intl.DisplayNames([intl(loc)], { type: 'region' }); } catch { return { of: (c) => c }; } };
 
 // ---------- data ----------
+import { SAFETY, MED_OK } from './data/safety.mjs';
 const E = ENRICH.species;
 const SP = DATA.species.map((s, i) => {
   const e = E[s.slug] || {}; const tot = (e.months || []).reduce((a, b) => a + b, 0);
   const share = tot >= 30 ? e.months.map((v) => Math.round((v / tot) * 100)) : null;
   const peak = share ? share.indexOf(Math.max(...share)) : -1;
+  const fix = SAFETY[s.slug]; if (fix) s = { ...s, m: { ...s.m, edib: [fix[0]] }, fix };
   return { ...s, rank: i + 1, ed: s.m.edib?.[0] || null, lichen: LICHEN_CLS.test(s.cls), e, tot, share, peak };
 });
 const BY = new Map(SP.map((s) => [s.slug, s]));
@@ -182,7 +184,7 @@ ${col(F.explore, fx)}${col(F.tools, ft)}${col(F.about, fa)}
 const crumbs = (items) => `<nav class="crumbs" aria-label="breadcrumbs">${items.map(([n, h], i) => (i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`)).join('<span aria-hidden="true">/</span>')}</nav>`;
 const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
 const term = (L, f, v) => L.terms[f]?.[v] || short(v).replace(/-/g, ' ');
-const safe = (ctx, s, src = false) => { const { L, loc } = ctx; if (s.lichen && !s.ed) return `<span class="safe s-lichen">${esc(X_(loc).lichens)}</span>`; const e = s.ed || 'unknown'; return `<span class="safe s-${e}">${esc(L.terms.edib[e])}${src ? ' <i>Wikidata</i>' : ''}</span>`; };
+const safe = (ctx, s, src = false) => { const { L, loc } = ctx; if (s.lichen && !s.ed) return `<span class="safe s-lichen">${esc(X_(loc).lichens)}</span>`; const e = s.ed || 'unknown'; return `<span class="safe s-${e}">${esc(L.terms.edib[e])}${src && !s.fix ? ' <i>Wikidata</i>' : ''}</span>`; };
 
 function card(ctx, s, extra = '') {
   const { loc } = ctx; const nm = nameOf(s, loc); const sc = SPORE_HEX[s.m.spore?.[0]];
@@ -412,15 +414,15 @@ function spPage(ctx, s) {
 <div class="actions"><button class="btn lime" type="button" data-cmp-add="${esc(s.slug)}">${esc(U.sp.compare)}</button><button class="btn ghost" type="button" data-jr-add="${esc(s.slug)}" data-done="${esc(U.sp.added)}">${esc(U.sp.journal)}</button><a class="btn ghost" href="${urls.idk(loc)}">${esc(U.nav.id)}</a></div></div>
 ${s.ph.length > 1 ? `<div class="thumbs">${thumbs}</div>` : ''}
 </header>
+${danger ? `<div class="wrap" style="margin-top:22px"><div class="warnbox">${esc(T.edibText[ed])} ${esc(L.site.warn)}</div></div>` : ''}
 <article class="wrap" style="margin-top:28px">
-${danger ? `<div class="warnbox" style="margin-bottom:20px">${esc(T.edibText[ed])} ${esc(L.site.warn)}</div>` : ''}
 <dl class="facts" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:22px">${facts.map(([k, v]) => `<div style="border-inline-end:1px solid var(--line)"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
 <div class="sp-body"><div>
 <p class="lead" style="margin-bottom:22px">${lead}</p>
 <section class="panel"><h2>${esc(U.sp.marks)}</h2><div class="morph">${silhouette(traits(s), { size: 200 })}<div><ul class="mlist">${mlist}</ul><p class="src">${esc(U.sp.silNote)}</p></div></div></section>
 <section class="panel"><h2>${esc(U.sp.season)}</h2>${bars}</section>
 <section class="panel"><h2>${esc(U.sp.where)}</h2>${countries ? `<div class="countries">${countries}</div><p class="src">${esc(U.sp.whereSrc)}</p>` : `<p class="muted">${esc(U.sp.nodata)}</p>`}${s.e.gbif ? `<div class="mapbox" data-map data-key="${s.e.gbif}" data-z="1"><div class="ph"><button class="btn ghost" type="button" data-map-load>${esc(U.sp.map)}</button></div></div><p class="src">${esc(U.sp.mapNote)} GBIF.org</p>` : ''}</section>
-<section class="panel"><h2>${esc(T.edibTitle)}</h2><p>${safe(ctx, s, true)}</p><p>${esc(T.edibText[ed])}${s.m.med ? ` ${esc(T.medicinal)}` : ''}</p><p class="src">${esc(U.sp.edibSrc)}</p>${warnLine(ctx)}</section>
+<section class="panel"><h2>${esc(T.edibTitle)}</h2><p>${safe(ctx, s, true)}</p><p>${esc(T.edibText[ed])}${s.m.med && MED_OK.has(ed) ? ` ${esc(T.medicinal)}` : ''}</p><p class="src">${s.fix ? `${esc(U.sp.sources)}: <a href="${esc(s.fix[1])}" rel="noopener">${esc(s.fix[2])}</a>` : esc(U.sp.edibSrc)}</p>${warnLine(ctx)}</section>
 ${look.length ? `<section style="margin:28px 0"><div class="band-head"><h2>${esc(fill(T.lookalikes, { gen: s.gen }))}</h2></div>${cards(ctx, look.slice(0, 4).map((x) => x))}</section>` : ''}
 <section class="panel"><h2>${esc(T.faq)}</h2>${qa.map(([q, a]) => `<details style="border-bottom:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer;font-weight:600">${esc(q)}</summary><p style="margin:8px 0 0">${esc(a)}</p></details>`).join('')}</section>
 </div>

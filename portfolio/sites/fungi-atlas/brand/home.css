@@ -224,3 +224,6 @@ body[data-page="species"] .top:not(.solid) .find input::placeholder{color:rgba(2
 body[data-page="species"] .top.open .nav a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.fw-slide.on img{animation:none}.marq-row{animation:none}.fw h1 .w{opacity:1;transform:none;animation:none}}
 [dir=rtl] .ar{display:inline-block;transform:scaleX(-1)}
+/* phone: the photo credit sits at the top of the photo instead of under the name; fact chips keep one padding, not two */
+@media (max-width:860px){.sp-cine .cap{position:absolute;padding:0;top:74px;bottom:auto;inset-inline:auto 18px;max-width:70%;text-align:end;text-shadow:0 1px 3px rgba(0,0,0,.7)}}
+.sp-cine .chipline span>span{padding:0;gap:0}
