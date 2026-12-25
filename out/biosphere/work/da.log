@@ -3,3 +3,6 @@
 2026-12-25T20:25:53.232Z schema BROKEN Unexpected end of JSON input 0/34 length 6000 tok 6.1/s RAW {"eco.who.2.0": "Kelp", "eco.who.2.1": "Store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store store: store sto
 2026-12-25T20:30:41.335Z schema 56/56 stop 1243 tok 6.3/s 
 2026-12-25T20:33:21.419Z schema 29/29 stop 644 tok 6.3/s 
+2026-12-25T20:34:43.544Z schema 8/8 stop 355 tok 6.6/s 
+2026-12-25T20:36:20.903Z schema 16/16 stop 399 tok 6.2/s 
+2026-12-25T20:37:57.394Z schema 10/10 stop 326 tok 5.0/s 
