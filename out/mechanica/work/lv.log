@@ -8,3 +8,4 @@
 2026-12-25T17:37:16.496Z schema 55/55 stop 1144 tok 5.9/s 
 2026-12-25T17:42:01.086Z schema 57/57 stop 1078 tok 5.5/s 
 2026-12-25T18:01:59.476Z schema BROKEN Unterminated string in JSON at position 848 (line 1 column 849) 0/55 length 6000 tok 5.4/s RAW {"0": "Tēmas", "1": "Uzdevumi", "2": "Varianti", "3": "Citi numuri", "4": "Izdrukāt vai saglabāt PDF", "5": "Atbildes", "6": "Variants {n}", "7": "Vārds", "8": "Klase", "9": "Ar atbildēm", "10": "Kopēt saiti", "11": "Izvēlieties vismaz vienu tēmu.", "12": "Cilindrā drēzes diametrs ir {b} mm un gaisotā virzņa gaita ir {s} mm. Kāds ir virzņa gaita tilpums?", "13": "cm³", "14": "Virznis pārvieto {v} 
+2026-12-25T18:07:22.453Z schema 84/84 stop 1041 tok 4.5/s 
