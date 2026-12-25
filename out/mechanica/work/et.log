@@ -6,3 +6,5 @@
 2026-12-25T17:51:29.342Z schema 65/65 stop 973 tok 4.9/s 
 2026-12-25T17:56:39.604Z schema 43/43 stop 961 tok 4.8/s 
 2026-12-25T18:21:19.355Z schema BROKEN Unterminated string in JSON at position 219 (line 1 column 220) 0/55 length 6000 tok 4.4/s RAW {"0":"Alusta","1":"Mis osa see on?","2":"Mida see osa teeb?","3":"Õige","4":"EIVAL, see on: {x}","5":"Järgmine","6":"Küsimus {a} teisest {b}","7":"{a} teisest {b}","8":"Proovi uuesti","9":"Parim tulemus: {a} teisest {b}","10":"Väärb vaatama väärt","11":"Kõik mehhanismid","12":"Minu eksperimendid","13":"Eksperimendid, mis on salvestatud laboratooriumis.","14":"Need säilitatakse ainult selles brause
+2026-12-25T18:27:07.502Z schema 57/57 stop 1004 tok 4.4/s 
+2026-12-25T18:33:02.385Z schema 55/55 stop 962 tok 4.2/s 
