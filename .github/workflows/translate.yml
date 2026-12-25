@@ -1,0 +1,41 @@
+name: translate-3
+on: { push: { branches: ['claude/translate-3'], paths: ['job.json', 'adapter.mjs', '.github/workflows/translate.yml'] } }
+permissions: { contents: write }
+concurrency: { group: translate-3, cancel-in-progress: true }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { jobs: '${{ steps.p.outputs.jobs }}' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: p
+        run: |
+          for x in $(jq -r '.jobs[] | .s+"/"+.l' job.json); do [ -f "out/$x.mjs" ] || echo "$x"; done | jq -Rnc '[inputs | split("/") | {s: .[0], l: .[1]}]' > /tmp/j; jq -c '.[0:250]' /tmp/j > /tmp/k; echo "jobs=$(cat /tmp/k)" >> $GITHUB_OUTPUT
+  tr:
+    name: ${{ matrix.s }} ${{ matrix.l }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 7, matrix: { include: '${{ fromJSON(needs.plan.outputs.jobs) }}' } }
+    env: { S: '${{ matrix.s }}', L: '${{ matrix.l }}' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: claude/v-rooms, path: m, sparse-checkout: "portfolio/tools\nportfolio/sites", persist-credentials: false }
+      - run: |
+          free -g; df -h / | tail -1; mkdir -p ~/l; cd ~/l
+          curl -sL https://github.com/ggml-org/llama.cpp/releases/download/b13710/llama-b13710-bin-ubuntu-x64.tar.gz | tar xz
+          curl -sL --retry 5 -o m.gguf https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-gguf/resolve/main/gemma-4-26B_q4_0-it.gguf; ls -la m.gguf
+          B=$(find . -name llama-server | head -1); LD_LIBRARY_PATH=$(dirname $B) nohup $B -m m.gguf -c 12288 -np 1 -t 4 --no-repack --port 8080 > server.log 2>&1 &
+          for i in $(seq 120); do curl -sf localhost:8080/health && exit 0; sleep 5; done; tail -40 ~/l/server.log; exit 1
+      - run: |
+          node adapter.mjs > ~/l/adapter.log 2>&1 &
+          git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
+          mkdir -p m/portfolio/sites/$S/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$S/i18n/work/ 2>/dev/null || true
+          (while sleep 420; do bash save.sh; done) > ~/l/save.log 2>&1 &
+          echo local > /tmp/t; sleep 1; cd m/portfolio
+          export TR_URL=http://localhost:8090 TR_TOKEN_FILE=/tmp/t TR_CAP=1e12 TR_WAIT=1500000 TR_JOBS=1
+          timeout 280m node tools/translate.mjs $S $L || true
+          tail -5 ~/l/adapter.log
+      - if: always()
+        run: bash save.sh
