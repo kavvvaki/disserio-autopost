@@ -1,0 +1,23 @@
+name: images-local
+# Site pictures with an open model on a free server; runs only on its own branch, see tools/imagegen/local.py
+on: { push: { branches: ['claude/images-1'], paths: ['tools/imagegen/local.py', 'tools/imagegen/prompts.py', '.github/workflows/images-local.yml'] } }
+permissions: { contents: write }
+concurrency: { group: images-local, cancel-in-progress: true }
+jobs:
+  gen:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2] } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Model
+        run: |
+          pip install -q pillow; mkdir -p ~/m; cd ~/m; free -g | head -2
+          curl -fsSL -o sd.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-913-b167b94/sd-master-b167b94-bin-Linux-Ubuntu-24.04-x86_64.zip && unzip -qjo sd.zip && chmod +x sd-cli; ls
+          H=https://huggingface.co
+          curl -fsSL --retry 5 -o flux.gguf $H/leejet/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q8_0.gguf
+          curl -fsSL --retry 5 -o vae.safetensors $H/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors
+          curl -fsSL --retry 5 -o qwen.gguf $H/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf
+      - run: |
+          git config user.name "images-bot"; git config user.email "actions@users.noreply.github.com"; git checkout -q -B "$GITHUB_REF_NAME"
+          python tools/imagegen/local.py ${{ matrix.part }} 3 ~/m
