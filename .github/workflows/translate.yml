@@ -1,7 +1,7 @@
 name: translate
-on: { push: { branches: ['claude/translate'], paths: ['job.json', 'adapter.mjs', '.github/workflows/translate.yml'] } }
+on: { push: { branches: ['claude/translate-2'], paths: ['job.json', 'adapter.mjs', '.github/workflows/translate.yml'] } }
 permissions: { contents: write }
-concurrency: { group: translate, cancel-in-progress: true }
+concurrency: { group: translate-2, cancel-in-progress: true }
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -29,11 +29,9 @@ jobs:
       - run: |
           node adapter.mjs > ~/l/adapter.log 2>&1 &
           mkdir -p m/portfolio/sites/$S/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$S/i18n/work/ 2>/dev/null || true
+          (while sleep 600; do bash save.sh; done) > ~/l/save.log 2>&1 &
           echo local > /tmp/t; sleep 1; cd m/portfolio
           TR_URL=http://localhost:8090 TR_TOKEN_FILE=/tmp/t TR_CAP=1e12 TR_WAIT=1500000 TR_JOBS=1 timeout 280m node tools/translate.mjs $S $L || true
           tail -5 ~/l/adapter.log
       - if: always()
-        run: |
-          mkdir -p out/$S/work; cp m/portfolio/sites/$S/i18n/$L.mjs out/$S/ 2>/dev/null || true; cp m/portfolio/sites/$S/i18n/work/$L.json out/$S/work/ || true
-          git config user.name translate; git config user.email noreply@github.com; git add out; git commit -qm "$S $L" || exit 0
-          for i in $(seq 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
+        run: bash save.sh
