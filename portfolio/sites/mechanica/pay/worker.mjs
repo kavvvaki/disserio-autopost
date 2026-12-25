@@ -3,6 +3,8 @@
 // PADDLE_SECRET, ROBO_LOGIN + ROBO_PASS1 + ROBO_PASS2, NOW_API + NOW_IPN. A provider without its secrets answers 503.
 import { makeKey } from './key.mjs';
 import { PLANS, PAY } from './plans.mjs';
+import { codeOf } from './kaspi.mjs';
+import { ownerPage } from './owner.mjs';
 
 const enc = new TextEncoder(), hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 const hmac = async (hash, key, text) => hex(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash }, false, ['sign']), enc.encode(text)));
@@ -34,11 +36,32 @@ async function nowpayments(req, env, now) {
   const e = JSON.parse(await req.text()); if (!same(req.headers.get('x-nowpayments-sig'), await hmac('SHA-512', env.NOW_IPN, JSON.stringify(sorted(e))))) return json({ error: 'signature' }, 401); if (e.payment_status !== 'finished') return json({ ok: true, skipped: e.payment_status });
   const [order, plan] = String(e.order_id).split('.'); if (!PLANS[plan] || e.price_currency !== 'usd' || +e.price_amount < PLANS[plan].usd) return json({ error: 'sum' }, 400); return paid(env, order, plan, `now:${e.payment_id}`, `${e.price_amount} usd`, now);
 }
+// Kaspi: a buyer's claim waits under kq:<order> until the owner looks into Kaspi Pay. A claim alone never opens anything.
+const HOUR = 36e5, MAX_CLAIMS = 200, MAX_FAILS = 10;
+async function claim(req, env, now) {
+  const { o, plan } = JSON.parse(await req.text()); if (!ORDER.test(o || '') || !Object.hasOwn(PLANS, plan || '')) return json({ error: 'order' }, 400);
+  const all = await env.ORDERS.list('kq:'), mine = all.find(([k]) => k === `kq:${o}`); if (mine && JSON.parse(mine[1]).plan === plan) return json({ ok: true, code: codeOf(o) });
+  const old = all.filter(([, v]) => now - JSON.parse(v).at > 60 * DAY); for (const [k] of old) await env.ORDERS.del(k); if (!mine && all.length - old.length >= MAX_CLAIMS) return json({ error: 'busy' }, 503);
+  await env.ORDERS.put(`kq:${o}`, JSON.stringify({ plan, at: now })); return json({ ok: true, code: codeOf(o) });
+}
+async function owner(req, env, what, now) {
+  if (!env.SIGN_KEY || String(env.OWNER_PASS || '').length < 12) return json({ error: 'not connected' }, 503);
+  const f = `kf:${req.headers.get('cf-connecting-ip') || '-'}`, bad = JSON.parse(await env.ORDERS.get(f) || 'null'), n = bad && now - bad.at < HOUR ? bad.n : 0; if (n >= MAX_FAILS) return json({ error: 'wait' }, 429);
+  let pass = ''; try { pass = decodeURIComponent(req.headers.get('x-owner') || ''); } catch { /* not a password */ } if (!same(await hmac('SHA-256', 'owner', pass), await hmac('SHA-256', 'owner', env.OWNER_PASS))) { await env.ORDERS.put(f, JSON.stringify({ n: n + 1, at: now })); return json({ error: 'password' }, 401); }
+  if (bad) await env.ORDERS.del(f);
+  if (what === 'GET list') return json({ list: (await env.ORDERS.list('kq:')).map(([k, v]) => { const order = k.slice(3), { plan, at } = JSON.parse(v); return { order, code: codeOf(order), plan, sum: PLANS[plan].kzt, at }; }).sort((a, b) => b.at - a.at) });
+  if (what !== 'POST confirm' && what !== 'POST refuse') return json({ error: 'not found' }, 404);
+  const { order, at } = JSON.parse(await req.text()), c = ORDER.test(order || '') && JSON.parse(await env.ORDERS.get(`kq:${order}`) || 'null'); if (!c || c.at !== at) return json({ error: 'changed' }, 409); // the owner approves exactly what was on the screen
+  if (what === 'POST confirm') { const r = await paid(env, order, c.plan, `kaspi:${order}:${at}`, `${PLANS[c.plan].kzt} KZT`, now); if (!r.ok) return r; } await env.ORDERS.del(`kq:${order}`); return json({ ok: true });
+}
 export default {
   async fetch(req, env, _c, now = Date.now()) {
     const u = new URL(req.url), at = `${req.method} ${u.pathname}`, q = u.searchParams, order = q.get('o') || '', plan = q.get('plan'), lang = LANG.test(q.get('l') || '') ? q.get('l') : 'en', need = (...k) => (env.SIGN_KEY && k.every((x) => env[x]) ? null : json({ error: 'not connected' }, 503));
     try {
       if (at === 'GET /pay/key') { if (!ORDER.test(order)) return json({ error: 'order' }, 400); const o = JSON.parse(await env.ORDERS.get(`o:${order}`) || 'null'); return o ? json({ key: o.key, plan: o.plan, until: o.until }) : json({ wait: true }, 202); }
+      if (at === 'POST /pay/kaspi') return claim(req, env, now);
+      if (at === 'GET /pay/owner') return new Response(ownerPage, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" } });
+      if (u.pathname.startsWith('/pay/owner/')) return owner(req, env, `${req.method} ${u.pathname.slice(11)}`, now);
       if (at === 'GET /pay/start/kz' || at === 'GET /pay/start/crypto') { const no = at.endsWith('kz') ? need('ROBO_LOGIN', 'ROBO_PASS1', 'ROBO_PASS2') : need('NOW_API', 'NOW_IPN'); if (no) return no; if (!ORDER.test(order) || !PLANS[plan]) return json({ error: 'order' }, 400); return at.endsWith('kz') ? roboStart(env, order, plan, lang) : nowStart(env, order, plan, u.origin, lang); }
       if (at === 'GET /pay/back/kz' || at === 'GET /pay/fail/kz') { const l = LANG.test(q.get('Shp_lang') || '') ? q.get('Shp_lang') : 'en', o = q.get('Shp_order') || ''; return Response.redirect(`${u.origin}/${l}/pricing/${at.includes('back') && ORDER.test(o) ? `#order=${o}` : ''}`, 303); } // only brings the buyer back; the key comes from the signed message
       if (at === 'POST /pay/hook/paddle') return need('PADDLE_SECRET') || paddle(req, env, now); if (at === 'POST /pay/hook/kz') return need('ROBO_LOGIN', 'ROBO_PASS1', 'ROBO_PASS2') || robokassa(req, env, now); if (at === 'POST /pay/hook/crypto') return need('NOW_API', 'NOW_IPN') || nowpayments(req, env, now);

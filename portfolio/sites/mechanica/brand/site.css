@@ -64,3 +64,4 @@ footer a:hover{color:var(--tx)}
 [data-plans] .mu+.r{margin-top:20px}
 @media(max-width:480px){.bt{white-space:normal;padding-block:8px;line-height:1.25}.cyc li button{font-size:11.5px;letter-spacing:-.01em;padding-inline:0}}
 [data-plans] h2+.r{margin:14px 0 16px}[data-plans] .plans input{margin:0 0 6px;justify-self:start;align-self:flex-start}
+.kas{display:grid;grid-template-columns:200px 1fr;gap:26px;max-width:900px;margin:0 0 22px;padding:22px;border:1px solid #30383e;border-radius:6px}.kas[hidden]{display:none}.kas img{background:#fff;border-radius:6px}.kas h2{margin:0 0 10px;font-size:22px}.kas ol{list-style:decimal;margin:0 0 16px;padding-inline-start:22px;display:grid;gap:10px}.kas li .bt{margin:6px 0 0;display:block}.kas b.m{font-size:20px;white-space:nowrap}@media(max-width:640px){.kas{grid-template-columns:1fr;padding:16px}.kas img{margin:auto}}
