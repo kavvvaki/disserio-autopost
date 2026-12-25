@@ -1,5 +1,5 @@
 {
-  "_rules": "Кабинет владельца admin.disserio.com (закрыт Cloudflare Access: kavvvaki@gmail.com и soavtorapp@gmail.com). Оба Клода дописывают сюда каждую новую оплату, рекламу, партнёрку, секрет и задачу владельца. Паролей, кодов и значений секретов здесь не бывает никогда: репозиторий публичный.",
+  "_rules": "Кабинет владельца admin.disserio.com (закрыт Cloudflare Access: две почты владельца). Оба Клода дописывают сюда каждую новую оплату, рекламу, партнёрку, секрет и задачу владельца. Паролей, кодов и значений секретов здесь не бывает никогда: репозиторий публичный.",
   "updated": "2026-12-25",
   "links": [
     ["Деньги: таблица (события, начисления)", "https://claude.ai/artifact/CDfY3FBw3ums8JaebzD6gr"],
@@ -23,7 +23,8 @@
     {"name": "Google AdSense", "what": "Реклама Google", "status": "Код стоит", "sites": "сайты портфеля", "login": "уточнить", "url": "https://adsense.google.com/", "code": "ca-pub-6333627116855311", "pays": "От $100 на банковский счёт"},
     {"name": "Robokassa.kz", "what": "Оплаты в Казахстане и СНГ", "status": "Не активирован", "sites": "mechanica", "login": "уточнить", "url": "https://robokassa.kz/", "code": "", "pays": "На счёт ИП"},
     {"name": "Instant Gaming", "what": "Партнёрка: доля с покупок по кнопкам «Купить дешевле»", "status": "Работает", "sites": "gamenexus", "login": "ваш аккаунт Instant Gaming", "url": "https://www.instant-gaming.com/en/partnership/", "code": "igr=gamer-bd16337", "pays": "Баланс в кабинете"},
-    {"name": "Kinguin Up", "what": "Партнёрка ключей Kinguin", "status": "Заявка на проверке", "sites": "gamenexus", "login": "kavvvaki@gmail.com", "url": "https://affiliate.kinguin.net/affiliates/login.php", "code": "после одобрения", "pays": "Из кабинета партнёра"},
+    {"name": "Kinguin Up", "what": "Партнёрка ключей Kinguin", "status": "Заявка на проверке", "sites": "gamenexus", "login": "основная почта владельца", "url": "https://affiliate.kinguin.net/affiliates/login.php", "code": "после одобрения", "pays": "Из кабинета партнёра"},
+    {"name": "Travelpayouts", "what": "Партнёрка путешествий: билеты в музеи, аудиоэкскурсии, авиабилеты, интернет за границей", "status": "Работает", "sites": "meridoa", "login": "уточнить", "url": "https://app.travelpayouts.com/", "code": "партнёр 829378, проект 624541", "pays": "PayPal, сама, от $50"},
     {"name": "Cloudflare", "what": "Хостинг всех сайтов, защита этого кабинета", "status": "Работает (бесплатно)", "sites": "все", "login": "уточнить", "url": "https://dash.cloudflare.com/", "code": "", "pays": "—"}
   ],
   "secrets": [

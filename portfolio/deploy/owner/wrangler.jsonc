@@ -1,4 +1,4 @@
-// Owner cabinet: static page only, behind Cloudflare Access (app "Disserio admin": kavvvaki@gmail.com, soavtorapp@gmail.com).
+// Owner cabinet: static page only, behind Cloudflare Access (app "Disserio admin": the two emails of the owner).
 {
   "name": "disserio-owner",
   "compatibility_date": "2025-09-01",

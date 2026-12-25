@@ -205,7 +205,7 @@
   function packLinks() {
     var box = $("#packs"); PACKS.forEach(function (n) {
       var d = el("div", "pack"), b = el("b", "mono", n.toLocaleString(document.documentElement.lang)); d.appendChild(b); d.appendChild(el("span", null, T("photos")));
-      var a = el("a", "btn", T("ask")); a.style.marginTop = "12px"; a.href = "mailto:soavtorapp@gmail.com?subject=" + encodeURIComponent("Cutout: " + n) + "&body=" + encodeURIComponent(T("mailbody", { n: n })); d.appendChild(el("div")); d.appendChild(a); box.appendChild(d);
+      var a = el("a", "btn", T("ask")); a.style.marginTop = "12px"; a.href = "mailto:info@soavtor.org?subject=" + encodeURIComponent("Cutout: " + n) + "&body=" + encodeURIComponent(T("mailbody", { n: n })); d.appendChild(el("div")); d.appendChild(a); box.appendChild(d);
     });
   }
 
