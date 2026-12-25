@@ -1,4 +1,4 @@
-// Mechanica payments: a small Worker on /pay/* only, the rest of the site stays script-free.
+// Mechanica and Mindaltis payments: a small Worker on /pay/* only, the rest of the site stays script-free.
 // Secrets PADDLE_SECRET, ROBO_PASS1 and ROBO_PASS2 are entered by the owner in the Cloudflare dashboard; deploying does not erase them.
 // ROBO_LOGIN is the public shop name at Robokassa.kz; without the two passwords that way of paying answers 503.
 {
@@ -7,7 +7,7 @@
   "compatibility_date": "2025-09-01",
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Orders" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Orders"] }],
-  "routes": [{ "pattern": "mechanica.disserio.com/pay/*", "zone_name": "disserio.com" }],
+  "routes": [{ "pattern": "mechanica.disserio.com/pay/*", "zone_name": "disserio.com" }, { "pattern": "mindaltis.disserio.com/pay/*", "zone_name": "disserio.com" }],
   "observability": { "enabled": true },
   "vars": { "ROBO_LOGIN": "mechanicadisserio" },
   "workers_dev": false
