@@ -1,5 +1,2 @@
-2026-12-25T07:28:08.439Z {"cache_n":0,"prompt_n":1731,"prompt_ms":133027.324,"prompt_per_token_ms":76.84998497978047,"prompt_per_second":13.012364286903946,"predicted_n":1103,"predicted_ms":207018.805,"predicted_per_token_ms":187.85735480943737,"predicted_per_second":5.323187910392972}
-2026-12-25T07:35:18.190Z {"cache_n":218,"prompt_n":1548,"prompt_ms":123305.267,"prompt_per_token_ms":79.65456524547804,"prompt_per_second":12.554208248054803,"predicted_n":1565,"predicted_ms":305175.467,"predicted_per_token_ms":195.12497890025577,"predicted_per_second":5.124920477306913}
-2026-12-25T07:42:48.316Z {"cache_n":218,"prompt_n":1506,"prompt_ms":119456.816,"prompt_per_token_ms":79.32059495351926,"prompt_per_second":12.607066305869058,"predicted_n":1729,"predicted_ms":329427.906,"predicted_per_token_ms":190.64114930555556,"predicted_per_second":5.245457256435343}
-2026-12-25T07:48:17.673Z {"cache_n":218,"prompt_n":1499,"prompt_ms":116291.298,"prompt_per_token_ms":77.57925150100067,"prompt_per_second":12.890044446833848,"predicted_n":1102,"predicted_ms":211523.796,"predicted_per_token_ms":192.11970572207085,"predicted_per_second":5.205088131077224}
-2026-12-25T07:55:47.168Z {"cache_n":218,"prompt_n":1513,"prompt_ms":118573.838,"prompt_per_token_ms":78.37001850627892,"prompt_per_second":12.759981674878398,"predicted_n":1688,"predicted_ms":328698.169,"predicted_per_token_ms":194.84183106105513,"predicted_per_second":5.132368108810487}
+2026-12-25T08:30:30.685Z schema 61/61 stop 1103 tok 8.3/s 
+2026-12-25T08:33:43.064Z schema 44/44 stop 1075 tok 8.2/s 
