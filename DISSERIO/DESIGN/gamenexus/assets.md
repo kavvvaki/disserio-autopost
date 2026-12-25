@@ -13,3 +13,6 @@
 | g-*.webp (17) | 600×800 | жанры, обложки по жанру | по одной сцене на жанр (adventure, action, shooter, platformer, rpg, strategy, sim, racing, sports, horror, puzzle, fighting, party, story, survival, roguelike, mmo) |
 
 Проверено глазами: нет водяных знаков (кроме служебного значка Google в углу, он обрезается раскладкой), текста и чужих персонажей. g-racing.webp переделан: вымышленный багги вместо машины, похожей на реальную.
+
+## v3: официальные материалы магазинов (25.12.2026)
+Обложки, hero-арт, скриншоты и трейлеры — с CDN Steam (shared.akamai.steamstatic.com, video.akamai.steamstatic.com), обложки Nintendo eShop (nintendo.com) и Microsoft Store (store-images.s-microsoft.com). Не копируются к нам: показываются по ссылке, рядом ссылка на страницу игры в магазине; в подвале и на страницах игр подпись «© издатели». Данные: data/media.json (сборка data/media_build.py), ежедневное обновление онлайна и цен — .github/workflows/gamenexus-live.yml.

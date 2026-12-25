@@ -1,5 +1,6 @@
 // GameNexus v2 client: search suggestions, hero carousel, quick play, library (localStorage), catalog, board games.
-import { COLOR, TABLE_COLORS, SOLO, MULTI, COOP, session, lead, hash, deal, kidsOk } from '../engine/model.mjs';
+import { COLOR, TABLE_COLORS, SOLO, MULTI, COOP, session, lead, hash, deal, kidsOk, similar } from '../engine/model.mjs';
+import { coverOf, headerOf, heroOf, shot, shotCount, hlsOf, storeUrl, mcTone, compact, money, REGIONS } from '../engine/media.mjs';
 
 const C = window.GN || {}; const c = C.c || {};
 const $ = (s, r = document) => r.querySelector(s); const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -7,6 +8,7 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 const LIST = 'gn-list', PLATS = 'gn-plats';
+const W3 = C.v3 || {};
 const list = () => store.get(LIST, {});
 const setStatus = (id, st) => { const l = list(); if (!st || l[id] === st) delete l[id]; else l[id] = st; store.set(LIST, l); badge(); return l[id] || null; };
 const dur = (m) => (m >= 90 ? fill(c.h, { n: (Math.round((m / 60) * 2) / 2).toLocaleString(C.loc) }) : fill(c.min, { n: m }));
@@ -22,16 +24,20 @@ function toast(t) { const d = document.createElement('div'); d.className = 'toas
 let DATA = null;
 async function data() {
   if (DATA) return DATA;
-  const j = await (await fetch(C.data)).json();
+  const [j, X] = await Promise.all([fetch(C.data).then((r) => r.json()), C.x ? fetch(C.x).then((r) => r.json()).catch(() => ({})) : {}]);
   const games = j.g.map(([id, page, title, d, g, p, m, a, pop, s, dev, ser]) => ({ id, page, title, d, g, p, m, a, pop, s, dev, ser }));
   const table = j.t.map(([id, page, t0, pmin, pmax, a, min, max, pop, s, y]) => ({ id, page, title: t0.charAt(0).toLocaleUpperCase(C.loc) + t0.slice(1), pmin, pmax, a, min, max, pop, s, y }));
+  for (const g of games) g.m3 = X[g.id] || null;
   DATA = { games, table, byId: new Map([...games, ...table].map((x) => [x.id, x])) };
   return DATA;
 }
 const href = (g) => (g.pmin ? (g.page ? C.urls.table + g.page + '/' : `${C.urls.tabletop}#${g.s}`) : (g.page ? C.urls.game + g.page + '/' : `${C.urls.catalog}#${g.s}`));
 function gcard(g, size = '', tag = 'a') {
-  const grp = lead(g); const h = hash(g.id) >>> 0; const x = [30, 50, 70][h % 3], y = [28, 45, 62][(h >>> 3) % 3], s = [1.04, 1.14, 1.24][(h >>> 6) % 3];
-  return `<${tag} class="gc ${size}" ${tag === 'a' ? `href="${href(g)}"` : ''} style="--c:${COLOR[grp]};--x:${x}%;--y:${y}%;--s:${s}" data-id="${g.id}"><img src="/img/g-${grp}.webp" alt="" loading="lazy" decoding="async" width="600" height="800"><span class="gc-g">${esc(C.groups[grp])}</span><span class="gc-y">${esc(g.d.slice(0, 4))}</span><b class="gc-t">${esc(g.title)}</b></${tag}>`;
+  const grp = lead(g); const m = g.m3; const cv = coverOf(m); const at = tag === 'a' ? `href="${href(g)}"` : '';
+  const badges = `${m?.mc ? `<span class="mc ${mcTone(m.mc)}">${m.mc}</span>` : ''}${m?.usd?.[2] ? `<span class="disc">−${m.usd[2]}%</span>` : m?.free ? '<span class="disc free">F2P</span>' : ''}`;
+  if (cv) return `<${tag} class="gc real ${cv.kind} ${size}" ${at} style="--c:${COLOR[grp]}" data-id="${g.id}"${m.mv ? ` data-mv="${esc(hlsOf(m))}"` : ''}>${cv.kind !== 'lib' ? `<img class="bg" src="${esc(cv.src)}" alt="" loading="lazy">` : ''}<img class="art" src="${esc(cv.src)}" alt="" loading="lazy" referrerpolicy="no-referrer">${badges}<b class="gc-t">${esc(g.title)}</b></${tag}>`;
+  const h = hash(g.id) >>> 0; const x = [30, 50, 70][h % 3], y = [28, 45, 62][(h >>> 3) % 3], s = [1.04, 1.14, 1.24][(h >>> 6) % 3];
+  return `<${tag} class="gc ${size}" ${at} style="--c:${COLOR[grp]};--x:${x}%;--y:${y}%;--s:${s}" data-id="${g.id}"><img src="/img/g-${grp}.webp" alt="" loading="lazy" decoding="async" width="600" height="800"><span class="gc-g">${esc(C.groups[grp])}</span><span class="gc-y">${esc(g.d.slice(0, 4))}</span><b class="gc-t">${esc(g.title)}</b></${tag}>`;
 }
 function cover(g, size = '', tag = 'a') {
   const t = g.title; const long = t.length > 26 ? ' long' : t.length > 16 ? ' mid' : '';
@@ -52,7 +58,7 @@ if (sf) {
     const hits = [...D.games, ...D.table].filter((x) => norm(x.title).includes(qv) || (x.ser && norm(x.ser).includes(qv)))
       .sort((a, b) => (norm(a.title).startsWith(qv) ? 0 : 1) - (norm(b.title).startsWith(qv) ? 0 : 1) || b.pop - a.pop).slice(0, 7);
     sel = -1;
-    box.innerHTML = hits.length ? hits.map((g, i) => `<a href="${href(g)}" role="option" id="sg${i}">${g.pmin ? `<i class="sw" style="--c:${TABLE_COLORS[hash(g.id + 'c') % TABLE_COLORS.length]}"></i>` : `<img src="/img/g-${lead(g)}.webp" alt="" width="36" height="48">`}<span><b>${esc(g.title)}</b><span>${esc(g.pmin ? (C.tableName || '') : C.groups[lead(g)])}${g.d ? ` · ${g.d.slice(0, 4)}` : g.y ? ` · ${g.y}` : ''}</span></span></a>`).join('') + `<a class="all" href="${C.urls.catalog}?q=${encodeURIComponent(raw)}">${esc(C.search.all)}</a>`
+    box.innerHTML = hits.length ? hits.map((g, i) => `<a href="${href(g)}" role="option" id="sg${i}">${g.pmin ? `<i class="sw" style="--c:${TABLE_COLORS[hash(g.id + 'c') % TABLE_COLORS.length]}"></i>` : `<img src="${esc(coverOf(g.m3)?.src || `/img/g-${lead(g)}.webp`)}" alt="" width="36" height="48" referrerpolicy="no-referrer">`}<span><b>${esc(g.title)}</b><span>${esc(g.pmin ? (C.tableName || '') : C.groups[lead(g)])}${g.d ? ` · ${g.d.slice(0, 4)}` : g.y ? ` · ${g.y}` : ''}</span></span></a>`).join('') + `<a class="all" href="${C.urls.catalog}?q=${encodeURIComponent(raw)}">${esc(C.search.all)}</a>`
       : `<p class="hint" style="padding:10px;margin:0">${esc(C.search.none)}</p>`;
     box.hidden = false;
   };
@@ -208,3 +214,335 @@ if (col) {
   $('[data-import]').addEventListener('change', async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (j && j.list && typeof j.list === 'object') { const ok = Object.fromEntries(Object.entries(j.list).filter(([k, v]) => /^Q\d+$/.test(k) && C.status[v])); store.set(LIST, { ...list(), ...ok }); badge(); render(); } } catch { /* not ours */ } });
   $('[data-clear]').addEventListener('click', () => { store.set(LIST, {}); badge(); render(); toast(C.C.cleared); });
 }
+
+// =================== v3: effects, media, prices, XP ===================
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const fmtN = (n) => compact(n, C.loc);
+// XP and levels (local, no account): mini-games give XP; level = floor(sqrt(xp/50)) + 1.
+const XPK = 'gn-xp';
+const xpGet = () => store.get(XPK, { xp: 0 });
+const lvlOf = (xp) => Math.floor(Math.sqrt(xp / 50)) + 1;
+const lvlFloor = (l) => 50 * (l - 1) * (l - 1);
+function xpPaint() {
+  const { xp } = xpGet(); const l = lvlOf(xp); const p = Math.round(((xp - lvlFloor(l)) / (lvlFloor(l + 1) - lvlFloor(l))) * 100);
+  $$('[data-lvl]').forEach((a) => { a.hidden = !xp; a.style.setProperty('--p', p); const b = $('[data-lvl-n]', a); if (b) b.textContent = fill(W3.play?.level || 'Lv {n}', { n: l }); a.title = fill(W3.play?.xp || '{n} XP', { n: xp }); });
+  const bar = $('[data-xp]'); if (bar && xp) { bar.hidden = false; $('[data-xp-l]', bar).textContent = fill(W3.play.level, { n: l }); $('[data-xp-p]', bar).style.width = `${p}%`; $('[data-xp-n]', bar).textContent = fill(W3.play.xp, { n: xp }); }
+}
+function xpAdd(n) { const s0 = xpGet(); const l0 = lvlOf(s0.xp); s0.xp += n; store.set(XPK, s0); xpPaint(); if (lvlOf(s0.xp) > l0) { confetti(); toast(fill(W3.play.level, { n: lvlOf(s0.xp) })); } }
+xpPaint();
+
+function confetti() {
+  if (reduce) return; const cv = document.createElement('canvas'); cv.className = 'confetti'; cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+  const x = cv.getContext('2d'); const cols = ['#8B5CFF', '#2BD9F5', '#FF7A1A', '#3BE38B', '#FFD24A', '#FF4D6D'];
+  const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - 0.5) * 16, vy: Math.random() * -14 - 4, r: Math.random() * 6 + 3, c: cols[(Math.random() * cols.length) | 0], a: Math.random() * 6 }));
+  let t = 0; const step = () => { x.clearRect(0, 0, cv.width, cv.height); for (const p of ps) { p.vy += 0.42; p.x += p.vx; p.y += p.vy; p.a += 0.2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); } if (++t < 110) requestAnimationFrame(step); else cv.remove(); }; step();
+}
+
+// HLS trailers: Safari plays them natively; elsewhere hls.js loads on first use.
+let hlsP = null;
+const needHls = () => !document.createElement('video').canPlayType('application/vnd.apple.mpegurl');
+const loadHls = () => hlsP || (hlsP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = C.hls; s.onload = () => res(window.Hls); s.onerror = rej; document.head.appendChild(s); }));
+async function attach(video, url, { low } = {}) {
+  if (!needHls()) { video.src = url; return null; }
+  const Hls = await loadHls(); if (!Hls?.isSupported()) return null;
+  const h = new Hls({ capLevelToPlayerSize: true, startLevel: low ? 3 : -1, maxBufferLength: low ? 8 : 30 }); h.loadSource(url); h.attachMedia(video); return h;
+}
+function player(url, ttl, poster) {
+  const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', ttl || '');
+  d.innerHTML = `<button type="button" class="x" aria-label="${esc(W3.game?.close || '×')}">×</button><div><p class="pm-t">${esc(ttl || '')}</p><video controls autoplay playsinline ${poster ? `poster="${esc(poster)}"` : ''}></video></div>`;
+  document.body.appendChild(d); document.body.style.overflow = 'hidden'; const v = $('video', d); let h = null; attach(v, url).then((x) => { h = x; v.play().catch(() => {}); });
+  const close = () => { h?.destroy(); v.pause(); d.remove(); document.body.style.overflow = ''; removeEventListener('keydown', key); };
+  const key = (e) => { if (e.key === 'Escape') close(); };
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.x')) close(); }); addEventListener('keydown', key); $('.x', d).focus();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-trailer]'); if (b && b.dataset.trailer) { e.preventDefault(); player(b.dataset.trailer, b.dataset.title, b.dataset.poster); } });
+
+// Screenshot lightbox
+const gal = $('[data-gallery]');
+if (gal) {
+  const as = $$('a', gal); let i = 0; let d = null;
+  const show = () => { $('img', d).src = as[i].href; };
+  const close = () => { d?.remove(); d = null; removeEventListener('keydown', key); };
+  const key = (e) => { if (!d) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') { i = (i + 1) % as.length; show(); } if (e.key === 'ArrowLeft') { i = (i - 1 + as.length) % as.length; show(); } };
+  gal.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); i = as.indexOf(a);
+    d = document.createElement('div'); d.className = 'lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<button type="button" class="x" aria-label="${esc(W3.game.close)}">×</button><button type="button" class="nav p" aria-label="${esc(W3.game.prev)}">‹</button><img alt="" referrerpolicy="no-referrer"><button type="button" class="nav n" aria-label="${esc(W3.game.next)}">›</button>`;
+    document.body.appendChild(d); show(); addEventListener('keydown', key);
+    d.addEventListener('click', (ev) => { if (ev.target.closest('.x') || ev.target === d) close(); else if (ev.target.closest('.n')) { i = (i + 1) % as.length; show(); } else if (ev.target.closest('.p')) { i = (i - 1 + as.length) % as.length; show(); } });
+    let x0 = null; d.addEventListener('touchstart', (ev) => { x0 = ev.touches[0].clientX; }, { passive: true }); d.addEventListener('touchend', (ev) => { if (x0 == null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { i = (i + (dx < 0 ? 1 : -1) + as.length) % as.length; show(); } x0 = null; });
+  });
+}
+
+// Cards: 3D tilt with glare, and a muted trailer preview after a short hover (desktop only).
+if (fine && !reduce) {
+  let cur = null; let tmr = 0; let hl = null; let vid = null;
+  const leave = () => { if (!cur) return; cur.classList.remove('tilt', 'playing'); cur.style.removeProperty('--rx'); cur.style.removeProperty('--ry'); clearTimeout(tmr); hl?.destroy(); hl = null; vid?.remove(); vid = null; cur = null; };
+  document.addEventListener('pointerover', (e) => {
+    const g = e.target.closest('a.gc.real'); if (g === cur) return; leave(); if (!g || g.closest('.pick')) return; cur = g; g.classList.add('tilt');
+    if (!$('.glare', g)) g.insertAdjacentHTML('beforeend', '<span class="glare"></span>');
+    if (g.dataset.mv && g.offsetWidth >= 140) tmr = setTimeout(async () => { if (cur !== g) return; vid = document.createElement('video'); vid.className = 'pv'; vid.muted = true; vid.loop = true; vid.playsInline = true; g.prepend(vid); hl = await attach(vid, g.dataset.mv, { low: true }); if (cur !== g) return; vid.play().then(() => g.classList.add('playing')).catch(() => {}); }, 700);
+  });
+  document.addEventListener('pointermove', (e) => { if (!cur) return; const r = cur.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width; const py = (e.clientY - r.top) / r.height; if (px < 0 || px > 1 || py < 0 || py > 1) return leave(); cur.style.setProperty('--ry', `${(px - 0.5) * 10}deg`); cur.style.setProperty('--rx', `${(0.5 - py) * 10}deg`); cur.style.setProperty('--gx', `${px * 100}%`); cur.style.setProperty('--gy', `${py * 100}%`); });
+  document.addEventListener('pointerleave', leave);
+}
+
+// Horizontal rails with arrow buttons
+for (const r of $$('.rail')) {
+  const ul = $('.rail-in', r); const p = $('[data-rail-prev]', r); const n = $('[data-rail-next]', r); const rtl = document.dir === 'rtl';
+  const upd = () => { const max = ul.scrollWidth - ul.clientWidth - 4; const x = Math.abs(ul.scrollLeft); p.disabled = x < 4; n.disabled = x >= max; };
+  p.addEventListener('click', () => ul.scrollBy({ left: (rtl ? 1 : -1) * ul.clientWidth * 0.85, behavior: reduce ? 'auto' : 'smooth' }));
+  n.addEventListener('click', () => ul.scrollBy({ left: (rtl ? -1 : 1) * ul.clientWidth * 0.85, behavior: reduce ? 'auto' : 'smooth' }));
+  ul.addEventListener('scroll', upd, { passive: true }); upd();
+}
+
+// Tabs (charts)
+const tabs = $('[data-tabs]');
+if (tabs) {
+  const sel = (k) => { $$('[data-tab]', tabs).forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === k)); $$('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== `p-${k}`; }); };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { sel(b.dataset.tab); history.replaceState(null, '', `#${b.dataset.tab}`); } });
+  tabs.addEventListener('keydown', (e) => { if (!/Arrow(Left|Right)/.test(e.key)) return; const bs = $$('[data-tab]', tabs); const i = bs.findIndex((b) => b.getAttribute('aria-selected') === 'true'); const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length; bs[j].focus(); sel(bs[j].dataset.tab); });
+  const h = location.hash.slice(1); if (h && $(`[data-tab="${h}"]`)) sel(h);
+}
+
+// Regional Steam prices: every [data-price] follows the visitor's region.
+const REGK = 'gn-region';
+const region = () => store.get(REGK, null) || C.region || 'us';
+const priceCache = {};
+const loadPrices = async (r) => priceCache[r] || (priceCache[r] = C.prices?.[r] ? fetch(C.prices[r]).then((x) => x.json()).catch(() => ({})) : Promise.resolve({}));
+const priceHtml = (p) => (p[2] ? `<s>${esc(money(p[1], p[3], C.loc))}</s> <b>${esc(money(p[0], p[3], C.loc))}</b>` : `<b>${esc(money(p[0], p[3], C.loc))}</b>`);
+async function paintPrices() {
+  const els = $$('[data-price]'); if (!els.length) return; const P = await loadPrices(region());
+  for (const el of els) { const p = P[el.dataset.price]; if (p) el.innerHTML = priceHtml(p); const t = el.closest('[data-st]'); if (t && p) { t.dataset.p = p[0]; t.dataset.d = p[2]; } }
+  $$('[data-region]').forEach((s) => { s.value = region(); });
+  dealsRun?.();
+}
+document.addEventListener('change', (e) => { if (e.target.matches('[data-region]')) { store.set(REGK, e.target.value); paintPrices(); cmpRender?.(); } });
+let dealsRun = null; let cmpRender = null;
+const df = $('[data-dfilter]');
+if (df) {
+  const grid = $('[data-dgrid]'); const cnt = $('[data-dcount]'); const none = $('[data-dnone]'); const tpl = cnt.textContent.replace(/\d[\d\s.,\u00a0\u202f]*\d|\d/, '{n}');
+  dealsRun = () => { const q = norm(df.q.value.trim()); const s = df.s.value; const items = $$('li[data-st]', grid);
+    items.sort((a, b) => (s === 'p' ? +a.dataset.p - +b.dataset.p : s === 'on' ? +b.dataset.on - +a.dataset.on : s === 'mc' ? +b.dataset.mc - +a.dataset.mc : +b.dataset.d - +a.dataset.d));
+    let n = 0; for (const li of items) { const ok = (!q || norm(li.dataset.n).includes(q)) && +li.dataset.d > 0; li.hidden = !ok; if (ok) n++; grid.appendChild(li); }
+    cnt.textContent = fill(tpl, { n }); none.hidden = n > 0; };
+  df.addEventListener('input', dealsRun); df.addEventListener('change', (e) => { if (!e.target.matches('[data-region]')) dealsRun(); });
+}
+paintPrices();
+
+// Count-up for big numbers when they come into view
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => { for (const e of es) { if (!e.isIntersecting) continue; io.unobserve(e.target); const el = e.target; const to = +el.dataset.countup; const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = fmtN(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } });
+  $$('[data-countup]').forEach((el) => io.observe(el));
+}
+
+// Hero: pause the progress bar on hover
+if (hero) { hero.addEventListener('mouseenter', () => hero.classList.add('paused')); hero.addEventListener('mouseleave', () => hero.classList.remove('paused')); }
+
+// Shared autocomplete over all video games (and Steam header art)
+function autocomplete(input, onPick, { filter } = {}) {
+  const box = input.parentElement.querySelector('[data-ac]'); let items = []; let sel = -1;
+  const draw = async () => { const q = norm(input.value.trim()); if (q.length < 2) { box.hidden = true; return; } const D = await data();
+    items = D.games.filter((g) => (!filter || filter(g)) && norm(g.title).includes(q)).sort((a, b) => (norm(a.title).startsWith(q) ? 0 : 1) - (norm(b.title).startsWith(q) ? 0 : 1) || b.pop - a.pop).slice(0, 8); sel = -1;
+    box.innerHTML = items.map((g, i) => { const im = headerOf(g.m3); return `<button type="button" role="option" data-i="${i}">${im ? `<img src="${esc(im)}" alt="" referrerpolicy="no-referrer">` : `<img src="/img/g-${lead(g)}.webp" alt="">`}<span>${esc(g.title)}</span><small>${esc(g.d.slice(0, 4))}</small></button>`; }).join(''); box.hidden = !items.length; };
+  let tm; input.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(draw, 100); });
+  input.addEventListener('keydown', (e) => { const bs = $$('button', box); if (box.hidden || !bs.length) return; if (/Arrow(Down|Up)/.test(e.key)) { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, i) => b.setAttribute('aria-selected', i === sel)); } else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); bs[sel].click(); } else if (e.key === 'Escape') box.hidden = true; });
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const g = items[+b.dataset.i]; box.hidden = true; input.value = ''; onPick(g); });
+  document.addEventListener('click', (e) => { if (!input.parentElement.contains(e.target)) box.hidden = true; });
+  return { first: () => items[0] };
+}
+const dayKey = () => new Date().toISOString().slice(0, 10);
+const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
+const steamPool = (D, min = 3) => D.games.filter((g) => g.m3?.st && (SHOTS?.[g.id]?.length || 0) >= min);
+let SHOTS = null;
+const loadShots = async () => SHOTS || (SHOTS = await fetch(C.shots).then((r) => r.json()).catch(() => ({})));
+const shotOf = (g, i, big) => { const s = SHOTS?.[g.id]; if (!s?.[i]) return null; return s[i].startsWith('http') ? s[i] : shot({ st: g.m3.st, ss: s }, i, big); };
+
+// =================== Mini-game: Guess the game ===================
+const gapp = $('[data-app=guess]');
+if (gapp) (async () => {
+  const D = await data(); await loadShots(); const G3 = W3.guess;
+  const pool = steamPool(D, 4).filter((g) => g.m3.on > 300 || g.pop > 60 || g.m3.rec > 20000);
+  const img = $('[data-shot]', gapp); const steps = $('[data-steps]', gapp); const hint = $('[data-hint]', gapp); const form = $('[data-gform]', gapp); const end = $('[data-end]', gapp);
+  let mode = 'daily'; let game = null; let tries = []; let view = 0; let done = false;
+  const ST = 'gn-guess';
+  const pickDaily = () => { const r = seeded(hash(dayKey())); return pool[Math.floor(r() * pool.length)]; };
+  const pickRandom = () => pool[Math.floor(Math.random() * pool.length)];
+  const nShots = () => Math.min(6, SHOTS[game.id].length);
+  const show = (i) => { view = i; img.removeAttribute('src'); img.src = shotOf(game, i, true); img.style.filter = done ? 'none' : `blur(${Math.max(0, 14 - i * 4)}px)`; paintSteps(); };
+  const paintSteps = () => { steps.innerHTML = Array.from({ length: 6 }, (_, i) => `<button type="button" data-v="${i}" ${i > tries.length && !done ? 'disabled' : ''} ${i === view ? 'aria-current="true"' : ''} class="${tries[i] === true ? 'ok' : tries[i] ? 'bad' : ''}">${i + 1}</button>`).join(''); };
+  const hints = () => { const h = []; if (tries.length >= 3) h.push(fill(G3.hintG, { g: C.groups[lead(game)] })); if (tries.length >= 4) h.push(fill(G3.hintY, { y: game.d.slice(0, 4) })); hint.textContent = h.join(' · '); };
+  const save = () => { if (mode !== 'daily') return; const s = store.get(ST, {}); s.day = dayKey(); s.tries = tries; s.done = done; store.set(ST, s); };
+  const finish = (win) => {
+    done = true; save(); form.hidden = true; show(Math.min(view, nShots() - 1)); img.style.filter = 'none';
+    const st = store.get(ST, {}); if (mode === 'daily' && !st.counted) { st.counted = dayKey(); st.streak = win ? (st.last === new Date(Date.now() - 864e5).toISOString().slice(0, 10) ? (st.streak || 0) + 1 : 1) : 0; st.last = dayKey(); st.best = Math.max(st.best || 0, st.streak); store.set(ST, st); }
+    if (win) { xpAdd(10 * (7 - tries.length)); confetti(); }
+    const grid = tries.map((t) => (t === true ? '🟩' : '🟥')).join('') + '⬛'.repeat(Math.max(0, 6 - tries.length));
+    end.hidden = false; end.innerHTML = `<div class="gq-win">${gcard(game, '', 'a')}<div><h2>${esc(win ? fill(G3.win, { n: tries.length }) : fill(G3.lose, { name: game.title }))}</h2><p>${grid}</p>${mode === 'daily' ? `<p class="hint">${esc(G3.tomorrow)} ${esc(W3.play.streak)}: ${store.get(ST, {}).streak || 0}</p>` : ''}<div class="row"><button type="button" class="btn violet" data-gnext>${esc(G3.next)}</button><button type="button" class="btn soft" data-gshare>${esc(G3.share)}</button></div></div></div>`;
+    $('.gq-win .gc', end).style.width = '150px';
+    $('[data-gnext]', end).onclick = () => { setMode('endless'); };
+    $('[data-gshare]', end).onclick = async () => { const t = `GameNexus 🎮 ${mode === 'daily' ? dayKey() : ''}\n${grid}\n${location.href}`; try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); toast(G3.copied); } } catch { /* */ } };
+  };
+  const start = (g, saved) => { game = g; tries = saved?.tries || []; done = !!saved?.done; form.hidden = done; end.hidden = true; hints(); show(Math.min(tries.length, nShots() - 1)); if (done) finish(tries.at(-1) === true); };
+  const guess = (g) => { if (done || !game) return; const ok = g && (g.id === game.id || (g.ser && game.ser && g.title === game.title)); tries.push(ok ? true : (g?.title || 'skip')); save();
+    if (ok) return finish(true); if (tries.length >= 6) return finish(false); hints(); show(Math.min(tries.length, nShots() - 1)); };
+  const ac = autocomplete(form.q, (g) => guess(g));
+  form.addEventListener('submit', (e) => { e.preventDefault(); const g = ac.first(); if (g) { form.q.value = ''; $('[data-ac]', form).hidden = true; guess(g); } });
+  $('[data-skip]', gapp).addEventListener('click', () => guess(null));
+  steps.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b && !b.disabled && +b.dataset.v < nShots()) show(+b.dataset.v); });
+  const setMode = (m) => { mode = m; $$('[data-mode]', gapp).forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === m)); if (m === 'daily') { const s = store.get(ST, {}); start(pickDaily(), s.day === dayKey() ? s : null); } else start(pickRandom()); };
+  $$('[data-mode]', gapp).forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  setMode('daily');
+})();
+
+// =================== Mini-game: Higher or lower ===================
+const happ = $('[data-app=hl]');
+if (happ) (async () => {
+  const D = await data(); const H3 = W3.hl; let mode = 'on';
+  const board = $('[data-board]', happ); const sc = $('[data-score]', happ); const bestEl = $('[data-best]', happ); const end = $('[data-end]', happ); const q = $('[data-q]', happ);
+  const val = (g) => (mode === 'on' ? g.m3.on : g.m3.mc);
+  const pool = () => D.games.filter((g) => g.m3?.st && (mode === 'on' ? g.m3.on >= 50 : g.m3.mc));
+  let a = null; let b = null; let score = 0; let lock = false;
+  const BK = () => `gn-hl-${mode}`;
+  const rnd = (not) => { const p = pool(); let g; do g = p[Math.floor(Math.random() * p.length)]; while (g === not || (not && val(g) === val(not))); return g; };
+  const fmt = (g) => (mode === 'on' ? fill(H3.has, { n: fmtN(g.m3.on) }) : fill(H3.mcs, { n: g.m3.mc }));
+  const cardH = (g, side, reveal) => `<button type="button" class="hl-c" data-side="${side}"><img src="${esc(heroOf(g.m3) || headerOf(g.m3))}" alt="" referrerpolicy="no-referrer"><span><b>${esc(g.title)}</b><em>${reveal ? esc(fmt(g)) : '?'}</em></span></button>`;
+  const draw = (reveal) => { board.innerHTML = `${cardH(a, 'a', reveal)}<span class="hl-vs">${esc(H3.vs)}</span>${cardH(b, 'b', reveal)}`; };
+  const round = () => { b = rnd(a); lock = false; draw(false); };
+  const reset = () => { score = 0; sc.textContent = 0; bestEl.textContent = store.get(BK(), 0); a = rnd(); end.hidden = true; q.textContent = mode === 'on' ? H3.q : H3.qmc; round(); };
+  board.addEventListener('click', (e) => { const c = e.target.closest('[data-side]'); if (!c || lock) return; lock = true;
+    const pick = c.dataset.side === 'a' ? a : b; const other = pick === a ? b : a; const win = val(pick) > val(other); draw(true);
+    const cs = $$('.hl-c', board); const pi = c.dataset.side === 'a' ? 0 : 1; cs[pi].classList.add(win ? 'win' : 'lose'); if (!win) cs[1 - pi].classList.add('win');
+    if (win) { score++; sc.textContent = score; xpAdd(5); if (score > store.get(BK(), 0)) { store.set(BK(), score); bestEl.textContent = score; } setTimeout(() => { a = pick; round(); }, 1100); }
+    else setTimeout(() => { end.hidden = false; end.innerHTML = `<h2>${esc(H3.over)}</h2><p>${esc(W3.play.score)}: <b>${score}</b> · ${esc(W3.play.best)}: <b>${store.get(BK(), 0)}</b></p><div class="row"><button type="button" class="btn violet" data-again>${esc(H3.again)}</button></div>`; $('[data-again]', end).onclick = reset; if (score >= 5) confetti(); }, 900);
+  });
+  $$('[data-hlmode]', happ).forEach((x) => x.addEventListener('click', () => { mode = x.dataset.hlmode; $$('[data-hlmode]', happ).forEach((y) => y.setAttribute('aria-pressed', y === x)); reset(); }));
+  reset();
+})();
+
+// =================== Mini-game: Guess the year ===================
+const yapp = $('[data-app=year]');
+if (yapp) (async () => {
+  const D = await data(); await loadShots(); const Y = W3.year;
+  const pool = steamPool(D, 2).filter((g) => +g.d.slice(0, 4) >= 1980);
+  const img = $('[data-shot]', yapp); const nm = $('[data-name]', yapp); const form = $('[data-yform]', yapp); const out = $('[data-yout]', yapp); const end = $('[data-end]', yapp); const rd = $('[data-round]', yapp); const sc = $('[data-score]', yapp);
+  let n = 0; let total = 0; let g = null; let answered = false;
+  form.y.max = new Date().getFullYear(); $('.yr-ax span:last-child', yapp).textContent = form.y.max;
+  form.y.addEventListener('input', () => { out.textContent = form.y.value; });
+  const next = () => { if (n >= 5) return over(); n++; answered = false; g = pool[Math.floor(Math.random() * pool.length)]; img.removeAttribute('src'); img.src = shotOf(g, Math.floor(Math.random() * Math.min(3, SHOTS[g.id].length)), true); nm.textContent = g.title; rd.textContent = fill(Y.round, { n }); form.querySelector('button').textContent = Y.ok; end.hidden = true; };
+  const over = () => { end.hidden = false; end.innerHTML = `<h2>${esc(fill(Y.total, { n: total }))}</h2><div class="row"><button type="button" class="btn violet" data-again>${esc(Y.again)}</button></div>`; $('[data-again]', end).onclick = () => { n = 0; total = 0; sc.textContent = 0; next(); }; if (total >= 350) confetti(); xpAdd(Math.round(total / 20)); };
+  form.addEventListener('submit', (e) => { e.preventDefault(); if (answered) return next(); answered = true; const real = +g.d.slice(0, 4); const off = Math.abs(real - +form.y.value); const pts = Math.max(0, 100 - off * 15); total += pts; sc.textContent = total;
+    end.hidden = false; end.innerHTML = `<h2>${esc(off ? fill(Y.off, { n: off }) : Y.exact)} · ${real}</h2><p>${esc(fill(Y.pts, { n: pts }))}</p>`; form.querySelector('button').textContent = n >= 5 ? Y.total.replace(/\{n\}.*/, '').trim() || 'OK' : Y.next; if (!off) confetti(); });
+  next();
+})();
+
+// =================== Swipe picker ===================
+const sapp = $('[data-app=swipe]');
+if (sapp) (async () => {
+  const D = await data(); const S = W3.swipe; const deck = $('[data-deck]', sapp); const left = $('[data-left]', sapp); const res = $('[data-result]', sapp);
+  const pool = D.games.filter((g) => g.m3?.lib).sort(() => Math.random() - 0.5);
+  let i = 0; const TOTAL = 15; const liked = []; const seen = new Set();
+  const cardEl = (g) => { const d = document.createElement('div'); d.className = 'dcard'; d.dataset.id = g.id; d.innerHTML = `<img src="${esc(coverOf(g.m3).src)}" alt="" referrerpolicy="no-referrer"><span class="stamp s-like">${esc(S.like)}</span><span class="stamp s-nope">${esc(S.nope)}</span><span class="stamp s-played">${esc(S.played)}</span><div class="dc-info"><b>${esc(g.title)}</b><small>${esc(C.groups[lead(g)])} · ${esc(g.d.slice(0, 4))}${g.m3.mc ? ` · Metacritic ${g.m3.mc}` : ''}</small></div>`; return d; };
+  const fillDeck = () => { while (deck.children.length < 3 && i < TOTAL) { const g = pool[i++]; seen.add(g.id); deck.prepend(cardEl(g)); } left.textContent = fill(S.left, { n: TOTAL - (i - deck.children.length) }); if (!deck.children.length) result(); };
+  const act = (kind, el = deck.lastElementChild) => { if (!el) return; const g = D.byId.get(el.dataset.id); if (kind === 'like') { liked.push(g); setStatus(g.id, 'want'); } if (kind === 'played') { liked.push(g); if (!list()[g.id]) setStatus(g.id, 'done'); }
+    const dx = kind === 'like' ? 1 : kind === 'nope' ? -1 : 0; el.style.transform = `translate(${dx * 140}%, ${kind === 'played' ? -140 : 10}%) rotate(${dx * 24}deg)`; el.style.opacity = '0'; setTimeout(() => { el.remove(); fillDeck(); }, 280); };
+  const result = () => {
+    const w = {}; for (const g of liked) for (const x of g.g) w[x] = (w[x] || 0) + 1;
+    const recs = D.games.filter((g) => !seen.has(g.id) && g.m3?.st && !list()[g.id]).map((g) => [g, g.g.reduce((s, x) => s + (w[x] || 0), 0) * 10 + (g.m3.mc || 60) / 10 + Math.log10((g.m3.rec || 10) + 1)]).sort((a, b) => b[1] - a[1]).slice(0, 12).map((x) => x[0]);
+    deck.hidden = true; $('.deck-a', sapp).hidden = true; left.hidden = true; res.hidden = false;
+    res.innerHTML = `<div class="sec-head"><h2>${esc(S.result)}</h2><button type="button" class="btn soft sm" data-restart>${esc(S.restart)}</button></div><ul class="tiles">${recs.map((g) => tile(g)).join('')}</ul><p class="hint">${esc(S.saved)}</p>`;
+    $('[data-restart]', res).onclick = () => location.reload(); xpAdd(15);
+  };
+  $$('[data-act]', sapp).forEach((b) => b.addEventListener('click', () => act(b.dataset.act)));
+  addEventListener('keydown', (e) => { if (e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowRight') act('like'); if (e.key === 'ArrowLeft') act('nope'); if (e.key === 'ArrowUp') act('played'); });
+  let x0 = 0, y0 = 0, el = null;
+  deck.addEventListener('pointerdown', (e) => { el = e.target.closest('.dcard'); if (!el || el !== deck.lastElementChild) { el = null; return; } x0 = e.clientX; y0 = e.clientY; el.classList.add('drag'); el.setPointerCapture(e.pointerId); });
+  deck.addEventListener('pointermove', (e) => { if (!el) return; const dx = e.clientX - x0, dy = e.clientY - y0; el.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 14}deg)`; $('.s-like', el).style.opacity = Math.max(0, dx / 100); $('.s-nope', el).style.opacity = Math.max(0, -dx / 100); $('.s-played', el).style.opacity = Math.max(0, -dy / 100); });
+  deck.addEventListener('pointerup', (e) => { if (!el) return; const dx = e.clientX - x0, dy = e.clientY - y0; el.classList.remove('drag'); const t = el; el = null; if (dx > 100) act('like', t); else if (dx < -100) act('nope', t); else if (dy < -100) act('played', t); else { t.style.transform = ''; $$('.stamp', t).forEach((s) => { s.style.opacity = 0; }); } });
+  fillDeck();
+})();
+
+// =================== Roulette ===================
+const rapp = $('[data-app=roulette]');
+if (rapp) (async () => {
+  const D = await data(); const R = W3.roulette; const cv = $('[data-wheel]', rapp); const x = cv.getContext('2d'); const f = $('[data-rfilter]', rapp); const out = $('[data-rres]', rapp); const btn = $('[data-spin]', rapp);
+  const cols = ['#8B5CFF', '#2BD9F5', '#FF7A1A', '#3BE38B', '#FF4D6D', '#FFD24A', '#4D8DFF', '#C45CFF'];
+  let items = []; let ang = 0; let spinning = false; const imgs = {};
+  const cand = () => D.games.filter((g) => (!f.g.value || g.g.includes(f.g.value)) && (!f.p.value || g.p.includes(f.p.value)) && (!f.f.checked || g.m3?.free) && (!f.t.value || session(g) <= +f.t.value * (f.t.value === '120' ? 3 : 1.25)));
+  const pick = () => { const c = cand().sort((a, b) => (b.m3?.on || b.pop) - (a.m3?.on || a.pop)).slice(0, 80).sort(() => Math.random() - 0.5); items = c.slice(0, 10); draw(); out.innerHTML = items.length ? '' : `<p class="deal-none">${esc(c.length ? '' : C.c.none)}</p>`; };
+  const draw = () => { const W = cv.width, r = W / 2; x.clearRect(0, 0, W, W); const n = items.length || 1; const seg = (Math.PI * 2) / n;
+    items.forEach((g, i) => { const a0 = ang + i * seg - Math.PI / 2; x.beginPath(); x.moveTo(r, r); x.arc(r, r, r - 4, a0, a0 + seg); x.closePath(); x.fillStyle = cols[i % cols.length]; x.fill(); x.strokeStyle = '#0B0C16'; x.lineWidth = 4; x.stroke();
+      x.save(); x.translate(r, r); x.rotate(a0 + seg / 2); x.textAlign = 'right'; x.fillStyle = '#0B0C16'; x.font = '700 22px "Nunito Sans", sans-serif'; const t = g.title.length > 22 ? `${g.title.slice(0, 21)}…` : g.title; x.fillText(t, r - 22, 8); x.restore(); });
+    x.beginPath(); x.arc(r, r, 70, 0, Math.PI * 2); x.fillStyle = '#0B0C16'; x.fill(); };
+  const spin = () => { if (spinning || !items.length) return; spinning = true; out.innerHTML = ''; const n = items.length; const seg = (Math.PI * 2) / n; const win = Math.floor(Math.random() * n);
+    const target = Math.PI * 2 * (6 + Math.random() * 2) - (win * seg + seg / 2) - (ang % (Math.PI * 2)); const a0 = ang; const t0 = performance.now(); const T = reduce ? 10 : 4200;
+    const step = (t) => { const k = Math.min(1, (t - t0) / T); ang = a0 + target * (1 - (1 - k) ** 4); draw(); if (k < 1) requestAnimationFrame(step); else { spinning = false; const g = items[win]; out.innerHTML = `<div class="gq-end"><div class="gq-win">${gcard(g)}<div><p class="hint">${esc(R.result)}</p><h2>${esc(g.title)}</h2><p>${esc(C.groups[lead(g)])} · ${esc(dur(session(g)))}${g.m3?.mc ? ` · Metacritic ${g.m3.mc}` : ''}</p><div class="row"><a class="btn violet" href="${href(g)}">${esc(W3.hero.open)}</a>${g.m3?.mv ? `<button type="button" class="btn soft" data-trailer="${esc(hlsOf(g.m3))}" data-title="${esc(g.title)}">${esc(W3.hero.trailer)}</button>` : ''}<button type="button" class="btn ghost" data-again>${esc(R.again)}</button></div></div></div></div>`; $('.gq-win .gc', out).style.width = '150px'; $('[data-again]', out).onclick = () => { pick(); spin(); }; confetti(); xpAdd(3); } };
+    requestAnimationFrame(step); };
+  f.addEventListener('change', pick); btn.addEventListener('click', spin); pick();
+})();
+
+// =================== Tier list ===================
+const tapp = $('[data-app=tier]');
+if (tapp) (async () => {
+  const D = await data(); const T = W3.tier; const TK = 'gn-tier';
+  let state = store.get(TK, { S: [], A: [], B: [], C: [], D: [], pool: [] });
+  const hs = location.hash.slice(1);
+  if (hs.startsWith('t=')) { try { const o = {}; for (const part of decodeURIComponent(hs.slice(2)).split('|')) { const [k, v] = part.split(':'); o[k] = v ? v.split(',').filter((id) => D.byId.has(id)) : []; } state = { S: [], A: [], B: [], C: [], D: [], pool: [], ...o }; } catch { /* bad link */ } }
+  if (hs.startsWith('add=')) { const id = hs.slice(4); if (D.byId.has(id) && !Object.values(state).flat().includes(id)) state.pool.push(id); }
+  if (!Object.values(state).flat().length) state.pool = D.games.filter((g) => g.m3?.lib).sort((a, b) => (b.m3.on || 0) - (a.m3.on || 0)).slice(0, 16).map((g) => g.id);
+  const save = () => store.set(TK, state);
+  const li = (id) => { const g = D.byId.get(id); const cv = coverOf(g.m3); return `<li draggable="true" data-id="${id}" title="${esc(g.title)}">${cv ? `<img src="${esc(cv.src)}" alt="${esc(g.title)}" crossorigin="anonymous" referrerpolicy="no-referrer">` : `<img src="/img/g-${lead(g)}.webp" alt="${esc(g.title)}">`}${cv?.kind === 'lib' ? '' : `<span>${esc(g.title)}</span>`}</li>`; };
+  const render = () => { for (const [k, ids] of Object.entries(state)) { const z = $(`[data-zone="${k}"]`, tapp); if (z) z.innerHTML = ids.map(li).join(''); } save(); };
+  autocomplete($('[data-tadd]', tapp), (g) => { if (!Object.values(state).flat().includes(g.id)) { state.pool.push(g.id); render(); } });
+  const move = (id, to, before) => { for (const k in state) state[k] = state[k].filter((x) => x !== id); const arr = state[to]; const i = before ? arr.indexOf(before) : -1; if (i >= 0) arr.splice(i, 0, id); else arr.push(id); render(); };
+  let drag = null; let sel = null;
+  tapp.addEventListener('dragstart', (e) => { const l = e.target.closest('li[data-id]'); if (l) { drag = l.dataset.id; e.dataTransfer.setData('text/plain', drag); } });
+  tapp.addEventListener('dragover', (e) => { const z = e.target.closest('[data-zone]'); if (z) { e.preventDefault(); $$('.tz.over', tapp).forEach((x) => x.classList.remove('over')); z.classList.add('over'); } });
+  tapp.addEventListener('drop', (e) => { const z = e.target.closest('[data-zone]'); if (!z || !drag) return; e.preventDefault(); z.classList.remove('over'); move(drag, z.dataset.zone, e.target.closest('li[data-id]')?.dataset.id); drag = null; });
+  tapp.addEventListener('dragend', () => $$('.tz.over', tapp).forEach((x) => x.classList.remove('over')));
+  tapp.addEventListener('click', (e) => { const l = e.target.closest('li[data-id]'); const z = e.target.closest('[data-zone]');
+    if (l) { if (sel === l.dataset.id) { sel = null; l.classList.remove('sel'); return; } $$('.tz li.sel', tapp).forEach((x) => x.classList.remove('sel')); sel = l.dataset.id; l.classList.add('sel'); return; }
+    if (z && sel) { move(sel, z.dataset.zone); sel = null; } });
+  $('[data-tclear]', tapp).onclick = () => { state = { S: [], A: [], B: [], C: [], D: [], pool: [] }; render(); };
+  $('[data-tlink]', tapp).onclick = async () => { const h = Object.entries(state).map(([k, v]) => `${k}:${v.join(',')}`).join('|'); const u = `${location.origin}${location.pathname}#t=${encodeURIComponent(h)}`; try { await navigator.clipboard.writeText(u); toast(T.copied); } catch { prompt('', u); } };
+  $('[data-tpng]', tapp).onclick = async () => {
+    const rows = ['S', 'A', 'B', 'C', 'D']; const colsN = 10; const cw = 96, ch = 136, lw = 110, pad = 8; const hrows = rows.map((r) => Math.max(1, Math.ceil(state[r].length / colsN)));
+    const H = 90 + hrows.reduce((s, h) => s + h * (ch + pad) + pad, 0) + 40; const Wd = lw + colsN * (cw + pad) + pad;
+    const cv = document.createElement('canvas'); cv.width = Wd; cv.height = H; const x = cv.getContext('2d'); x.fillStyle = '#0B0C16'; x.fillRect(0, 0, Wd, H);
+    x.fillStyle = '#fff'; x.font = '32px "Russo One", sans-serif'; x.fillText(T.title, 20, 54); const colors = { S: '#FF5D7A', A: '#FF9F43', B: '#FFD24A', C: '#9BE33B', D: '#4DC3FF' };
+    const load = (src) => new Promise((res) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+    let y = 80; for (const [ri, r] of rows.entries()) { const h = hrows[ri] * (ch + pad) + pad; x.fillStyle = colors[r]; x.fillRect(0, y, lw, h); x.fillStyle = '#111'; x.font = '48px "Russo One", sans-serif'; x.textAlign = 'center'; x.fillText(r, lw / 2, y + h / 2 + 16); x.textAlign = 'left'; x.fillStyle = '#161827'; x.fillRect(lw, y, Wd - lw, h);
+      for (const [i, id] of state[r].entries()) { const g = D.byId.get(id); const cvr = coverOf(g.m3); const im = await load(cvr ? cvr.src : `/img/g-${lead(g)}.webp`); const cx = lw + pad + (i % colsN) * (cw + pad); const cy = y + pad + Math.floor(i / colsN) * (ch + pad);
+        if (im) { const s = Math.max(cw / im.width, ch / im.height); const iw = im.width * s, ih = im.height * s; x.save(); x.beginPath(); x.rect(cx, cy, cw, ch); x.clip(); x.drawImage(im, cx + (cw - iw) / 2, cy + (ch - ih) / 2, iw, ih); x.restore(); } else { x.fillStyle = '#2A2E4A'; x.fillRect(cx, cy, cw, ch); }
+        if (!cvr || cvr.kind !== 'lib') { x.fillStyle = 'rgba(0,0,0,.75)'; x.fillRect(cx, cy + ch - 30, cw, 30); x.fillStyle = '#fff'; x.font = '700 12px "Nunito Sans", sans-serif'; x.fillText(g.title.slice(0, 15), cx + 4, cy + ch - 11); } }
+      y += h + 6; }
+    x.fillStyle = '#757BA3'; x.font = '600 14px "Nunito Sans", sans-serif'; x.fillText('gamenexus.disserio.com', 20, H - 14);
+    try { cv.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gamenexus-tier-list.png'; a.click(); xpAdd(5); }); } catch { toast('PNG'); }
+  };
+  render();
+})();
+
+// =================== Compare ===================
+const capp = $('[data-app=compare]');
+if (capp) (async () => {
+  const D = await data(); const Cm = W3.cmp; const box = $('[data-cmp]', capp); const CK = 'gn-cmp';
+  let ids = store.get(CK, []).filter((id) => D.byId.has(id));
+  const h = location.hash.slice(1); if (h) for (const id of h.split(',')) if (D.byId.has(id) && !ids.includes(id)) ids.unshift(id);
+  ids = ids.slice(0, 3);
+  const LEN = { s: 0, m: 1, l: 2, e: 3 };
+  cmpRender = async () => { store.set(CK, ids); if (ids.length < 2) { box.innerHTML = `${ids.length ? `<div class="tiles four">${ids.map((id) => tile(D.byId.get(id))).join('')}</div>` : ''}<p class="deal-none">${esc(Cm.empty)}</p>`; return; }
+    const gs = ids.map((id) => D.byId.get(id)); const P = await loadPrices(region());
+    const rows = [['mc', (g) => g.m3?.mc ?? null, (v) => v, 1], ['on', (g) => g.m3?.on ?? null, (v) => fmtN(v), 1], ['rec', (g) => g.m3?.rec ?? null, (v) => fmtN(v), 1], ['price', (g) => (g.m3?.free ? 0 : P[g.m3?.st]?.[0] ?? null), (v, g) => (g.m3?.free ? W3.hero.free : v != null ? money(v, P[g.m3.st][3], C.loc) : null), -1], ['date', (g) => g.d, (v) => new Intl.DateTimeFormat(C.loc, { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(v)), 0], ['session', (g) => session(g), (v) => dur(v), 0], ['modes', (g) => modes(g).join(' · '), (v) => v, 0], ['plats', (g) => g.p.map((p) => C.plat?.[p] || p).join(', '), (v) => v, 0], ['dev', (g) => g.dev || null, (v) => v, 0]];
+    box.innerHTML = `<table><thead><tr><th></th>${gs.map((g) => `<th>${gcard(g)}<button type="button" class="x" data-rm="${g.id}">✕ ${esc(Cm.remove)}</button></th>`).join('')}</tr></thead><tbody>${rows.map(([k, get, show, dir]) => { const vs = gs.map(get); const nums = vs.filter((v) => typeof v === 'number'); const best = dir && nums.length > 1 ? (dir > 0 ? Math.max(...nums) : Math.min(...nums)) : null;
+      return `<tr><th>${esc(Cm.rows[k])}</th>${gs.map((g, i) => `<td class="${best != null && vs[i] === best ? 'best' : ''}">${vs[i] == null || vs[i] === '' ? '—' : esc(String(show(vs[i], g)))}</td>`).join('')}</tr>`; }).join('')}</tbody></table>`;
+    $$('thead .gc', box).forEach((c) => { c.style.width = '140px'; });
+    history.replaceState(null, '', `#${ids.join(',')}`);
+  };
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { ids = ids.filter((x) => x !== b.dataset.rm); cmpRender(); } });
+  autocomplete($('[data-cadd]', capp), (g) => { if (!ids.includes(g.id)) { ids.push(g.id); if (ids.length > 3) ids.shift(); cmpRender(); } });
+  cmpRender();
+})();
+
+// Play hub: personal bests
+for (const el of $$('[data-best]')) { if (el.closest('[data-app]')) continue; const k = el.dataset.best; const v = k === 'guess' ? store.get('gn-guess', {}).best : k === 'hl' ? Math.max(store.get('gn-hl-on', 0), store.get('gn-hl-mc', 0)) : null; if (v) el.textContent = `${W3.play.best}: ${v}`; }
+// "/" or Ctrl+K jumps to search from anywhere
+addEventListener('keydown', (e) => { if (e.target.closest('input,textarea,select,[contenteditable]')) return; if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { const i = $('[data-search] input'); if (i) { e.preventDefault(); i.focus(); } } });

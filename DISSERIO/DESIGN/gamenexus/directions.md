@@ -35,3 +35,11 @@ Palette: #0E1116, #A6FF4D acid green. Rejected straight away: that's the typical
 
 ## Checked against anti-patterns (impeccable, frontend-design)
 No gradient text, glows, neon, cream + terracotta, uppercase eyebrows over every heading, or "→" in buttons. Numbered markers only where there is an order. One accent per screen.
+
+## v3 (25.12.2026, владелец): тёмный геймерский
+Владелец отклонил светлый v2 («в тысячу раз хуже других») и выбрал тёмный геймерский вид.
+- Палитра: фон #0B0C16, поверхности #161827/#1D2033, линии #272A42, текст #EEF0FF/#AEB3D6, акценты фиолетовый #8B5CFF, бирюзовый #2BD9F5, оранжевый #FF7A1A (главные кнопки), зелёный #3BE38B (скидки, онлайн).
+- Шрифты: Russo One (заголовки, кириллица) + Nunito Sans (текст). Оба OFL, в портфеле больше нигде не используются.
+- Картинки: официальные материалы магазинов (Steam: обложка 600×900, hero, скриншоты, HLS-трейлеры; Nintendo eShop и Microsoft Store: обложки), со ссылкой на магазин. Без обложек — наши жанровые иллюстрации. С новостных сайтов и форумов не берём.
+- Эффекты: Ken Burns и полоса прогресса в герое, 3D-наклон с бликом у карточек, трейлер при наведении (десктоп), счётчики онлайна, кольцо Metacritic, конфетти в мини-играх. Всё выключается при prefers-reduced-motion.
+- Новые разделы: Топы, Скидки (цены по 19 регионам Steam), Мини-игры (Угадай игру, Больше/меньше, Угадай год), Подбор свайпами, Рулетка, Тир-лист (PNG и ссылка), Сравнение, уровни XP.
