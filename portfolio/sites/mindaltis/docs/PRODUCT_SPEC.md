@@ -23,3 +23,12 @@ Checks: `node tools/mindaltis/build.mjs`, `node --test tests/mindaltis-*.test.mj
 - Code: `engine/more.mjs` (tasks), `engine/show.mjs` (drawing), `more/i18n/<language>.mjs` (texts). A language without the file shows the earlier 14 games.
 - Checks: `tests/mindaltis-more.test.mjs`; `tools/mindaltis/check.mjs <out> <language> games|small|modes|pages [tests]`.
 - Payments are not connected. Prices wait for the owner's decision.
+
+## Third set of tests (25 December 2026)
+
+- 77 tests in six groups: thinking, attention, memory, reaction, sums, countries. The third set has 52 tests in `engine/next.mjs`; texts in `next/i18n/`, turned into full pages by `next/grow.mjs`. A language shows them only when its file is there.
+- Ways to play: choice with an instant answer, typed sums, sprints, a marathon until three mistakes, and seven games of their own.
+- Every task is made from a seed, so each run is new; a challenge link repeats the same tasks for a friend.
+- Combo: every fifth right answer in a row. 21 awards on the progress page. Search and a random test on the home page.
+- Names of countries, currencies and languages are written into the page at build time (Intl): browsers lack some languages.
+- Flags: `brand/img/f/`, from flag-icons 7.10.0 by Panayiotis Lipiridis, MIT licence (https://github.com/lipis/flag-icons). Countries and flags follow ISO 3166.
