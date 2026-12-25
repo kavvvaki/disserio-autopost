@@ -21,7 +21,7 @@ const MD = new URL('./.media/', import.meta.url);
 // photos checked by eye and left out: they show something other than the game being played
 // Photos checked by eye on 25.12.2026 and left out (the card shows the meeple instead): only a logo, a portrait of a
 // designer, children's faces, a painting, or players with the game itself out of sight.
-const BOARD_BLOCK = new Set(['Q1328502', 'Q908381', 'Q123424021', 'Q53726996', 'Q111340775', 'Q135208431', 'Q63973259', 'Q2610927', 'Q1111617', 'Q17245', 'Q18573786', 'Q5347839']);
+const BOARD_BLOCK = new Set(['Q1328502', 'Q908381', 'Q123424021', 'Q53726996', 'Q111340775', 'Q135208431', 'Q63973259', 'Q2610927', 'Q1111617', 'Q17245', 'Q18573786', 'Q5347839', 'Q17271', 'Q2364432']);
 const have = (d) => (existsSync(new URL(`${d}/`, MD)) ? new Set(readdirSync(new URL(`${d}/`, MD))) : new Set());
 { const c = have('c'), w = have('w'), h = have('h'), s = have('s');
   for (const m of Object.values(MEDIA)) { if (!m.st) continue; const k = `${m.st}.webp`; if (c.has(k)) m.lc = 1; if (w.has(k)) m.lw = 1; if (h.has(k)) m.lh = 1; let n = 0; while (s.has(`${m.st}-${n}.webp`)) n++; if (n) m.ls = n; } }
