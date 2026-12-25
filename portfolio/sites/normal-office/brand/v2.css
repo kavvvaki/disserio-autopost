@@ -233,3 +233,6 @@ a{color:var(--hi)}
 @media (max-width:420px){.top .logo b{font-size:.92rem}.music,.lang summary{min-width:36px;height:36px;padding:0 8px}}
 /* the hidden radio stays inside its chip, otherwise the page grows sideways on phones */
 .chips label{position:relative}.chips input{inset:0;width:100%;height:100%;margin:0}
+
+/* small red print: readable on paper and on the dark walls */
+:root[data-theme=dark]{--stamp:#d3291e}:root[data-theme=dark] :is(.foot-seal,.logo-seal,.hours span,.board-pins,.qb-win i,.nf-code,.t-arch em,.arch-kind){color:#ff7a6c}

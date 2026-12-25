@@ -148,7 +148,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${canon}">${altLinks}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mycora"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${L.meta?.og || loc}">${image ? `<meta property="og:image" content="${image}">` : ''}<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mycora"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${L.meta?.og || loc}"><meta property="og:image" content="${image || `${origin}/og.jpg`}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F1F5ED">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://inaturalist-open-data.s3.amazonaws.com">
@@ -568,7 +568,7 @@ export const searchIndex = () => SP.map((s) => [s.slug, s.obs, img(s, 'square'),
 export function extraFiles() {
   const famIdx = new Map(FAMS.map((f, i) => [f, i]));
   const rows = SP.map((s) => [s.slug, s.lat, s.ph[0].u.replace('https://inaturalist-open-data.s3.amazonaws.com/photos/', '').replace('/{s}', ''), s.fam || '', s.ed || '', s.m.hym || [], (s.m.cap || []).map(short), (s.m.stipe || []).map(short), s.m.spore || [], s.m.eco || [], s.e.occ || 0, s.obs, s.share || 0, s.lichen ? 1 : 0, s.e.gbif || 0, s.gen]);
-  const files = { 'data/cat.json': JSON.stringify({ fams: FAMS, spore: SPORE_HEX, rows }) };
+  const files = { 'og.jpg': readFileSync(new URL('./brand/og.jpg', import.meta.url)), 'data/cat.json': JSON.stringify({ fams: FAMS, spore: SPORE_HEX, rows }) };
   for (const loc of ALL_LOCALES_FOR_FILES) { const m = {}; for (const s of SP) { const n = nameOf(s, loc); if (n !== s.lat) m[s.slug] = n; } files[`data/names-${loc}.json`] = JSON.stringify(m); }
   const IMG = new URL('./brand/img/hero/', import.meta.url); for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) files[`img/hero/${f}`] = readFileSync(new URL(f, IMG));
   void famIdx; return files;
