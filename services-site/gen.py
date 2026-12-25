@@ -370,7 +370,7 @@ def reviews_block(lang, r='./'):
             av = f'<img src="{r}assets/{E(photo)}" alt="" width="48" height="48" loading="lazy">' if photo else f'<span class="av">{E(n[:1])}</span>'
             cards += f'<figure class="rev"><div class="stars">{stars}</div><blockquote>{E(text)}</blockquote><figcaption>{av}<span><b>{E(n)}</b><small>{E(who)}</small></span></figcaption></figure>'
     else:
-cards = f'<div class="rev-none"><p>{E(t["rev_empty"])}</p></div>'
+        cards = f'<div class="rev-none"><p>{E(t["rev_empty"])}</p></div>'
     return f'<section class="wrap sec"><p class="kicker">{t["rev_k"]}</p><h2 class="h2">{t["rev_h"]}</h2><div class="revs" data-live-reviews>{cards}</div><div class="rev-cta">{leave}</div></section>'
 
 
