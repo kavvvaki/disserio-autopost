@@ -3,7 +3,7 @@
 # (With commit + rebase, a stopped older run that saved the same language blocked every later save.)
 main() {
   cd "$GITHUB_WORKSPACE" || exit 1; exec 9> "${LOCK:-/tmp/save.lock}"; flock 9 2>/dev/null
-  W=m/portfolio/sites/$S/i18n; B=${GITHUB_REF_NAME:-claude/translate-2}
+  W=m/portfolio/sites/${S/-more//more}/i18n; B=${GITHUB_REF_NAME:-claude/translate-2}
   git config user.name translate; git config user.email noreply@github.com
   for i in $(seq 15); do
     if git fetch -q origin "$B" && git reset -q --hard FETCH_HEAD; then
