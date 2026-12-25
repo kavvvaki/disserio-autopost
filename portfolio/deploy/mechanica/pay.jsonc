@@ -7,7 +7,7 @@
   "compatibility_date": "2025-09-01",
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Orders" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Orders"] }],
-  "routes": [{ "pattern": "mechanica.disserio.com/pay/*", "zone_name": "disserio.com" }, { "pattern": "mindaltis.disserio.com/pay/*", "zone_name": "disserio.com" }],
+  "routes": [{ "pattern": "mechanica.disserio.com/pay/*", "zone_name": "disserio.com" }, { "pattern": "mindaltis.disserio.com/pay/*", "zone_name": "disserio.com" }, { "pattern": "meridoa.disserio.com/pay/*", "zone_name": "disserio.com" }],
   "observability": { "enabled": true },
   "vars": { "ROBO_LOGIN": "mechanicadisserio" },
   "workers_dev": false
