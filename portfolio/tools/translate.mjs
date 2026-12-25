@@ -7,6 +7,11 @@ const ABOUT = {
   mindaltis: 'free brain games in the browser: memory, attention, logic, speed, words and numbers, with scores and a daily set. The buttons and rules are read while playing, so keep them very short. It is play, not a medical or official IQ test; keep every such warning exact',
   'mindaltis-next': 'short tests played in the browser: odd one out, analogies, mental arithmetic, times table, percentages, Roman and binary numbers, clocks, flags of the world, currencies, languages, pairs of cards, an endless marathon, and awards. Names of tests are one to three words; buttons and hints are read while playing, so keep them very short',
   'mindaltis-more': 'tests for logic and perception in the browser: an IQ-style test (it gives no IQ score), folded paper, scales, gears, cubes, a secret code of toys, the Tower of Hanoi, shades, colour memory, sense of time, a good eye. Buttons are read while playing, so keep them very short; keep every warning exact',
+  'corporate-bs': 'a joke site about office language: it turns meaningless corporate phrases into plain human words, measures "buzzword toxicity", has a bingo and a generator of managers\' phrases. Humour and living office slang of the target country matter more than word-for-word accuracy',
+  'spend-it-all': 'a game: spend a million imaginary dollars in a shop of funny and real things, no real money anywhere. Light, witty tone; names of goods are short',
+  'color-lab': 'a colour laboratory: palettes, contrast check, colour names, gradients. Use the usual terms of designers',
+  'home-planner': 'a free room planner: furniture layouts checked for walkways, doors and drawers, and a "will it fit" calculator. Names of furniture as shops use them; units of measure as usual in the country',
+  'animal-atlas': 'an atlas of animals and breeds with collectible cards, a quiz and a size comparison. Use the usual names of animal groups and IUCN categories as national red lists use them',
   meridoa: 'a travel planner with a world map: when the weather suits, how long the day is, a route and a budget',
   vallisea: 'an aquarium planner with a live 3D tank: which fish live together, water, volume and calculators. "tank" is an aquarium, "stocking" is the number of fish in it',
   orbiddle: 'a daily puzzle site: six small puzzles a day make a small planet grow',
@@ -19,7 +24,9 @@ const ABOUT = {
   brickyear: 'four real cities in 3D where every building rises in the year it was built. "Play" starts the film of the years; "decade" is ten years; "building" is a house of any kind',
 };
 const [site, list] = process.argv.slice(2), ALL = 'de es fr pt it tr uk kk pl nl zh ja ko ar hi id vi th cs sv he fa ro hu el fi da nb sk hr sr bg ms lt lv et bn sw'.split(' '); if (!ABOUT[site]) throw new Error(`no such site: ${site}`);
-const I = join(dirname(fileURLToPath(import.meta.url)), `../sites/${site.replace('-', '/')}/i18n`), W = join(I, 'work'), load = async (l) => (await import(`../sites/${site.replace('-', '/')}/i18n/${l}.mjs`)).default, EN = await load('en'), en = flat(EN), ru = flat(await load('ru')), Name = site[0].toUpperCase() + site.split('-')[0].slice(1);
+// Folder of the texts: mindaltis-more lives inside mindaltis, every other name is the folder itself. Names of the sites as visitors see them.
+const DIR = site.startsWith('mindaltis-') ? site.replace('-', '/') : site, NAMES = { 'corporate-bs': 'Corporate B.S.', 'spend-it-all': 'Spend It All', 'color-lab': 'Tintory', 'home-planner': 'Roomtrace', 'animal-atlas': 'Faunary' };
+const I = join(dirname(fileURLToPath(import.meta.url)), `../sites/${DIR}/i18n`), W = join(I, 'work'), load = async (l) => (await import(`../sites/${DIR}/i18n/${l}.mjs`)).default, EN = await load('en'), en = flat(EN), ru = flat(await load('ru')), Name = NAMES[site] || site[0].toUpperCase() + site.split('-')[0].slice(1);
 // The same in English and Russian: names, signs and numbers. No language changes them.
 const same = Object.fromEntries(Object.keys(en).filter((k) => en[k] === ru[k]).map((k) => [k, en[k]])), keys = Object.keys(en).filter((k) => !(k in same));
 const build = (o, t, p = '') => { const f = (v, k) => (typeof v === 'string' ? t[p + k] : v && typeof v === 'object' ? build(v, t, `${p}${k}.`) : v); return Array.isArray(o) ? o.map(f) : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v, k)])); };

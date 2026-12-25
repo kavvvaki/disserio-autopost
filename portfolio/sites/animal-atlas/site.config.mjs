@@ -8,7 +8,7 @@ export default {
   // Owner's decision, 24.12.2026: this training crawler made 120k requests a day and used up the free limit. Search crawlers stay welcome.
   // The same block stands in Cloudflare (Security rules, "Faunary: block ClaudeBot"); to undo it, remove both.
   blockBots: ['ClaudeBot'],
-  css: ['brand/fonts.css', 'brand/site.css', 'brand/profile.css', 'brand/v2.css'],
+  css: ['brand/fonts.css', 'brand/site.css', 'brand/profile.css', 'brand/v2.css', 'brand/light.css'],
   app: 'app/faunary.js',
   siteJs: 'brand/site.js',
   bundles: { 'profile.js': 'app/profile.js', 'map.js': 'app/map.js', 'compare.js': 'app/compare.js' },

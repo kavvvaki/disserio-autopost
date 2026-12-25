@@ -1,4 +1,7 @@
 (()=>{
+// dark / light switch (labels and the no-flash head script: tools/theme.mjs)
+const R=document.documentElement,tm=document.querySelector('meta[name="theme-color"]'),paint=()=>{if(tm)tm.content=R.dataset.theme==='dark'?'#141B17':'#E9EEE7'};paint();
+const tb=document.querySelector('[data-theme-btn]');if(tb)tb.addEventListener('click',()=>{R.dataset.theme=R.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('rt.theme',R.dataset.theme)}catch(e){}paint()});
 document.addEventListener('click',e=>{document.querySelectorAll('details.lang[open]').forEach(x=>{if(!x.contains(e.target))x.removeAttribute('open')})});
 const f=document.querySelector('form.contact');if(f){f.addEventListener('submit',async e=>{e.preventDefault();const st=f.querySelector('.form-status'),btn=f.querySelector('button');btn.disabled=true;try{const r=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});if(!r.ok)throw 0;f.reset();st.textContent=f.dataset.ok}catch(x){st.textContent=f.dataset.err}btn.disabled=false})}
 let n=0;const rep=(m,s)=>{if(n++>3)return;try{navigator.sendBeacon('/api/err',JSON.stringify({m:String(m).slice(0,500),s:String(s||'').slice(0,1500),u:location.pathname}))}catch(e){}};addEventListener('error',e=>rep(e.message,e.error&&e.error.stack));addEventListener('unhandledrejection',e=>rep(e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack))})();

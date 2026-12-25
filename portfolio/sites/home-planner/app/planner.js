@@ -1,11 +1,12 @@
 // Roomtrace planner UI. Reads strings and initial state from <script id="rt-config">.
 import { CATALOG, CATEGORIES, byId } from './catalog.js';
-import { analyze, aabb, size, def, doorSwing, opening, wallLength, fmt, parseLen, newPlan, sanitize, encodePlan, decodePlan, TEMPLATES, stats, WALLS } from './engine.js';
+import { analyze, aabb, size, def, doorSwing, opening, wallLength, fmt, parseLen, newPlan, setUnitNames, sanitize, encodePlan, decodePlan, TEMPLATES, stats, WALLS } from './engine.js';
 import { solveVariants, solve, standardRoom, RECIPES, ROOM_TYPES } from './solver.js';
 import { isoSVG, tracePath } from './iso.js';
 import { initTools } from './tools.js';
 
 const CFG = JSON.parse(document.getElementById('rt-config')?.textContent || '{}');
+setUnitNames(CFG.v2?.meta);
 const T = CFG.ui || {}; const LOCALE = CFG.loc || 'en'; const NAMES = CFG.items || {};
 const NS = 'http://www.w3.org/2000/svg';
 const root = document.getElementById('hp-app');
@@ -94,6 +95,7 @@ function applyView() { const r = svg.getBoundingClientRect(); svg.setAttribute('
 function toRoom(ev) { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 }; const p = pt.matrixTransform(m.inverse()); return { x: p.x, y: p.y }; }
 function setMode(m) { opts.mode = m; modeBtn.dataset.mode = m; orbitBtn.hidden = m !== '3d'; svg.style.display = m === '3d' ? 'none' : ''; iso.hidden = m !== '3d'; render(); if (m === '2d') { fit(); render(); } track('rt_mode', { mode: m }); }
 const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+new MutationObserver(() => { if (opts.mode === '3d') render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 addEventListener('rt-theme', () => render());
 
 // ---------- 2D rendering ----------
@@ -135,7 +137,7 @@ function draw(target, { forExport = false } = {}) {
     else g.append(s('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: d.floor ? 6 : 4, class: 'body' }));
     detail(g, it, b, d);
     const label = nameOf(i).replace(/\s[\d×Ø″.]+.*$/, '');
-    const fsz = Math.max(7, Math.min(fs, b.w / (label.length * 0.6), b.h / 2.4));
+    const fsz = Math.min(fs, b.w / (label.length * 0.6), b.h / 2.4); // a name that would stick out of its piece is not drawn
     if (fsz >= 7 && !d.floor) g.append(s('text', { x: it.cx, y: it.cy + fsz * 0.35, class: 'label', 'font-size': fsz.toFixed(1) }, label));
     target.append(g);
   });
@@ -200,7 +202,7 @@ function renderIssues() {
   })));
 }
 const field = (label, value, onchange, attrs = {}) => h('label', { class: 'hp-field' }, h('span', {}, label), h('input', { value, onchange: (e) => onchange(e.target.value, e), ...attrs }));
-const lenField = (label, cm, set) => field(label, fmt(cm, plan.units, true).replace(' cm', ''), (v, e) => { const c = parseLen(v, plan.units); if (Number.isFinite(c) && c > 0) change(() => set(Math.round(c))); else e.target.value = fmt(cm, plan.units, true); }, { inputmode: 'decimal', autocomplete: 'off' });
+const lenField = (label, cm, set) => field(label, (plan.units === 'imperial' ? fmt(cm, plan.units, true) : String(Math.round(cm))), (v, e) => { const c = parseLen(v, plan.units); if (Number.isFinite(c) && c > 0) change(() => set(Math.round(c))); else e.target.value = fmt(cm, plan.units, true); }, { inputmode: 'decimal', autocomplete: 'off' });
 const select = (label, value, options, onchange) => h('label', { class: 'hp-field' }, h('span', {}, label), h('select', { onchange: (e) => onchange(e.target.value) }, options.map(([v, t]) => h('option', { value: v, selected: String(v) === String(value) }, t))));
 
 function renderInspector() {
@@ -335,7 +337,7 @@ document.addEventListener('keydown', (ev) => {
 function exportSVGString() {
   const out = s('svg', { xmlns: NS, viewBox: `-90 -90 ${plan.room.w + 180} ${plan.room.l + 170}`, width: Math.round((plan.room.w + 180) * 2), height: Math.round((plan.room.l + 170) * 2) });
   const ps = sel; sel = -1; result = analyze(plan); draw(out, { forExport: true }); sel = ps;
-  out.prepend(s('style', {}, EXPORT_CSS)); out.prepend(s('rect', { x: -90, y: -90, width: plan.room.w + 180, height: plan.room.l + 170, fill: '#0a0e13' }));
+  out.prepend(s('style', {}, EXPORT_CSS)); out.prepend(s('rect', { x: -90, y: -90, width: plan.room.w + 180, height: plan.room.l + 170, fill: '#FFFFFF' }));
   return new XMLSerializer().serializeToString(out);
 }
 const download = (blob, name) => { const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
@@ -344,7 +346,8 @@ function exportSVG() { closeMenus(); download(new Blob([exportSVGString()], { ty
 function exportJSON() { closeMenus(); const { id, ...p } = plan; download(new Blob([JSON.stringify(p, null, 1)], { type: 'application/json' }), `${fileBase()}.json`); track('rt_export', { format: 'json' }); }
 function exportPNG() { closeMenus(); const str = exportSVGString(); render(); const img = new Image(); img.onload = () => { const c = h('canvas', { width: img.width, height: img.height }); c.getContext('2d').drawImage(img, 0, 0); c.toBlob((b) => download(b, `${fileBase()}.png`), 'image/png'); }; img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(str)}`; track('rt_export', { format: 'png' }); }
 async function share() { const { id, ...p } = plan; const url = `${location.origin}${location.pathname}#p=${await encodePlan(p)}`; try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { prompt(T.share, url); } history.replaceState(null, '', url); track('rt_share'); }
-const EXPORT_CSS = `.wall{fill:#dfe8ff}.floor{fill:#0f151d}.grid-minor{stroke:rgba(122,162,255,.07);stroke-width:.4}.grid-major{stroke:rgba(122,162,255,.16);stroke-width:.8}.item .body{fill:rgba(122,162,255,.16);stroke:#9fb7e6;stroke-width:1.4}.item.rug .body{fill:rgba(180,140,255,.10);stroke:rgba(180,140,255,.5);stroke-dasharray:5 4}.item.err .body{stroke:#ff5d6c;stroke-width:2.4}.detail{fill:rgba(255,255,255,.10);stroke:#9fb7e6;stroke-width:.8}.detail-line{stroke:rgba(159,183,230,.5)}.front{stroke:#5ef2c2;stroke-width:3;stroke-linecap:round}.label{font-family:Onest,system-ui,sans-serif;font-weight:600;text-anchor:middle;fill:#e9f0f7}.window{fill:#6fb3ff}.door-gap{fill:#0f151d}.door-swing{fill:rgba(94,242,194,.05);stroke:rgba(159,183,230,.5);stroke-dasharray:3 3}.door-leaf{stroke:#dfe8ff;stroke-width:2.5}.zone{stroke-width:.8}.z-warn{stroke:#ffb547}.z-info{stroke:#6fb3ff}.z-ok{stroke:#5ef2c2}.hatch-warn{fill:#ffb547;opacity:.45}.hatch-info{fill:#6fb3ff;opacity:.35}.hatch-ok{fill:#5ef2c2;opacity:.25}.dim line{stroke:#7f90a4;stroke-width:.8}.dim-text{font-family:ui-monospace,monospace;text-anchor:middle;fill:#b7c4d3}.walk{fill:#5ef2c2;opacity:.15}.legend{font-family:Onest,system-ui,sans-serif;fill:#e9f0f7}.legend.brand{fill:#5ef2c2;font-weight:700}`;
+// Exported pictures: ink on white paper with sand furniture, ready to print (the same look in both themes).
+const EXPORT_CSS = `.wall{fill:#26302A}.floor{fill:#FBFAF7}.grid-minor{stroke:rgba(38,48,42,.05);stroke-width:.4}.grid-major{stroke:rgba(38,48,42,.12);stroke-width:.8}.item .body{fill:#E8DCC6;stroke:#26302A;stroke-width:1.4}.item.rug .body{fill:rgba(126,155,132,.12);stroke:#46654F;stroke-opacity:.5;stroke-dasharray:5 4}.item.err .body{fill:#EBC3B1;stroke:#9E4A2A;stroke-width:2.4}.detail{fill:rgba(255,255,255,.55);stroke:#26302A;stroke-opacity:.45;stroke-width:.8}.detail-line{stroke:#26302A;stroke-opacity:.3}.front{stroke:#46654F;stroke-width:3;stroke-linecap:round}.label{font-family:Onest,system-ui,sans-serif;font-weight:600;text-anchor:middle;fill:#26302A}.window{fill:#7FA6BF}.door-gap{fill:#FBFAF7}.door-swing{fill:rgba(126,155,132,.06);stroke:#3C4740;stroke-dasharray:3 3}.door-leaf{stroke:#26302A;stroke-width:2.5}.zone{stroke-width:.8}.z-warn{stroke:#C46F4E}.z-info{stroke:#4E7FA0}.z-ok{stroke:#7E9B84}.hatch-warn{fill:#C46F4E;opacity:.4}.hatch-info{fill:#4E7FA0;opacity:.3}.hatch-ok{fill:#7E9B84;opacity:.28}.dim line{stroke:#5F6B63;stroke-width:.8}.dim-text{font-family:Onest,system-ui,sans-serif;text-anchor:middle;fill:#3C4740}.walk{fill:#7E9B84;opacity:.2}.legend{font-family:Onest,system-ui,sans-serif;fill:#26302A}.legend.brand{fill:#46654F;font-weight:700}`;
 
 // ---------- "Will it fit?" widget (home) ----------
 // ---------- boot ----------

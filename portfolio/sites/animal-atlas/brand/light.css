@@ -1,0 +1,31 @@
+/* Light theme: a field journal on warm paper. Photo heroes and collectible cards stay dark in both themes, as photographs do.
+   Loaded last: v2.css repaints :root after site.css, which used to cancel the light palette altogether. */
+:root[data-theme='light'] { --bg: #f5f1e7; --bg2: #ece6d6; --panel: #fffdf7; --panel2: #efe8d8; --line: rgba(60,45,20,.17); --ink: #221c12; --mute: #5a5140; --dim: #6f6551;
+  --gold: #e9b15a; --glass: rgba(255,253,246,.78); --shadow: 0 30px 60px -30px rgba(60,45,20,.4); color-scheme: light; }
+[data-theme='light'] body { background: radial-gradient(1100px 640px at 10% 0, rgba(233,177,90,.2), transparent 60%), radial-gradient(900px 600px at 96% 30%, rgba(96,140,100,.14), transparent 60%), var(--bg); }
+[data-theme='light'] header.top { background: rgba(245,241,231,.9); }
+[data-theme='light'] :is(.search-btn, .lang summary, .theme) { background: rgba(255,253,247,.9); }
+[data-theme='light'] .nav a:hover { background: rgba(60,45,20,.08); }
+[data-theme='light'] :is(h1, h2) em { color: #8a5a12; }
+[data-theme='light'] :is(.kicker, .ex-kick, .logo i, .c-coll, .link) { color: #8a5a12; }
+[data-theme='light'] .logo i { color: inherit; }
+/* dark scenes keep the night palette for everything inside them */
+[data-theme='light'] :is(.hx, .ex-hero:not(.no-photo), .pf-hero, .is-home header.top, .is-ex header.top, .is-profile header.top, .card, .pack-box, .tile, .btile) {
+  --bg: #0e0b08; --bg2: #15110c; --panel: rgba(255,240,220,.06); --panel2: rgba(255,240,220,.1); --line: rgba(255,235,210,.18); --ink: #f4f1ea; --mute: #cfc8ba; --dim: #a9a396; --glass: rgba(24,18,12,.5); color: var(--ink); }
+[data-theme='light'] :is(.is-home, .is-ex) header.top { background: linear-gradient(180deg, rgba(14,11,8,.7), rgba(14,11,8,0)); }
+[data-theme='light'] :is(.is-home, .is-ex) :is(.search-btn, .lang summary, .theme) { background: rgba(0,0,0,.36); color: #f4f1ea; }
+[data-theme='light'] :is(.is-home, .is-ex) .nav a:hover { background: rgba(255,255,255,.14); }
+
+[data-theme='light'] :is(.hx h1 em, .hx h2 em, .ex-hero:not(.no-photo) .ex-kick) { color: var(--gold2); }
+[data-theme='light'] .card { background: #1a150e; }
+[data-theme='light'] .is-profile .top, [data-theme='light'] .is-profile.scrolled .top { background: rgba(14,11,8,.84); }
+[data-theme='light'] .is-profile :is(.search-btn, .lang summary, .theme) { background: rgba(0,0,0,.36); color: #f4f1ea; }
+.tile b { font-size: clamp(20px, 2vw, 27px); overflow-wrap: anywhere; hyphens: auto; }
+[data-theme='light'] .pf-hero { --p-bg: #0e0b08; --p-ink: #f2f0e9; --p-mute: #b9c2c2; --p-line: rgba(242,240,233,.14); --p-line2: rgba(242,240,233,.24); }
+/* menus are never see-through */
+.lang-menu { background: #1a150e; } [data-theme='light'] .lang-menu { background: #fffdf7; } [data-theme='light'] :is(.is-home, .is-ex, .is-profile) .lang-menu { background: #1a150e; }
+/* phone and tablet: the sections that do not fit into the header */
+.mnav { display: none; }
+.mnav .lang-menu { grid-template-columns: 1fr; width: 230px; } .mnav .lang-menu a { font-size: 15px; font-weight: 600; padding: 11px 12px; color: var(--ink); }
+@media (max-width: 1240px) { .mnav { display: block; } .mnav summary { width: 42px; padding: 0; justify-content: center; } }
+@media (max-width: 520px) { .top .wrap { gap: 10px; } .tools { gap: 6px; } .logo span { font-size: 24px; } .lang summary { padding: 0 11px; } }
