@@ -10,7 +10,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 const LIST = 'gn-list', PLATS = 'gn-plats';
 const W3 = C.v3 || {};
 const list = () => store.get(LIST, {});
-const setStatus = (id, st) => { const l = list(); if (!st || l[id] === st) delete l[id]; else l[id] = st; store.set(LIST, l); badge(); return l[id] || null; };
+const setStatus = (id, st) => { const l = list(); if (!st || l[id] === st) delete l[id]; else l[id] = st; store.set(LIST, l); badge(); dispatchEvent(new CustomEvent('gn-lib', { detail: { id, st: l[id] || null } })); return l[id] || null; };
 const dur = (m) => (m >= 90 ? fill(c.h, { n: (Math.round((m / 60) * 2) / 2).toLocaleString(C.loc) }) : fill(c.min, { n: m }));
 const players = (t) => (t.pmax ? (t.pmax === t.pmin ? fill(c.playersN, { a: t.pmin }) : fill(c.players, { a: t.pmin, b: t.pmax })) : fill(c.playersPlus, { a: t.pmin }));
 const tlen = (t) => (t.min ? (t.max && t.max !== t.min ? `${t.min}–${dur(t.max)}` : dur(t.min)) : dur(session(t)));
@@ -228,7 +228,7 @@ function xpPaint() {
   $$('[data-lvl]').forEach((a) => { a.hidden = !xp; a.style.setProperty('--p', p); const b = $('[data-lvl-n]', a); if (b) b.textContent = fill(W3.play?.level || 'Lv {n}', { n: l }); a.title = fill(W3.play?.xp || '{n} XP', { n: xp }); });
   const bar = $('[data-xp]'); if (bar && xp) { bar.hidden = false; $('[data-xp-l]', bar).textContent = fill(W3.play.level, { n: l }); $('[data-xp-p]', bar).style.width = `${p}%`; $('[data-xp-n]', bar).textContent = fill(W3.play.xp, { n: xp }); }
 }
-function xpAdd(n) { const s0 = xpGet(); const l0 = lvlOf(s0.xp); s0.xp += n; store.set(XPK, s0); xpPaint(); if (lvlOf(s0.xp) > l0) { confetti(); toast(fill(W3.play.level, { n: lvlOf(s0.xp) })); } }
+function xpAdd(n) { const s0 = xpGet(); const l0 = lvlOf(s0.xp); s0.xp += n; store.set(XPK, s0); xpPaint(); dispatchEvent(new CustomEvent('gn-xp')); if (lvlOf(s0.xp) > l0) { confetti(); toast(fill(W3.play.level, { n: lvlOf(s0.xp) })); } }
 xpPaint();
 
 function confetti() {
@@ -250,7 +250,10 @@ async function attach(video, url, { low } = {}) {
 function player(url, ttl, poster) {
   const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', ttl || '');
   d.innerHTML = `<button type="button" class="x" aria-label="${esc(W3.game?.close || '×')}">×</button><div><p class="pm-t">${esc(ttl || '')}</p><video controls autoplay playsinline ${poster ? `poster="${esc(poster)}"` : ''}></video></div>`;
-  document.body.appendChild(d); document.body.style.overflow = 'hidden'; const v = $('video', d); let h = null; attach(v, url).then((x) => { h = x; v.play().catch(() => {}); });
+  document.body.appendChild(d); document.body.style.overflow = 'hidden'; const v = $('video', d); let h = null; attach(v, url).then((x) => { h = x; x?.on?.('hlsError', (_, er) => { if (er.fatal) fail(); }); v.play().catch(() => {}); }).catch(() => fail());
+  // Steam's video server is blocked in some countries: say so and offer the same trailer on YouTube.
+  let failed = false; const fail = () => { if (failed || !d.isConnected) return; failed = true; h?.destroy(); v.replaceWith(Object.assign(document.createElement('div'), { className: 'pm-fail', innerHTML: `<p>${esc(V4.trailerFail || '')}</p><a class="btn orange" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${ttl || ''} trailer`)}">${esc(V4.trailerYt || 'YouTube')}</a>` })); };
+  v.addEventListener('error', fail); setTimeout(() => { if (v.readyState < 2) fail(); }, 9000);
   const close = () => { h?.destroy(); v.pause(); d.remove(); document.body.style.overflow = ''; removeEventListener('keydown', key); };
   const key = (e) => { if (e.key === 'Escape') close(); };
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.x')) close(); }); addEventListener('keydown', key); $('.x', d).focus();
@@ -546,3 +549,182 @@ if (capp) (async () => {
 for (const el of $$('[data-best]')) { if (el.closest('[data-app]')) continue; const k = el.dataset.best; const v = k === 'guess' ? store.get('gn-guess', {}).best : k === 'hl' ? Math.max(store.get('gn-hl-on', 0), store.get('gn-hl-mc', 0)) : null; if (v) el.textContent = `${W3.play.best}: ${v}`; }
 // "/" or Ctrl+K jumps to search from anywhere
 addEventListener('keydown', (e) => { if (e.target.closest('input,textarea,select,[contenteditable]')) return; if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { const i = $('[data-search] input'); if (i) { e.preventDefault(); i.focus(); } } });
+
+// =================== v4: account, sync, Tables, Pro ===================
+const V4 = C.v4 || {};
+const A4 = V4.acc || {};
+const apiCall = async (path, method = 'GET', body) => { const r = await fetch(path, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' }); const j = await r.json().catch(() => ({ error: 'server' })); if (!r.ok) throw Object.assign(new Error(j.error || 'server'), { code: j.error || 'server', status: r.status }); return j; };
+const errText = (e) => (A4.err?.[e.code] || fill(A4.err?.default || 'Error: {e}', { e: e.code || e.message }));
+const fmtDay = (t) => new Intl.DateTimeFormat(C.loc, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(t));
+let ME = undefined;
+async function meLoad(force) {
+  if (ME !== undefined && !force) return ME;
+  try { ME = await apiCall('/api/me'); } catch { ME = null; }
+  try { if (ME?.pro) localStorage.setItem('gn-pro', String(ME.until)); else localStorage.removeItem('gn-pro'); } catch { /* */ }
+  const b = $('[data-acc]'); if (b && ME) { $('[data-acc-n]', b).textContent = ME.nick; b.classList.add('in'); if (ME.pro) b.classList.add('pro'); }
+  return ME;
+}
+// Library sync: local and server lists merge; a game removed here is removed there.
+const SYNCED = 'gn-synced';
+async function syncLib() {
+  if (!ME) return; const local = list(); const before = store.get(SYNCED, {}); const removed = Object.keys(before).filter((k) => !(k in local));
+  try { const r = await apiCall('/api/library', 'PUT', { list: local, removed }); store.set(LIST, r.library); store.set(SYNCED, r.library); badge(); ME.library = r.library; } catch { /* offline: next time */ }
+}
+let syncT = 0; addEventListener('gn-lib', () => { clearTimeout(syncT); syncT = setTimeout(syncLib, 1200); });
+addEventListener('gn-xp', () => { if (ME) apiCall('/api/xp', 'PUT', { xp: xpGet().xp }).catch(() => {}); });
+addEventListener('pagehide', () => { if (!ME) return; const local = list(); const before = store.get(SYNCED, {}); if (JSON.stringify(local) === JSON.stringify(before)) return; try { fetch('/api/library', { method: 'PUT', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ list: local, removed: Object.keys(before).filter((k) => !(k in local)) }) }); } catch { /* */ } });
+meLoad().then(async (me) => { if (!me) return; if (!store.get(SYNCED, null)) store.set(SYNCED, {}); await syncLib(); if (me.xp > xpGet().xp) { store.set(XPK, { xp: me.xp }); xpPaint(); } else if (xpGet().xp > me.xp) apiCall('/api/xp', 'PUT', { xp: xpGet().xp }).catch(() => {}); });
+
+// Passkeys (WebAuthn): bytes travel as base64url.
+const bU = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+const uB = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const canPasskey = () => !!(window.PublicKeyCredential && navigator.credentials);
+async function passkeyAdd() {
+  const o = await apiCall('/api/passkey/options', 'POST', { mode: 'register' }); const pk = o.publicKey;
+  const cred = await navigator.credentials.create({ publicKey: { ...pk, challenge: bU(pk.challenge), user: { ...pk.user, id: bU(pk.user.id) }, excludeCredentials: pk.excludeCredentials.map((c) => ({ ...c, id: bU(c.id) })) } });
+  await apiCall('/api/passkey/register', 'POST', { challengeId: o.id, clientDataJSON: uB(cred.response.clientDataJSON), attestationObject: uB(cred.response.attestationObject) });
+}
+async function passkeyLogin() {
+  const o = await apiCall('/api/passkey/options', 'POST', {}); const pk = o.publicKey;
+  const a = await navigator.credentials.get({ publicKey: { ...pk, challenge: bU(pk.challenge) } });
+  await apiCall('/api/passkey/login', 'POST', { challengeId: o.id, id: a.id, clientDataJSON: uB(a.response.clientDataJSON), authenticatorData: uB(a.response.authenticatorData), signature: uB(a.response.signature) });
+}
+
+// ---------- account page ----------
+const accApp = $('[data-app=account]');
+if (accApp) (async () => {
+  const cfg = await apiCall('/api/config').catch(() => ({}));
+  const back = new URLSearchParams(location.search).get('back');
+  const codesBox = (codes, then) => { accApp.innerHTML = `<div class="acc-card"><h2>${esc(A4.codesT)}</h2><p>${esc(A4.codesS)}</p><ol class="codes">${codes.map((c) => `<li><code>${esc(c)}</code></li>`).join('')}</ol><div class="row"><button type="button" class="btn soft" data-copy>${esc(A4.copy)}</button><button type="button" class="btn violet" data-done>${esc(A4.done)}</button></div></div>`; $('[data-copy]', accApp).onclick = () => navigator.clipboard.writeText(codes.join('\n')).then(() => toast(A4.ok)); $('[data-done]', accApp).onclick = then; };
+  const after = async () => { await meLoad(true); await syncLib(); if (back && back.startsWith('/')) location.href = back; else draw(); };
+  const draw = async () => {
+    const me = await meLoad(true);
+    if (!me) {
+      accApp.innerHTML = `<div class="acc-grid"><div class="acc-card"><div class="seg"><button type="button" data-tab="login" aria-pressed="true">${esc(A4.login)}</button><button type="button" data-tab="register" aria-pressed="false">${esc(A4.register)}</button></div>
+<form data-auth="login" class="acc-form"><label>${esc(A4.nick)}<input name="nick" autocomplete="username" required maxlength="20" autocapitalize="none" spellcheck="false"></label><label>${esc(A4.password)}<input name="password" type="password" autocomplete="current-password" required></label><p class="err" data-err></p><button class="btn violet lg">${esc(A4.login)}</button><button type="button" class="linkbtn" data-forgot>${esc(A4.forgot)}</button></form>
+<form data-auth="register" class="acc-form" hidden><label>${esc(A4.nick)}<input name="nick" autocomplete="username" required maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocapitalize="none" spellcheck="false"><small>${esc(A4.nickHint)}</small></label><label>${esc(A4.password)}<input name="password" type="password" autocomplete="new-password" required minlength="8"><small>${esc(A4.pwHint)}</small></label><p class="err" data-err></p><button class="btn orange lg">${esc(A4.register)}</button></form>
+<form data-auth="recover" class="acc-form" hidden><h3>${esc(A4.recover)}</h3><label>${esc(A4.nick)}<input name="nick" required></label><label>${esc(A4.code)}<input name="code" required autocomplete="off"></label><label>${esc(A4.newPw)}<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><p class="err" data-err></p><button class="btn violet">${esc(A4.save)}</button></form></div>
+<div class="acc-card alt"><p class="or">${esc(A4.or)}</p>${canPasskey() ? `<button type="button" class="btn glass lg wide" data-pk>${esc(A4.passkey)}</button>` : ''}${cfg.google ? `<a class="btn glass lg wide" href="/api/auth/google?back=${encodeURIComponent(back || location.pathname)}">${esc(A4.google)}</a>` : ''}<p class="err" data-err2></p></div></div>`;
+      $$('[data-tab]', accApp).forEach((b) => b.onclick = () => { $$('[data-tab]', accApp).forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('[data-auth]', accApp).forEach((f) => { f.hidden = f.dataset.auth !== b.dataset.tab; }); });
+      $('[data-forgot]', accApp).onclick = () => { $$('[data-auth]', accApp).forEach((f) => { f.hidden = f.dataset.auth !== 'recover'; }); };
+      $$('[data-auth]', accApp).forEach((f) => f.onsubmit = async (e) => { e.preventDefault(); const kind = f.dataset.auth; const b = f.querySelector('button.btn'); b.disabled = true; $('[data-err]', f).textContent = '';
+        try { const r = await apiCall(`/api/auth/${kind}`, 'POST', Object.fromEntries(new FormData(f))); if (r.codes) codesBox(r.codes, after); else after(); } catch (er) { $('[data-err]', f).textContent = errText(er); } b.disabled = false; });
+      const pkb = $('[data-pk]', accApp); if (pkb) pkb.onclick = async () => { try { await passkeyLogin(); after(); } catch (er) { if (er.name !== 'NotAllowedError') $('[data-err2]', accApp).textContent = errText(er); } };
+      return;
+    }
+    const n = Object.keys(me.library || {}).length;
+    accApp.innerHTML = `<div class="acc-grid"><div class="acc-card"><h2>${esc(fill(A4.hello, { nick: me.nick }))}</h2><p class="hint">${esc(fill(A4.since, { d: fmtDay(me.created) }))}</p>
+<ul class="acc-facts"><li>${esc(fill(A4.sync, { n }))}</li><li>${esc(fill(C.v3.play.level, { n: lvlOf(me.xp) }))} · ${esc(fill(C.v3.play.xp, { n: me.xp }))}</li><li>${me.pro ? `<b class="pro-badge">PRO</b> ${esc(fill(A4.proOn, { d: fmtDay(me.until) }))}` : `${esc(A4.proOff)} · <a href="${C.u3.pro}">${esc(A4.getPro)}</a>`}</li><li>${esc(fill(A4.passkeys, { n: me.passkeys.length }))}</li><li>${esc(fill(A4.codesLeft, { n: me.codes }))}</li></ul>
+<div class="row"><a class="btn violet" href="${C.u3.tables}">${esc(V4.tbl.t)}</a><a class="btn soft" href="${C.urls.collection}">${esc(C.libLabel || '')}</a></div></div>
+<div class="acc-card alt">${canPasskey() ? `<button type="button" class="btn glass wide" data-pkadd>${esc(A4.addPasskey)}</button>` : ''}${cfg.google && !me.google ? `<a class="btn glass wide" href="/api/auth/google?back=${encodeURIComponent(location.pathname)}">${esc(A4.google)}</a>` : ''}
+<button type="button" class="btn glass wide" data-codes>${esc(A4.codesNew)}</button>
+<details><summary>${esc(A4.changePw)}</summary><form class="acc-form" data-pw><label>${esc(A4.oldPw)}<input name="old" type="password" autocomplete="current-password"></label><label>${esc(A4.newPw)}<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><p class="err" data-err></p><button class="btn soft">${esc(A4.save)}</button></form></details>
+<button type="button" class="linkbtn" data-out>${esc(A4.logout)}</button></div></div>`;
+    const pa = $('[data-pkadd]', accApp); if (pa) pa.onclick = async () => { try { await passkeyAdd(); toast(A4.passkeyOk); draw(); } catch (er) { if (er.name !== 'NotAllowedError' && er.name !== 'InvalidStateError') toast(errText(er)); } };
+    $('[data-codes]', accApp).onclick = async () => { const r = await apiCall('/api/auth/codes', 'POST', {}); codesBox(r.codes, draw); };
+    $('[data-pw]', accApp).onsubmit = async (e) => { e.preventDefault(); try { await apiCall('/api/auth/password', 'POST', Object.fromEntries(new FormData(e.target))); toast(A4.ok); e.target.reset(); } catch (er) { $('[data-err]', e.target).textContent = errText(er); } };
+    $('[data-out]', accApp).onclick = async () => { await apiCall('/api/auth/logout', 'POST', {}); try { localStorage.removeItem('gn-pro'); localStorage.removeItem(SYNCED); } catch { /* */ } location.reload(); };
+  };
+  draw();
+})();
+
+// ---------- Pro page ----------
+const proBox = $('[data-pro]');
+if (proBox) (async () => {
+  const me = await meLoad(); const P4 = V4.pro; const st = $('[data-pro-state]', proBox);
+  if (me?.pro) st.textContent = fill(P4.active, { d: fmtDay(me.until) });
+  $('[data-pay-need]', proBox).hidden = !!me;
+  const kf = $('[data-kaspi]', proBox);
+  if (kf) kf.onsubmit = async (e) => { e.preventDefault(); if (!me) { location.href = `${C.u3.account}?back=${encodeURIComponent(location.pathname)}`; return; } try { await apiCall('/api/pay/kaspi', 'POST', { note: kf.note.value }); kf.hidden = true; $('[data-kaspi-ok]', proBox).hidden = false; } catch (er) { toast(errText(er)); } };
+  const pb = $('[data-paddle]', proBox);
+  if (pb) pb.onclick = async () => { if (!me) { location.href = `${C.u3.account}?back=${encodeURIComponent(location.pathname)}`; return; } const cfg = await apiCall('/api/config'); if (!cfg.paddle) return toast(P4.cardSoon);
+    await new Promise((res, rej) => { if (window.Paddle) return res(); const s = document.createElement('script'); s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    if (cfg.paddleEnv === 'sandbox') window.Paddle.Environment.set('sandbox'); window.Paddle.Initialize({ token: cfg.paddleClient });
+    window.Paddle.Checkout.open({ items: [{ priceId: cfg.paddlePrice, quantity: 1 }], customData: { nick: me.nick }, settings: { locale: C.loc, successUrl: `${location.origin}${C.u3.account}` } }); };
+})();
+
+// ---------- Tables ----------
+const tApp = $('[data-app=tables]');
+if (tApp) (async () => {
+  const T4 = V4.tbl; const me = await meLoad();
+  const login = () => { tApp.innerHTML = `<div class="acc-card"><p>${esc(T4.needLogin)}</p><a class="btn violet lg" href="${C.u3.account}?back=${encodeURIComponent(location.pathname + location.search)}">${esc(V4.nav.login)}</a></div>`; };
+  if (!me) return login();
+  const D = await data(); const P = await loadPrices(region()).catch(() => ({}));
+  const join = new URLSearchParams(location.search).get('join');
+  if (join) { try { const r = await apiCall('/api/tables/join', 'POST', { code: join }); history.replaceState(null, '', `${location.pathname}#${r.id}`); } catch (er) { toast(errText(er)); history.replaceState(null, '', location.pathname); } }
+  const invite = (code) => `${location.origin}${location.pathname}?join=${code}`;
+  const ago = (t) => new Intl.DateTimeFormat(C.loc, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(t));
+  async function listView() {
+    const ts = await apiCall('/api/tables'); const cfg = await apiCall('/api/config');
+    tApp.innerHTML = `<div class="tbl-top"><form class="acc-card tbl-new" data-new><h2>${esc(T4.create)}</h2><input name="name" maxlength="60" required placeholder="${esc(T4.name)}"><input name="about" maxlength="300" placeholder="${esc(T4.about)}"><button class="btn orange">${esc(T4.create)}</button><p class="hint">${esc(fill(T4.limits, { t: cfg.limits.free.tables, m: cfg.limits.free.members, tp: cfg.limits.pro.tables, mp: cfg.limits.pro.members }))}</p></form>
+<form class="acc-card tbl-join" data-join><h2>${esc(T4.joinBtn)}</h2><input name="code" required placeholder="${esc(T4.join)}"><button class="btn soft">${esc(T4.joinBtn)}</button></form></div>
+${ts.length ? `<ul class="tbl-list">${ts.map((t) => `<li><a href="#${t.id}"><b>${esc(t.name)}</b><span>${esc(t.about || '')}</span><small>${esc(T4.members)}: ${t.n}${t.mine ? ` · ${esc(T4.owner)}` : ''}</small></a></li>`).join('')}</ul>` : `<p class="deal-none">${esc(T4.empty)}</p>`}`;
+    $('[data-new]', tApp).onsubmit = async (e) => { e.preventDefault(); try { const r = await apiCall('/api/tables', 'POST', Object.fromEntries(new FormData(e.target))); location.hash = r.id; } catch (er) { toast(errText(er)); } };
+    $('[data-join]', tApp).onsubmit = async (e) => { e.preventDefault(); const v = e.target.code.value.trim(); const code = (v.match(/join=([A-Za-z0-9_-]+)/) || [null, v])[1]; try { const r = await apiCall('/api/tables/join', 'POST', { code }); location.hash = r.id; } catch (er) { toast(errText(er)); } };
+  }
+  const gTitle = (id) => D.byId.get(id)?.title || id;
+  function together(t) {
+    const libs = Object.values(t.libraries); const n = libs.length; const cnt = {};
+    for (const lib of libs) for (const [g, s] of Object.entries(lib)) if (s !== 'dropped') cnt[g] = (cnt[g] || 0) + 1;
+    const all = Object.keys(cnt).filter((g) => cnt[g] === n && D.byId.get(g)); const most = Object.keys(cnt).filter((g) => cnt[g] >= Math.max(2, Math.ceil(n / 2)) && cnt[g] < n && D.byId.get(g)).sort((a, b) => cnt[b] - cnt[a]).slice(0, 12);
+    return { all, most, cnt };
+  }
+  async function tableView(id) {
+    let t; try { t = await apiCall(`/api/tables/${id}`); } catch (er) { toast(errText(er)); location.hash = ''; return; }
+    const { all, most, cnt } = together(t); const mine = t.role === 'owner';
+    const pollHtml = (p) => { const tally = p.options.map((_, i) => p.votes.filter((v) => v.opt === i)); const max = Math.max(1, ...tally.map((x) => x.length)); const myVotes = new Set(p.votes.filter((v) => v.nick === me.nick).map((v) => v.opt));
+      return `<li class="poll${p.closed ? ' closed' : ''}"><div class="poll-h"><b>${esc(p.title || (p.kind === 'time' ? T4.pollTime : T4.pollGame))}</b><small>${esc(p.by)} · ${esc(ago(p.created))}${p.closed ? ` · ${esc(T4.closed)}` : ''}</small></div>
+<ul>${p.options.map((o, i) => `<li><button type="button" class="opt${myVotes.has(i) ? ' on' : ''}" data-vote="${p.id}" data-opt="${i}" ${p.closed ? 'disabled' : ''}><span class="bar" style="width:${(tally[i].length / max) * 100}%"></span><span class="ol">${p.kind === 'time' ? esc(new Intl.DateTimeFormat(C.loc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(o))) : esc(gTitle(o))}</span><span class="oc" title="${esc(tally[i].map((v) => v.nick).join(', '))}">${tally[i].length}</span></button></li>`).join('')}</ul>
+${!p.closed && (mine || p.by === me.nick) ? `<button type="button" class="linkbtn" data-pclose="${p.id}">${esc(T4.close)}</button>` : ''}</li>`; };
+    tApp.innerHTML = `<p><a href="#" class="more" data-back>← ${esc(T4.back)}</a></p>
+<div class="tbl-head"><div><h2>${esc(t.name)}</h2><p class="hint">${esc(t.about || '')}</p></div><div class="row"><button type="button" class="btn soft sm" data-copyinv>${esc(T4.copyLink)}</button>${mine ? `<button type="button" class="btn ghost sm" data-newcode>${esc(T4.newCode)}</button>` : ''}</div></div>
+<div class="tbl-grid"><section class="acc-card"><h3>${esc(T4.members)} · ${t.members.length}/${t.limits.members}</h3><ul class="mem">${t.members.map((m) => `<li><b>${esc(m.nick)}</b>${m.pro ? ' <span class="pro-badge">PRO</span>' : ''}${m.role === 'owner' ? ` <small>${esc(T4.owner)}</small>` : ''}${m.nick === me.nick ? ` <small>(${esc(T4.you)})</small>` : ''}<small class="mem-n">${Object.keys(t.libraries[m.nick] || {}).length}</small>${mine && m.role !== 'owner' ? `<button type="button" class="linkbtn" data-kick="${esc(m.nick)}">${esc(T4.kick)}</button>` : ''}</li>`).join('')}</ul>
+${mine ? `<button type="button" class="linkbtn danger" data-del>${esc(T4.del)}</button>` : `<button type="button" class="linkbtn danger" data-leave>${esc(T4.leave)}</button>`}</section>
+<section class="acc-card wide"><h3>${esc(T4.together)}</h3>${all.length ? `<ul class="tiles">${all.slice(0, 12).map((g) => tile(D.byId.get(g))).join('')}</ul>` : `<p class="hint">${esc(T4.togetherNone)}</p>`}
+${most.length ? `<h3>${esc(T4.most)}</h3><ul class="tiles">${most.map((g) => `<li class="tile">${gcard(D.byId.get(g))}<span class="tile-m">${cnt[g]}/${t.members.length}</span></li>`).join('')}</ul>` : ''}</section></div>
+<section class="sec"><div class="sec-head"><h2>${esc(T4.polls)}</h2></div>
+<form class="acc-card poll-new" data-poll><div class="seg"><button type="button" data-pk="game" aria-pressed="true">${esc(T4.pollGame)}</button><button type="button" data-pk="time" aria-pressed="false">${esc(T4.pollTime)}</button></div>
+<input name="title" maxlength="100" placeholder="${esc(T4.pollTitle)}"><div class="ac" data-pgame><input data-padd placeholder="${esc(T4.addOpt)}"><div class="ac-list" data-ac hidden></div></div><div data-ptime hidden><input type="datetime-local" data-tadd2> <button type="button" class="btn soft sm" data-taddb>${esc(T4.addTime)}</button></div>
+<ul class="chips-o" data-popts></ul><button class="btn violet">${esc(T4.create2)}</button></form>
+<ul class="polls">${t.polls.map(pollHtml).join('')}</ul></section>
+<section class="sec"><div class="sec-head"><h2>${esc(T4.threads)}</h2></div>
+<form class="acc-card thr-new" data-thr><input name="title" maxlength="120" required placeholder="${esc(T4.threadTitle)}"><div class="ac"><input data-tgame placeholder="${esc(T4.aboutGame)}"><div class="ac-list" data-ac hidden></div></div><textarea name="text" maxlength="2000" rows="3" placeholder="${esc(T4.text)}"></textarea><button class="btn violet">${esc(T4.newThread)}</button></form>
+<ul class="thr-list">${t.threads.map((th) => `<li><button type="button" data-thread="${th.id}"><b>${esc(th.title)}</b>${th.game ? `<span class="gtag">${esc(gTitle(th.game))}</span>` : ''}<small>${esc(th.nick)} · ${esc(ago(th.last))} · ${th.n}</small></button></li>`).join('')}</ul><div data-thread-view></div></section>`;
+    let pkind = 'game'; let popts = []; let tgame = null;
+    const drawOpts = () => { $('[data-popts]', tApp).innerHTML = popts.map((o, i) => `<li><span>${esc(pkind === 'time' ? new Date(o).toLocaleString(C.loc) : gTitle(o))}</span><button type="button" data-rmopt="${i}" aria-label="×">×</button></li>`).join(''); };
+    $$('[data-pk]', tApp).forEach((b) => b.onclick = () => { pkind = b.dataset.pk; popts = []; drawOpts(); $$('[data-pk]', tApp).forEach((x) => x.setAttribute('aria-pressed', x === b)); $('[data-pgame]', tApp).hidden = pkind !== 'game'; $('[data-ptime]', tApp).hidden = pkind !== 'time'; });
+    autocomplete($('[data-padd]', tApp), (g) => { if (!popts.includes(g.id) && popts.length < 10) popts.push(g.id); drawOpts(); });
+    $('[data-taddb]', tApp).onclick = () => { const v = $('[data-tadd2]', tApp).value; if (v) { const ms = new Date(v).getTime(); if (!popts.includes(ms) && popts.length < 10) popts.push(ms); drawOpts(); } };
+    $('[data-popts]', tApp).onclick = (e) => { const b = e.target.closest('[data-rmopt]'); if (b) { popts.splice(+b.dataset.rmopt, 1); drawOpts(); } };
+    // the group's most wanted games are quick options for a game poll
+    if (most.length || all.length) { popts = [...all, ...most].slice(0, 4); drawOpts(); }
+    $('[data-poll]', tApp).onsubmit = async (e) => { e.preventDefault(); try { await apiCall(`/api/tables/${id}/polls`, 'POST', { kind: pkind, title: e.target.title.value, options: popts }); tableView(id); } catch (er) { toast(errText(er)); } };
+    autocomplete($('[data-tgame]', tApp), (g) => { tgame = g.id; $('[data-tgame]', tApp).value = g.title; });
+    $('[data-thr]', tApp).onsubmit = async (e) => { e.preventDefault(); try { const r = await apiCall(`/api/tables/${id}/threads`, 'POST', { title: e.target.title.value, text: e.target.text.value, game: tgame }); await tableView(id); openThread(r.id); } catch (er) { toast(errText(er)); } };
+    tApp.onclick = async (e) => {
+      const b = e.target.closest('button,a'); if (!b) return;
+      try {
+        if (b.matches('[data-back]')) { e.preventDefault(); location.hash = ''; }
+        else if (b.matches('[data-copyinv]')) { await navigator.clipboard.writeText(invite(t.code)).catch(() => prompt('', invite(t.code))); toast(A4.ok); }
+        else if (b.matches('[data-newcode]')) { const r = await apiCall(`/api/tables/${id}/code`, 'POST', {}); t.code = r.code; await navigator.clipboard.writeText(invite(r.code)).catch(() => {}); toast(A4.ok); }
+        else if (b.dataset.vote) { await apiCall(`/api/polls/${b.dataset.vote}/vote`, 'POST', { opt: +b.dataset.opt }); tableView(id); }
+        else if (b.dataset.pclose) { await apiCall(`/api/polls/${b.dataset.pclose}/close`, 'POST', {}); tableView(id); }
+        else if (b.dataset.kick) { await apiCall(`/api/tables/${id}/kick`, 'POST', { nick: b.dataset.kick }); tableView(id); }
+        else if (b.matches('[data-del]')) { if (confirm(T4.delAsk)) { await apiCall(`/api/tables/${id}`, 'DELETE', {}); location.hash = ''; } }
+        else if (b.matches('[data-leave]')) { await apiCall(`/api/tables/${id}/leave`, 'POST', {}); location.hash = ''; }
+        else if (b.dataset.thread) openThread(+b.dataset.thread);
+      } catch (er) { toast(errText(er)); }
+    };
+  }
+  async function openThread(tid) {
+    const box = $('[data-thread-view]', tApp); let th; try { th = await apiCall(`/api/threads/${tid}`); } catch (er) { return toast(errText(er)); }
+    box.innerHTML = `<div class="acc-card thread"><h3>${esc(th.title)}${th.game ? ` <span class="gtag">${esc(gTitle(th.game))}</span>` : ''}</h3><ol class="posts">${th.posts.map((p) => `<li data-post="${p.id}"><div class="ph"><b>${esc(p.nick)}</b><small>${esc(ago(p.created))}</small><span>${p.mine || th.mod ? `<button type="button" class="linkbtn" data-hidep="${p.id}">${esc(V4.tbl.hide)}</button>` : ''}${p.mine ? '' : `<button type="button" class="linkbtn" data-rep="${p.id}">${esc(V4.tbl.report)}</button>`}</span></div><p></p></li>`).join('')}</ol>
+<form class="post-new" data-post-new><textarea name="text" maxlength="2000" rows="2" required placeholder="${esc(V4.tbl.text)}"></textarea><button class="btn violet">${esc(V4.tbl.send)}</button></form></div>`;
+    th.posts.forEach((p, i) => { box.querySelectorAll('.posts > li > p')[i].textContent = p.text; });
+    box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    $('[data-post-new]', box).onsubmit = async (e) => { e.preventDefault(); try { await apiCall(`/api/threads/${tid}/posts`, 'POST', { text: e.target.text.value }); openThread(tid); } catch (er) { toast(errText(er)); } };
+    box.onclick = async (e) => { const b = e.target.closest('button'); if (!b) return; try { if (b.dataset.hidep) { await apiCall(`/api/posts/${b.dataset.hidep}/hide`, 'POST', {}); openThread(tid); } if (b.dataset.rep) { const reason = prompt(V4.tbl.report) ?? ''; await apiCall('/api/report', 'POST', { kind: 'post', id: b.dataset.rep, reason }); toast(V4.tbl.reported); } } catch (er) { toast(errText(er)); } };
+  }
+  const route = () => { const h = location.hash.slice(1); if (/^[a-z0-9]{10}$/.test(h)) tableView(h); else listView(); };
+  addEventListener('hashchange', route); route();
+})();
