@@ -8,4 +8,4 @@ import { rootScript } from '../mechanica/locale-country.mjs';
 execFileSync(process.execPath, ['tools/static/export.mjs', 'mindaltis'], { stdio: 'inherit' });
 const locales = process.env.LOCALES ? process.env.LOCALES.split(',') : cfg.locales, f = `dist-static/${cfg.host}/index.html`, s = readFileSync(f, 'utf8'), old = shared(locales, cfg.defaultLocale);
 if (!s.includes(old)) throw new Error('root script not found in index.html');
-writeFileSync(f, s.replace(old, () => rootScript(locales, cfg.defaultLocale)));
+writeFileSync(f, s.replace(old, () => rootScript(locales, cfg.defaultLocale, true)));
