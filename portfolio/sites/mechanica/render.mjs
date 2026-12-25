@@ -1,4 +1,5 @@
 // MECHANICA: working 3D mechanisms. The laboratory is the first page; every number works without 3D.
+import { fitTitle, fitText } from '../../tools/fit.mjs';
 import { SELLER, SELLER_KZ } from './pay/plans.mjs';
 import { PAY_DATA, KASPI_DATA, PADDLE_PRIVACY } from './pay/privacy.mjs';
 import EN from './i18n/en.mjs';
@@ -26,11 +27,8 @@ export const urls = { home: (l) => `/${l}/`, mech: (M, l) => `/${l}/${M.slug}/`,
 const MARK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 20V5l9 8 9-8v15" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.6" fill="#eceff1"/></svg>';
 export const img = (k, w, h, alt = '', lazy = true) => `<img src="/img/${k}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
 
-// Search results show about 60 characters of a title and 160 of a description: drop the brand from a long title, end a long description at a sentence or a word.
-export const fitTitle = (t) => (t.length > 65 ? t.replace(/ \| Mechanica$/, '') : t);
-export const fitText = (t, max = 165) => { if (t.length <= max) return t; const c = t.slice(0, max), end = Math.max(...['. ', '! ', '? ', '। '].map((x) => c.lastIndexOf(x))); return end >= 80 ? c.slice(0, end + 1) : `${c.slice(0, c.lastIndexOf(' ')).replace(/[\s,;:–-]+$/, '')}…`; };
 export function shell(ctx, { title: fullTitle, description: fullText, path, f, body, ld = [], page = '', robots, mech, script, tail = '', ads = false }) {
-  const title = fitTitle(fullTitle), description = fitText(fullText), { loc, L, origin, assets } = ctx, S = L.site, sells = (ctx.pay || PAY).on, slot = ads || mech ? adxBlock(ctx.adsterra, loc) : popOnly(ctx.adsterra, loc, path);
+  const title = fitTitle(fullTitle, 'Mechanica'), description = fitText(fullText), { loc, L, origin, assets } = ctx, S = L.site, sells = (ctx.pay || PAY).on, slot = ads || mech ? adxBlock(ctx.adsterra, loc) : popOnly(ctx.adsterra, loc, path);
   const alts = f ? ctx.locales.map((l) => [l, f(l)]) : null;
   const link = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${f('en')}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');

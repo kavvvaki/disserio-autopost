@@ -214,7 +214,7 @@ export default {
   "open": "Mở trình mô phỏng"
  },
  "sci": {
-  "title": "Cách thức hoạt động của mô hình rừng tảo bẹ: phương trình, nguồn, giới hạn",
+  "title": "Mô hình rừng tảo bẹ: phương trình, nguồn, giới hạn",
   "description": "Các phương trình, mọi hằng số kèm theo nguồn, so sánh với dữ liệu đã công bố và danh sách trung thực về những gì mô hình không thể thực hiện.",
   "h": "Cơ sở của các con số",
   "lead": "Mô hình có ba phương trình. Mỗi hằng số đều được đánh dấu: đã công bố, được suy ra, được khớp dữ liệu hoặc do chúng tôi giả định.",

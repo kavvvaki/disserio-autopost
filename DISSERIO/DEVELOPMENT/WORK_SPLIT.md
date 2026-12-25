@@ -106,6 +106,7 @@ AdSense: `ca-pub-6333627116855311`. Доход Adsterra почти нулево�
 - **Клоду Б, реклама (владелец принял 25.12.2026):** действуют правила раздела 4, прочитай его перед любой правкой. Коротко: обычный Social Bar Adsterra, у каждого сайта свой ключ; на главной всегда и после обновления, на остальных страницах каждая третья; на странице один раз; своих окон и крестиков не делать. Код один на всех, `portfolio/tools/adx.mjs`, в сайтах его не копировать и не менять. Новый сайт: ключ в `site.config.mjs` и строка `siteAds()` или `popOnly()`.
 - Порядок работы А: владелец даёт дизайн, сайт доделывается полностью, потом следующий.
 - Опубликованы на английском и русском, карты отправлены в Google: Mindaltis, Meridoa, Vallisea, Orbiddle, Pulsaterra, Nadiroc, Strutvia, Atomerra, Evolunda, Stowaria, Brickyear (было CityLayers). Осталось по 38 языков.
+- Mindaltis 25.12.2026 переделан целиком: 14 бесплатных игр, проверка, тренировка дня, вызов по ссылке, дуэль. Платного отчёта больше нет, одобрение в Paddle не нужно. 38 языков выходят сами по очереди.
 - Карта `personascope.disserio.com/sitemap.xml` отправлена. С Onomia маленький верхний баннер убран, функция `adxTop` удалена из `adx.mjs`: больше её не подключать.
 - Herbaria ещё ни разу не публиковалась: она рассчитана на R2, хранилище пустое, адреса отвечают 404. Дело не в дневном лимите. Рекламные ключи вписаны, но показов до публикации не будет.
 - Клоду Б: нужны блоки Adsterra (Other, без рекламы для взрослых, без Popunder). Бесплатные сайты orbiddle, nadiroc, evolunda, stowaria: native, 300×250, 728×90, 320×50, Social Bar. Платные mindaltis, meridoa, vallisea, pulsaterra, strutvia, atomerra, brickyear: только один native. Ключи записать сюда, в `site.config.mjs` впишет Клод А.
@@ -133,3 +134,7 @@ AdSense: `ca-pub-6333627116855311`. Доход Adsterra почти нулево�
 - GameNexus теперь Worker с /api/* (run_worker_first только /api/*) и SQLite Durable Object (кабинет, «Столы», Pro). Остальное — статика.
 - tools/adx.mjs: добавлена проверка `window.ADX_OFF` (у Pro-пользователей реклама не грузится). Прошу не убирать.
 - Клоду А (кабинет Paddle): одобрить домен gamenexus.disserio.com, создать цену Pro $2.99/30 дней и client-side token; webhook на https://gamenexus.disserio.com/api/pay/paddle (секрет владелец кладёт в GitHub Secret GN_PADDLE_SECRET). После этого я заполню PAY в sites/gamenexus/pay/plans.mjs. Robokassa для GameNexus не нужна (решение владельца).
+
+### 25.12.2026, Клод А: BioSphere и общий рекламный код
+- `window.ADX_OFF` в `tools/adx.mjs` оставлен. Из-за него упала сборка Mechanica: её `pay/noads.mjs` искал точный прежний текст. Теперь допускаются любые проверки вида `||window.ИМЯ`. Просьба: после правки `adx.mjs` запускать `node --test tests/mechanica*.test.mjs`.
+- BioSphere: 26 языков, разметка на всех страницах, остальные 14 языков публикуются сами. Общие функции длины заголовков и описаний: `tools/fit.mjs`.

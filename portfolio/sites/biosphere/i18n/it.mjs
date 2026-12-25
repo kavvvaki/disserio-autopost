@@ -214,7 +214,7 @@ export default {
   "open": "Apri il simulatore"
  },
  "sci": {
-  "title": "Come funziona il modello della foresta di kelp: equazioni, fonti, limiti",
+  "title": "Il modello della foresta di kelp: equazioni, fonti, limiti",
   "description": "Equazioni, ogni costante con la sua fonte, un confronto con i dati pubblicati e un elenco onesto di ciò che il modello non può fare.",
   "h": "Su cosa si basano i numeri",
   "lead": "Il modello ha tre equazioni. Ogni costante è contrassegnata: pubblicata, derivata, adattata o assunta da noi.",

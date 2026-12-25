@@ -214,7 +214,7 @@ export default {
   "open": "Abrir el simulador"
  },
  "sci": {
-  "title": "Cómo funciona el modelo del bosque de kelp: ecuaciones, fuentes y límites",
+  "title": "Modelo del bosque de kelp: ecuaciones, fuentes y límites",
   "description": "Ecuaciones, cada constante con su fuente, una comparación con datos publicados y una lista honesta de lo que el modelo no puede hacer.",
   "h": "En qué se basan los números",
   "lead": "El modelo tiene tres ecuaciones. Cada constante está marcada: publicada, derivada, ajustada o asumida por nosotros.",

@@ -16,7 +16,7 @@ const run = (key, paid = null) => { const w = {}, cls = []; vm.runInNewContext(p
 
 test('payments closed: no paid check on the page', () => { const h = page(false); assert.ok(!h.includes('mcPaid')); assert.ok(h.includes('adsbygoogle.js?client=')); assert.ok(h.includes('data-adx=')); });
 test('payments open: the check comes first and gates both networks', () => {
-  const h = page(true); assert.ok(h.indexOf('window.mcPaid=true') < h.indexOf('window.mcPaid||(function')); assert.ok(h.includes('navigator.webdriver||window.mcPaid)return;')); assert.ok(!/<script async src="https:\/\/pagead2/.test(h));
+  const h = page(true); assert.ok(h.indexOf('window.mcPaid=true') < h.indexOf('window.mcPaid||(function')); assert.match(h, /if\(!a\|\|navigator\.webdriver(\|\|window\.\w+)*\|\|window\.mcPaid\)return;/); assert.ok(!/<script async src="https:\/\/pagead2/.test(h));
 });
 test('only a live key hides ads', async () => {
   const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']), j = await crypto.subtle.exportKey('jwk', k.privateKey), key = (d) => makeKey({ plan: 'month', until: Date.now() + d, order: 'abcdef12' }, j);

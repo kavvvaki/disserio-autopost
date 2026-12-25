@@ -151,7 +151,7 @@ export default {
   }
  },
  "eco": {
-  "title": "Loutres de mer, oursins et kelp : le fonctionnement de la forêt de kelp",
+  "title": "Loutres de mer, oursins et kelp : comment vit la forêt marine",
   "description": "Qui mange qui dans une forêt de kelp, pourquoi les loutres de mer la protègent et pourquoi une forêt perdue ne revient pas d'elle-même.",
   "h": "Une forêt avec trois acteurs",
   "lead": "Au large de l'Alaska, le destin de la forêt sous-marine dépend d'une chaîne de trois maillons. Retirez le premier, et le dernier s'effondre.",
@@ -214,7 +214,7 @@ export default {
   "open": "Ouvrir le simulateur"
  },
  "sci": {
-  "title": "Fonctionnement du modèle de forêt de kelp : équations, sources, limites",
+  "title": "Le modèle de forêt de kelp : équations, sources, limites",
   "description": "Équations, chaque constante avec sa source, une comparaison avec des données publiées et une liste honnête de ce que le modèle ne peut pas faire.",
   "h": "Sur quoi reposent les chiffres",
   "lead": "Le modèle utilise trois équations. Chaque constante est marquée : publiée, dérivée, ajustée ou supposée par nous.",

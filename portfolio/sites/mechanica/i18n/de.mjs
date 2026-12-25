@@ -486,7 +486,7 @@ export default {
   ],
   "turn": "Rotorwinkel",
   "name": "Elektromotor",
-  "title": "Funktionsweise eines bürstenlosen Elektromotors: interaktives 3D-Modell",
+  "title": "So funktioniert ein bürstenloser Elektromotor: 3D-Modell",
   "description": "Beobachten Sie, wie der Strom durch die Wicklungen fließt und die Magnete mitzieht. Ändern Sie Spannung, Strom, Windungszahl und Polzahl und beobachten Sie Drehmoment, Drehzahl und Wärme.",
   "lead": "Drei Gruppen von Wicklungen schalten nacheinander, und die Magnete folgen. Solche Motoren treiben Elektroautos, Roller, Drohnen und Werkzeuge an.",
   "strokes": [
