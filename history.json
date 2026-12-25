@@ -2611,6 +2611,34 @@
    "palette": "blue",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-25T17:32+00:00",
+   "task": "ig_reel",
+   "lang": "kk",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Рецензия керек пе?",
+   "palette": "coral",
+   "service": "retsenziya",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-25T17:35+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Сделайте свой бизнес автопилотом",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -2847,7 +2875,9 @@
   "автопилот бизнеса без усилий",
   "дедлайн уже завтра",
   "бизнесіңізге автопилот шешімі",
-  "ваш бренд работает автоматически"
+  "ваш бренд работает автоматически",
+  "рецензия керек пе",
+  "сделайте свой бизнес автопилотом"
  ],
  "cf_budget": {
   "day": "2026-12-25",
@@ -4373,6 +4403,28 @@
    "palette": "blue",
    "idea": "Метафора цифрового маяка, который автономно излучает свет во все стороны, привлекая новых клиентов без участия владельца",
    "headline": "Ваш бренд работает автоматически"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-25",
+   "lang": "kk",
+   "service": "retsenziya",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "coral",
+   "idea": "motion",
+   "headline": "Рецензия керек пе?"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-25",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Цифровой маяк, который сам привлекает клиентов",
+   "headline": "Сделайте свой бизнес автопилотом"
   }
  ],
  "music": [
@@ -4392,6 +4444,7 @@
   "5cc87ace-2110-406f-8e65-eff572057e84",
   "394ae39d-127a-4989-8aee-9a1a78619c1b",
   "7ad25fea-23d1-4197-a1a0-b16d1d5c80c5",
-  "f3acf2f1-965e-4d50-99a4-43436f1c94fb"
+  "f3acf2f1-965e-4d50-99a4-43436f1c94fb",
+  "3b4580e1-1454-4b4c-a03a-e03bf4af0849"
  ]
 }
