@@ -63,3 +63,4 @@ footer a:hover{color:var(--tx)}
 .cyc li{min-width:0}.cyc li button{max-width:100%;overflow:hidden;text-overflow:ellipsis}@media(max-width:560px){.cyc li button{font-size:12.5px;padding-inline:2px}}
 [data-plans] .mu+.r{margin-top:20px}
 @media(max-width:480px){.bt{white-space:normal;padding-block:8px;line-height:1.25}.cyc li button{font-size:11.5px;letter-spacing:-.01em;padding-inline:0}}
+[data-plans] h2+.r{margin:14px 0 16px}[data-plans] .plans input{margin:0 0 6px;justify-self:start;align-self:flex-start}
