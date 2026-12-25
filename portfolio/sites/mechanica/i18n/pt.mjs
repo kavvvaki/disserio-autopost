@@ -1027,7 +1027,7 @@ export default {
   }
  },
  "home": {
-  "title": "Mechanica: um motor em funcionamento que você pode ver através e modificar",
+  "title": "Mechanica: um motor em funcionamento visto por dentro",
   "description": "Veja o interior de um motor em funcionamento em 3D. Oculte e isole peças, altere a compressão, o curso ou o sincronismo de válvulas e observe a resposta da pressão, potência e folgas.",
   "open": "Tudo sobre este motor",
   "next": "Outro mecanismo"

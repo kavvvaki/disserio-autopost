@@ -1,5 +1,6 @@
 // MECHANICA: working 3D mechanisms. The laboratory is the first page; every number works without 3D.
 import { SELLER, SELLER_KZ } from './pay/plans.mjs';
+import { PAY_DATA, KASPI_DATA, PADDLE_PRIVACY } from './pay/privacy.mjs';
 import EN from './i18n/en.mjs';
 import { numLoc } from './sim/numbers.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -25,8 +26,11 @@ export const urls = { home: (l) => `/${l}/`, mech: (M, l) => `/${l}/${M.slug}/`,
 const MARK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 20V5l9 8 9-8v15" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="13" r="2.6" fill="#eceff1"/></svg>';
 export const img = (k, w, h, alt = '', lazy = true) => `<img src="/img/${k}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
 
-export function shell(ctx, { title, description, path, f, body, ld = [], page = '', robots, mech, script, tail = '', ads = false }) {
-  const { loc, L, origin, assets } = ctx, S = L.site, sells = (ctx.pay || PAY).on, slot = ads || mech ? adxBlock(ctx.adsterra, loc) : popOnly(ctx.adsterra, loc, path);
+// Search results show about 60 characters of a title and 160 of a description: drop the brand from a long title, end a long description at a sentence or a word.
+export const fitTitle = (t) => (t.length > 65 ? t.replace(/ \| Mechanica$/, '') : t);
+export const fitText = (t, max = 165) => { if (t.length <= max) return t; const c = t.slice(0, max), end = Math.max(...['. ', '! ', '? ', '। '].map((x) => c.lastIndexOf(x))); return end >= 80 ? c.slice(0, end + 1) : `${c.slice(0, c.lastIndexOf(' ')).replace(/[\s,;:–-]+$/, '')}…`; };
+export function shell(ctx, { title: fullTitle, description: fullText, path, f, body, ld = [], page = '', robots, mech, script, tail = '', ads = false }) {
+  const title = fitTitle(fullTitle), description = fitText(fullText), { loc, L, origin, assets } = ctx, S = L.site, sells = (ctx.pay || PAY).on, slot = ads || mech ? adxBlock(ctx.adsterra, loc) : popOnly(ctx.adsterra, loc, path);
   const alts = f ? ctx.locales.map((l) => [l, f(l)]) : null;
   const link = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${f('en')}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
@@ -40,7 +44,7 @@ export function shell(ctx, { title, description, path, f, body, ld = [], page = 
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${origin}${path}">${link}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mechanica"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#101214"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#101214"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="manifest" href="/img/app.webmanifest">
 ${sub ? `<link rel="preload" href="/assets/fonts/inter-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>` : ''}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${sells ? paidCheck : ''}${ctx.adsense && ads ? adsenseTag(ctx.adsense, sells) : ''}
@@ -105,8 +109,9 @@ function mechanism(ctx, M) {
 function simple(ctx, p) {
   const { loc, L } = ctx, [h, ...ps] = L.pagesText[p]; let html = ps.map((x) => `<p>${esc(x)}</p>`).join('');
   if (p === 'terms') html += `<h2 id="refunds">${esc(L.pr.refunds)}</h2><p>${esc(L.pr.once)} ${esc(L.pr.back)} <a href="${urls.page(loc, 'pricing')}">${esc(L.nav.pricing)}</a></p><p>${esc(L.pr.seller)}: ${SELLER_KZ[loc] ? `<span>${esc(SELLER_KZ[loc])}</span>` : `<span lang="en" dir="ltr">${esc(SELLER)}</span>`}, <a href="mailto:info@soavtor.org">info@soavtor.org</a></p>`; // the refund promise belongs to the terms as well
+  if (p === 'privacy' && (ctx.pay || PAY).on) html += `<h2 id="payments">${esc(L.nav.pricing)}</h2><p>${esc(PAY_DATA[loc])} <a href="${PADDLE_PRIVACY}" rel="noopener">paddle.com</a></p>${(ctx.pay || PAY).ways.kaspi && KASPI_DATA[loc] ? `<p>${esc(KASPI_DATA[loc])}</p>` : ''}`;
   if (p === 'privacy' && ctx.adsterra) html = adPrivacy(html, loc, 'Mechanica'); // names both ad networks once both are on the page
-  return shell(ctx, { title: `${h} | Mechanica`, description: ps[0].slice(0, 160), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<div class="w txt"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple' });
+  return shell(ctx, { title: `${h} | Mechanica`, description: ps.join(' '), path: urls.page(loc, p), f: (l) => urls.page(l, p), body: `<div class="w txt"><h1>${esc(h)}</h1>${html}</div>`, page: 'simple', ld: [crumbLd(ctx, [[L.site.home, urls.home(loc)], [h, urls.page(loc, p)]]), { '@context': 'https://schema.org', '@type': { about: 'AboutPage', contact: 'ContactPage' }[p] || 'WebPage', name: h, description: fitText(ps.join(' ')), inLanguage: loc, url: `${ctx.origin}${urls.page(loc, p)}`, publisher: { '@type': 'Organization', name: 'Mechanica', url: `${ctx.origin}/`, logo: `${ctx.origin}/img/icon-512.png`, email: 'info@soavtor.org' } }] });
 }
 export function notFound(ctx) { const { loc, L } = ctx, [h, t, b] = L.nf; return shell(ctx, { title: `${h} | Mechanica`, description: t, path: `/${loc}/404/`, body: `<div class="w nf"><div><h1>${esc(h)}</h1><p class="lead">${esc(t)}</p><a class="bt o" href="${urls.home(loc)}">${esc(b)}</a></div>${img('nopiston', 620, 700, '', false)}</div>`, robots: 'noindex' }); }
 const pageUrls = (l) => [urls.home(l), ...MECHS.map((M) => urls.mech(M, l)), ...[...Object.keys(SECTIONS), ...PAGES].map((p) => urls.page(l, p))];

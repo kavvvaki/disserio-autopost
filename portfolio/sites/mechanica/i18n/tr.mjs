@@ -1027,7 +1027,7 @@ export default {
   }
  },
  "home": {
-  "title": "Mechanica: İçini görebileceğiniz ve değiştirebileceğiniz çalışan bir motor",
+  "title": "Mechanica: içini görebileceğiniz, çalışan bir motor",
   "description": "Çalışan bir motorun içini 3D olarak görün. Parçaları gizleyin ve izole edin, sıkıştırmayı, stroku veya supap zamanlamasını değiştirin; basınç, güç ve boşlukların nasıl değiştiğini izleyin.",
   "open": "Bu motor hakkında her şey",
   "next": "Başka bir mekanizma"

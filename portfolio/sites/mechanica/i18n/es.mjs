@@ -1027,7 +1027,7 @@ export default {
   }
  },
  "home": {
-  "title": "Mechanica: un motor en marcha que puedes ver a través de él y modificar",
+  "title": "Mechanica: un motor en marcha que puedes ver por dentro",
   "description": "Mira el interior de un motor en funcionamiento en 3D. Oculta e isola piezas, cambia la compresión, la carrera o la sincronización de las válvulas y observa cómo responden la presión, la potencia y las holguras.",
   "open": "Todo sobre este motor",
   "next": "Otro mecanismo"

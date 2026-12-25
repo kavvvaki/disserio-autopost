@@ -1027,7 +1027,7 @@ export default {
   }
  },
  "home": {
-  "title": "Mechanica: un motore in funzione che puoi vedere in trasparenza e modificare",
+  "title": "Mechanica: un motore in funzione, visto in trasparenza",
   "description": "Guarda l'interno di un motore in funzione in 3D. Nascondi o isola i componenti, cambia compressione, corsa o tempi di distribuzione e osserva la risposta di pressione, potenza e giochi.",
   "open": "Tutto su questo motore",
   "next": "Un altro meccanismo"
