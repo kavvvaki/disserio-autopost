@@ -4,7 +4,7 @@ name: deploy-personascope
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/personascope/**', 'portfolio/deploy/personascope/**', 'portfolio/tests/personascope.test.mjs', '.github/workflows/deploy-personascope.yml']
+    paths: ['portfolio/sites/personascope/**', 'portfolio/deploy/personascope/**', 'portfolio/tests/personascope.test.mjs', 'portfolio/tools/adx.mjs', '.github/workflows/deploy-personascope.yml']
   workflow_dispatch:
 concurrency: { group: deploy-personascope, cancel-in-progress: false }
 permissions: { contents: read }
