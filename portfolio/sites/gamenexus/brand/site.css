@@ -543,3 +543,4 @@ a.cv:hover{transform:translateY(-3px)}a.cv:hover .cv-img{transform:scale(1.05)}
 .credit{font-size:.74rem;color:var(--ink-3);margin-top:6px}.credit a{color:inherit}
 [hidden]{display:none!important}
 @media (max-width:1080px){.acc-grid>.acc-card.alt{order:-1}}
+:lang(vi){--disp:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}:lang(vi) :is(h1,h2,h3,.gc-t,.cv-t,.brand b){font-weight:900}
