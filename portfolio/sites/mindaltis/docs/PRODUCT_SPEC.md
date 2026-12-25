@@ -15,3 +15,11 @@ A free gym for the head: fourteen short browser games for reaction, attention, m
 - **Money**: advertising only. The earlier paid report is gone.
 
 Checks: `node tools/mindaltis/build.mjs`, `node --test tests/mindaltis-*.test.mjs`, `node tools/mindaltis/check.mjs <shots> ru,en games|modes|pages`.
+
+## Second set of tests (25 December 2026)
+
+- 25 tests instead of 14. New: an IQ-style test (40 tasks in 25 minutes or 12 in 8, eight kinds of tasks), fold, scales, gears, cubes, code, tower, hue, paint, clock, eye.
+- The IQ-style test never names an IQ score: there is no norm sample. It gives right answers, four areas and an explanation of every mistake.
+- Code: `engine/more.mjs` (tasks), `engine/show.mjs` (drawing), `more/i18n/<language>.mjs` (texts). A language without the file shows the earlier 14 games.
+- Checks: `tests/mindaltis-more.test.mjs`; `tools/mindaltis/check.mjs <out> <language> games|small|modes|pages [tests]`.
+- Payments are not connected. Prices wait for the owner's decision.
