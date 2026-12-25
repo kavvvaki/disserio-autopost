@@ -42,3 +42,7 @@ footer{background:var(--ink);color:var(--cream);padding:46px 0 60px}footer nav{d
 
 .oth{width:100%;border-collapse:collapse;margin-top:14px}.oth th,.oth td{text-align:start;padding:12px 14px 12px 0;border-bottom:2px solid #240a1622}.oth thead th{font-size:14px}.oth .me th,.oth .me td{font-weight:700;color:#a02c16}
 .wall.small b{font-size:12px}.wall.small li[aria-current] b{text-decoration:underline;text-underline-offset:4px}.wall.small li[aria-current] i{outline:3px solid var(--hot)}
+
+/* no 3D in this browser: a still view of Amsterdam instead of an empty field, and the note below the picture's middle */
+.map.still{background:linear-gradient(90deg,#e5472d 0,#e5472dcc 22%,#e5472d00 45%),linear-gradient(0deg,#e5472d 0,#e5472d 26%,#e5472d00 48%),url(/town.webp) 60% 20%/cover no-repeat}.map.still canvas{display:none}#map.still~#msg,#map.still #msg{inset:auto 24px 260px auto;max-width:300px;text-align:start;background:var(--g);padding:8px 12px}
+@media (min-width:900px){body.p-home,body.p-town{--offer:150px 24px auto auto}}

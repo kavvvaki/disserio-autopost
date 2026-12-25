@@ -7,5 +7,5 @@ export async function mine() { const s = store.get('city'); if (s && C.cities[s]
 export const PERIOD = { 1800: 0, 1850: 1801, 1914: 1851, 1939: 1915, 1967: 1940, 1975: 1968, 1981: 1976, 1989: 1982, 1999: 1990, 2007: 2000, 2024: 2008 };
 /** Words about the year of one building. */
 export const built = (D, k) => { const y = D.year[k]; if (D.kind[k] === 2) return ['?', T.unk]; if (D.kind[k] === 1) return PERIOD[y] ? [`${PERIOD[y]}–${y}`, fill(T.by, { a: PERIOD[y], b: y })] : [`< ${y}`, fill(T.before, { b: y })]; return [String(y), T.built]; };
-export const fail = (e) => { const m = $('#msg'); if (m) { m.hidden = false; m.textContent = /webgl2/.test(e.message) ? C.ui.gl : C.ui.fail; } $('.load')?.remove(); document.body.classList.add('live'); console.warn(e.message); };
+export const fail = (e) => { const m = $('#msg'); if (m) { m.hidden = false; m.textContent = /webgl2/.test(e.message) ? C.ui.gl : C.ui.fail; } $('.load')?.remove(); if (/webgl2/.test(e.message)) $('#map')?.classList.add('still'); document.body.classList.add('live'); console.warn(e.message); };
 export const view = (id, V) => { const [x, y, d, a, p] = V[id]; return { x, y, d: d * (innerWidth < 900 ? .72 : 1), a, p }; };

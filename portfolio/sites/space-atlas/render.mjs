@@ -201,6 +201,15 @@ const liveBox = (L, ra, dec) => `<section class="live" data-live data-ra="${ra}"
 // ---------- star page ----------
 // Two parts of one double star may share a name: their titles carry the catalogue number.
 const TWINS = {}; const twin = (loc) => (TWINS[loc] ||= (() => { const seen = new Set(), two = new Set(); for (const s of STARS) { const n = nameOf(s, loc); (seen.has(n) ? two : seen).add(n); } return two; })());
+const SAME = new Map();
+function sameName(loc) {
+  if (!SAME.has(loc)) {
+    const seen = new Set(), twice = new Set();
+    for (const s of STARS) { const n = nameOf(s, loc); if (seen.has(n)) twice.add(n); seen.add(n); }
+    SAME.set(loc, twice);
+  }
+  return SAME.get(loc);
+}
 function starPage(ctx, s) {
   const { loc, L } = ctx; const T = L.star; const c = CON[s.con]; const name = nameOf(s, loc); const cn = conName(s.con, loc);
   const ly = lyOf(s); const { cls, lum: lc } = spec(s); const temp = tempOf(s); const rad = radiusOf(s); const vis = visibility(s.dec);
@@ -234,8 +243,9 @@ function starPage(ctx, s) {
 </div>
 ${near.length ? `<section class="wrap"><h2>${esc(fill(T.near, { con: cn }))}</h2><ul class="cards">${near.map((x) => starCard(ctx, x)).join('')}</ul></section>` : ''}
 </article>`;
-  const title = fill(T.title, { name });
-  return shell(ctx, { title, description: fill(T.description, { name, desig: s.desig, con: cn, ly: lyTxt, mag: nf(loc, s.mag, 2) }), path: urls.star(loc, s), alts: alt(ctx, (l) => urls.star(l, s)), body, ld: [crumbLd(ctx, items), faqLd(qa)] });
+  // several components of one system share a name: the catalogue number keeps their titles apart
+  const own = sameName(loc).has(name) ? `${name} (${cats.split(',')[0] || s.desig})` : name;
+  return shell(ctx, { title: fill(T.title, { name: own }), description: fill(T.description, { name: own, desig: s.desig, con: cn, ly: lyTxt, mag: nf(loc, s.mag, 2) }), path: urls.star(loc, s), alts: alt(ctx, (l) => urls.star(l, s)), body, ld: [crumbLd(ctx, items), faqLd(qa)] });
 }
 function starCard(ctx, s) {
   const { loc, L } = ctx; const ly = lyOf(s); const t = tempOf(s);

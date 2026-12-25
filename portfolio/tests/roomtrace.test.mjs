@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { throughDoor, aroundCorner, standUp, maxLenAroundCorner } from '../sites/home-planner/app/fitcheck.js';
 import { threeLayouts, facts } from '../sites/home-planner/app/variants.js';
 import { standardRoom, ROOM_TYPES } from '../sites/home-planner/app/solver.js';
-import V2 from '../sites/home-planner/i18n/v2/index.mjs';
+import V2 from '../sites/home-planner/v2/index.mjs';
 import { route, ALL_LOCALES } from '../sites/home-planner/render.mjs';
 
 test('corner formula: rod round a 1 m × 1 m corner is (2·1^(2/3))^(3/2) ≈ 2.83 m', () => {
@@ -42,12 +42,12 @@ test('three layouts: distinct, every one passes all checks', () => {
   }
 });
 
-test('v2 strings: 14 locales, same keys and placeholders as English', () => {
+test('v2 strings: every locale, same keys and placeholders as English', () => {
   const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`]));
   const get = (o, k) => k.split('.').reduce((a, b) => a?.[b], o);
   const ph = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join();
   const ref = keys(V2.en);
-  assert.deepEqual(Object.keys(V2).sort(), [...ALL_LOCALES].sort());
+  for (const l of ALL_LOCALES) assert.ok(V2[l], l);
   for (const [l, o] of Object.entries(V2)) {
     assert.deepEqual(keys(o).sort(), [...ref].sort(), l);
     for (const k of ref) assert.equal(ph(get(o, k)), ph(get(V2.en, k)), `${l}.${k}`);

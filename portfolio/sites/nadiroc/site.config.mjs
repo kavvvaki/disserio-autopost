@@ -1,9 +1,12 @@
+import { readyLocales } from '../../tools/words.mjs';
 export default {
   id: 'nadiroc',
   host: 'nadiroc.disserio.com',
   brand: { name: 'Nadiroc' },
-  locales: ['en', 'ru'], // place names are ready for all 40, texts follow after the owner accepts the design
+  locales: await readyLocales(import.meta.url), // every complete translation
   defaultLocale: 'en',
+  still: 'core', // id of the 3D canvas: browsers without WebGL see brand/img/still.webp there
+  stillAt: '72%', // the part kept on a narrow screen
   indexable: true,
   delivery: 'assets',
   css: ['brand/fonts.css', 'brand/site.css'],

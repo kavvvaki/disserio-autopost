@@ -1,9 +1,12 @@
+import { readyLocales } from '../../tools/words.mjs';
 export default {
   id: 'atomerra',
   host: 'atomerra.disserio.com',
   brand: { name: 'Atomerra' },
-  locales: ['en', 'ru'], // other languages follow after the owner accepts the design
+  locales: await readyLocales(import.meta.url), // every complete translation
   defaultLocale: 'en',
+  still: 'mol', // id of the 3D canvas: browsers without WebGL see brand/img/still.webp there
+  stillAt: '78%', // the part kept on a narrow screen
   indexable: true,
   delivery: 'assets',
   css: ['brand/fonts.css', 'brand/site.css'],

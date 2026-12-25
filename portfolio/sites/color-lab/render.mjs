@@ -5,12 +5,15 @@ import X_EN from './extra/i18n/en.mjs';
 import X_RU from './extra/i18n/ru.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
-import HX from './i18n/hero.mjs';
+import H_EN from './hero/i18n/en.mjs';
+import H_RU from './hero/i18n/ru.mjs';
+import cfg from './site.config.mjs';
 import COLORS from './data/colors.json' with { type: 'json' };
 import { hexToRgb, rgbToHex, rgbToHsl, oklch, contrast, tints, shades, harmonies, simulate, CVD_TYPES, FAMILIES, textOn, fmt, distance, oklabToRgb } from './color.mjs';
 
-export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
+export const ALL_LOCALES = cfg.locales;
 const NATIVE = NAMES;
+const HX = { en: H_EN, ru: H_RU, ...(await loadWords(new URL('./hero/i18n/', import.meta.url))) };
 const EXTRA = { en: X_EN, ru: X_RU, ...(await loadWords(new URL('./extra/i18n/', import.meta.url))) };
 const PAGE_SLUGS = ['about', 'privacy', 'terms', 'contact'];
 export const TOOLS = { palette: 'palette-generator', contrast: 'contrast-checker', converter: 'color-converter', picker: 'image-color-picker', gradient: 'gradient-maker' };

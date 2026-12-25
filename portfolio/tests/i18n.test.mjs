@@ -11,7 +11,7 @@ const paths = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof 
 const enPaths = paths(en).filter((p) => !p.startsWith('ui.issues.'));
 const get = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
 
-test('14 locales present', () => assert.equal(locs.length, 14));
+test('at least the first 14 locales are present', () => assert.ok(locs.length >= 14));
 for (const loc of locs) {
   test(`locale ${loc} complete`, async () => {
     const L = (await import(new URL(`${loc}.mjs`, dir))).default;

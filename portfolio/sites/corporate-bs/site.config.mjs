@@ -1,8 +1,9 @@
+import { readyLocales } from '../../tools/words.mjs';
 export default {
   id: 'corporate-bs',
   host: 'corporatebs.disserio.com',
   brand: { name: 'Corporate BS' },
-  locales: ['en', 'ru'],
+  locales: await readyLocales(import.meta.url, ['i18n', 'words/i18n']), // every complete translation
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',

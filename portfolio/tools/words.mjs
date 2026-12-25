@@ -9,3 +9,11 @@ export async function loadWords(url) {
   const out = {}; for (const f of readdirSync(fileURLToPath(url))) { const l = /^([a-z]{2,3})\.mjs$/.exec(f)?.[1]; if (l && l !== 'en' && l !== 'ru') out[l] = (await import(new URL(f, url).href)).default; }
   return out;
 }
+// Languages of a site: English, Russian and every language whose files are all in place and have the same shape as the English ones.
+// A new translation goes live by adding its files; a half-translated or outdated one stays out of the build by itself.
+const keysOf = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keysOf(v, `${p}${k}.`) : [`${p}${k}`]));
+export async function readyLocales(base, folders = ['i18n'], first = ['en', 'ru']) {
+  const order = Object.keys(NATIVE), out = [...first]; const packs = await Promise.all(folders.map(async (f) => { const dir = new URL(`./${f}/`, base), en = keysOf((await import(new URL('en.mjs', dir).href)).default); return { dir, en, have: new Set(readdirSync(fileURLToPath(dir))) }; }));
+  for (const l of order) { if (out.includes(l) || !packs.every((p) => p.have.has(`${l}.mjs`))) continue; let ok = true; for (const p of packs) { const t = new Set(keysOf((await import(new URL(`${l}.mjs`, p.dir).href)).default)); if (p.en.some((k) => !t.has(k))) { ok = false; break; } } if (ok) out.push(l); }
+  return out;
+}
