@@ -1,1 +1,3 @@
 2026-12-25T17:06:35.410Z schema 62/62 stop 1042 tok 6.5/s 
+2026-12-25T17:24:31.962Z schema BROKEN Unexpected end of JSON input 0/39 length 6000 tok 6.0/s RAW {"0": "Gia za upande", "1": "Moja kwa kila gurudumu. Zote zinagusa gia ndogo zile zile, hivyo zote zinapata torki sawa.", "2": "Ikiwa moja itafeli: hakuna gurudumu litakalozunguka.", "3": "Shafti za ekseli", "4": "Hupitisha torki kutoka kwenye gia za upande kwenda kwenye magurudumu.", "5": "Ikiwa moja itavunjika: difrensha huru huacha kusukuma magurudumu yote mawili.", "6": "Magurudumu", "7": "Nuk
+2026-12-25T17:28:24.308Z schema 63/63 stop 988 tok 6.5/s 
