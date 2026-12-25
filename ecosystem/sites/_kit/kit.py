@@ -1,6 +1,7 @@
 """Общий каркас сайтов DISSERIO (только «семья»): <head>, шапка со знаком, язык, тема, подвал, формы заявок.
 Композиция, сетка, типографика, палитра и главное взаимодействие — у каждого сайта свои (ecosystem/sites/<uid>/).
 Сайт передаёт: uid, языки, токены обеих тем (для проверки контраста), шрифты, пункты меню и HTML страниц."""
+import re
 import hashlib, html, json, os, shutil, sys
 
 KIT = os.path.dirname(os.path.abspath(__file__))
@@ -111,6 +112,25 @@ GATE = {"bots": ".b-app", "dev": "#bench", "grow": ".g-app", "passport": ".pp-ap
 USED = []
 
 
+def fit_title(t, most=62):
+    """Поисковик обрезает заголовок около 60 знаков: сначала уходит имя бренда в конце, потом последние пункты перечня после двоеточия."""
+    wide = lambda x: sum(2 if re.match(r"[\u1100-\u11ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]", c) else 1 for c in x)
+    if wide(t) <= most: return t
+    t = re.sub(r"\s+\|\s+DISSERIO[^|]*$", "", t)
+    if wide(t) <= most: return t
+    cut = re.sub(r"\s+[—–]\s+[^—–]+$", "", t)
+    if cut != t and wide(cut) >= 24:
+        t = cut
+        if wide(t) <= most: return t
+    m = re.search(r"[:：]\s?", t)
+    if not m: return t
+    head, items = t[:m.start()], re.split(r"(?<=[،、，])\s?|(?<=,)\s+", t[m.end():])
+    while len(items) > 1 and wide(head + m.group(0) + " ".join(items)) > most: items.pop()
+    rest = re.sub(r"[,،、，]\s*$", "", " ".join(items))
+    full = head + m.group(0) + rest
+    return head if wide(full) > most + 8 and wide(head) > 18 else full
+
+
 def doc(*, site, lang, path, title, desc, body, robots, langs, ahash, nav=(), ld=(), extra_head="", body_class=""):
     """Полная страница. site: dict(uid, name{lang}, light, dark, fonts[preload], theme_color(light,dark))."""
     uid = site["uid"]; h = host(uid)
@@ -134,7 +154,7 @@ def doc(*, site, lang, path, title, desc, body, robots, langs, ahash, nav=(), ld
     tl, td = site.get("theme_color", (site["light"]["bg"], site["dark"]["bg"]))
     return f"""<!doctype html>
 <html lang="{lang}"{" dir=\"rtl\"" if lang in RTL else ""} data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}">
+<title>{E(fit_title(title))}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{canon}">{alts}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="https://{h}/assets/og.png">
 <meta name="theme-color" content="{tl}" media="(prefers-color-scheme: light)"><meta name="theme-color" content="{td}" media="(prefers-color-scheme: dark)">

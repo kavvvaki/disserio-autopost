@@ -9,6 +9,8 @@ import hashlib, html, json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "i18n"))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '_kit'))
+from kit import fit_title  # noqa: E402
 from strings import LANGS, RTL, NATIVE, REVIEWED, LOCALE, K as K0  # noqa: E402
 from strings_a import K as KA  # noqa: E402
 from strings_b import K as KB  # noqa: E402
@@ -260,7 +262,7 @@ def page(lang, mp, s, tools, robots, ahash):
 
     return f"""<!doctype html>
 <html lang="{lang}" dir="{"rtl" if rtl else "ltr"}" data-theme="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}">
+<title>{E(fit_title(title))}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="{canon}">{alts}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{OGL[lang]}"><meta property="og:image" content="https://{HOST}/assets/og.png">
 <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
