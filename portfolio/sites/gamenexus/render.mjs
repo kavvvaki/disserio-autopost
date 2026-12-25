@@ -524,7 +524,7 @@ function newCard(ctx, x) {
   const days = Math.max(0, Math.round((Date.now() - Date.parse(`${x.d}T12:00:00Z`)) / 864e5));
   const when = days === 0 ? S.news.today : fill(S.news.days, { n: days });
   const price = x.free ? `<b>${esc(S.deals.free)}</b>` : x.usd ? (x.usd[2] ? `<s>${esc(money(x.usd[1], 'USD', loc))}</s> <b>${esc(money(x.usd[0], 'USD', loc))}</b>` : `<b>${esc(money(x.usd[0], 'USD', loc))}</b>`) : '';
-  return `<li class="deal nw" data-days="${days}" data-on="${x.on || 0}" data-tilt><a class="deal-art" href="${esc(href)}"${ext}><img src="${esc(headerOf({ st: x.st, hd: x.hd }))}" alt="${esc(x.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="nw-when">${esc(when)}</span>${x.usd?.[2] ? `<span class="deal-pct">−${x.usd[2]}%</span>` : ''}</a>
+  return `<li class="deal nw" data-days="${days}" data-on="${x.on || 0}" data-tilt><a class="deal-art" href="${esc(href)}"${ext}><img src="${esc(x.img || headerOf({ st: x.st, hd: x.hd }))}" alt="${esc(x.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="nw-when">${esc(when)}</span>${x.usd?.[2] ? `<span class="deal-pct">−${x.usd[2]}%</span>` : ''}</a>
 <div class="deal-b"><a class="deal-t" href="${esc(href)}"${ext}>${esc(x.n)}</a><p class="deal-meta">${x.mc ? `<span class="mc ${mcTone(x.mc)}">${x.mc}</span>` : ''}${x.on ? `<span><i class="live"></i>${esc(compact(x.on, loc))}</span>` : ''}${x.g.map((k) => `<span>${esc((L.groups[k] || [k])[0])}</span>`).join('')}</p>
 ${x.about ? `<p class="nw-about" lang="en">${esc(x.about)}</p>` : ''}<p class="deal-price"${x.usd || x.free ? ` data-price="${x.st}"` : ''}>${price}</p>
 <div class="deal-cta"><a class="btn orange sm" href="https://store.steampowered.com/app/${x.st}/" rel="noopener nofollow" target="_blank">${esc(x.free ? S.deals.play : S.deals.buy)}</a>${x.free ? '' : `<a class="btn key sm" href="${esc(igUrl(x.n, loc))}" rel="sponsored nofollow noopener" target="_blank" title="${esc(L.v5.aff.note)}">${esc(S.deals.key)}</a>`}</div></div></li>`;
@@ -534,7 +534,7 @@ function newsPage(ctx) {
   const top = [...gs].filter((x) => Date.now() - Date.parse(x.d) < 31 * 864e5).sort((a, b) => b.on - a.on).slice(0, 3);
   const body = `${head3(ctx, S.h1, S.lead, S.t, STEAMNEW.at ? `<p class="hint">${esc(fill(v6(loc).deals.upd, { d: fmtSnap(loc, STEAMNEW.at) }))}</p>` : '', bigHero())}
 ${top.length ? `<ul class="deals best">${top.map((x) => newCard(ctx, x).replace('class="deal nw"', 'class="deal nw big"')).join('')}</ul>` : ''}
-<form class="dbar" data-nfilter onsubmit="return false"><div class="chips">${[['all', v6(loc).deals.chips.all], ['7', S.week], ['31', S.month]].map(([k, v], i) => `<label class="chip"><input type="radio" name="w" value="${k}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join('')}</div>
+<form class="dbar" data-nfilter onsubmit="return false"><div class="chips">${[['all', L.common.any], ['7', S.week], ['31', S.month]].map(([k, v], i) => `<label class="chip"><input type="radio" name="w" value="${k}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join('')}</div>
 <div class="dbar-r"><select name="s"><option value="on">${esc(L.v3.deals.sort.on)}</option><option value="d">${esc(S.t)}</option></select></div></form>
 <ul class="deals" data-ngrid>${gs.map((x) => newCard(ctx, x)).join('')}</ul>
 <p class="sec-note">${esc(L.v3.img || '')}</p>`;
