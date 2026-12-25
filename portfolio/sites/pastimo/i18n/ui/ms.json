@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Malay",
+  "og": "ms_MY"
+ },
+ "site": {
+  "tagline": "Cari hobi baru anda",
+  "skip": "Langkau ke kandungan",
+  "search": "Cari hobi…",
+  "lang": "Bahasa",
+  "my": "Hobi saya",
+  "menu": "Menu",
+  "nav": {
+   "home": "Utama",
+   "cats": "Kategori",
+   "top": "Hobi popular",
+   "match": "Padanan hobi",
+   "cheap": "Bawah $10"
+  },
+  "foot": {
+   "about": "Tentang",
+   "privacy": "Privasi",
+   "terms": "Terma",
+   "contact": "Hubungi",
+   "note": "Kos permulaan ialah anggaran kami untuk kit asas dalam dolar AS; harga di tempat anda mungkin berbeza.",
+   "part": "Sebahagian daripada Disserio"
+  }
+ },
+ "cats": {
+  "games": "Permainan dan teka-teki",
+  "art": "Seni dan kreativiti",
+  "craft": "Kraf dan pertukangan tangan",
+  "tech": "Teknologi dan pembuatan",
+  "music": "Muzik",
+  "sport": "Sukan dan aktiviti",
+  "nature": "Alam semula jadi dan berkebun",
+  "travel": "Pengembaraan dan luar rumah",
+  "cooking": "Masakan dan resipi",
+  "learn": "Pembelajaran dan perkembangan",
+  "collect": "Mengumpul"
+ },
+ "home": {
+  "title": "Pastimo: cari hobi baharu anda dalam masa 2 minit",
+  "description": "Enam soalan dan tiga hobi yang sesuai dengan bajet, rumah dan masa anda, berserta kos sebenar untuk bermula, kit permulaan dan pelan 30 hari. Percuma, tiada pendaftaran.",
+  "badge": "Terokai dunia hobi",
+  "h1a": "Bawa hobi baharu anda",
+  "h1b": "ke dunia nyata",
+  "lead": "Enam soalan dan tiga hobi yang sesuai dengan bajet, ruang dan masa anda. Berserta kos untuk bermula dan pelan untuk hujung minggu pertama.",
+  "go": "Mula padankan",
+  "how": "Bagaimana ia berfungsi?",
+  "s1": "{n} hobi",
+  "s1s": "berserta kos dan pelan",
+  "s2": "{n} kategori",
+  "s2s": "daripada catur hingga tembikar",
+  "s3": "Percuma",
+  "s3s": "tiada pendaftaran diperlukan",
+  "script": "Cari hobi anda!",
+  "popular": "Hobi popular",
+  "allCats": "Semua kategori",
+  "howT": "Cara ia berfungsi",
+  "how1": {
+   "0": "Jawab enam soalan",
+   "1": "Bajet, masa, ruang, sendiri atau berkumpulan, tangan atau minda, di rumah atau di luar."
+  },
+  "how2": {
+   "0": "Dapatkan tiga hobi",
+   "1": "Setiap satunya disertakan kos permulaan, tempoh nampak hasil dan tahap kesukaran."
+  },
+  "how3": {
+   "0": "Mula hujung minggu ini",
+   "1": "Kit permulaan terperinci dan pelan untuk 30 hari pertama, disimpan pada peranti anda."
+  },
+  "cheapT": "Mula dengan bawah $10",
+  "cheapAll": "Semua hobi murah",
+  "freeT": "Percuma untuk bermula",
+  "catsT": "Semak imbas mengikut kategori",
+  "quickT": "Pilih mengikut mood"
+ },
+ "card": {
+  "from": "daripada {p}",
+  "free": "percuma",
+  "first": "hasil pertama dalam {d}",
+  "hrs": "{n} j seminggu",
+  "lvl": {
+   "0": "senang",
+   "1": "sederhana",
+   "2": "perlukan latihan"
+  },
+  "pl": {
+   "h": "di rumah",
+   "o": "di luar",
+   "s": "studio atau kelab"
+  },
+  "so": {
+   "0": "",
+   "1": "sendiri",
+   "2": "bersama orang lain",
+   "3": "sendiri atau bersama orang lain"
+  },
+  "mo": {
+   "h": "tangan",
+   "m": "minda",
+   "b": "badan"
+  },
+  "top": "Teratas"
+ },
+ "days": {
+  "1": "sehari",
+  "3": "3 hari",
+  "7": "seminggu",
+  "14": "2 minggu",
+  "30": "sebulan"
+ },
+ "match": {
+  "title": "Padanan hobi: enam soalan | Pastimo",
+  "description": "Jawab enam soalan pantas dan dapatkan tiga hobi yang sesuai dengan bajet, masa dan ruang anda.",
+  "h1": "Cari hobi anda",
+  "lead": "Enam soalan, dua minit. Kami padankan daripada {n} hobi dan terangkan sebabnya.",
+  "q": {
+   "0": {
+    "0": "Berapakah bajet permulaan anda?",
+    "1": {
+     "0": "Tiada apa-apa",
+     "1": "Sehingga $30",
+     "2": "Sehingga $100",
+     "3": "Tidak kisah"
+    }
+   },
+   "1": {
+    "0": "Berapa banyak masa seminggu?",
+    "1": {
+     "0": "1–2 jam",
+     "1": "3–4 jam",
+     "2": "5 jam atau lebih"
+    }
+   },
+   "2": {
+    "0": "Di manakah anda ingin melakukannya?",
+    "1": {
+     "0": "Di rumah",
+     "1": "Di luar rumah",
+     "2": "Mana-mana pun boleh"
+    }
+   },
+   "3": {
+    "0": "Sendiri atau bersama orang lain?",
+    "1": {
+     "0": "Sendiri",
+     "1": "Bersama orang lain",
+     "2": "Mana-mana pun"
+    }
+   },
+   "4": {
+    "0": "Apakah yang anda mahu gunakan?",
+    "1": {
+     "0": "Tangan: buat benda",
+     "1": "Minda: fikir dan belajar",
+     "2": "Badan: bergerak"
+    }
+   },
+   "5": {
+    "0": "Berapa cepat anda mahukan hasil?",
+    "1": {
+     "0": "Hari ini",
+     "1": "Dalam masa seminggu dua",
+     "2": "Saya sabar"
+    }
+   }
+  },
+  "back": "Kembali",
+  "next": "Seterusnya",
+  "result": "Tiga hobi anda",
+  "why": "Sebab ia sesuai",
+  "again": "Mula semula",
+  "share": "Kongsi pilihan saya",
+  "copied": "Pautan disalin",
+  "save": "Tambah ke hobi saya",
+  "saved": "Dalam hobi saya",
+  "open": "Buka",
+  "fit": {
+   "budget": "ikut bajet anda",
+   "time": "ikut masa anda",
+   "place": "tempat yang betul",
+   "social": "geng yang anda mahu",
+   "mode": "apa yang anda nak guna",
+   "fast": "hasil pantas"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobi dengan kos permulaan | Pastimo",
+  "description": "{n} hobi dalam {c} beserta kos mula, masa seminggu dan pelan 30 hari.",
+  "lead": "{n} hobi. Disusun dari yang paling murah untuk bermula."
+ },
+ "list": {
+  "title": "Semua hobi: kos, masa dan pelan | Pastimo",
+  "description": "Setiap hobi di Pastimo berserta kos mula, jam seminggu, tahap sukar dan tempat melakukannya.",
+  "h1": "Hobi Top",
+  "lead": "{n} hobi dengan kos mula yang jujur. Tapis ikut citarasa anda.",
+  "f": {
+   "all": "Semua",
+   "cost": "Kos mula",
+   "c0": "Percuma",
+   "c30": "Sehingga $30",
+   "c100": "Sehingga $100",
+   "place": "Tempat",
+   "so": "Geng",
+   "mode": "Guna",
+   "cat": "Kategori"
+  },
+  "sort": {
+   "pop": "Popular",
+   "cheap": "Paling murah",
+   "fast": "Hasil paling cepat",
+   "easy": "Paling senang"
+  },
+  "count": "{n} hobi",
+  "none": "Tiada yang sesuai. Longgarkan tapisan.",
+  "search": "Cari ikut nama"
+ },
+ "cheap": {
+  "title": "Hobi bawah $10 & hobi percuma | Pastimo",
+  "description": "Hobi yang boleh dimulakan secara percuma atau bawah sepuluh dolar, lengkap dengan barang beli dan pelan bulan pertama.",
+  "h1": "Mula bawah $10",
+  "lead": "Tak perlu shopping besar. {n} hobi yang boleh anda mula minggu ni dengan $10 atau kurang."
+ },
+ "hobby": {
+  "title": "{h}: cara mula, kos dan pelan 30 hari | Pastimo",
+  "description": "{h}: apa yang anda perlukan untuk mula (sekitar {p}), berapa jam seminggu, bila nampak hasil, dan pelan bulan pertama.",
+  "facts": "Sekilas pandang",
+  "cost": "Kos mula",
+  "min": "paling minimum",
+  "ok": "mula selesa",
+  "time": "Masa seminggu",
+  "first": "Hasil pertama",
+  "lvl": "Tahap sukar",
+  "where": "Tempat",
+  "who": "Geng",
+  "kit": "Kit permulaan",
+  "kitLead": "Apa yang anda benar-benar perlukan untuk bulan pertama. Anggaran dalam US dolar.",
+  "total": "Jumlah",
+  "plan": "30 hari pertama anda",
+  "planLead": "Tanda langkah sambil jalan: progress kekal dalam peranti ini.",
+  "steps": {
+   "0": "Hari 1",
+   "1": "Hari 3",
+   "2": "Hari 7",
+   "3": "Hari 30"
+  },
+  "add": "Tambah ke hobi saya",
+  "added": "Dalam hobi saya",
+  "similar": "Hobi serupa",
+  "same": "Lagi dalam {c}",
+  "est": "anggaran",
+  "photo": "Gambar ilustrasi"
+ },
+ "my": {
+  "title": "Hobi saya | Pastimo",
+  "description": "Hobi dan progress anda, disimpan dalam peranti ini.",
+  "h1": "Hobi saya",
+  "lead": "Hobi yang anda pilih dan langkah yang telah dibuat. Disimpan dalam browser ini, tak perlu akaun.",
+  "empty": "Belum ada apa-apa lagi. Jawab match atau buka mana-mana hobi dan tambahnya.",
+  "go": "Mula match",
+  "done": "{d} daripada {t} langkah",
+  "remove": "Buang"
+ },
+ "pages": {
+  "about": {
+   "0": "Tentang Pastimo",
+   "1": "Pastimo bantu anda pilih hobi yang anda akan teruskan. Setiap hobi ada kos mula yang jujur, masa yang diambil dan pelan untuk bulan pertama. Sebahagian daripada keluarga laman web percuma Disserio."
+  },
+  "privacy": {
+   "0": "Privasi",
+   "1": "Pastimo tak perlukan akaun. Jawapan anda, hobi yang disimpan dan progress kekal dalam browser anda (localStorage) dan tidak akan dihantar kepada kami. Iklan daripada rakan kongsi mungkin guna kuki."
+  },
+  "terms": {
+   "0": "Terma",
+   "1": "Kos dan masa adalah anggaran untuk bantu anda rancang, bukan harga tetap atau janji. Semak peraturan keselamatan untuk hobi lasak dan luar, serta undang-undang tempatan untuk memancing, dron dan mencari makanan hutan."
+  },
+  "contact": {
+   "0": "Hubungi",
+   "1": "Tulis ke info@soavtor.org. Kami baca setiap mesej dan cepat betulkan kesilapan."
+  }
+ },
+ "nf": {
+  "title": "Halaman tidak jumpa | Pastimo",
+  "h1": "Halaman ni pergi cari hobi lain",
+  "lead": "Cuba match atau belek semua hobi.",
+  "home": "Utama"
+ }
+}

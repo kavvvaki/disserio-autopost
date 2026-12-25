@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Magyar",
+  "og": "hu_HU"
+ },
+ "site": {
+  "tagline": "Találd meg az új hobbid",
+  "skip": "Ugrás a tartalomra",
+  "search": "Hobbik keresése…",
+  "lang": "Nyelv",
+  "my": "Hobbijaim",
+  "menu": "Menü",
+  "nav": {
+   "home": "Főoldal",
+   "cats": "Kategóriák",
+   "top": "Legjobb hobbik",
+   "match": "Hobbi kvíz",
+   "cheap": "10 $ alatt"
+  },
+  "foot": {
+   "about": "Rólunk",
+   "privacy": "Adatvédelem",
+   "terms": "Feltételek",
+   "contact": "Kapcsolat",
+   "note": "Kezdő költségek becslések egy alap szettre dollárban; a helyi árak eltérhetnek.",
+   "part": "A Disserio része"
+  }
+ },
+ "cats": {
+  "games": "Játékok és rejtvények",
+  "art": "Művészet és kreativitás",
+  "craft": "Kézművesség és DIY",
+  "tech": "Tech és barkácsolás",
+  "music": "Zene",
+  "sport": "Sport és mozgás",
+  "nature": "Természet és kert",
+  "travel": "Utazás és szabadtér",
+  "cooking": "Főzés és receptek",
+  "learn": "Tanulás és fejlődés",
+  "collect": "Gyűjtés"
+ },
+ "home": {
+  "title": "Pastimo: találd meg az új hobbid 2 perc alatt",
+  "description": "Hat kérdés és három hobbi, ami illik a költségvetésedhez, otthonodhoz és idődhöz, a valós kezdési költséggel, kezdőszettel és 30 napos tervvel. Ingyenes, regisztráció nélkül.",
+  "badge": "Fedezd fel a hobbik világát",
+  "h1a": "Vedd át az új hobbit",
+  "h1b": "a polcról",
+  "lead": "Hat kérdés és három hobbi, ami passzol a büdzsédhez, a helyhez és az idődhöz. A kezdő árakkal és az első hétvégi tervvel.",
+  "go": "Irány a kvíz",
+  "how": "Hogyan működik?",
+  "s1": "{n} hobbi",
+  "s1s": "költségekkel és tervekkel",
+  "s2": "{n} kategória",
+  "s2s": "a sakktól a kerámiázásig",
+  "s3": "Ingyenes",
+  "s3s": "nem kell regisztrálni",
+  "script": "Találd meg a hobbid!",
+  "popular": "Népszerű hobbik",
+  "allCats": "Összes kategória",
+  "howT": "Így működik",
+  "how1": {
+   "0": "Vlaszolj hat kérdésre",
+   "1": "Költségvetés, idő, hely, egyedül vagy másokkal, kézzel vagy ésszel, otthon vagy kint."
+  },
+  "how2": {
+   "0": "Kapj három hobbit",
+   "1": "Mindegyiknél a kezdési költség, az első eredmény ideje és a nehézség."
+  },
+  "how3": {
+   "0": "Kezdd el ezen a hétvégén",
+   "1": "Pontos kezdőszett és egy terv az első 30 napra, elmentve az eszközödön."
+  },
+  "cheapT": "Kezdés 10 $ alatt",
+  "cheapAll": "Minden olcsó hobbi",
+  "freeT": "Ingyen kezdhető",
+  "catsT": "Böngészés kategória szerint",
+  "quickT": "Válassz hangulat szerint"
+ },
+ "card": {
+  "from": "{p} ártól",
+  "free": "ingyenes",
+  "first": "az első eredmény ekkor: {d}",
+  "hrs": "{n} óra hetente",
+  "lvl": {
+   "0": "könnyű",
+   "1": "közepes",
+   "2": "gyakorlást igényel"
+  },
+  "pl": {
+   "h": "otthon",
+   "o": "szabadban",
+   "s": "stúdióban vagy klubban"
+  },
+  "so": {
+   "0": "",
+   "1": "egyedül",
+   "2": "másokkal",
+   "3": "egyedül vagy másokkal"
+  },
+  "mo": {
+   "h": "kéz",
+   "m": "ész",
+   "b": "test"
+  },
+  "top": "Legjobb"
+ },
+ "days": {
+  "1": "egy nap",
+  "3": "3 nap",
+  "7": "egy hét",
+  "14": "2 hét",
+  "30": "egy hónap"
+ },
+ "match": {
+  "title": "Hobbi kvíz: hat kérdés | Pastimo",
+  "description": "Vlaszolj hat gyors kérdésre, és kapsz három hobbit, ami illik a büdzsédhez, idődhöz és a helyhez.",
+  "h1": "Találd meg a hobbid",
+  "lead": "Hat kérdés, két perc. {n} hobbi közül válogatunk és elmagyarázzuk miért.",
+  "q": {
+   "0": {
+    "0": "Mennyit tudsz költeni a kezdésre?",
+    "1": {
+     "0": "Semmit",
+     "1": "Legfeljebb 30 $",
+     "2": "Legfeljebb 100 $",
+     "3": "Mindegy"
+    }
+   },
+   "1": {
+    "0": "Mennyi időt hetente?",
+    "1": {
+     "0": "1–2 óra",
+     "1": "3–4 óra",
+     "2": "5 óra vagy több"
+    }
+   },
+   "2": {
+    "0": "Hol csinálnád?",
+    "1": {
+     "0": "Otthon",
+     "1": "A szabadban",
+     "2": "Bármelyik jó"
+    }
+   },
+   "3": {
+    "0": "Egyedül vagy másokkal?",
+    "1": {
+     "0": "Egyedül",
+     "1": "Másokkal",
+     "2": "Bármelyik"
+    }
+   },
+   "4": {
+    "0": "Mit szeretnél használni?",
+    "1": {
+     "0": "Kéz: alkoss dolgokat",
+     "1": "Ész: gondolkodj és tanulj",
+     "2": "Test: mozogj"
+    }
+   },
+   "5": {
+    "0": "Milyen gyorsan akarsz eredményt?",
+    "1": {
+     "0": "Ma",
+     "1": "Egy-két héten belül",
+     "2": "Türelmes vagyok"
+    }
+   }
+  },
+  "back": "Vissza",
+  "next": "Tovább",
+  "result": "A te három hobbid",
+  "why": "Miért illik hozzád",
+  "again": "Újrakezdés",
+  "share": "Megosztom a választásom",
+  "copied": "Link másolva",
+  "save": "Hozzáadás a hobbijaimhoz",
+  "saved": "A hobbijaim között",
+  "open": "Megnyitás",
+  "fit": {
+   "budget": "Beleillik a keretedbe",
+   "time": "Beleillik a hetedbe",
+   "place": "Megfelelő hely",
+   "social": "A kívánt társaság",
+   "mode": "Amit használni szeretnél",
+   "fast": "Gyors első eredmény"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobbi kezdési költségek | Pastimo",
+  "description": "{n} hobbi itt: {c}, kezdési költséggel, heti időigénnyel és 30 napos tervvel.",
+  "lead": "{n} hobbi. A legolcsóbbtól a legdrágábbitól kezdve."
+ },
+ "list": {
+  "title": "Összes hobbi: költségek, idő és tervek | Pastimo",
+  "description": "Minden hobbi a Pastimo oldalon kezdési költséggel, heti óraszámmal, nehézséggel és helyszínnel.",
+  "h1": "Népszerű hobbik",
+  "lead": "{n} hobbi korrekt kezdési költséggel. Szűrj arra, ami számodra fontos.",
+  "f": {
+   "all": "Mind",
+   "cost": "Kezdési költség",
+   "c0": "Ingyenes",
+   "c30": "30 $-ig",
+   "c100": "100 $-ig",
+   "place": "Helyszín",
+   "so": "Társaság",
+   "mode": "Használat",
+   "cat": "Kategória"
+  },
+  "sort": {
+   "pop": "Népszerű",
+   "cheap": "Legolcsóbb",
+   "fast": "Leggyorsabb eredmény",
+   "easy": "Legkönnyebb"
+  },
+  "count": "{n} hobbi",
+  "none": "Nincs találat. Lazíts a szűrőkön.",
+  "search": "Keresés név alapján"
+ },
+ "cheap": {
+  "title": "Hobbik 10 $ alatt és ingyenes hobbik | Pastimo",
+  "description": "Hobbik, amiket ingyen vagy tíz dollár alatt kezdhetsz el, bevásárlólistával és az első hónapra szóló tervvel.",
+  "h1": "Kezdés 10 $ alatt",
+  "lead": "Nincs szükség nagy bevásárlásra. {n} hobbi, amit ezen a héten elkezdesz 10 $-ból vagy kevesebbért."
+ },
+ "hobby": {
+  "title": "{h}: így kezdj hozzá, költségek és 30 napos terv | Pastimo",
+  "description": "{h}: mi kell a kezdéshez (kb. {p}), hány óra hetente, mikor jön az első eredmény, és egy terv az első hónapra.",
+  "facts": "Gyors áttekintés",
+  "cost": "Kezdési költség",
+  "min": "a minimális minimum",
+  "ok": "kényelmes kezdés",
+  "time": "Heti időráfordítás",
+  "first": "Első eredmény",
+  "lvl": "Nehézség",
+  "where": "Helyszín",
+  "who": "Társaság",
+  "kit": "Kezdőkészlet",
+  "kitLead": "Ami a ténylegesen az első hónaphoz kell. Becsült árak amerikai dollárban.",
+  "total": "Összesen",
+  "plan": "Az első 30 napod",
+  "planLead": "Pipáld ki a lépéseket haladás közben: a mentés ezen az eszközön marad.",
+  "steps": {
+   "0": "1. nap",
+   "1": "3. nap",
+   "2": "7. nap",
+   "3": "30. nap"
+  },
+  "add": "Hozzáadás a hobbijaimhoz",
+  "added": "A hobbijaim között",
+  "similar": "Hasonló hobbik",
+  "same": "Több itt: {c}",
+  "est": "becslés",
+  "photo": "Illusztráció"
+ },
+ "my": {
+  "title": "Hobbijaim | Pastimo",
+  "description": "A hobbijaid és a haladásod ezen az eszközön mentve.",
+  "h1": "Hobbijaim",
+  "lead": "Az általad választott hobbik és a teljesített lépések. Ebben a böngészőben mentve, fiók nélkül.",
+  "empty": "Itt még nincs semmi. Töltsd ki a tesztet, vagy nyiss meg egy hobbit és add hozzá.",
+  "go": "Teszt kitöltése",
+  "done": "{d} / {t} lépés",
+  "remove": "Eltávolítás"
+ },
+ "pages": {
+  "about": {
+   "0": "A Pastimoról",
+   "1": "A Pastimo segít kiválasztani egy olyan hobbit, amit valóban folytatni fogsz. Minden hobbihoz tartozik egy becsült kezdési költség, időigény és egy első hónapra szóló terv. A Disserio ingyenes weboldal-család tagja."
+  },
+  "privacy": {
+   "0": "Adatvédelem",
+   "1": "A Pastimo nem kér fiókot. A válaszaid, a mentett hobbik és a haladásod a böngésződben (localStorage) marad, és soha nem küldjük el nekünk. Partnereink hirdetései használhatnak sütiket."
+  },
+  "terms": {
+   "0": "Feltételek",
+   "1": "A költségek és az időtartamok csak becslések a tervezéshez, nem fix árak vagy ígéretek. Ellenőrizd a biztonsági szabályokat az aktív és szabadtéri hobbiknál, valamint a helyi törvényeket horgászat, drónok és gyűjtögetés esetén."
+  },
+  "contact": {
+   "0": "Kapcsolat",
+   "1": "Írj az info@soavtor.org címre. Minden üzenetet elolvasunk, és gyorsan javítjuk a hibákat."
+  }
+ },
+ "nf": {
+  "title": "Az oldal nem található | Pastimo",
+  "h1": "Ez az oldal elment hobbit keresni",
+  "lead": "Próbáld ki a tesztet, vagy böngészd az összes hobbit.",
+  "home": "Főoldal"
+ }
+}

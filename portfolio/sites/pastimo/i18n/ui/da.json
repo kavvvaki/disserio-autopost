@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Dansk",
+  "og": "da_DK"
+ },
+ "site": {
+  "tagline": "Find din nye hobby",
+  "skip": "Spring til indhold",
+  "search": "Søg efter hobbyer…",
+  "lang": "Sprog",
+  "my": "Mine hobbyer",
+  "menu": "Menu",
+  "nav": {
+   "home": "Hjem",
+   "cats": "Kategorier",
+   "top": "Populære hobbyer",
+   "match": "Hobby-matcher",
+   "cheap": "Under 70 kr."
+  },
+  "foot": {
+   "about": "Om",
+   "privacy": "Privatliv",
+   "terms": "Vilkår",
+   "contact": "Kontakt",
+   "note": "Startpriserne er vores skøn for et grundlæggende sæt i amerikanske dollars; priserne i dit område kan variere.",
+   "part": "En del af Disserio"
+  }
+ },
+ "cats": {
+  "games": "Spil og puslespil",
+  "art": "Kunst og kreativitet",
+  "craft": "Håndarbejde og DIY",
+  "tech": "Teknologi og maker-kultur",
+  "music": "Musik",
+  "sport": "Sport og bevægelse",
+  "nature": "Natur og have",
+  "travel": "Rejser og friluftsliv",
+  "cooking": "Madlavning og opskrifter",
+  "learn": "Læring og udvikling",
+  "collect": "Samling"
+ },
+ "home": {
+  "title": "Pastimo: find din nye hobby på 2 minutter",
+  "description": "Seks spørgsmål og tre hobbyer, der passer til dit budget, hjem og tid, med de reelle startomkostninger, et startkit og en 30-dages plan. Gratis, ingen tilmelding.",
+  "badge": "Opdag en verden af hobbyer",
+  "h1a": "Tag din nye hobby",
+  "h1b": "ud af skabet",
+  "lead": "Seks spørgsmål og tre hobbyer, der passer til dit budget, plads og tid. Med startomkostninger og en plan for den første weekend.",
+  "go": "Start matcheren",
+  "how": "Hvordan virker det?",
+  "s1": "{n} hobbyer",
+  "s1s": "med priser og planer",
+  "s2": "{n} kategorier",
+  "s2s": "fra skak til keramik",
+  "s3": "Gratis",
+  "s3s": "ingen tilmelding nødvendig",
+  "script": "Find din hobby!",
+  "popular": "Populære hobbyer",
+  "allCats": "Alle kategorier",
+  "howT": "Sådan fungerer det",
+  "how1": {
+   "0": "Svar på seks spørgsmål",
+   "1": "Budget, tid, plads, alene eller med andre, hænder eller hoved, inde eller ude."
+  },
+  "how2": {
+   "0": "Få tre hobbyer",
+   "1": "Hver med startpris, hvor hurtigt du ser et resultat, og hvor svær den er."
+  },
+  "how3": {
+   "0": "Kom i gang i denne weekend",
+   "1": "Et startkit og en plan for de første 30 dage, gemt på din enhed."
+  },
+  "cheapT": "Start for under 70 kr.",
+  "cheapAll": "Alle billige hobbyer",
+  "freeT": "Gratis at starte",
+  "catsT": "Gennemse efter kategori",
+  "quickT": "Vælg efter humør"
+ },
+ "card": {
+  "from": "fra {p}",
+  "free": "gratis",
+  "first": "første resultat om {d}",
+  "hrs": "{n} t om ugen",
+  "lvl": {
+   "0": "let",
+   "1": "middel",
+   "2": "kræver øvelse"
+  },
+  "pl": {
+   "h": "derhjemme",
+   "o": "udendørs",
+   "s": "studie eller klub"
+  },
+  "so": {
+   "0": "",
+   "1": "alene",
+   "2": "med andre",
+   "3": "alene eller med andre"
+  },
+  "mo": {
+   "h": "hænder",
+   "m": "hoved",
+   "b": "krop"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "om dagen",
+  "3": "3 dage",
+  "7": "om ugen",
+  "14": "2 uger",
+  "30": "en måned"
+ },
+ "match": {
+  "title": "Hobby-match: seks spørgsmål | Pastimo",
+  "description": "Svar på seks hurtige spørgsmål, og få tre hobbyer, der passer til dit budget, tid og plads.",
+  "h1": "Find din hobby",
+  "lead": "Seks spørgsmål, to minutter. Vi matcher ud fra {n} hobbyer og forklarer hvorfor.",
+  "q": {
+   "0": {
+    "0": "Hvor meget kan du bruge på at starte?",
+    "1": {
+     "0": "Ingenting",
+     "1": "Op til 200 kr.",
+     "2": "Op til 700 kr.",
+     "3": "Ligegyldigt"
+    }
+   },
+   "1": {
+    "0": "Hvor meget tid om ugen?",
+    "1": {
+     "0": "1-2 timer",
+     "1": "3-4 timer",
+     "2": "5 timer eller mere"
+    }
+   },
+   "2": {
+    "0": "Hvor vil du gøre det?",
+    "1": {
+     "0": "Derhjemme",
+     "1": "Udendørs",
+     "2": "Begge dele er fint"
+    }
+   },
+   "3": {
+    "0": "Alene eller med andre?",
+    "1": {
+     "0": "Alene",
+     "1": "Med andre",
+     "2": "Begge dele"
+    }
+   },
+   "4": {
+    "0": "Hvad vil du bruge?",
+    "1": {
+     "0": "Hænder: lav ting",
+     "1": "Hoved: tænk og lær",
+     "2": "Krop: bevæg dig"
+    }
+   },
+   "5": {
+    "0": "Hvor hurtigt vil du se et resultat?",
+    "1": {
+     "0": "I dag",
+     "1": "Inden for en uge eller to",
+     "2": "Jeg er tålmodig"
+    }
+   }
+  },
+  "back": "Tilbage",
+  "next": "Næste",
+  "result": "Dine tre hobbyer",
+  "why": "Hvorfor den passer",
+  "again": "Start forfra",
+  "share": "Del mit valg",
+  "copied": "Link kopieret",
+  "save": "Tilføj til mine hobbyer",
+  "saved": "I mine hobbyer",
+  "open": "Åbn",
+  "fit": {
+   "budget": "passer til dit budget",
+   "time": "passer til din uge",
+   "place": "det rette sted",
+   "social": "det selskab du vil have",
+   "mode": "det du vil bruge",
+   "fast": "hurtigt første resultat"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobbyer med startomkostninger | Pastimo",
+  "description": "{n} hobbyer inden for {c} med startpris, tidsforbrug om ugen og en 30-dages plan.",
+  "lead": "{n} hobbyer. Sorteret fra billigst at starte."
+ },
+ "list": {
+  "title": "Alle hobbyer: omkostninger, tid og planer | Pastimo",
+  "description": "Hver eneste hobby på Pastimo med startpris, timer om ugen, sværhedsgrad og hvor den foregår.",
+  "h1": "Top hobbyer",
+  "lead": "{n} hobbyer med ærlige startomkostninger. Filtrer efter det, der betyder noget for dig.",
+  "f": {
+   "all": "Alle",
+   "cost": "Startpris",
+   "c0": "Gratis",
+   "c30": "Op til $30",
+   "c100": "Op til $100",
+   "place": "Hvor",
+   "so": "Selskab",
+   "mode": "Brug",
+   "cat": "Kategori"
+  },
+  "sort": {
+   "pop": "Populære",
+   "cheap": "Billigste",
+   "fast": "Hurtigste resultat",
+   "easy": "Nemmeste"
+  },
+  "count": "{n} hobbyer",
+  "none": "Intet passer. Løsn et filter.",
+  "search": "Søg på navn"
+ },
+ "cheap": {
+  "title": "Hobbyer under $10 og gratis hobbyer | Pastimo",
+  "description": "Hobbyer du kan starte gratis eller for under ti dollars, med indkøbsliste og en plan for den første måned.",
+  "h1": "Start for under $10",
+  "lead": "Ingen store indkøbsture nødvendige. {n} hobbyer du kan starte i denne uge for $10 eller mindre."
+ },
+ "hobby": {
+  "title": "{h}: sådan kommer du i gang, pris og en 30-dages plan | Pastimo",
+  "description": "{h}: hvad du skal bruge for at starte (ca. {p}), hvor mange timer om ugen, hvornår du ser et resultat, og en plan for den første måned.",
+  "facts": "Overblik",
+  "cost": "Startpris",
+  "min": "absolut minimum",
+  "ok": "behagelig start",
+  "time": "Tid om ugen",
+  "first": "Første resultat",
+  "lvl": "Sværhedsgrad",
+  "where": "Hvor",
+  "who": "Selskab",
+  "kit": "Startpakke",
+  "kitLead": "Det du rent faktisk har brug for til den første måned. Estimat i US dollars.",
+  "total": "I alt",
+  "plan": "Dine første 30 dage",
+  "planLead": "Tjek trin af undervejs: dine fremskridt gemmes på denne enhed.",
+  "steps": {
+   "0": "Dag 1",
+   "1": "Dag 3",
+   "2": "Dag 7",
+   "3": "Dag 30"
+  },
+  "add": "Tilføj til mine hobbyer",
+  "added": "I mine hobbyer",
+  "similar": "Lignende hobbyer",
+  "same": "Mere i {c}",
+  "est": "estimat",
+  "photo": "Illustrativt billede"
+ },
+ "my": {
+  "title": "Mine hobbyer | Pastimo",
+  "description": "Dine hobbyer og dine fremskridt, gemt på denne enhed.",
+  "h1": "Mine hobbyer",
+  "lead": "Hobbyer du har valgt og de trin du har gennemført. Gemt i denne browser, ingen konto nødvendig.",
+  "empty": "Ingenting her endnu. Tag testen eller åbn en hobby og tilføj den.",
+  "go": "Tag testen",
+  "done": "{d} af {t} trin",
+  "remove": "Fjern"
+ },
+ "pages": {
+  "about": {
+   "0": "Om Pastimo",
+   "1": "Pastimo hjælper dig med at vælge en hobby, du rent faktisk holder fast i. Hver hobby har en ærlig startpris, hvor lang tid den tager, og en plan for den første måned. En del af Disserio-familien af gratis sider."
+  },
+  "privacy": {
+   "0": "Privatliv",
+   "1": "Pastimo kræver ingen konto. Dine svar, gemte hobbyer og fremskridt forbliver i din browser (localStorage) og sendes aldrig til os. Annoncer fra vores partnere kan bruge cookies."
+  },
+  "terms": {
+   "0": "Vilkår",
+   "1": "Priser og tidsforbrug er estimater for at hjælpe dig med at planlægge, ikke faste priser eller løfter. Tjek sikkerhedsregler for aktive hobbyer og udendørshobbyer samt lokale love for fiskeri, droner og sankning."
+  },
+  "contact": {
+   "0": "Kontakt",
+   "1": "Skriv til info@soavtor.org. Vi læser hver eneste besked og retter fejl hurtigt."
+  }
+ },
+ "nf": {
+  "title": "Siden blev ikke fundet | Pastimo",
+  "h1": "Denne side tog ud for at finde en hobby",
+  "lead": "Prøv testen eller gennemse alle hobbyer.",
+  "home": "Hjem"
+ }
+}

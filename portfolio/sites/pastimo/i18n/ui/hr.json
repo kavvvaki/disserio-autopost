@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Hrvatski",
+  "og": "hr_HR"
+ },
+ "site": {
+  "tagline": "Pronađi novi hobi",
+  "skip": "Priskoči na sadržaj",
+  "search": "Pretraži hobije…",
+  "lang": "Jezik",
+  "my": "Moji hobiji",
+  "menu": "Izbornik",
+  "nav": {
+   "home": "Početna",
+   "cats": "Kategorije",
+   "top": "Top hobiji",
+   "match": "Pronađi hobi",
+   "cheap": "Ispod $10"
+  },
+  "foot": {
+   "about": "O nama",
+   "privacy": "Privatnost",
+   "terms": "Uvjeti",
+   "contact": "Kontakt",
+   "note": "Početni troškovi su naša procjena za osnovni komplet u američkim dolarima; cijene u tvom gradu mogu se razlikovati.",
+   "part": "Dio projekta Disserio"
+  }
+ },
+ "cats": {
+  "games": "Igre i slušalice",
+  "art": "Umjetnost i kreativnost",
+  "craft": "Uradi sam i rukotvorine",
+  "tech": "Tehnologija i izrada",
+  "music": "Glazba",
+  "sport": "Sport i aktivnost",
+  "nature": "Priroda i vrt",
+  "travel": "Putovanja i boravak u prirodi",
+  "cooking": "Kuhanje i recepti",
+  "learn": "Učenje i razvoj",
+  "collect": "Sakupljanje"
+ },
+ "home": {
+  "title": "Pastimo: pronađi novi hobi u 2 minute",
+  "description": "Šest pitanja i tri hobija koja odgovaraju tvom budžetu, prostoru i vremenu, uz stvarni trošak za početak, početni komplet i plan za 30 dana. Besplatno, bez registracije.",
+  "badge": "Otkrij svijet hobija",
+  "h1a": "Uroni u svoj",
+  "h1b": "novi hobi",
+  "lead": "Šest pitanja i tri hobija koja odgovaraju tvom budžetu, prostoru i vremenu. Uz trošak za početak i plan za prvi vikend.",
+  "go": "Započni kviz",
+  "how": "Kako ovo radi?",
+  "s1": "{n} hobija",
+  "s1s": "s troškovima i planovima",
+  "s2": "{n} kategorija",
+  "s2s": "od šaha do lončarstva",
+  "s3": "Besplatno",
+  "s3s": "bez registracije",
+  "script": "Pronađi hobi!",
+  "popular": "Popularni hobiji",
+  "allCats": "Sve kategorije",
+  "howT": "Kako to funkcionira",
+  "how1": {
+   "0": "Odgovori na šest pitanja",
+   "1": "Budžet, vrijeme, prostor, sam ili u društvu, ruke ili glava, kod kuće ili vani."
+  },
+  "how2": {
+   "0": "Dobij tri hobija",
+   "1": "Svaki s troškom početka, vremenom do prvih rezultata i razinom težine."
+  },
+  "how3": {
+   "0": "Kreni ovog vikenda",
+   "1": "Početni komplet u cent točno i plan za prvih 30 dana, spremljeno na tvom uređaju."
+  },
+  "cheapT": "Kreni za manje od $10",
+  "cheapAll": "Svi jeftini hobiji",
+  "freeT": "Besplatno za početak",
+  "catsT": "Pregledaj po kategoriji",
+  "quickT": "Odaberi prema raspoloženju"
+ },
+ "card": {
+  "from": "od {p}",
+  "free": "besplatno",
+  "first": "prvi rezultat za {d}",
+  "hrs": "{n} h tjedno",
+  "lvl": {
+   "0": "lako",
+   "1": "srednje",
+   "2": "zahtijeva vježbu"
+  },
+  "pl": {
+   "h": "kod kuće",
+   "o": "vani",
+   "s": "u studiju ili klubu"
+  },
+  "so": {
+   "0": "",
+   "1": "sam",
+   "2": "s ekipom",
+   "3": "sam ili s drugima"
+  },
+  "mo": {
+   "h": "ruke",
+   "m": "glava",
+   "b": "tijelo"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "dan",
+  "3": "3 dana",
+  "7": "tjedan",
+  "14": "2 tjedna",
+  "30": "mjesec"
+ },
+ "match": {
+  "title": "Odabir hobija: šest pitanja | Pastimo",
+  "description": "Odgovori na šest brzih pitanja i dobi tri hobija koja odgovaraju tvom budžetu, vremenu i prostoru.",
+  "h1": "Pronađi hobi",
+  "lead": "Šest pitanja, dvije minute. Biramo iz {n} hobija i objašnjavamo zašto.",
+  "q": {
+   "0": {
+    "0": "Koliko možeš potrošiti za početak?",
+    "1": {
+     "0": "Ništa",
+     "1": "Do $30",
+     "2": "Do $100",
+     "3": "Nije važno"
+    }
+   },
+   "1": {
+    "0": "Koliko vremena tjedno?",
+    "1": {
+     "0": "1–2 sata",
+     "1": "3–4 sata",
+     "2": "5 sati ili više"
+    }
+   },
+   "2": {
+    "0": "Gdje bi to radio?",
+    "1": {
+     "0": "Kod kuće",
+     "1": "Vani",
+     "2": "Svejedno je"
+    }
+   },
+   "3": {
+    "0": "Sam ili s ljudima?",
+    "1": {
+     "0": "Sam",
+     "1": "S ekipom",
+     "2": "Svejedno"
+    }
+   },
+   "4": {
+    "0": "Što želiš koristiti?",
+    "1": {
+     "0": "Ruke: izrađuj stvari",
+     "1": "Glava: razmišljaj i uči",
+     "2": "Tijelo: kreći se"
+    }
+   },
+   "5": {
+    "0": "Koliko brzo želiš rezultate?",
+    "1": {
+     "0": "Danas",
+     "1": "U roku od tjedan ili dva",
+     "2": "Strpljiv sam"
+    }
+   }
+  },
+  "back": "Natrag",
+  "next": "Dalje",
+  "result": "Tvoja tri hobija",
+  "why": "Zašto ti odgovara",
+  "again": "Ispočetka",
+  "share": "Podijeli moj odabir",
+  "copied": "Poveznica kopirana",
+  "save": "Dodaj u moje hobije",
+  "saved": "U mojim hobijima",
+  "open": "Otvori",
+  "fit": {
+   "budget": "odgovara tvojem budžetu",
+   "time": "odgovara tvojem tjednu",
+   "place": "pravo mjesto",
+   "social": "ekipa kakvu želiš",
+   "mode": "ono što želiš koristiti",
+   "fast": "brzi prvi rezultat"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobi s troškovima pokretanja | Pastimo",
+  "description": "{n} hobija u {c} s troškom pokretanja, vremenom tjedno i 30-dnevnim planom.",
+  "lead": "{n} hobija. Sortirano od najjeftinijih za početak."
+ },
+ "list": {
+  "title": "Svi hobiji: troškovi, vrijeme i planovi | Pastimo",
+  "description": "Svaki hobi na Pastimo s troškom pokretanja, satima tjedno, težinom i mjestom izvođenja.",
+  "h1": "Top hobiji",
+  "lead": "{n} hobija s realnim troškom pokretanja. Filtriraj po onome što ti je važno.",
+  "f": {
+   "all": "Svi",
+   "cost": "Trošak pokretanja",
+   "c0": "Besplatno",
+   "c30": "Do $30",
+   "c100": "Do $100",
+   "place": "Gdje",
+   "so": "Ekipa",
+   "mode": "Upotreba",
+   "cat": "Kategorija"
+  },
+  "sort": {
+   "pop": "Popularno",
+   "cheap": "Najjeftinije",
+   "fast": "Najbrži rezultat",
+   "easy": "Najlakše"
+  },
+  "count": "{n} hobija",
+  "none": "Ništa ne odgovara. Opuusti filtere.",
+  "search": "Pretraži po nazivu"
+ },
+ "cheap": {
+  "title": "Hobiji ispod $10 i besplatni hobiji | Pastimo",
+  "description": "Hobiji koje možeš pokrenuti besplatno ili za manje od deset dolara, uz popis za kupovinu i plan za prvi mjesec.",
+  "h1": "Pokreni za manje od $10",
+  "lead": "Nema potrebe za velikim shoppingom. {n} hobija koje možeš početi ovaj tjedan za $10 ili manje."
+ },
+ "hobby": {
+  "title": "{h}: kako početi, trošak i 30-dnevni plan | Pastimo",
+  "description": "{h}: što ti treba za početak (oko {p}), koliko sati tjedno, kada vidiš rezultat i plan za prvi mjesec.",
+  "facts": "U kratko",
+  "cost": "Trošak pokretanja",
+  "min": "apsolutni minimum",
+  "ok": "udoban početak",
+  "time": "Vrijeme tjedno",
+  "first": "Prvi rezultat",
+  "lvl": "Težina",
+  "where": "Gdje",
+  "who": "Ekipa",
+  "kit": "Početni komplet",
+  "kitLead": "Ono što ti stvarno treba za prvi mjesec. Procjene u američkim dolarima.",
+  "total": "Ukupno",
+  "plan": "Tvojih prvih 30 dana",
+  "planLead": "Označavaj korake usput: napredak ostaje spremljen na ovom uređaju.",
+  "steps": {
+   "0": "1. dan",
+   "1": "3. dan",
+   "2": "7. dan",
+   "3": "30. dan"
+  },
+  "add": "Dodaj u moje hobije",
+  "added": "U mojim hobijima",
+  "similar": "Slični hobiji",
+  "same": "Još u {c}",
+  "est": "procjena",
+  "photo": "Ilustrativna slika"
+ },
+ "my": {
+  "title": "Moji hobiji | Pastimo",
+  "description": "Tvoji hobiji i napredak, spremljeni na ovom uređaju.",
+  "h1": "Moji hobiji",
+  "lead": "Hobiji koje si odabrao i koraci koje si obavio. Spremljeno u ovom pregledniku, račun nije potreban.",
+  "empty": "Ovdje još nema ničega. Riješi kviz ili otvori bilo koji hobi i dodaj ga.",
+  "go": "Riješi kviz",
+  "done": "{d} od {t} koraka",
+  "remove": "Ukloni"
+ },
+ "pages": {
+  "about": {
+   "0": "O projektu Pastimo",
+   "1": "Pastimo ti pomaže izabrati hobi koji ćeš stvarno zadržati. Svaki hobi ima realan trošak pokretanja, koliko vremena oduzima i plan za prvi mjesec. Dio obitelji besplatnih stranica Disserio."
+  },
+  "privacy": {
+   "0": "Privatnost",
+   "1": "Pastimo ne traži račun. Tvoji odgovori, spremljeni hobiji i napredak ostaju u tvom pregledniku (localStorage) i nikada se ne šalju nama. Oglasi naših partnera mogu koristiti kolačiće."
+  },
+  "terms": {
+   "0": "Uvjeti",
+   "1": "Troškovi i vremena su procjene koje ti pomažu u planiranju, a ne fiksne cijene ili obećanja. Provjeri sigurnosna pravila za aktivne hobije i hobije na otvorenom te lokalne zakone za ribolov, dronove i sakupljanje bilja."
+  },
+  "contact": {
+   "0": "Kontakt",
+   "1": "Piši na info@soavtor.org. Čitamo svaku poruku i brzo ispravljamo pogreške."
+  }
+ },
+ "nf": {
+  "title": "Stranica nije pronađena | Pastimo",
+  "h1": "Ova stranica je otišla tražiti hobi",
+  "lead": "Isprobaj kviz ili pregledaj sve hobije.",
+  "home": "Početna"
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Lietuvių",
+  "og": "lt_LT"
+ },
+ "site": {
+  "tagline": "Rask savo naują hobį",
+  "skip": "Pereiti prie turinio",
+  "search": "Ieškoti hobių...",
+  "lang": "Kalba",
+  "my": "Mano hobiai",
+  "menu": "Meniu",
+  "nav": {
+   "home": "Pradžia",
+   "cats": "Kategorijos",
+   "top": "Populiariausi hobiai",
+   "match": "Hobio paieška",
+   "cheap": "Iki 10 $"
+  },
+  "foot": {
+   "about": "Apie",
+   "privacy": "Privatumas",
+   "terms": "Taisyklės",
+   "contact": "Kontaktai",
+   "note": "Pradinės išlaidos yra mūsų įvertinimas pagrindiniam rinkiniui JAV doleriais; kainos jūsų mieste gali skirtis.",
+   "part": "„Disserio“ dalis"
+  }
+ },
+ "cats": {
+  "games": "Žaidimai ir galvosūkiai",
+  "art": "Menas ir kūryba",
+  "craft": "Rankdarbiai ir „pasidaryk pats“",
+  "tech": "Technologijos ir kūryba",
+  "music": "Muzika",
+  "sport": "Sportas ir aktyvumas",
+  "nature": "Gamta ir sodas",
+  "travel": "Kelionės ir gamta",
+  "cooking": "Maisto gaminimas ir receptai",
+  "learn": "Mokymasis ir tobulėjimas",
+  "collect": "Kolekcionavimas"
+ },
+ "home": {
+  "title": "Pastimo: rask naują hobį per 2 minutes",
+  "description": "Šeši klausimai ir trys hobiai,itinkantys tavo biudžetą, namus ir laiką, su tikra pradine kaina, rinkiniu ir 30 dienų planu. Nemokamai, be registracijos.",
+  "badge": "Atrask hobių pasaulį",
+  "h1a": "Išbandyk naują hobį",
+  "h1b": "paprastai",
+  "lead": "Šeši klausimai ir trys hobiai, atitinkantys tavo biudžetą, erdvę ir laiką. Su pradine kaina ir pirmojo savaitgalio planu.",
+  "go": "Pradėti paiešką",
+  "how": "Kaip tai veikia?",
+  "s1": "{n} hobiai",
+  "s1s": "su kainomis ir planais",
+  "s2": "{n} kategorijos",
+  "s2s": "nuo šachmatų iki keramikos",
+  "s3": "Nemokamai",
+  "s3s": "nereikia registruotis",
+  "script": "Rask savo hobį!",
+  "popular": "Populiarūs hobiai",
+  "allCats": "Visos kategorijos",
+  "howT": "Kaip tai veikia",
+  "how1": {
+   "0": "Atsakyk į šešis klausimus",
+   "1": "Biudžetas, laikas, erdvė, vienas ar su chebra, rankos ar galva, namie ar lauke."
+  },
+  "how2": {
+   "0": "Gauk tris hobius",
+   "1": "Kiekvienas su pradine kaina, greitu rezultatu ir sudėtingumu."
+  },
+  "how3": {
+   "0": "Pradėk šį savaitgalį",
+   "1": "Pradinis rinkinys iki dolerio ir 30 dienų planas, išsaugoti tavo įrenginyje."
+  },
+  "cheapT": "Pradėk už mažiau nei 10 $",
+  "cheapAll": "Visi pigūs hobiai",
+  "freeT": "Nemokama pradžia",
+  "catsT": "Naršyti pagal kategoriją",
+  "quickT": "Rinkis pagal nuotaiką"
+ },
+ "card": {
+  "from": "nuo {p}",
+  "free": "nemokamai",
+  "first": "pirmas rezultatas po {d}",
+  "hrs": "{n} val. per savaitę",
+  "lvl": {
+   "0": "lengva",
+   "1": "vidutiniška",
+   "2": "reikalauja praktikos"
+  },
+  "pl": {
+   "h": "namie",
+   "o": "lauke",
+   "s": "studijoje arba klube"
+  },
+  "so": {
+   "0": "",
+   "1": "vienas",
+   "2": "su chebra",
+   "3": "vienas arba su kitais"
+  },
+  "mo": {
+   "h": "rankos",
+   "m": "galva",
+   "b": "kūnas"
+  },
+  "top": "Populiarūs"
+ },
+ "days": {
+  "1": "dieną",
+  "3": "3 dienos",
+  "7": "savaitė",
+  "14": "2 savaitės",
+  "30": "mėnuo"
+ },
+ "match": {
+  "title": "Hobio paieška: šeši klausimai | Pastimo",
+  "description": "Atsakyk į šešis greitus klausimus ir gauk tris hobius, atitinkančius tavo biudžetą, laiką ir erdvę.",
+  "h1": "Rask savo hobį",
+  "lead": "Šeši klausimai, dvi minutės. Parenkame iš {n} hobių ir paaiškiname kodėl.",
+  "q": {
+   "0": {
+    "0": "Kiek gali skirti pradžiai?",
+    "1": {
+     "0": "Niekiek",
+     "1": "Iki 30 $",
+     "2": "Iki 100 $",
+     "3": "Nesvarbu"
+    }
+   },
+   "1": {
+    "0": "Kiek laiko skiri per savaitę?",
+    "1": {
+     "0": "1–2 valandas",
+     "1": "3–4 valandas",
+     "2": "5 valandas ar daugiau"
+    }
+   },
+   "2": {
+    "0": "Kur tuo užsiimsi?",
+    "1": {
+     "0": "Namie",
+     "1": "Lauke",
+     "2": "Bet kur"
+    }
+   },
+   "3": {
+    "0": "Vienas ar su chebra?",
+    "1": {
+     "0": "Vienas",
+     "1": "Su chebra",
+     "2": "Bet kaip"
+    }
+   },
+   "4": {
+    "0": "Ką nori naudoti?",
+    "1": {
+     "0": "Rankas: kurti daiktus",
+     "1": "Galvą: mąstyti ir mokytis",
+     "2": "Kūną: judėti"
+    }
+   },
+   "5": {
+    "0": "Kaip greitai nori rezultato?",
+    "1": {
+     "0": "Šiandien",
+     "1": "Per savaitę ar dvi",
+     "2": "Aš kantrus"
+    }
+   }
+  },
+  "back": "Atgal",
+  "next": "Toliau",
+  "result": "Tavo trys hobiai",
+  "why": "Kodėl tinka",
+  "again": "Pradėti iš naujo",
+  "share": "Bendrinti pasirinkimą",
+  "copied": "Nuoroda nukopijuota",
+  "save": "Pridėti prie mygtuko",
+  "saved": "Mano hobiuose",
+  "open": "Atidaryti",
+  "fit": {
+   "budget": "atitinka tavo biudžetą",
+   "time": "tilpa į tavo savaitę",
+   "place": "tinkama vieta",
+   "social": "norima kompanija",
+   "mode": "ką nori naudoti",
+   "fast": "greitas pirmasis rezultatas"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobiai su pradinėmis išlaidomis | Pastimo",
+  "description": "{n} hobiai kategorijoje {c} su pradine kaina, skiriamu laiku per savaitę ir 30 dienų planu.",
+  "lead": "{n} hobiai. Surūšiuoti nuo pigiausių pradėti."
+ },
+ "list": {
+  "title": "Visi hobiai: išlaidos, laikas ir planai | Pastimo",
+  "description": "Kiekvienas Pastimo hobis su pradine kaina, valandomis per savaitę, sudėtingumu ir vieta, kur tuo užsiimsi.",
+  "h1": "Populiarūs hobiai",
+  "lead": "{n} hobiai su sąžininga pradine kaina. Filtruok pagal tai, kas tau svarbu.",
+  "f": {
+   "all": "Visi",
+   "cost": "Pradinė kaina",
+   "c0": "Nemokamai",
+   "c30": "Iki $30",
+   "c100": "Iki $100",
+   "place": "Vieta",
+   "so": "Kompanija",
+   "mode": "Naudojimas",
+   "cat": "Kategorija"
+  },
+  "sort": {
+   "pop": "Populiarūs",
+   "cheap": "Pigiausi",
+   "fast": "Greičiausias rezultatas",
+   "easy": "Lengviausi"
+  },
+  "count": "{n} hobiai",
+  "none": "Nieko neatitiko. Sušvelnink filtrus.",
+  "search": "Ieškoti pagal pavadinimą"
+ },
+ "cheap": {
+  "title": "Hobiai iki $10 ir nemokami hobiai | Pastimo",
+  "description": "Hobiai, kuriuos gali pradėti nemokamai arba už mažiau nei dešimt dolerių, su reikalingais pirkiniais ir plano pirmajam mėnesiui gidu.",
+  "h1": "Pradėk už mažiau nei $10",
+  "lead": "Jokių didelių pirkinių. {n} hobiai, kuriuos gali pradėti šią savaitę už $10 ar mažiau."
+ },
+ "hobby": {
+  "title": "{h}: kaip pradėti, kaina ir 30 dienų planas | Pastimo",
+  "description": "{h}: ko reikia pradžiai (apie {p}), kiek valandų per savaitę, kada pamatysi rezultatą ir planas pirmajam mėnesiui.",
+  "facts": "Trumpai",
+  "cost": "Kaina pradžiai",
+  "min": "absoliutus minimumas",
+  "ok": "patogi pradžia",
+  "time": "Laikas per savaitę",
+  "first": "Pirmasis rezultatas",
+  "lvl": "Sudėtingumas",
+  "where": "Vieta",
+  "who": "Kompanija",
+  "kit": "Pradedančiųjų rinkinys",
+  "kitLead": "Ko iš tikrųjų reikia pirmajam mėnesiui. Kainos nurodytos JAV doleriais.",
+  "total": "Iš viso",
+  "plan": "Tavo pirmosios 30 dienų",
+  "planLead": "Žymėk atliktus žingsnius: eiga išsaugoma šiame įrenginyje.",
+  "steps": {
+   "0": "1 diena",
+   "1": "3 diena",
+   "2": "7 diena",
+   "3": "30 diena"
+  },
+  "add": "Pridėti prie myjų hobių",
+  "added": "Mano hobiuose",
+  "similar": "Panašūs hobiai",
+  "same": "Daugiau kategorijoje {c}",
+  "est": "apytikslė suma",
+  "photo": "Iliustracinė nuotrauka"
+ },
+ "my": {
+  "title": "Mano hobiai | Pastimo",
+  "description": "Tavo hobiai ir eiga, išsaugoti šiame įrenginyje.",
+  "h1": "Mano hobiai",
+  "lead": "Tavo pasirinkti hobiai ir atlikti žingsniai. Saugoma šioje naršyklėje, paskyros nereikia.",
+  "empty": "Čia kol kas tuščia. Atlik testą arba atidaryk bet kurį hobį ir pridėk jį.",
+  "go": "Atlikti testą",
+  "done": "{d} iš {t} žingsnių",
+  "remove": "Pašalinti"
+ },
+ "pages": {
+  "about": {
+   "0": "Apie Pastimo",
+   "1": "Pastimo padeda išsirinkti hobį, kurį tikrai norėsi tęsti. Kiekvienas hobis turi sąžiningą pradinę kainą, užima tam tikrą laiką ir turi planą pirmajam mėnesiui. Disserio nemokamų svetainių tinklo dalis."
+  },
+  "privacy": {
+   "0": "Privatumas",
+   "1": "Pastimo nereikalauja paskyros. Tavo atsakymai, išsaugoti hobiai ir eiga lieka tavo naršyklėje (localStorage) ir niekada nėra siunčiami mums. Mūsų partnerių reklamos gali naudoti slapukus."
+  },
+  "terms": {
+   "0": "Sąlygos",
+   "1": "Kainos ir laikas yra apytiksliai, skirti tik planavimui, o ne tikslios kainos ar pažadai. Žaisdamas aktyvius ar lauko hobius, laukis saugumo taisyklių, o žvejodamas, skraidindamas dronus ar renkantis gėrybes – vietinių įstatymų."
+  },
+  "contact": {
+   "0": "Kontaktai",
+   "1": "Rašyk į info@soavtor.org. Perskaitome kiekvieną žinutę ir greitai ištaisome klaidas."
+  }
+ },
+ "nf": {
+  "title": "Puslapis nerastas | Pastimo",
+  "h1": "Šis puslapis iškeliavo ieškoti hobio",
+  "lead": "Išbandyk testą arba peržiūrėk visus hobius.",
+  "home": "Pradžia"
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "name": "Română",
+  "og": "ro_RO"
+ },
+ "site": {
+  "tagline": "Găsește-ți noul hobby",
+  "skip": "Sari la conținut",
+  "search": "Caută hobby-uri...",
+  "lang": "Limbă",
+  "my": "Hobby-urile mele",
+  "menu": "Meniu",
+  "nav": {
+   "home": "Acasă",
+   "cats": "Categorii",
+   "top": "Top hobby-uri",
+   "match": "Potrivire hobby",
+   "cheap": "Sub 10$"
+  },
+  "foot": {
+   "about": "Despre",
+   "privacy": "Confidențialitate",
+   "terms": "Termeni",
+   "contact": "Contact",
+   "note": "Costurile de pornire sunt estimări pentru un kit de bază în dolari americani; prețurile din orașul tău pot diferi.",
+   "part": "Parte din Disserio"
+  }
+ },
+ "cats": {
+  "games": "Jocuri și puzzle-uri",
+  "art": "Artă și creativitate",
+  "craft": "Meșteșuguri și DIY",
+  "tech": "Tehnologie și creație",
+  "music": "Muzică",
+  "sport": "Sport și activitate",
+  "nature": "Natură și grădină",
+  "travel": "Călătorie și aer liber",
+  "cooking": "Gătit și rețete",
+  "learn": "Învățare și dezvoltare",
+  "collect": "Colecționare"
+ },
+ "home": {
+  "title": "Pastimo: găsește-ți noul hobby în 2 minute",
+  "description": "Șase întrebări și trei hobby-uri care se potrivesc bugetului, casei și timpului tău, cu costul real de pornire, un kit de start și un plan pe 30 de zile. Gratuit, fără înregistrare.",
+  "badge": "Descoperă o lume de hobby-uri",
+  "h1a": "Ia-ți noul hobby",
+  "h1b": "din fașă",
+  "lead": "Șase întrebări și trei hobby-uri care se potrivesc bugetului, spațiului și timpului tău. Cu costul de pornire și un plan pentru primul weekend.",
+  "go": "Începe testul",
+  "how": "Cum funcționează?",
+  "s1": "{n} hobby-uri",
+  "s1s": "cu costuri și planuri",
+  "s2": "{n} categorii",
+  "s2s": "de la șah la olărit",
+  "s3": "Gratuit",
+  "s3s": "fără înregistrare",
+  "script": "Găsește-ți hobby-ul!",
+  "popular": "Hobby-uri populare",
+  "allCats": "Toate categoriile",
+  "howT": "Cum funcționează",
+  "how1": {
+   "0": "Răspunde la șase întrebări",
+   "1": "Buget, timp, spațiu, singur sau cu oameni, mâini sau cap, acasă sau afară."
+  },
+  "how2": {
+   "0": "Primești trei hobby-uri",
+   "1": "Fiecare cu costul de pornire, cât de repede vezi un rezultat și cât de greu este."
+  },
+  "how3": {
+   "0": "Începe weekendul acesta",
+   "1": "Un kit de start la virgulă și un plan pentru primele 30 de zile, salvat pe dispozitivul tău."
+  },
+  "cheapT": "Începe cu sub 10$",
+  "cheapAll": "Toate hobby-urile ieftine",
+  "freeT": "Gratuit de început",
+  "catsT": "Răsfoiește după categorie",
+  "quickT": "Alege după dispoziție"
+ },
+ "card": {
+  "from": "de la {p}",
+  "free": "gratuit",
+  "first": "primul rezultat în {d}",
+  "hrs": "{n} ore pe săptămână",
+  "lvl": {
+   "0": "ușor",
+   "1": "mediu",
+   "2": "necesită practică"
+  },
+  "pl": {
+   "h": "acasă",
+   "o": "afară",
+   "s": "studio sau club"
+  },
+  "so": {
+   "0": "",
+   "1": "singur",
+   "2": "cu oameni",
+   "3": "singur sau cu alții"
+  },
+  "mo": {
+   "h": "mâini",
+   "m": "cap",
+   "b": "corp"
+  },
+  "top": "Top"
+ },
+ "days": {
+  "1": "o zi",
+  "3": "3 zile",
+  "7": "o săptămână",
+  "14": "2 săptămâni",
+  "30": "o lună"
+ },
+ "match": {
+  "title": "Potrivire hobby: șase întrebări | Pastimo",
+  "description": "Răspunde la șase întrebări rapide și primește trei hobby-uri care se potrivesc bugetului, timpului și spațiului tău.",
+  "h1": "Găsește-ți hobby-ul",
+  "lead": "Șase întrebări, două minute. Căutăm printre {n} hobby-uri și îți explicăm de ce.",
+  "q": {
+   "0": {
+    "0": "Cât poți cheltui pentru început?",
+    "1": {
+     "0": "Nimic",
+     "1": "Până la 30$",
+     "2": "Până la 100$",
+     "3": "Nu contează"
+    }
+   },
+   "1": {
+    "0": "Cât timp pe săptămână?",
+    "1": {
+     "0": "1–2 ore",
+     "1": "3–4 ore",
+     "2": "5 ore sau mai mult"
+    }
+   },
+   "2": {
+    "0": "Unde l-ai practica?",
+    "1": {
+     "0": "Acasă",
+     "1": "Afară",
+     "2": "Oricare e ok"
+    }
+   },
+   "3": {
+    "0": "Singur sau cu oameni?",
+    "1": {
+     "0": "Singur",
+     "1": "Cu oameni",
+     "2": "Oricare"
+    }
+   },
+   "4": {
+    "0": "Ce vrei să folosești?",
+    "1": {
+     "0": "Mâini: creează lucruri",
+     "1": "Cap: gândește și învață",
+     "2": "Corp: mișcă-te"
+    }
+   },
+   "5": {
+    "0": "Cât de repede vrei un rezultat?",
+    "1": {
+     "0": "Astăzi",
+     "1": "În o săptămână sau două",
+     "2": "Am răbdare"
+    }
+   }
+  },
+  "back": "Înapoi",
+  "next": "Înainte",
+  "result": "Cele trei hobby-uri ale tale",
+  "why": "De ce se potrivește",
+  "again": "O iau de la capăt",
+  "share": "Distribuie selecția mea",
+  "copied": "Link copiat",
+  "save": "Adaugă la hobby-urile mele",
+  "saved": "În hobby-urile mele",
+  "open": "Deschide",
+  "fit": {
+   "budget": "se potrivește cu bugetul tău",
+   "time": "se potrivește cu programul tău",
+   "place": "locul potrivit",
+   "social": "compania pe care o vrei",
+   "mode": "ce vrei să folosești",
+   "fast": "primul rezultat rapid"
+  }
+ },
+ "cat": {
+  "title": "{c}: hobby-uri cu costuri de pornire | Pastimo",
+  "description": "{n} hobby-uri în {c} cu costul de pornire, timpul pe săptămână și un plan pe 30 de zile.",
+  "lead": "{n} hobby-uri. Sortate de la cel mai ieftin de început."
+ },
+ "list": {
+  "title": "Toate hobby-urile: costuri, timp și planuri | Pastimo",
+  "description": "Fiecare hobby de pe Pastimo cu costul de pornire, orele pe săptămână, dificultatea și unde se practică.",
+  "h1": "Top hobby-uri",
+  "lead": "{n} hobby-uri cu un cost real de pornire. Filtrează după ce contează pentru tine.",
+  "f": {
+   "all": "Toate",
+   "cost": "Cost de pornire",
+   "c0": "Gratuit",
+   "c30": "Până la $30",
+   "c100": "Până la $100",
+   "place": "Unde",
+   "so": "Companie",
+   "mode": "Folosești",
+   "cat": "Categorie"
+  },
+  "sort": {
+   "pop": "Populare",
+   "cheap": "Cele mai ieftine",
+   "fast": "Cel mai rapid rezultat",
+   "easy": "Cele mai ușoare"
+  },
+  "count": "{n} hobby-uri",
+  "none": "Nimic potrivit. Mai alege din filtre.",
+  "search": "Caută după nume"
+ },
+ "cheap": {
+  "title": "Hobby-uri sub $10 și hobby-uri gratuite | Pastimo",
+  "description": "Hobby-uri pe care le poți începe gratuit sau cu mai puțin de zece dolari, cu ce trebuie să cumperi și un plan pentru prima lună.",
+  "h1": "Începe cu sub $10",
+  "lead": "Fără cumpărături majore. {n} hobby-uri pe care le poți începe săptămâna aceasta cu $10 sau mai puțin."
+ },
+ "hobby": {
+  "title": "{h}: cum să începi, costul și un plan pe 30 de zile | Pastimo",
+  "description": "{h}: ce îți trebuie pentru început (aprox. {p}), câte ore pe săptămână, când vezi un rezultat și un plan pentru prima lună.",
+  "facts": "Pe scurt",
+  "cost": "Cost de pornire",
+  "min": "minimul absolut",
+  "ok": "început confortabil",
+  "time": "Timp pe săptămână",
+  "first": "Primul rezultat",
+  "lvl": "Dificultate",
+  "where": "Unde",
+  "who": "Companie",
+  "kit": "Kit de start",
+  "kitLead": "De ce ai nevoie efectiv pentru prima lună. Estimări în dolari americani.",
+  "total": "Total",
+  "plan": "Primele tale 30 de zile",
+  "planLead": "Bifează pașii pe măsură ce avansezi: progresul rămâne salvat pe acest dispozitiv.",
+  "steps": {
+   "0": "Ziua 1",
+   "1": "Ziua 3",
+   "2": "Ziua 7",
+   "3": "Ziua 30"
+  },
+  "add": "Adaugă la hobby-urile mele",
+  "added": "În hobby-urile mele",
+  "similar": "Hobby-uri similare",
+  "same": "Mai multe în {c}",
+  "est": "estimare",
+  "photo": "Poză ilustrativă"
+ },
+ "my": {
+  "title": "Hobby-urile mele | Pastimo",
+  "description": "Hobby-urile și progresul tău, salvate pe acest dispozitiv.",
+  "h1": "Hobby-urile mele",
+  "lead": "Hobby-urile alese și pașii pe care i-ai făcut. Salvate în acest browser, fără cont necesar.",
+  "empty": "Nimic aici momentan. Fă testul de potrivire sau deschide orice hobby și adaugă-l.",
+  "go": "Găsește-ți hobby-ul",
+  "done": "{d} din {t} pași",
+  "remove": "Șterge"
+ },
+ "pages": {
+  "about": {
+   "0": "Despre Pastimo",
+   "1": "Pastimo te ajută să alegi un hobby de care te vei ține. Fiecare hobby are un cost real de pornire, timpul necesar și un plan pentru prima lună. Face parte din familia de site-uri gratuite Disserio."
+  },
+  "privacy": {
+   "0": "Confidențialitate",
+   "1": "Pastimo nu cere cont. Răspunsurile, hobby-urile salvate și progresul rămân în browserul tău (localStorage) și nu sunt trimise niciodată la noi. Reclamele partenerilor pot folosi cookie-uri."
+  },
+  "terms": {
+   "0": "Termeni",
+   "1": "Costurile și timpii sunt estimări pentru a te ajuta să planifici, nu prețuri fixe sau promisiuni. Verifică regulile de siguranță pentru hobby-urile active și în aer liber, precum și legile locale pentru pescuit, drone și cules."
+  },
+  "contact": {
+   "0": "Contact",
+   "1": "Scrie-ne la info@soavtor.org. Citim fiecare mesaj și remediem rapid greșelile."
+  }
+ },
+ "nf": {
+  "title": "Pagina nu a fost găsită | Pastimo",
+  "h1": "Pagina asta a plecat să-și găsească un hobby",
+  "lead": "Încearcă testul de potrivire sau răsfoiește toate hobby-urile.",
+  "home": "Acasă"
+ }
+}
