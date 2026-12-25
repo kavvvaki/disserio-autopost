@@ -102,7 +102,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
 <link rel="canonical" href="${canon}">${altLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Faunary"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${OG[loc]}"><meta property="og:image" content="${ogImage || `${origin}/og/${loc}.png`}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b100e">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant-${sub}-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

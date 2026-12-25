@@ -14,3 +14,4 @@ const visit = () => { const store = {}; return (pathname, type = 'navigate') => 
 test('home page: on every open and refresh, in every language', () => { const go = visit(); for (const p of ['/', '/ru/', '/ru/', '/pt/', '/zh-Hant/', '/index.html']) assert.equal(go(p), 1, p); assert.equal(go('/ru/', 'reload'), 1); });
 test('other pages: every third, a refresh always', () => { const go = visit(); go('/ru/'); assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => go(`/ru/p${i}/`)), [0, 0, 1, 0, 0, 1]); assert.equal(go('/ru/p7/'), 0); assert.equal(go('/ru/p7/', 'reload'), 1); });
 test('the first page of a visit shows it, whatever the page', () => assert.equal(visit()('/en/animals/lion/'), 1));
+test('a tap on the page never brings the ad up', () => { for (const x of ['touchstart', 'pointerdown', 'mousedown', "'click'"]) assert.ok(!src.includes(x), x); });
