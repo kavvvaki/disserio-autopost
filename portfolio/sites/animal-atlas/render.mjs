@@ -1,5 +1,6 @@
 // Faunary server-side renderer (Worker; importable in Node for tests). Async: entity data comes from static shards.
 import { adxBlock } from '../../tools/adx.mjs';
+import { QUIET } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import HERO from './i18n/hero.mjs';
 import { entitySlug, idFromSlug, shardOf, RANK } from './slug.mjs';
@@ -102,7 +103,7 @@ export function shell(ctx, { title, description, path, alts, body, ld = [], robo
 <link rel="canonical" href="${canon}">${altLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Faunary"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${OG[loc]}"><meta property="og:image" content="${ogImage || `${origin}/og/${loc}.png`}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b100e">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant-${sub}-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -125,7 +126,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 <button class="theme" type="button" data-theme-toggle aria-label="${esc(S.theme)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
 </div></div></header>
 <main id="main">${body}</main>
-${adxBlock(ctx.site?.adsterra, ctx.loc)}
+${QUIET.test(path) ? '' : adxBlock(ctx.site?.adsterra, ctx.loc)}
 <footer class="foot"><div class="wrap">
 <div class="foot-brand"><a class="logo" href="${urls.home(loc)}">${LOGO}<span>Faun<i>ary</i></span></a><p>${esc(S.tagline)}</p></div>
 <nav class="foot-groups">${SPECIES.map((g) => `<a href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${esc(L.groups[g][1])}</a>`).join('')}</nav>
