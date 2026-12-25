@@ -2,7 +2,7 @@ export default {
   id: 'mindaltis',
   host: 'mindaltis.disserio.com',
   brand: { name: 'Mindaltis' },
-  locales: ['en', 'ru'], // the other 38 are translated and published by themselves
+  locales: ['en', 'ru', 'es'], // the other 38 are translated and published by themselves
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',
