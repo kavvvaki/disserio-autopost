@@ -50,7 +50,7 @@ test('every page renders in every locale; ads follow the paid-site rules', async
     const r = await R.route({ locales: cfg.locales, loc, L: Ls[loc], assets: { 'site.css': '/a.css', 'app.js': '/a.js', [`g-${loc}.json`]: '/d.json' }, origin: 'https://gamenexus.disserio.com', adsterra: { native: 'n', b300: 'x', b728: 'y', b320: 'z', social: 's' } }, p);
     assert.ok(!r.status, `${p} → ${r.status}`);
     const text = r.html.replace(/<script[\s\S]*?<\/script>/g, '');
-    assert.ok(!/\{[a-z]+\}|undefined|NaN|\[object/.test(text), `${p}: leftovers`);
+    { const lo = text.match(/.{0,60}(\{[a-z]+\}|undefined|NaN|\[object).{0,30}/); assert.ok(!lo, `${p}: leftovers ${lo?.[0]}`); }
     assert.ok(r.html.includes('rel="canonical"') && (r.html.match(/hreflang=/g) || []).length >= cfg.locales.length, `${p}: canonical and hreflang`);
     const ad = (r.html.match(/data-adx='([^']+)'/) || [])[1];
     // Owner, 25.12.2026: ads visible on every page (banners + native + Social Bar), none on Pro, only the pop-up on the account page.

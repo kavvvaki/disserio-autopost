@@ -315,7 +315,8 @@ const loadPrices = async (r) => priceCache[r] || (priceCache[r] = C.prices?.[r] 
 const priceHtml = (p) => (p[2] ? `<s>${esc(money(p[1], p[3], C.loc))}</s> <b>${esc(money(p[0], p[3], C.loc))}</b>` : `<b>${esc(money(p[0], p[3], C.loc))}</b>`);
 async function paintPrices() {
   const els = $$('[data-price]'); if (!els.length) return; const P = await loadPrices(region());
-  for (const el of els) { const p = P[el.dataset.price]; if (p) el.innerHTML = priceHtml(p); const t = el.closest('[data-st]'); if (t && p) { t.dataset.p = p[0]; t.dataset.d = p[2]; } }
+  for (const el of els) { const p = P[el.dataset.price]; if (p) el.innerHTML = priceHtml(p); const t = el.closest('[data-st]'); if (t && p) { t.dataset.p = p[0]; t.dataset.d = p[2];
+    const pc = t.querySelector('[data-pct]'); if (pc) pc.textContent = `−${p[2]}%`; const sv = t.querySelector('[data-save]'); if (sv && el.dataset.saveTpl) sv.textContent = el.dataset.saveTpl.replace('%s', money(Math.max(0, p[1] - p[0]), p[3], C.loc)); } }
   $$('[data-region]').forEach((s) => { s.value = region(); });
   dealsRun?.();
 }
@@ -326,7 +327,11 @@ if (df) {
   const grid = $('[data-dgrid]'); const cnt = $('[data-dcount]'); const none = $('[data-dnone]'); const tpl = cnt.textContent.replace(/\d[\d\s.,\u00a0\u202f]*\d|\d/, '{n}');
   dealsRun = () => { const q = norm(df.q.value.trim()); const s = df.s.value; const items = $$('li[data-st]', grid);
     items.sort((a, b) => (s === 'p' ? +a.dataset.p - +b.dataset.p : s === 'on' ? +b.dataset.on - +a.dataset.on : s === 'mc' ? +b.dataset.mc - +a.dataset.mc : +b.dataset.d - +a.dataset.d));
-    let n = 0; for (const li of items) { const ok = (!q || norm(li.dataset.n).includes(q)) && +li.dataset.d > 0; li.hidden = !ok; if (ok) n++; grid.appendChild(li); }
+    const c = df.c?.value || 'all'; const b = +(df.b?.value || 0); // the budget is in US dollars: compared with the card's US price (data-usd), whatever region is shown
+    let n = 0; for (const li of items) { const d = +li.dataset.d, on = +li.dataset.on, mc = +li.dataset.mc;
+      const usd = +(li.dataset.usd || li.dataset.p);
+      const ok = (!q || norm(li.dataset.n).includes(q)) && d > 0 && (c !== 'd50' || d >= 50) && (c !== 'd75' || d >= 75) && (c !== 'mc' || mc >= 80) && (c !== 'hit' || on >= 1000) && (!b || usd <= b);
+      li.hidden = !ok; if (ok) n++; grid.appendChild(li); }
     cnt.textContent = fill(tpl, { n }); none.hidden = n > 0; };
   df.addEventListener('input', dealsRun); df.addEventListener('change', (e) => { if (!e.target.matches('[data-region]')) dealsRun(); });
 }
@@ -742,3 +747,72 @@ ${most.length ? `<h3>${esc(T4.most)}</h3><ul class="tiles">${most.map((g) => `<l
   const route = () => { const h = location.hash.slice(1); if (/^[a-z0-9]{10}$/.test(h)) tableView(h); else listView(); };
   addEventListener('hashchange', route); route();
 })();
+
+// v6 effects: 3D tilt with a light that follows the pointer (mouse and pen only; off for reduced motion).
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let cur = null, raf = 0;
+  const move = (e) => { const el = e.target.closest?.('[data-tilt]'); if (cur && cur !== el) { cur.classList.remove('tilting'); cur.style.setProperty('--rx', '0deg'); cur.style.setProperty('--ry', '0deg'); }
+    cur = el; if (!el) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const k = el.classList.contains('big') || el.classList.contains('pl-gotd') ? 4 : 6; el.classList.add('tilting');
+      el.style.setProperty('--ry', `${((x - 0.5) * k).toFixed(2)}deg`); el.style.setProperty('--rx', `${((0.5 - y) * k).toFixed(2)}deg`);
+      el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`); el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`); }); };
+  document.addEventListener('pointermove', move, { passive: true });
+  document.addEventListener('pointerleave', () => { if (cur) { cur.style.setProperty('--rx', '0deg'); cur.style.setProperty('--ry', '0deg'); cur.classList.remove('tilting'); cur = null; } });
+})();
+
+// Game of the day: the page may be cached, so the pick is redone from the day number in the visitor's browser.
+(async () => {
+  const box = $('[data-gotd]'); if (!box) return;
+  try { const ids = JSON.parse(box.dataset.gotd); if (!ids.length) return; const id = ids[Math.floor(Date.now() / 864e5) % ids.length];
+    const link = $('[data-gotd-link]', box); if (link?.getAttribute('href')?.includes(id)) return;
+    const D = await data(); const g = D.byId.get(id); if (!g) return; const m = g.m3;
+    $('[data-gotd-t]', box).textContent = g.title; if (g.page) link.href = `${C.urls.game}${g.s}/`; if (m && heroOf(m)) box.style.setProperty('--bg', `url('${heroOf(m)}')`);
+  } catch {}
+})();
+
+// v6 sign-in window (owner, 25.12.2026: "sign-in is inconvenient"): opens from the header and from every "sign in" link,
+// Steam in one click, nickname + password in one form, a passkey; the visitor stays on the page they were on.
+(() => {
+  const T = C.v6a; if (!T || !window.HTMLDialogElement) return;
+  const here = () => location.pathname + location.search + location.hash;
+  let dlg = null;
+  const open = async (tab = 'in') => {
+    const cfg = await apiCall('/api/config').catch(() => ({ steam: true }));
+    dlg?.remove(); dlg = document.createElement('dialog'); dlg.className = 'auth-dlg';
+    dlg.innerHTML = `<form method="dialog" class="ad-x"><button aria-label="${esc(T.close)}">✕</button></form><h2>${esc(T.title)}</h2><p class="ad-lead">${esc(T.lead)}</p>
+<a class="btn soc soc-steam lg wide" href="/api/auth/steam?back=${encodeURIComponent(here())}">${SOC_ICON.steam}<span>${esc(T.steam)}</span></a>
+${['discord', 'google'].filter((p) => cfg[p]).map((p) => `<a class="btn soc soc-${p} lg wide" href="/api/auth/${p}?back=${encodeURIComponent(here())}">${SOC_ICON[p]}<span>${esc(fill(V5.social.go, { p: PROV[p] }))}</span></a>`).join('')}
+${canPasskey() ? `<button type="button" class="btn glass lg wide" data-ad-pk>${esc(T.passkey)}</button>` : ''}
+<p class="ad-or"><span>${esc(T.or)}</span></p>
+<form class="ad-f" data-ad-f><label>${esc(T.nick)}<input name="nick" autocomplete="username" required maxlength="20" autocapitalize="none" spellcheck="false"></label>
+<label>${esc(T.pw)}<input name="password" type="password" autocomplete="current-password" required></label><p class="err" data-ad-err></p>
+<button class="btn violet lg wide" data-ad-go>${esc(T.in)}</button></form>
+<p class="ad-sw"><span data-ad-q>${esc(T.new)}</span> <button type="button" class="linkbtn" data-ad-sw>${esc(T.create)}</button></p>`;
+    document.body.appendChild(dlg); dlg.showModal();
+    let mode = 'login'; const f = $('[data-ad-f]', dlg);
+    const setMode = (m) => { mode = m; const reg = m === 'register'; $('[data-ad-go]', dlg).textContent = reg ? T.make : T.in; $('[data-ad-q]', dlg).textContent = reg ? '' : T.new; $('[data-ad-sw]', dlg).textContent = reg ? T.in : T.create;
+      f.nick.pattern = reg ? '[A-Za-z0-9_]{3,20}' : ''; f.password.minLength = reg ? 8 : 0; f.password.autocomplete = reg ? 'new-password' : 'current-password'; f.nick.title = reg ? (A4.nickHint || '') : ''; };
+    $('[data-ad-sw]', dlg).onclick = () => setMode(mode === 'login' ? 'register' : 'login'); if (tab === 'reg') setMode('register');
+    const done = async () => { await meLoad(true); await syncLib(); location.reload(); };
+    f.onsubmit = async (e) => { e.preventDefault(); const b = $('[data-ad-go]', dlg); b.disabled = true; $('[data-ad-err]', dlg).textContent = '';
+      try { const r = await apiCall(`/api/auth/${mode}`, 'POST', Object.fromEntries(new FormData(f)));
+        if (r.codes) { dlg.innerHTML = `<h2>${esc(A4.codesT)}</h2><p>${esc(A4.codesS)}</p><ol class="codes">${r.codes.map((c) => `<li><code>${esc(c)}</code></li>`).join('')}</ol><div class="row"><button type="button" class="btn soft" data-copy>${esc(A4.copy)}</button><button type="button" class="btn violet" data-done>${esc(A4.done)}</button></div>`;
+          $('[data-copy]', dlg).onclick = () => navigator.clipboard?.writeText(r.codes.join('\n')); $('[data-done]', dlg).onclick = done; }
+        else done();
+      } catch (er) { $('[data-ad-err]', dlg).textContent = errText(er); b.disabled = false; } };
+    const pk = $('[data-ad-pk]', dlg); if (pk) pk.onclick = async () => { try { await passkeyLogin(); done(); } catch (er) { if (er.name !== 'NotAllowedError') $('[data-ad-err]', dlg).textContent = errText(er); } };
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  };
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest?.('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey) return;
+    const u = new URL(a.href, location.href); if (u.origin !== location.origin || !/^\/[a-z]{2}\/account\/$/.test(u.pathname) || C.page === 'account') return;
+    e.preventDefault(); const me = await meLoad(); if (me) { location.href = a.href; return; } open();
+  });
+  window.gnSignIn = open;
+})();
+// New releases filter: this week / this month / all, sorted by date or by players.
+(() => { const f = $('[data-nfilter]'); if (!f) return; const grid = $('[data-ngrid]');
+  const run = () => { const w = +f.w.value || 0; const items = $$('li[data-days]', grid); if (f.s.value === 'on') items.sort((a, b) => b.dataset.on - a.dataset.on); else items.sort((a, b) => a.dataset.days - b.dataset.days);
+    for (const li of items) { li.hidden = !!w && +li.dataset.days > w; grid.appendChild(li); } };
+  f.addEventListener('change', run); })();

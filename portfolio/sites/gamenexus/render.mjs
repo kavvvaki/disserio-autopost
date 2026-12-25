@@ -12,10 +12,18 @@ import { coverOf, headerOf, heroOf, shot, shotCount, hlsOf, storeUrl, storeName,
 import { popOnly } from '../../tools/siteads.mjs';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`./data/${f}`, import.meta.url), 'utf8'));
+// v6 strings (owner, 25.12.2026): i18n/v6/<loc>.json, English fills any key a language still lacks.
+const V6DIR = new URL('./i18n/v6/', import.meta.url);
+const V6 = Object.fromEntries(readdirSync(V6DIR).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, V6DIR), 'utf8'))]));
+const merge = (a, b) => (a && typeof a === 'object' ? Object.fromEntries(Object.keys(a).map((k) => [k, merge(a[k], b?.[k])])) : typeof b === 'string' && b.trim() ? b : a);
+export const v6 = (loc) => merge(V6.en, V6[loc]);
 export const GAMES = load('games.json');
 export const TABLE = load('tabletop.json');
 export const UPCOMING = load('upcoming.json');
+// Steam new releases, refreshed daily in CI by data/steam_new.py (last 120 days).
+export const STEAMNEW = existsSync(new URL('./data/steam_new.json', import.meta.url)) ? load('steam_new.json') : { at: null, g: [] };
 export const MEDIA = existsSync(new URL('./data/media.json', import.meta.url)) ? load('media.json') : {};
+const ST_SLUG = new Map(Object.entries(MEDIA).filter(([, m]) => m.st).map(([id, m]) => [m.st, id]));
 // Mark which Steam art has a local copy in .media/ (built in CI by data/media_fetch.py; absent locally means CDN links).
 const MD = new URL('./.media/', import.meta.url);
 // photos checked by eye and left out: they show something other than the game being played
@@ -56,7 +64,7 @@ const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 export const urls = {
   home: (l) => `/${l}/`, game: (l, s) => `/${l}/game/${s}/`, tabletop: (l) => `/${l}/board-games/`, table: (l, s) => `/${l}/board-games/${s}/`,
   genre: (l, g) => `/${l}/genre/${g}/`, platform: (l, p) => `/${l}/platform/${p}/`, list: (l, k) => `/${l}/for/${k}/`, explore: (l) => `/${l}/explore/`,
-  calendar: (l) => `/${l}/coming-soon/`, account: (l) => `/${l}/account/`, tables: (l) => `/${l}/tables/`, top: (l) => `/${l}/top/`, deals: (l) => `/${l}/deals/`, play: (l) => `/${l}/play/`, guess: (l) => `/${l}/play/guess/`, hl: (l) => `/${l}/play/higher-lower/`, year: (l) => `/${l}/play/year/`, swipe: (l) => `/${l}/swipe/`, roulette: (l) => `/${l}/roulette/`, tier: (l) => `/${l}/tier-list/`, compare: (l) => `/${l}/compare/`, collection: (l) => `/${l}/my-games/`, catalog: (l) => `/${l}/games/`, pro: (l) => `/${l}/pro/`, page: (l, p) => `/${l}/${p}/`,
+  calendar: (l) => `/${l}/coming-soon/`, account: (l) => `/${l}/account/`, tables: (l) => `/${l}/tables/`, top: (l) => `/${l}/top/`, deals: (l) => `/${l}/deals/`, news: (l) => `/${l}/new/`, play: (l) => `/${l}/play/`, guess: (l) => `/${l}/play/guess/`, hl: (l) => `/${l}/play/higher-lower/`, year: (l) => `/${l}/play/year/`, swipe: (l) => `/${l}/swipe/`, roulette: (l) => `/${l}/roulette/`, tier: (l) => `/${l}/tier-list/`, compare: (l) => `/${l}/compare/`, collection: (l) => `/${l}/my-games/`, catalog: (l) => `/${l}/games/`, pro: (l) => `/${l}/pro/`, page: (l, p) => `/${l}/${p}/`,
 };
 const price = (loc) => (['ru', 'kk', 'uk'].includes(loc) ? `${PLANS.pro.kzt.toLocaleString('ru-RU')} ₸ · $${PLANS.pro.usd}` : `$${PLANS.pro.usd}`);
 const title = (g, loc) => { const t = (g.t && g.t[loc]) || g.n; return g.pmin ? t.charAt(0).toLocaleUpperCase(loc) + t.slice(1) : t; };
@@ -119,10 +127,10 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   const altLinks = al.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${path.replace(`/${loc}/`, '/en/')}">`;
   const langs = al.map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l] || l}</a>`).join('');
   const W = L.v3;
-  const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], [W.nav.play, urls.play(loc), 'play', 'joy'], [L.v4.nav.tables, urls.tables(loc), 'tables', 'users'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
+  const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], [v6(loc).news.t, urls.news(loc), 'news', 'spark'], [W.nav.play, urls.play(loc), 'play', 'joy'], [L.v4.nav.tables, urls.tables(loc), 'tables', 'users'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
   const tabs = [nav[0], nav[1], nav[4], nav[5], nav[8]];
   const cur = (k) => (page === k || (k === 'catalog' && page === 'game') || (k === 'tabletop' && page === 'table') || (k === 'explore' && ['genre', 'platform', 'list', 'calendar', 'tools', 'swipe', 'roulette', 'tier', 'compare'].includes(page)) || (k === 'play' && ['guess', 'hl', 'year'].includes(page)) ? ' aria-current="page"' : '');
-  const conf = { loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
+  const conf = { v6a: v6(loc).auth, loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
   const ad = NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? (POP_ONLY.has(page) ? { native: ctx.adsterra.native, b728: ctx.adsterra.b728, b300: ctx.adsterra.b300, b320: ctx.adsterra.b320, social: ctx.adsterra.social } : ctx.adsterra) : null, loc, { top: POP_ONLY.has(page) });
   const langBox = `<details class="lang"><summary aria-label="${esc(Nv.lang)}">${ico('globe')}<b>${NATIVE[loc] || loc}</b></summary><div class="lang-menu">${langs}</div></details>`;
   return `<!doctype html>
@@ -211,6 +219,18 @@ function heroSlides(ctx) {
   });
 }
 
+// "Today on GameNexus": four live facts and a game of the day (picked from the day number, so every visitor sees the same one;
+// the client re-picks after midnight UTC from the same list so a cached page never shows yesterday's).
+function pulse(ctx) {
+  const { loc, L } = ctx; const S = v6(loc).pulse; const hot = byOnline()[0]; const dl = [...deals()].filter((g) => MEDIA[g.id].on).sort((a, b) => MEDIA[b.id].usd[2] - MEDIA[a.id].usd[2])[0];
+  const pool = byOnline().filter((g) => MEDIA[g.id].hero).slice(0, 60); const day = Math.floor(Date.now() / 864e5); const gd = pool[day % Math.max(pool.length, 1)];
+  const fresh = [...GAMES].filter((g) => g.d <= new Date().toISOString().slice(0, 10) && MEDIA[g.id]).sort((a, b) => (a.d < b.d ? 1 : -1))[0];
+  const cell = (k, g, line) => g ? `<a class="pl-c" href="${gameHref(ctx, g)}"><img src="${esc(headerOf(MEDIA[g.id]) || coverOf(MEDIA[g.id])?.src || '')}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><small>${esc(k)}</small><b>${esc(title(g, loc))}</b><em>${line}</em></span></a>` : '';
+  return `<section class="sec pulse" data-pulse><div class="pl-gotd" data-tilt${gd ? ` style="--bg:url('${esc(heroOf(MEDIA[gd.id]))}')"` : ''} data-gotd='${esc(JSON.stringify(pool.map((g) => g.id)))}'>
+${gd ? `<a href="${gameHref(ctx, gd)}" data-gotd-link><small>${ico('crown')}${esc(S.gotd)}</small><b data-gotd-t>${esc(title(gd, loc))}</b><span>${esc(S.gotdLead)}</span></a>` : ''}</div>
+<div class="pl-row"><h2 class="pl-h">${ico('bolt')}${esc(S.t)}</h2>${cell(S.hot, hot, hot ? esc(fill(S.online, { n: compact(MEDIA[hot.id].on, loc) })) : '')}${cell(S.deal, dl, dl ? `<i class="pct">−${MEDIA[dl.id].usd[2]}%</i> ${priceLine(ctx, MEDIA[dl.id])}` : '')}${cell(S.fresh, fresh, fresh ? esc(fmtDate(loc, fresh.d)) : '')}</div></section>`;
+}
+
 function home(ctx) {
   const { loc, L } = ctx; const H = L.home; const V = L.v2; const W = L.v3;
   const q = { time: '60', mood: 'unwind', company: 'duo' };
@@ -235,7 +255,9 @@ ${quickQ(L, 'time', 'time', TIMES, q.time, 'clock')}${quickQ(L, 'mood', 'mood', 
 <section class="sec picks" data-deal aria-live="polite"><div class="sec-head"><h2>${ico('bolt')}${esc(V.quick.result)}</h2><button type="button" class="linkbtn" data-share>${esc(H.share)}</button></div><p class="deal-shared hint" data-shared hidden>${esc(H.shared)}</p><div class="picks-grid" data-cards>${first.map((g, i) => pickCard(ctx, g, q, i)).join('')}</div></section>
 <section class="sec"><div class="sec-head"><h2><i class="live"></i>${esc(W.online.t)}</h2><a class="more" href="${urls.top(loc)}">${esc(W.online.all)}${ARROW}</a></div><p class="sec-note">${esc(fill(W.online.s, { d: fmtSnap(loc, META.on) }))}</p>
 ${rail(ctx, online.map((g) => railTile(ctx, g, onLine(ctx, MEDIA[g.id]))).join(''))}</section>
-${hot.length ? `<section class="sec"><div class="sec-head"><h2>${ico('tag')}${esc(W.deals.home)}</h2><a class="more" href="${urls.deals(loc)}">${esc(W.deals.all)}${ARROW}</a></div>${rail(ctx, hot.map((g) => railTile(ctx, g, priceLine(ctx, MEDIA[g.id]))).join(''))}</section>` : ''}
+${pulse(ctx)}
+${(STEAMNEW.g || []).length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(v6(loc).news.home)}</h2><a class="more" href="${urls.news(loc)}">${esc(v6(loc).news.t)}${ARROW}</a></div><ul class="deals rowd">${[...STEAMNEW.g].filter((x) => Date.now() - Date.parse(x.d) < 31 * 864e5).sort((a, b) => b.on - a.on).slice(0, 4).map((x) => newCard(ctx, x)).join('')}</ul></section>` : ''}
+${hot.length ? `<section class="sec dealband"><div class="sec-head"><h2>${ico('tag')}${esc(v6(loc).deals.homeT)}</h2><a class="more" href="${urls.deals(loc)}">${esc(fill(v6(loc).deals.homeAll, { n: deals().length }))}${ARROW}</a></div><p class="sec-note">${esc(v6(loc).deals.homeLead)}</p><ul class="deals rowd">${[...deals()].filter((g) => MEDIA[g.id].on || MEDIA[g.id].rec).sort((a, b) => dealScore(b) - dealScore(a)).slice(0, 8).map((g) => dealCard(ctx, g)).join('')}</ul></section>` : ''}
 <section class="sec"><div class="sec-head"><h2>${ico('flame')}${esc(V.vibe.t)}</h2><a class="more" href="${urls.explore(loc)}">${esc(V.vibe.all)}${ARROW}</a></div>
 <div class="vibes">${VIBES.map((g) => `<a class="vibe" href="${urls.genre(loc, g)}"><img src="${IMG(`g-${g}`)}" alt="" loading="lazy" width="600" height="800"><span>${esc(L.groups[g][0])}<i>${ico('arrow')}</i></span></a>`).join('')}</div></section>
 <section class="sec playband"><div class="sec-head"><h2>${ico('joy')}${esc(W.play.h1)}</h2><a class="more" href="${urls.play(loc)}">${esc(W.play.t)}${ARROW}</a></div>
@@ -273,7 +295,7 @@ function gamePage(ctx, g) {
   const shorter = GAMES.filter((x) => x.id !== g.id && session(x) <= 20 && x.g.some((y) => g.g.includes(y))).slice(0, 6);
   const series = g.ser ? GAMES.filter((x) => x.ser === g.ser && x.id !== g.id).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 12) : [];
   const store = storeUrl(m); const sname = storeName(m);
-  const links = [store && `<a class="btn orange" href="${esc(store)}" rel="noopener nofollow" target="_blank">${esc(fill(W.game.buy, { store: sname }))}${ARROW}</a>`, g.p.includes('pc') || store ? `<a class="btn ig" href="${esc(igUrl(title(g, 'en'), loc))}" rel="sponsored nofollow noopener" target="_blank" title="${esc(L.v5.aff.note)}">${esc(L.v5.aff.buy)} · Instant Gaming</a>` : '', `<a class="btn glass sm" href="https://www.wikidata.org/wiki/${g.id}" rel="noopener" target="_blank">${esc(L.common.wikidata)}</a>`, `<a class="btn glass sm" href="${urls.compare(loc)}#${g.id}">${ico('scale')}${esc(W.game.compare)}</a>`, `<a class="btn glass sm" href="${urls.tier(loc)}#add=${g.id}">${ico('layers')}${esc(W.game.tier)}</a>`].filter(Boolean).join('');
+  const links = [store && `<a class="btn orange" href="${esc(store)}" rel="noopener nofollow" target="_blank">${esc(fill(W.game.buy, { store: sname }))}${ARROW}</a>`, (g.p.includes('pc') || store) && !m?.free ? `<a class="btn ig" href="${esc(igUrl(title(g, 'en'), loc))}" rel="sponsored nofollow noopener" target="_blank" title="${esc(L.v5.aff.note)}">${esc(L.v5.aff.buy)} · Instant Gaming</a>` : '', `<a class="btn glass sm" href="https://www.wikidata.org/wiki/${g.id}" rel="noopener" target="_blank">${esc(L.common.wikidata)}</a>`, `<a class="btn glass sm" href="${urls.compare(loc)}#${g.id}">${ico('scale')}${esc(W.game.compare)}</a>`, `<a class="btn glass sm" href="${urls.tier(loc)}#add=${g.id}">${ico('layers')}${esc(W.game.tier)}</a>`].filter(Boolean).join('');
   const bg = heroOf(m) || IMG(`g-${grp}`);
   const n = shotCount(m);
   const stats = [m?.mc && `<div class="stat"><span class="ring ${mcTone(m.mc)}" style="--v:${m.mc}"><b>${m.mc}</b></span><small>Metacritic</small></div>`, m?.on && `<div class="stat"><b class="big" data-countup="${m.on}">${esc(compact(m.on, loc))}</b><small><i class="live"></i>${esc(W.game.online)}</small></div>`, m?.rec && `<div class="stat"><b class="big">${esc(compact(m.rec, loc))}</b><small>${esc(W.game.reviews)}</small></div>`, m?.st && (m.usd || m.free) && `<div class="stat"><b class="big">${priceLine(ctx, m)}</b><small>${esc(W.game.price)}</small></div>`].filter(Boolean).join('');
@@ -455,17 +477,64 @@ ${lists.map(([k, gs, val], i) => `<section class="rank" role="tabpanel" id="p-${
   return shell(ctx, { title: `${T.h1} | GameNexus`, description: T.lead, path: urls.top(loc), body, page: 'top', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [T.t, urls.top(loc)]])] });
 }
 
+// Deals v6 (owner, 25.12.2026: "nobody understands what deals are"): says plainly that these are discounts on buying games,
+// shows old → new price, the percent and the saving large, and puts the buy buttons (Steam + a cheaper partner key) on every card.
+const dealScore = (g) => { const m = MEDIA[g.id]; return (m.usd?.[2] || 0) * Math.log10(10 + (m.on || 0) + (m.rec || 0) / 50); };
+function dealCard(ctx, g, big = false) {
+  const { loc, L } = ctx; const S = v6(loc).deals; const m = MEDIA[g.id]; const t = title(g, loc); const [now, was, pct] = m.usd;
+  const img = (big && heroOf(m)) || headerOf(m) || coverOf(m)?.src;
+  return `<li class="deal${big ? ' big' : ''}" data-st="${m.st}" data-d="${pct}" data-p="${now}" data-usd="${now}" data-on="${m.on || 0}" data-mc="${m.mc || 0}" data-n="${esc(t.toLowerCase())}" data-tilt>
+<a class="deal-art" href="${gameHref(ctx, g)}"><img src="${esc(img)}" alt="${esc(t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="deal-pct" data-pct>−${pct}%</span></a>
+<div class="deal-b"><a class="deal-t" href="${gameHref(ctx, g)}">${esc(t)}</a>
+<p class="deal-price" data-price="${m.st}" data-save-tpl="${esc(S.save.replace('{s}', '%s'))}"><s>${esc(money(was, 'USD', loc))}</s> <b>${esc(money(now, 'USD', loc))}</b></p>
+<p class="deal-save" data-save>${esc(fill(S.save, { s: money(was - now, 'USD', loc) }))}</p>
+<p class="deal-meta">${m.mc ? `<span class="mc ${mcTone(m.mc)}">${m.mc}</span>` : ''}${m.on ? `<span><i class="live"></i>${esc(compact(m.on, loc))}</span>` : ''}<span>${esc((L.groups[lead(g)] || [''])[0])}</span></p>
+<div class="deal-cta"><a class="btn orange sm" href="${esc(storeUrl(m))}" rel="noopener nofollow" target="_blank">${esc(S.buy)}</a><a class="btn key sm" href="${esc(igUrl(title(g, 'en'), loc))}" rel="sponsored nofollow noopener" target="_blank" title="${esc(L.v5.aff.note)}">${esc(S.key)}</a></div></div></li>`;
+}
 function dealsPage(ctx) {
-  const { loc, L } = ctx; const W = L.v3; const D = W.deals;
-  const gs = deals(); const free = withM((m) => m.free && m.on).sort((a, b) => MEDIA[b.id].on - MEDIA[a.id].on).slice(0, 18);
-  const dtile = (g) => { const m = MEDIA[g.id]; return `<li class="tile" data-st="${m.st}" data-d="${m.usd?.[2] || 0}" data-p="${m.usd?.[0] || 0}" data-on="${m.on || 0}" data-mc="${m.mc || 0}" data-n="${esc(title(g, loc).toLowerCase())}">${gcard(ctx, g)}<span class="tile-m">${priceLine(ctx, m)}</span><a class="ig-mini" href="${esc(igUrl(title(g, 'en'), loc))}" rel="sponsored nofollow noopener" target="_blank">${esc(L.v5.aff.cheaper)}</a></li>`; };
-  const body = `${head3(ctx, D.h1, D.lead, D.t, `<p class="hint" data-upd>${esc(fill(D.upd, { d: fmtSnap(loc, META.pr || META.on) }))}</p>`, bigHero())}
-<form class="fbar" data-dfilter onsubmit="return false"><input type="search" name="q" placeholder="${esc(D.search)}" aria-label="${esc(D.search)}"><select name="s" aria-label="${esc(L.catalog.filters)}">${Object.entries(D.sort).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select>${regionSel(ctx)}</form>
-<p class="count" data-dcount>${esc(fill(L.genre.count, { n: gs.length }))}</p>
+  const { loc, L } = ctx; const W = L.v3; const D = W.deals; const S = v6(loc).deals;
+  const gs = deals(); const max = Math.max(0, ...gs.map((g) => MEDIA[g.id].usd[2]));
+  const best = [...gs].filter((g) => MEDIA[g.id].on || MEDIA[g.id].rec).sort((a, b) => dealScore(b) - dealScore(a)).slice(0, 3);
+  const free = withM((m) => m.free && m.on).sort((a, b) => MEDIA[b.id].on - MEDIA[a.id].on).slice(0, 18);
+  const caps = [500, 1000, 2000];
+  const body = `<header class="dhero"><img src="${esc(bigHero() || '')}" alt="" referrerpolicy="no-referrer"><div class="dh-in"><p class="crumb"><a href="${urls.home(loc)}">GameNexus</a> / ${esc(D.t)}</p>
+<p class="dh-k">${ico('tag')}${esc(S.kicker)}</p><h1>${esc(S.h1)}</h1><p class="lead">${esc(fill(S.lead, { max }))}</p>
+<ul class="dh-stats"><li><b data-countup="${gs.length}">${gs.length}</b><span>${esc(fill(S.count, { n: '' }).trim())}</span></li><li><b>−${max}%</b><span>${esc(fill(S.upto, { n: max }).replace(`−${max}%`, '').trim() || D.sort.d)}</span></li><li><span data-upd>${esc(fill(S.upd, { d: fmtSnap(loc, META.pr || META.on) }))}</span></li></ul></div></header>
+${best.length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(S.best)}</h2></div><p class="sec-lead">${esc(S.bestLead)}</p><ul class="deals best">${best.map((g) => dealCard(ctx, g, true)).join('')}</ul></section>` : ''}
+<form class="dbar" data-dfilter onsubmit="return false">
+<div class="chips" role="radiogroup">${Object.entries(S.chips).map(([k, v], i) => `<label class="chip"><input type="radio" name="c" value="${k}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join('')}</div>
+<div class="dbar-r"><input type="search" name="q" placeholder="${esc(D.search)}" aria-label="${esc(D.search)}">
+<label class="budget">${esc(S.budget)} <select name="b"><option value="0">${esc(S.budgetAny)}</option>${caps.map((c) => `<option value="${c}">${esc(fill(S.budgetUnder, { p: money(c, 'USD', loc) }))}</option>`).join('')}</select></label>
+<select name="s" aria-label="${esc(L.catalog.filters)}">${Object.entries(D.sort).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select>${regionSel(ctx)}</div></form>
+<p class="count" data-dcount>${esc(fill(S.count, { n: gs.length }))}</p>
+<ul class="deals" data-dgrid>${gs.map((g) => dealCard(ctx, g)).join('')}</ul><p class="deal-none" data-dnone hidden>${esc(D.none)}</p>
 <details class="howbox"><summary>${esc(L.v4.deals.howT)}</summary>${[...L.v4.deals.how, L.v5.aff.note].map((x) => `<p>${esc(x)}</p>`).join('')}</details>
-<ul class="tiles" data-dgrid>${gs.map(dtile).join('')}</ul><p class="deal-none" data-dnone hidden>${esc(D.none)}</p>
 ${free.length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(D.free)}</h2></div>${rail(ctx, free.map((g) => railTile(ctx, g, onLine(ctx, MEDIA[g.id]))).join(''))}</section>` : ''}`;
-  return shell(ctx, { title: `${D.h1} | GameNexus`, description: D.lead, path: urls.deals(loc), body, page: 'deals', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [D.t, urls.deals(loc)]])] });
+  return shell(ctx, { title: `${S.h1}: ${fill(S.upto, { n: max })} | GameNexus`, description: fill(S.lead, { max }), path: urls.deals(loc), body, page: 'deals', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [D.t, urls.deals(loc)]])] });
+}
+
+// New releases (owner, 25.12.2026). Cards open our own page when we have the game, otherwise the Steam store.
+function newCard(ctx, x) {
+  const { loc, L } = ctx; const S = v6(loc); const id = ST_SLUG.get(x.st); const g = id && GAMES.find((y) => y.id === id);
+  const href = g ? gameHref(ctx, g) : `https://store.steampowered.com/app/${x.st}/`; const ext = g ? '' : ' rel="noopener nofollow" target="_blank"';
+  const days = Math.max(0, Math.round((Date.now() - Date.parse(`${x.d}T12:00:00Z`)) / 864e5));
+  const when = days === 0 ? S.news.today : fill(S.news.days, { n: days });
+  const price = x.free ? `<b>${esc(S.deals.free)}</b>` : x.usd ? (x.usd[2] ? `<s>${esc(money(x.usd[1], 'USD', loc))}</s> <b>${esc(money(x.usd[0], 'USD', loc))}</b>` : `<b>${esc(money(x.usd[0], 'USD', loc))}</b>`) : '';
+  return `<li class="deal nw" data-days="${days}" data-on="${x.on || 0}" data-tilt><a class="deal-art" href="${esc(href)}"${ext}><img src="${esc(headerOf({ st: x.st, hd: x.hd }))}" alt="${esc(x.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="nw-when">${esc(when)}</span>${x.usd?.[2] ? `<span class="deal-pct">−${x.usd[2]}%</span>` : ''}</a>
+<div class="deal-b"><a class="deal-t" href="${esc(href)}"${ext}>${esc(x.n)}</a><p class="deal-meta">${x.mc ? `<span class="mc ${mcTone(x.mc)}">${x.mc}</span>` : ''}${x.on ? `<span><i class="live"></i>${esc(compact(x.on, loc))}</span>` : ''}${x.g.map((k) => `<span>${esc((L.groups[k] || [k])[0])}</span>`).join('')}</p>
+${x.about ? `<p class="nw-about" lang="en">${esc(x.about)}</p>` : ''}<p class="deal-price"${x.usd || x.free ? ` data-price="${x.st}"` : ''}>${price}</p>
+<div class="deal-cta"><a class="btn orange sm" href="https://store.steampowered.com/app/${x.st}/" rel="noopener nofollow" target="_blank">${esc(x.free ? S.deals.play : S.deals.buy)}</a>${x.free ? '' : `<a class="btn key sm" href="${esc(igUrl(x.n, loc))}" rel="sponsored nofollow noopener" target="_blank" title="${esc(L.v5.aff.note)}">${esc(S.deals.key)}</a>`}</div></div></li>`;
+}
+function newsPage(ctx) {
+  const { loc, L } = ctx; const S = v6(loc).news; const gs = STEAMNEW.g || [];
+  const top = [...gs].filter((x) => Date.now() - Date.parse(x.d) < 31 * 864e5).sort((a, b) => b.on - a.on).slice(0, 3);
+  const body = `${head3(ctx, S.h1, S.lead, S.t, STEAMNEW.at ? `<p class="hint">${esc(fill(v6(loc).deals.upd, { d: fmtSnap(loc, STEAMNEW.at) }))}</p>` : '', bigHero())}
+${top.length ? `<ul class="deals best">${top.map((x) => newCard(ctx, x).replace('class="deal nw"', 'class="deal nw big"')).join('')}</ul>` : ''}
+<form class="dbar" data-nfilter onsubmit="return false"><div class="chips">${[['all', v6(loc).deals.chips.all], ['7', S.week], ['31', S.month]].map(([k, v], i) => `<label class="chip"><input type="radio" name="w" value="${k}"${i ? '' : ' checked'}><span>${esc(v)}</span></label>`).join('')}</div>
+<div class="dbar-r"><select name="s"><option value="d">${esc(S.t)}</option><option value="on">${esc(L.v3.deals.sort.on)}</option></select></div></form>
+<ul class="deals" data-ngrid>${gs.map((x) => newCard(ctx, x)).join('')}</ul>
+<p class="sec-note">${esc(L.v3.img || '')}</p>`;
+  return shell(ctx, { title: `${S.h1} | GameNexus`, description: S.lead, path: urls.news(loc), body, page: 'news', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [S.t, urls.news(loc)]])] });
 }
 
 function playHub(ctx) {
@@ -514,7 +583,7 @@ export function notFound(ctx) {
   return shell(ctx, { title: `${h} — GameNexus`, description: t, path: `/${loc}/404/`, body: `<section class="nf"><h1>${esc(h)}</h1><p class="lead">${esc(t)}</p><a class="btn violet lg" href="${urls.home(loc)}">${esc(b)}</a></section>`, robots: 'noindex', page: 'nf' });
 }
 
-const indexUrls = (l) => [urls.home(l), urls.tabletop(l), urls.calendar(l), urls.catalog(l), urls.explore(l), urls.top(l), urls.deals(l), urls.play(l), urls.tables(l), urls.guess(l), urls.hl(l), urls.year(l), urls.swipe(l), urls.roulette(l), urls.tier(l), urls.compare(l), urls.pro(l), ...GROUPS.map((g) => urls.genre(l, g)), ...['pc', 'ps', 'xbox', 'switch', 'mobile'].map((p) => urls.platform(l, p)), ...LISTS.map((k) => urls.list(l, k)), ...PAGES.map((p) => urls.page(l, p)), ...GAMES.slice(0, PAGE_GAMES).map((g) => urls.game(l, g.s)), ...TABLE.slice(0, PAGE_TABLE).map((g) => urls.table(l, g.s))];
+const indexUrls = (l) => [urls.home(l), urls.news(l), urls.tabletop(l), urls.calendar(l), urls.catalog(l), urls.explore(l), urls.top(l), urls.deals(l), urls.play(l), urls.tables(l), urls.guess(l), urls.hl(l), urls.year(l), urls.swipe(l), urls.roulette(l), urls.tier(l), urls.compare(l), urls.pro(l), ...GROUPS.map((g) => urls.genre(l, g)), ...['pc', 'ps', 'xbox', 'switch', 'mobile'].map((p) => urls.platform(l, p)), ...LISTS.map((k) => urls.list(l, k)), ...PAGES.map((p) => urls.page(l, p)), ...GAMES.slice(0, PAGE_GAMES).map((g) => urls.game(l, g.s)), ...TABLE.slice(0, PAGE_TABLE).map((g) => urls.table(l, g.s))];
 const pageUrls = (l) => [...indexUrls(l), urls.collection(l), urls.account(l)];
 export async function route(ctx, path) {
   ctx.L.meta.loc = ctx.loc;
@@ -529,6 +598,7 @@ export async function route(ctx, path) {
   if (rest === 'account') return { html: accountPage(ctx) };
   if (rest === 'tables') return { html: tablesPage(ctx) };
   if (rest === 'deals') return { html: dealsPage(ctx) };
+  if (rest === 'new') return { html: newsPage(ctx) };
   if (rest === 'play') return { html: playHub(ctx) };
   if (rest === 'play/guess') return { html: guessPage(ctx) };
   if (rest === 'play/higher-lower') return { html: hlPage(ctx) };
