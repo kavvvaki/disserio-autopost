@@ -7,3 +7,4 @@
 2026-12-25T18:06:35.774Z schema 43/43 stop 1021 tok 4.2/s 
 2026-12-25T18:33:00.437Z schema BROKEN Unterminated string in JSON at position 239 (line 1 column 240) 0/55 length 6000 tok 4.0/s RAW {"0": "Pradėti", "1": "Kas tai yra?", "2": "Kokia detalė tai atlieka?", "3": "Teisingai", "4": "Ne, tai: {x}", "5": "Toliau", "6": "Klausimas {a} iš {b}", "7": "{a} iš {b}", "8": "Bandyti dar kartą", "9": "Geriausias rezultatas: {a} iš {b}", "10": "Verta peržiūrėti dar kartą", "11": "Visi mechanizmai", "12": "Mano eksperimentai", "13": "Eksperimentai, kuriuos išsaugojote laboratorijoje.", "14": "J
 2026-12-25T18:39:24.803Z schema 57/57 stop 1115 tok 3.8/s 
+2026-12-25T18:46:49.197Z schema 55/55 stop 1157 tok 3.3/s 
