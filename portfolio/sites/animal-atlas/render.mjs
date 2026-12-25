@@ -78,7 +78,8 @@ export const urls = {
   entity: (loc, g, name, id) => `/${loc}/${g}/${entitySlug(name, id)}/`,
   page: (loc, p) => `/${loc}/${p}/`,
 };
-export const eUrl = (loc, r) => urls.entity(loc, r.g, nameOf(r, loc), r.id);
+// A species without a page in this language leads to its English page.
+export const eUrl = (loc, r) => { const l = hasName(r, loc) ? loc : 'en'; return urls.entity(l, r.g, nameOf(r, l), r.id); };
 
 // ---------- shell ----------
 const LOGO = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d58b"/><stop offset=".5" stop-color="#e8a95b"/><stop offset="1" stop-color="#b06ab3"/></linearGradient></defs><rect x="7" y="3" width="17" height="24" rx="3" transform="rotate(-12 16 16)" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".55"/><rect x="8" y="4" width="17" height="24" rx="3" fill="#0f1714" stroke="url(#lg)" stroke-width="1.8"/><path d="M16.5 10.5c2.6 0 4.5 2.2 4.5 4.8 0 3.9-4.5 7.2-4.5 7.2s-4.5-3.3-4.5-7.2c0-2.6 1.9-4.8 4.5-4.8z" fill="url(#lg)"/><circle cx="16.5" cy="15.2" r="1.6" fill="#0f1714"/></svg>';
@@ -129,7 +130,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 ${QUIET.test(path) ? '' : adxBlock(ctx.site?.adsterra, ctx.loc)}
 <footer class="foot"><div class="wrap">
 <div class="foot-brand"><a class="logo" href="${urls.home(loc)}">${LOGO}<span>Faun<i>ary</i></span></a><p>${esc(S.tagline)}</p></div>
-<nav class="foot-groups">${SPECIES.map((g) => `<a href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${esc(L.groups[g][1])}</a>`).join('')}</nav>
+<nav class="foot-groups">${SPECIES.filter((g) => count(ctx, g) > 0).map((g) => `<a href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${esc(L.groups[g][1])}</a>`).join('')}</nav>
 <nav class="foot-legal"><a href="${urls.pack(loc)}">${esc(X.packTitle)}</a><a href="${urls.collection(loc)}">${esc(X.collection)}</a><a href="${urls.quiz(loc)}">${esc(X.quiz)}</a>${PAGE_SLUGS.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.legal[p])}</a>`).join('')}<a href="mailto:info@soavtor.org">info@soavtor.org</a></nav>
 <p class="foot-note">${esc(S.footer)}</p>
 </div></footer>
@@ -370,11 +371,10 @@ function sizeMulti(ctx, list) {
 // "2.5 times" with the right plural word where the language needs one (ru/uk: раз/раза/разів)
 function timesStr(loc, W, v) { const d = v < 10 ? 1 : 0; const n = nf(loc, v, d); if (!W) return n; const r = Number(v.toFixed(d)); return `${n} ${W[Number.isInteger(r) ? new Intl.PluralRules(loc).select(r) : 'other'] || W.other}`; }
 
-async function cmpFragment(ctx, ids) {
+// Runs in the browser (app/faunary.js): the server only hands out small JSON files.
+export function cmpHtml(ctx, a, b) {
   const { loc, L } = ctx; const C = L.cmp;
-  const rs = (await Promise.all(ids.map(async (id) => { const sh = await ctx.load(`/d/${shardOf(id)}.json`); return sh && sh[id]; }))).filter(Boolean);
-  if (rs.length !== 2) return null;
-  const [a, b] = rs; const na = nameOf(a, loc), nb = nameOf(b, loc);
+  const na = nameOf(a, loc), nb = nameOf(b, loc);
   let verdict = '';
   if (a.m && b.m) { const hi = a.m >= b.m ? [na, nb, a.m / b.m] : [nb, na, b.m / a.m]; verdict = hi[2] < 1.15 ? C.same : fill(C.bigger, { a: hi[0], b: hi[1], x: timesStr(loc, L.t.times, hi[2]) }); }
   return `<h2 class="cmp-verdict">${esc(fill(C.h1, { a: na, b: nb }))}</h2>${verdict ? `<p class="cmp-verdict sub">${esc(verdict)}</p>` : ''}<div class="cmp-cards">${card(ctx, a)}${card(ctx, b)}</div>${sizeMulti(ctx, [a, b])}`;
@@ -453,8 +453,9 @@ function compare(ctx) {
   const { loc, L } = ctx; const C = L.cmp; const S = L.site;
   const items = [['Faunary', urls.home(loc)], [S.nav.compare, urls.compare(loc)]];
   const body = `<section class="wrap page-h">${crumbs(ctx, items)}<h1>${esc(L.home.compareTitle)}</h1><p class="lead">${esc(L.home.compareLead)}</p></section>
-<section class="wrap cmp" data-compare><div class="cmp-pick"><label><span>A</span><input type="search" data-cmp="a" placeholder="${esc(S.search)}" autocomplete="off"></label><label><span>B</span><input type="search" data-cmp="b" placeholder="${esc(S.search)}" autocomplete="off"></label></div><ul class="search-res cmp-res"></ul><div class="cmp-out"><p class="sub">${esc(C.pick)}</p></div></section>`;
-  return shell(ctx, { title: `${L.home.compareTitle} | Faunary`, description: L.home.compareLead, path: urls.compare(loc), alts: altsAll(ctx, urls.compare), body, ld: [crumbLd(ctx, items)] });
+<section class="wrap cmp" data-compare><div class="cmp-pick"><label><span>A</span><input type="search" data-cmp="a" placeholder="${esc(S.search)}" autocomplete="off"></label><label><span>B</span><input type="search" data-cmp="b" placeholder="${esc(S.search)}" autocomplete="off"></label></div><ul class="search-res cmp-res"></ul><div class="cmp-out"><p class="sub">${esc(C.pick)}</p></div></section>
+<script type="application/json" id="cmp-l">${json({ meta: L.meta, f: L.f, status: L.status, groups: L.groups, cmp: L.cmp, t: { times: L.t.times } })}</script>`;
+  return shell(ctx, { title: `${L.home.compareTitle} | Faunary`, description: L.home.compareLead, path: urls.compare(loc), alts: altsAll(ctx, urls.compare), body, ld: [crumbLd(ctx, items)], extraScripts: `<script type="module" src="${ctx.assets['compare.js']}"></script>` });
 }
 
 function simplePage(ctx, p) {
@@ -467,7 +468,7 @@ function simplePage(ctx, p) {
 
 function notFound(ctx) {
   const { loc, L } = ctx; const S = L.site;
-  const body = `<section class="wrap page-h nf"><p class="kicker">404</p><h1>${esc(S.notFound)}</h1><p class="lead">${esc(S.notFoundText)}</p><div class="tiles mini">${SPECIES.map((g) => `<a class="chip" href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${esc(L.groups[g][1])}</a>`).join('')}</div><p><a class="btn" href="${urls.animals(loc)}">${esc(S.open)}</a></p></section>`;
+  const body = `<section class="wrap page-h nf"><p class="kicker">404</p><h1>${esc(S.notFound)}</h1><p class="lead">${esc(S.notFoundText)}</p><div class="tiles mini">${SPECIES.filter((g) => count(ctx, g) > 0).map((g) => `<a class="chip" href="${urls.group(loc, g)}" style="--acc:${accOf(g)}">${esc(L.groups[g][1])}</a>`).join('')}</div><p><a class="btn" href="${urls.animals(loc)}">${esc(S.open)}</a></p></section>`;
   return shell(ctx, { title: `${S.notFound} | Faunary`, description: S.notFoundText, path: `/${loc}/404/`, body, robots: 'noindex,follow' });
 }
 
@@ -491,12 +492,13 @@ export async function route(ctx, path) {
     const n = +c; if (n < 2) return { redirect: a === 'endangered' ? urls.end(ctx.loc) : urls.group(ctx.loc, a) };
     const h = await listing(ctx, a, n); return h ? ok(h) : nf404();
   }
-  if (a === 'cmp' && /^\d+-\d+$/.test(b || '') && parts.length === 2) { const h = await cmpFragment(ctx, b.split('-').map(Number)); return h ? { html: h, noindex: true, fragment: true } : nf404(); }
   if (GROUPS.includes(a) && b && parts.length === 2) { const r = await entity(ctx, a, b); return r || nf404(); }
   return nf404();
 }
 
 // ---------- sitemaps ----------
+export const localeUrls = (loc, data) => coreUrls(loc, data);
+export const extraPaths = (locales) => locales.map((l) => urls.collection(l)); // exist, but stay out of the sitemap (noindex)
 export function sitemapIndex(origin, locales, data) {
   const core = locales.map((l) => `<sitemap><loc>${origin}/sitemaps/${l}.xml</loc></sitemap>`);
   const ent = (data?.sitemaps || []).map((f) => `<sitemap><loc>${origin}/sitemaps/${f}</loc></sitemap>`);

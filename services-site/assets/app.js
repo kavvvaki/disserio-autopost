@@ -1,4 +1,4 @@
-// Disserio: меню, калькулятор, WhatsApp/Telegram, поиск, аналитика. Без сервера: данные уходят только в мессенджер.
+// Disserio: меню, калькулятор, заявка (в бота владельца), WhatsApp/Telegram, поиск, аналитика.
 (function () {
   const body = document.body;
   const lang = body.dataset.lang || 'ru';
@@ -135,12 +135,12 @@
       }
       const btn = f.querySelector('[data-send="form"]'); btn.disabled = true;
       const body = JSON.stringify(Object.assign({ lang, page: location.pathname, channel: 'form', msg: text() }, data()));
-      const done = () => { const ok = f.querySelector('[data-form-ok]'); ok.hidden = false; btn.hidden = true; track('form_submit', { service: f.svc.value });
+      const done = () => { const ok = f.querySelector('[data-form-ok]'); ok.hidden = false; f.querySelector('[data-form-err]').hidden = true; btn.hidden = true; track('form_submit', { service: f.svc.value });
                            ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-      let sent = false;
-      try { sent = navigator.sendBeacon(API + '/lead', new Blob([body], { type: 'text/plain' })); } catch (e2) {}
-      if (sent) { done(); return; }
-      fetch(API + '/lead', { method: 'POST', body, keepalive: true }).then(done).catch(() => { btn.disabled = false; });
+      // «Отправлено» показываем только после ответа сервера с номером заявки; иначе предлагаем мессенджер, текст не теряется.
+      const fail = () => { btn.disabled = false; const er = f.querySelector('[data-form-err]'); er.hidden = false; er.scrollIntoView({ block: 'center', behavior: 'smooth' }); track('form_error', { service: f.svc.value }); };
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+      fetch(API + '/lead', { method: 'POST', body, headers: { 'content-type': 'text/plain' }, signal: ctl.signal }).then((r) => r.json()).then((r) => (r && r.ok ? done() : fail())).catch(fail).finally(() => clearTimeout(tm));
     });
     f.querySelectorAll('[data-send="wa"],[data-send="tg"]').forEach((b) => b.addEventListener('click', () => {
       const msg = text();

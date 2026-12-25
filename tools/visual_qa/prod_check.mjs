@@ -27,7 +27,7 @@ for (const s of SITES) {
       } catch (e) { errs.push(`load: ${e.message.slice(0, 120)}`); }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).catch(() => null);
       const brokenImgs = await page.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src'))).catch(() => []);
-      if (shots) await page.screenshot({ path: `${out}/${s.dir}${p.replace(/\//g, '_')}${w}.jpg`, type: 'jpeg', quality: 60 });
+      if (shots) await page.screenshot({ path: `${out}/${s.dir}${p.replace(/[^\w.-]+/g, '_')}${w}.jpg`, type: 'jpeg', quality: 60 });
       r.pages.push({ path: p, width: w, status, bad: [...new Set(bad)], errors: [...new Set(errs)], overflow, brokenImgs });
       await ctx.close();
     }

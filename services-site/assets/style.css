@@ -403,6 +403,7 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .btn.send{background:#ff8a1f;color:#fff;border-color:#ff8a1f;width:100%;justify-content:center;font-weight:800}
 .btn.send:hover{filter:brightness(1.05)}
 .form-ok{background:#e8f7ef;color:#0f5132;border:1px solid #b7e4c7;border-radius:14px;padding:14px 16px;font-weight:600;margin:0}
+.form-err{background:#fdecea;color:#8a1c12;border:1px solid #f3c1bb;border-radius:14px;padding:14px 16px;font-weight:600;margin:0}
 .form-or{text-align:center;margin:4px 0 0}
 .actions:has(.send){grid-template-columns:1fr}
 
