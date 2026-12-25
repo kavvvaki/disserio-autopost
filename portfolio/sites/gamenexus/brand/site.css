@@ -615,3 +615,4 @@ a.cv:hover{transform:translateY(-3px)}a.cv:hover .cv-img{transform:scale(1.05)}
 .ad-sw{text-align:center;margin:12px 0 0;color:var(--ink-3)}.auth-dlg .err{color:var(--red);min-height:1em;margin:0;font-size:14px}
 .nw-when{position:absolute;inset-block-end:10px;inset-inline-start:10px;padding:5px 10px;border-radius:999px;background:rgba(11,12,22,.82);backdrop-filter:blur(6px);font-size:13px;font-weight:800}
 .nw .deal-pct{inset-inline-start:auto;inset-inline-end:10px}.nw-about{margin:0;color:var(--ink-2);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.deal-cta{flex-wrap:wrap}.deal-cta .btn{min-width:120px;white-space:nowrap}
