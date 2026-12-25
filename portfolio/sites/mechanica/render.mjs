@@ -4,6 +4,7 @@ import EN from './i18n/en.mjs';
 import { numLoc } from './sim/numbers.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
+import { popOnly } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import { MECH } from './sim/index.mjs';
 import { SECTIONS, TOP, FOOT } from './sections.mjs';
@@ -48,7 +49,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <header class="top"><a class="logo" href="${urls.home(loc)}" aria-label="Mechanica">${MARK}<b>Mechanica</b></a>
 <nav><a href="${urls.home(loc)}"${path === urls.home(loc) ? ' aria-current="page"' : ''}>${esc(S.home)}</a>${TOP.map((p) => link2(p)).join('')}</nav>
 <details class="lang menu"><summary>${esc(L.nav.menu)}</summary><div>${[...TOP, ...FOOT].map(link2).join('')}</div></details><details class="lang"><summary><span class="vh">${esc(S.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details></header>
-<main id="main">${body}</main>${ads || mech ? adxBlock(ctx.adsterra, loc) : ''}
+<main id="main">${body}</main>${ads || mech ? adxBlock(ctx.adsterra, loc) : popOnly(ctx.adsterra, loc, path)}
 <footer><p>${esc(S.foot)}</p><nav>${FOOT.map(link2).join('')}${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}</nav></footer>
 ${mech ? `<script type="application/json" id="mc-config">${json(cfg)}</script><script type="module" src="${assets[mech.app]}"></script>` : ''}${tail}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 </body></html>`;
