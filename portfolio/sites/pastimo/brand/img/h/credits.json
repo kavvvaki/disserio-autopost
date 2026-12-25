@@ -328,5 +328,113 @@
   "author": "Evan-Amos",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:12in-Vinyl-LP-Record-Angle.jpg"
+ },
+ "board-games": {
+  "file": "File:Double gameboard - Game of Twenty and Senet Game, wood - Museo Egizio (Turin) S 8451 01 p02.jpg",
+  "author": "",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Double_gameboard_-_Game_of_Twenty_and_Senet_Game,_wood_-_Museo_Egizio_(Turin)_S_8451_01_p02.jpg"
+ },
+ "video-games": {
+  "file": "File:IncredipedeScreenshot35.jpg",
+  "author": "Colin Northway",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:IncredipedeScreenshot35.jpg"
+ },
+ "calligraphy": {
+  "file": "File:Folio from a Koran (8th-9th century).jpg",
+  "author": "Unknown in Abbasid dynasty",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Folio_from_a_Koran_(8th-9th_century).jpg"
+ },
+ "film-photography": {
+  "file": "File:Kodachrome II - Film for colour slides.jpg",
+  "author": "Dnalor 01",
+  "license": "CC BY-SA 3.0 at",
+  "page": "https://commons.wikimedia.org/wiki/File:Kodachrome_II_-_Film_for_colour_slides.jpg"
+ },
+ "pottery": {
+  "file": "File:Pottery wares at Sidi Bousaid 3.jpg",
+  "author": "Emna Mizouni",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pottery_wares_at_Sidi_Bousaid_3.jpg"
+ },
+ "woodworking": {
+  "file": "File:Woodworking Tools at the Women's Woodshop in Minneapolis, MN.jpg",
+  "author": "Terasaface",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Woodworking_Tools_at_the_Women%27s_Woodshop_in_Minneapolis,_MN.jpg"
+ },
+ "candle-making": {
+  "file": "File:Handmade Pillar Candles 02.jpeg",
+  "author": "Indrajit Das",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Handmade_Pillar_Candles_02.jpeg"
+ },
+ "soap-making": {
+  "file": "File:Fairy Soap - For toilet and bath - Advertisement.jpg",
+  "author": "Various",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Fairy_Soap_-_For_toilet_and_bath_-_Advertisement.jpg"
+ },
+ "miniature-painting": {
+  "file": "File:Oval portrait miniature of girl oil painting by Valentine Manchon Duchesne - with scale.jpg",
+  "author": "Valentine Manchon Duchesne",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Oval_portrait_miniature_of_girl_oil_painting_by_Valentine_Manchon_Duchesne_-_with_scale.jpg"
+ },
+ "piano": {
+  "file": "File:Steinway & Sons concert grand piano, model D-274, manufactured at Steinway's factory in Hamburg, Germany.png",
+  "author": "Steinway &amp; Sons, 10 Rondenbarg, Hamburg D-22525, Germany, eu.steinway.com.Steinway &amp; Sons, 1 Steinway Place, Lon",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Steinway_%26_Sons_concert_grand_piano,_model_D-274,_manufactured_at_Steinway%27s_factory_in_Hamburg,_Germany.png"
+ },
+ "singing": {
+  "file": "File:Studio acoustic recording setup for hand-forged Nepalese singing bowls in Bratislava.jpg",
+  "author": "JAMBATI eu",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Studio_acoustic_recording_setup_for_hand-forged_Nepalese_singing_bowls_in_Bratislava.jpg"
+ },
+ "music-production": {
+  "file": "File:Keyboards and computer.jpg",
+  "author": "Mitchschneider88",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Keyboards_and_computer.jpg"
+ },
+ "yoga": {
+  "file": "File:Yoga Mat Made of Carpet Underlay.jpg",
+  "author": "Ian Alexander",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yoga_Mat_Made_of_Carpet_Underlay.jpg"
+ },
+ "football": {
+  "file": "File:Local football exercise.jpg",
+  "author": "Adewuyi Israel",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Local_football_exercise.jpg"
+ },
+ "tennis": {
+  "file": "File:Tennis Racket and Balls.jpg",
+  "author": "Vladsinger at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tennis_Racket_and_Balls.jpg"
+ },
+ "foraging": {
+  "file": "File:Basket full of mushrooms (54817225577).jpg",
+  "author": "AS Photography from Poland",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Basket_full_of_mushrooms_(54817225577).jpg"
+ },
+ "baking": {
+  "file": "File:Oven for baking bread at Jexhof, Bavaria 02.jpg",
+  "author": "Kritzolina",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oven_for_baking_bread_at_Jexhof,_Bavaria_02.jpg"
+ },
+ "history": {
+  "file": "File:Family tree of the Phlegyans and Lapiths.png",
+  "author": "Krank-Hover",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Family_tree_of_the_Phlegyans_and_Lapiths.png"
  }
 }
