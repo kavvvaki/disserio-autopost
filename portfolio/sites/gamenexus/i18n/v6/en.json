@@ -13,7 +13,13 @@
   "key": "Cheaper key",
   "free": "Free",
   "play": "Play free on Steam",
-  "chips": { "all": "All deals", "d50": "−50% or more", "d75": "−75% or more", "mc": "Metacritic 80+", "hit": "Most played" },
+  "chips": {
+   "all": "All deals",
+   "d50": "−50% or more",
+   "d75": "−75% or more",
+   "mc": "Metacritic 80+",
+   "hit": "Most played"
+  },
   "budget": "My budget",
   "budgetAny": "Any price",
   "budgetUnder": "under {p}",
@@ -47,7 +53,8 @@
   "days": "{n} days ago",
   "today": "Out today",
   "week": "This week",
-  "month": "This month"
+  "month": "This month",
+  "hits": "The big releases"
  },
  "pulse": {
   "t": "Today on GameNexus",
