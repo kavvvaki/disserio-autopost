@@ -2,3 +2,4 @@
 2026-12-25T17:12:56.094Z schema 39/39 stop 983 tok 5.3/s 
 2026-12-25T17:17:55.851Z schema 63/63 stop 980 tok 5.2/s 
 2026-12-25T17:41:10.288Z schema BROKEN Unexpected end of JSON input 0/60 length 6000 tok 4.7/s RAW {"0":"Väga tugevasti","1":"120 baari juures jõuab rehvas piirini. Tee on 41 m ja 100 baari juures on see sama.","2":"Pane suurem ketas","3":"Sama kümne piidekus 360 mm ketasega. Selle mass on suurem ja pöördemoment pikem: 54 m asemel 95 m.","4":"Väljapressimissur on täpne: rõhk korrelatsioon kergemalt kergemalt: rõhk korrelatsioon kergemalt kergemalt: rõhk korrelatsioon kergemalt kergemalt: rõhk k
+2026-12-25T17:46:22.543Z schema 44/44 stop 980 tok 5.0/s 
