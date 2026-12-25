@@ -6,12 +6,12 @@ export const VID = 'https://video.akamai.steamstatic.com/store_trailers/';
 export function coverOf(m) {
   if (!m) return null;
   if (m.st && m.lib) return { src: `${CDN}${m.st}/library_600x900.jpg`, kind: 'lib' };
-  if (m.st) return { src: `${CDN}${m.st}/header.jpg`, kind: 'wide' };
+  if (m.st && !m.nohd) return { src: `${CDN}${m.st}/${m.hd || 'header.jpg'}`, kind: 'wide' };
   if (m.box) return { src: m.box, kind: 'box' };
   if (m.wide) return { src: m.wide, kind: 'wide' };
   return null;
 }
-export const headerOf = (m) => (m?.st ? `${CDN}${m.st}/header.jpg` : m?.wide || m?.box || null);
+export const headerOf = (m) => (m?.st && !m.nohd ? `${CDN}${m.st}/${m.hd || 'header.jpg'}` : m?.st && m.lib ? `${CDN}${m.st}/library_600x900.jpg` : m?.wide || m?.box || null);
 export const heroOf = (m) => (m?.st && m.hero ? `${CDN}${m.st}/library_hero.jpg` : m?.st && m.ss?.length ? shot(m, 0, true) : m?.wide || null);
 export const shot = (m, i, big) => (m?.st && m.ss?.[i] ? `${CDN}${m.st}/${m.ss[i]}.${big ? '1920x1080' : '600x338'}.jpg` : m?.shots?.[i] || null);
 export const shotCount = (m) => (m?.st ? m.ss?.length || 0 : m?.shots?.length || 0);

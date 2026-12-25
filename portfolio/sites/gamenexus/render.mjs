@@ -529,7 +529,7 @@ export function extraFiles(locales) {
   // Store art, Metacritic, players and US prices for the browser (no titles: those come per language above).
   const X = {}; const SH = {};
   for (const [id, m] of Object.entries(MEDIA)) {
-    const o = {}; for (const k of ['st', 'lib', 'hero', 'mc', 'rec', 'on', 'free', 'usd', 'mv', 'box', 'wide', 'src', 'url', 'f']) if (m[k] != null) o[k] = m[k];
+    const o = {}; for (const k of ['st', 'lib', 'hero', 'hd', 'nohd', 'mc', 'rec', 'on', 'free', 'usd', 'mv', 'box', 'wide', 'src', 'url', 'f']) if (m[k] != null) o[k] = m[k];
     X[id] = o; if (m.ss?.length >= 3) SH[id] = m.ss.slice(0, 6); else if (m.shots?.length >= 3) SH[id] = m.shots.slice(0, 6);
   }
   files['data/x.json'] = JSON.stringify(X); files['data/shots.json'] = JSON.stringify(SH);

@@ -5,6 +5,8 @@ def from_steam(d, st, head, on=None):
     m = {'st': int(st)}
     if head(CDN + f'{st}/library_600x900.jpg'): m['lib'] = 1
     if head(CDN + f'{st}/library_hero.jpg'): m['hero'] = 1
+    hi = re.search(r'/apps/\d+/([^?]+)', d.get('header_image') or '')
+    if hi and hi.group(1) != 'header.jpg': m['hd'] = hi.group(1)
     if d.get('metacritic'): m['mc'] = d['metacritic']['score']
     if d.get('recommendations'): m['rec'] = d['recommendations']['total']
     if d.get('is_free'): m['free'] = 1
