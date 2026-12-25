@@ -12,12 +12,11 @@
   ],
   "todo": [
     ["Kinguin Up: дождаться письма об одобрении (до 01.01.2027), войти и прислать партнёрский ID", "Kinguin"],
-    ["Paddle: дождаться одобрения домена gamenexus.disserio.com (оплата картой включится сама)", "Paddle"],
-    ["Paddle: дождаться одобрения домена mindaltis.disserio.com, после этого Клод включит оплату картой", "Paddle"], ["Robokassa: завершить активацию магазина Mechanica", "Robokassa"],
+    ["Paddle: дождаться одобрения домена gamenexus.disserio.com (оплата картой включится сама)", "Paddle"], ["Robokassa: завершить активацию магазина Mechanica", "Robokassa"],
     ["Вписать почты входа в кабинетах, где стоит «уточнить»", "Кабинет"]
   ],
   "accounts": [
-    {"name": "Paddle", "what": "Карты, PayPal, Apple Pay по всему миру (продавец за вас, налоги на нём)", "status": "Работает", "sites": "mechanica, gamenexus; mindaltis на проверке у Paddle", "login": "уточнить", "url": "https://vendors.paddle.com/", "code": "GameNexus Pro: pri_01manx6s2cycrbgt1g5vkbzbqv; Mindaltis Plus 30 дней 4,99 $: pri_01mapc68wy2c5q7kdhzjyxn5s1, год 14,99 $: pri_01mapce5dmr6v6q3dtn9chyc3j", "pays": "Выплаты на счёт раз в месяц"},
+    {"name": "Paddle", "what": "Карты, PayPal, Apple Pay по всему миру (продавец за вас, налоги на нём)", "status": "Работает", "sites": "mechanica, gamenexus, mindaltis", "login": "уточнить", "url": "https://vendors.paddle.com/", "code": "GameNexus Pro: pri_01manx6s2cycrbgt1g5vkbzbqv; Mindaltis Plus 30 дней 4,99 $: pri_01mapc68wy2c5q7kdhzjyxn5s1, год 14,99 $: pri_01mapce5dmr6v6q3dtn9chyc3j", "pays": "Выплаты на счёт раз в месяц"},
     {"name": "Kaspi Pay (ссылка)", "what": "Оплата Pro и Plus из Казахстана. GameNexus подтверждаете в его админке, Mechanica и Mindaltis на странице mechanica.disserio.com/pay/owner", "status": "Работает", "sites": "gamenexus, mechanica, mindaltis", "login": "Kaspi Business", "url": "https://pay.kaspi.kz/pay/e9ekrftl", "code": "", "pays": "Сразу на Kaspi"},
     {"name": "Adsterra", "what": "Реклама: Social Bar и баннеры", "status": "Работает", "sites": "все, кроме disserio.com", "login": "уточнить", "url": "https://beta.publishers.adsterra.com/", "code": "", "pays": "От $5"},
     {"name": "Google AdSense", "what": "Реклама Google", "status": "Код стоит", "sites": "сайты портфеля", "login": "уточнить", "url": "https://adsense.google.com/", "code": "ca-pub-6333627116855311", "pays": "От $100 на банковский счёт"},

@@ -7,5 +7,5 @@ export const PLUS_PRICES = { plus30: 'pri_01mapc68wy2c5q7kdhzjyxn5s1', plus365: 
 export const PAY = {
   on: true, plus: true, publicKey: SHARED.publicKey, api: '/pay',
   paddle: { ...SHARED.paddle, prices: PLUS_PRICES },
-  ways: { card: false, kaspi: true }, // card: switch on when Paddle has approved mindaltis.disserio.com
+  ways: { card: true, kaspi: true }, // Paddle approved mindaltis.disserio.com on 25.12.2026
 };
