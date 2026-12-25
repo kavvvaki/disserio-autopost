@@ -71,6 +71,8 @@ export const urls = {
 const price = (loc) => (['ru', 'kk', 'uk'].includes(loc) ? `${PLANS.pro.kzt.toLocaleString('ru-RU')} ₸ · $${PLANS.pro.usd}` : `$${PLANS.pro.usd}`);
 const title = (g, loc) => { const t = (g.t && g.t[loc]) || g.n; return g.pmin ? t.charAt(0).toLocaleUpperCase(loc) + t.slice(1) : t; };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// lower-case a word inside a sentence, except where nouns keep their capital (German) or the script has no case
+const low = (s, loc) => (['de'].includes(loc) ? s : s.toLocaleLowerCase(loc));
 const pname = (L, p) => PNAME[p] || L.plat.o[p];
 const dur = (L, m, loc = L.meta?.loc) => (m >= 90 ? fill(L.common.h, { n: (Math.round((m / 60) * 2) / 2).toLocaleString(loc) }) : fill(L.common.min, { n: m }));
 const fmtDate = (loc, d, prec = 11) => { const dt = new Date(`${d}T12:00:00Z`); try { return new Intl.DateTimeFormat(loc, prec >= 11 ? { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } : { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dt); } catch { return d; } };
@@ -289,10 +291,10 @@ const facts = (rows) => `<dl class="facts">${rows.filter(Boolean).map(([k, v]) =
 
 function gamePage(ctx, g) {
   const { loc, L } = ctx; const Gm = L.game; const W = L.v3; const t = title(g, loc); const grp = lead(g); const m = MEDIA[g.id] || null;
-  const gnames = g.g.map((x) => L.groups[x][0].toLowerCase());
+  const gnames = g.g.map((x) => low(L.groups[x][0], loc));
   const s = session(g); const len = length(g);
   const about = fill(Gm.about, { name: t, genres: list(loc, gnames), date: fmtDate(loc, g.d) }).replace(/\.\./g, '.') + (g.dev ? fill(Gm.aboutDev, { dev: g.dev }) : '') + (g.ser && g.ser !== g.n ? fill(Gm.aboutSeries, { series: g.ser }) : '');
-  const mlist = modes(L, g).map((x) => x.toLowerCase());
+  const mlist = modes(L, g).map((x) => low(x, loc));
   const sim = similar(g, GAMES, 12);
   const shorter = GAMES.filter((x) => x.id !== g.id && session(x) <= 20 && x.g.some((y) => g.g.includes(y))).slice(0, 6);
   const series = g.ser ? GAMES.filter((x) => x.ser === g.ser && x.id !== g.id).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 12) : [];
@@ -314,7 +316,7 @@ ${stats ? `<div class="stats">${stats}</div>` : ''}
 <p class="g-links">${links}</p>
 ${statusBox(ctx, g)}</div></div></section>
 <div class="g-about wrapn"><p class="lead">${esc(about)}</p>
-<p>${esc(fill(Gm.sessionLine, { t: dur(L, s), len: L.len[len].toLowerCase() }))} ${esc(fill(Gm.playLine, { modes: list(loc, mlist) }))} ${esc(g.a != null ? fill(Gm.ageLine, { a: g.a }) : Gm.noAge)}</p></div>
+<p>${esc(fill(Gm.sessionLine, { t: dur(L, s), len: low(L.len[len], loc) }))} ${esc(fill(Gm.playLine, { modes: list(loc, mlist) }))} ${esc(g.a != null ? fill(Gm.ageLine, { a: g.a }) : Gm.noAge)}</p></div>
 ${media}
 <section class="sec">${facts([[Gm.session, `${esc(dur(L, s))} <small>${esc(L.common.est)}</small>`], [Gm.length, `${esc(L.len[len])} <small>${esc(L.common.est)}</small>`], [Gm.modes, esc(modes(L, g).join(' · '))], [Gm.platforms, g.p.map((p) => (p === 'retro' ? esc(pname(L, p)) : `<a href="${urls.platform(loc, p)}">${esc(pname(L, p))}</a>`)).join(', ')], [Gm.released, esc(fmtDate(loc, g.d))], g.a != null && [Gm.age, esc(fill(L.common.age, { n: g.a }))], g.dev && [Gm.dev, esc(g.dev)], g.ser && [Gm.series, esc(g.ser)]])}<p class="hint">${esc(Gm.estNote)}${m ? ` ${esc(W.img)}` : ''}</p></section>
 ${req}
