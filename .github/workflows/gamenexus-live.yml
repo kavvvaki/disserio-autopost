@@ -10,7 +10,7 @@ jobs:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: python3 portfolio/sites/gamenexus/data/live_update.py
       - run: |
           git config user.name "gamenexus-bot"; git config user.email "actions@users.noreply.github.com"
