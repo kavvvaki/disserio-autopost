@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Cờ vua",
+  "d": "Chiến thuật và tư duy trên 64 ô vuông, chơi online hoặc bàn cờ thật.",
+  "kit": [
+   "Bàn cờ và quân cờ",
+   "Đồng hồ bấm giờ cờ vua"
+  ],
+  "plan": [
+   "Tìm hiểu cách di chuyển của từng quân cờ",
+   "Đấu 5 ván với máy tính",
+   "Học hai nước đi khai cuộc",
+   "Chơi một ván đấu xếp hạng online"
+  ]
+ },
+ "board-games": {
+  "n": "Board game",
+  "d": "Những buổi tối quây quần bên bàn với bạn bè: game chiến thuật, party và co-op.",
+  "kit": [
+   "Một tựa game nhập môn (Ticket to Ride, Carcassonne)",
+   "Bọc thẻ bài"
+  ],
+  "plan": [
+   "Đọc luật chơi to rõ cùng bạn bè",
+   "Chơi ba ván trong một buổi tối",
+   "Thử một tựa game co-op",
+   "Tổ chức buổi tối chơi board game đầu tiên"
+  ]
+ },
+ "puzzles": {
+  "n": "Xếp hình Jigsaw",
+  "d": "Một bức tranh tĩnh lặng được hoàn thiện từng mảnh ghép.",
+  "kit": [
+   "Tranh ghép 500 mảnh",
+   "Thảm xếp hình"
+  ],
+  "plan": [
+   "Phân loại các mảnh viền",
+   "Hoàn thành phần khung",
+   "Hoàn thành một khối màu mỗi ngày",
+   "Lộng khung hoặc dán keo bức tranh hoàn thiện"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Giải Rubik, sau đó học cách giải ngày càng nhanh hơn.",
+  "kit": [
+   "Khối Rubik tốc độ nam châm",
+   "Ứng dụng bấm giờ"
+  ],
+  "plan": [
+   "Học phương pháp cơ bản cho người mới",
+   "Giải mà không cần nhìn ghi chú",
+   "Đạt thời gian dưới 2 phút",
+   "Học các mẹo F2L đầu tiên"
+  ]
+ },
+ "crosswords": {
+  "n": "Ô chữ và câu đố logic",
+  "d": "Từ ngữ, số học và logic: sudoku, ô chữ, nonogram.",
+  "kit": [
+   "Sách câu đố",
+   "Bút chì tốt"
+  ],
+  "plan": [
+   "Giải một câu đố dễ mỗi ngày",
+   "Thử ba loại câu đố khác nhau",
+   "Chuyển lên mức độ trung bình",
+   "Giải một câu đố khó mà không cần gợi ý"
+  ]
+ },
+ "video-games": {
+  "n": "Trò chơi điện tử",
+  "d": "Cốt truyện, thế giới ảo và sự cạnh tranh trên PC, console hoặc điện thoại.",
+  "kit": [
+   "Một tựa game miễn phí để bắt đầu",
+   "Tay cầm"
+  ],
+  "plan": [
+   "Chọn một tựa game phù hợp với tâm trạng",
+   "Hoàn thành chương đầu tiên",
+   "Chơi co-op cùng bạn bè",
+   "Hoàn thành tựa game đầu tiên"
+  ]
+ },
+ "drawing": {
+  "n": "Vẽ tranh",
+  "d": "Bút chì và giấy: từ nét vẽ nguệch ngoạc đến phác thảo thực thụ.",
+  "kit": [
+   "Sổ phác thảo",
+   "Bút chì từ HB đến 6B",
+   "Gôm tẩy và gọt bút chì"
+  ],
+  "plan": [
+   "Vẽ các hình khối đơn giản mỗi ngày",
+   "Sao chép một vật thể thực tế",
+   "Vẽ khuôn mặt theo đúng tỷ lệ",
+   "Lấp đầy một trang đôi sổ phác thảo"
+  ]
+ },
+ "watercolor": {
+  "n": "Màu nước",
+  "d": "Sắc màu trong trẻo, rực rỡ hòa quyện trên giấy ẩm.",
+  "kit": [
+   "Bộ màu nước 12 màu",
+   "Hai cây cọ vẽ",
+   "Giấy định lượng 300g",
+   "Băng dính và lọ đựng nước"
+  ],
+  "plan": [
+   "Luyện tập kỹ thuật loang màu và chuyển sắc",
+   "Vẽ bầu trời với ba lớp màu",
+   "Vẽ bức phong cảnh đầu tiên",
+   "Làm một tấm thiệp làm quà tặng"
+  ]
+ },
+ "oil-painting": {
+  "n": "Tranh sơn dầu",
+  "d": "Chất màu đậm đà, chậm khô cho phép bạn chỉnh sửa trong nhiều ngày.",
+  "kit": [
+   "Bộ sơn dầu cơ bản",
+   "Cọ vẽ và bay xúc màu",
+   "Bảng vải canvas",
+   "Chất dung môi không mùi"
+  ],
+  "plan": [
+   "Pha bảng màu cơ bản",
+   "Vẽ một bức tĩnh vật đơn giản",
+   "Thử vẽ kỹ thuật alla prima trực họa",
+   "Hoàn thành một bức tranh nhỏ treo tường"
+  ]
+ },
+ "digital-art": {
+  "n": "Nghệ thuật kỹ thuật số",
+  "d": "Vẽ trên máy tính bảng hoặc điện thoại với tính năng hoàn tác vô hạn.",
+  "kit": [
+   "Ứng dụng miễn phí (Krita, Ibis Paint)",
+   "Bảng vẽ điện tử"
+  ],
+  "plan": [
+   "Tìm hiểu về các lớp layer và cọ vẽ",
+   "Tô màu và vẽ đè lên một bức ảnh",
+   "Vẽ một nhân vật",
+   "Đăng tải tác phẩm hoàn thiện"
+  ]
+ },
+ "calligraphy": {
+  "n": "Thư pháp",
+  "d": "Những con chữ nghệ thuật bằng bút lông hoặc bút chấm mực.",
+  "kit": [
+   "Bút cọ brush pen",
+   "Sổ luyện viết"
+  ],
+  "plan": [
+   "Luyện các nét cơ bản",
+   "Viết bảng chữ cái",
+   "Viết một câu danh ngôn",
+   "Viết chữ nghệ thuật lên thiệp hoặc poster"
+  ]
+ },
+ "photography": {
+  "n": "Nhiếp ảnh",
+  "d": "Nhìn thế giới qua lăng kính khác: ánh sáng, bố cục và khoảnh khắc.",
+  "kit": [
+   "Camera điện thoại của bạn",
+   "Chân máy ảnh điện thoại",
+   "Ứng dụng chỉnh sửa ảnh"
+  ],
+  "plan": [
+   "Chụp 20 bức ảnh theo quy tắc một phần ba",
+   "Bắt trọn khoảnh khắc giờ vàng",
+   "Chỉnh sửa 5 bức ảnh đẹp nhất",
+   "Tạo một chuỗi 9 bức ảnh chủ đề"
+  ]
+ },
+ "film-photography": {
+  "n": "Nhiếp ảnh phim",
+  "d": "Nhiếp ảnh chậm rãi: 36 khung hình và niềm vui chờ đợi.",
+  "kit": [
+   "Máy ảnh phim cũ",
+   "Các cuộn phim",
+   "Tráng phim"
+  ],
+  "plan": [
+   "Lắp cuộn phim đầu tiên",
+   "Chụp hết một cuộn phim trong một tuần",
+   "Đem đi tráng phim",
+   "Chọn khung hình đẹp nhất để rửa ảnh"
+  ]
+ },
+ "pottery": {
+  "n": "Làm gốm",
+  "d": "Đất sét trong tay bạn: bát, cốc và những món đồ dùng được thực tế.",
+  "kit": [
+   "Buổi học thử tại xưởng gốm",
+   "Đất sét tự khô để thử tại nhà"
+  ],
+  "plan": [
+   "Tham gia một buổi học thử",
+   "Làm một chiếc bát bằng tay",
+   "Nhồi và định tâm đất sét trên bàn xoay",
+   "Tráng men và nung chiếc cốc đầu tiên"
+  ]
+ },
+ "sculpting": {
+  "n": "Điêu khắc đất sét",
+  "d": "Figur và mô hình từ đất sét polymer hoặc đất sét tự khô.",
+  "kit": [
+   "Bộ đất sét polymer",
+   "Dụng cụ nặn"
+  ],
+  "plan": [
+   "Nặn các hình khối đơn giản",
+   "Làm một con thú nhỏ",
+   "Nướng và sơn lại",
+   "Làm một bức tượng nhỏ làm quà tặng"
+  ]
+ },
+ "writing": {
+  "n": "Viết lách sáng tạo",
+  "d": "Truyện ngắn, thơ hoặc tiểu thuyết, viết từng trang một.",
+  "kit": [
+   "Sổ tay hoặc ứng dụng miễn phí",
+   "Sách hướng dẫn kỹ thuật viết"
+  ],
+  "plan": [
+   "Viết 300 từ mỗi ngày",
+   "Hoàn thành một câu chuyện một trang",
+   "Viết lại một lần",
+   "Chia sẻ với một độc giả"
+  ]
+ },
+ "journaling": {
+  "n": "Viết nhật ký",
+  "d": "Vài dòng mỗi ngày giúp đầu óc thảnh thơi.",
+  "kit": [
+   "Sổ tay",
+   "Bút"
+  ],
+  "plan": [
+   "Viết 3 dòng mỗi tối",
+   "Thử lập danh sách lòng biết ơn",
+   "Viết về một mục tiêu",
+   "Đọc lại cả tháng vừa qua"
+  ]
+ },
+ "knitting": {
+  "n": "Đan len",
+  "d": "Khăn quàng, mũ và áo len do chính tay bạn làm.",
+  "kit": [
+   "Kim đan 5 mm",
+   "Hai cuộn len"
+  ],
+  "plan": [
+   "Học cách gây mũi và mũi đan (knit)",
+   "Đan một ô vuông",
+   "Học mũi đảo chiều (purl)",
+   "Hoàn thành một chiếc khăn quàng"
+  ]
+ },
+ "crochet": {
+  "n": "Móc len",
+  "d": "Một cây kim móc, vô vàn hình dáng: đồ chơi, túi xách, chăn.",
+  "kit": [
+   "Bộ kim móc",
+   "Sợi cotton"
+  ],
+  "plan": [
+   "Học mũi bính và mũi đơn",
+   "Móc một chiếc lót ly",
+   "Làm một ô vuông Granny",
+   "Hoàn thành một món đồ chơi nhỏ"
+  ]
+ },
+ "embroidery": {
+  "n": "Thêu thùa",
+  "d": "Thêu tranh lên vải, từ đơn giản đến tuyệt đẹp.",
+  "kit": [
+   "Khung thêu",
+   "Bộ chỉ thêu",
+   "Vải và kim"
+  ],
+  "plan": [
+   "Học năm mũi thêu cơ bản",
+   "Thêu một bông hoa nhỏ",
+   "Thử một mẫu thêu",
+   "Đóng khung tác phẩm đầu tay"
+  ]
+ },
+ "sewing": {
+  "n": "May vá",
+  "d": "Sửa chữa, chỉnh sửa và tự may quần áo.",
+  "kit": [
+   "Bộ dụng cụ may cơ bản",
+   "Vải",
+   "Máy khâu cũ"
+  ],
+  "plan": [
+   "May một đường thẳng",
+   "Lên lai một chiếc quần dài",
+   "May một chiếc túi tote",
+   "May một chiếc áo đơn giản"
+  ]
+ },
+ "woodworking": {
+  "n": "Làm mộc",
+  "d": "Kệ, hộp và đồ nội thất từ gỗ thật.",
+  "kit": [
+   "Cưa tay",
+   "Cảo kẹp",
+   "Giấy nhám và keo dán",
+   "Kính bảo hộ"
+  ],
+  "plan": [
+   "Học cách cưa an toàn",
+   "Làm một chiếc hộp đơn giản",
+   "Làm một chiếc kệ",
+   "Hoàn thiện bằng dầu hoặc vecni"
+  ]
+ },
+ "woodcarving": {
+  "n": "Điêu khắc gỗ",
+  "d": "Một con dao, một khối gỗ và một chiếc thìa trước cuối tuần.",
+  "kit": [
+   "Dao gọt gỗ",
+   "Khối gỗ đoạn (basswood)",
+   "Găng tay chống cắt"
+  ],
+  "plan": [
+   "Học cách cầm dao an toàn",
+   "Đẽo một hình khối đơn giản",
+   "Đẽo một chiếc thìa",
+   "Đánh bóng bằng dầu"
+  ]
+ },
+ "leathercraft": {
+  "n": "Làm đồ da",
+  "d": "Ví, thắt lưng và túi xách bền bỉ qua năm tháng.",
+  "kit": [
+   "Bộ dụng cụ cơ bản",
+   "Da vụn",
+   "Chỉ và kim khâu da"
+  ],
+  "plan": [
+   "Học mũi khâu yên ngựa",
+   "Làm móc khóa",
+   "Làm ví đựng thẻ",
+   "Đánh bóng và hoàn thiện cạnh da"
+  ]
+ },
+ "jewelry": {
+  "n": "Làm đồ trang sức",
+  "d": "Vòng tay, hoa tai và vòng cổ với hạt cườm và dây kim loại.",
+  "kit": [
+   "Bộ kìm",
+   "Hạt cườm và phụ kiện"
+  ],
+  "plan": [
+   "Làm vòng tay co giãn",
+   "Học uốn khoen đơn giản",
+   "Làm hoa tai",
+   "Thiết kế một chiếc vòng cổ"
+  ]
+ },
+ "candle-making": {
+  "n": "Làm nến",
+  "d": "Nến thơm trong hũ, hoàn thành trong một buổi tối.",
+  "kit": [
+   "Sáp đậu nành",
+   "Bấc nến và hũ đựng",
+   "Tinh dầu thơm"
+  ],
+  "plan": [
+   "Làm cây nến hũ đầu tiên",
+   "Thử hai mùi hương",
+   "Thêm màu sắc",
+   "Làm một bộ quà tặng"
+  ]
+ },
+ "soap-making": {
+  "n": "Làm xà phòng",
+  "d": "Xà phòng nấu chảy và đổ khuôn kèm màu sắc và hương thơm.",
+  "kit": [
+   "Phôi xà phòng",
+   "Khuôn",
+   "Màu và hương thơm"
+  ],
+  "plan": [
+   "Làm một bánh xà phòng trơn",
+   "Thêm màu và hương thơm",
+   "Làm xà phòng nhiều tầng",
+   "Đóng gói bộ quà tặng"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Một tờ giấy vuông biến thành sếu, hộp, ngôi sao.",
+  "kit": [
+   "Giấy gấp origami"
+  ],
+  "plan": [
+   "Gấp con sếu",
+   "Gấp cái hộp",
+   "Thử xếp giấy nghệ thuật modular",
+   "Gấp dây kết 20 ngôi sao"
+  ]
+ },
+ "scale-models": {
+  "n": "Mô hình lắp ráp",
+  "d": "Máy bay, xe tăng và tàu thủy, dán keo và sơn thủ công.",
+  "kit": [
+   "Mô hình lắp ráp cơ bản",
+   "Dao cắt và keo dán",
+   "Sơn và cọ vẽ"
+  ],
+  "plan": [
+   "Lắp ráp mô hình bấm khớp",
+   "Sơn các chi tiết nhỏ",
+   "Thử hiệu ứng phong sương (weathering)",
+   "Hoàn thiện mô hình để trưng bày"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Vẽ miniature",
+  "d": "Nhân vật tí hon, chi tiết cực đỉnh: fantasy, sci-fi, lịch sử.",
+  "kit": [
+   "Bộ sơn khởi đầu",
+   "Cọ vẽ tỉ mỉ",
+   "Sơn lót (Primer)"
+  ],
+  "plan": [
+   "Sơn lót một mô hình",
+   "Sơn màu nền",
+   "Học kỹ thuật wash và dry-brush",
+   "Hoàn thiện một mô hình trưng bày"
+  ]
+ },
+ "lego": {
+  "n": "Lắp ráp LEGO",
+  "d": "Xây dựng các bộ set hoặc sáng tạo theo ý thích, từng viên gạch một.",
+  "kit": [
+   "Một bộ set cỡ trung",
+   "Thùng gạch lẻ"
+  ],
+  "plan": [
+   "Lắp một set theo sách hướng dẫn",
+   "Biến tấu thành thứ gì đó mới mẻ",
+   "Xây dựng tiểu cảnh của riêng bạn",
+   "Chia sẻ tác phẩm của bạn"
+  ]
+ },
+ "3d-printing": {
+  "n": "In 3D",
+  "d": "In linh kiện, đồ chơi và đồ gia dụng tiện ích.",
+  "kit": [
+   "Máy in 3D nhập môn",
+   "Cuộn nhựa PLA"
+  ],
+  "plan": [
+   "In một mẫu thử",
+   "In một món đồ hữu ích",
+   "Học cách tự chỉnh thông số cắt lát (slicing)",
+   "Tự thiết kế và in món đồ của riêng bạn"
+  ]
+ },
+ "electronics": {
+  "n": "Điện tử và Arduino",
+  "d": "Đèn nhấp nháy, cảm biến và robot nhỏ.",
+  "kit": [
+   "Bộ Arduino starter kit",
+   "Mỏ hàn điện"
+  ],
+  "plan": [
+   "Làm đèn LED nhấp nháy",
+   "Đọc dữ liệu từ cảm biến",
+   "Làm đèn ngủ",
+   "Làm một dự án nhỏ cho nhà cửa"
+  ]
+ },
+ "programming": {
+  "n": "Lập trình",
+  "d": "Làm game, web và công cụ bằng mã nguồn.",
+  "kit": [
+   "Khóa học và trình soạn thảo miễn phí"
+  ],
+  "plan": [
+   "Viết chương trình đầu tiên",
+   "Làm một game nhỏ",
+   "Làm một trang web",
+   "Đăng tải dự án lên mạng"
+  ]
+ },
+ "drones": {
+  "n": "Chơi drone",
+  "d": "Bay lượn, quay phim từ trên cao và đua qua các cổng.",
+  "kit": [
+   "Drone camera mini",
+   "Pin dự phòng"
+  ],
+  "plan": [
+   "Tìm hiểu luật bay địa phương",
+   "Hover và hạ cánh an toàn",
+   "Quay một clip ngắn",
+   "Dựng video quay từ trên cao"
+  ]
+ },
+ "astronomy": {
+  "n": "Thiên văn học",
+  "d": "Mặt Trăng, các hành tinh và thiên hà ngay từ sân sau nhà bạn.",
+  "kit": [
+   "App bản đồ sao",
+   "Ống nhòm 10x50",
+   "Kính thiên văn nhập môn"
+  ],
+  "plan": [
+   "Tìm năm chòm sao",
+   "Nhìn thấy các mặt trăng của Sao Mộc",
+   "Ngắm các miệng hố trên Mặt Trăng",
+   "Tham gia một buổi ngắm sao chung"
+  ]
+ },
+ "video-editing": {
+  "n": "Dựng video",
+  "d": "Biến các đoạn clip thành câu chuyện cuốn hút với âm nhạc và hiệu ứng cắt cảnh.",
+  "kit": [
+   "Trình chỉnh sửa miễn phí (DaVinci, CapCut)",
+   "Micro thu âm"
+  ],
+  "plan": [
+   "Cắt ghép một clip 30 giây",
+   "Thêm nhạc và tiêu đề",
+   "Làm video du lịch",
+   "Đăng tải video hoàn chỉnh"
+  ]
+ },
+ "guitar": {
+  "n": "Đàn guitar",
+  "d": "Từ những hợp âm đầu tiên đến các bài hát bên đống lửa trại.",
+  "kit": [
+   "Đàn guitar acoustic cũ",
+   "Máy lên dây (tuner) và kẹp capo",
+   "Phím gảy (pick)"
+  ],
+  "plan": [
+   "Học bốn hợp âm cơ bản",
+   "Chuyển hợp âm đúng nhịp",
+   "Chơi bài hát đầu tiên của bạn",
+   "Đàn cho ai đó nghe"
+  ]
+ },
+ "piano": {
+  "n": "Piano và keyboard",
+  "d": "Giai điệu, hợp âm và những bản nhạc bạn luôn muốn chơi.",
+  "kit": [
+   "Keyboard 61 phím",
+   "Tai nghe",
+   "App học đàn"
+  ],
+  "plan": [
+   "Học tên các nốt trên phím đàn",
+   "Chơi bằng cả hai tay",
+   "Chơi một bản nhạc đơn giản",
+   "Học bài hát bạn yêu thích"
+  ]
+ },
+ "ukulele": {
+  "n": "Đàn ukulele",
+  "d": "Nhỏ gọn, vui tươi và là nhạc cụ dễ học nhất để chơi thành thạo.",
+  "kit": [
+   "Ukulele soprano",
+   "Máy lên dây (tuner)"
+  ],
+  "plan": [
+   "Học các hợp âm C, Am, F, G",
+   "Quạt chả đúng nhịp",
+   "Chơi trọn vẹn một bài hát",
+   "Vừa hát vừa chơi đàn"
+  ]
+ },
+ "singing": {
+  "n": "Thanh nhạc",
+  "d": "Hơi thở, cao độ và những bài hát bạn yêu thích.",
+  "kit": [
+   "App luyện thanh miễn phí",
+   "Micro để thu âm"
+  ],
+  "plan": [
+   "Học các bài tập kiểm soát hơi thở",
+   "Luyện scale (thang âm) mỗi ngày",
+   "Thu âm một bài hát",
+   "Đi hát karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Đánh trống",
+  "d": "Nhịp điệu bạn cảm nhận được bằng toàn bộ cơ thể.",
+  "kit": [
+   "Pad tập trống và đôi dùi",
+   "Học khóa học hoặc mua e-kit sau"
+  ],
+  "plan": [
+   "Cầm dùi đúng cách",
+   "Chơi một nhịp cơ bản",
+   "Đánh theo một bài hát",
+   "Thử dàn trống thật tại phòng thu"
+  ]
+ },
+ "music-production": {
+  "n": "Sản xuất âm nhạc",
+  "d": "Làm beat và track nhạc trên laptop, không cần nhạc cụ.",
+  "kit": [
+   "Phần mềm DAW miễn phí (GarageBand, LMMS)",
+   "Tai nghe",
+   "Bàn phím MIDI"
+  ],
+  "plan": [
+   "Làm một đoạn loop 4 nhịp",
+   "Làm một beat hoàn chỉnh",
+   "Mix nhạc",
+   "Phát hành bản nhạc đầu tay"
+  ]
+ },
+ "djing": {
+  "n": "DJ",
+  "d": "Mix nhạc và quẩy tưng bừng cả phòng.",
+  "kit": [
+   "Ứng dụng DJ miễn phí",
+   "Controller cơ bản"
+  ],
+  "plan": [
+   "Học khớp nhịp (beatmatching)",
+   "Mix hai bài nhạc",
+   "Thu âm một set nhạc 20 phút",
+   "Chơi cho bạn bè nghe"
+  ]
+ },
+ "running": {
+  "n": "Chạy bộ",
+  "d": "Môn thể thao đơn giản nhất: xỏ giày và ra đường.",
+  "kit": [
+   "Giày chạy bộ",
+   "Ứng dụng chạy bộ miễn phí"
+  ],
+  "plan": [
+   "Chạy kết hợp đi bộ 20 phút",
+   "Chạy liền mạch 10 phút",
+   "Chạy 3 km",
+   "Chạy 5 km giải parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Đạp xe",
+  "d": "Đạp xa hơn bạn nghĩ, trong phố hay ngoài đồi.",
+  "kit": [
+   "Xe đạp có sẵn hoặc xe thuê",
+   "Mũ bảo hiểm",
+   "Đèn xe"
+  ],
+  "plan": [
+   "Đạp xe 30 phút",
+   "Lên lịch trình cung đường 20 km",
+   "Tham gia một buổi đạp xe nhóm",
+   "Đạp 50 km trong một ngày"
+  ]
+ },
+ "swimming": {
+  "n": "Bơi lội",
+  "d": "Bài tập toàn thân cực kỳ thân thiện với khớp xương.",
+  "kit": [
+   "Vé vào hồ bơi",
+   "Kính bơi và mũ bơi"
+  ],
+  "plan": [
+   "Bơi 4 lượt hồ",
+   "Học cách hít thở bơi sải",
+   "Bơi 500 m",
+   "Bơi 1 km không nghỉ"
+  ]
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Sức mạnh, sự cân bằng và tĩnh tâm trên một tấm thảm.",
+  "kit": [
+   "Thảm tập yoga",
+   "Video hướng dẫn miễn phí"
+  ],
+  "plan": [
+   "Tập một bài 15 phút",
+   "Plank trong một phút",
+   "Học bài chào mặt trời",
+   "Tập 20 ngày trong tổng số 30 ngày"
+  ]
+ },
+ "climbing": {
+  "n": "Leo núi trong nhà",
+  "d": "Giải đố bằng toàn bộ cơ thể trên vách đá nhân tạo.",
+  "kit": [
+   "Vé ngày và giày thuê",
+   "Mua giày riêng sau"
+  ],
+  "plan": [
+   "Thử môn bouldering (leo núi không dây)",
+   "Leo năm đường dễ",
+   "Học cách ngã an toàn",
+   "Chinh phục một đường khó hơn"
+  ]
+ },
+ "hiking": {
+  "n": "Leo núi dã ngoại",
+  "d": "Đường mòn, phong cảnh và bình giữ nhiệt trên đỉnh.",
+  "kit": [
+   "Giày thoải mái",
+   "Balo đi phượt",
+   "Bình nước"
+  ],
+  "plan": [
+   "Đi bộ đường mòn 5 km",
+   "Lên kế hoạch đường đi bằng ứng dụng bản đồ",
+   "Leo núi 12 km",
+   "Tham gia một chuyến leo núi nhóm"
+  ]
+ },
+ "football": {
+  "n": "Bóng đá",
+  "d": "Môn thể thao vua để chiến cùng chiến hữu sau giờ làm.",
+  "kit": [
+   "Bóng",
+   "Giày"
+  ],
+  "plan": [
+   "Tung bóng (tâng bóng) 10 lần",
+   "Tham gia một trận đá phủi",
+   "Chơi đều đặn hàng tuần trong một tháng",
+   "Gia nhập giải đấu nghiệp dư"
+  ]
+ },
+ "basketball": {
+  "n": "Bóng rổ",
+  "d": "Ném rổ một mình hoặc chơi 3x3 với bạn bè.",
+  "kit": [
+   "Bóng",
+   "Sân gần nhà"
+  ],
+  "plan": [
+   "Ném phạt trúng 20 lần",
+   "Học kỹ thuật lên rổ (layup)",
+   "Chơi một trận 3x3",
+   "Tham gia chơi hàng tuần"
+  ]
+ },
+ "tennis": {
+  "n": "Quần vợt",
+  "d": "Trận đấu tốc độ mà bạn có thể chơi suốt đời.",
+  "kit": [
+   "Vợt",
+   "Bóng tennis",
+   "Tiền thuê sân theo giờ"
+  ],
+  "plan": [
+   "Đánh 20 quả thuận tay liên tiếp",
+   "Học phát bóng",
+   "Đánh một set đấu",
+   "Tham gia bảng xếp hạng câu lạc bộ"
+  ]
+ },
+ "table-tennis": {
+  "n": "Bóng bàn",
+  "d": "Phản xạ chớp nhoáng, bàn nhỏ, vui cực lớn.",
+  "kit": [
+   "Cặp vợt và bóng"
+  ],
+  "plan": [
+   "Đánh bền (rally) 30 lần",
+   "Học cú xoáy lên (topspin)",
+   "Chơi một ván trọn vẹn đến 11 điểm",
+   "Giao lưu tại buổi tối của câu lạc bộ"
+  ]
+ },
+ "skateboarding": {
+  "n": "Trượt ván",
+  "d": "Thăng bằng, trick cực đỉnh và thành phố là sân chơi của bạn.",
+  "kit": [
+   "Ván trượt hoàn chỉnh",
+   "Mũ bảo hiểm và đồ bảo hộ"
+  ],
+  "plan": [
+   "Đẩy ván và dừng lại an toàn",
+   "Trượt xuống dốc thoải",
+   "Học kỹ thuật ollie",
+   "Trượt tại skatepark"
+  ]
+ },
+ "martial-arts": {
+  "n": "Võ thuật",
+  "d": "Kỷ luật, thể lực và tự vệ.",
+  "kit": [
+   "Buổi tập thử",
+   "Mua đồng phục sau"
+  ],
+  "plan": [
+   "Tham gia một buổi tập thử",
+   "Học tư thế cơ bản và đòn đánh",
+   "Tập luyện tuần hai buổi",
+   "Vượt qua kỳ thi lên đai đầu tiên"
+  ]
+ },
+ "dance": {
+  "n": "Khiêu vũ",
+  "d": "Salsa, hip-hop hay múa đương đại: quẩy theo điệu nhạc.",
+  "kit": [
+   "Buổi tập thử",
+   "Giày thoải mái"
+  ],
+  "plan": [
+   "Tham gia buổi tập thử",
+   "Học một bước nhảy cơ bản",
+   "Nhảy một bài ngắn",
+   "Đi quẩy tối nhảy giao lưu"
+  ]
+ },
+ "fishing": {
+  "n": "Câu cá",
+  "d": "Buổi sáng yên bình bên mặt nước và chiến tích đầu tiên.",
+  "kit": [
+   "Bộ cần và máy câu",
+   "Mồi và lưỡi câu",
+   "Giấy phép khi cần"
+  ],
+  "plan": [
+   "Tìm hiểu quy định địa phương",
+   "Thắt hai nút thắt",
+   "Bắt con cá đầu tiên",
+   "Câu ở điểm mới"
+  ]
+ },
+ "gardening": {
+  "n": "Làm vườn ban công",
+  "d": "Rau thơm, cà chua và hoa trồng chậu.",
+  "kit": [
+   "Chậu và đất",
+   "Hạt giống",
+   "Bình tưới"
+  ],
+  "plan": [
+   "Gieo hạt rau thơm",
+   "Sang chậu cho cây con",
+   "Bón phân và tỉa cành",
+   "Thu hoạch lứa lá đầu tiên"
+  ]
+ },
+ "houseplants": {
+  "n": "Cây cảnh trong nhà",
+  "d": "Một ngôi nhà xanh và những chậu cây lớn lên cùng bạn.",
+  "kit": [
+   "Hai loại cây dễ trồng",
+   "Chậu và đất"
+  ],
+  "plan": [
+   "Chọn cây dễ tính",
+   "Tìm góc có ánh sáng phù hợp",
+   "Nhân giống bằng cách giâm cành",
+   "Thay chậu cho cây"
+  ]
+ },
+ "birdwatching": {
+  "n": "Ngắm chim",
+  "d": "Nhận diện các loài chim quanh bạn và tìm vị khách hiếm.",
+  "kit": [
+   "App nhận diện chim miễn phí",
+   "Ống nhòm 8x42"
+  ],
+  "plan": [
+   "Nhận diện 5 loài chim quanh nhà",
+   "Học thuộc 3 tiếng hót",
+   "Ghé công viên lúc sáng sớm",
+   "Đạt mốc 30 loài"
+  ]
+ },
+ "foraging": {
+  "n": "Hái nấm",
+  "d": "Đi dạo rừng và thu hoạch nấm, nhớ cẩn thận nhé.",
+  "kit": [
+   "Giỏ và dao",
+   "Sách hướng dẫn thực tế"
+  ],
+  "plan": [
+   "Đi cùng người có kinh nghiệm",
+   "Nhận biết 3 loại nấm an toàn",
+   "Tìm địa điểm hái đầu tiên",
+   "Nấu những gì bạn chắc chắn ăn được"
+  ]
+ },
+ "aquarium": {
+  "n": "Hồ cá",
+  "d": "Một thế giới thu nhỏ sống động ngay trên kệ sách.",
+  "kit": [
+   "Bể 30 lít kèm lọc",
+   "Cây thủy sinh và sỏi",
+   "Bộ thử nước"
+  ],
+  "plan": [
+   "Chạy roda cho bể",
+   "Thả cây vào bể",
+   "Thả những chú cá đầu tiên",
+   "Duy trì lịch chăm sóc hàng tuần"
+  ]
+ },
+ "camping": {
+  "n": "Cắm trại",
+  "d": "Ngủ dưới bầu trời sao và nhấm nháp cà phê bên đống lửa vào buổi sáng.",
+  "kit": [
+   "Thuê lều trước đã",
+   "Túi ngủ",
+   "Đèn đeo đầu"
+  ],
+  "plan": [
+   "Dựng lều thử ở nhà",
+   "Đi cắm trại một đêm gần nhà",
+   "Nấu ăn bằng bếp cắm trại",
+   "Làm chuyến đi 2 đêm"
+  ]
+ },
+ "geocaching": {
+  "n": "Truy tìm khoẻ báu Geocaching",
+  "d": "Cuộc săn khoẻ báu toàn cầu bằng điện thoại của bạn.",
+  "kit": [
+   "App Geocaching miễn phí"
+  ],
+  "plan": [
+   "Tìm kho báu đầu tiên",
+   "Tìm 5 kho báu trong một tuần",
+   "Giải mã và tìm kho báu câu đố",
+   "Giấu kho báu của riêng bạn"
+  ]
+ },
+ "travel": {
+  "n": "Du lịch cuối tuần",
+  "d": "Khám phá chốn mới gần nhà, lên lịch gọn trong một buổi tối.",
+  "kit": [
+   "Vé tàu hoặc xe buýt",
+   "App bản đồ"
+  ],
+  "plan": [
+   "Chọn 3 địa điểm trong vòng 3 tiếng di chuyển",
+   "Lên lịch cho chuyến đi trong ngày",
+   "Làm chuyến đi qua đêm",
+   "Làm một câu chuyện ảnh"
+  ]
+ },
+ "cooking": {
+  "n": "Nấu ăn",
+  "d": "Tự tay nấu bữa ăn tử tế, ngon hơn đồ gọi ngoài.",
+  "kit": [
+   "Dao tốt",
+   "App công thức nấu ăn miễn phí"
+  ],
+  "plan": [
+   "Nấu 3 món tối đơn giản",
+   "Thành thạo một loại sốt",
+   "Nấu ăn thiết đãi bạn bè",
+   "Nấu một món không cần theo công thức"
+  ]
+ },
+ "baking": {
+  "n": "Làm bánh",
+  "d": "Bánh mì, bánh ngọt làm thơm phức cả nhà.",
+  "kit": [
+   "Cân nhà bếp",
+   "Khay nướng và giấy nến",
+   "Thố trộn bột"
+  ],
+  "plan": [
+   "Nướng bánh quy",
+   "Nướng một ổ bánh mì",
+   "Làm bánh kem",
+   "Nướng bánh cho tiệc tùng"
+  ]
+ },
+ "sourdough": {
+  "n": "Bánh mì chua Sourdough",
+  "d": "Men sống tự nhiên, bột ủ chậm và lớp vỏ giòn rụm.",
+  "kit": [
+   "Hũ đựng men",
+   "Bột mì",
+   "Giỏ ủ bột"
+  ],
+  "plan": [
+   "Nuôi mẻ men đầu tiên",
+   "Nướng ổ bánh mì đầu tay",
+   "Học cách tạo hình bột",
+   "Rạch hoa văn trên mặt bánh"
+  ]
+ },
+ "coffee": {
+  "n": "Pha cà phê tại nhà",
+  "d": "Pha pour-over, French press hay espresso chuẩn vị tại gia.",
+  "kit": [
+   "Phễu lọc pour-over",
+   "Cối xay tay",
+   "Hạt cà phê tươi"
+  ],
+  "plan": [
+   "Pha pour-over",
+   "Chỉnh cỡ hạt xay",
+   "Thử 3 vùng trồng cà phê khác nhau",
+   "Vẽ hình latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Lên men thực phẩm",
+  "d": "Kombucha, kimchi và dưa muối với các lợi khuẩn sống.",
+  "kit": [
+   "Hũ thủy tinh",
+   "Muối và gia vị"
+  ],
+  "plan": [
+   "Làm dưa bắp cải muối chua",
+   "Ủ kombucha",
+   "Làm kim chi",
+   "Mang một hũ đi tặng"
+  ]
+ },
+ "tea": {
+  "n": "Trà đạo",
+  "d": "Trà lá rời, nhâm nhi chậm rãi và tĩnh tâm.",
+  "kit": [
+   "Khải trà hoặc ấm trà",
+   "Thử ba loại trà"
+  ],
+  "plan": [
+   "Pha trà xanh chuẩn vị",
+   "Thử trà ô long",
+   "Thưởng thức trà phổ nhĩ",
+   "Tổ chức buổi trà đạo"
+  ]
+ },
+ "languages": {
+  "n": "Học ngoại ngữ",
+  "d": "Một ngôn ngữ mới mở ra những con người và vùng đất mới.",
+  "kit": [
+   "Ứng dụng miễn phí (Duolingo, Anki)",
+   "Sách giáo khoa"
+  ],
+  "plan": [
+   "Học 100 từ mới",
+   "Trò chuyện 5 phút",
+   "Xem phim có phụ đề",
+   "Nói chuyện với người bản xứ"
+  ]
+ },
+ "reading": {
+  "n": "Đọc sách",
+  "d": "Mỗi tháng một cuốn sách, hoặc một tháng cho một cuốn.",
+  "kit": [
+   "Thẻ thư viện",
+   "Máy đọc sách (mua sau)"
+  ],
+  "plan": [
+   "Đọc 20 trang mỗi ngày",
+   "Đọc xong một cuốn sách",
+   "Viết bài đánh giá ngắn",
+   "Tham gia câu lạc bộ sách"
+  ]
+ },
+ "history": {
+  "n": "Lịch sử và phả hệ",
+  "d": "Cây gia phả của bạn và những câu chuyện phía sau.",
+  "kit": [
+   "Trang web gia phả miễn phí",
+   "Yêu cầu tra cứu lưu trữ"
+  ],
+  "plan": [
+   "Hỏi họ hàng về tên tuổi",
+   "Xây dựng ba thế hệ",
+   "Tìm một tài liệu lưu trữ",
+   "Viết một câu chuyện gia đình"
+  ]
+ },
+ "public-speaking": {
+  "n": "Nói trước công chúng",
+  "d": "Nói rõ ràng và tự tin trước đám đông.",
+  "kit": [
+   "Đến câu lạc bộ hùng biện"
+  ],
+  "plan": [
+   "Quay video nói chuyện 2 phút",
+   "Đến câu lạc bộ hùng biện",
+   "Thực hiện bài phát biểu ngắn",
+   "Phát biểu tại một sự kiện"
+  ]
+ },
+ "volunteering": {
+  "n": "Làm tình nguyện",
+  "d": "Giúp đỡ người khác và gặp gỡ những người có chung tấm lòng.",
+  "kit": [
+   "Không cần mua gì"
+  ],
+  "plan": [
+   "Chọn một hoạt động từ thiện",
+   "Tham gia một sự kiện",
+   "Giúp đỡ hàng tuần trong một tháng",
+   "Rủ thêm bạn bè"
+  ]
+ },
+ "meditation": {
+  "n": "Thiền định",
+  "d": "Mười phút tĩnh lặng thay đổi cả ngày dài.",
+  "kit": [
+   "Ứng dụng hoặc đồng hồ bấm giờ miễn phí"
+  ],
+  "plan": [
+   "Ngồi thiền 5 phút",
+   "Thiền 10 ngày liên tiếp",
+   "Thử thiền khi đi bộ",
+   "Ngồi thiền 20 phút"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Sưu tầm tiền xu",
+  "d": "Lịch sử trong tầm tay, từ tiền lẻ trong ví đến tiền xu cổ.",
+  "kit": [
+   "Album đựng xu",
+   "Kính lúp"
+  ],
+  "plan": [
+   "Phân loại tiền lẻ của bạn",
+   "Chọn một chủ đề",
+   "Đến chợ sưu tầm tiền xu",
+   "Hoàn thành một bộ"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Sưu tầm tem",
+  "d": "Những tác phẩm nghệ thuật tí hon từ mọi quốc gia và thời đại.",
+  "kit": [
+   "Sổ sưu tập tem",
+   "Nhíp gắp tem",
+   "Gói tem hỗn hợp"
+  ],
+  "plan": [
+   "Phân loại một gói tem hỗn hợp",
+   "Chọn một chủ đề",
+   "Trao đổi với nhà sưu tầm khác",
+   "Lấp đầy một trang"
+  ]
+ },
+ "vinyl": {
+  "n": "Đĩa than",
+  "d": "Âm nhạc bạn có thể cầm trên tay, lật mặt và nghe từ đầu đến cuối.",
+  "kit": [
+   "Máy nghe đĩa than nhập môn",
+   "Hai tấm đĩa than"
+  ],
+  "plan": [
+   "Lắp đặt máy nghe đĩa",
+   "Mua một đĩa than cũ",
+   "Vệ sinh đĩa đúng cách",
+   "Ghé thăm chợ đĩa than"
+  ]
+ },
+ "cards": {
+  "n": "Thẻ bài sưu tầm",
+  "d": "Thẻ bài thể thao, Pokémon hoặc Magic để sưu tầm và trao đổi.",
+  "kit": [
+   "Bộ bài khởi đầu hoặc các gói mở rộng",
+   "Bìa đựng và vỏ bọc thẻ"
+  ],
+  "plan": [
+   "Mở những gói thẻ đầu tiên",
+   "Tìm hiểu giá trị các thẻ bài",
+   "Trao đổi tại cửa hàng địa phương",
+   "Hoàn thành một bộ sưu tập"
+  ]
+ }
+}

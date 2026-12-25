@@ -49,7 +49,7 @@ clown-loach|Clown loach|Chromobotia macracanthus|30.5|25|30|5|8|||b||loachb|#f08
 zebra-loach|Zebra loach|Botia striata|9|23|26|6|8|5|75|b||loachb|#d8c08a,#ecdcb4,#4a3420,#d8c494|bars|en,list
 siamese-algae-eater|Siamese algae-eater|Crossocheilus oblongus|16|24|26|6.5|8|||b|g|danio|#a89a78,#e8e2d0,#17181a,#c8bfa4|line|en,list
 rainbow-shark|Rainbow shark|Epalzeorhynchos frenatum|15|24|27|6|8||208|b|o,t,a|danio|#3a3d42,#5a5e62,#1c1d20,#e2401f|plain|en,list
-goldfish|Goldfish|Carassius auratus|22|20|22|||||m||goldfish|#ff8a1f,#ffc06a,#ff6a0a,#ff9a3c|plain|en
+goldfish|Goldfish|Carassius auratus|22|20|22|||||m|h|goldfish|#ff8a1f,#ffc06a,#ff6a0a,#ff9a3c|plain|en
 boesemans-rainbowfish|Boeseman's rainbowfish|Melanotaenia boesemani|12|24|26|6.5|8.1|||m||barb|#4a6fa8,#f0932a,#f0932a,#f2a23a|half|de
 dwarf-rainbowfish|Dwarf rainbowfish|Melanotaenia praecox|7.5|23|27|||6|57|t||barb|#58a8d8,#a8d4ea,#4a90c8,#e2321f|plain|en,list
 threadfin-rainbowfish|Threadfin rainbowfish|Iriatherina werneri|4|23|29|6|7|6|76|t|l|danio|#c8bc98,#e6dfc6,#1c1c20,#d8432a|plain|en
