@@ -2667,6 +2667,48 @@
    "palette": "amber",
    "service": "kursovaya",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-25T20:58+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Статью в Scopus? Поможем",
+   "palette": "blue",
+   "service": "podbor-zhurnala",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-25T21:01+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Освещаем вашу курсовую в срок",
+   "direction": "neon",
+   "layout": "series4",
+   "palette": "lime",
+   "service": "zadaniya",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-25T21:02+00:00",
+   "task": "threads",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Сессияда жарық көмек",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "snizhenie-ii",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2907,7 +2949,10 @@
   "рецензия керек пе",
   "сделайте свой бизнес автопилотом",
   "ваши данные  наш анализ",
-  "сделаем ваш проект ярким"
+  "сделаем ваш проект ярким",
+  "статью в scopus поможем",
+  "освещаем вашу курсовую в срок",
+  "сессияда жарық көмек"
  ],
  "cf_budget": {
   "day": "2026-12-26",
@@ -4477,6 +4522,39 @@
    "palette": "amber",
    "idea": "Призма, собирающая разрозненные части курсовой в единый луч знаний",
    "headline": "Сделаем ваш проект ярким"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "podbor-zhurnala",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "blue",
+   "idea": "motion",
+   "headline": "Статью в Scopus? Поможем"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "zadaniya",
+   "direction": "neon",
+   "layout": "series4",
+   "palette": "lime",
+   "idea": "Не теряй свет в ночи сессии — наш неоновый помощник освещает путь к готовой работе",
+   "headline": "Освещаем вашу курсовую в срок"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-26",
+   "lang": "kk",
+   "service": "snizhenie-ii",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Жарқыраған кристалл тапсырманың шашыраған бөліктерін бір сәулеге жинайды",
+   "headline": "Сессияда жарық көмек"
   }
  ],
  "music": [
@@ -4497,6 +4575,7 @@
   "394ae39d-127a-4989-8aee-9a1a78619c1b",
   "7ad25fea-23d1-4197-a1a0-b16d1d5c80c5",
   "f3acf2f1-965e-4d50-99a4-43436f1c94fb",
-  "3b4580e1-1454-4b4c-a03a-e03bf4af0849"
+  "3b4580e1-1454-4b4c-a03a-e03bf4af0849",
+  "76bf7404-d5bb-4acb-be4d-4df8c3d10bd0"
  ]
 }
