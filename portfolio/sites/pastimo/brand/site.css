@@ -151,3 +151,5 @@ html:is([lang=ar],[lang=fa],[lang=he],[lang=hi],[lang=bn],[lang=th]) *{letter-sp
 html:is([lang=ar],[lang=fa],[lang=he],[lang=hi],[lang=bn],[lang=th],[lang=ja],[lang=zh],[lang=ko]) .hero h1{line-height:1.2}
 [dir=rtl] .search{margin-left:0;margin-right:auto}[dir=rtl] .i-arrow,[dir=rtl] .i-chev{transform:scaleX(-1)}
 @media (max-width:1100px){[dir=rtl] .logo{margin-right:0;margin-left:auto}}
+.skip{left:12px;top:-80px}.skip:focus{top:12px}
+.lang-m{right:auto;inset-inline-end:0}

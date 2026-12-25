@@ -2,7 +2,7 @@ export default {
   id: 'pastimo',
   host: 'pastimo.disserio.com',
   brand: { name: 'Pastimo' },
-  locales: ['en', 'ru', 'de', 'es', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'uk', 'kk', 'id', 'vi', 'zh'],
+  locales: ['en', 'ru', 'de', 'es', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'uk', 'kk', 'id', 'vi', 'zh', 'ja', 'ko', 'ar'],
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',
