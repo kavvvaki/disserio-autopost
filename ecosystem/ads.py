@@ -42,6 +42,6 @@ def inject(site_dir, uid):
             else:   # у сайта нет подвала (images): строка в самом низу страницы
                 k = s.rfind("</body>"); s = s[:k] + note.replace("margin:12px 0 0", "margin:0;padding:14px 16px;text-align:center") + s[k:]
             k = s.rfind("</body>")
-            s = s[:k] + f'<script>({BAR})("{HOST}","{key}")</script>\n' + s[k:]
+            s = s[:k] + f'<script>navigator.webdriver||({BAR})("{HOST}","{key}")</script>\n' + s[k:]  # робот проверки рекламу не грузит: ложных показов нет
             open(p, "w", encoding="utf-8", newline="\n").write(s); n += 1
     return n

@@ -9,6 +9,7 @@ import { adPrivacy } from '../../tools/adtext.mjs';
 import { MECH } from './sim/index.mjs';
 import { SECTIONS, TOP, FOOT } from './sections.mjs';
 import { PAY } from './pay/plans.mjs';
+import { paidCheck, gated, adsenseTag } from './pay/noads.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -25,7 +26,7 @@ const MARK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"
 export const img = (k, w, h, alt = '', lazy = true) => `<img src="/img/${k}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
 
 export function shell(ctx, { title, description, path, f, body, ld = [], page = '', robots, mech, script, tail = '', ads = false }) {
-  const { loc, L, origin, assets } = ctx, S = L.site;
+  const { loc, L, origin, assets } = ctx, S = L.site, sells = (ctx.pay || PAY).on, slot = ads || mech ? adxBlock(ctx.adsterra, loc) : popOnly(ctx.adsterra, loc, path);
   const alts = f ? ctx.locales.map((l) => [l, f(l)]) : null;
   const link = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${f('en')}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
@@ -42,14 +43,14 @@ export function shell(ctx, { title, description, path, f, body, ld = [], page = 
 <meta name="theme-color" content="#101214"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${sub ? `<link rel="preload" href="/assets/fonts/inter-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>` : ''}
 <link rel="stylesheet" href="${assets['site.css']}">
-${ctx.adsense && ads ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
+${sells ? paidCheck : ''}${ctx.adsense && ads ? adsenseTag(ctx.adsense, sells) : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 </head>
 <body class="p-${page}"><a class="skip" href="#main">${esc(S.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}" aria-label="Mechanica">${MARK}<b>Mechanica</b></a>
 <nav><a href="${urls.home(loc)}"${path === urls.home(loc) ? ' aria-current="page"' : ''}>${esc(S.home)}</a>${TOP.map((p) => link2(p)).join('')}</nav>
 <details class="lang menu"><summary>${esc(L.nav.menu)}</summary><div>${[...TOP, ...FOOT].map(link2).join('')}</div></details><details class="lang"><summary><span class="vh">${esc(S.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details></header>
-<main id="main">${body}</main>${ads || mech ? adxBlock(ctx.adsterra, loc) : popOnly(ctx.adsterra, loc, path)}
+<main id="main">${body}</main>${sells ? gated(slot) : slot}
 <footer><p>${esc(S.foot)}</p><nav>${FOOT.map(link2).join('')}${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}</nav></footer>
 ${mech ? `<script type="application/json" id="mc-config">${json(cfg)}</script><script type="module" src="${assets[mech.app]}"></script>` : ''}${tail}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 </body></html>`;

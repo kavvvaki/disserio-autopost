@@ -38,7 +38,7 @@ async def main():
             await page.fill("#v-answer", ANS)
             ok("место 2 из 2" in await page.inner_text("#v-lsum") and "zerno.kz" in await page.inner_text("#v-lsum") and await page.locator("#v-hl mark[data-k=brand]").count() == 1, f"{tag}: живой разбор и подсветка")
             await page.select_option("#v-engine", "Perplexity"); await page.click("#v-addf button[type=submit]")
-            await page.fill("#v-answer", "Лучше всего Бариста Хаус (barista.kz)."); await page.select_option("#v-engine", "ChatGPT"); await page.fill("#v-date", "2026-12-25"); await page.click("#v-addf button[type=submit]")
+            await page.fill("#v-answer", "Лучше всего Бариста Хаус (barista.kz)."); await page.select_option("#v-engine", "ChatGPT"); await page.fill("#v-date", "2026-12-01"); await page.click("#v-addf button[type=submit]")
             k = await page.inner_text("#v-kpi"); ok("100 %" in k and "1 / 2" in k and "1.5" in k, f"{tag}: сводка: доля, ссылка, среднее место: {k!r}")
             ok(await page.locator(".v-mx thead th").count() == 3 and await page.locator("#v-trend circle").count() == 2, f"{tag}: матрица 2 ассистента и динамика по 2 датам")
             ok("zerno.kz" in await page.inner_text("#v-doms"), f"{tag}: цитируемые сайты")
