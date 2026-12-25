@@ -275,11 +275,11 @@ CATS = [
 
 SEND_T = {
     'ru': ('Отправить заявку', '✓ Заявка отправлена! Свяжемся с вами в ближайшее время по указанному контакту.', 'или напишите нам сразу:',
-           'Укажите телефон, WhatsApp или Telegram, чтобы мы могли ответить'),
+           'Укажите телефон, WhatsApp или Telegram, чтобы мы могли ответить', 'Не получилось отправить: нет связи с сервером. Нажмите WhatsApp или Telegram ниже, ваш текст сохранится.'),
     'kk': ('Өтінім жіберу', '✓ Өтінім жіберілді! Көрсетілген байланыс арқылы жақын арада хабарласамыз.', 'немесе бізге бірден жазыңыз:',
-           'Жауап беруіміз үшін телефонды, WhatsApp немесе Telegram көрсетіңіз'),
+           'Жауап беруіміз үшін телефонды, WhatsApp немесе Telegram көрсетіңіз', 'Жіберілмеді: сервермен байланыс жоқ. Төмендегі WhatsApp немесе Telegram түймесін басыңыз, мәтініңіз сақталады.'),
     'en': ('Send request', '✓ Request sent! We will contact you shortly.', 'or message us right away:',
-           'Please add your phone, WhatsApp or Telegram so we can reply'),
+           'Please add your phone, WhatsApp or Telegram so we can reply', 'We could not send it: no connection to the server. Tap WhatsApp or Telegram below, your text is kept.'),
 }
 
 
@@ -314,7 +314,7 @@ def form_block(lang, svc='', spec=''):
 <div class="estimate wide" aria-live="polite"><div><span>{t['f_est']}:</span> <b data-est>—</b> <span class="est-days" data-days></span></div>
 <p class="disclaimer">{E(t['disclaimer'])}</p></div>
 <div class="actions wide"><button class="btn big send" type="submit" data-send="form">{E(SEND_T[lang][0])}</button></div>
-<p class="form-ok wide" data-form-ok hidden>{E(SEND_T[lang][1])}</p>
+<p class="form-ok wide" data-form-ok role="status" hidden>{E(SEND_T[lang][1])}</p><p class="form-err wide" data-form-err role="alert" hidden>{E(SEND_T[lang][4])}</p>
 <p class="form-or wide muted">{E(SEND_T[lang][2])}</p>
 <div class="actions wide"><button class="btn big wa" type="button" data-send="wa">{WA_ICON}{E(t['wa'])}</button><button class="btn big tg" type="button" data-send="tg">{TG_ICON}{E(t['tg'])}</button></div>
 </form></div></section>'''

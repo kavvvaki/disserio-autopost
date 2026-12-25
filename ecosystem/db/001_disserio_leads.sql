@@ -3,3 +3,5 @@
 -- Посетители: только public.disserio_submit_lead(...) (security definer, лимит 5 заявок/час с IP) и загрузка файлов
 -- в приватный бакет disserio-lead-files/incoming/ (20 МБ, список типов). Читает заявки только владелец (панель Supabase / admin).
 -- Полный текст — в истории миграций проекта Supabase usxuksdjzqyhwhdqnncj.
+-- 25.12.2026, миграция disserio_leads_notify_owner: триггер leads_notify после вставки отправляет заявку (pg_net) на
+-- https://disserio-bot.soavtorapp.workers.dev/lead, и она приходит владельцу в Telegram, как заявки с disserio.com.
