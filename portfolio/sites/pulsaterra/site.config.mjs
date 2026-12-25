@@ -9,6 +9,6 @@ export default {
   css: ['brand/fonts.css', 'brand/site.css'],
   scripts: { 'home.js': 'app/home.js', 'near.js': 'app/near.js', 'power.js': 'app/power.js' },
   rootBg: '#d9e0e3',
-  ads: {}, // no advertising beside warnings; paid alerts come later
+  ads: {}, // the large pop-up window and the usual blocks come with the site's own Adsterra keys (see tools/siteads.mjs)
   indexnow: true,
 };

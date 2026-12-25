@@ -97,7 +97,7 @@ function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg
   const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
   const cur = (k) => (page === k || (k === 'catalog' && page === 'game') || (k === 'tabletop' && page === 'table') || (k === 'explore' && ['genre', 'platform', 'list', 'calendar'].includes(page)) ? ' aria-current="page"' : '');
   const conf = { loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, ...cfg };
-  const ad = NO_ADS.has(page) ? '' : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native } : null, loc);
+  const ad = NO_ADS.has(page) ? '' : adxBlock(ctx.adsterra?.native ? { native: ctx.adsterra.native, pop: ctx.adsterra.pop, social: ctx.adsterra.social } : null, loc);
   const langBox = `<details class="lang"><summary aria-label="${esc(Nv.lang)}">${ico('globe')}<b>${NATIVE[loc] || loc}</b></summary><div class="lang-menu">${langs}</div></details>`;
   return `<!doctype html>
 <html lang="${loc}" dir="${RTL.has(loc) ? 'rtl' : 'ltr'}">

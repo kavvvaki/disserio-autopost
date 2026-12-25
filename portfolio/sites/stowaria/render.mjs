@@ -1,5 +1,7 @@
 // Stowaria: which countries ship everyday goods to yours, and by which way.
 import { createHash } from 'node:crypto';
+import CFG from './site.config.mjs';
+import { siteAds } from '../../tools/siteads.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import EN from './i18n/en.mjs';
 import { GOODS, GROUPS, SLUGS } from './engine/goods.mjs';
@@ -36,7 +38,7 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', scr
 <body class="p-${page}"><a class="skip" href="#main">${esc(I.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Stowaria</b></a><nav class="nav">${main}</nav>
 <details class="drop lang"><summary><span class="vh">${esc(I.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details><details class="drop menu"><summary><span class="vh">${esc(I.menu)}</span><i></i></summary><div>${main}${foot}</div></details></header>
-<main id="main">${body}</main>
+<main id="main">${body}</main>${siteAds(CFG, loc, path)}
 <footer><div class="w"><p>${esc(fill(I.foot, { y: YEAR }))}</p><nav>${main}${foot}</nav></div></footer>
 ${cfg ? `<script type="application/json" id="sw-config">${json(cfg)}</script>` : ''}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 <script>addEventListener('click',function(e){document.querySelectorAll('details.drop[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>

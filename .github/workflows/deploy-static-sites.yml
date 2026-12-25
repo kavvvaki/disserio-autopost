@@ -5,13 +5,17 @@ on:
     branches: [main]
     paths: ['portfolio/sites/color-lab/**', 'portfolio/sites/space-atlas/**', 'portfolio/sites/fungi-atlas/**', 'portfolio/sites/normal-office/**', 'portfolio/sites/corporate-bs/**', 'portfolio/sites/spend-it-all/**', 'portfolio/sites/amoria/**', 'portfolio/sites/name-atlas/**', 'portfolio/tools/static/export.mjs', 'portfolio/tools/adtext.mjs', 'portfolio/tools/adx.mjs', 'portfolio/deploy/**', '.github/workflows/deploy-static-sites.yml']
   workflow_dispatch:
-concurrency: { group: deploy-static-sites, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
   deploy:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     defaults: { run: { working-directory: portfolio } }
+    # Each site waits only for itself: Onomia takes over an hour and must not hold up the small sites.
+    concurrency:
+      group: ${{ matrix.perlocale && 'deploy-static-sites' || format('deploy-static-{0}', matrix.site) }}
+      cancel-in-progress: false
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { site: color-lab, deploy: tintory, test: tintory }

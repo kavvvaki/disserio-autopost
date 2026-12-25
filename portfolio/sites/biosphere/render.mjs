@@ -1,6 +1,7 @@
 // BioSphere: the kelp forest. The simulator is the first page; every number comes from sim/kelp.mjs.
 import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
+import { popOnly } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import { CONST, SOURCES, START } from './sim/kelp.mjs';
 import { SCENARIOS, YEARS, outcome, checks } from './sim/scenarios.mjs';
@@ -48,7 +49,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <nav class="nav">${['home', ...TOP].map(a).join('')}</nav><p class="moto">${I.leaf}<span>${esc(N.moto)}</span></p>
 <details class="drop lang"><summary><span class="vh">${esc(N.lang)}: </span>${I.globe}<span>${loc.toUpperCase()}</span></summary><div class="glass" role="group" aria-label="${esc(N.lang)}">${langs}</div></details>
 <details class="drop menu"><summary><span class="vh">${esc(N.menu)}</span><i></i></summary><div class="glass">${['home', ...TOP, ...FOOT].map(a).join('')}</div></details></header>
-<main id="main">${body}</main>${ads ? adxBlock(ctx.adsterra, loc) : ''}
+<main id="main">${body}</main>${ads ? adxBlock(ctx.adsterra, loc) : popOnly(ctx.adsterra, loc, path)}
 <footer><p>${esc(N.foot)}</p><nav>${['home', ...TOP, ...FOOT].map(a).join('')}</nav></footer>
 ${cfg ? `<script type="application/json" id="bs-config">${json(cfg)}</script>` : ''}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 </body></html>`;

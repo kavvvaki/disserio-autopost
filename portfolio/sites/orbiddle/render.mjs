@@ -1,5 +1,7 @@
 // Orbiddle: six daily puzzles and a planet that grows. Puzzles are made in the browser, pages only carry texts and word lists.
 import { existsSync, readFileSync } from 'node:fs';
+import CFG from './site.config.mjs';
+import { siteAds } from '../../tools/siteads.mjs';
 import EN from './i18n/en.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -29,7 +31,7 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', scr
 <body class="p-${page}"><a class="skip" href="#main">${esc(N.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Orbiddle</b></a><nav class="nav">${main}</nav>
 <details class="drop lang"><summary><span class="vh">${esc(N.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details><details class="drop menu"><summary><span class="vh">${esc(N.menu)}</span><i></i></summary><div>${main}${foot}</div></details></header>
-<main id="main">${body}</main>
+<main id="main">${body}</main>${siteAds(CFG, loc, path)}
 <footer><p>${esc(N.foot)}</p><nav>${main}${foot}</nav></footer>
 ${cfg ? `<script type="application/json" id="ob-config">${json(cfg)}</script>` : ''}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 <script>addEventListener('click',function(e){document.querySelectorAll('details.drop[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>

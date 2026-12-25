@@ -1,5 +1,7 @@
 // Vallisea: a living aquarium that checks who can live together. Pages are built from data/species.mjs; every number links to its source.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import CFG from './site.config.mjs';
+import { siteAds } from '../../tools/siteads.mjs';
 import { SPECIES, BY } from './data/species.mjs';
 import { COMMON } from './data/common.mjs';
 import { judge } from './engine/tank.mjs';
@@ -33,7 +35,7 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', scr
 <body class="p-${page}"><a class="skip" href="#main">${esc(N.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Vallisea</b></a><nav class="nav">${main}</nav>
 <details class="drop lang"><summary><span class="vh">${esc(N.lang)}: </span>${NATIVE[loc]}</summary><div>${langs}</div></details><details class="drop menu"><summary><span class="vh">${esc(N.menu)}</span><i></i></summary><div>${main}${foot}</div></details></header>
-<main id="main">${body}</main>
+<main id="main">${body}</main>${siteAds(CFG, loc, path)}
 <footer><p>${esc(fill(N.foot, { n: SPECIES.length }))}</p><nav>${main}${foot}</nav></footer>
 ${cfg ? `<script type="application/json" id="va-config">${json(cfg)}</script>` : ''}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 <script>addEventListener('click',function(e){document.querySelectorAll('details.drop[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>

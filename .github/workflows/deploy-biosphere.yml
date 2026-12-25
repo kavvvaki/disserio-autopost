@@ -3,7 +3,7 @@ name: deploy-biosphere
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/biosphere/**', 'portfolio/tools/biosphere/**', 'portfolio/deploy/biosphere/**', '.github/workflows/deploy-biosphere.yml']
+    paths: ['portfolio/sites/biosphere/**', 'portfolio/tools/biosphere/**', 'portfolio/deploy/biosphere/**', 'portfolio/tools/adx.mjs', '.github/workflows/deploy-biosphere.yml']
   workflow_dispatch:
 concurrency: { group: deploy-biosphere, cancel-in-progress: false }
 permissions: { contents: read }
