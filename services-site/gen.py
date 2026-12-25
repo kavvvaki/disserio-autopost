@@ -968,7 +968,7 @@ def main():
     open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write(
         "# Disserio (Диссерио)\n> Более 13 лет на рынке. Консультации и помощь с учебными заданиями: курсовые, дипломы, диссертации, статьи, чертежи (КОМПАС, AutoCAD), 3D-модели, MATLAB-моделирование, презентации. Казахстан, Россия, СНГ. Языки: русский, казахский, английский и ещё 19. Авторство не продаётся; договор и чек; доработки бесплатно; стоимость считается по заданию бесплатно за 15 минут.\n\n"
         f"- [Услуги]({BASE}/uslugi/)\n- [Чертежи, 3D и моделирование]({BASE}/uslugi/chertezhi/)\n- [3D-модели]({BASE}/3d/)\n- [Города]({BASE}/goroda/)\n- [Блог]({BASE}/blog/)\n- [English]({BASE}/en/)\n- [Қазақша]({BASE}/kk/)\n"
-        f"- Контакты: soavtorapp@gmail.com\n- Карта сайта: {BASE}/sitemap.xml\n")
+        f"- Контакты: info@soavtor.org\n- Карта сайта: {BASE}/sitemap.xml\n")
     # Google AdSense: publisher ID is public. Subdomain sites carry their own ads.txt too.
     open(os.path.join(OUT, 'ads.txt'), 'w').write('google.com, pub-6333627116855311, DIRECT, f08c47fec0942fa0\n' + ''.join(f'subdomain={h}.disserio.com\n' for h in ('planner', 'faunary', 'onomia', 'tintory', 'stellary', 'mycora', 'herbaria', 'normallife', 'corporatebs', 'spenditall', 'amoria')))
     open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /poisk/\nDisallow: /kk/poisk/\nDisallow: /en/poisk/\n\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: YandexAdditional\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
