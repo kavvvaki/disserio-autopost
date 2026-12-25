@@ -32,7 +32,7 @@ jobs:
           node adapter.mjs > ~/l/adapter.log 2>&1 &
           git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
           # one model load serves every site of the language, one after another; packs live in a subfolder of their site
-          for S in $SITES; do case $S in *-goods) D=${S%-goods}/goods;; *-words) D=${S%-words}/words;; *) D=$S;; esac; echo "$S $D" >> /tmp/dirs; mkdir -p m/portfolio/sites/$D/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$D/i18n/work/ 2>/dev/null || true; done
+          for S in $SITES; do case $S in *-goods) D=${S%-goods}/goods;; *-words) D=${S%-words}/words;; *-extra) D=${S%-extra}/extra;; *) D=$S;; esac; echo "$S $D" >> /tmp/dirs; mkdir -p m/portfolio/sites/$D/i18n/work; cp out/$S/work/$L.json m/portfolio/sites/$D/i18n/work/ 2>/dev/null || true; done
           (while sleep 420; do bash save.sh; done) > ~/l/save.log 2>&1 &
           echo local > /tmp/t; sleep 1; cd m/portfolio
           export TR_URL=http://localhost:8090 TR_TOKEN_FILE=/tmp/t TR_CAP=1e12 TR_WAIT=1500000 TR_JOBS=1
