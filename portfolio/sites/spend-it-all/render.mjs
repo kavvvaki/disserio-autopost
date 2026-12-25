@@ -1,5 +1,5 @@
 // SPEND IT ALL: a department store for a virtual million. Static pages; wallet, basket and games in app/app.js.
-import { NATIVE, ogLocale, isRtl, loadWords } from '../../tools/words.mjs';
+import { NATIVE, ogLocale, isRtl, loadWords, fitTitle } from '../../tools/words.mjs';
 import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -34,7 +34,7 @@ const MARK = '<svg class="mark" viewBox="0 0 40 40" width="34" height="34" aria-
 
 function shell(ctx, { title, description, path, alts, body, ld = [], robots, page = '', ogImage = '/og.png' }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
-  const canon = `${origin}${path}`;
+  title = fitTitle(title); const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
   const nav = [['store', urls.home(loc)], ['live', urls.live(loc)], ['speed', urls.speed(loc)]];

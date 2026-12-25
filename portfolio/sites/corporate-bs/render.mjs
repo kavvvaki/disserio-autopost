@@ -1,5 +1,5 @@
 // Corporate BS: the office as a never-ending quarterly deck. Static pages; tools run in app/app.js.
-import { NATIVE, ogLocale, isRtl, loadWords } from '../../tools/words.mjs';
+import { NATIVE, ogLocale, isRtl, loadWords, fitTitle } from '../../tools/words.mjs';
 import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
@@ -29,7 +29,7 @@ const toxClass = (t) => (t >= 75 ? 'tox-4' : t >= 55 ? 'tox-3' : t >= 35 ? 'tox-
 
 function shell(ctx, { title, description, path, alts, body, ld = [], robots, page = '' }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
-  const canon = `${origin}${path}`;
+  title = fitTitle(title); const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
   const nav = [['translator', urls.tool(loc, 'translator')], ['tools', `${urls.home(loc)}#tools`], ['phrases', urls.phrases(loc)], ['crisis', urls.tool(loc, 'crisis')]];

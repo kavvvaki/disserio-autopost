@@ -1,5 +1,6 @@
 // Mycora v3 — "living fungi intelligence". Light mineral field lab, specimen photos, living mycelium.
 // Static pages; photos are hotlinked from iNaturalist open data (CC0 / CC BY / CC BY-SA only), seasons and maps from GBIF.
+import { fitTitle } from '../../tools/words.mjs';
 import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
@@ -127,9 +128,11 @@ const X_ = (loc) => XS[loc] || XS.en;
 const shortKeys = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [short(k), v]));
 const termsCfg = (L, loc) => ({ edib: L.terms.edib, spore: L.terms.spore, hym: L.terms.hym, cap: shortKeys(L.terms.cap), stipe: shortKeys(L.terms.stipe), eco: L.terms.eco, facets: L.facets, lichen: X_(loc).lichens });
 
+// People ask "is it edible": that word goes right after "photos", so that a shortened title keeps it.
+const edibleFirst = (t) => t.replace(/(：|: ?)([^,،、，]+)([,،、，] ?)(.+)([,،、，] ?)([^,،、，]+)$/, (m, a, one, s1, mid, s2, last) => a + one + s2 + last + s1 + mid);
 export function shell(ctx, { title, description, path, alts, body, ld = [], robots, image, live, section }) {
   const { loc, L, origin, assets } = ctx; const S = L.site; const U = ui(loc);
-  const canon = `${origin}${path}`;
+  title = fitTitle(title); const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langMenu = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}><b>${l.toUpperCase()}</b>${NATIVE[l] || l}</a>`).join('');
   const cfg = { loc, none: S.none, index: assets['index.json'], cat: assets['cat.json'], names: assets[`names-${loc}.json`], U: { months: Array.from({ length: 12 }, (_, m) => MONTH_STANDALONE(loc, m)) }, T: termsCfg(L, loc), ...(live || {}) };
@@ -436,7 +439,7 @@ ${look.length ? `<section style="margin:28px 0"><div class="band-head"><h2>${esc
 ${sameFam.length ? `<section class="band" style="padding-top:12px"><div class="band-head"><h2>${esc(fill(T.sameFam, { fam: s.fam }))}</h2></div>${cards(ctx, sameFam)}</section>` : ''}
 </article>`;
   const edT = L.terms.edib[ed];
-  return shell(ctx, { title: fill(T.title, { name: nm, lat: s.lat }), description: fill(T.description, { name: nm, lat: s.lat, fam: s.fam || '—', edib: edT.charAt(0).toUpperCase() + edT.slice(1) }), path: urls.sp(loc, s), alts: alt(ctx, (l) => urls.sp(l, s)), body, image: img(s, 'large'), section: 'species',
+  return shell(ctx, { title: edibleFirst(fill(T.title, { name: nm, lat: s.lat })), description: fill(T.description, { name: nm, lat: s.lat, fam: s.fam || '—', edib: edT.charAt(0).toUpperCase() + edT.slice(1) }), path: urls.sp(loc, s), alts: alt(ctx, (l) => urls.sp(l, s)), body, image: img(s, 'large'), section: 'species',
     live: { jrDone: U.sp.added },
     ld: [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'Taxon', name: s.lat, alternateName: hasName(s, loc) ? nm : undefined, taxonRank: 'species', parentTaxon: { '@type': 'Taxon', name: s.gen, taxonRank: 'genus' }, image: img(s, 'large'), sameAs: srcs.map(([, u]) => u) }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] });
 }

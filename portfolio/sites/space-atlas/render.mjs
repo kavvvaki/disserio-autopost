@@ -1,5 +1,6 @@
 // Stellary renderer: static pages for stars, constellations, Messier objects, planets and tools.
 // Charts are language-neutral SVG files (one per constellation) shared by every page; markers and labels are HTML on top.
+import { fitTitle } from '../../tools/words.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
 import SKY from './data/sky.json' with { type: 'json' };
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -145,7 +146,7 @@ export const X = (loc) => XL[loc] || XL.en;
 const X_ = X;
 export function shell(ctx, { title, description, path, alts, body, ld = [], robots, live, accent, obs }) {
   const { loc, L, origin, assets } = ctx; const S = L.site; const XS = X(loc);
-  const canon = `${origin}${path}`;
+  title = fitTitle(title); const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langMenu = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}><b>${l.toUpperCase()}</b> ${NATIVE[l]}</a>`).join('');
   const cfg = { loc, none: S.none, tl: { s: L.stars.name, c: L.site.nav.cons, m: L.site.nav.messier }, index: assets['index.json'], sky: assets['sky.json'], obsJs: assets['obs.js'], L: { live: L.live, units: L.units, home: { default: L.home.default, located: L.home.located }, planets: { names: L.planets.names, ph: L.planets.ph, morning: L.planets.morning, evening: L.planets.evening, allNight: L.planets.allNight, lost: L.planets.lost, inCon: L.planets.inCon, elong: L.planets.elong } }, cons: Object.fromEntries(CONS.map((c) => [c.ab, [c.n[loc], c.slug]])), ...(live || {}) };

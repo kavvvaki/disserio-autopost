@@ -1,4 +1,5 @@
 // Normal Life Office: a satirical ministry. Static pages; the forms, queue and documents run in app/app.js.
+import { fitTitle } from '../../tools/words.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
 import { themeHead, themeButton } from '../../tools/theme.mjs';
 import './lang.mjs';
@@ -50,7 +51,7 @@ const first = (t) => /^[^.。।]+[.。।]/.exec(t)?.[0] || t.split(' ')[0];
 const NO_ADS = /\/(privacy|terms|contact|404)\/$/; // no ad code at all on service pages
 function shell(ctx, { title, description, path, alts, body, ld = [], robots, page = '' }) {
   const { loc, L, origin, assets } = ctx; const S = L.site;
-  const canon = `${origin}${path}`;
+  title = fitTitle(title); const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
   const X = XS[loc] || XS.en; const nav = [['apply', urls.apply(loc), S.nav.apply], ['depts', urls.depts(loc), S.nav.depts], ['test', urls.test(loc), X.nav.test], ['appeal', urls.appeal(loc), X.nav.appeal], ['archive', urls.archive(loc), X.nav.archive]];

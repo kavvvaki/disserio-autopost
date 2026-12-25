@@ -17,3 +17,12 @@ export async function readyLocales(base, folders = ['i18n'], first = ['en', 'ru'
   for (const l of order) { if (out.includes(l) || !packs.every((p) => p.have.has(`${l}.mjs`))) continue; let ok = true; for (const p of packs) { const t = new Set(keysOf((await import(new URL(`${l}.mjs`, p.dir).href)).default)); if (p.en.some((k) => !t.has(k))) { ok = false; break; } } if (ok) out.push(l); }
   return out;
 }
+// Search results cut titles near 60 characters: drop the brand at the end, then the last items of the list after the colon, never the name itself.
+const wide = (s) => [...s].reduce((n, c) => n + (/[\u1100-\u11ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(c) ? 2 : 1), 0);
+export function fitTitle(title, max = 62) {
+  let t = String(title).replace(/^(.+?) \(\1\)/, '$1'); if (wide(t) <= max) return t;
+  t = t.replace(/\s+[|—–-]\s+[^|—–]{2,24}$/, (m) => (/[?:»”"]/.test(m) ? m : '')); if (wide(t) <= max) return t;
+  const at = t.search(/[:：]\s?/); if (at < 0) return t; const colon = /[:：]\s?/.exec(t)[0], head = t.slice(0, at), items = t.slice(at + colon.length).split(/(?<=[،、，])\s?|(?<=,)\s+/);
+  while (items.length > 1 && wide(head + colon + items.join(' ')) > max) items.pop();
+  const rest = items.join(/[、，]/.test(t) ? '' : ' ').replace(/[,،、，]\s*$/, ''); return wide(head + colon + rest) > max + 8 && wide(head) > 18 ? head : head + colon + rest;
+}
