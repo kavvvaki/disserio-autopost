@@ -6,8 +6,9 @@ import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import FONT from 'three/examples/fonts/helvetiker_bold.typeface.json';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import third from './more.js';
 const P = Math.PI, font = new FontLoader().parse(FONT);
-export const K = { speed: '#ff4a26', attention: '#ffbe0b', memory: '#2b59ff', mind: '#0da866', ink: '#15172e', white: '#f7f7fb', pale: '#dfe3f3' };
+export const K = { speed: '#ff4a26', attention: '#ffbe0b', memory: '#2b59ff', mind: '#0da866', ink: '#15172e', white: '#f7f7fb', pale: '#dfe3f3', maths: '#9a6bff', world: '#1fb6d6' };
 const M = (c, o = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.18, ...o });
 const metal = () => M('#d5d8e2', { metalness: 1, roughness: 0.2, clearcoat: 0 }), glow = (c, i = 3) => new T.MeshPhysicalMaterial({ color: c, emissive: c, emissiveIntensity: i, roughness: 0.4 });
 const box = (w, h, d, r = 0.12) => new RoundedBoxGeometry(w, h, d, 5, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
@@ -79,6 +80,7 @@ export const MINI = {
   gift: () => G(m(box(1.2, 1.05, 1.2, 0.07), W, 0, 0.53), m(box(0.24, 1.09, 1.24, 0.03), R, 0, 0.53), m(box(1.24, 1.09, 0.24, 0.03), R, 0, 0.53), m(tor(0.22, 0.075), R, -0.22, 1.25, 0, 0, 0.4), m(tor(0.22, 0.075), R, 0.22, 1.25, 0, 0, -0.4)),
   lamp: () => G(m(puck(0.5, 0.14, 0.05), I, 0, 0), m(cyl(0.05, 0.05, 1.1), metal(), 0, 0.65), m(cyl(0.38, 0.72, 0.75), Y, 0, 1.45)),
 };
+Object.assign(TOYS, third({ K, G, m, at, box, puck, ball, cone, tor, cyl, text, poly, grid, star, heart, dome, metal, glow, MINI }));
 export const HERO = (lit) => G(at(TOYS.speed(0, lit), 0, 0, 0.9, 0, -0.22, 0, 1.12), at(TOYS.aim(), -2.55, 0, -2.6, 0, 0.35, 0, 0.98), at(TOYS.schulte(), 3.3, 0, 2.3, 0, 0.1, 0, 0.5), at(TOYS.space(), 2.9, 0, -1.9, 0, -0.3, 0, 0.78), at(TOYS.memory(), -2.95, 0, 2.2, 0, 0.55, 0, 0.5), at(TOYS.numbers(), 0.75, 0, -3.3, 0, 0, 0, 0.92), at(MINI.duck(), 4.55, 0, 0.35, 0, 2.6, 0, 0.8));
 
 const build = (n) => (n === 'hero' || n === 'hero-lit' ? HERO(n === 'hero-lit') : n.startsWith('m-') ? MINI[n.slice(2)]() : TOYS[n](0, false));
