@@ -12,12 +12,12 @@ import { unpack } from './app/variants.js';
 import { layoutCardHTML } from './app/layhtml.js';
 import { fitText } from './app/fittext.js';
 import { throughDoor, aroundCorner, standUp, PRESETS } from './app/fitcheck.js';
-import V2 from './i18n/v2/index.mjs';
+import V2 from './v2/index.mjs';
+import cfg from './site.config.mjs';
+import { NATIVE, ogLocale, isRtl } from '../../tools/words.mjs';
 import { TYPES, TYPE_SLUGS, metricSizes, imperialSizes, sizeSlug, parseSizeSlug, key, toCm, unitsFor, typeFromSlug, FT } from './rooms.mjs';
 
-export const ALL_LOCALES = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
-const OG = { en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', nl: 'nl_NL', pl: 'pl_PL', tr: 'tr_TR', ru: 'ru_RU', uk: 'uk_UA', kk: 'kk_KZ', vi: 'vi_VN', id: 'id_ID' };
-const NATIVE = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', kk: 'Қазақша', vi: 'Tiếng Việt', id: 'Bahasa Indonesia' };
+export const ALL_LOCALES = cfg.locales;
 const KEY_IDS = CATALOG.map((c) => c.id);
 const GUIDE_SLUGS = { clearances: 'furniture-clearances', beds: 'bed-sizes', sofas: 'sofa-sizes', tables: 'dining-table-sizes' };
 const PAGE_SLUGS = ['about', 'methodology', 'privacy', 'terms', 'contact'];
@@ -64,14 +64,14 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, con
   const cyr = ['ru', 'uk', 'kk'].includes(loc);
   const S = L.site; const N = V2[loc].nav;
   return `<!doctype html>
-<html lang="${loc}" data-theme="light">
+<html lang="${loc}"${isRtl(loc) ? ' dir="rtl"' : ''} data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots || (site.indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow')}">
 <link rel="canonical" href="${canon}">${altLinks}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Roomtrace"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${OG[loc]}"><meta property="og:image" content="${origin}${ogImage || `/og/${loc}.png`}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Roomtrace"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${ogLocale(loc)}"><meta property="og:image" content="${origin}${ogImage || `/og/${loc}.png`}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E9EEE7">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/piazzolla-${cyr ? 'cyrillic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

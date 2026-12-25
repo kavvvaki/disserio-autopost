@@ -22,7 +22,8 @@ export const toCm = (units, v) => (units === 'imperial' ? Math.round(v * FT) : v
 export const unitsFor = (loc) => (loc === 'en' ? ['imperial', 'metric'] : ['metric']);
 
 // Localized ASCII slugs for room types.
-export const TYPE_SLUGS = {
+const latin = Object.fromEntries(TYPES.map((t) => [t, t === 'studio' ? 'studio-apartment' : t])); // languages without their own slugs use the English ones
+export const TYPE_SLUGS = new Proxy({
   en: { bedroom: 'bedroom', 'living-room': 'living-room', 'kids-room': 'kids-room', 'home-office': 'home-office', 'dining-room': 'dining-room', nursery: 'nursery', 'guest-room': 'guest-room', studio: 'studio-apartment' },
   ru: { bedroom: 'spalnya', 'living-room': 'gostinaya', 'kids-room': 'detskaya', 'home-office': 'kabinet', 'dining-room': 'stolovaya', nursery: 'komnata-dlya-malysha', 'guest-room': 'gostevaya', studio: 'studiya' },
   uk: { bedroom: 'spalnia', 'living-room': 'vitalnia', 'kids-room': 'dytiacha', 'home-office': 'kabinet', 'dining-room': 'idalnia', nursery: 'kimnata-dlia-nemovliaty', 'guest-room': 'hostova', studio: 'studiia' },
@@ -37,7 +38,7 @@ export const TYPE_SLUGS = {
   tr: { bedroom: 'yatak-odasi', 'living-room': 'oturma-odasi', 'kids-room': 'cocuk-odasi', 'home-office': 'calisma-odasi', 'dining-room': 'yemek-odasi', nursery: 'bebek-odasi', 'guest-room': 'misafir-odasi', studio: 'studyo-daire' },
   vi: { bedroom: 'phong-ngu', 'living-room': 'phong-khach', 'kids-room': 'phong-tre-em', 'home-office': 'phong-lam-viec', 'dining-room': 'phong-an', nursery: 'phong-em-be', 'guest-room': 'phong-khach-ngu', studio: 'can-ho-studio' },
   id: { bedroom: 'kamar-tidur', 'living-room': 'ruang-tamu', 'kids-room': 'kamar-anak', 'home-office': 'ruang-kerja', 'dining-room': 'ruang-makan', nursery: 'kamar-bayi', 'guest-room': 'kamar-tamu', studio: 'apartemen-studio' },
-};
+}, { get: (o, l) => o[l] || latin });
 export const typeFromSlug = (loc, slug) => Object.entries(TYPE_SLUGS[loc] || {}).find(([, s]) => s === slug)?.[0] || null;
 
 // Visitor country → candidate languages (first = default for that country).
