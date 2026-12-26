@@ -50,9 +50,9 @@ function frame(now) {
   if (playing) { const y = scrollY + dt * speed * H * .00016 * (1 + 2.4 * Math.abs(Math.sin(Math.PI * (p % 1)))); acc += y - scrollY; if (acc >= 1) { const s = Math.floor(acc); acc -= s; scrollBy({ top: s, behavior: 'instant' }); } if (scrollY + H >= tops[N + 1] - 4) play(false); }
   const next = calm ? to : lerp(p, to, 1 - Math.exp(-dt / 110)), moving = Math.abs(next - p) > 2e-5; p = moving ? next : to; const v = view(p), slow = (v.move || (p > 8 && p < 11.5)) && move; if (slow) tm += dt / 1000;
   if (!moving && !dirty && !slow && p < 12) return; if (!moving && !dirty && slow && now - last < 45) return;
-  const onEnd = scrollY > tops[N + 1] + H * .3; if (onEnd && !dirty) return; dirty = false; last = now; v.t = 40 + tm; if (G && !lost) { G.draw(v); if (moving) G.pace(dt); } names(v); numbers(v);
+  const onEnd = scrollY > tops[N + 1] + H * .3; if (onEnd && !dirty) return; dirty = false; last = now; v.t = 40 + tm; if (!body.classList.contains('drawn')) { const i = Math.round(p); if (pre.i !== i) { pre.i = i; pre.style.backgroundImage = p > .7 ? `url(/img/s${i}.webp)` : ''; } } if (G && !lost) { G.draw(v); if (moving) G.pace(dt); } names(v); numbers(v);
 }
-let last = 0, acc = 0;
+let last = 0, acc = 0; const pre = $('#pre');
 function on() { if (raf) return; measure(); was = performance.now(); raf = requestAnimationFrame(frame); } function off() { cancelAnimationFrame(raf); raf = 0; }
 
 // ---- controls
@@ -81,7 +81,9 @@ $('#rd').onclick = () => { const i = Math.round(p); read(body.classList.contains
 function begin() { try { G = earth(cv, { ...C.tex, onfirst: () => body.classList.add('drawn') }); G.loaded.then(() => { dirty = true; }); cv.addEventListener('lost', () => { lost = true; G = null; read(true); }); if (C.tex.land) G.land().then(() => { dirty = true; }).catch(() => {}); } catch (e) { G = null; $('#rd').hidden = true; throw e; } }
 rule(); sum(); $$('#all li').forEach((x, j) => x.classList.toggle('on', seen.has(j)));
 if (/[?&]show=1/.test(location.search)) body.classList.add('show');
-if (store.get('read', false)) read(true); else { const run = () => { try { begin(); body.classList.add('live'); on(); hash(); } catch { read(true); store.set('read', false); } }; run(); }
+if (store.get('read', false)) read(true); else if (!document.createElement('canvas').getContext('webgl2')) { read(true); store.set('read', false); $('#rd').hidden = true; }
+else { // the poster is the same picture as the first frame, so the heavy drawing starts with the first movement of the visitor
+  body.classList.add('live'); on(); hash(); const ev = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'], run = () => { ev.forEach((k) => removeEventListener(k, run)); if (G || !body.classList.contains('live')) return; try { begin(); } catch { read(true); store.set('read', false); } }; ev.forEach((k) => addEventListener(k, run, { passive: true })); }
 function hash() { const m = /^#(?:d=([\d.]+)|s(\d+))$/.exec(location.hash); if (!m) return; measure(); if (m[1]) jump(+m[1]); else { const y = tops[cl(+m[2], 1, N)] + 2; scrollTo({ top: y, behavior: 'instant' }); p = +m[2]; } }
 addEventListener('hashchange', hash); new ResizeObserver(measure).observe(document.documentElement); addEventListener('resize', measure); addEventListener('load', () => { measure(); hash(); }); document.addEventListener('visibilitychange', () => { hid = document.hidden; was = performance.now(); if (hid && playing) play(false); }); addEventListener('theme', () => { dirty = true; });
 // Plain scrolling keys stay with the browser. Left and right step between stops; in projector mode all paging keys do.
