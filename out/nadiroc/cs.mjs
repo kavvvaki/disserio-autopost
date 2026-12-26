@@ -41,7 +41,7 @@ export default {
    ],
    [
     "Nejhlubší jeskyně",
-    "Dvě jeskyně v Západním Kaukaze, Krubera a Veryovkina, sahají asi 2,2 km hloubkou. O tom, která je hlubší, se stále debatuje."
+    "Dvě jeskyně v Západním Kavkazu, Krubera a Veryovkina, sahají hluboko asi 2,2 km. Vědci se stále dohadují, která je hlubší."
    ],
    [
     "Nejhlubší důl",
@@ -153,19 +153,19 @@ export default {
   "cmpH": "Pro srovnání",
   "cmp": [
    "Průměrný kontinent",
-   "Tybet",
+   "Tibet",
    "Dno Tichého oceánu"
   ],
   "fine": "Tabulka kůry má jednu hodnotu na čtvereční stupeň, což je asi 100 km. Ukazuje oblast, nikoliv váš dvůr."
  },
  "through": {
-  "title": "Prohlodit se Zemí: kde byste vyšli ven?",
+  "title": "Prokopat se skrz Zemi: kde byste vyšli?",
   "description": "Přímý tunel mezi dvěma místy: délka, největší hloubka a čas pádu skrze něj.",
   "h": "Skrz Zemi",
-  "lead": "Téměř pod každým městem je na druhé straně oceán. Zkontrolujte své, nebo se prohlodte k jinému městu.",
+  "lead": "Přímo pod téměř každým městem je na druhé straně Země oceán. Zjistěte, jak je to u vás, nebo se prokopte do jiného města.",
   "from": "Od",
   "to": "Do",
-  "anti": "Příměra dolů",
+  "anti": "Přímo dolů",
   "out": "Zde vyjdete ven",
   "len": "Tunel",
   "deep": "Nejhlubší bod",
@@ -182,7 +182,7 @@ export default {
  },
  "depths": {
   "title": "Nejhlubší místa na Zemi v reálném měřítku",
-  "description": "Metro, důl, jeskyně, vrak, příkop a kolaický vrt na jedné pravítko o délce 12 km.",
+  "description": "Metro, důl, jeskyně, vrak, propast a Kolský vrt na jedné pravítko o délce 12 km.",
   "h": "Dvanáct kilometrů v měřítku",
   "lead": "Jeden pixel obrazovky odpovídá dvěma metrům. Posouvejte a uvidíte, jak hluboko lidé skutečně pronikli.",
   "marks": [
@@ -196,7 +196,7 @@ export default {
    "Zlatý důl Mponeng",
    "Mount Everest, obrácený vzhůru nohama",
    "Dno Mariánského příkopu",
-   "Kolaický vrt"
+   "Kolský vrt"
   ],
   "kinds": {
    "sea": "Voda",
@@ -250,7 +250,7 @@ export default {
    [
     "Vnější jádro",
     "2 891 až 5 150 km",
-    "Teklé železo a nikl. Jejich pohyb vytváří magnetické pole."
+    "Tekuté železo a nikl. Jejich pohyb vytváří magnetické pole."
    ],
    [
     "Vnitřní jádro",
@@ -268,7 +268,7 @@ export default {
     "Uvnitř Země",
     [
      "Hustota vychází z modelu PREM od Dziewonski a Anderson, 1981. Tíže a tlak jsou na tomto webu vypočteny z tohoto modelu.",
-     "Teploty pláště vycházejí z Katsura, 2022. Teploty jádra vycházejí z Anzellini a dalších, 2013, a mohou být nepřesné o około 500 °C."
+     "Teploty pláště podle Katsura, 2022. Teploty jádra podle Anzellini a dalších, 2013, a mohou být nepřesné až o 500 °C."
     ]
    ],
    [
