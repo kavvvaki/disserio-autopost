@@ -1,3 +1,4 @@
+// Swedish. Machine translation checked by rules; made by tools/translate.mjs.
 export default {
  "nav": {
   "exp": "Expedition",
@@ -219,15 +220,15 @@ export default {
    "deep": "Metallen är ungefär lika rinnig som vatten. Den värms underifrån och rörs om av jordens rotation, vilket skapar elektriska strömmar som håller fältet vid liv. Polerna har bytt plats många gånger, senast för ungefär 780 000 år sedan.",
    "q": "Vad skapar jordens magnetfält?",
    "a": [
-    "Flytande järn i rörelse",
+    "Rörligt flytande järn",
     "En enorm magnet vid polen",
     "Månen"
    ],
-   "w": "En klump av så hett järn kan inte vara en magnet. Fältet skapas av strömmar i metallen som rör sig."
+   "w": "En klump av så hett järn kan inte vara en magnet. Fältet skapas av strömmar i den rörliga metallen."
   },
   {
    "h": "Järnet blir fast",
-   "t": "På ungefär 5 150 km djup är järnet fast igen. Här är hetare än i vätskan ovanför, men trycket låter det inte smälta.",
+   "t": "På ungefär 5 150 km är järnet fast igen. Det är varmare här än i den flytande massan ovanför, men trycket gör att det inte smälter.",
    "easy": "Metallen blir hård trots att den är mycket varm. Den pressas ihop så hårt att den inte smälter.",
    "deep": "År 1936 förklarade Inge Lehmann svaga vågor i kärnans skugga: de hade studsat mot något inuti den. Järn smälter här vid ungefär 5 960 °C, plus eller minus 500. När jorden svalnar växer den inre kärnan med ungefär en millimeter per år.",
    "q": "Varför är den inre kärnan fast?",

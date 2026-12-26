@@ -22,8 +22,8 @@ export default {
     "Nhân ngoài mới ở trạng thái lỏng. Nhân trong là một khối cầu rắn: áp suất ở đó không cho phép sắt nóng chảy."
    ],
    [
-    "Con người đã khoan gần đến lớp manti",
-    "Lỗ khoan sâu nhất dừng lại ở mức 12,3 km. Tại đó, lớp vỏ dày gấp khoảng ba lần. Việc khoan ở lớp vỏ đại dương mỏng cũng chưa chạm tới lớp manti."
+    "Con người đã khoan gần đến lớp phủ",
+    "Lỗ khoan sâu nhất dừng lại ở mức 12,3 km. Tại đó, lớp vỏ dày gấp khoảng ba lần. Việc khoan ở lớp vỏ đại dương mỏng cũng chưa chạm tới lớp phủ."
    ],
    [
     "Tâm Trái Đất nóng xấp xỉ bề mặt Mặt Trời",
@@ -151,7 +151,7 @@ export default {
    [
     "Phần lớn magma hình thành ở đâu?",
     [
-     "Ở những phần nhỏ của lớp manti rắn",
+     "Ở những phần nhỏ của lớp phủ rắn",
      "Trong lớp dung nham dưới vỏ",
      "Trong nhân trong"
     ],
@@ -161,7 +161,7 @@ export default {
  },
  "words": {
   "title": "Thuật ngữ: bên trong Trái Đất qua 36 từ",
-  "d": "Giải thích ngắn gọn và rõ ràng các thuật ngữ địa chất: Moho, thạch quyển, bridgmanite, sóng địa chất, hút chìm và nhiều hơn nữa.",
+  "d": "Giải thích ngắn gọn và rõ ràng các thuật ngữ địa chất: Moho, thạch quyển, bridgmanit, sóng địa chất, hút chìm và nhiều hơn nữa.",
   "h": "Bảng thuật ngữ",
   "lead": "Ba mươi sáu từ bạn sẽ gặp trên hành trình đi xuống.",
   "find": "Tìm một từ",
@@ -176,7 +176,7 @@ export default {
     "Một loại đá núi lửa màu sẫm. Đáy đại dương được cấu tạo từ loại đá này."
    ],
    [
-    "Bridgmanite",
+    "Bridgmanit",
     "Khoáng vật chính của lớp man-tê dưới và là khoáng vật phổ biến nhất trên Trái Đất."
    ],
    [
@@ -204,7 +204,7 @@ export default {
     "Độ sâu mà tốc độ sóng động đất thay đổi đột ngột."
    ],
    [
-    "Đinamô",
+    "Dynamo",
     "Quá trình biến chuyển động của kim loại thành từ trường."
    ],
    [
@@ -264,7 +264,7 @@ export default {
     "Ranh giới giữa lớp vỏ và tầng manti, gọi tắt là Moho."
    ],
    [
-    "Ô-li-vin",
+    "Olivin",
     "Khoáng vật màu xanh lá cây của tầng manti trên."
    ],
    [
@@ -273,7 +273,7 @@ export default {
    ],
    [
     "Đá pẹ-ri-đốt",
-    "Loại đá màu xanh lá cây của tầng manti trên, chủ yếu gồm ô-li-vin."
+    "Loại đá màu xanh lá cây của tầng manti trên, chủ yếu gồm olivin."
    ],
    [
     "Mảng kiến tạo",
@@ -288,8 +288,8 @@ export default {
     "Mô hình Trái Đất từ năm 1981: mật độ và tốc độ sóng ở mọi độ sâu."
    ],
    [
-    "Rin-gụ-dít",
-    "Một dạng ô-li-vin màu xanh đậm ở độ sâu từ 520 đến 660 km."
+    "Ringwoodit",
+    "Một dạng olivin màu xanh đậm ở độ sâu từ 520 đến 660 km."
    ],
    [
     "Sóng S",
@@ -388,10 +388,10 @@ export default {
   "state": "Trạng thái",
   "temp": "Nhiệt độ, °C",
   "made7": [
-   "đá granit, đá gơn-ní, đá bazan, đá gabro",
-   "đá pẹ-ri-đốt chứa ô-li-vin",
-   "vát-xli-ít, rin-gụ-dít",
-   "chủ yếu là brít-ma-nít",
+   "đá granit, đá gneis, đá bazan, đá gabro",
+   "đá pẹ-ri-đốt chứa olivin",
+   "wadsleyit, ringwoodit",
+   "chủ yếu là bridgmanit",
    "sắt, niken, các nguyên tố nhẹ",
    "sắt, niken"
   ],

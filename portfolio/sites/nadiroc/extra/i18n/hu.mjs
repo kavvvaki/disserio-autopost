@@ -47,7 +47,7 @@ export default {
     "A lemezek évi néhány centiméterrel viszik a kontinenseket. Ezt a mozgást a műholdak közvetlenül mérik."
    ],
    [
-    "A mágnességteret egy hatalmas vasmagnet hozza létre.",
+    "A mágneses mezőt egy hatalmas vasmagnetikus mágnes hozza létre",
     "770 °C felett a vas elveszíti a mágnességét, a mag pedig sokkal forróbb. A mágnességteret a mozgó folyékony vas elektromos áramai hozzák létre."
    ],
    [
@@ -55,12 +55,12 @@ export default {
     "Ezt a régi lávában rögzítették. Az utolsó teljes váltás körülbelül 780 000 évvel ezelőtt történt."
    ],
    [
-    "A pokol hangjait a kolai fúráson rögzítették.",
-    "A híres felvétel a 1980-as évek végének trükkje volt. Egyetlen mikrofon sem élt volna túl a mélyben, a projektet pedig a pénhiány és a hőség miatt leállították."
+    "A pokol hangjait a kolai fúráson rögzítették",
+    "A híres felvétel a 1980-as évek végének trükkje volt. Egyetlen mikrofon sem élt volna túl a mélyben, a projektet pedig a pén lack és a hőség miatt zárták le."
    ],
    [
-    "Ha átfúrnád a Földet, Kínában bugnál ki.",
-    "Csak ha Argentínából vagy Chileből indultál volna. A szárazföld többségi részének ellentétes oldalán az óceán található."
+    "Ha átfúrnád a Földet, Kínában buhnál ki",
+    "Csak ha Argentínából vagy Chileből indultál. A szárazföld többsége ellenében az óceán található."
    ]
   ]
  },
@@ -141,7 +141,7 @@ export default {
     "Nevét Andrija Mohorovičićról kapta, aki 1909-ben fedezte fel."
    ],
    [
-    "Melyik kövesseket használják az ékszerészek a köpenyből?",
+    "Melyik követ használják a ékszerészek a kőlappból?",
     [
      "Peridot",
      "Borsókövesség",
@@ -162,7 +162,7 @@ export default {
  },
  "words": {
   "title": "Szójegyzék: mi van a Föld belsejében, 36 szóban",
-  "d": "Rövid és világos magyarázatok geológiai kifejezésekről: Moho-felület, litoszféra, bridzsimanit, szeizmikus hullám, szubdukció és mások.",
+  "d": "Rövid és érthető magyarázatok a geológiai kifejezésekhez: Moho-zóna, litoszféra, bridgmanit, szismikus hullám, szubdukció és még több.",
   "h": "Szójegyzék",
   "lead": "Harminchat szó, amellyel találkozhatsz a lefelé vezető úton.",
   "find": "Szó keresése",
@@ -178,7 +178,7 @@ export default {
    ],
    [
     "Bridgmanit",
-    "Az alsó mantel fő ásványanyaga, és a leggyakoribb a Földön."
+    "Az alsó kőlap fő ásványa, a leggyakoribb anyag a Földön."
    ],
    [
     "Mag",
@@ -218,14 +218,14 @@ export default {
    ],
    [
     "Gabbro",
-    "A sötét, durvakeresztű kőzet az alsó kérges része. Ugyanaz az anyag, mint a bazalt, de lassan hűlt le."
+    "A felső kőzetzet durva, sötét kőzete. Ugyanaz az anyag, mint a bazalt, de lassabban hűlt ki."
    ],
    [
     "Gigapaszkál",
     "A nyomás egysége, amely körülbelül 10 000-szer nagyobb a légnyomásnál."
    ],
    [
-    "Gnéjsz",
+    "Gnejsz",
     "Csíkos kőzet, amelyet hő és nyomás alakított meg."
    ],
    [
@@ -281,7 +281,7 @@ export default {
     "A litoszféra merev darabja, amely egészként mozog."
    ],
    [
-    "Plüm",
+    "Plume",
     "Forró, szilárd kőzet oszlopa, amely felszáll a köpenyben."
    ],
    [
@@ -297,7 +297,7 @@ export default {
     "Lassabb hullám, amely oldalirányban rázza a kőzetet. Folyadékokon nem hatol át."
    ],
    [
-    "Szeizmométer",
+    "Szizmometer",
     "Műszer, amely rögzíti a föld rengését."
    ],
    [
@@ -349,7 +349,7 @@ export default {
     [
      "Mutasson be egy P-hullámot egy hosszirányban tolt rugóval, és egy S-hullámot egy oldalirányban rázott kötéllel. 5 perc",
      "A laboratóriumban indítson földrengést, és mozgassa az állomást, amíg az S-hullámok el nem tűnnek. 15 perc",
-     "Párokban: találják meg a távolságot, ahol az árnyék kezdődik, és rajzolják le. 15 perc",
+     "Páros feladat: határozzátok meg az árnyék kezdete nélküli távolságot, és rajzoltátok be. 15 min",
      "Beszéljék meg, mi változna, ha a mag szilárd lenne. 10 perc"
     ]
    ],
@@ -367,11 +367,11 @@ export default {
    ]
   ],
   "cls": "Osztályfelmérő linken keresztül",
-  "clsT": "Válasszon kérdéseket, és küldje el a linket az osztálynak. A tanulók a saját telefonjukon válaszolnak, és megmutatják Önnek az eredménnykódot. A szerveren semmi sem tárolódik.",
+  "clsT": "Válassz ki kérdéseket, és küldj egy linket a osztálynak. A diákok a saját telefonjukon válaszolnak, majd megmutatják neked az eredménykódot. Semmi sem tárolódik szerveren.",
   "make": "Link készítése",
   "copy": "Link másolása",
   "copied": "Link másolva",
-  "name": "Eredménnykód",
+  "name": "Eredménykód",
   "code": "Mutassa meg ezt a kódot a tanárnak: {c}",
   "check": "Kód ellenőrzése",
   "bad": "Ez a kód nem illik ezekhez a kérdésekhez",

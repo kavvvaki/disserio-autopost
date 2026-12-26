@@ -14,14 +14,14 @@ export default {
  },
  "home": {
   "title": "Hành trình đến tâm Trái Đất: 6.371 km trong một lần cuộn",
-  "description": "Đi xuống qua các lớp thực sự của Trái Đất theo đúng tỷ lệ: lớp vỏ, lớp manti, nhân ngoài dạng lỏng, nhân trong dạng rắn. Độ sâu, nhiệt độ và áp suất ở mỗi bước, kèm theo nguồn.",
+  "description": "Hãy đi xuyên qua các lớp thực sự của Trái Đất theo đúng tỉ lệ: vỏ, lớp phủ, lõi ngoài lỏng, lõi trong rắn. Độ sâu, nhiệt độ và áp suất ở mỗi bước, kèm theo các nguồn tham khảo.",
   "eye": "Hành trình tương tác",
   "h1": "6.371 km.",
   "h2": "Đường đến tâm Trái Đất",
-  "lead": "Cuộn xuống từ cỏ và đất qua lớp vỏ đá và lớp manti tới nhân kim loại. Mười hai điểm dừng, khoảng mười phút.",
+  "lead": "Cuộn xuống từ cỏ và đất qua lớp vỏ đá và lớp phủ tới nhân kim loại. Mười hai điểm dừng, khoảng mười phút.",
   "go": "Bắt đầu hạ xuống",
   "now": "Bạn đang ở đây: {place} · {km}",
-  "globe": "Trái Đất bị cắt một góc: lớp vỏ, lớp manti, nhân ngoài dạng lỏng, nhân trong dạng rắn. Kéo để xoay.",
+  "globe": "Trái Đất bị cắt một góc: lớp vỏ, lớp phủ, nhân ngoài dạng lỏng, nhân trong dạng rắn. Kéo để xoay.",
   "section": "Mặt cắt của Trái Đất ở độ sâu hiện tại, theo đúng tỷ lệ",
   "bar": "Các lớp chính",
   "four": [
@@ -76,9 +76,9 @@ export default {
   "by": "Ảnh",
   "kola": "Miệng giếng khoan Kola đã đóng. Con số là độ sâu tính bằng mét.",
   "strata": "Các lớp đá trong Hẻm núi lớn. Các lớp đá nghiêng bên dưới cổ hơn nhiều so với các lớp phẳng bên trên.",
-  "gabbro": "Gabbro, loại đá của lớp vỏ dưới.",
+  "gabro": "Gabbro, loại đá của lớp vỏ dưới.",
   "ship": "JOIDES Resolution, con tàu khoan đáy đại dương vì khoa học.",
-  "peridotite": "Một miếng lớp manti trong dung nham đen. Các hạt màu xanh lá cây là olivin.",
+  "peridotite": "Một miếng lớp phủ trong dung nham đen. Các hạt màu xanh lá cây là olivin.",
   "olivine": "Một tinh thể lớn của olivin.",
   "diamond": "Một viên kim cương trong kimberlit, loại đá đưa nó lên.",
   "press": "Một thiết bị ép kim cương đời đầu. Những thiết bị như vậy tái tạo áp suất sâu trong lòng Trái Đất.",
@@ -100,8 +100,8 @@ export default {
   "đáy lớp vỏ",
   "dưới các mảng",
   "vùng chuyển tiếp",
-  "lớp manti dưới, đỉnh",
-  "lớp manti dưới",
+  "lớp phủ dưới, đỉnh",
+  "lớp phủ dưới",
   "rìa nhân",
   "nhân ngoài",
   "rìa nhân trong",
@@ -113,7 +113,7 @@ export default {
    "h": "Bề mặt",
    "t": "Cỏ, một lớp đất mỏng và đá ngay bên dưới nó. Toàn bộ sự sống bạn từng thấy đều nằm gọn trong đường này.",
    "easy": "Bạn đang đứng trên mặt đất. Dưới cỏ là đất, và dưới đất là đá.",
-   "deep": "Đất thường sâu chưa tới hai mét. Nó hình thành khi đá vỡ vụn và trộn lẫn với thực vật chết, nước và không khí. Vi khuẩn sống sâu hơn nhiều: chúng đã được tìm thấy trong các khe nứt sâu vài kilômét.",
+   "deep": "Đất thường có độ sâu chưa đến hai mét. Nó hình thành khi đá bị vỡ vụn và trộn lẫn với thực vật chết, nước và không khí. Vi sinh vật sống sâu hơn nhiều: chúng đã được tìm thấy trong các vết nứt sâu vài km.",
    "q": "Điều gì nằm ngay dưới lớp đất ở hầu hết mọi nơi?",
    "a": [
     "Đá rắn",
@@ -130,7 +130,7 @@ export default {
    "q": "Điều gì đã dừng việc khoan ở Kola?",
    "a": [
     "Nhiệt làm cho đá mềm ra",
-    "Hố khoan đã chạm tới lớp manti",
+    "Hố khoan đã chạm tới lớp phủ",
     "Dung nham lấp đầy hố khoan"
    ],
    "w": "Ở khoảng 180 °C, đá lại bịt kín hố khoan. Lớp manti vẫn còn cách xa hơn 20 km."
@@ -139,7 +139,7 @@ export default {
    "h": "Lớp vỏ kết thúc",
    "t": "Dưới các lục địa, lớp vỏ thường dày từ 30 đến 50 km, dưới các đại dương chỉ khoảng 7 km. Bên dưới nó, đá thay đổi: ranh giới này được gọi là Moho.",
    "easy": "Lớp vỏ cứng của Trái Đất kết thúc ở đây. Nó dày ở dưới đất liền và mỏng ở dưới biển.",
-   "deep": "Năm 1909, Andrija Mohorovičić nhận thấy một số sóng động đất đến quá sớm: chúng đã chạy qua lớp đá nhanh hơn bên dưới. Granit và gabbro nhường chỗ cho peridotite, một loại đá xanh nặng chứa đầy olivin. Dưới Tây Tạng, ranh giới nằm ở khoảng 70 km.",
+   "deep": "Năm 1909, Andrija Mohorovičić nhận thấy một số sóng động đất đến quá sớm: chúng đã chạy qua lớp đá nhanh hơn bên dưới. Granit và gabro nhường chỗ cho peridotite, một loại đá xanh nặng chứa đầy olivin. Dưới Tây Tạng, ranh giới nằm ở khoảng 70 km.",
    "q": "Lớp vỏ mỏng nhất ở đâu?",
    "a": [
     "Dưới các đại dương",
@@ -150,7 +150,7 @@ export default {
   },
   {
    "h": "Các mảng đang chuyển động",
-   "t": "Lớp vỏ và phần trên của lớp manti tạo thành các mảng cứng dày khoảng 100 km. Chúng di chuyển vài centimet mỗi năm. Nơi mảng này chìm dưới mảng kia, núi lửa mọc lên ở phía trên.",
+   "t": "Lớp vỏ và phần trên của lớp phủ tạo thành các mảng cứng dày khoảng 100 km. Chúng di chuyển vài centimet mỗi năm. Nơi mảng này chìm dưới mảng kia, núi lửa mọc lên ở phía trên.",
    "easy": "Vỏ ngoài của Trái Đất bị nứt thành những mảnh khổng lồ. Chúng di chuyển chậm như móng tay bạn mọc.",
    "deep": "Đá bên dưới các mảng vẫn là đá rắn, nhưng đủ nóng để dịch chuyển. Nước bị ép ra từ một mảng đang chìm làm hạ nhiệt độ nóng chảy, do đó một lượng nhỏ magma hình thành ở độ sâu khoảng 100 km và trồi lên các núi lửa. Khối nóng chảy chỉ chiếm vài phần trăm của đá, không phải là một hồ chứa.",
    "q": "Các mảng nằm trên cái gì?",
@@ -163,25 +163,25 @@ export default {
   },
   {
    "h": "Cùng nguyên tử, đóng gói chặt hơn",
-   "t": "Ở khoảng 410 km, áp suất tái sắp xếp olivin thành một tinh thể đặc hơn, wadsleyite. Sâu hơn nữa là ringwoodite màu xanh lam, có thể giữ nước bên trong tinh thể.",
+   "t": "Ở khoảng 410 km, áp suất tái sắp xếp olivin thành một tinh thể đặc hơn, wadsleyit. Sâu hơn nữa là ringwoodit màu xanh lam, có thể giữ nước bên trong tinh thể.",
    "easy": "Trọng lượng của lớp đá bên trên lớn đến mức các tinh thể thay đổi hình dạng và chuyển sang màu xanh lam.",
-   "deep": "Độ sâu không giống nhau ở mọi nơi: nó thay đổi vài chục kilômét theo nhiệt độ. Năm 2014, một hạt ringwoodite đã được tìm thấy bên trong một viên kim cương từ Brazil. Nó chứa khoảng một phần trăm nước, liên kết trong tinh thể chứ không phải dạng lỏng.",
+   "deep": "Độ sâu không giống nhau ở mọi nơi: nó thay đổi vài chục kilômét theo nhiệt độ. Năm 2014, một hạt ringwoodit đã được tìm thấy bên trong một viên kim cương từ Brazil. Nó chứa khoảng một phần trăm nước, liên kết trong tinh thể chứ không phải dạng lỏng.",
    "q": "Ở độ sâu này có đại dương không?",
    "a": [
     "Không, nước bị khóa bên trong các tinh thể",
     "Có, dạng lỏng",
     "Có, nhưng đã đóng băng"
    ],
-   "w": "Khoáng vật ringwoodite giữ nước như một phần tinh thể của nó. Bạn không thể bơi trong đó."
+   "w": "Khoáng vật ringwoodit giữ nước như một phần tinh thể của nó. Bạn không thể bơi trong đó."
   },
   {
    "h": "Cửa dẫn vào tầng dưới của mác-ma",
-   "t": "Ở độ sâu khoảng 660 km, ringwoodite phân hủy thành bridgmanite, khoáng vật phổ biến nhất trên Trái Đất. Hầu như không có trận động đất nào bắt đầu bên dưới ranh giới này.",
+   "t": "Ở độ sâu khoảng 660 km, ringwoodit phân hủy thành bridgmanit, khoáng vật phổ biến nhất trên Trái Đất. Hầu như không có trận động đất nào bắt đầu bên dưới ranh giới này.",
    "easy": "Nơi đây bắt đầu phần lớn nhất của Trái Đất. Nó được cấu tạo từ một loại khoáng vật mà không ai có thể cầm trên tay.",
-   "deep": "Một số mảng chìm dừng lại ở đây và nằm phẳng, số khác tiếp tục đi xuống. Bridgmanite phân rã khi áp suất biến mất, vì vậy nó chỉ được quan sát thấy trong tự nhiên vào năm 2014, bên trong một thiên thạch.",
+   "deep": "Một số mảng chìm dừng lại ở đây và nằm phẳng, số khác tiếp tục đi xuống. Bridgmanit phân rã khi áp suất biến mất, vì vậy nó chỉ được quan sát thấy trong tự nhiên vào năm 2014, bên trong một thiên thạch.",
    "q": "Khoáng vật nào phổ biến nhất trên Trái Đất?",
    "a": [
-    "Bridgmanite",
+    "Bridgmanit",
     "Thạch anh",
     "Kim cương"
    ],
@@ -307,7 +307,7 @@ export default {
     "s": [
      [
       "Hai lớp vỏ khác nhau",
-      "Dưới các lục địa, lớp vỏ dày và nhẹ: đá granit và gơn-ít ở trên, các loại đá sậm màu và nặng hơn ở bên dưới. Dưới các đại dương, lớp vỏ mỏng và sậm màu, được cấu tạo từ bazan và gabrô. Lớp vỏ đại dương còn trẻ, không ở đâu có tuổi đời lớn hơn khoảng 200 triệu năm, bởi vì nó chìm ngược trở lại vào tầng mác-tê."
+      "Dưới các lục địa, vỏ Trái Đất dày và nhẹ: đá hoa cương và gneiss ở trên, các loại đá tối màu và nặng hơn ở dưới. Dưới các đại dương, nó mỏng và tối màu, cấu tạo từ đá bazan và gabro. Vỏ đại dương còn trẻ, không nơi nào già hơn khoảng 200 triệu năm, vì nó chìm ngược trở lại vào lớp phủ."
      ],
      [
       "Không có một độ dày duy nhất",
@@ -315,19 +315,19 @@ export default {
      ],
      [
       "Chúng ta đã tiến xa đến đâu",
-      "Lỗ khoan sâu nhất, tại Kola, đã đạt tới 12.262 mét. Một số dự án đã cố gắng khoan xuyên qua lớp vỏ đại dương mỏng để xuống tầng mác-tê, nhưng chưa có dự án nào thành công cho đến nay."
+      "Lỗ khoan sâu nhất, tại Kola, đã đạt tới 12.262 mét. Một số dự án đã cố gắng khoan xuyên qua lớp vỏ đại dương mỏng để xuống tầng lớp phủ, nhưng chưa có dự án nào thành công cho đến nay."
      ]
     ]
    },
    "upper": {
-    "n": "Tầng mác-tê trên và các mảng",
-    "title": "Tầng mác-tê trên: các mảng kiến tạo và đá rắn có thể dịch chuyển",
-    "d": "Những gì nằm dưới lớp vỏ, lý do các mảng chuyển động, và lý do tầng mác-tê không phải là một đại dương dung nham.",
-    "lead": "Bên dưới lớp vỏ là pê-ri-đô-tit, một loại đá màu xanh lá nặng. Nó là đá rắn, nhưng vẫn dịch chuyển vài xăng-ti-mét mỗi năm.",
+    "n": "Tầng lớp phủ trên và các mảng",
+    "title": "Tầng lớp phủ trên: các mảng kiến tạo và đá rắn có thể dịch chuyển",
+    "d": "Những gì nằm dưới lớp vỏ, lý do các mảng chuyển động, và lý do tầng lớp phủ không phải là một đại dương dung nham.",
+    "lead": "Bên dưới lớp vỏ là peridotite, một loại đá xanh nặng. Nó ở trạng thái rắn, nhưng vẫn chảy vài centimet mỗi năm.",
     "s": [
      [
       "Cứng ở trên, mềm ở dưới",
-      "Phía trên của tầng mác-tê đủ lạnh để có độ cứng. Cùng với lớp vỏ, nó tạo thành các mảng. Sâu hơn, gần điểm nóng chảy, đá trở nên yếu hơn. Vùng này được gọi là quyển mềm, và các mảng trượt trên đó."
+      "Phía trên của tầng lớp phủ đủ lạnh để có độ cứng. Cùng với lớp vỏ, nó tạo thành các mảng. Sâu hơn, gần điểm nóng chảy, đá trở nên yếu hơn. Vùng này được gọi là quyển mềm, và các mảng trượt trên đó."
      ],
      [
       "Mác-ma xuất phát từ đâu",
@@ -335,23 +335,23 @@ export default {
      ],
      [
       "Những viên đá xanh trong dung nham",
-      "Các núi lửa đôi khi mang lên những mảnh của tầng mác-tê. Chúng trông giống như đường màu xanh lá trong dung nham đen. Các hạt màu xanh lá là ô-li-vin, và những người thợ kim hoàn gọi những hạt trong suốt là pê-ri-đốt."
+      "Các núi lửa đôi khi mang lên những mảnh của tầng lớp phủ. Chúng trông giống như đường màu xanh lá trong dung nham đen. Các hạt màu xanh lá là olivin, và những người thợ kim hoàn gọi những hạt trong suốt là pê-ri-đốt."
      ]
     ]
    },
    "zone": {
     "n": "Vùng chuyển tiếp",
-    "title": "Vùng chuyển tiếp của tầng mác-tê: từ 410 đến 660 km",
-    "d": "Lý do các khoáng vật thay đổi ở độ sâu 410 và 660 km, ringwoodite là gì, và nước có thể ẩn giấu trong đá như thế nào.",
+    "title": "Vùng chuyển tiếp của tầng lớp phủ: từ 410 đến 660 km",
+    "d": "Lý do các khoáng vật thay đổi ở độ sâu 410 và 660 km, ringwoodit là gì, và nước có thể ẩn giấu trong đá như thế nào.",
     "lead": "Trong khoảng từ 410 đến 660 km, đá giữ nguyên thành phần hóa học nhưng thay đổi cấu trúc tinh thể. Sóng địa chấn tăng tốc qua hai bước.",
     "s": [
      [
       "Hai bước chuyển xuống dưới",
-      "Ở khoảng 410 km, ô-li-vin biến thành wadsleyite, và gần 520 km thành ringwoodite. Ở khoảng 660 km, ringwoodite phân tách thành bridgmanite và ferropericlase. Các ranh giới bị uốn cong bởi nhiệt độ: các mảng chìm lạnh làm nâng ranh giới thứ nhất và đẩy ranh giới thứ hai xuống."
+      "Ở khoảng 410 km, olivin biến thành wadsleyit, và gần 520 km thành ringwoodit. Ở khoảng 660 km, ringwoodit phân tách thành bridgmanit và ferropericlas. Các ranh giới bị uốn cong bởi nhiệt độ: các mảng chìm lạnh làm nâng ranh giới thứ nhất và đẩy ranh giới thứ hai xuống."
      ],
      [
       "Nước không có đại dương",
-      "Wadsleyite và ringwoodite có thể giữ một phần trăm hoặc nhiều hơn lượng nước trong các tinh thể của chúng. Nếu toàn bộ vùng này ẩm ướt, nó chứa rất nhiều nước, nhưng không ai biết nó ẩm đến mức nào. Một hạt từ viên kim cương ở Bra-xin là bằng chứng trực tiếp cho chỉ một địa điểm duy nhất."
+      "Wadsleyit và ringwoodit có thể giữ một phần trăm hoặc nhiều hơn lượng nước trong tinh thể của chúng. Nếu vùng này ẩm ướt ở mọi nơi, nó chứa rất nhiều nước, nhưng không ai biết nó ẩm ướt đến mức nào. Một hạt từ kim cương Brazil là bằng chứng trực tiếp chỉ cho một nơi duy nhất."
      ],
      [
       "Những trận động đất sâu nhất",
@@ -360,14 +360,14 @@ export default {
     ]
    },
    "lower": {
-    "n": "Tầng mác-tê dưới",
-    "title": "Tầng mác-tê dưới: lớp lớn nhất của Trái Đất",
-    "d": "Tầng mác-tê dưới chiếm hơn một nửa thể tích Trái Đất. Cấu tạo và cách thức chuyển động của nó.",
+    "n": "Tầng lớp phủ dưới",
+    "title": "Tầng lớp phủ dưới: lớp lớn nhất của Trái Đất",
+    "d": "Tầng lớp phủ dưới chiếm hơn một nửa thể tích Trái Đất. Cấu tạo và cách thức chuyển động của nó.",
     "lead": "Từ 660 đến 2.891 km là phần lớn nhất của hành tinh: đá rắn chịu áp suất khổng lồ.",
     "s": [
      [
       "Một khoáng vật thống trị",
-      "Khoảng ba phần tư tầng mác-tê dưới là bridgmanite. Ở bề mặt, nó không ổn định. Các nhà khoa học tạo ra những hạt nhỏ của chất này bằng cách ép các mẫu vật giữa hai viên kim cương và nung nóng chúng bằng tia la-de."
+      "Khoảng ba phần tư lớp phủ dưới là bridgmanit. Ở bề mặt, nó không ổn định. Các nhà khoa học tạo ra những hạt nhỏ của chất này bằng cách ép các mẫu vật giữa hai viên kim cương và nung nóng chúng bằng tia la-de."
      ],
      [
       "Sự quay chậm chạp",
@@ -381,7 +381,7 @@ export default {
    },
    "border": {
     "n": "Ranh giới của phần lõi",
-    "title": "Ranh giới tầng mác-tê và phần lõi: nơi đá gặp sắt lỏng",
+    "title": "Ranh giới tầng lớp phủ và phần lõi: nơi đá gặp sắt lỏng",
     "d": "Ranh giới sắc nét nhất bên trong Trái Đất ở độ sâu 2.891 km: nhiệt độ, mật độ, những khối đá khổng lồ.",
     "lead": "Ở độ sâu 2.891 km, đá rắn nằm trên kim loại lỏng. Không có ranh giới nào khác bên trong Trái Đất sắc nét đến vậy.",
     "s": [
@@ -415,7 +415,7 @@ export default {
      ],
      [
       "Nó không phải là sắt nguyên chất",
-      "Lõi ngoài nhẹ hơn sắt nguyên chất ở mức áp suất này. Phải có một chất nhẹ nào đó được trộn vào: si-líc, ô-xi, lưu huỳnh, các-bon hoặc hi-đrô. Chất nào và bao nhiêu vẫn là một câu hỏi ngỏ."
+      "Lõi ngoài nhẹ hơn sắt nguyên chất ở áp suất này. Phải có thành phần nhẹ nào đó trộn lẫn vào: silic, oxy, lưu huỳnh, cacbon hoặc hydro. Việc đó là chất nào và với hàm lượng bao nhiêu vẫn còn là một câu hỏi chưa có lời giải."
      ]
     ]
    },
@@ -472,10 +472,10 @@ export default {
    "plate": "Tốc độ của các mảng",
    "d410": "Sự thay đổi khoáng vật đầu tiên",
    "t410": "Nhiệt độ ở độ sâu 410 km",
-   "d520": "Ringwoodite xuất hiện",
+   "d520": "Ringwoodit xuất hiện",
    "d660": "Sự thay đổi khoáng vật thứ hai",
    "p660": "Áp suất ở độ sâu 660 km",
-   "water": "Nước trong hạt ringwoodite",
+   "water": "Nước trong hạt ringwoodit",
    "lmVol": "Tỷ trọng thể tích Trái Đất",
    "lmThick": "Độ dày",
    "cmb": "Độ sâu của ranh giới",
@@ -574,7 +574,7 @@ export default {
     ],
     "n3": [
      "Từ trường có bảo vệ chúng ta không?",
-     "Từ trường làm chệch hướng các hạt mang điện từ Mặt Trời. Trong quá trình đảo cực, từ trường suy yếu nhưng không biến mất, và lớp khí quyển cũng giúp bảo vệ chúng ta."
+     "Từ trường làm lệch hướng các hạt mang điện từ Mặt Trời. Trong quá trình đảo cực, từ trường suy yếu nhưng không biến mất, và lớp khí quyển cũng giúp bảo vệ chúng ta."
     ]
    },
    "profile": {
@@ -608,13 +608,13 @@ export default {
     ],
     "n2": [
      "Tại sao nhiệt độ tăng nhanh ở lớp trên",
-     "Trong lớp vỏ, cứ mỗi ki-lô-mét nhiệt độ tăng thêm khoảng 25 đến 30 độ. Nếu cứ tiếp tục như vậy, tâm Trái Đất sẽ đạt 160.000 độ. Ở sâu hơn, lớp manti tự luân chuyển và nhiệt độ tăng chậm."
+     "Trong lớp vỏ, cứ mỗi ki-lô-mét nhiệt độ tăng thêm khoảng 25 đến 30 độ. Nếu cứ tiếp tục như vậy, tâm Trái Đất sẽ đạt 160.000 độ. Ở sâu hơn, lớp phủ tự luân chuyển và nhiệt độ tăng chậm."
     ]
    },
    "plates": {
     "n": "Các mảng chuyển động",
     "title": "Kiến tạo mảng: sự hút chìm và đối lưu manti",
-    "d": "Ba loại ranh giới mảng trong một hình vẽ: nơi chúng tách rời, chìm xuống, trượt, và cách lớp manti rắn luân chuyển.",
+    "d": "Ba loại ranh giới mảng trong một hình vẽ: nơi chúng tách rời, chìm xuống, trượt, và cách lớp phủ rắn luân chuyển.",
     "h": "Cách các mảng chuyển động",
     "lead": "Hàng triệu năm trong một phút. Hãy chọn một ranh giới và đặt tốc độ.",
     "kinds": [
