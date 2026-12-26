@@ -60,7 +60,7 @@ export default {
    ],
    [
     "Welche Dateien kann ich verwenden?",
-    "DOCX, ODT, TXT und PDF mit einer Textebene. Speichern Sie eine alte DOC-Datei zuerst als DOCX. Ein Scan ohne Text kann nicht gelesen werden."
+    "Word (DOCX, DOC), RTF, ODT, TXT und PDF mit Textebene. Scans werden noch nicht erkannt."
    ],
    [
     "Wie unterscheidet es sich von der Prüfung an meiner Universität?",

@@ -60,7 +60,7 @@ export default {
    ],
    [
     "Quais arquivos posso usar?",
-    "DOCX, ODT, TXT e PDF com camada de texto. Primeiro, salve arquivos DOC antigos como DOCX. Um scan sem texto não pode ser lido."
+    "Word (DOCX, DOC), RTF, ODT, TXT e PDF com camada de texto. Digitalizações ainda não são reconhecidas."
    ],
    [
     "Qual a diferença em relação à verificação da minha universidade?",

@@ -60,7 +60,7 @@ export default {
    ],
    [
     "Hangi dosyaları kullanabilirim?",
-    "DOCX, ODT, TXT ve metin katmanlı PDF. Eski bir DOC dosyasını önce DOCX olarak kaydedin. Metin içermeyen taramalar okunamaz."
+    "Word (DOCX, DOC), RTF, ODT, TXT ve metin katmanlı PDF. Taranmış sayfalar henüz tanınmıyor."
    ],
    [
     "Üniversitedeki kontrolden farkı nedir?",
