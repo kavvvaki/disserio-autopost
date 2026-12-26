@@ -1,6 +1,6 @@
 import earcut from 'earcut';
 import { finder, middle, open, outline } from '../engine/pack.mjs';
-import { ERAS, NOW, THEMES } from '../engine/time.mjs';
+import { ERAS, NOW, STAGE, THEMES } from '../engine/time.mjs';
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VS = `#version 300 es
 precision highp float; layout(location=0) in vec2 p; layout(location=1) in vec2 q; uniform mat4 M; uniform float T,G,Z; uniform vec3 E; out vec3 w; out float y; out float up;
@@ -20,7 +20,7 @@ export const unzip = async (u) => { const r = await fetch(u); if (!r.ok) throw n
 
 /** Three-dimensional city: every building rises in the year it was finished. */
 export class Town {
-  constructor(el, { view, onPick, theme = 'brick', keep } = {}) {
+  constructor(el, { view, onPick, theme = document.documentElement.dataset.theme === 'dark' ? STAGE.dark : STAGE.light, keep } = {}) {
     this.el = el; this.cv = el.querySelector('canvas'); this.V = { x: 0, y: 0, d: 2500, a: 0, p: .7, ...view }; this.T = NOW; this.G = .01; this.F = 0; this.R = [0, 0]; this.sel = -1; this.mono = false; this.lift = 1; this.onPick = onPick; this.shift = [0, 0]; this.theme(theme);
     const gl = this.gl = this.cv.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: !!keep, powerPreference: 'high-performance' }); if (!gl) throw new Error('webgl2');
     const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
