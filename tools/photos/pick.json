@@ -61,5 +61,16 @@
 "stowaria/way/store": 0,
 "stowaria/way/sew": 4,
 "stowaria/way/fishing": 1,
-"stowaria/way/cows": 4
+"stowaria/way/cows": 4,
+"stowaria/goods/noodles": 2,
+"stowaria/goods/palm": 0,
+"stowaria/goods/beer": 2,
+"stowaria/goods/tshirt": 3,
+"stowaria/goods/diamond": 3,
+"stowaria/goods/flower": 0,
+"stowaria/goods/bike": 2,
+"stowaria/goods/tyre": 2,
+"stowaria/goods/car": 3,
+"stowaria/way/farm": 0,
+"stowaria/way/truck": 0
 }
