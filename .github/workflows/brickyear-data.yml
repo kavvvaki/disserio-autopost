@@ -1,0 +1,25 @@
+name: brickyear-data
+# Packs Dutch and French cities for Brickyear from the national registers and commits the files to claude/brickyear-data.
+on:
+  push:
+    branches: [claude/brickyear-data]
+    paths: ['portfolio/tools/brickyear/more.mjs']
+  workflow_dispatch:
+concurrency: { group: brickyear-data, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  pack:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 340
+    defaults: { run: { working-directory: portfolio } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: claude/brickyear-data }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: node tools/brickyear/more.mjs
+      - if: always()
+        run: |
+          git config user.name "data-bot"; git config user.email "noreply@anthropic.com"
+          git add sites/brickyear/data/more && git diff --cached --quiet || git commit -qm "Brickyear: city files from the national registers"
+          git push -q origin HEAD:claude/brickyear-data
