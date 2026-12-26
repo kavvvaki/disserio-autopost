@@ -1,0 +1,276 @@
+{
+ "usgs": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 2.6,
+    "place": "82 km NNW of Aleneva, Alaska",
+    "time": 1798302368098,
+    "updated": 1798302562345,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zoisun",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026zoisun.geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "automatic",
+    "tsunami": 0,
+    "sig": 104,
+    "net": "ak",
+    "code": "a2026zoisun",
+    "ids": ",aka2026zoisun,",
+    "sources": ",ak,",
+    "types": ",origin,phase-data,",
+    "nst": 97,
+    "dmin": 0.2,
+    "rms": 0.6,
+    "gap": 82,
+    "magType": "ml",
+    "type": "earthquake",
+    "title": "M 2.6 - 82 km NNW of Aleneva, Alaska"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -153.6,
+     58.704,
+     79.9
+    ]
+   },
+   "id": "aka2026zoisun"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 3.06,
+    "place": "59 km SE of Boca de Yuma, Dominican Republic",
+    "time": 1798299596180,
+    "updated": 1798300861810,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71542243",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/pr71542243.geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 144,
+    "net": "pr",
+    "code": "71542243",
+    "ids": ",pr71542243,",
+    "sources": ",pr,",
+    "types": ",origin,phase-data,",
+    "nst": 12,
+    "dmin": 0.5428,
+    "rms": 0.26,
+    "gap": 254,
+    "magType": "md",
+    "type": "earthquake",
+    "title": "M 3.1 - 59 km SE of Boca de Yuma, Dominican Republic"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.2178333333333,
+     17.9915,
+     63.1
+    ]
+   },
+   "id": "pr71542243"
+  }
+ ],
+ "emsc": {
+  "type": "FeatureCollection",
+  "metadata": {
+   "count": 4
+  },
+  "features": [
+   {
+    "type": "Feature",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -91.306,
+      12.753,
+      -1
+     ]
+    },
+    "id": "20261226_0000183",
+    "properties": {
+     "source_id": "2110525",
+     "source_catalog": "EMSC-RTS",
+     "lastupdate": "2026-12-26T16:15:11.415289Z",
+     "time": "2026-12-26T16:06:56.0Z",
+     "flynn_region": "OFF THE COAST OF GUATEMALA",
+     "lat": 12.753,
+     "lon": -91.306,
+     "depth": 1,
+     "evtype": "ke",
+     "auth": "INET",
+     "mag": 4.2,
+     "magtype": "m",
+     "unid": "20261226_0000183"
+    }
+   },
+   {
+    "type": "Feature",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -88.57,
+      12.755,
+      -34
+     ]
+    },
+    "id": "20261226_0000171",
+    "properties": {
+     "source_id": "2110511",
+     "source_catalog": "EMSC-RTS",
+     "lastupdate": "2026-12-26T15:22:24.579737Z",
+     "time": "2026-12-26T15:13:30.0Z",
+     "flynn_region": "OFFSHORE EL SALVADOR",
+     "lat": 12.755,
+     "lon": -88.57,
+     "depth": 34,
+     "evtype": "ke",
+     "auth": "INET",
+     "mag": 4.1,
+     "magtype": "m",
+     "unid": "20261226_0000171"
+    }
+   },
+   {
+    "type": "Feature",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -70.8254,
+      -26.2494,
+      -33.4
+     ]
+    },
+    "id": "20261226_0000170",
+    "properties": {
+     "source_id": "2110508",
+     "source_catalog": "EMSC-RTS",
+     "lastupdate": "2026-12-26T17:10:14.320029Z",
+     "time": "2026-12-26T14:57:32.24Z",
+     "flynn_region": "OFFSHORE ATACAMA, CHILE",
+     "lat": -26.2494,
+     "lon": -70.8254,
+     "depth": 33.4,
+     "evtype": "ke",
+     "auth": "EMSC",
+     "mag": 5,
+     "magtype": "mb",
+     "unid": "20261226_0000170"
+    }
+   },
+   {
+    "type": "Feature",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      126.23,
+      11.12,
+      -15
+     ]
+    },
+    "id": "20261226_0000141",
+    "properties": {
+     "source_id": "2110477",
+     "source_catalog": "EMSC-RTS",
+     "lastupdate": "2026-12-26T12:49:37.63235Z",
+     "time": "2026-12-26T12:32:40.0Z",
+     "flynn_region": "PHILIPPINE ISLANDS REGION",
+     "lat": 11.12,
+     "lon": 126.23,
+     "depth": 15,
+     "evtype": "ke",
+     "auth": "PIVS",
+     "mag": 4,
+     "magtype": "m",
+     "unid": "20261226_0000141"
+    }
+   }
+  ]
+ },
+ "detail": {
+  "type": "Feature",
+  "properties": {
+   "mag": 7.8,
+   "place": "Pazarcik earthquake, Kahramanmaras earthquake sequence",
+   "time": 1675646254342,
+   "updated": 1776123150032,
+   "tz": null,
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000jllz",
+   "felt": 3182,
+   "cdi": 9.1,
+   "mmi": 9.537,
+   "alert": "red",
+   "status": "reviewed",
+   "tsunami": 0,
+   "sig": 2910,
+   "net": "us",
+   "code": "6000jllz",
+   "ids": ",us6000jllz,usauto6000jllz,at00rpmwxe,pt23037000,",
+   "sources": ",us,usauto,at,pt,",
+   "types": ",dyfi,earthquake-name,finite-fault,general-link,general-text,ground-failure,groundmotion-packet,impact-text,internal-moment-tensor,internal-origin,losspager,moment-tensor,origin,phase-data,shakemap,",
+   "nst": 266,
+   "dmin": 0.165,
+   "rms": 0.66,
+   "gap": 17,
+   "magType": "mww",
+   "type": "earthquake",
+   "title": "M 7.8 - Pazarcik earthquake, Kahramanmaras earthquake sequence",
+   "products": {
+    "dyfi": "1 dyfi_zip.geojson dyfi_geo_10km.geojson dyfi_geo_1km.geojson us6000jllz_ciim_geo.ps cdi_geo.txt contents.xml cdi_geo_1km.txt dyfi_plot_atten.json us6000jllz_plot_numresp.txt us6000jllz_plot_atten.jpg cdi_geo.xml cdi_zip.xml {\"depth\":\"10\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T01:17:34.000Z\",\"latitude\":\"37.2256\",\"longitude\":\"37.0143\",\"magnitude\":\"7.8\",\"maxmmi\":\"9.1\",\"num-responses\":\"3182\",\"numResp\":\"3182\",\"pdl-client-version\":\"Version 3.5.4 2026-01-22\"}",
+    "earthquake-name": "1  {\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"original-signature\":\"Eki9D6x7EwG2hMDv0173Oa8wKZnqRGI8pTZtfkZAcfdyp3rwBUyLAaD8VqdfMp78icrL/43QChnkKp68e11jybcIbGFyqzsvVPR45germxWt7ALDqYaX4slnR6xWlws9tdQ3jCTn5Ljk4K/bNw/bNphC5xNPdsjaesC+CLtL406NHN8IOFMIHirG5i0IyoWCe59ufyaZb3tyVA0DQAECpdQHsGk9cWBkXNeNbh700jJ+a72p5QHnShSIl31mFEnGGZG0jwLb91GNnzhw8l4yo3p4QLIcbgn9IYyiJREooId3afsntFg46U8VFYktBZ3Az0MDYkMLFcMIcNiEs9YrZZ6FcjTKSwOKdhFiNYqTjgBP/8/2/zXykOOMks5fCe6a38tTHpEVug03JihSvN5V0DIzxevzKsFxmsttvrNZEO5x4uVsxEddqwb9vmr0K/wXh65dpr0wkAzkjQgSOdJ2lHwerpLNZpt04hpOQOeWxZ3c+itnk5PFBNsByz1qlrjPqac2o778PoC3avPrWefBTq2GJL7BhYnMc/QysHwLcOGjrF7sohsrlKKKtlOYEz343RsbGnrvTm8fG2kqx9cdvlS69x0F3rEnUWTPvasWr8cias5E9bABZVNlGXoxsN/NSaZ+naG6co/mSNYhR8zSxzW9o8sAxiofGotejzfKVGs=\",\"original-signature-version\":\"v1\",\"pdl-client-version\":\"Version 2.6.0 2020-11-20\",\"senderemail\":\"pearle\",\"title\":\"Pazarcik earthquake, Kahraman",
+    "finite-fault": "1 coulomb.inp properties.json surface_deformation.disp basemap.png shakemap_polygon.txt basic_inversion.param FFM.geojson contents.xml resampled_interferograms.zip moment_rate.mr slip.png fits.zip {\"average-rise-time\":\"17.46\",\"average-rupture-velocity\":\"1.51\",\"crustal-model\":\"1D crustal model interpolated from CRUST2.0 (Bassin et al., 2000).\",\"depth\":\"14.0000\",\"derived-magnitude\":\"7.8990\",\"derived-magnitude-type\":\"Mw\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T00:00:00.000Z\",\"hypocenter-x\":\"22.5000\",\"hypocenter-z\":\"12.5000\",\"latitude\":\"37.2584\",\"location\":\"26 km ENE of Nurda??, Turkey\",\"longitude\":\"37.0485\",\"maximum-frequency\":\"0.1250\",\"maximum-rise\":\"42.0000\",\"maximum-slip\":\"11.2122\",\"minimum-frequency\":\"0.0100\",\"model-dip\":\"85.0000\",\"model-length\":\"55.0000\",\"model-number\":\"1\",\"model-rake\":\"-1.0000\",\"model-strike\":\"28.0000\",\"model-top\":\"1.8867\",\"model-width\":\"40.0000\",\"number-longwaves\":\"72\",\"number-pwaves\":\"45\",\"number-shwaves\":\"27\",\"original-signature\":\"MCwCFBjBpMeBkNNzq7o1wHZ1kU4t6mjTAhRv2gBDnsUjECppWYoGImqP6F9pDA==\",\"original-signature-version\":\"v",
+    "general-link": "8  {\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"original-signature\":\"i09+gY4LiNmYdUKKbgZatuOSLCLI6NbLliLxeLprjh0VDfAlLh/Iey5kIxmuS42El2R/5RugOBMp8rBoXRDs1XbCNBJ99qei2N631E0op7iXjQJcQJkUpBqX5KKpyK0gpocEVEvb7eLHes7p8iZlL6fBYcftNAosD2qPtRJgKw41gZ4tHhkySjjEdgrYzslfqrqa6GtrQlbaIe1PCRkM0j4JGVaEVXFCjQeaUF3q/r/GwoxUqi2kb/4K4v6tPQIktj8+GgSNE4qD/PyQM29hVSeljZfG4KeiCve6mdtw5cg4nrq2Kb8h1ys50OLrBf7thgvaIixYqAM71z4As22fWwBeYXCe6pd5vXSgDLxk9UihuYbjQ+T8vGDCMejr7TkSmH3Mm8lzfk5PqJZa+vvwvsKmrKVO7A9hK64gJMPKyLoOfs+l1X7vi5GjpSocm+G0P+S4RMzsaoYkTUrQleTN31/ORf8rMRn4dQ1Vc2bBxacPRjcob67t94C9t2SOXd+DNcOWSYlPepf1dsQLphVajmGtQTGcq4d4s6EhPta92dQ/KqHQwLsAUmrASwegeBBK/PCvuDFBWCoNLdiqNEGZAe2jzWIRcvAZj8AR9C9ZlHIaV1piogsGPqJGSkDQ33QNqaic8UN/MvGq8GtY+3flfghqN7hu9hu4lf9mDTR5hIY=\",\"original-signature-version\":\"v1\",\"pdl-client-version\":\"Version 2.6.0 2020-11-20\",\"senderemail\":\"lisa\",\"text\":\"Frequently Asked Questions about",
+    "general-text": "1  {\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"original-signature\":\"D2aIPXC661hUwYIuzckjTIX535QLUgPKrDvG5BZ6lamdAtqzNmXhJt1Z9Sw48cx8S6RnjR4UOeKb+3Ug31Q3u34AzSMvYw2W7kBtUz7vzme4gno1Cn92oBSWPcGZdzdQS2fmOvgj86jGg+z/10rtNgEaPtHvPLPEXpiwfjJ+miLi39zEQl1e8JiwMPf3uEpjr8fG2v0NJegIPPfJf0LWNvqEM5Vu1S2Upov7/Xdx19x7py2VUF8tM/LovJkb/ku+FOXJ2blkyfMN3pS5dCFDY19rhhQbfM1mgXGOqx5JqnoEwFLzdF1MZrqjzAwfOdmBHVuSswxaTh2F34VJkE4fRKKWbj+riOFcE36EsCNQ3Fk8zmqnEPiUaZHdaR40OMUelWULl790ucCJGngPFcR2RXDGoCUJo8GV/WO9JYt04TDurguIfdi9LQ9eNwrYdjScgczF0dcKltojPuY8Kda2D6MFUrQaRw6gTQN9Xyp5Big0IGk73nEg1aj1BXUKP3Z1FwBz2Go1+3DO6Ezuqana79OE6OGzhKFdPqOBhS1ERuxkt26xmiLoEm/Treoh0uTSs0Wfi4PJU6us0dfUuiLR6cDDylcoaRTsP4x4FEk4k7a0MDJo3B2OwHjy3wfb9Fn3w9IXlCLzWozVHI8mSuvYmAqW2hl9GW9OiuzcirhqeyA=\",\"original-signature-version\":\"v1\",\"pdl-client-version\":\"Version 2.6.0 2020-11-20\",\"review-status\":\"Reviewed\",\"senderemail\":\"wbarnhart\"}",
+    "ground-failure": "2 godt_2008_model.tif jessee_2018.hdf5 zhu_2017_general.png contents.xml nowicki_2014_global_model.tif godt_2008.png nowicki_2014_global.hdf5 zhu_2015_model.tif godt_2008_modelmin.kmz zhu_2015.png info.json jessee_2018_beta_sigma.tif {\"depth\":\"10.0\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T01:17:34.000Z\",\"landslide-alert\":\"red\",\"landslide-hazard-1std\":\"351.8477446732171, 390.70410338531315\",\"landslide-hazard-2std\":\"333.36526358054056, 411.0808000517075\",\"landslide-hazard-alert-color\":\"red\",\"landslide-hazard-alert-parameter\":\"Aggregate Hazard\",\"landslide-hazard-alert-value\":\"370.0\",\"landslide-hazard-std\":\"19.4336\",\"landslide-maximum-latitude\":\"44.41770833333333\",\"landslide-maximum-longitude\":\"48.05937500001549\",\"landslide-minimum-latitude\":\"29.215624999987902\",\"landslide-minimum-longitude\":\"28.590625000000003\",\"landslide-overlay\":\"jessee_2018.png\",\"landslide-population-1std\":\"24922.90439842185, 31449.304639937105\",\"landslide-population-2std\":\"22017.34371296252, 35077.0875945155\",\"landslide-population-alert-color\":\"red\",\"landslide-population-alert-parameter\":\"Population exposure\",\"landsli",
+    "groundmotion-packet": "1 us6000jllz_groundmotion_packet.json {\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"max_pga\":\"56.7600\",\"max_pgv\":\"87.2770\",\"metrics\":\"ARIAS,PGA,PGV,SORTED_DURATION,DURATION,SA\",\"numstations\":\"9\",\"original-signature\":\"MCwCFA1YXzrDtVFvtCTWvMOMcqewnimsAhRrBpVfINcZsnoAy/lOVB8+2k1I3Q==\",\"original-signature-version\":\"v1\",\"pdl-client-version\":\"Version 2.8.0 2022-10-11\"}",
+    "impact-text": "1  {\"eventParametersPublicID\":\"quakeml:us.anss.org/eventparameters/6000jllz/1681594780\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"pdl-client-version\":\"Version 2.7.10 2021-06-21\"}",
+    "internal-moment-tensor": "1 contents.xml quakeml.xml {\"beachball-source\":\"us\",\"depth\":\"19.3\",\"derived-depth\":\"30.5\",\"derived-eventtime\":\"2023-02-06T01:18:06.000Z\",\"derived-latitude\":\"37.1787\",\"derived-longitude\":\"37.5525\",\"derived-magnitude\":\"7.8\",\"derived-magnitude-type\":\"Mww\",\"evaluation-status\":\"preliminary\",\"eventParametersPublicID\":\"quakeml:us.anss.org/eventparameters/6000jllz/1675646841\",\"eventsource\":\"usauto\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T01:17:35.700Z\",\"latitude\":\"37.1787\",\"longitude\":\"37.0504\",\"n-axis-azimuth\":\"313\",\"n-axis-length\":\"-1.40325E+20\",\"n-axis-plunge\":\"58\",\"nodal-plane-1-dip\":\"58.74\",\"nodal-plane-1-rake\":\"7.59\",\"nodal-plane-1-strike\":\"237.06\",\"nodal-plane-2-dip\":\"83.52\",\"nodal-plane-2-rake\":\"148.51\",\"nodal-plane-2-strike\":\"143.1\",\"original-signature\":\"MCwCFHJs/Bc+OMAJwgo7HHsI9S+l6brSAhRcPURWtmhJb6wCAzj0nn+ZTouYwA==\",\"original-signature-version\":\"v1\",\"p-axis-azimuth\":\"194\",\"p-axis-length\":\"-5.11281",
+    "internal-origin": "2 contents.xml eqxml.xml {\"azimuthal-gap\":\"118.799990496000760319939174404866\",\"cube-location-method\":\"z\",\"cube-magnitude-type\":\"I\",\"depth\":\"12.1\",\"event-type\":\"earthquake\",\"eventsource\":\"pt\",\"eventsourcecode\":\"23037000\",\"eventtime\":\"2023-02-06T01:17:35.000Z\",\"latitude\":\"37.245\",\"location-method-algorithm\":\"z\",\"location-method-class\":\"CUBE_Code\",\"longitude\":\"37.121\",\"magnitude\":\"7.8\",\"magnitude-num-stations-used\":\"14\",\"magnitude-type\":\"Mi\",\"num-stations-used\":\"12\",\"original-signature\":\"MCwCFA8tGNRgrmLNV5xLBbQf6fmGfm9JAhQRcS86g4pR5nHndPnr/OyTF0O/Ng==\",\"original-signature-version\":\"v1\",\"review-status\":\"REVIEWED\",\"standard-error\":\"1.2\",\"title\":\"31 km NW of Gaziantep, Turkey\",\"version\":\"A\"}",
+    "losspager": "1 json/cities.json onepager.pdf json/alerts.json json/exposures.json json/historical_earthquakes.json grid.xml contents.xml alertfatal.pdf json/event.json onepager.log alertfatal.png alertecon.png {\"alertlevel\":\"red\",\"depth\":\"10.0\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T01:17:34.000Z\",\"latitude\":\"37.2256\",\"longitude\":\"37.0143\",\"magnitude\":\"7.8\",\"maxmmi\":\"9\",\"original-signature\":\"MCwCFD9nyV3xSFDkqaZltTptXYgvi0hrAhQ7g8AEZKQW7YwoB1XLU6soLRxR2w==\",\"original-signature-version\":\"v1\",\"pdl-client-version\":\"Version 2.7.9 2021-02-10\",\"review-status\":\"automatic\"}",
+    "moment-tensor": "2 contents.xml quakeml.xml {\"beachball-source\":\"us\",\"depth\":\"22.9\",\"derived-depth\":\"17.5\",\"derived-eventtime\":\"2023-02-06T01:18:02.700Z\",\"derived-latitude\":\"37.6052\",\"derived-longitude\":\"38.7979\",\"derived-magnitude\":\"7.8\",\"derived-magnitude-type\":\"Mww\",\"evaluation-status\":\"reviewed\",\"eventParametersPublicID\":\"quakeml:us.anss.org/eventparameters/6000jllz/1681594780\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T01:17:36.500Z\",\"latitude\":\"37.2052\",\"longitude\":\"37.0401\",\"n-axis-azimuth\":\"15\",\"n-axis-length\":\"-5.34607E+19\",\"n-axis-plunge\":\"88\",\"nodal-plane-1-dip\":\"88.71\",\"nodal-plane-1-rake\":\"-179.18\",\"nodal-plane-1-strike\":\"317.63\",\"nodal-plane-2-dip\":\"89.18\",\"nodal-plane-2-rake\":\"-1.29\",\"nodal-plane-2-strike\":\"227.61\",\"p-axis-azimuth\":\"183\",\"p-axis-length\":\"-5.10152E+20\",\"p-axis-plunge\":\"1\",\"pdl-client-version\":\"Version 2.7.10 2021-06-21\",\"percent-double-couple\":\"0.8103\",\"quakeml-publicid\":",
+    "origin": "1 contents.xml quakeml.xml {\"azimuthal-gap\":\"17\",\"depth\":\"10\",\"depth-type\":\"operator assigned\",\"error-ellipse-azimuth\":\"245\",\"error-ellipse-intermediate\":\"7153\",\"error-ellipse-major\":\"8825\",\"error-ellipse-minor\":\"2708\",\"error-ellipse-plunge\":\"0\",\"error-ellipse-rotation\":\"91\",\"evaluation-status\":\"reviewed\",\"event-type\":\"earthquake\",\"eventParametersPublicID\":\"quakeml:us.anss.org/eventparameters/6000jllz/1681594780\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T01:17:34.342Z\",\"eventtime-error\":\"1.34\",\"horizontal-error\":\"5.23\",\"latitude\":\"37.2256\",\"latitude-error\":\"0.0442\",\"longitude\":\"37.0143\",\"longitude-error\":\"0.0636\",\"magnitude\":\"7.8\",\"magnitude-error\":\"0.05\",\"magnitude-num-stations-used\":\"38\",\"magnitude-source\":\"us\",\"magnitude-type\":\"mww\",\"minimum-distance\":\"0.165\",\"num-phases-used\":\"266\",\"num-stations-used\":\"266\",\"origin-source\":\"us\",\"pdl-client-version\":\"Version 2.7.10 2021-06-21\",\"qua",
+    "phase-data": "1 contents.xml quakeml.xml {\"azimuthal-gap\":\"17\",\"depth\":\"10\",\"depth-type\":\"operator assigned\",\"error-ellipse-azimuth\":\"245\",\"error-ellipse-intermediate\":\"7153\",\"error-ellipse-major\":\"8825\",\"error-ellipse-minor\":\"2708\",\"error-ellipse-plunge\":\"0\",\"error-ellipse-rotation\":\"91\",\"evaluation-status\":\"reviewed\",\"event-type\":\"earthquake\",\"eventParametersPublicID\":\"quakeml:us.anss.org/eventparameters/6000jllz/1681594780\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T01:17:34.342Z\",\"eventtime-error\":\"1.34\",\"horizontal-error\":\"5.23\",\"latitude\":\"37.2256\",\"latitude-error\":\"0.0442\",\"longitude\":\"37.0143\",\"longitude-error\":\"0.0636\",\"magnitude\":\"7.8\",\"magnitude-error\":\"0.05\",\"magnitude-num-stations-used\":\"38\",\"magnitude-source\":\"us\",\"magnitude-type\":\"mww\",\"minimum-distance\":\"0.165\",\"num-phases-used\":\"266\",\"num-stations-used\":\"266\",\"origin-source\":\"us\",\"pdl-client-version\":\"Version 2.7.10 2021-06-21\",\"qua",
+    "shakemap": "1 download/coverage_psa3p0_high_res.covjson download/coverage_psa3p0_medium_res.covjson download/coverage_pgv_high_res.covjson download/mmi_legend.png download/rupture.json download/info.json download/coverage_psa0p3_high_res.covjson download/psa3p0.jpg download/cont_psa0p3.json download/coverage_pga_high_res.covjson download/coverage_psa0p3_low_res.covjson download/attenuation_curves.json {\"depth\":\"10.0\",\"event-description\":\"USGS NEIC ShakeMap\",\"event-type\":\"ACTUAL\",\"eventsource\":\"us\",\"eventsourcecode\":\"6000jllz\",\"eventtime\":\"2023-02-06T01:17:34.342Z\",\"gmice\":\"WGRW12\",\"latitude\":\"37.2256\",\"longitude\":\"37.0143\",\"magnitude\":\"7.8\",\"map-status\":\"automatic\",\"maximum-latitude\":\"40.0\",\"maximum-longitude\":\"40.0\",\"maxmmi\":\"9.537\",\"maxmmi-grid\":\"9.537\",\"maxpga\":\"1.312\",\"maxpga-grid\":\"1.312\",\"maxpgv\":\"189.902\",\"maxpgv-grid\":\"189.902\",\"maxpsa03\":\"3.415\",\"maxpsa03-grid\":\"3.415\",\"maxpsa10\":\"2.645\",\"maxpsa10-grid\":\"2.645\",\"maxpsa30\":\"0.731\",\"maxpsa30-grid\":\"0.731\",\"minimum-latitude\":\"34.6\",\"minimum-longitude\":\"34.0\",\"pdl-client-version\":\"Version 2.9.1 2023-05-15\",\"process-timestamp\":\"2025-09-03T17:48:28Z\",\"review-status\":\"automatic\",\"reviewed-origin\":\"True\",\"shakemap-code-version\":\"4.4.5.dev0+g087a9359.d20250728\",\"version\":\"19\"}"
+   }
+  },
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    37.0143,
+    37.2256,
+    10
+   ]
+  },
+  "id": "us6000jllz"
+ },
+ "head": {
+  "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson": [
+   200,
+   "*",
+   "public, max-age=60",
+   null
+  ],
+  "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/1.0_day.geojson": [
+   200,
+   "*",
+   "public, max-age=60",
+   "14612"
+  ],
+  "https://www.seismicportal.eu/fdsnws/event/1/query?format=json&limit=4&minmag=4": [
+   200,
+   "*",
+   "max-age=15",
+   "2267"
+  ]
+ }
+}
