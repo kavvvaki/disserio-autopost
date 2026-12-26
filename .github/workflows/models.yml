@@ -1,0 +1,19 @@
+name: textavera-models
+on: { push: { branches: ['claude/textavera-models'], paths: ['prep.py', '.github/workflows/models.yml'] } }
+permissions: { contents: write }
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet onnx onnxruntime tokenizers huggingface_hub datasets numpy scikit-learn
+      - run: python prep.py 2>&1 | tee log.txt
+      - if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view textavera-models-1 >/dev/null 2>&1 || gh release create textavera-models-1 --target "$GITHUB_SHA" --prerelease --title "Textavera: AI text detectors for the browser" --notes "Open models repacked for the browser (vocabulary cut by language). Sources and licences are in SOURCES.txt."
+          ls out/* >/dev/null 2>&1 && gh release upload textavera-models-1 out/* --clobber
+          git config user.name models; git config user.email noreply@github.com; cp log.txt last-log.txt; git add last-log.txt; git commit -qm log; git push -q origin HEAD:refs/heads/claude/textavera-models || true
