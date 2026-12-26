@@ -147,5 +147,8 @@
 "evolunda/life/camel": 5,
 "evolunda/life/moose": 3,
 "evolunda/life/treeshrew": 2,
-"evolunda/life/baboon": 2
+"evolunda/life/baboon": 2,
+"evolunda/life/starfish": 1,
+"evolunda/life/turtle": 1,
+"evolunda/life/anteater": 2
 }
