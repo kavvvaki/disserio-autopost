@@ -2,7 +2,7 @@ export default {
   id: 'vallisea',
   host: 'vallisea.disserio.com',
   brand: { name: 'Vallisea' },
-  locales: ['en', 'ru', 'fr', 'pt'], // the other 38 follow after the owner accepts the design
+  locales: ['en', 'ru', 'fr', 'pt', 'es'], // the other 38 follow after the owner accepts the design
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',
