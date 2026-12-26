@@ -1,4 +1,5 @@
 // Evolunda: how living things are related: the real tree of life, comparison, timeline and two games.
+import { photoFiles } from '../../tools/photofiles.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import CFG from './site.config.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
@@ -108,6 +109,6 @@ export function sitemapFiles(origin, locales) {
   const o = { 'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locales.map((l) => `<sitemap><loc>${origin}/sitemap-${l}.xml</loc></sitemap>`).join('')}</sitemapindex>\n` };
   for (const l of locales) o[`sitemap-${l}.xml`] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pageUrls(l).map((u) => `<url><loc>${origin}${u}</loc></url>`).join('\n')}\n</urlset>\n`; return o;
 }
-export function extraFiles() { const f = new URL('./brand/img/og.png', import.meta.url); return existsSync(f) ? { 'og.png': readFileSync(f) } : {}; }
+export function extraFiles() { const f = new URL('./brand/img/og.png', import.meta.url); return { ...photoFiles(import.meta.url), ...(existsSync(f) ? { 'og.png': readFileSync(f) } : {}) }; }
 const EA = { loc: 'en', L: EN };
 export const llmsTxt = (origin, locales) => `# Evolunda\n\n> ${TE.home.description}\n\n${TE.how.map(([h, p]) => `- ${h}: ${p.join(' ')}`).join('\n')}\n\n## Pages\n${NAV.map((p) => `- [${(EN[p] || TE[p]).h}](${origin}${urls.page('en', p)}): ${num68((EN[p] || TE[p]).description)}`).join('\n')}\n\n## Common ancestors\n${PAIRS.map((p) => { const [a, b] = p.split('-'), n = meet(a, b); return `- [${Up(EN.s[a][0])} and ${EN.s[b][0]}](${origin}${urls.pair('en', p)}): ${EN.n[n][0]}, ${ago(EA, n)}`; }).join('\n')}\n\n## Living things\n${ALL.map((x) => `- [${Up(EN.s[x]?.[0] || TE.s[x])}](${origin}${urls.one('en', x)}): ${latin(x)}. ${EN.s[x]?.[1] || ''}`).join('\n')}\n\n## Research papers\n${SRC.map(([, n, u]) => `- ${n}: ${u}`).join('\n')}\n\n## Languages\n${locales.map((l) => `- [${NATIVE[l]}](${origin}/${l}/)`).join('\n')}\n`;
