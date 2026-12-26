@@ -4,6 +4,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg"
 },
+"scent/apple": {
+"by": "Håkan Dahlström from Malmö, Sweden",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Green_Apples_fruits.jpg"
+},
 "scent/banana": {
 "by": "Wilfredo Rodríguez (Wilfredor)",
 "lic": "CC0",
@@ -64,6 +69,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Water_drops_on_a_leaf_(theviu).jpg"
 },
+"scent/mint": {
+"by": "Commonists",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg"
+},
 "scent/onion": {
 "by": "Amada44",
 "lic": "Public domain",
@@ -74,6 +84,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Closeup_of_an_Aleppo_Pine_branch,_Malta_2.jpg"
 },
+"scent/rain": {
+"by": "Inge Maria ingemusic",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Rain_drops_(Unsplash).jpg"
+},
 "scent/rose": {
 "by": "Petro Stelte",
 "lic": "CC BY-SA 4.0",
@@ -83,6 +98,11 @@
 "by": "Dominic Nelson",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Kuantan_-_waves_breaking_over_rocks_at_Teluk_Cempedak_-_May_2024.jpg"
+},
+"scent/smoke": {
+"by": "MarcusObal",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:FIRE_01.JPG"
 },
 "scent/storm": {
 "by": "Mathias Krumbholz",
