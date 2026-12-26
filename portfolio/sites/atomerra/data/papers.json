@@ -132,20 +132,20 @@
     "c": 62
    },
    {
-    "doi": "10.1016/s0021-8502(03)00098-3",
-    "t": "A moment model for simulating raindrop scavenging of aerosols",
-    "y": 2003,
-    "j": "Journal of Aerosol Science",
-    "a": "Jung, Kim, Lee",
-    "c": 46
-   },
-   {
     "doi": "10.1097/00010694-195804000-00002",
     "t": "PERMEABILITY MEASUREMENTS OF SOIL CRUSTS FORMED BY RAINDROP IMPACT",
     "y": 1958,
     "j": "Soil Science",
     "a": "MCINTYRE",
     "c": 341
+   },
+   {
+    "doi": "10.1016/s0021-8502(03)00098-3",
+    "t": "A moment model for simulating raindrop scavenging of aerosols",
+    "y": 2003,
+    "j": "Journal of Aerosol Science",
+    "a": "Jung, Kim, Lee",
+    "c": 46
    },
    {
     "doi": "10.1097/00010694-195805000-00005",
@@ -460,20 +460,20 @@
     "c": 82
    },
    {
-    "doi": "10.1021/jf0108720",
-    "t": "Comparison of Key Aroma Compounds in Cooked Brown Rice Varieties Based on Aroma Extract Dilution Analyses",
-    "y": 2002,
-    "j": "Journal of Agricultural and Food Chemistry",
-    "a": "Jezussek, Juliano, Schieberle",
-    "c": 167
-   },
-   {
     "doi": "10.1007/s11694-016-9418-9",
     "t": "Characterization of key aroma compounds in a representative aromatic extracts from citrus and astragalus honeys based on aroma extract dilution analyses",
     "y": 2016,
     "j": "Journal of Food Measurement and Characterization",
     "a": "Uckun, Selli",
     "c": 32
+   },
+   {
+    "doi": "10.1021/jf0108720",
+    "t": "Comparison of Key Aroma Compounds in Cooked Brown Rice Varieties Based on Aroma Extract Dilution Analyses",
+    "y": 2002,
+    "j": "Journal of Agricultural and Food Chemistry",
+    "a": "Jezussek, Juliano, Schieberle",
+    "c": 167
    }
   ],
   "pine": [
@@ -534,12 +534,12 @@
     "c": 1
    },
    {
-    "doi": "10.1016/0031-9422(88)83141-8",
-    "t": "Monoaryl and cyclohexenone glycosides from needles of Pinus sylvestris",
-    "y": 1988,
-    "j": "Phytochemistry",
-    "a": "Andersson, Lundgren",
-    "c": 61
+    "doi": "10.21266/2079-4304.2021.235.221-237",
+    "t": "Mathematical planning of experiments to optimize the extraction of extractive substances from needles of Pinus sylvestris",
+    "y": 2021,
+    "j": "Известия СПбЛТА",
+    "a": "Никонова, Хуршкайнен, Кучин",
+    "c": 0
    },
    {
     "doi": "10.1016/0031-9422(90)85223-3",
@@ -608,20 +608,20 @@
     "c": 12
    },
    {
-    "doi": "10.1016/j.biortech.2019.121857",
-    "t": "Filling in sewage sludge biodrying gaps: Greenhouse gases, volatile organic compounds and odour emissions",
-    "y": 2019,
-    "j": "Bioresource Technology",
-    "a": "González, Guerra, Colón",
-    "c": 33
-   },
-   {
     "doi": "10.14719/pst.2115",
     "t": "Evolutionary Insights into the Enzymes involved in the Biosynthesis of the Volatile Organic Compounds Isoprene and Pinene in Plants",
     "y": 2023,
     "j": "Plant Science Today",
     "a": "Bhattacharya, Bhowmick, Ganguli",
     "c": 0
+   },
+   {
+    "doi": "10.1016/j.biortech.2019.121857",
+    "t": "Filling in sewage sludge biodrying gaps: Greenhouse gases, volatile organic compounds and odour emissions",
+    "y": 2019,
+    "j": "Bioresource Technology",
+    "a": "González, Guerra, Colón",
+    "c": 33
    }
   ],
   "eucalyptus": [
@@ -896,20 +896,20 @@
     "c": 32
    },
    {
-    "doi": "10.20902/ijptr.2017.10324",
-    "t": "Extraction of Menthol using Different Methods from Peppermint Oil",
-    "y": 2017,
-    "j": "International Journal of PharmTech Research",
-    "a": "Gade, More",
-    "c": 1
-   },
-   {
     "doi": "10.21127/yaoyigc20230002",
     "t": "Menthol Oxidation to Menthone: An Important Chemical Transformation",
     "y": 2023,
     "j": "General Chemistry",
     "a": "",
     "c": 0
+   },
+   {
+    "doi": "10.20902/ijptr.2017.10324",
+    "t": "Extraction of Menthol using Different Methods from Peppermint Oil",
+    "y": 2017,
+    "j": "International Journal of PharmTech Research",
+    "a": "Gade, More",
+    "c": 1
    },
    {
     "doi": "10.1055/s-0031-1300064",
@@ -1316,14 +1316,6 @@
     "c": 16
    },
    {
-    "doi": "10.1002/chin.199735303",
-    "t": "ChemInform Abstract: Penicillin Acylase‐Mediated Synthesis of 2‐Acetyl‐1‐pyrroline and of 2‐ Propionyl‐1‐pyrroline, Key Roast‐Smelling Odorants in Food. Inclusion Complexes with β‐Cyclodextrin and Their NMR and MS Characterization.",
-    "y": 1997,
-    "j": "ChemInform",
-    "a": "FAVINO, FRONZA, FUGANTI",
-    "c": 0
-   },
-   {
     "doi": "10.1021/jo961474c",
     "t": "Penicillin Acylase-Mediated Synthesis of 2-Acetyl-1-pyrroline and of 2-Propionyl-1-pyrroline, Key Roast-Smelling Odorants in Food. Inclusion Complexes with β-Cyclodextrin and Their NMR and MS Characterization",
     "y": 1996,
@@ -1422,20 +1414,20 @@
     "c": 80
    },
    {
-    "doi": "10.1016/j.indcrop.2022.116115",
-    "t": "Study on aroma-profile, key odorants and ontogenetic variability of black turmeric (Curcuma caesia Roxb.) essential oil: An aroma perspective",
-    "y": 2023,
-    "j": "Industrial Crops and Products",
-    "a": "Mahanta, Lahon, Kalita",
-    "c": 13
-   },
-   {
     "doi": "10.1016/j.foodres.2008.12.005",
     "t": "Enzymatic synthesis of banana flavour (isoamyl acetate) by Bacillus licheniformis S-86 esterase",
     "y": 2009,
     "j": "Food Research International",
     "a": "Torres, Baigorí, Swathy",
     "c": 80
+   },
+   {
+    "doi": "10.1016/j.indcrop.2022.116115",
+    "t": "Study on aroma-profile, key odorants and ontogenetic variability of black turmeric (Curcuma caesia Roxb.) essential oil: An aroma perspective",
+    "y": 2023,
+    "j": "Industrial Crops and Products",
+    "a": "Mahanta, Lahon, Kalita",
+    "c": 13
    }
   ],
   "apple": [
