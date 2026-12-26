@@ -4,6 +4,7 @@ import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { PHRASES, CATS } from './phrases.mjs';
+import { MORE } from './phrases-more.mjs';
 import { REPLIES, TONES, BUZZ } from './tools.mjs';
 import { addPack } from './words/pack.mjs';
 import { PLUS } from './plus.mjs';
@@ -11,6 +12,8 @@ import uiEn from './ui/i18n/en.mjs';
 import uiRu from './ui/i18n/ru.mjs';
 const UI = { en: uiEn, ru: uiRu, ...(await loadWords(new URL('./ui/i18n/', import.meta.url))) };
 const PACKS = await loadWords(new URL('./words/i18n/', import.meta.url)); for (const l in PACKS) addPack(l, PACKS[l]);
+const EXTRA = await loadWords(new URL('./more/i18n/', import.meta.url)); for (const l in EXTRA) for (const p of MORE) if (EXTRA[l][p.slug]) p[l] = EXTRA[l][p.slug];
+const ALL = [...PHRASES, ...MORE], listed = (l) => ALL.filter((p) => p[l]);
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
@@ -20,7 +23,7 @@ const TOOLS = { translator: 'tr', 'job-ad-decoder': 'jobs', 'reply-generator': '
 // The 2.0 texts (plus.mjs) join the site's own ones, so that every template below reads one object.
 const ready = new WeakMap();
 const withPlus = (ctx) => { if (!ready.has(ctx.L)) { const L = ctx.L, P = PLUS[ctx.loc]; ready.set(L, { ...L, plus: P, ui: UI[ctx.loc] || uiEn, home: { ...L.home, toolsLead: P.kit }, tools: { ...L.tools, stack: [P.name, P.lead], post: [L.fx.li, L.fx.liLead] }, stack: { title: `${P.name} | Corporate BS`, description: P.lead }, post: { title: `${L.fx.li} | Corporate BS`, description: L.fx.liLead } }); } return { ...ctx, L: ready.get(ctx.L) }; };
-const BY = new Map(PHRASES.map((p) => [p.slug, p]));
+const BY = new Map(ALL.map((p) => [p.slug, p]));
 
 export const urls = { home: (l) => `/${l}/`, tool: (l, t) => `/${l}/${t}/`, phrases: (l) => `/${l}/phrases/`, phrase: (l, p) => `/${l}/phrase/${p.slug || p}/`, page: (l, p) => `/${l}/${p}/` };
 // Little pictograms for the tools, drawn like clip-art from a 2007 deck.
@@ -52,7 +55,7 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
   const link = (n, h) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(n)}</a>`;
   const { noname, and, safe, sample, when, ask } = L.more, tool = page === 'home' || page === 'tr';
   const packs = tool ? Object.fromEntries(ctx.locales.map((l) => [l, assets[`p-${l}.json`]]).filter(([, u]) => u)) : undefined;
-  const cfg = { loc, page, plus: L.plus, slugs, packs, ...(PACKS[loc] && (page === 'home' || Object.values(TOOLS).includes(page)) && { pack: PACKS[loc] }), L: { more: { noname, and, safe, sample, ...(tool && { when, ask, whenT: L.more.whenT }) }, tr: L.tr, jobs: L.jobs, rep: L.rep, bingo: L.bingo, cost: L.cost, kpi: L.kpi, review: L.review, interview: L.interview, crisis: L.crisis, fx: L.fx, ui: { tr: U.tr, cost: U.cost, crisis: U.crisis, book: U.book } } };
+  const cfg = { loc, page, plus: L.plus, slugs, packs, ...(PACKS[loc] && (page === 'home' || Object.values(TOOLS).includes(page)) && { pack: PACKS[loc], more: EXTRA[loc] }), L: { more: { noname, and, safe, sample, ...(tool && { when, ask, whenT: L.more.whenT }) }, tr: L.tr, jobs: L.jobs, rep: L.rep, bingo: L.bingo, cost: L.cost, kpi: L.kpi, review: L.review, interview: L.interview, crisis: L.crisis, fx: L.fx, ui: { tr: U.tr, cost: U.cost, crisis: U.crisis, book: U.book } } };
   const sub = ['ru', 'uk', 'bg', 'sr', 'kk'].includes(loc) ? 'cyrillic' : 'latin';
   const top = [link(S.nav.phrases, urls.phrases(loc)), link(S.nav.crisis, urls.tool(loc, 'crisis')), link(S.pages.about, urls.page(loc, 'about'))].join('');
   return `<!doctype html>
@@ -130,7 +133,7 @@ function home(ctx) {
   const body = `<section class="hero"><div class="wrap hero-in">
 <div class="hero-l"><p class="badge"><i>${gi('bolt', 15)}</i>${esc(U.hero.badge)}</p><h1>${esc(U.hero.h1).replace(/(^| )(\p{L}{1,2}) (?=\p{L})/gu, '$1$2\u00a0')}${/^(zh|ja)$/.test(loc) ? '' : ' '}<em>${esc(U.hero.accent)}<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9c60-7 130-7 170-4M120 12c60-6 120-6 172-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em></h1><p class="lead">${esc(U.hero.lead)}</p>
 <div class="hero-cta"><a class="btn hot" href="#translate" data-start>${gi('play', 20)}${esc(U.hero.start)}</a><a class="btn line" href="#tools">${gi('grid')}${esc(U.hero.all)}</a></div>
-<ul class="facts-row">${fact('chat', PHRASES.length, U.hero.phrases)}${fact('grid', slugs.length, U.hero.tools)}${fact('globe', ctx.locales.length, U.hero.langs)}${fact('heart', U.hero.free, U.hero.freeSub)}</ul>
+<ul class="facts-row">${fact('chat', listed(loc).length, U.hero.phrases)}${fact('grid', slugs.length, U.hero.tools)}${fact('globe', ctx.locales.length, U.hero.langs)}${fact('heart', U.hero.free, U.hero.freeSub)}</ul>
 <svg class="swoop" viewBox="0 0 104 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 52C40 52 74 38 94 10M76 12l19-4 3 20"/></svg></div>
 <div style="position:relative;min-width:0"><svg class="sparks" viewBox="0 0 62 62" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M10 26 20 6M26 34 46 18M32 48l22-4"/></svg>${panel(ctx, false)}</div>
 </div></section>
@@ -177,13 +180,13 @@ ${L.more.how[k] ? `<section class="wrap band"><h2>${esc(L.more.howT)}</h2><ol cl
 
 function phrasesIndex(ctx) {
   const { loc, L } = ctx; const F = L.phr;
-  const body = `<div class="wrap page-head">${crumbs([['Corporate BS', urls.home(loc)], [F.h1, urls.phrases(loc)]])}<h1>${esc(F.h1)}</h1><p class="lead">${esc(fill(F.lead, { n: PHRASES.length }))}</p><ul class="chips cats">${Object.entries(CATS).map(([k, v]) => `<li><a href="#${k}">${esc(v[loc])}</a></li>`).join('')}</ul><label class="sel book-find"><span>${esc(L.ui.book.search)}</span><input type="search" data-book></label><p class="sub" data-book-none hidden>${esc(L.ui.book.none)}</p></div>
-${Object.entries(CATS).map(([k, v]) => `<section class="wrap band" id="${k}"><h2>${esc(v[loc])}</h2><ul class="phrases">${PHRASES.filter((p) => p.cat === k).map((p) => phraseRow(loc, p)).join('')}</ul></section>`).join('')}`;
+  const body = `<div class="wrap page-head">${crumbs([['Corporate BS', urls.home(loc)], [F.h1, urls.phrases(loc)]])}<h1>${esc(F.h1)}</h1><p class="lead">${esc(fill(F.lead, { n: listed(loc).length }))}</p><ul class="chips cats">${Object.entries(CATS).map(([k, v]) => `<li><a href="#${k}">${esc(v[loc])}</a></li>`).join('')}</ul><label class="sel book-find"><span>${esc(L.ui.book.search)}</span><input type="search" data-book></label><p class="sub" data-book-none hidden>${esc(L.ui.book.none)}</p></div>
+${Object.entries(CATS).map(([k, v]) => `<section class="wrap band" id="${k}"><h2>${esc(v[loc])}</h2><ul class="phrases">${listed(loc).filter((p) => p.cat === k).map((p) => phraseRow(loc, p)).join('')}</ul></section>`).join('')}`;
   return shell(ctx, { title: F.idx, description: F.idxD, path: urls.phrases(loc), alts: alt(ctx, urls.phrases), body });
 }
 function phrasePage(ctx, p) {
   const { loc, L } = ctx; const F = L.phr; const x = p[loc]; const items = [['Corporate BS', urls.home(loc)], [F.h1, urls.phrases(loc)], [x.p, urls.phrase(loc, p)]];
-  const rel = PHRASES.filter((q) => q.cat === p.cat && q !== p).slice(0, 6);
+  const same = listed(loc).filter((q) => q.cat === p.cat), at = same.indexOf(p), rel = same.map((_, i) => same[(at + 1 + i) % same.length]).filter((q) => q !== p).slice(0, 6);
   const lv = Math.min(4, Math.floor(p.tox / 20)), level = L.tr.levels[lv], M = L.more, low = x.p.toLowerCase(), bits = BUZZ[loc].filter(([w]) => low.includes(w.toLowerCase())).map(([w, n, m]) => [(low.split(/[\s.,!?…«»“”"]+/).find((q) => q.includes(w.toLowerCase())) || w), n, m]);
   const body = `<div class="wrap page-head">${crumbs(items)}</div>
 <section class="wrap phrase-page"><div class="slide quote-slide"><p class="slide-bar">${esc(CATS[p.cat][loc])}<span>${esc(F.tox)}: ${p.tox}%</span></p><h1><q>${esc(x.p)}</q></h1>
@@ -192,7 +195,7 @@ function phrasePage(ctx, p) {
 <div class="tr-row" data-card data-say="${esc(x.p)}" data-mean="${esc(x.m)}" data-tox="${p.tox}"><a class="btn primary" href="${urls.tool(loc, 'translator')}">${esc(L.tools.tr[0])} →</a><button class="btn ghost" type="button" data-card-listen hidden>${esc(L.plus.listen)}</button><button class="btn ghost" type="button" data-card-pic>${esc(L.plus.pic)}</button></div></div></section>
 <section class="wrap band facts"><div><h2>${esc(M.whenT)}</h2><p>${esc(M.when[p.cat])}</p></div><div><h2>${esc(M.toxT)}</h2><p><b>${p.tox}/100.</b> ${esc(M.toxD[lv])}</p></div><div><h2>${esc(M.askT)}</h2><ul>${M.ask[p.cat].map((q) => `<li>${esc(q)}</li>`).join('')}</ul></div><div><h2>${esc(M.sayT)}</h2><p>${esc(fill(M.sayText, { m: x.m }))}</p>${bits.length ? `<h3>${esc(M.piecesT)}</h3><ul>${bits.map(([w, , m]) => `<li><b>${esc(w)}</b> — ${esc(m)}</li>`).join('')}</ul>` : ''}</div></section>
 <section class="wrap band"><h2>${esc(F.related)}</h2><ul class="phrases">${rel.map((q) => phraseRow(loc, q)).join('')}</ul></section>`;
-  return shell(ctx, { title: fill(F.title, { p: x.p.replace(/[.…!?]+$/, '') }), description: fill(F.description, { p: x.p.replace(/[.…!?]+$/, '') }), path: urls.phrase(loc, p), alts: alt(ctx, (l) => urls.phrase(l, p)), body, ld: [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: x.p, description: x.m, inDefinedTermSet: `${ctx.origin}${urls.phrases(loc)}` }] });
+  return shell(ctx, { title: fill(F.title, { p: x.p.replace(/[.…!?]+$/, '') }), description: fill(F.description, { p: x.p.replace(/[.…!?]+$/, '') }), path: urls.phrase(loc, p), alts: alt(ctx, (l) => urls.phrase(l, p)).filter(([l]) => p[l]), body, ld: [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: x.p, description: x.m, inDefinedTermSet: `${ctx.origin}${urls.phrases(loc)}` }] });
 }
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const [h, t] = L.pagesText[p];
@@ -209,20 +212,20 @@ export async function route(ctx0, path) {
   const parts = path.split('/').filter(Boolean).slice(1); const [a, b] = parts;
   const out = (h) => (h ? { html: h } : { html: notFound(ctx), status: 404 });
   if (!parts.length) return out(home(ctx));
-  if (parts.length === 2) return out(a === 'phrase' && BY.has(b) && phrasePage(ctx, BY.get(b)));
+  if (parts.length === 2) return out(a === 'phrase' && BY.get(b)?.[ctx.loc] && phrasePage(ctx, BY.get(b)));
   if (parts.length !== 1) return out(null);
   if (TOOLS[a]) return out(toolPage(ctx, a));
   if (a === 'phrases') return out(phrasesIndex(ctx));
   if (PAGES.includes(a)) return out(simplePage(ctx, a));
   return out(null);
 }
-const pageUrls = (loc) => [urls.home(loc), urls.phrases(loc), ...Object.keys(TOOLS).map((t) => urls.tool(loc, t)), ...PAGES.map((p) => urls.page(loc, p)), ...PHRASES.map((p) => urls.phrase(loc, p))];
+const pageUrls = (loc) => [urls.home(loc), urls.phrases(loc), ...Object.keys(TOOLS).map((t) => urls.tool(loc, t)), ...PAGES.map((p) => urls.page(loc, p)), ...listed(loc).map((p) => urls.phrase(loc, p))];
 export function staticPaths(_d, locales) { return locales.flatMap(pageUrls); }
-export const searchIndex = () => PHRASES.map((p) => [p.slug, p.en.p, p.ru.p]);
+export const searchIndex = () => ALL.map((p) => [p.slug, p.en.p, p.ru.p]);
 export function sitemapFiles(origin, locales, built) {
   const files = {}; const list = [];
   for (const loc of locales) {
-    files[`sitemaps/${loc}.xml`] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pageUrls(loc).map((x) => `<url><loc>${origin}${x}</loc><lastmod>${built}</lastmod>${locales.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${origin}${x.replace(`/${loc}/`, `/${l}/`)}"/>`).join('')}</url>`).join('\n')}\n</urlset>`;
+    files[`sitemaps/${loc}.xml`] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pageUrls(loc).map((x) => `<url><loc>${origin}${x}</loc><lastmod>${built}</lastmod>${locales.filter((l) => { const s = /\/phrase\/([^/]+)/.exec(x)?.[1]; return !s || BY.get(s)[l]; }).map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${origin}${x.replace(`/${loc}/`, `/${l}/`)}"/>`).join('')}</url>`).join('\n')}\n</urlset>`;
     list.push(`sitemaps/${loc}.xml`);
   }
   files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((f) => `<sitemap><loc>${origin}/${f}</loc></sitemap>`).join('\n')}\n</sitemapindex>`;
@@ -232,4 +235,4 @@ const OG = new URL('./brand/og.png', import.meta.url);
 
 const IMG = new URL('./brand/img/', import.meta.url);
 // Phrase packs for the answer in another language, loaded only when a visitor picks it.
-export const extraFiles = (locales = ['en', 'ru']) => { const out = {}; for (const l of locales) if (PHRASES[0][l]) out[`data/p-${l}.json`] = JSON.stringify(Object.fromEntries(PHRASES.map((p) => [p.slug, [p[l].p, p[l].m, p[l].r]]))); try { out['og.png'] = readFileSync(new URL('./brand/og.png', import.meta.url)); } catch {} try { for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) out[`img/${f}`] = readFileSync(new URL(f, IMG)); } catch {} return out; };
+export const extraFiles = (locales = ['en', 'ru']) => { const out = {}; for (const l of locales) if (PHRASES[0][l]) out[`data/p-${l}.json`] = JSON.stringify(Object.fromEntries(listed(l).map((p) => [p.slug, [p[l].p, p[l].m, p[l].r]]))); try { out['og.png'] = readFileSync(new URL('./brand/og.png', import.meta.url)); } catch {} try { for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) out[`img/${f}`] = readFileSync(new URL(f, IMG)); } catch {} return out; };

@@ -1,6 +1,7 @@
 // Corporate BS tools. Everything runs locally; nothing typed is sent anywhere.
 import { initTheme } from '../../../tools/theme.mjs';
-import { PHRASES } from '../phrases.mjs';
+import { PHRASES as CORE } from '../phrases.mjs';
+import { MORE } from '../phrases-more.mjs';
 import { addPack } from '../words/pack.mjs';
 import { BUZZ, REPLIES, BINGO, KPI, REVIEW, CRISES, INTERVIEW } from '../tools.mjs';
 import { startStack } from './stack.js';
@@ -9,7 +10,8 @@ initTheme('cbs.theme3', { dark: '#0b1022', light: '#f4f5fb' });
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const cfg = JSON.parse($('#cbs-config').textContent); const { loc, L } = cfg; if (cfg.pack) addPack(loc, cfg.pack);
+const cfg = JSON.parse($('#cbs-config').textContent); const { loc, L } = cfg; if (cfg.pack) addPack(loc, cfg.pack); if (cfg.more) MORE.forEach((p) => { p[loc] = cfg.more[p.slug]; });
+const PHRASES = [...CORE, ...MORE].filter((p) => p[loc]);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
@@ -70,7 +72,7 @@ $$('[data-translator]').forEach((box) => {
     corp.hidden = true; const r = analyse(text), l = langSel.value, pack = await packOf(l); let meaning;
     if (r.hits.length) meaning = r.hits.map((p) => pack?.[p.slug]?.[1] || p[loc].m).join(' ');
     else if (r.buzz.length) { meaning = text; for (const [p, , m] of r.buzz) meaning = meaning.replace(new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), `[${m}]`); if (meaning === text) meaning = T.generic; } else meaning = text.length > 25 ? T.generic : T.none;
-    out.hidden = false; const m = $b('[data-tr-meaning]'); m.textContent = meaning; m.lang = pack && r.hits.length ? l : loc; m.dir = /^(ar|he|fa)$/.test(m.lang) ? 'rtl' : 'ltr';
+    out.hidden = false; const m = $b('[data-tr-meaning]'); m.textContent = meaning; m.lang = pack?.[r.hits[0]?.slug] ? l : loc; m.dir = /^(ar|he|fa)$/.test(m.lang) ? 'rtl' : 'ltr';
     countTo($b('[data-tr-tox]'), $b('[data-tr-toxbar]'), r.tox); countTo($b('[data-tr-bs]'), $b('[data-tr-bsbar]'), r.bs); $b('[data-tr-level]').textContent = T.levels[Math.min(4, Math.floor(r.tox / 20))];
     state = { reply: pack?.[r.hits[0]?.slug]?.[2] || r.hits[0]?.[loc].r || L.more.safe }; if (r.hits[0]) cat.value = r.hits[0].cat; place(); answer();
     $b('[data-tr-marked]').innerHTML = r.hits.length || r.buzz.length ? markup(text, r.buzz, r.hits) : esc(X.whyNone);
