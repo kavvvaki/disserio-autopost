@@ -18,7 +18,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       # Steam art copied to our domain (.media/), cached between runs; only new files are downloaded.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with: { path: portfolio/sites/gamenexus/.media, key: 'gn-media-${{ github.run_id }}', restore-keys: 'gn-media-' }
       - run: pip install --quiet pillow && python3 sites/gamenexus/data/media_fetch.py
       # board game photos from Wikimedia Commons (free licences, author kept); a hiccup there never blocks the deploy
