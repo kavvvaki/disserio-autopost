@@ -1,6 +1,6 @@
 {
 "atomerra/scent": {
-"rain": "commons:raindrops puddle",
+"rain": "commons:raindrop splash",
 "soil": "commons:humus soil",
 "leaf": "commons:leaf water drops",
 "storm": "commons:lightning storm",
@@ -26,6 +26,6 @@
 "apple": "commons:green apples",
 "strawberry": "commons:strawberries",
 "onion": "commons:onion cut",
-"hero": "commons:rain falling on ground"
+"hero": "commons:raindrops on soil"
 }
 }
