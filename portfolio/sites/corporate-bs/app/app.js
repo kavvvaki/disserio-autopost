@@ -5,7 +5,7 @@ import { addPack } from '../words/pack.mjs';
 import { BUZZ, REPLIES, BINGO, KPI, REVIEW, CRISES, INTERVIEW } from '../tools.mjs';
 import { startStack } from './stack.js';
 import { drawCard, speaker, dailySeed } from './extras.js';
-initTheme('cbs.theme', { dark: '#0b1533', light: '#eef1f8' });
+initTheme('cbs.theme3', { dark: '#0b1022', light: '#f4f5fb' });
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,7 +21,8 @@ async function copy(text, btn, done) { try { await navigator.clipboard.writeText
 function countTo(el, bar, v) { const t0 = performance.now(), d = still ? 1 : 700; const step = (t) => { const k = Math.min(1, (t - t0) / d); const x = Math.round(v * (1 - (1 - k) ** 3)); el.textContent = x; if (bar) bar.style.width = `${x}%`; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 
 // ---------- analysis shared by the translator and the job-ad decoder ----------
-const BZ = BUZZ[loc].map(([p, w, m]) => [norm(p), w, m, p]);
+// text pages of translated languages come without the phrase pack: they need only the menu, the theme and the search
+const BZ = (BUZZ[loc] || []).map(([p, w, m]) => [norm(p), w, m, p]);
 function analyse(text) {
   const n = norm(text); const words = n.split(' ').filter(Boolean).length || 1;
   // known phrases: share of the phrase's words found in the text, in either language
@@ -35,7 +36,7 @@ function analyse(text) {
 // ---------- career ladder: every tool that was really used counts ----------
 const USED = 'cbs.used'; const used = () => { try { return new Set(JSON.parse(localStorage.getItem(USED) || '[]')); } catch { return new Set(); } };
 const rankOf = (n) => Math.min(5, Math.floor((n / cfg.slugs.length) * 5 + 1e-6));
-const drawRank = () => { const box = $('[data-ladder]'); if (!box) return; const k = rankOf(used().size); $('[data-rank]', box).textContent = cfg.plus.ranks[k]; $$('li', box).forEach((li, i) => li.classList.toggle('on', i <= k)); };
+const drawRank = () => { const k = rankOf(used().size); $$('[data-rank]').forEach((b) => { b.textContent = cfg.plus.ranks[k]; }); const box = $('[data-ladder]'); if (!box) return; $$('li', box).forEach((li, i) => li.classList.toggle('on', i <= k)); };
 function mark(tool) {
   const u = used(); if (u.has(tool)) return; const before = rankOf(u.size); u.add(tool); try { localStorage.setItem(USED, JSON.stringify([...u])); } catch {} const now = rankOf(u.size); drawRank(); if (now <= before) return;
   const t = document.createElement('div'); t.className = 'promo-toast'; t.setAttribute('role', 'status'); t.innerHTML = `<small>${esc(cfg.plus.pos)}</small><b>${esc(cfg.plus.ranks[now])}</b>`; document.body.append(t); confetti(); setTimeout(() => t.remove(), 4200);
@@ -44,33 +45,56 @@ drawRank();
 const say = speaker(loc); const link = async (b, q) => { const u = `${location.origin}${location.pathname}${q}`; try { await navigator.clipboard.writeText(u); const t = b.textContent; b.textContent = L.tr.copied; setTimeout(() => { b.textContent = t; }, 1600); } catch { history.replaceState(null, '', u); } };
 
 // ---------- translator ----------
+const U = L.ui; const packs = new Map();
+const packOf = async (l) => { if (l === loc) return null; if (!packs.has(l)) packs.set(l, fetch(cfg.packs?.[l]).then((r) => (r.ok ? r.json() : null)).catch(() => null)); return packs.get(l); };
+// the text with every recognised phrase and buzzword underlined
+function markup(text, buzz, hits) {
+  let out = esc(text); const q = (p) => p.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s\\-’\'.,!?…«»“”"]+');
+  for (const [p, m] of [...hits.map((h) => [norm(h[loc].p), h[loc].m]), ...buzz.map(([p, , m]) => [p, m])].sort((a, b) => b[0].length - a[0].length)) out = out.replace(new RegExp(`(?<![\\p{L}>])(${q(p)}[\\p{L}-]*)(?![^<]*>)`, 'giu'), (all) => `<mark title="${esc(m)}">${all}</mark>`);
+  return out;
+}
+// plain words → the corporate phrases whose real meaning is closest to them
+const stem = (w) => (w.length > 6 ? w.slice(0, 5) : w.length > 4 ? w.slice(0, 4) : w); const stems = (t) => new Set(norm(t).split(' ').filter((w) => w.length > 2 || /[\u3040-\u9fff]/.test(w)).map(stem));
+const common = new Map(); PHRASES.filter((p) => p[loc]).forEach((p) => stems(p[loc].m).forEach((w) => common.set(w, (common.get(w) || 0) + 1)));
+const closest = (text) => { const want = stems(text); return PHRASES.map((p) => { const m = stems(p[loc].m); let s = 0; want.forEach((w) => { if (m.has(w)) s += 1 / Math.sqrt(common.get(w) || 1); }); return [p, s]; }).filter(([, s]) => s >= 0.35).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([p]) => p); };
+
 $$('[data-translator]').forEach((box) => {
-  const T = L.tr; const ta = $('[data-tr-text]', box), out = $('[data-tr-out]', box);
-  let byHand = true; const run = () => {
-    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
-    if (byHand) mark('translator'); const r = analyse(text); out.hidden = false;
-    let meaning;
-    if (r.hits.length) meaning = r.hits.map((p) => p[loc].m).join(' ');
-    else if (r.buzz.length) { meaning = text; for (const [p, , m] of r.buzz) meaning = meaning.replace(new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), `[${m}]`); if (meaning === text) meaning = `${T.generic}`; }
-    else meaning = text.length > 25 ? T.generic : T.none;
-    $('[data-tr-meaning]', box).textContent = meaning;
-    countTo($('[data-tr-tox]', box), $('[data-tr-toxbar]', box), r.tox); countTo($('[data-tr-bs]', box), $('[data-tr-bsbar]', box), r.bs);
-    $('[data-tr-level]', box).textContent = T.levels[Math.min(4, Math.floor(r.tox / 20))];
-    box.dataset.level = Math.min(4, Math.floor(r.tox / 20));
-    const reply = r.hits[0]?.[loc].r || L.more.safe;
-    $('[data-tr-reply]', box).textContent = reply;
-    $('[data-tr-found]', box).innerHTML = r.hits.length ? `<p class="tr-label">${esc(T.found)}</p><ul class="found">${r.hits.map((p) => `<li><a href="/${loc}/phrase/${p.slug}/">«${esc(p[loc].p)}»</a></li>`).join('')}</ul>` : '';
-    if (!still) out.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300 });
+  const T = L.tr, X = U.tr; const $b = (s) => $(s, box); const ta = $b('[data-tr-text]'), out = $b('[data-tr-out]'), corp = $b('[data-tr-corp]'), hint = $b('[data-tr-hint]'), cat = $b('[data-tr-cat]'), langSel = $b('[data-tr-lang]'), clear = $b('[data-tr-clear]');
+  let dir = 'human', state = null, byHand = true;
+  const count = () => { $b('[data-tr-count]').textContent = fill(X.count, { n: ta.value.length, max: 2000 }); clear.hidden = !ta.value; };
+  const place = () => { const c = cat.value; $b('[data-tr-when]').textContent = L.more.when[c]; $b('[data-tr-ask]').innerHTML = L.more.ask[c].map((q) => `<li>${esc(q)}</li>`).join(''); };
+  const answer = () => { if (!state) return; const tone = $b('input[name=ans]:checked').value, c = cat.value; $b('[data-tr-reply]').textContent = tone === 'polite' ? L.more.safe : tone === 'firm' ? L.more.ask[c].slice(0, 2).join(' ') : state.reply; };
+  const run = async () => {
+    const text = ta.value.trim(); if (!text) { ta.focus(); return; } if (byHand) mark('translator'); hint.hidden = true;
+    if (dir === 'corp') { const best = closest(text); out.hidden = true; corp.hidden = false; $b('[data-tr-corplist]').innerHTML = best.length ? best.map((p) => `<li><a href="/${loc}/phrase/${p.slug}/">“${esc(p[loc].p)}”<small>${esc(p[loc].m)}</small></a></li>`).join('') : `<li>${esc(X.corpNone)}</li>`; return; }
+    corp.hidden = true; const r = analyse(text), l = langSel.value, pack = await packOf(l); let meaning;
+    if (r.hits.length) meaning = r.hits.map((p) => pack?.[p.slug]?.[1] || p[loc].m).join(' ');
+    else if (r.buzz.length) { meaning = text; for (const [p, , m] of r.buzz) meaning = meaning.replace(new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), `[${m}]`); if (meaning === text) meaning = T.generic; } else meaning = text.length > 25 ? T.generic : T.none;
+    out.hidden = false; const m = $b('[data-tr-meaning]'); m.textContent = meaning; m.lang = pack && r.hits.length ? l : loc; m.dir = /^(ar|he|fa)$/.test(m.lang) ? 'rtl' : 'ltr';
+    countTo($b('[data-tr-tox]'), $b('[data-tr-toxbar]'), r.tox); countTo($b('[data-tr-bs]'), $b('[data-tr-bsbar]'), r.bs); $b('[data-tr-level]').textContent = T.levels[Math.min(4, Math.floor(r.tox / 20))];
+    state = { reply: pack?.[r.hits[0]?.slug]?.[2] || r.hits[0]?.[loc].r || L.more.safe }; if (r.hits[0]) cat.value = r.hits[0].cat; place(); answer();
+    $b('[data-tr-marked]').innerHTML = r.hits.length || r.buzz.length ? markup(text, r.buzz, r.hits) : esc(X.whyNone);
+    $b('[data-tr-found]').innerHTML = r.hits.length ? `<p class="tr-label">${esc(T.found)}</p><ul class="found">${r.hits.map((p) => `<li><a href="/${loc}/phrase/${p.slug}/">“${esc(p[loc].p)}”<small>${esc(p[loc].m)}</small></a></li>`).join('')}</ul>` : '';
+    if (!still) out.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260 });
   };
-  $('[data-tr-go]', box).addEventListener('click', run);
-  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
-  $('[data-tr-example]', box).addEventListener('click', () => { const a = pick(PHRASES), b = pick(PHRASES); ta.value = `${a[loc].p} ${b[loc].p}`; run(); });
-  $('[data-tr-copy]', box).addEventListener('click', (e) => copy($('[data-tr-reply]', box).textContent, e.currentTarget, T.copied));
-  const q = new URLSearchParams(location.search).get('q'); if (q) { ta.value = q.slice(0, 400); byHand = false; run(); byHand = true; }
-  const listen = $('[data-tr-listen]', box); if (say && listen) { listen.hidden = false; listen.addEventListener('click', () => say([ta.value.trim(), $('[data-tr-meaning]', box).textContent])); }
-  $('[data-tr-link]', box).addEventListener('click', (e) => link(e.currentTarget, `?q=${encodeURIComponent(ta.value.trim().slice(0, 400))}`));
-  $('[data-tr-pic]', box).addEventListener('click', () => drawCard({ loc, said: ta.value.trim(), means: $('[data-tr-meaning]', box).textContent, tox: +$('[data-tr-tox]', box).textContent, T }));
+  const turn = (d) => { dir = d; $$('[data-dir]', box).forEach((b) => b.setAttribute('aria-pressed', b.dataset.dir === d)); ta.placeholder = d === 'corp' ? X.corpPh : T.ph; $b('[data-tr-golabel]').textContent = d === 'corp' ? X.toCorpGo : T.go; $b('[data-tr-pick]').hidden = d === 'corp'; out.hidden = true; corp.hidden = true; hint.hidden = d === 'corp'; };
+  $$('[data-dir]', box).forEach((b) => b.addEventListener('click', () => { if (b.dataset.dir !== dir) turn(b.dataset.dir); }));
+  $b('[data-tr-go]').addEventListener('click', run); ta.addEventListener('input', count); ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
+  clear.addEventListener('click', () => { ta.value = ''; count(); out.hidden = true; corp.hidden = true; hint.hidden = dir === 'corp'; state = null; ta.focus(); });
+  const paste = $b('[data-tr-paste]'); if (navigator.clipboard?.readText) { paste.hidden = false; paste.addEventListener('click', async () => { try { ta.value = (await navigator.clipboard.readText()).slice(0, 2000); count(); } catch {} ta.focus(); }); }
+  $$('[data-tr-example]', box).forEach((b) => b.addEventListener('click', () => { const p = pick(PHRASES); ta.value = dir === 'corp' ? p[loc].m : b.closest('[data-tr-hint]') ? PHRASES.find((x) => x.slug === 'we-are-a-family')[loc].p : `${p[loc].p} ${pick(PHRASES)[loc].p}`; count(); run(); }));
+  $$('input[name=ans]', box).forEach((i) => i.addEventListener('change', answer)); cat.addEventListener('change', () => { place(); answer(); }); langSel.addEventListener('change', () => { if (!out.hidden) run(); });
+  $b('[data-tr-copy]').addEventListener('click', (e) => copy($b('[data-tr-reply]').textContent, e.currentTarget, T.copied));
+  const listen = $b('[data-tr-listen]'); if (say) { listen.hidden = false; listen.addEventListener('click', () => say([ta.value.trim(), $b('[data-tr-meaning]').textContent])); }
+  // the text travels after the # sign: browsers never send that part to a server
+  $b('[data-tr-link]').addEventListener('click', (e) => link(e.currentTarget, `#q=${encodeURIComponent(ta.value.trim().slice(0, 400))}`));
+  $b('[data-tr-pic]').addEventListener('click', () => drawCard({ loc, said: ta.value.trim(), means: $b('[data-tr-meaning]').textContent, tox: +$b('[data-tr-tox]').textContent, T }));
+  const q = new URLSearchParams(location.hash.slice(1)).get('q') || new URLSearchParams(location.search).get('q'); if (q) { ta.value = q.slice(0, 400); count(); byHand = false; run(); byHand = true; }
 });
+$('[data-start]')?.addEventListener('click', () => setTimeout(() => $('[data-tr-text]')?.focus({ preventScroll: true }), still ? 0 : 350));
+$('[data-langs]')?.addEventListener('click', () => $('.lang summary')?.click());
+// menus close when the visitor clicks elsewhere or presses Escape
+const pops = $$('[data-pop]'); addEventListener('click', (e) => pops.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; })); addEventListener('keydown', (e) => { if (e.key === 'Escape') pops.forEach((d) => { if (d.open) { d.open = false; $('summary', d).focus(); } }); });
 
 // ---------- job-ad decoder ----------
 const jobs = $('[data-jobs]');
@@ -116,15 +140,24 @@ if (bingo) {
 // ---------- meeting cost ----------
 const cost = $('[data-cost]');
 if (cost) {
-  const C = L.cost; const pIn = $('[data-cost-p]', cost), sIn = $('[data-cost-s]', cost), out = $('[data-cost-out]', cost), per = $('[data-cost-per]', cost), btn = $('[data-cost-go]', cost), things = $('[data-cost-things]', cost);
-  const cur = loc === 'ru' ? 'RUB' : 'USD'; const money = (v) => v.toLocaleString(loc, { style: 'currency', currency: cur, maximumFractionDigits: v < 100 ? 2 : 0 });
-  let t0 = 0, timer = 0, spent = 0; const rate = () => (Math.max(1, +pIn.value || 1) * Math.max(0, +sIn.value || 0)) / (52 * 40 * 3600);
-  const k = loc === 'ru' ? 90 : 1; // the price list is written in dollars; in roubles it is scaled
-  const draw = () => { out.textContent = money(spent); per.textContent = `${money(rate() * 60)} ${C.per}`; things.innerHTML = C.things.map(([n, p]) => `<li><b>${Math.floor(spent / (p * k)).toLocaleString(loc)}</b> ${esc(n)}</li>`).join(''); };
+  const C = L.cost; const $c = (s) => $(s, cost); const pIn = $c('[data-cost-p]'), sIn = $c('[data-cost-s]'), mIn = $c('[data-cost-m]'), fIn = $c('[data-cost-f]'), curIn = $c('[data-cost-cur]'), out = $c('[data-cost-out]'), per = $c('[data-cost-per]'), btn = $c('[data-cost-go]'), things = $c('[data-cost-things]');
+  // rough size of a price in each currency against the dollar (for the coffee and pizza list) and a usual starting salary for the field
+  const CUR = { USD: [1, 75000], EUR: [0.9, 55000], GBP: [0.8, 42000], KZT: [500, 5400000], RUB: [90, 1800000], UAH: [42, 480000], TRY: [40, 960000], PLN: [3.8, 110000], INR: [88, 1200000], JPY: [150, 5000000], CNY: [7.2, 160000], BRL: [5.5, 70000] };
+  const HOME = { kk: 'KZT', ru: 'RUB', uk: 'UAH', tr: 'TRY', pl: 'PLN', hi: 'INR', ja: 'JPY', zh: 'CNY', pt: 'BRL', de: 'EUR', fr: 'EUR', es: 'EUR', it: 'EUR', nl: 'EUR', fi: 'EUR', el: 'EUR', sk: 'EUR', lt: 'EUR', lv: 'EUR', et: 'EUR', hr: 'EUR' };
+  const region = { GB: 'GBP', KZ: 'KZT', RU: 'RUB', UA: 'UAH', US: 'USD', IN: 'INR', PL: 'PLN', TR: 'TRY', BR: 'BRL', PT: 'EUR', JP: 'JPY', CN: 'CNY' }[(navigator.language || '').split('-')[1]];
+  let saved; try { saved = localStorage.getItem('cbs.cur'); } catch {} curIn.value = CUR[saved] ? saved : region || HOME[loc] || 'USD'; sIn.value = CUR[curIn.value][1];
+  const money = (v) => v.toLocaleString(loc, { style: 'currency', currency: curIn.value, maximumFractionDigits: v < 100 ? 2 : 0 });
+  let t0 = 0, timer = 0, spent = 0; const people = () => Math.max(1, +pIn.value || 1), rate = () => (people() * Math.max(0, +sIn.value || 0)) / (52 * 40 * 3600);
+  const draw = () => {
+    const k = CUR[curIn.value][0], one = rate() * 60 * Math.max(0, +mIn.value || 0); $c('[data-cost-one]').textContent = money(one); $c('[data-cost-each]').textContent = money(one / people()); $c('[data-cost-year]').textContent = money(one * +fIn.value);
+    out.textContent = money(spent); per.textContent = `${money(rate() * 60)} ${C.per}`; const sum = spent || one; things.innerHTML = C.things.map(([n, p]) => `<li><b>${Math.floor(sum / (p * k)).toLocaleString(loc)}</b> ${esc(n)}</li>`).join('');
+  };
   // banknotes leave the room while the meeting goes on; bigger salaries, more notes
-  let beat = 0; const note = () => { for (let i = 0; i < Math.min(4, 1 + Math.floor(rate() * 20 / k)); i++) { const n = document.createElement('i'); n.className = 'bill'; n.style.cssText = `inset-inline-start:${Math.random() * 100}%;--d:${(Math.random() * 1.6 + 2.4).toFixed(2)}s;--r:${Math.round(Math.random() * 500 - 250)}deg;--x:${Math.round(Math.random() * 120 - 60)}px`; cost.append(n); setTimeout(() => n.remove(), 4200); } };
-  draw(); [pIn, sIn].forEach((i) => i.addEventListener('input', draw));
-  btn.addEventListener('click', () => { if (timer) { clearInterval(timer); timer = 0; btn.textContent = C.start; cost.classList.remove('live'); return; } mark('meeting-cost'); t0 = performance.now() - (spent / rate()) * 1000; timer = setInterval(() => { spent = ((performance.now() - t0) / 1000) * rate(); draw(); if (!still && ++beat % 4 === 0) note(); }, 100); btn.textContent = C.stop; cost.classList.add('live'); });
+  let beat = 0; const note = () => { for (let i = 0; i < Math.min(4, 1 + Math.floor((rate() * 20) / CUR[curIn.value][0])); i++) { const n = document.createElement('i'); n.className = 'bill'; n.style.cssText = `inset-inline-start:${Math.random() * 100}%;--d:${(Math.random() * 1.6 + 2.4).toFixed(2)}s;--r:${Math.round(Math.random() * 500 - 250)}deg;--x:${Math.round(Math.random() * 120 - 60)}px`; cost.append(n); setTimeout(() => n.remove(), 4200); } };
+  const stop = () => { clearInterval(timer); timer = 0; btn.textContent = C.start; cost.classList.remove('live'); };
+  draw(); [pIn, sIn, mIn, fIn].forEach((i) => i.addEventListener('input', draw)); curIn.addEventListener('change', () => { try { localStorage.setItem('cbs.cur', curIn.value); } catch {} sIn.value = CUR[curIn.value][1]; stop(); spent = 0; draw(); });
+  $c('[data-cost-reset]').addEventListener('click', () => { stop(); spent = 0; draw(); });
+  btn.addEventListener('click', () => { if (timer) return stop(); if (!rate()) return sIn.focus(); mark('meeting-cost'); t0 = performance.now() - (spent / rate()) * 1000; timer = setInterval(() => { spent = ((performance.now() - t0) / 1000) * rate(); draw(); if (!still && ++beat % 4 === 0) note(); }, 100); btn.textContent = C.stop; cost.classList.add('live'); });
 }
 
 // ---------- KPI generator ----------
@@ -158,7 +191,9 @@ if (iv) {
 // ---------- crisis of the day ----------
 $$('[data-crisis]').forEach((box) => {
   const d = new Date(); const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5); const text = CRISES[loc][((day % CRISES[loc].length) + CRISES[loc].length) % CRISES[loc].length];
-  $('[data-crisis-text]', box).textContent = text; $('[data-crisis-date]', box).textContent = d.toLocaleDateString(loc, { day: 'numeric', month: 'long' });
+  $('[data-crisis-text]', box).textContent = text; const at = $('[data-crisis-date]', box); if (at) at.textContent = d.toLocaleDateString(loc, { day: 'numeric', month: 'long' });
+  const next = $('[data-crisis-next]', box); if (next) { const tick = () => { const n = new Date(); const m = Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 60000); next.textContent = fill(U.crisis.next, { t: `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}` }); }; tick(); setInterval(tick, 20000); }
+  const old = $('[data-crisis-old]'); if (old) old.innerHTML = Array.from({ length: CRISES[loc].length - 1 }, (_, i) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i - 1), n = day - i - 1, c = CRISES[loc]; return `<li><time>${x.toLocaleDateString(loc, { day: 'numeric', month: 'long' })}</time><span>${esc(c[((n % c.length) + c.length) % c.length])}</span></li>`; }).join('');
   const sh = $('[data-crisis-share]', box); if (sh) sh.addEventListener('click', async () => { mark('crisis'); const url = location.href; try { if (navigator.share) return await navigator.share({ title: L.crisis.h1, text, url }); await navigator.clipboard.writeText(`${text} ${url}`); sh.textContent = '✓'; } catch {} });
 });
 
@@ -177,23 +212,6 @@ if (li) {
   document.querySelector('[data-li-copy]')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(out.textContent); } catch {} });
 }
 
-// ---------- the opening deck really has slides: a phrase, then what it means ----------
-const deck = $('[data-deck]');
-if (deck) {
-  const face = $('[data-deck-face]', deck), num = $('[data-deck-n]', deck), first = face.innerHTML; let n = 1, turn = 0, busy = false;
-  const pics = ['crisis', 'burnout', 'meeting-cost', 'kpi-generator', 'interview', 'reply-generator', 'synergy', 'performance-review', 'job-ad-decoder', 'meeting-bingo'];
-  const list = shuffle(PHRASES.filter((p) => p[loc].p.length < 60 && p[loc].m.length < 130));
-  const slide = () => { if (n % 87 === 1) return first; const p = list[n % list.length]; return `<figure class="stock"><img src="/img/${pics[n % pics.length]}.webp" alt="" width="960" height="800"></figure><p class="tr-label">${esc(L.tr.in)}</p><p class="deck-say"><q>${esc(p[loc].p)}</q></p><p class="tr-label">${esc(L.tr.out)}</p><p class="deck-mean">${esc(p[loc].m)}</p><div class="meter"><span>${esc(L.tr.tox)}</span><b>${p.tox}</b><i><em style="width:${p.tox}%"></em></i></div>`; };
-  const go = () => {
-    if (busy) return; n = (n % 87) + 1; num.textContent = n;
-    if (still) { face.innerHTML = slide(); return; }
-    busy = true; face.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(-7%) rotateY(8deg)', opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' }).onfinish = (e) => { face.innerHTML = slide(); e.target.cancel(); face.animate([{ transform: 'translateX(9%) rotateY(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)' }); busy = false; };
-  };
-  const auto = () => { clearInterval(turn); if (!still) turn = setInterval(() => { if (!document.hidden && !deck.matches(':hover') && !deck.contains(document.activeElement)) go(); }, 7000); };
-  $('[data-deck-next]', deck).addEventListener('click', () => { go(); auto(); }); auto();
-  if (!still && matchMedia('(hover:hover)').matches) { deck.addEventListener('pointermove', (e) => { const b = deck.getBoundingClientRect(); deck.style.transform = `perspective(1100px) rotateY(${((e.clientX - b.left) / b.width - 0.5) * 5}deg) rotateX(${(0.5 - (e.clientY - b.top) / b.height) * 4}deg)`; }); deck.addEventListener('pointerleave', () => { deck.style.transform = ''; }); }
-}
-
 // ---------- phrase pages: listen and save ----------
 const card = $('[data-card]');
 if (card) {
@@ -203,3 +221,8 @@ if (card) {
 
 // ---------- Meeting Stack ----------
 const st = $('[data-stack]'); if (st) startStack(st, { loc, words: BINGO[loc], P: cfg.plus, again: L.interview.again, still, onPlay: () => mark('meeting-stack'), onClear: confetti });
+
+// ---------- phrase of the day, search in the phrasebook, questions for an interview ----------
+const pod = $('[data-pod]'); if (pod) { const d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), p = PHRASES[(n * 31) % PHRASES.length]; $('[data-pod-p]', pod).textContent = p[loc].p; $('[data-pod-m]', pod).textContent = p[loc].m; $('[data-pod-a]', pod).href = `/${loc}/phrase/${p.slug}/`; }
+const find = $('[data-book]'); if (find) find.addEventListener('input', () => { const q = norm(find.value); let any = false; $$('section.band').forEach((sec) => { let n = 0; $$('.phrases > li', sec).forEach((li) => { const ok = !q || norm(li.textContent).includes(q); li.hidden = !ok; n += ok; }); sec.hidden = !n; any = any || n > 0; }); $('[data-book-none]').hidden = any; });
+$('[data-jobs-copy]')?.addEventListener('click', (e) => copy(L.jobs.ask.join('\n'), e.currentTarget, L.tr.copied));

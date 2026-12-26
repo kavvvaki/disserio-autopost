@@ -14,3 +14,16 @@ test('a bingo number always deals the same card; every language has the 2.0 text
   const a = dailySeed(777), b = dailySeed(777); for (let i = 0; i < 30; i++) assert.equal(a(), b()); assert.notEqual(dailySeed(1)(), dailySeed(2)());
   assert.deepEqual(Object.keys(NATIVE).filter((l) => !PLUS[l]), []);
 });
+import * as R from '../sites/corporate-bs/render.mjs';
+import cfg from '../sites/corporate-bs/site.config.mjs';
+import { PHRASES } from '../sites/corporate-bs/phrases.mjs';
+import { existsSync } from 'node:fs';
+test('3.0 first screen: a ready example instead of an empty box, only true numbers, every picture in place', async () => {
+  for (const loc of cfg.locales) {
+    const L = (await import(`../sites/corporate-bs/i18n/${loc}.mjs`)).default; const { html } = await R.route({ locales: cfg.locales, loc, L, assets: { 'site.css': '/a.css', 'app.js': '/a.js' }, origin: 'https://x' }, `/${loc}/`);
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, ''); assert.ok(!/\{(n|t|max)\}|undefined/.test(text), loc); assert.ok(text.includes(`<b>${PHRASES.length}</b>`) && text.includes(`<b>${cfg.locales.length}</b>`), loc);
+    assert.match(text, /data-tr-hint/); assert.ok(!/1M\+|4\.9/.test(text), 'no invented audience or rating'); assert.ok(html.includes('data-tr-privacy') || html.includes('class="note-small"'));
+  }
+  for (const f of ['hero-city', 'hero-night', 'briefcase', 'meeting-stack', 'post-generator']) assert.ok(existsSync(new URL(`../sites/corporate-bs/brand/img/${f}.webp`, import.meta.url)), f);
+  const files = R.extraFiles(cfg.locales); for (const l of cfg.locales) assert.equal(Object.keys(JSON.parse(files[`data/p-${l}.json`])).length, PHRASES.length, l);
+});

@@ -12,13 +12,13 @@ function lines(g, text, width, max) {
   if (out.length > max) { out.length = max; out[max - 1] = `${out[max - 1].trimEnd().slice(0, -1)}…`; } return out;
 }
 export async function drawCard({ loc, said, means, tox, T }) {
-  if (!said) return; const c = document.createElement('canvas'); c.width = 1200; c.height = 630; const g = c.getContext('2d'), rtl = document.documentElement.dir === 'rtl', x = rtl ? 1136 : 64, D = "'Unbounded',system-ui,sans-serif", M = "'Manrope',system-ui,sans-serif";
-  try { await Promise.all([document.fonts.load(`700 40px ${D}`, said), document.fonts.load(`600 34px ${M}`, means)]); } catch {}
+  if (!said) return; const c = document.createElement('canvas'); c.width = 1200; c.height = 630; const g = c.getContext('2d'), rtl = document.documentElement.dir === 'rtl', x = rtl ? 1136 : 64, D = "'Onest',system-ui,sans-serif", M = D;
+  try { await Promise.all([document.fonts.load(`800 40px ${D}`, said), document.fonts.load(`600 34px ${M}`, means)]); } catch {}
   const bg = g.createLinearGradient(0, 0, 1200, 630); bg.addColorStop(0, '#1a3270'); bg.addColorStop(1, '#0b1533'); g.fillStyle = bg; g.fillRect(0, 0, 1200, 630); g.fillStyle = '#bd4320'; g.fillRect(0, 0, 1200, 64);
   g.direction = rtl ? 'rtl' : 'ltr'; g.textAlign = rtl ? 'right' : 'left'; g.textBaseline = 'alphabetic';
   g.fillStyle = '#fff'; g.font = `700 24px ${D}`; g.fillText('CORPORATE BS', x, 41);
   let y = 122; const label = (s) => { g.fillStyle = '#9aa8cf'; g.font = `700 20px ${D}`; g.fillText(s, x, y); };
-  label(T.in); g.fillStyle = '#fff'; const big = said.length > 70 ? 36 : 48; g.font = `700 ${big}px ${D}`; for (const l of lines(g, `“${said}”`, 1070, 3)) { y += big * 1.2; g.fillText(l.trim(), x, y); }
+  label(T.in); g.fillStyle = '#fff'; const big = said.length > 70 ? 36 : 48; g.font = `800 ${big}px ${D}`; for (const l of lines(g, `“${said}”`, 1070, 3)) { y += big * 1.2; g.fillText(l.trim(), x, y); }
   y += 62; label(T.out); g.fillStyle = '#ffd84d'; g.font = `600 34px ${M}`; for (const l of lines(g, means, 1070, 4)) { y += 44; g.fillText(l.trim(), x, y); }
   g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(64, 566, 760, 14); const m = g.createLinearGradient(64, 0, 824, 0); m.addColorStop(0, '#21a366'); m.addColorStop(0.55, '#ffd84d'); m.addColorStop(1, '#e5484d'); g.fillStyle = m; g.fillRect(rtl ? 824 - 7.6 * tox : 64, 566, 7.6 * tox, 14);
   g.fillStyle = '#eef2ff'; g.font = `600 22px ${M}`; g.textAlign = 'left'; g.direction = 'ltr'; g.fillText(`${T.tox}: ${tox}/100`, 64, 550); g.textAlign = 'right'; g.fillText('corporatebs.disserio.com', 1136, 580);
