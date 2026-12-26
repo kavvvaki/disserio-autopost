@@ -5,13 +5,14 @@ import io, json, os, re, sys, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(f'{H}/list.json')); PX, PB = os.getenv('PEXELS_API_KEY', '').strip(), os.getenv('PIXABAY_API_KEY', '').strip()
 def get(u, h={}, tries=2):
+    if 'wikimedia' in u: time.sleep(.7); tries = 4
     for k in range(tries):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (compatible; DisserioPhotos/1.0; +https://disserio.com)', **h}), timeout=25).read()
-        except Exception as e: err = str(e)[:90]; time.sleep(3 + 5 * k)
+        except Exception as e: err = str(e)[:90]; time.sleep((25 * (k + 1)) if '429' in err else 3 + 5 * k)
     print('fail', err, flush=True); return None
 def search(q):
     out = []
-    if q.startswith('commons:'): time.sleep(1); return commons(q[8:])
+    if q.startswith('commons:'): time.sleep(6); return commons(q[8:])
     if PX:
         d = get('https://api.pexels.com/v1/search?' + urllib.parse.urlencode({'query': q, 'per_page': 6}), {'Authorization': PX})
         for p in json.loads(d or b'{}').get('photos', []): out.append({'id': f"px{p['id']}", 'small': p['src']['medium'], 'big': p['src']['large2x'], 'by': p['photographer'], 'url': p['url']})
