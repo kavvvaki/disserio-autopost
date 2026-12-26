@@ -620,11 +620,12 @@ async function passkeyLogin() {
 const accApp = $('[data-app=account]');
 if (accApp) (async () => {
   const cfg = await apiCall('/api/config').catch(() => ({}));
-  const back = new URLSearchParams(location.search).get('back');
+  // "?back=" may only name a page of this site: "//other.site" and "/\other.site" look like paths but leave it.
+  const wish = new URLSearchParams(location.search).get('back') || '', back = /^\/(?![\/\\])[\w\-./?=&%#]*$/.test(wish) ? wish : '';
   const ec = new URLSearchParams(location.search).get('err'); const authErr = ec ? (V5.err?.[ec] || A4.err?.[ec] || fill(A4.err?.default || '{e}', { e: ec })) : '';
   if (ec) history.replaceState(null, '', location.pathname);
   const codesBox = (codes, then) => { accApp.innerHTML = `<div class="acc-card"><h2>${esc(A4.codesT)}</h2><p>${esc(A4.codesS)}</p><ol class="codes">${codes.map((c) => `<li><code>${esc(c)}</code></li>`).join('')}</ol><div class="row"><button type="button" class="btn soft" data-copy>${esc(A4.copy)}</button><button type="button" class="btn violet" data-done>${esc(A4.done)}</button></div></div>`; $('[data-copy]', accApp).onclick = () => navigator.clipboard.writeText(codes.join('\n')).then(() => toast(A4.ok)); $('[data-done]', accApp).onclick = then; };
-  const after = async () => { await meLoad(true); await syncLib(); if (back && back.startsWith('/')) location.href = back; else draw(); };
+  const after = async () => { await meLoad(true); await syncLib(); if (!back) return draw(); history.replaceState(null, '', back); location.reload(); }; // replaceState refuses any other origin
   const draw = async () => {
     const me = await meLoad(true);
     if (!me) {
