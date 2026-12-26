@@ -1,3 +1,4 @@
+// Hungarian. Machine translation checked by rules; made by tools/translate.mjs.
 export default {
  "nav": {
   "home": "Lejt",
@@ -23,7 +24,7 @@ export default {
  },
  "home": {
   "title": "Nadiroc: lejt a Föld középpontjába",
-  "description": "Görgessen le 6371 km-t a talaj, a gránit, a zöld köreteg és a folyékony vas átt]: mélység, hőmérséklet és nyomás minden lépésnél kiszámítva.",
+  "description": "Görgessen 6 371 km le a talajon, a grániton, a zöld mantón és a folyékony vason keresztül. Minden lépésnél kiszámítva a mélységet, a hőt és a nyomást.",
   "h": "6371 km egyenesen lefelé",
   "lead": "Görgessen. Az egész bolygó elhalad mellett, a fűtől a középpont vasáig.",
   "go": "Lejt",
@@ -32,7 +33,7 @@ export default {
   "heat": "Hőmérséklet",
   "press": "Nyomás",
   "grav": "Gravitáció",
-  "note": "A legmélyebb valódi kőzetminta 12 km-ről származik. Minden, ami ennél mélyebb, olyan ásványok alapján készült rajz, amelyeket laboratóriumban, nagy nyomáson állítottak elő.",
+  "note": "A legmélyebb valódi fúrómagot 12 km mélyről hozták fel. Minden ezen alul a laboratóriumokban, nyomás alatt létrehozott ásványek alapján készült.",
   "stops": [
    [
     "Talaj",
@@ -48,11 +49,11 @@ export default {
    ],
    [
     "A legmélyebb fúrás",
-    "Kola, 12 262 méter és körülbelül 180 °C. Ennél mélyebbre senki sem jutott. A többit a földrengéshullámokból és kísérletekből ismerjük."
+    "Kola, 12 262 méter és körülbelül 180 °C. Senki sem ment mélyebbre. A többi adat földrengéshullámokból és kísérletekből származik."
    ],
    [
     "A köreteg zöld",
-    "A kontinensek alatt a kéreg körülbelül 35 km mélységben ér véget. Ez alatt peridotit található, amely tele van olivinnal, amit a ékszerészek peridotnak neveznek. Ez szilárd kőzet, nem láva."
+    "A kontinensek alatt a kéreg körülbelül 35 km-nél ér véget. Alatta peridotit található, amely olivinben gazdag; az ékszerészek peridotnak nevezik. Ez szilárd kőzet, nem láva."
    ],
    [
     "Itt nőnek a gyémántok",
@@ -60,7 +61,7 @@ export default {
    ],
    [
     "Ugyanazok az atomok, de sűrűbben",
-    "410 km mélységben a nyomás átalakítja az olivint egy másik kristálymá, a wadsleyitévá."
+    "410 km mélyen a nyomás az olivint egy másik kristallyá, a vadsleyitré alakítja."
    ],
    [
     "Kék kőzet vízzel belül",
@@ -98,7 +99,7 @@ export default {
    [
     "depths",
     "12 km valós skálán",
-    "Bánya, hajótörmelék, férg és mélyíték egy vonalóson."
+    "Bánya, roncs, féreg és árok egyetlen lécra."
    ],
    [
     "layers",
@@ -108,7 +109,7 @@ export default {
   ]
  },
  "under": {
-  "title": "Mi van az Ön városa alatt: kőzet és kéreg a köretegig",
+  "title": "Mi van a városod alatt: kőzetek és a kéreg a mantóig",
   "description": "Válasszon egy várost, és nézze meg a felszíni kőzetet, a kőzetek és a kéreg vastagságát, valamint azt is, hogy milyen mélységben kezdődik a köreteg.",
   "h": "Ön alatt",
   "lead": "Válasszon egy várost. A mag valós skálán látható a zöld köretegig.",
@@ -144,7 +145,7 @@ export default {
    "up": "Felső kéreg",
    "mid": "Középső kéreg",
    "low": "Alsó kéreg",
-   "man": "Köreteg"
+   "man": "Mantó"
   },
   "book": "Ezen a helyen található valódi rétegek",
   "bookT": "A geológusok által itt rögzített rétegek, a legfiatalabbtól kezdve. A nevek angol nyelvűek.",
@@ -155,7 +156,7 @@ export default {
    "Tibet",
    "Csendes-óceán medencéje"
   ],
-  "fine": "A kéregtáblázat négyzetfokonként egy értéket tartalmaz, ez nagyjából 100 km. A környéket mutatja, nem a kertedet."
+  "fine": "A kéreg táblázata egy értéket tartalmaz négyzetfokonként, ami körülbelül 100 km széles. Ez a régiót mutatja, nem a kertjét."
  },
  "through": {
   "title": "Ássunk át a Földön: hol törne ki?",
@@ -181,7 +182,7 @@ export default {
  },
  "depths": {
   "title": "A Föld legmélyebb helyei valós skálán",
-  "description": "Metró, bánya, barlang, hajótörmelék, mélyíték és a Kolai fúrás egyetlen 12 km hosszú vonalóson.",
+  "description": "Metró, bánya, barlang, hajóronthozott, mélyedék és a Kola-fúrás egyetlen, 12 km hosszú vonalalon.",
   "h": "Tizenkét kilométer, valós skálán",
   "lead": "Egy képernyő pixel két méternek felel meg. Görgessen, és lássa, mennyire jutottak el az emberek valójában.",
   "marks": [
@@ -204,7 +205,7 @@ export default {
    "life": "Élet",
    "up": "Összehasonlításhoz"
   },
-  "end": "Ez a žmoni elérhetőség vége: az út {p}-jét.",
+  "end": "Ez az, amire az emberiség eljutott: az út {p} részét.",
   "endT": "Ugyanazon a skálán a Föld középpontja még {n} képernyővel lejjebb van.",
   "src": "Honnan származnak a számok"
  },
@@ -212,13 +213,13 @@ export default {
   "title": "A Föld rétegei: mélység, nyomás, hőmérséklet, sűrűség",
   "description": "Kéreg, köreteg, külső és belső mag: grafikonok és táblázat a felszíntől a középpontig.",
   "h": "A Föld rétegei",
-  "lead": "A nyomást, a sűrűséget és a gravitációt a PREM modell alapján számoltuk, amelyet földrengéshullámokból állítottak össze. A hőmérséklet becslés.",
+  "lead": "A nyomás, a sűrűség és a gravitáció a PREM-modellen alapul, amelyet földrengés-hullámokból állítottak össze. A hőmérsékletek becslések.",
   "press": "Nyomás, GPa",
   "heat": "Hőmérséklet, °C",
   "dens": "Sűrűség, g/cm³",
   "grav": "Gravitáció, m/s²",
   "say": [
-   "A középpontban a nyomás 3,6 milliózor nagyobb, mint a levegőé.",
+   "A középpontban a nyomás 3,6 milliószor nagyobb, mint a levegőé.",
    "A mag szélén, ahol a kő a folyékony vassal találkozik, hirtelen megugrik.",
    "A mag szélén majdnem megduplázódik.",
    "A magig szinte változatlan marad, majd nullára csökken."
@@ -229,17 +230,17 @@ export default {
    [
     "Kéreg",
     "0–35 km",
-    "A kontinensek alatt gránit és gnejs, az óceánok alatt sötét bazalt és gabro található. Az óceáni kéreg csak kb. 7 km vastag, a tibeti kéreg kb. 70 km."
+    "A kontinensek alatt gránit és gnejs, az óceánok alatt sötét bazalt és gabbro. Az óceán kérge csak kb. 7 km vastag, Tibet kérge kb. 70."
    ],
    [
-    "Felső manto",
+    "Felső mantele",
     "35–410 km",
-    "Zöld peridotit. Kemény, de éventre néhány centiméterrel áramlik, és így szállítja a kontinenseket."
+    "Zöld peridotit. Szilárd, de évi néhány centimétert mozog, és hordozza a kontinenseket."
    ],
    [
     "Átmeneti zóna",
     "410–660 km",
-    "Az olivin wadsleyitté, majd kék ringvudittá alakul. Mélyebben szinte soha nem kezdődnek földrengések."
+    "Az olivin wadsleyitté, majd kék ringwoodittá alakul. A földrengések szinte soha nem kezdődnek ennél mélyebben."
    ],
    [
     "Alsó palást",
@@ -267,26 +268,26 @@ export default {
     "A Föld belseje",
     [
      "A sűrűség a Dziewonski és Anderson (1981) PREM-modelljét követi. A gravitációt és a nyomást e alapján számítjuk ki ezen az oldalon.",
-     "A köréteg hőmérséklete Katsura (2022) alapján van. A mag hőmérséklete Anzellini és társai (2013) alapján van, és körülbelül 500 °C-os eltérés lehet benne."
+     "A mantele hőmérsékletét Katsura (2022) adatai alapján, a magét Anzellini és társai (2013) adatai alapján határozzuk, utóbbi kb. 500 °C-kal eltérhet."
     ]
    ],
    [
-    "A kéreg egy város alatt",
+    "Kéreg egy város alatt",
     [
-     "A vastagság a CRUST1.0 modellből származik (Laske és mások, 2013): négyzetfokonként egy érték.",
-     "A felszíni kőzet és a rétegek adatai a Macrostratból származnak, CC BY 4.0 licenccel. A böngésző közvetlenül a Macrostratot kérdezi."
+     "A vastagság adatait a Laske és társai által 2013-ban készített CRUST1.0 adatkészletből származtatjuk: egy érték egy négyzetfokonként.",
+     "A felszíni kőzetek és rétegek adatait a Macrostrat szolgáltatja CC BY 4.0 licenc alatt. A böngészője közvetlenül a Macrostrat-ból kéri az adatokat."
     ]
    ],
    [
     "Városok",
     [
-     "A koordináták a GeoNamesből származnak, CC BY 4.0 licenccel, a nevek a Wikidatából."
+     "A koordinátákat a GeoNames (CC BY 4.0), a neveket pedig a Wikidata szolgáltatja."
     ]
    ],
    [
     "Képek",
     [
-     "A kőmag egy rajz. A színek a valódi ásványokhoz igazodnak: az olivin zöld, a ringwoodit kék. A valódi mantelben minden izzik a hőtől."
+     "A kőmag egy rajz. A színek a valódi ásványekre utalnak: az olivin zöld, a ringvudit kék. A valódi mantelben minden izzik a hőségtől."
     ]
    ]
   ]
@@ -311,14 +312,14 @@ export default {
   "terms": [
    "Feltételek",
    [
-    "Az oldal ingyenes. A szövegek és a számítások tanulásra szolgálnak.",
-    "Ne használd őket építkezéshez, fúráshoz, vízkereséshez vagy biztonsági döntésekhez. Ezekhez helyi geológusra van szükség."
+    "Az oldal ingyenes. A szövegek és számítások oktatási célokat szolgálnak.",
+    "Ne használja őket építkezéshez, fúráshoz, vízkereséshez vagy biztonsági döntésekhez. Ehhez helyi geológusra van szüksége."
    ]
   ],
   "contact": [
    "Kapcsolat",
    [
-    "Írj a support@disserio.com címre. Angolul és oroszul is lehet."
+    "Írjon a support@disserio.com címre. Angol és orosz nyelvű üzeneteket is fogadunk."
    ]
   ]
  },
