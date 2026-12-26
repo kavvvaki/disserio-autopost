@@ -15,5 +15,16 @@ export const SITES = [
   { name: 'Onomia', host: 'onomia.disserio.com', dir: 'name-atlas', pages: ['/en/', '/ru/', '/ru/names/u410/', '/en/name/maria/', '/kk/', '/ru/country/kz/', '/de/discover/', '/fr/map/', '/es/collection/rising/', '/ar/', '/ja/today/', '/en/search/?q=aigerim', '/en/compare/?n=maria%2Cmary'] },
   { name: 'Mechanica', host: 'mechanica.disserio.com', dir: 'mechanica', pages: ['/ru/', '/en/', '/kk/', '/ru/pricing/', '/ru/gear-generator/'] },
   { name: 'BioSphere', host: 'biosphere.disserio.com', dir: 'biosphere', pages: ['/ru/', '/en/', '/ru/results/', '/en/science/'] },
+  { name: 'Mindaltis', host: 'mindaltis.disserio.com', dir: 'mindaltis', pages: ['/ru/', '/en/', '/ru/twin/', '/en/dice/', '/he/digits/'] },
+  { name: 'Meridoa', host: 'meridoa.disserio.com', dir: 'meridoa', pages: ['/ru/', '/en/', '/ru/paris/', '/ru/countries/', '/en/trip/'] },
+  { name: 'Vallisea', host: 'vallisea.disserio.com', dir: 'vallisea', pages: ['/ru/', '/en/', '/ru/together/', '/en/tanks/', '/en/black-molly/'] },
+  { name: 'Orbiddle', host: 'orbiddle.disserio.com', dir: 'orbiddle', pages: ['/ru/', '/en/'] },
+  { name: 'Pulsaterra', host: 'pulsaterra.disserio.com', dir: 'pulsaterra', pages: ['/ru/', '/en/'] },
+  { name: 'Nadiroc', host: 'nadiroc.disserio.com', dir: 'nadiroc', pages: ['/ru/', '/en/', '/ru/lab/', '/ja/under-you/', '/fa/', '/he/', '/kk/layers-of-the-earth/inner-core/'] },
+  { name: 'Strutvia', host: 'strutvia.disserio.com', dir: 'strutvia', pages: ['/ru/', '/en/', '/ru/build/', '/de/'] },
+  { name: 'Atomerra', host: 'atomerra.disserio.com', dir: 'atomerra', pages: ['/ru/', '/en/', '/es/molecules/', '/tr/build/', '/en/molecules/melatonin/'] },
+  { name: 'Evolunda', host: 'evolunda.disserio.com', dir: 'evolunda', pages: ['/ru/', '/en/', '/pl/life/rabbit/', '/pt/related/human-dog/'] },
+  { name: 'Stowaria', host: 'stowaria.disserio.com', dir: 'stowaria', pages: ['/ru/', '/en/', '/fr/country/mt/', '/en/goods/diamond/'] },
+  { name: 'Brickyear', host: 'brickyear.disserio.com', dir: 'brickyear', pages: ['/ru/', '/en/', '/ru/paris/', '/en/new-york/1840s/'] },
 ];
 export const WIDTHS = [[1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [360, 780]];
