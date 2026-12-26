@@ -5,3 +5,8 @@ export function isAd(url) {
   let host; try { host = new URL(url).hostname; } catch { return false; }
   return AD_HOSTS.some((d) => host === d || host.endsWith(`.${d}`));
 }
+// Visitor counters. Until 26.12.2026 this check ran around the clock and showed up in Web Analytics as 22 000 "visitors" a day.
+export function isStats(url) {
+  let u; try { u = new URL(url); } catch { return false; }
+  return u.hostname === 'static.cloudflareinsights.com' || u.pathname.startsWith('/cdn-cgi/rum');
+}
