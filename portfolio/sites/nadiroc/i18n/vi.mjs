@@ -53,7 +53,7 @@ export default {
    ],
    [
     "Lớp phủ màu xanh",
-    "Dưới các lục địa, lớp vỏ kết thúc ở độ sâu khoảng 35 km. Bên dưới là đá Periđotit, chứa đầy olivin, mà thợ kim hoàn gọi là đá peridot. Đây là đá cứng, không phải dung nham."
+    "Dưới các lục địa, lớp vỏ kết thúc ở độ sâu khoảng 35 km. Bên dưới là đá peridotit, chứa đầy olivin, mà thợ kim hoàn gọi là đá peridot. Đây là đá cứng, không phải dung nham."
    ],
    [
     "Kim cương mọc ở đây",
@@ -61,15 +61,15 @@ export default {
    ],
    [
     "Cùng nguyên tử, xếp chặt hơn",
-    "Ở độ sâu 410 km, áp suất biến đổi olivin thành một loại tinh thể khác, wadsleyite."
+    "Ở độ sâu 410 km, áp suất biến đổi olivin thành một loại tinh thể khác, wadsleyit."
    ],
    [
     "Đá xanh chứa nước bên trong",
-    "Tiếp theo là ringwoodite. Vào năm 2014, một hạt tìm thấy trong viên kim cương ở Brazil chứa khoảng một phần trăm nước bị giữ chặt trong tinh thể."
+    "Tiếp theo là ringwoodit. Vào năm 2014, một hạt tìm thấy trong viên kim cương ở Brazil chứa khoảng một phần trăm nước bị giữ chặt trong tinh thể."
    ],
    [
     "Khoáng vật phổ biến nhất trên Trái Đất",
-    "Bridgmanite lấp đầy lớp phủ dưới, và không ai có thể cầm nó lên: thiếu áp suất, nó sẽ tan rã."
+    "Bridgmanit lấp đầy lớp phủ dưới, và không ai có thể cầm nó lên: thiếu áp suất, nó sẽ tan rã."
    ],
    [
     "Đá đã hết",
@@ -230,22 +230,22 @@ export default {
    [
     "Vỏ Trái Đất",
     "0 đến 35 km",
-    "Đá granit và gơn-đét bên dưới các lục địa, đá badan và ga-bbro tối màu bên dưới các đại dương. Vỏ đại dương chỉ dày khoảng 7 km, vỏ bên dưới Tây Tạng khoảng 70."
+    "Đá granit và gneis bên dưới các lục địa, đá bazan và gabro tối màu bên dưới các đại dương. Vỏ đại dương chỉ dày khoảng 7 km, vỏ bên dưới Tây Tạng khoảng 70."
    ],
    [
-    "Mantle trên",
+    "Lớp phủ trên",
     "35 đến 410 km",
     "Đá p-ê-ri-đo-tít màu xanh lá. Nó ở thể rắn nhưng dịch chuyển vài centimét mỗi năm và mang theo các lục địa."
    ],
    [
     "Vùng chuyển tiếp",
     "410 đến 660 km",
-    "Ô-li-vin chuyển hóa thành oát-xli-ê-ít rồi thành nhẫn-vút-đit màu xanh lam. Các trận động đất hầu như không bao giờ bắt đầu sâu hơn mức này."
+    "Olivin chuyển hóa thành oát-xli-ê-ít rồi thành ringwoodit màu xanh lam. Các trận động đất hầu như không bao giờ bắt đầu sâu hơn mức này."
    ],
    [
-    "Mantle dưới",
+    "Lớp phủ dưới",
     "660 đến 2.891 km",
-    "Hơn một nửa thể tích Trái Đất, chủ yếu là brit-ma-nit."
+    "Hơn một nửa thể tích Trái Đất, chủ yếu là bridgmanit."
    ],
    [
     "Lõi ngoài",
@@ -268,7 +268,7 @@ export default {
     "Bên trong Trái Đất",
     [
      "Mật độ tuân theo mô hình PREM của Dziewonski và Anderson, 1981. Trọng lực và áp suất được tính toán từ mô hình này trên trang web này.",
-     "Nhiệt độ mantle tuân theo Katsura, 2022. Nhiệt độ lõi tuân theo Anzellini và các cộng sự, 2013, và có thể chệch khoảng 500 °C."
+     "Nhiệt độ lớp phủ tuân theo Katsura, 2022. Nhiệt độ lõi tuân theo Anzellini và các cộng sự, 2013, và có thể lệch khoảng 500 °C."
     ]
    ],
    [
@@ -287,7 +287,7 @@ export default {
    [
     "Hình ảnh",
     [
-     "Lõi đá là một bức vẽ. Màu sắc tuân theo các khoáng chất thực tế: ô-li-vin có màu xanh lá, nhẫn-vút-đit có màu xanh lam. Trong mantle thực tế, mọi thứ đều phát sáng vì nhiệt."
+     "Lõi đá là một bức vẽ. Màu sắc tuân theo các khoáng chất thực tế: olivin có màu xanh lá, ringwoodit có màu xanh lam. Trong lớp phủ thực tế, mọi thứ đều phát sáng vì nhiệt."
     ]
    ]
   ]

@@ -15,7 +15,7 @@ export default {
   "items": [
    [
     "Pláště je oceán lávy",
-    "Pláště je pevná hornina. Procházejí jím S-vlny zemětřesení, které nemohou procházet tekutinou. Miliony let se hornina v pláštích pomalu kutálo a taje jen její malé části."
+    "Plášť je pevná hornina. Procházejí jím S-vlny zemětřesení, které nemohou procházet tekutinou. Miliony let se hornina v plášti pomalu teče a taví se jen její malé části."
    ],
    [
     "Vnitřní jádro je tekuté",
@@ -140,7 +140,7 @@ export default {
     "Je pojmenována po Andriji Mohorovičićovi, který ji objevil v roce 1909."
    ],
    [
-    "Jaký kámen z pláště používají šperkáři?",
+    "Jaký kámen z pláště používají klenotníci?",
     [
      "Peridot",
      "Jantar",
@@ -161,7 +161,7 @@ export default {
  },
  "words": {
   "title": "Slovník: vnitřek Země ve 36 slovech",
-  "d": "Stručné a jasné vysvětlení geologických termínů: Moho, lithosféra, bridgmanit, seismická vlna, subdukce a další.",
+  "d": "Stručné a jasné vysvětlení geologických termínů: Moho, litosféra, bridgmanit, seismická vlna, subdukce a další.",
   "h": "Slovník",
   "lead": "Třicet šest slov, která potkáte na cestě dolů.",
   "find": "Najít slovo",
@@ -200,7 +200,7 @@ export default {
     "Dva diamanty, které svírají malý vzorek pod tlakem hlubin Země."
    ],
    [
-    "Nekontinuita",
+    "Diskontinuita",
     "Hloubka, na které dochází k náhlému skoku rychlosti seismických vln."
    ],
    [
@@ -232,8 +232,8 @@ export default {
     "Světlá hrubozrnná hornina typická pro kontinenty."
    ],
    [
-    "Hot spot",
-    "Místo, kde je vulkán napájěn z hloubi pláště, daleko od okraje tektonické desky."
+    "Horká skvrna",
+    "Místo, kde je vulkán napájen z hloubi pláště, daleko od okraje tektonické desky."
    ],
    [
     "Vnitřní jádro",
@@ -245,7 +245,7 @@ export default {
    ],
    [
     "Litosféra",
-    "Shvrdutá vnější schránka: zemská kůra a horní část zemského pláště."
+    "Ztuhlá vnější schránka: zemská kůra a horní část zemského pláště."
    ],
    [
     "Magma",
@@ -277,7 +277,7 @@ export default {
    ],
    [
     "Deska",
-    "Shvrdutý kus litosféry, který se pohybuje jako celek."
+    "Tuhý kus litosféry, který se pohybuje jako celek."
    ],
    [
     "Plume",
@@ -324,7 +324,7 @@ export default {
   "plan": "Plán",
   "open": "Otevřít k této lekci",
   "show": "Režim pro projektor",
-  "showT": "Velký text, bez reklamních bloků na obrázku, stránky se listají šipkami.",
+  "showT": "Velký text, bez reklamních bloků na obrázku, stránky se listují šipkami.",
   "print": "Vytisknout pracovní list",
   "printT": "Dvě strany: obrázek k doplňování, tabulka a otázky. Odpovědi jsou na poslední straně.",
   "items": [
@@ -390,7 +390,7 @@ export default {
   "made7": [
    "granit, gnejs, bazalt, gabbro",
    "peridotit s olivínem",
-   "wadsleyit, ringwodit",
+   "wadsleyit, ringwoodit",
    "převážně bridgmanit",
    "železo, nikl, lehké prvky",
    "železo, nikl"

@@ -80,7 +80,7 @@ export default {
   "ship": "JOIDES Resolution, loď, která pro vědu vrtala dno oceánu.",
   "peridotite": "Kus pláště v černé lávě. Zelená zrna jsou olivín.",
   "olivine": "Velký krystal olivínu.",
-  "diamond": "Diamant v kimberlitu, hornině, která ho vynnesla nahoru.",
+  "diamond": "Diamant v kimberlitu, hornině, která ho vynosila nahoru.",
   "press": "Raný diamantový lis. Taková zařízení opakují tlak hluboké Zemi.",
   "pallasite": "Pallasitový meteorit: železo s krystaly olivínu. Může pocházet z okraje jádra malé zničené planety.",
   "aurora": "Polární záře z oběžné dráhy. Magnetické pole vede částice ze Slunce k pólům.",
@@ -98,7 +98,7 @@ export default {
   "povrch",
   "nejhlubší vrt",
   "základna kůry",
-  "pod plitami",
+  "pod deskami",
   "přechodová zóna",
   "spodní plášť, vrch",
   "spodní plášť",
@@ -149,11 +149,11 @@ export default {
    "w": "Oceánská kůra je tlustá asi 7 km. Hory stojí na nejtlustší kůře."
   },
   {
-   "h": "Plity v pohybu",
-   "t": "Kůra a vrch pláště tvoří tuhé plity tlusté asi 100 km. Pohybují se o několik centimetrů za rok. Tam, kde jedna klesá pod druhou, nad ní rostou sopky.",
+   "h": "Desky v pohybu",
+   "t": "Zemská kůra a horní část pláště tvoří tuhé desky o tloušťce asi 100 km. Pohybují se o několik centimetrů za rok. Tam, kde jedna klesá pod druhou, vznikají nad ní sopky.",
    "easy": "Vnější obal Zemi je rozbit na obrovské kousky. Pohybují se tak pomalu, jak rostou vaše nehty.",
-   "deep": "Hornina pod plitami je stále pevná, ale dost horká na to, aby se plazila. Voda vytlačená z klesající plity snižuje bod tání, takže se při hloubce asi 100 km tvoří malé množství magmatu a stoupá k sopkám. Tavba je několik procent horniny, ne jezero.",
-   "q": "Na čem plity spočívají?",
+   "deep": "Hornina pod deskami je stále pevná, ale dost horká na to, aby se plazila. Voda vytlačená z klesající desky snižuje bod tání, takže se při hloubce asi 100 km tvoří malé množství magmatu a stoupá k sopkám. Tavba je několik procent horniny, ne jezero.",
+   "q": "Na čem desky spočívají?",
    "a": [
     "Na horké pevné hornině, která pomalu teče",
     "Na oceánu lávy",
@@ -163,7 +163,7 @@ export default {
   },
   {
    "h": "Stejné atomy, těsnější uspořádání",
-   "t": "V hloubce asi 410 km tlak přestavuje olivín na hustší krystal, wadssleyit. Hlouběji přichází modrý ringwoodit, který dokáže udržet vodu uvnitř krystalu.",
+   "t": "V hloubce asi 410 km přetváří tlak olivín na hustší krystal, wadsleyit. Hlouběji se nachází modrý ringwoodit, který dokáže uvnitř krystalu držet vodu.",
    "easy": "Váha horniny nahoře je tak velká, že krystaly mění svůj tvar a zmodrají.",
    "deep": "Hloubka není všude stejná: s teplotou se mění o desítky kilometrů. V roce 2014 bylo nalezeno zrno ringwooditu uvnitř diamantu z Brazílie. Obsahovalo asi jedno procento vody, vázané v krystalu a ne v tekutém stavu.",
    "q": "Je na této hloubce oceán?",
@@ -178,7 +178,7 @@ export default {
    "h": "Dveře do spodního pláště",
    "t": "Přibližně v 660 km se ringwoodit rozpadá na bridgmanit, což je nejběžnější minerál na Zemi. Pod touto linií nezačínají téměř žádná zemětřesení.",
    "easy": "Zde začíná největší část Země. Skládá se z minerálu, který nikdo nedokáže udržet v ruce.",
-   "deep": "Některé potápějící se deski se zde zastavují a ležejí naplocho, jiné jdou dál dolů. Bridgmanit se rozpadá, když zmizí tlak, takže byl v přírodě spatřen až v roce 2014 uvnitř meteoritu.",
+   "deep": "Některé klesající desky se zde zastaví a leží rovně, jiné klesají dál. Bridgmanit se při poklesu tlaku rozpadá, proto byl v přírodě spatřen až v roce 2014 uvnitř meteoritu.",
    "q": "Který minerál je na Zemi nejběžnější?",
    "a": [
     "Bridgmanit",
@@ -301,13 +301,13 @@ export default {
   "items": {
    "crust": {
     "n": "Zemská kůra",
-    "title": "Zemská kůra: tloušťka, horniny a Mohorovičićova discontinuit",
+    "title": "Zemská kůra: tloušťka, horniny a Moho",
     "d": "Jak tlustá je kůra pod kontinenty a oceány, z čeho se skládá a jak hluboko do ní lidé vrtali.",
     "lead": "Kůra je tenká kamenná kůže planety. Kdyby byla Země jablkem, kůra by byla tenčí než slupka.",
     "s": [
      [
       "Dvě různé kůry",
-      "Pod kontinenty je kůra tlustá a lehká: nahoře žula a rula, níže tmavší a těžší horniny. Pod oceány je tenká a tmavá, tvořená čedičem a gabrem. Oceánská kůra je mladá, nikde není starší než asi 200 milionů let, protože senoří zpět do mantie."
+      "Pod kontinenty je kůra silná a lehká: nahoře žula a gnejs, níže tmavší a těžší horniny. Pod oceány je tenká a tmavá, složená z bazaltu a gabbra. Oceánská kůra je mladá, nikde není starší než asi 200 milionů let, protože klesá zpět do pláště."
      ],
      [
       "Jednotná tloušťka neexistuje",
@@ -315,19 +315,19 @@ export default {
      ],
      [
       "Jak daleko jsme se dostali",
-      "Nejhlubší vrt na Kolském poloostrově dosáhl 12 262 metrů. Několik projektů se pokusilo provrtat tenkou oceánskou kůru až do mantie, ale zatím se to nikomu nepodařilo."
+      "Nejhlubší vrt na Kolském poloostrově dosáhl 12 262 metrů. Několik projektů se pokusilo provrtat tenkou oceánskou kůru až do pláště, ale zatím se to nikomu nepodařilo."
      ]
     ]
    },
    "upper": {
-    "n": "Svrchní mantie a litosférické desky",
-    "title": "Svrchní mantie: tektonické deski a pevná hornina, která teče",
-    "d": "Co se skrývá pod kůrou, proč se pohybují deski a proč mantie není oceánem lávy.",
+    "n": "Svrchní plášť a litosférické desky",
+    "title": "Svrchní plášť: tektonické desky a pevná hornina, která teče",
+    "d": "Co se skrývá pod kůrou, proč se pohybují desky a proč plášť není oceánem lávy.",
     "lead": "Pod kůrou se nachází peridotit, těžká zelená hornina. Je pevná a přesto teče rychlostí několika centimetrů za rok.",
     "s": [
      [
       "Nahoře tuhá, dole měkká",
-      "Horní část mantie je dostatečně chladná na to, aby byla tuhá. Spolu s kůrou tvoří litosférické deski. Hlouběji, blízko bodu tání, je hornina slabší. Tato zóna se nazývá astenosféra a deski po ní kloužou."
+      "Horní část pláště je dostatečně chladná na to, aby byla tuhá. Spolu s kůrou tvoří litosférické deski. Hlouběji, blízko bodu tání, je hornina slabší. Tato zóna se nazývá astenosféra a deski po ní kloužou."
      ],
      [
       "Odkud se bere magma",
@@ -335,13 +335,13 @@ export default {
      ],
      [
       "Zelené kameny v lávě",
-      "Sopky občas vynášejí na povrch kousky mantie. Vypadají jako zelený cukr v černé lávě. Zelená zrna jsou olivín a klenotníci říkají těm průhledným peridot."
+      "Sopky občas vynášejí na povrch kousky pláště. Vypadají jako zelený cukr v černé lávě. Zelená zrna jsou olivín a klenotníci říkají těm průhledným peridot."
      ]
     ]
    },
    "zone": {
     "n": "Přechodová zóna",
-    "title": "Přechodová zóna mantie: 410 až 660 km",
+    "title": "Přechodová zóna pláště: 410 až 660 km",
     "d": "Proč se minerály mění v hloubce 410 a 660 km, co je to ringwoodit a jak se v kameni může ukrývat voda.",
     "lead": "Přibližně v hloubce mezi 410 a 660 km si hornina uchovává své chemické složení, ale mění svou krystalovou mřížku. Vlny zemětřesení zde zrychlují ve dvou krocích.",
     "s": [
@@ -355,23 +355,23 @@ export default {
      ],
      [
       "Nejhlubší zemětřesení",
-      "Zemětřesení vznikají uvnitř chladných nořících se desek až do hloubki přibližně 700 km. Hlouběji je hornina příliš měkká na to, aby se lámala."
+      "Zemětřesení se odehrávají uvnitř chladných klesajících desek do hloubky asi 700 km. Hlouběji je hornina příliš měkká na to, aby mohla praskat."
      ]
     ]
    },
    "lower": {
-    "n": "Spodní mantie",
-    "title": "Spodní mantie: největší vrstva Země",
-    "d": "Spodní mantie zaujímá více než polovinu objemu Země. Z čeho se skládá a jak se pohybuje.",
+    "n": "Spodní plášť",
+    "title": "Spodní plášť: největší vrstva Země",
+    "d": "Spodní plášť zaujímá více než polovinu objemu Země. Z čeho se skládá a jak se pohybuje.",
     "lead": "V hloubce od 660 do 2891 km se nachází největší část planety: pevná hornina pod obrovským tlakem.",
     "s": [
      [
       "Vládne jediný minerál",
-      "Přibližně tři čtvrtě spodní mantie tvoří bridgmanit. Na povrchu není stabilní. Vědci vytvářejí jeho drobná zrna tak, že stlačují vzorky mezi dvěma diamanty a zahřívají je laserem."
+      "Přibližně tři čtvrtiny spodního pláště tvoří bridgmanit. Na povrchu není stabilní. Vědci vytvářejí jeho drobná zrna tak, že stlačují vzorky mezi dvěma diamanty a zahřívají je laserem."
      ],
      [
       "Pomalý oběh",
-      "Teplo zespoda a chladné deski shora udržují horninu v pohybu rychlostí několika centimetrů za rok nebo ještě pomaleji. Jeden úplný oběh trvá zhruba sto milionů let nebo déle."
+      "Teplo zespoda a chladné desky shora udržují horninu v pohybu rychlostí několika centimetrů za rok nebo ještě pomaleji. Jeden úplný oběh trvá zhruba sto milionů let nebo déle."
      ],
      [
       "Zjištěno pomocí zemětřesení",
@@ -381,7 +381,7 @@ export default {
    },
    "border": {
     "n": "Okraj jádra",
-    "title": "Rozhraní mantie a jádra: kde se hornina setkává s tekutým železem",
+    "title": "Rozhraní pláště a jádra: kde se hornina setkává s tekutým železem",
     "d": "Nejostřejší hranice uvnitř Země v hloubce 2891 km: teplo, hustota, obří kupy hornin.",
     "lead": "V hloubce 2891 km leží pevná hornina na tekutém kovu. Žádná jiná hranice uvnitř Země není tak ostrá.",
     "s": [
@@ -451,7 +451,7 @@ export default {
      ],
      [
       "Jak daleko to je",
-      "Průměr je 6 371 km. Země je mírně splostělá, takže od pólu je to 6 357 km a od rovníku 6 378 km. Bod na povrchu, který je nejdále od středu, je vrchol Chimborazo v Ekvádoru, a ne Everest."
+      "Průměr je 6 371 km. Země je mírně zploštělá, takže od pólu má 6 357 km a od rovníku 6 378 km. Bod na povrchu, který je od středu nejdále, je vrchol Chimborazo v Ekvádoru, nikoliv Everest."
      ],
      [
       "Tlak a teplota",
@@ -466,7 +466,7 @@ export default {
    "equator": "Vzdálenost od rovníku do středu",
    "kola": "Nejhlubší vrt",
    "kolaT": "Teplota na dně vrtu",
-   "crustC": "Kůra pod pevninkami",
+   "crustC": "Kůra pod kontinenty",
    "crustO": "Kůra pod oceány",
    "crustMax": "Kůra pod Tibetem",
    "plate": "Rychlost desek",
@@ -552,7 +552,7 @@ export default {
    },
    "field": {
     "n": "Magnetické pole",
-    "title": "Magnetické pole Zemie: jak ho vytváří jádro",
+    "title": "Magnetické pole Země: jak ho vytváří jádro",
     "d": "Sledujte, jak tekuté železo pohání magnetické pole, naklánějte osu a měňte póly. Koncepční model.",
     "h": "Dynamo v jádře",
     "lead": "Tekuté železo se pohybuje, proudí proudy a pole roste. Změňte pohyb a sledujte, co pole dělá.",
@@ -561,7 +561,7 @@ export default {
     "flip": "Prohodit póly",
     "stopT": "Kov stojí v klidu. Bez pohybu by pole zaniklo během několika desítek tisíc let.",
     "onT": "Pole se udržuje: pohyb vytváří tolik, kolik zaniká.",
-    "weakT": "Pohyb je slabý a pole slabne.",
+    "weakT": "Pohyb je slabý a pole slábne.",
     "flipT": "Póly se prohazují. Ve skutečnosti to trvá tisíce let.",
     "comp": "Kompas",
     "n1": [
@@ -613,7 +613,7 @@ export default {
    },
    "plates": {
     "n": "Pohyb desek",
-    "title": "Desková tektonika: subdukce a konvekce v mantlu",
+    "title": "Tektonika desek: subdukce a konvekce v plášti",
     "d": "Tři okraje desek na jednom obrázku: kde se rozestupují, klesají a narážejí do sebe, a jak plynule proudí pevný plášť.",
     "h": "Jak se pohybují desky",
     "lead": "Miliony let za minutu. Vyberte okraj a nastavte rychlost.",
@@ -624,7 +624,7 @@ export default {
     ],
     "kindT": [
      "Mezi deskami stoupá horká hornina, její malá část taje a roste nové oceánské dno. Takto se rozšiřuje Atlantik.",
-     "Stará, chladná oceánská deska je těžší a klesá. Voda z ní způsobuje, že plášť trochu taje, a nad ní vyrůstá řada sopet. Tak to funguje kolem Tichého oceánu.",
+     "Stará, studená oceánská deska je těžší a klesá. Voda z ní způsobuje mírné tání pláště a nad ní vzniká řada vulkánů. Děje se to kolem Tichého oceánu.",
      "Obě desky jsou lehké a žádná klesat nechce. Kůra se vrství do hor s hlubokým kořenem pod nimi. Takto vyrostly Himaláje."
     ],
     "speed": "Rychlost",

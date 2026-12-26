@@ -281,7 +281,7 @@ export default {
     "Et stivt stykke av litosfæren som beveger seg som en helhet."
    ],
    [
-    "Plum",
+    "Mantelsøyle",
     "En søyle av varm, solid stein som stiger opp gjennom mantelen."
    ],
    [
@@ -316,7 +316,7 @@ export default {
  },
  "teach": {
   "title": "Undervisning om jordens lag: planer, arbeidsark, klassequiz",
-  "d": "Tre klare leksjoner med tidsberegning, et utskrivbart arbeidsark, klassequiz via lenke uten kontorer og projektormodus.",
+  "d": "Tre klare leksjoner med tidsberegning, et utskrivbart arbeidsark, klassequiz via lenke uten kontoer og projektormodus.",
   "h": "For lærere",
   "lead": "Tre leksjoner som fungerer med én projektor eller med telefoner. Gratis, uten kontoer, og vi samler ikke inn navn.",
   "age": "Alder {a}",
@@ -338,7 +338,7 @@ export default {
      "Spør: hva er under gulvet? Skriv gjetningene på tavlen. 5 min",
      "Gå ned sammen i ekspedisjonene med de «enklere» tekstene. 15 min",
      "Elevene merker av på tegningen på arbeidsarket. 10 min",
-     "Klassquiz, deretter sammenligning med gjetningene på tavla. 10 min"
+     "Klassequiz, deretter sammenligning med gjetningene på tavla. 10 min"
     ]
    ],
    [
@@ -360,7 +360,7 @@ export default {
     "Elevene skiller fast mantelen fra magma og nevner hva som beveger platene.",
     [
      "Stem over myten «mantelen er lava». 5 min",
-     "Kjør de tre plate grensene i laben og noter hva som skjer ved hver av dem. 15 min",
+     "Kjør de tre plategrensene i laboratoriet og noter hva som skjer ved hver av dem. 15 min",
      "Regn ut: Hvor lang tid tar det å åpne et hav som er 5 000 km bredt med en fart på 5 cm i året? 10 min",
      "Les «Mer om»-teksten på stopp 4 og rett opp den første avstemningen. 15 min"
     ]
