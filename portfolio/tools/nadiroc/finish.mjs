@@ -1,9 +1,9 @@
 // Puts the finished files of a language together from the translator's work and lines.mjs: node tools/nadiroc/finish.mjs <checkout of claude/translate-3>
-import { execFileSync } from 'node:child_process'; import { writeFileSync, existsSync } from 'node:fs'; import { LINES } from './lines.mjs';
+import { execFileSync } from 'node:child_process'; import { writeFileSync, existsSync } from 'node:fs'; import { LINES, FRESH } from './lines.mjs';
 const git = (...a) => { try { return execFileSync('git', ['-C', process.argv[2], ...a], { stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1e8 }).toString(); } catch { return null; } };
 const langs = [...new Set(git('ls-tree', '-r', '--name-only', 'FETCH_HEAD', 'out/nadiroc', 'out/nadiroc-more', 'out/nadiroc-extra').match(/work\/[a-z]+\.json/g).map((x) => x.slice(5, -5)))];
 const same = /^(\d+|PREM|\{n\} ?°C|\{n\} ?%|under|through|depths|layers)$/; // the same in every language
 for (const [pack, dir] of [['nadiroc', 'i18n'], ['nadiroc-more', 'more/i18n'], ['nadiroc-extra', 'extra/i18n']]) { const D = new URL(`../../sites/nadiroc/${dir}/`, import.meta.url), en = (await import(new URL('en.mjs', D))).default;
-  for (const l of langs) { const f = new URL(`${l}.mjs`, D); if (existsSync(f)) continue; const w = JSON.parse(git('show', `FETCH_HEAD:out/${pack}/work/${l}.json`) || '{}'), left = []; for (const [k, v] of Object.entries(LINES[l] || {})) { const [p, key] = k.split('|'); if (p === pack && !(key in w)) w[key] = v; }
+  for (const l of langs) { const f = new URL(`${l}.mjs`, D); if (existsSync(f) && !FRESH.includes(`${pack}/${l}`)) continue; const w = JSON.parse(git('show', `FETCH_HEAD:out/${pack}/work/${l}.json`) || '{}'), left = []; for (const [k, v] of Object.entries(LINES[l] || {})) { const [p, key] = k.split('|'); if (p === pack && !(key in w)) w[key] = v; }
     const walk = (o, p) => (Array.isArray(o) ? o.map((v, i) => walk(v, `${p}${i}.`)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, walk(v, `${p}${k}.`)])) : typeof o !== 'string' ? o : w[p.slice(0, -1)] ?? (same.test(o) ? o : (left.push(p.slice(0, -1)), o)));
     const out = walk(en, ''); if (left.length) { console.log(pack, l, 'missing', left.length, left.slice(0, 4).join(' ')); continue; } writeFileSync(f, `export default ${JSON.stringify(out, null, 1)};\n`); console.log(pack, l, 'finished'); } }

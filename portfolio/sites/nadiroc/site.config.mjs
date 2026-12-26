@@ -1,6 +1,6 @@
 import { readyLocales } from '../../tools/words.mjs';
 // A language goes live only after its texts were read and spell-checked (tools/nadiroc/spell.py, lint.mjs, fixes.mjs).
-const CHECKED = ['en', 'ru', 'de', 'es', 'fr', 'it', 'pt', 'nl', 'pl', 'tr', 'uk', 'kk', 'ro', 'da', 'sv', 'id', 'fi', 'ja', 'zh', 'ko', 'th', 'ar', 'tw', 'cs', 'el', 'nb', 'vi', 'hi'];
+const CHECKED = ['en', 'ru', 'de', 'es', 'fr', 'it', 'pt', 'nl', 'pl', 'tr', 'uk', 'kk', 'ro', 'da', 'sv', 'id', 'fi', 'ja', 'zh', 'ko', 'th', 'ar', 'tw', 'cs', 'el', 'nb', 'vi', 'hi', 'hu', 'hr', 'he', 'fa'];
 export default {
   id: 'nadiroc',
   host: 'nadiroc.disserio.com',

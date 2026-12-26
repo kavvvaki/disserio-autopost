@@ -47,7 +47,7 @@ export default {
     "A lemezek évi néhány centiméterrel viszik a kontinenseket. Ezt a mozgást a műholdak közvetlenül mérik."
    ],
    [
-    "A mágneses mezőt egy hatalmas vasmagnetikus mágnes hozza létre",
+    "A mágneses mezőt egy hatalmas vasmágnes hozza létre",
     "770 °C felett a vas elveszíti a mágnességét, a mag pedig sokkal forróbb. A mágnességteret a mozgó folyékony vas elektromos áramai hozzák létre."
    ],
    [
@@ -56,10 +56,10 @@ export default {
    ],
    [
     "A pokol hangjait a kolai fúráson rögzítették",
-    "A híres felvétel a 1980-as évek végének trükkje volt. Egyetlen mikrofon sem élt volna túl a mélyben, a projektet pedig a pén lack és a hőség miatt zárták le."
+    "A híres felvétel az 1980-as évek végének trükkje volt. Egyetlen mikrofon sem élt volna túl a mélyben, a projektet pedig a pénzhiány és a hőség miatt zárták le."
    ],
    [
-    "Ha átfúrnád a Földet, Kínában buhnál ki",
+    "Ha átfúrnád a Földet, Kínában bukkannál ki",
     "Csak ha Argentínából vagy Chileből indultál. A szárazföld többsége ellenében az óceán található."
    ]
   ]
@@ -141,7 +141,7 @@ export default {
     "Nevét Andrija Mohorovičićról kapta, aki 1909-ben fedezte fel."
    ],
    [
-    "Melyik követ használják a ékszerészek a kőlappból?",
+    "Melyik követ használnak az ékszerészek a köpenyből?",
     [
      "Peridot",
      "Borsókövesség",
@@ -162,7 +162,7 @@ export default {
  },
  "words": {
   "title": "Szójegyzék: mi van a Föld belsejében, 36 szóban",
-  "d": "Rövid és érthető magyarázatok a geológiai kifejezésekhez: Moho-zóna, litoszféra, bridgmanit, szismikus hullám, szubdukció és még több.",
+  "d": "Rövid és érthető magyarázatok a geológiai kifejezésekhez: Moho-zóna, litoszféra, bridgmanit, szeizmikus hullám, szubdukció és még több.",
   "h": "Szójegyzék",
   "lead": "Harminchat szó, amellyel találkozhatsz a lefelé vezető úton.",
   "find": "Szó keresése",
@@ -218,7 +218,7 @@ export default {
    ],
    [
     "Gabbro",
-    "A felső kőzetzet durva, sötét kőzete. Ugyanaz az anyag, mint a bazalt, de lassabban hűlt ki."
+    "Az alsó kéreg durva szemcsés, sötét kőzete. Ugyanaz az anyag, mint a bazalt, de lassabban hűlt ki."
    ],
    [
     "Gigapaszkál",
@@ -230,7 +230,7 @@ export default {
    ],
    [
     "Granit",
-    "A világos, durvakeresztű kőzet, amely jellemző a kontinensekre."
+    "A világos, durva szemcsés kőzet, amely jellemző a kontinensekre."
    ],
    [
     "Forró pont",
@@ -297,7 +297,7 @@ export default {
     "Lassabb hullám, amely oldalirányban rázza a kőzetet. Folyadékokon nem hatol át."
    ],
    [
-    "Szizmometer",
+    "Szeizmométer",
     "Műszer, amely rögzíti a föld rengését."
    ],
    [

@@ -233,8 +233,8 @@ export default {
     "En lys, grovkornet bergart som er typisk for kontinenter."
    ],
    [
-    "Hot spot",
-    "Et sted der en vulkan får næring fra dypet av mantelen, langt unna kanten av en plate."
+    "Hotspot",
+    "Et sted der en vulkan får næring fra dypet av mantelen, langt fra kanten av en plate."
    ],
    [
     "Indre kjerne",
@@ -306,7 +306,7 @@ export default {
    ],
    [
     "Subduksjon",
-    "At en plate synker under en annen."
+    "En plate som synker under en annen."
    ],
    [
     "Xenolitt",
@@ -315,8 +315,8 @@ export default {
   ]
  },
  "teach": {
-  "title": "Undervisning om jordens lag: planer, arbeidsark, klassequiz",
-  "d": "Tre klare leksjoner med tidsberegning, et utskrivbart arbeidsark, klassequiz via lenke uten kontoer og projektormodus.",
+  "title": "Leksjoner om jordens lag: planer, arbeidsark, klassequiz",
+  "d": "Tre ferdige leksjoner med tidsbruk, et utskrivbart arbeidsark, en klassequiz via lenke uten kontoer, og projektormodus.",
   "h": "For lærere",
   "lead": "Tre leksjoner som fungerer med én projektor eller med telefoner. Gratis, uten kontoer, og vi samler ikke inn navn.",
   "age": "Alder {a}",
@@ -337,7 +337,7 @@ export default {
     [
      "Spør: hva er under gulvet? Skriv gjetningene på tavlen. 5 min",
      "Gå ned sammen i ekspedisjonene med de «enklere» tekstene. 15 min",
-     "Elevene merker av på tegningen på arbeidsarket. 10 min",
+     "Elevene merker tegningen på arbeidsarket. 10 min",
      "Klassequiz, deretter sammenligning med gjetningene på tavla. 10 min"
     ]
    ],
@@ -360,7 +360,7 @@ export default {
     "Elevene skiller fast mantelen fra magma og nevner hva som beveger platene.",
     [
      "Stem over myten «mantelen er lava». 5 min",
-     "Kjør de tre plategrensene i laboratoriet og noter hva som skjer ved hver av dem. 15 min",
+     "Kjør de tre plategrensene i laben og noter hva som skjer ved hver av dem. 15 min",
      "Regn ut: Hvor lang tid tar det å åpne et hav som er 5 000 km bredt med en fart på 5 cm i året? 10 min",
      "Les «Mer om»-teksten på stopp 4 og rett opp den første avstemningen. 15 min"
     ]

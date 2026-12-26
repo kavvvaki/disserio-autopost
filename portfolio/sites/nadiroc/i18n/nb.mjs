@@ -1,3 +1,4 @@
+// Norwegian Bokmål. Machine translation checked by rules; made by tools/translate.mjs.
 export default {
  "nav": {
   "home": "Nedstigning",
@@ -27,7 +28,7 @@ export default {
   "h": "6371 km rett ned",
   "lead": "Bla. Hele planeten passerer, fra gresset til jernet i midten.",
   "go": "Gå ned",
-  "core": "Jordens steinkjerne: hver del er en annen bergart",
+  "core": "En steinkjerne i jorden: hvert stykke er en annen bergart",
   "depth": "Dybde",
   "heat": "Varme",
   "press": "Trykk",
@@ -44,7 +45,7 @@ export default {
    ],
    [
     "Den dypeste gruven",
-    "Mponeng i Sør-Afrika, ca. 4 km. Bergarten er 66 °C der, så is pumpes ned for å kjøle luften."
+    "Mponeng i Sør-Afrika, ca. 4 km dypt. Bergarten er 66 °C der, så is pumpes ned for å kjøle luften."
    ],
    [
     "Det dypeste hullet",
@@ -146,16 +147,16 @@ export default {
    "low": "Nedre skorpe",
    "man": "Mantel"
   },
-  "book": "Virkelige lag under dette stedet",
-  "bookT": "Bergartsenheter som geologer har registrert her, de yngste først. Navnene er på engelsk.",
+  "book": "Ekte lag under dette stedet",
+  "bookT": "Bergarter registrert her av geologer, yngste først. Navnene er på engelsk.",
   "more": "Vis alle {n}",
   "cmpH": "Til sammenligning",
   "cmp": [
    "Gjennomsnittlig kontinent",
    "Tibet",
-   "Bunnen av Stillehavet"
+   "Stillehavsbunnen"
   ],
-  "fine": "Skorpetabellen har én verdi per kvadratgrad, omtrent 100 km på tvers. Den viser området, ikke hagen din."
+  "fine": "Skorpetabellen har én verdi per kvadratgrad, omtrent 100 km bred. Den viser regionen, ikke hagen din."
  },
  "through": {
   "title": "Grav gjennom jorden: hvor ville du kommet ut?",
@@ -181,7 +182,7 @@ export default {
  },
  "depths": {
   "title": "Jordens dypeste steder i riktig skala",
-  "description": "Metro, gruve, hule, vrak, havgrøft og Kola-borehullet på en 12 km lang linjal.",
+  "description": "Metro, gruve, hule, vrak, grøft og Kola-borehullet på én linjal, 12 km lang.",
   "h": "Tolv kilometer, riktig skala",
   "lead": "Én piksel på skjermen er to meter. Bla ned for å se hvor langt mennesker faktisk har kommet.",
   "marks": [
@@ -218,10 +219,10 @@ export default {
   "dens": "Tetthet, g/cm³",
   "grav": "Tyngdekraft, m/s²",
   "say": [
-   "I sentrum er trykket 3,6 millioner ganger lufttrykket.",
-   "Den gjør et hopp ved kanten av kjernen, der berg møter flytende jern.",
-   "Den nesten dobles ved kanten av kjernen.",
-   "Den er nesten uendret ned til kjernen og avtar så til null."
+   "I sentrum er trykket 3,6 millioner ganger høyere enn lufttrykket.",
+   "Det hopper ved kanten av kjernen, der stein møter flytende jern.",
+   "Det dobles nesten ved kanten av kjernen.",
+   "Det holder seg nesten likt helt ned til kjernen, og faller deretter til null."
   ],
   "table": "Tabell etter dybde",
   "d": "Dybde, km",
@@ -229,12 +230,12 @@ export default {
    [
     "Skorpe",
     "0 til 35 km",
-    "Granitt og gneis under kontinentene, mørk basalt og gabbro under havene. Havbunnsskorpen er bare rundt 7 km tykk, skorpen under Tibet rundt 70."
+    "Granitt og gneis under kontinentene, mørk basalt og gabbro under havene. Havskorpen er bare ca. 7 km tykk, skorpen under Tibet er ca. 70."
    ],
    [
     "Øvre mantel",
     "35 til 410 km",
-    "Grønn peridotitt. Den er fast, men flyter noen få centimeter i året og bærer kontinentene."
+    "Grønn peridotitt. Den er fast, men flyter noen centimeter i året og bærer kontinentene."
    ],
    [
     "Overgangssone",
@@ -305,30 +306,30 @@ export default {
    [
     "Det finnes ingen konto. Posisjonen din brukes kun i nettleseren for å finne stedet på kartet, og blir ikke lagret.",
     "For å identifisere bergarten sender nettleseren avrundede koordinater for det valgte stedet til Macrostrat.",
-    "Hostingselskapet Cloudflare ser vanlige tekniske besøksdata, som IP-adressen."
+    "Vertsselskapet Cloudflare ser vanlige tekniske data fra et besøk, som IP-adressen."
    ]
   ],
   "terms": [
    "Vilkår",
    [
-    "Nettstedet er gratis. Tekster og beregninger er til læringsformål.",
-    "Ikke bruk dem til bygging, boring, leting etter vann eller beslutninger om sikkerhet. Til det trenger du en lokal geolog."
+    "Nettstedet er gratis. Tekster og beregninger er for læring.",
+    "Ikke bruk dem til bygging, boring, vannsøk eller sikkerhetsbeslutninger. Til det trenger du en lokal geolog."
    ]
   ],
   "contact": [
    "Kontakt",
    [
-    "Skriv til support@disserio.com. Engelsk og russisk går fint."
+    "Skriv til support@disserio.com. Engelsk og russisk er greit."
    ]
   ]
  },
  "ui": {
   "menu": "Meny",
-  "skip": "Hopp til innholdet",
+  "skip": "Hopp til innhold",
   "lang": "Språk",
-  "nf": "Denne siden finnes ikke",
-  "nfT": "Selv dypt nede er det ingenting på denne adressen.",
+  "nf": "Siden finnes ikke",
+  "nfT": "Selv dypt nede finnes det ingenting på denne adressen.",
   "back": "Til starten",
-  "foot": "Til læring. Ikke til bygging eller boring."
+  "foot": "For læring. Ikke for bygging eller boring."
  }
 };

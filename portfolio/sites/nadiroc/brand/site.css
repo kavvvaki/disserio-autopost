@@ -68,4 +68,4 @@ body:not(.live) .stop{grid-template-columns:minmax(0,1fr)}body:not(.live) .stop 
 .p-through .note{display:block}.p-through .note h2{margin-bottom:8px}
 #wv{touch-action:pan-y;cursor:ew-resize}
 @media(max-height:640px) and (min-width:821px){.eye{display:none}.live .hero{padding-top:18px}.hero h1{font-size:clamp(36px,9.6svh,60px)}.hero .lead{margin:12px 0 14px;font-size:17px;line-height:1.4}.live .label{top:72px;padding:14px 20px;max-height:calc(100svh - 160px)}.label h2{font-size:25px}.four{inset-inline-end:55vw}.four a{font-size:14px;line-height:1.25}}
-@media(max-width:360px){#tp,#ts{white-space:normal;letter-spacing:-.06em}}
+@media(max-width:560px){#tp,#ts{white-space:normal;letter-spacing:-.06em}}

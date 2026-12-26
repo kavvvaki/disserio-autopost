@@ -48,13 +48,18 @@ def fetch_days(zid):
     return {g["dimensions"]["date"]: [g["sum"]["requests"], g["sum"]["pageViews"], g["uniq"]["uniques"]] for g in r["data"]["viewer"]["zones"][0]["httpRequests1dGroups"]}
 
 
+# Headless-браузеры выполняют скрипты и попадают в Web Analytics как «визиты» (25.12.2026: 98 % цифры). Людьми их не считаем.
+HUMAN = 'userAgentBrowser_neq:"ChromeHeadless"'
+HOME = "VN"  # страна владельца: его собственные заходы и проверки показываем отдельно
+
+
 def fetch_rum():
-    """Реальные посетители из Web Analytics (если включён); иначе пусто."""
+    """Люди из Web Analytics без headless-роботов (если включён); иначе пусто."""
     if not ACC:
         return {}
     since = (datetime.date.today() - datetime.timedelta(days=30)).isoformat()
-    q = ('query{viewer{accounts(filter:{accountTag:"%s"}){rumPageloadEventsAdaptiveGroups(limit:100,filter:{date_geq:"%s"},orderBy:[date_ASC])'
-         '{count sum{visits} dimensions{date}}}}}') % (ACC, since)
+    q = ('query{viewer{accounts(filter:{accountTag:"%s"}){rumPageloadEventsAdaptiveGroups(limit:100,filter:{date_geq:"%s",%s},orderBy:[date_ASC])'
+         '{count sum{visits} dimensions{date}}}}}') % (ACC, since, HUMAN)
     try:
         r = cf("/graphql", {"query": q})
         g = r["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]
@@ -69,12 +74,12 @@ def fetch_top():
         return {}
     since = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
     out = {}
-    for key, dim in (("Страницы", "requestPath"), ("Источники", "refererHost"), ("Страны", "countryName")):
-        q = ('query{viewer{accounts(filter:{accountTag:"%s"}){rumPageloadEventsAdaptiveGroups(limit:6,filter:{date_geq:"%s"},orderBy:[count_DESC])'
-             '{count dimensions{%s}}}}}') % (ACC, since, dim)
+    for key, dim in (("Сайты", "requestHost"), ("Источники", "refererHost"), ("Страны", "countryName")):
+        q = ('query{viewer{accounts(filter:{accountTag:"%s"}){rumPageloadEventsAdaptiveGroups(limit:40,filter:{date_geq:"%s",%s,countryName_neq:"%s"},orderBy:[sum_visits_DESC])'
+             '{sum{visits} dimensions{%s}}}}}') % (ACC, since, HUMAN, HOME, dim)
         try:
             g = cf("/graphql", {"query": q})["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]
-            out[key] = [(x["dimensions"][dim] or "прямой заход", x["count"]) for x in g]
+            out[key] = [(x["dimensions"][dim] or "прямой заход", x["sum"]["visits"]) for x in g if x["sum"]["visits"]][:8]
         except Exception:
             pass
     return out
@@ -115,13 +120,13 @@ def main():
              f"За всё время (с {first}): {n(tot_req)} запросов · {n(tot_pv)} просмотров страниц", ""]
     if st["rum"]:
         ry = st["rum"].get(yd, [0, 0])
-        lines += [f"👤 Реальные посетители (Web Analytics): вчера {n(ry[0])} визитов, {n(ry[1])} загрузок;",
+        lines += [f"👤 Люди, без роботов: вчера {n(ry[0])} визитов, {n(ry[1])} загрузок;",
                   f"за {len(st['rum'])} дн.: {n(sum(v[0] for v in st['rum'].values()))} визитов"]
     else:
         lines += ["👤 Реальных посетителей отдельно не видно: включите Web Analytics для disserio.com в Cloudflare."]
     for k, rows in fetch_top().items():
-        lines += ["", f"{k} (люди, 7 дн.):"] + [f"• {a}: {n(c)}" for a, c in rows]
-    lines += ["", "ℹ️ В запросы и IP входят поисковые и сторонние роботы, поэтому цифры выше реального числа людей."]
+        lines += ["", f"{k} (визиты людей без Вьетнама, 7 дн.):"] + [f"• {a}: {n(c)}" for a, c in rows]
+    lines += ["", "ℹ️ Запросы, просмотры и IP сверху — это почти целиком роботы. Смотрите на строку «Люди»: реклама платит только за них."]
     if not st.get("full_sent") or os.getenv("FULL"):
         lines += ["", "По дням (запросы · просмотры · уник. IP):"] + [f"{k}: {n(v[0])} · {n(v[1])} · {n(v[2])}" for k, v in sorted(d.items()) if v[0]]
         st["full_sent"] = True

@@ -53,11 +53,11 @@ export default {
    ],
    [
     "Lớp phủ màu xanh",
-    "Dưới các lục địa, lớp vỏ kết thúc ở độ sâu khoảng 35 km. Bên dưới là đá peridotit, chứa đầy olivin, mà thợ kim hoàn gọi là đá peridot. Đây là đá cứng, không phải dung nham."
+    "Dưới các lục địa, lớp vỏ kết thúc ở độ sâu khoảng 35 km. Bên dưới là peridotite, chứa nhiều olivin, mà các thợ kim hoàn gọi là peridot. Đó là đá rắn, không phải dung nham."
    ],
    [
     "Kim cương mọc ở đây",
-    "Từ độ sâu khoảng 150 km, carbon có thể biến thành kim cương. Các núi lửa đã đưa đá lên bề mặt từ lâu."
+    "Từ độ sâu khoảng 150 km, cacbon có thể trở thành kim cương. Các núi lửa đã đưa những viên đá này lên từ lâu."
    ],
    [
     "Cùng nguyên tử, xếp chặt hơn",
@@ -230,22 +230,22 @@ export default {
    [
     "Vỏ Trái Đất",
     "0 đến 35 km",
-    "Đá granit và gneis bên dưới các lục địa, đá bazan và gabro tối màu bên dưới các đại dương. Vỏ đại dương chỉ dày khoảng 7 km, vỏ bên dưới Tây Tạng khoảng 70."
+    "Granit và gneiss dưới các lục địa, bazan và gabro tối màu dưới các đại dương. Vỏ đại dương chỉ dày khoảng 7 km, vỏ dưới Tây Tạng khoảng 70 km."
    ],
    [
-    "Lớp phủ trên",
+    "Man-ti trên",
     "35 đến 410 km",
     "Đá p-ê-ri-đo-tít màu xanh lá. Nó ở thể rắn nhưng dịch chuyển vài centimét mỗi năm và mang theo các lục địa."
    ],
    [
     "Vùng chuyển tiếp",
     "410 đến 660 km",
-    "Olivin chuyển hóa thành oát-xli-ê-ít rồi thành ringwoodit màu xanh lam. Các trận động đất hầu như không bao giờ bắt đầu sâu hơn mức này."
+    "Olivin chuyển thành wadsleyit và sau đó thành ringwoodit màu xanh lam. Động đất hầu như không bao giờ bắt đầu ở độ sâu hơn."
    ],
    [
-    "Lớp phủ dưới",
+    "Man-ti dưới",
     "660 đến 2.891 km",
-    "Hơn một nửa thể tích Trái Đất, chủ yếu là bridgmanit."
+    "Chiếm hơn một nửa thể tích Trái Đất, chủ yếu là bridgmanit."
    ],
    [
     "Lõi ngoài",
@@ -268,7 +268,7 @@ export default {
     "Bên trong Trái Đất",
     [
      "Mật độ tuân theo mô hình PREM của Dziewonski và Anderson, 1981. Trọng lực và áp suất được tính toán từ mô hình này trên trang web này.",
-     "Nhiệt độ lớp phủ tuân theo Katsura, 2022. Nhiệt độ lõi tuân theo Anzellini và các cộng sự, 2013, và có thể lệch khoảng 500 °C."
+     "Nhiệt độ man-ti theo Katsura, 2022. Nhiệt độ lõi theo Anzellini và cộng sự, 2013, và có thể sai số khoảng 500 °C."
     ]
    ],
    [
@@ -287,7 +287,7 @@ export default {
    [
     "Hình ảnh",
     [
-     "Lõi đá là một bức vẽ. Màu sắc tuân theo các khoáng chất thực tế: olivin có màu xanh lá, ringwoodit có màu xanh lam. Trong lớp phủ thực tế, mọi thứ đều phát sáng vì nhiệt."
+     "Lõi đá là một hình vẽ. Màu sắc theo các khoáng vật thực tế: olivin màu xanh lá, ringwoodit màu xanh lam. Trong man-ti thực tế, mọi thứ đều rực sáng vì nhiệt."
     ]
    ]
   ]
