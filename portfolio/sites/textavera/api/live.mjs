@@ -20,22 +20,26 @@ export function prompt({ lang, tone, force, size, strict }) {
   return `You are an experienced human editor whose native language is ${NAMES.of(lang) || lang}. Rewrite the text so that it reads as if a thoughtful person wrote it in ${NAMES.of(lang) || lang}, the language of the original.
 Kind of text: ${TONES[tone]}.
 ${FORCE[force]} ${SIZE[size]}
-How people write: sentences of different length, one thought in each; plain verbs; concrete words instead of general ones; links between thoughts that follow from the sense, not from set phrases. Avoid: set phrases that say nothing, lists of three for the sake of rhythm, "not only … but also", rhetorical summaries, long dashes in every sentence, flattering adjectives.
+How people write: sentences of clearly different length, a short one next to a long one; one thought in each; plain verbs; the plain word where the original has a bookish one; the thing itself as the subject, not "the use of" or "the process of"; links between thoughts that follow from the sense, not from set phrases. A sentence may begin with "but", "and" or "so" where the kind of text allows it.
+${PAIRS[lang] || PAIRS.en} Avoid: set phrases that say nothing, lists of three for the sake of rhythm, "not only … but also", rhetorical summaries, long dashes in every sentence, flattering adjectives.
 Never: add or drop a fact, number, name, date or claim; change who did what; make a careful statement certain; add comments or headings.
 Marks like ⟦1⟧ stand for references, quotations and terms. Copy each mark exactly once, at the place where it belongs by sense.${strict ? ' Last time a mark or a number was lost. Check every mark and every number before you answer.' : ''}
-Each line of the input is one paragraph. Return the same number of lines in the same order, only the rewritten text.`;
+The input is paragraphs, each begins with its number: ¶1, ¶2 and so on. Return every paragraph with the same number at its start, in the same order, one line each. Never join, split or skip paragraphs. Return nothing else.`;
 }
+const PAIRS = { ru: 'Было: «Использование онлайн-платформ способствует повышению доступности знаний». Стало: «С онлайн-платформами до знаний проще добраться».\nБыло: «Таким образом, можно сделать вывод о том, что данный метод является эффективным». Стало: «Метод работает».\nБыло: «Важно отметить, что цены демонстрируют тенденцию к росту». Стало: «Цены растут».', en: 'Before: "The use of online platforms contributes to increased accessibility of knowledge." After: "Online platforms make knowledge easier to reach."\nBefore: "It can therefore be concluded that the method is an effective one." After: "The method works."\nBefore: "It is important to note that prices demonstrate a tendency towards growth." After: "Prices are rising."' };
+/** Paragraphs of the answer by their numbers. */
+export function split(text, n) { const out = Array(n).fill(''), m = [...text.matchAll(/¶\s*(\d+)[.):]?\s*/g)]; m.forEach((x, i) => { const k = +x[1] - 1; if (k >= 0 && k < n && !out[k]) out[k] = text.slice(x.index + x[0].length, m[i + 1]?.index ?? text.length).replace(/\s*\n\s*/g, ' ').trim(); }); if (n === 1 && !m.length) out[0] = text.replace(/\s*\n\s*/g, ' ').trim(); return out; }
 const reply = (r) => String(r?.choices?.[0]?.message?.content ?? r?.response ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-/** One piece: paragraphs in, paragraphs out. ok: false means that a paragraph is returned as it was. */
+/** One piece: paragraphs in, paragraphs out. ok: false means that a paragraph is returned as it was. What failed together is asked for again one by one. */
 export async function rewrite(run, { lines, lang, tone, force, size, keep, heat = 0 }) {
-  const out = lines.map((t) => ({ t, ok: false })); let used = 0, left = lines.map((_, i) => i);
-  for (let go = 0; go < 2 && left.length; go++) {
-    const hid = left.map((i) => lines[i]).map((t) => t.replace(/\s*\n\s*/g, ' ')); let k = 0; const M = hid.map((t) => { const m = mask(t, keep); const from = k; k += m.kept.length; return { from, kept: m.kept, text: m.text.replace(/⟦(\d+)⟧/g, (_, n) => `⟦${+n + from}⟧`) }; }), src = M.map((m) => m.text).join('\n');
-    const r = await run({ messages: [{ role: 'system', content: prompt({ lang, tone, force, size, strict: go > 0 }) }, { role: 'user', content: src }], temperature: Math.min(1, { light: .4, mid: .7, strong: .9 }[force] + heat), max_completion_tokens: Math.min(6000, 400 + src.length), chat_template_kwargs: { enable_thinking: false } });
-    used += r?.usage ? cost(r.usage.prompt_tokens || 0, r.usage.completion_tokens || 0) : cost(src.length / 2.5 + 400, src.length / 2.5); const got = reply(r).split(/\n+/).map((x) => x.trim()).filter(Boolean); if (got.length !== M.length) { if (M.length > 1 && go === 0) continue; if (M.length > 1) break; got.splice(0, got.length, got.join(' ')); }
-    const next = []; M.forEach((m, j) => { const i = left[j], x = unmask(got[j].replace(/⟦(\d+)⟧/g, (_, n) => `⟦${+n - m.from}⟧`), m.kept), n = numbers(lines[i], x.text), ratio = x.text.length / lines[i].length; if (x.lost.length || n.miss.length || n.extra.length || ratio < .45 || ratio > 1.9 || /⟦|⟧/.test(x.text)) next.push(i); else out[i] = { t: x.text, ok: true }; }); left = next;
-  }
-  return { out, used };
+  const out = lines.map((t) => ({ t, ok: false })); let used = 0;
+  const ask1 = async (list, strict) => {
+    let k = 0; const M = list.map((i) => { const m = mask(lines[i].replace(/\s*\n\s*/g, ' '), keep), from = k; k += m.kept.length; return { i, from, kept: m.kept, text: m.text.replace(/⟦(\d+)⟧/g, (_, n) => `⟦${+n + from}⟧`) }; }), src = M.map((m, j) => `¶${j + 1} ${m.text}`).join('\n');
+    const r = await run({ messages: [{ role: 'system', content: prompt({ lang, tone, force, size, strict }) }, { role: 'user', content: src }], temperature: Math.min(1, { light: .4, mid: .75, strong: .95 }[force] + heat - (strict ? .25 : 0)), max_completion_tokens: Math.min(6000, 400 + src.length), chat_template_kwargs: { enable_thinking: false } });
+    used += r?.usage ? cost(r.usage.prompt_tokens || 0, r.usage.completion_tokens || 0) : cost(src.length / 2.5 + 400, src.length / 2.5); const got = split(reply(r), M.length);
+    M.forEach((m, j) => { if (!got[j]) return; const x = unmask(got[j].replace(/⟦(\d+)⟧/g, (_, n) => `⟦${+n - m.from}⟧`), m.kept), n = numbers(lines[m.i], x.text), ratio = x.text.length / lines[m.i].length; if (!(x.lost.length || n.miss.length || n.extra.length || ratio < .4 || ratio > 1.9 || /⟦|⟧|¶/.test(x.text))) out[m.i] = { t: x.text, ok: true }; });
+  };
+  await ask1(lines.map((_, i) => i), false); const left = out.map((x, i) => (x.ok ? -1 : i)).filter((i) => i >= 0); await Promise.all(left.map((i) => ask1([i], true))); return { out, used };
 }
 const enc = new TextEncoder(), hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 export const sha = async (s) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
