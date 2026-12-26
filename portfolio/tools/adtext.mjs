@@ -57,6 +57,8 @@ export function adPrivacy(body, loc, brand) {
 }
 // One sentence for sites that show Adsterra only (no Google): the pop-up and one native block.
 const NOTE = {
+  tw: '本網站顯示 Adsterra 廣告，可能使用 Cookie。您可以在瀏覽器設定中封鎖或刪除 Cookie。', sl: 'Ta stran prikazuje oglase Adsterra, ki lahko uporabljajo piškotke. Piškotke lahko blokirate ali izbrišete v nastavitvah brskalnika.',
+  ur: 'اس سائٹ پر Adsterra کے اشتہارات ہیں جو کوکیز استعمال کر سکتے ہیں۔ آپ براؤزر کی ترتیبات میں کوکیز روک یا حذف کر سکتے ہیں۔', fil: 'Nagpapakita ang site na ito ng mga ad ng Adsterra na maaaring gumamit ng cookies. Maaari mong i-block o burahin ang cookies sa settings ng iyong browser.',
   en: 'This site shows Adsterra ads, which may use cookies. You can block or delete cookies in your browser settings.', ru: 'На сайте есть реклама Adsterra, она может использовать cookie. Cookie можно запретить или удалить в настройках браузера.',
   uk: 'На сайті є реклама Adsterra, вона може використовувати cookie. Cookie можна заборонити або видалити в налаштуваннях браузера.', kk: 'Сайтта Adsterra жарнамасы бар, ол cookie қолдануы мүмкін. Cookie-ді браузер баптауларында тыйып немесе өшіруге болады.',
   es: 'Este sitio muestra anuncios de Adsterra, que pueden usar cookies. Puedes bloquearlas o borrarlas en tu navegador.', pt: 'Este site exibe anúncios da Adsterra, que podem usar cookies. Você pode bloqueá-los ou apagá-los no navegador.',

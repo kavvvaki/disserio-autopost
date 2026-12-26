@@ -65,7 +65,7 @@ export default {
    ],
    [
     "Niebieska skała z wodą w środku",
-    "Następnie pojawia się ringwudyt. W 2014 roku w brazylijskim diamencie znaleziono jego ziarno, które zawierało około 1% wody uwięzionej w krysztale."
+    "Następnie pojawia się ringwoodyt. W 2014 roku w brazylijskim diamencie znaleziono jego ziarno, które zawierało około 1% wody uwięzionej w krysztale."
    ],
    [
     "Najpowszechniejszy minerał na Ziemi",
@@ -240,7 +240,7 @@ export default {
    [
     "Strefa przejściowa",
     "410 do 660 km",
-    "Olivin zmienia się w wadsleyit, a następnie w niebieski ringwoodit. Trzęsienia ziemi prawie nigdy nie zaczynają się głębiej."
+    "Oliwin zmienia się w wadsleyit, a następnie w niebieski ringwoodyt. Trzęsienia ziemi prawie nigdy nie zaczynają się głębiej."
    ],
    [
     "Płaszcz dolny",
@@ -287,7 +287,7 @@ export default {
    [
     "Obrazy",
     [
-     "Kamienne jądro to rysunek. Kolory odpowiadają prawdziwym minerałom: olivin jest zielony, ringwoodit niebieski. W prawdziwym płaszczu wszystko świeci od ciepła."
+     "Kamienne jądro to rysunek. Kolory odpowiadają prawdziwym minerałom: oliwin jest zielony, ringwoodit niebieski. W prawdziwym płaszczu wszystko świeci od ciepła."
     ]
    ]
   ]

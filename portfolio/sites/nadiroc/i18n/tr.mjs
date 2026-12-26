@@ -65,7 +65,7 @@ export default {
    ],
    [
     "İçinde su olan mavi kaya",
-    "Sırada ringvudit gelir. 2014 yılında Brezilya menşeli bir elmasın içinde, kristale hapsolmuş yaklaşık yüzde bir oranında su bulundu."
+    "Sırada ringwoodit gelir. 2014 yılında Brezilya menşeli bir elmasın içinde, kristale hapsolmuş yaklaşık yüzde bir oranında su bulundu."
    ],
    [
     "Dünyadaki en yaygın mineral",
@@ -240,7 +240,7 @@ export default {
    [
     "Geçiş bölgesi",
     "410 ile 660 km arası",
-    "Olivin, wadsleyit ve ardından mavi ringwooditeye dönüşür. Depremler neredeyse hiç daha derinde başlamaz."
+    "Olivin, wadsleyit ve ardından mavi ringwoodite dönüşür. Depremler neredeyse hiç daha derinde başlamaz."
    ],
    [
     "Alt manto",

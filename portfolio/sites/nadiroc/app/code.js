@@ -1,0 +1,4 @@
+/** Result code of the class quiz: questions, answers and a check digit, so that a typo or an invented code does not pass. No names, nothing is stored. */
+const sum = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+export const encode = (set, ans) => { const bits = ans.map((x) => (x ? 1 : 0)).join(''), n = parseInt(`1${bits}`, 2).toString(36).toUpperCase(); return `${n}-${(sum(`${set.join()}|${bits}`) % 46656).toString(36).toUpperCase().padStart(3, '0')}`; };
+export const decode = (set, code) => { const m = /^\s*([0-9a-z]+)\s*-\s*([0-9a-z]{3})\s*$/i.exec(code); if (!m) return null; const bits = parseInt(m[1], 36).toString(2).slice(1); return bits.length === set.length && (sum(`${set.join()}|${bits}`) % 46656).toString(36).toUpperCase().padStart(3, '0') === m[2].toUpperCase() ? [...bits].filter((x) => x === '1').length : null; };

@@ -10,13 +10,14 @@ test('order of preference', () => {
   assert.equal(pickLocale({ acceptLanguage: 'zh-CN', country: 'CN' }, L), 'en');
   assert.equal(pickLocale({ cookie: 'lang=xx', acceptLanguage: '', country: '' }, L), 'en');
 });
+test('Traditional Chinese goes to /tw/ where a site has it, else to the Simplified page', () => { assert.equal(pickLocale({ acceptLanguage: 'zh-TW,zh;q=0.9' }, ['en', 'zh', 'tw']), 'tw'); assert.equal(pickLocale({ acceptLanguage: 'zh-HK' }, ['en', 'zh']), 'zh'); assert.equal(pickLocale({ acceptLanguage: 'zh-CN' }, ['en', 'zh', 'tw']), 'zh'); assert.equal(pickLocale({ acceptLanguage: 'tl' }, ['en', 'fil']), 'fil'); });
 test('country table and root script are valid', () => {
   assert.ok(Object.keys(COUNTRY_LANGS).length > 130);
   assert.doesNotThrow(() => new Function(rootScript(L)));
 });
 
 test('a page in a foreign language offers the visitor their own, once and without a redirect', () => {
-  assert.equal(Object.keys(OFFER).length, 40); assert.doesNotThrow(() => new Function(rememberScript)); assert.doesNotMatch(rememberScript, /location\.(replace|assign|href\s*=)/);
+  assert.equal(Object.keys(OFFER).length, 43); assert.doesNotThrow(() => new Function(rememberScript)); assert.doesNotMatch(rememberScript, /location\.(replace|assign|href\s*=)/);
   const run = (lang, langs, alts, cookie = '') => { const made = []; const el = () => ({ style: {}, setAttribute() {}, append() {}, remove() {} });
     const doc = { cookie, documentElement: { lang }, addEventListener() {}, querySelector: (q) => { const l = /hreflang="(\w+)"/.exec(q)[1]; return alts.includes(l) ? { href: `https://x.disserio.com/${l}/a/` } : null; }, createElement: (t) => { const e = el(); e.t = t; made.push(e); return e; }, body: { append() { made.shown = true; } } };
     new Function('document', 'navigator', 'localStorage', 'location', rememberScript)(doc, { languages: langs }, { getItem: () => null, setItem() {} }, { search: '', hash: '' }); return made.shown ? made.find((e) => e.t === 'a') : null; };
