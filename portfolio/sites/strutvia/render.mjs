@@ -47,14 +47,12 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', scr
 <body class="p-${page}"><a class="skip" href="#main">${esc(U.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}" aria-label="Strutvia">${MARK}<b>Strutvia</b></a><nav class="nav">${main}</nav><div class="tr">
 <details class="drop lang"><summary>${ico('globe')}<span class="vh">${esc(U.lang)}: ${NATIVE[loc]}</span><b>${loc.toUpperCase()}</b></summary><div>${langs}</div></details>${page === 'build' ? `<button type="button" class="round helpb" aria-label="${esc(X.nav.help)}">${ico('help')}</button>` : `<a class="round" href="${urls.page(loc, 'why')}" aria-label="${esc(X.nav.help)}">${ico('help')}</a>`}<details class="drop menu"><summary><span class="vh">${esc(U.menu)}</span><i></i></summary><div>${main}${foot}</div></details></div></header>
-<main id="main">${body}</main>${siteAds(page === 'build' ? QUIET_CFG : CFG, loc, path)}
+<main id="main">${body}</main>${siteAds(CFG, loc, path)}
 <footer><div><p>${esc(U.foot)}</p><nav>${main.replace(/<button.*?<\/button>/, '')}${foot}</nav></div></footer>
 ${cfg ? `<script type="application/json" id="sv-config">${json(cfg)}</script>` : ''}${script ? `<script type="module" src="${assets[script]}"></script>` : ''}
 <script>addEventListener('click',function(e){document.querySelectorAll('details.drop[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>
 </body></html>`;
 }
-// The workshop keeps the labelled blocks under the field but has no pop-up: it would open over the drawing and the test (owner's brief, 26.12.2026, 7.3).
-const QUIET_CFG = { ...CFG, ads: { adsterra: { ...CFG.ads.adsterra, social: undefined } } };
 const crumbs = (ctx, a) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Strutvia', urls.home(ctx.loc)], ...a].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ctx.origin + u })) });
 
 const SRC = [['Wikipedia: 1915 Çanakkale Bridge', 'https://en.wikipedia.org/wiki/1915_%C3%87anakkale_Bridge'], ['Wikipedia: longest cable-stayed spans', 'https://en.wikipedia.org/wiki/List_of_longest_cable-stayed_bridge_spans'], ['Wikipedia: longest arch spans', 'https://en.wikipedia.org/wiki/List_of_longest_arch_bridge_spans'], ['Wikipedia: Quebec Bridge', 'https://en.wikipedia.org/wiki/Quebec_Bridge'], ['Wikipedia: Ikitsuki Bridge', 'https://en.wikipedia.org/wiki/Ikitsuki_Bridge']];
