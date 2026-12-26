@@ -55,7 +55,7 @@ export default {
   "once": "1回",
   "weekly": "毎週",
   "daily": "営業日ごと",
-  "planned": "この会議の回数",
+  "planned": "この会議1回分",
   "perYear": "年間",
   "perPerson": "一人当たり",
   "reset": "リセット",

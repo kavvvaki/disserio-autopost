@@ -4,6 +4,7 @@ import { PHRASES as CORE } from '../phrases.mjs';
 import { MORE } from '../phrases-more.mjs';
 import { addPack } from '../words/pack.mjs';
 import { BUZZ, REPLIES, BINGO, KPI, REVIEW, CRISES, INTERVIEW } from '../tools.mjs';
+import { grow } from '../tools-more.mjs';
 import { startStack } from './stack.js';
 import { drawCard, speaker, dailySeed } from './extras.js';
 initTheme('cbs.theme3', { dark: '#0b1022', light: '#f4f5fb' });
@@ -11,6 +12,7 @@ initTheme('cbs.theme3', { dark: '#0b1022', light: '#f4f5fb' });
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cfg = JSON.parse($('#cbs-config').textContent); const { loc, L } = cfg; if (cfg.pack) addPack(loc, cfg.pack); if (cfg.more) MORE.forEach((p) => { p[loc] = cfg.more[p.slug]; });
+grow(loc, { BINGO, KPI, INTERVIEW, CRISES });
 const PHRASES = [...CORE, ...MORE].filter((p) => p[loc]);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -181,9 +183,9 @@ if (rev) {
 // ---------- interview ----------
 const iv = $('[data-iv]');
 if (iv) {
-  const Q = INTERVIEW[loc]; const I = L.interview; let i = 0, score = 0;
+  const deck = () => shuffle(INTERVIEW[loc]).slice(0, 8); let Q = deck(); const I = L.interview; let i = 0, score = 0;
   const show = () => {
-    if (i >= Q.length) { mark('interview'); const pct = Math.round((score / (Q.length * 5)) * 100); const res = I.results[Math.min(3, Math.floor(pct / 25.01))]; iv.innerHTML = `<div class="iv-result"><p class="tr-label">${esc(I.result)}</p><p class="iv-pct">${pct}%</p><h3>${esc(res[0])}</h3><p>${esc(res[1])}</p><button class="btn primary" type="button" data-iv-again>${esc(I.again)}</button></div>`; $('[data-iv-again]', iv).onclick = () => { i = 0; score = 0; show(); }; if (pct >= 75) confetti(); return; }
+    if (i >= Q.length) { mark('interview'); const pct = Math.round((score / (Q.length * 5)) * 100); const res = I.results[Math.min(3, Math.floor(pct / 25.01))]; iv.innerHTML = `<div class="iv-result"><p class="tr-label">${esc(I.result)}</p><p class="iv-pct">${pct}%</p><h3>${esc(res[0])}</h3><p>${esc(res[1])}</p><button class="btn primary" type="button" data-iv-again>${esc(I.again)}</button></div>`; $('[data-iv-again]', iv).onclick = () => { i = 0; score = 0; Q = deck(); show(); }; if (pct >= 75) confetti(); return; }
     const [q, ans] = Q[i]; iv.innerHTML = `<p class="tr-label">${esc(fill(I.q, { n: i + 1, t: Q.length }))}</p><div class="iv-bar"><i style="width:${(i / Q.length) * 100}%"></i></div><h3 class="iv-q">${esc(q)}</h3><div class="iv-answers">${shuffle(ans).map(([a, s]) => `<button class="btn ghost" type="button" data-s="${s}">${esc(a)}</button>`).join('')}</div>`;
     $$('[data-s]', iv).forEach((b) => b.addEventListener('click', () => { score += +b.dataset.s; i++; show(); }));
   };
@@ -195,7 +197,7 @@ $$('[data-crisis]').forEach((box) => {
   const d = new Date(); const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5); const text = CRISES[loc][((day % CRISES[loc].length) + CRISES[loc].length) % CRISES[loc].length];
   $('[data-crisis-text]', box).textContent = text; const at = $('[data-crisis-date]', box); if (at) at.textContent = d.toLocaleDateString(loc, { day: 'numeric', month: 'long' });
   const next = $('[data-crisis-next]', box); if (next) { const tick = () => { const n = new Date(); const m = Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 60000); next.textContent = fill(U.crisis.next, { t: `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}` }); }; tick(); setInterval(tick, 20000); }
-  const old = $('[data-crisis-old]'); if (old) old.innerHTML = Array.from({ length: CRISES[loc].length - 1 }, (_, i) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i - 1), n = day - i - 1, c = CRISES[loc]; return `<li><time>${x.toLocaleDateString(loc, { day: 'numeric', month: 'long' })}</time><span>${esc(c[((n % c.length) + c.length) % c.length])}</span></li>`; }).join('');
+  const old = $('[data-crisis-old]'); if (old) old.innerHTML = Array.from({ length: Math.min(11, CRISES[loc].length - 1) }, (_, i) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i - 1), n = day - i - 1, c = CRISES[loc]; return `<li><time>${x.toLocaleDateString(loc, { day: 'numeric', month: 'long' })}</time><span>${esc(c[((n % c.length) + c.length) % c.length])}</span></li>`; }).join('');
   const sh = $('[data-crisis-share]', box); if (sh) sh.addEventListener('click', async () => { mark('crisis'); const url = location.href; try { if (navigator.share) return await navigator.share({ title: L.crisis.h1, text, url }); await navigator.clipboard.writeText(`${text} ${url}`); sh.textContent = '✓'; } catch {} });
 });
 

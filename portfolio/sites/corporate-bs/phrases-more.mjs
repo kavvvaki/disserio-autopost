@@ -1,6 +1,7 @@
 // More of the phrasebook. English and Russian are written here; other languages come from more/i18n/<language>.mjs ({ slug: { p, m, r } }) and
 // a language without a phrase simply does not list it, so a new phrase never takes a whole language off the site.
 const P = (slug, cat, tox, en, ru) => ({ slug, cat, tox, en: { p: en[0], m: en[1], r: en[2] }, ru: { p: ru[0], m: ru[1], r: ru[2] } });
+import { THIRD } from './phrases-third.mjs';
 export const MORE = [
   P('camera-on', 'meetings', 45, ['Cameras on, please.', 'I need to see that you are suffering too.', 'Sure. Could we keep the camera part to the first ten minutes?'], ['Включите, пожалуйста, камеры.', 'Мне нужно видеть, что вам тоже плохо.', 'Хорошо. Давайте с камерами первые десять минут, а дальше по желанию?']),
   P('you-are-on-mute', 'meetings', 10, ['You’re on mute.', 'We enjoyed that part the most.', 'Thanks! The short version is this…'], ['У вас выключен микрофон.', 'Эта часть нам понравилась больше всего.', 'Спасибо! Если коротко, то…']),
@@ -84,4 +85,5 @@ export const MORE = [
   P('equity', 'money', 50, ['We offer equity instead of a higher salary.', 'One hundredth of a future that may not come.', 'What share is it, on what terms, and what is it worth now?'], ['Вместо высокой зарплаты предлагаем долю.', 'Сотую часть будущего, которое может не наступить.', 'Какая доля, на каких условиях и сколько она стоит сейчас?']),
   P('tighten-belts', 'money', 60, ['We all need to tighten our belts.', 'The director’s new car is grey this time.', 'I understand. Which costs are being cut first?'], ['Нам всем нужно затянуть пояса.', 'У директора новая машина, на этот раз серая.', 'Понимаю. Какие расходы сокращаем первыми?']),
   P('delayed-payment', 'money', 80, ['There’s a slight delay with payroll.', 'Your salary is now a loan to the company.', 'On what date exactly will it be paid? Please confirm in writing.'], ['Небольшая задержка с зарплатой.', 'Теперь вы бесплатно кредитуете компанию.', 'Назовите, пожалуйста, точную дату выплаты письмом.']),
+  ...THIRD,
 ];

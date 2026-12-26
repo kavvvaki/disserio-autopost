@@ -55,7 +55,7 @@ export default {
   "once": "一次",
   "weekly": "每周",
   "daily": "每个工作日",
-  "planned": "此类会议次数",
+  "planned": "一次这样的会议",
   "perYear": "每年",
   "perPerson": "人均",
   "reset": "重置",

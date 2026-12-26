@@ -45,7 +45,7 @@ export default {
   "day": "Fraza dnia",
   "topics": "Popularne tematy",
   "topicsAll": "Wszystkie frazy",
-  "langs": "{n} języki",
+  "langs": "Języki: {n}",
   "langsLead": "Sugerujemy język na podstawie ustawień Twojej przeglądarki i zapamiętujemy Twój wybór."
  },
  "cost": {

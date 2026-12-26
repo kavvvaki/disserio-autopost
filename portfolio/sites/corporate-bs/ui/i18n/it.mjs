@@ -67,7 +67,7 @@ export default {
  },
  "book": {
   "search": "Cerca una frase",
-  "none": "Nulla di trovato. Prova un'altra parola."
+  "none": "Nessun risultato. Prova un'altra parola."
  },
  "jobs": {
   "copy": "Copia le domande",
