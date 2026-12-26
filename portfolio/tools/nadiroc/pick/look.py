@@ -2,7 +2,7 @@
 import io, json, os, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
-UA = {'User-Agent': 'NadirocBot/1.0 (https://nadiroc.disserio.com; support@disserio.com)'}; O = 'portfolio/tools/nadiroc/pick/out'; os.makedirs(O, exist_ok=True)
+UA = {'User-Agent': 'NadirocBot/1.0 (https://nadiroc.disserio.com; support@disserio.com)'}; O = 'portfolio/tools/nadiroc/pick/found'; os.makedirs(O, exist_ok=True)
 def get(u):
     for _ in range(3):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()

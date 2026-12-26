@@ -19,7 +19,7 @@ jobs:
       - if: always()
         run: |
           git config user.name "data-bot"; git config user.email "noreply@anthropic.com"
-          git add portfolio/tools/nadiroc/pick/out
+          git add portfolio/tools/nadiroc/pick/found
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "Nadiroc: free material"
           git push -q origin HEAD:claude/nadiroc-data
