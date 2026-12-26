@@ -1,0 +1,72 @@
+{
+"goods/book": {
+"by": "Ch. Maderthoner",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Old_Books_01.JPG"
+},
+"goods/chicken": {
+"by": "gran",
+"lic": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg"
+},
+"goods/chip": {
+"by": "Credits : PD Photo.org",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Computer_sound_card01.JPEG"
+},
+"goods/cocoa": {
+"by": "",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cocoa_bean_roasted2.jpg"
+},
+"goods/cotton": {
+"by": "Microrao",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cotton_plant_1.jpg"
+},
+"goods/ev": {
+"by": "Syced",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Electric_charging_of_Tokyo_Gas_car_2.jpg"
+},
+"goods/perfume": {
+"by": "Takkk",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Perfume_set_from_Sovjetunio_cca_1965.jpg"
+},
+"goods/rice": {
+"by": "JoabJacob",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Rice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg"
+},
+"goods/shrimp": {
+"by": "W.carter",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:A_heap_of_shrimp_shells_on_a_plate_in_Tuntorp_1.jpg"
+},
+"goods/solar": {
+"by": "ChristofferRiemer",
+"lic": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:As_solar_firmengebaude.jpg"
+},
+"goods/watch": {
+"by": "Gausanchennai",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Wrist_watch_1.jpg"
+},
+"goods/xmas": {
+"by": "Jennifer C.",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:String_of_tinsel_on_Christmas_tree.jpg"
+},
+"way/mine": {
+"by": "Calistemon",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sunrise_Dam_Gold_Mine_open_pit_06.jpg"
+},
+"way/roast": {
+"by": "Robert-brook",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:A_Toper_coffee_roasting_machine.jpg"
+}
+}
