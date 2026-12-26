@@ -59,6 +59,16 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Ginger_(29114).jpg"
 },
+"scent/grass": {
+"by": "نمير أبو منشار",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Green_grass_with_dew_drops.jpg"
+},
+"scent/hero": {
+"by": "Arches National Park",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Sheltered_from_wind_%26_rain,_a_seedling_takes_root_in_mature_biological_soil_crust._(8094885204).jpg"
+},
 "scent/lavender": {
 "by": "Steffen Bauer SaatPilot",
 "lic": "CC BY 4.0",
@@ -84,6 +94,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Closeup_of_an_Aleppo_Pine_branch,_Malta_2.jpg"
 },
+"scent/puddle": {
+"by": "KNOW MALTA by Peter Grima",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:RAIN_DROPS_(3029827142).jpg"
+},
 "scent/rain": {
 "by": "Inge Maria ingemusic",
 "lic": "CC0",
@@ -103,6 +118,11 @@
 "by": "MarcusObal",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:FIRE_01.JPG"
+},
+"scent/soil": {
+"by": "Shixart1985",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Red_plastic_garden_tool_placed_upright_in_soil_in_an_outdoor_garden.jpg"
 },
 "scent/storm": {
 "by": "Mathias Krumbholz",
