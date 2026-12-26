@@ -1,15 +1,15 @@
 import { $, C, T, esc, fill, num, pct } from './common.js';
 import { ERAS } from '../engine/time.mjs';
 import { inCity } from '../engine/geo.mjs';
-import { pick, plain, shard } from '../engine/parts.mjs';
+import { both, plain, shard } from '../engine/parts.mjs';
 import { ages } from '../engine/osm.mjs';
 import { dated, get } from './live.js';
 // Any place of the world next to the four city files: years of the national register or of OpenStreetMap around the centre.
-const files = new Map(), rows = (s) => { const k = shard(s); if (!files.has(k)) files.set(k, get(`/w/${k}.json`).catch(() => [])); return files.get(k); };
+const files = new Map(), rows = (s) => { const k = shard(s); if (!files.has(k)) files.set(k, get(`/w/${k}.json`).catch(() => [])); return files.get(k); }, native = () => { if (!C.names) return []; if (!files.has('own')) files.set('own', get(C.names).catch(() => { files.delete('own'); return []; })); return files.get('own'); };
 let land = (c) => c; try { const d = new Intl.DisplayNames([C.lang], { type: 'region' }); land = (c) => { try { return d.of(c); } catch { return c; } }; } catch { /* codes instead of names */ }
 const q = $('#q'), box = $('#hits'), out = $('#mine'); let hits = [], list = [], turn = 0;
 const draw = () => { box.innerHTML = hits.map((h, i) => `<li role="option" data-i="${i}"><b>${esc(h.t)}</b><span>${esc(h.s)}</span></li>`).join(''); box.hidden = !hits.length; q.setAttribute('aria-expanded', String(!!hits.length)); };
-q.oninput = async () => { const me = ++turn, s = q.value; hits = /^[a-z0-9]{2}/.test(plain(s)) ? pick(await rows(s), s, 8).map((r) => ({ t: r[0], s: land(r[2]), p: [r[4], r[3]] })) : []; if (me === turn) draw(); };
+q.oninput = async () => { const me = ++turn, s = q.value, lat = /^[a-z0-9]{2}/.test(plain(s)); const [a, b] = plain(s).length > 1 || s.trim().length > 1 ? await Promise.all([native(), lat ? rows(s) : []]) : [[], []]; if (me !== turn) return; hits = both(a, b, s, 8).map((r) => ({ t: r[0], s: r[6] ? `${r[6]}, ${land(r[2])}` : land(r[2]), p: [r[4], r[3]] })); draw(); };
 const keep = () => history.replaceState(null, '', list.length ? `#c=${list.map((x) => [encodeURIComponent(x.t), ...x.p.map((v) => v.toFixed(4))].join(',')).join(';')}` : location.pathname);
 async function add(h) {
   if (list.length > 3 || list.some((x) => Math.hypot(x.p[0] - h.p[0], x.p[1] - h.p[1]) < .01)) return; const id = inCity(h.p[0], h.p[1]); if (id) { $(`#c-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } const own = C.more.find((m) => Math.hypot((m[1] - h.p[1]), (m[2] - h.p[0]) * .7) < .035); list.push(h); keep(); const e = document.createElement('article'); e.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h2>${esc(h.t)}</h2><button class="rm" aria-label="${esc(C.A.unsave)}: ${esc(h.t)}">×</button></div><p role="status">${esc(C.A.loading)}</p>`; e.querySelector('.rm').onclick = () => { list = list.filter((x) => x !== h); e.remove(); keep(); }; out.append(e);

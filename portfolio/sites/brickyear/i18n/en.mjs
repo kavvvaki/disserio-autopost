@@ -23,4 +23,5 @@ export default {
     terms: ['Terms', ['You are free to use the site, show it in lessons and link to it.', 'Posters are for personal use. Keep the line with the sources: the data licences ask for it.', 'Years and heights come from public registers and may contain mistakes. Do not use them for buying, building or legal decisions without checking the register itself.']],
     contact: ['Contact', ['Questions, mistakes, new cities: info@soavtor.org.']],
   },
+ "land": {"title": "{c}: how old are its cities? {k} cities compared", "description": "{n} buildings with a known year in {k} cities of {c}: which city is the oldest, which is the newest, building by building.", "h": "{c}: cities by age", "lead": "{k} cities, {n} buildings with a known year. Press a city to open its 3D map.", "cols": ["City", "Buildings", "Half are older than", "Before 1900", "Since 1990"], "dec": "All these cities by decade", "sort": "Oldest first", "all": "Countries"},
 };

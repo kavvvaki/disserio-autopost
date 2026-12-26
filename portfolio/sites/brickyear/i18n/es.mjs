@@ -331,5 +331,6 @@ export default {
     "Preguntas, errores, nuevas ciudades: info@soavtor.org."
    ]
   ]
- }
+ },
+ "land": {"title": "{c}: ¿qué edad tienen sus ciudades? {k} ciudades comparadas", "description": "{n} edificios con año conocido en {k} ciudades ({c}): cuál es la más antigua y cuál la más nueva, casa por casa.", "h": "{c}: ciudades por edad", "lead": "{k} ciudades, {n} edificios con año conocido. Pulse una ciudad para abrir su mapa 3D.", "cols": ["Ciudad", "Edificios", "La mitad es anterior a", "Antes de 1900", "Desde 1990"], "dec": "Todas estas ciudades por décadas", "sort": "Primero las más antiguas", "all": "Países"},
 };

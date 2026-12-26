@@ -331,5 +331,6 @@ export default {
     "Questions, erreurs, nouvelles villes : info@soavtor.org."
    ]
   ]
- }
+ },
+ "land": {"title": "{c} : quel âge ont les villes ? {k} villes comparées", "description": "{n} bâtiments d'année connue dans {k} villes ({c}) : laquelle est la plus ancienne, laquelle est la plus récente, maison par maison.", "h": "{c} : les villes par âge", "lead": "{k} villes, {n} bâtiments d'année connue. Choisissez une ville pour ouvrir sa carte 3D.", "cols": ["Ville", "Bâtiments", "La moitié date d'avant", "Avant 1900", "Depuis 1990"], "dec": "Toutes ces villes par décennie", "sort": "Les plus anciennes d'abord", "all": "Pays"},
 };
