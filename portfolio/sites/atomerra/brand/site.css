@@ -24,3 +24,6 @@ footer{background:var(--ink);color:var(--milk);padding:50px var(--pad) 60px}foot
 
 .nums{padding-block:0 clamp(50px,6vw,100px)}.nums h2{margin:0 0 20px}.nums h3{margin:34px 0 12px}.n3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 40px}.n3 p{margin:0;font-size:19px}.n3 b{display:block;font-size:clamp(34px,4vw,58px);line-height:1.1}.n3 sup{font-size:.5em}
 .nums .bar{display:flex;height:34px;border-radius:17px;overflow:hidden}.nums table{border-collapse:collapse;margin:18px 0;min-width:min(100%,520px)}.nums th,.nums td{text-align:start;padding:10px 24px 10px 0;border-bottom:2px solid #15131a1f}.nums p{max-width:70ch}
+
+/* narrow phones: long language names shrink, the menu button always stays on the screen */
+@media (max-width:400px){.top{gap:8px;padding-inline:14px}.logo{min-width:0;gap:6px;font-size:21px;flex:0 1 auto}.top .drop:not(.menu){flex:0 1 auto;min-width:0}.top .drop:not(.menu) summary{display:block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:10px;font-size:14px}.top .menu{flex:none}}

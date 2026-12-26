@@ -20,3 +20,6 @@
 @media (max-height:760px) and (max-width:900px){.stop h2{font-size:44px}.stop p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#ball{display:none}}
 .live .adx{position:relative;z-index:5}.live .adx:not(.adx-mid){background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-32px -100vmax -8px)}
+
+/* narrow phones: long language names shrink, the menu button always stays on the screen */
+@media (max-width:400px){.top{gap:8px;padding-inline:14px}.logo{min-width:0;gap:6px;font-size:21px;flex:0 1 auto}.top .drop:not(.menu){flex:0 1 auto;min-width:0}.top .drop:not(.menu) summary{display:block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:10px;font-size:14px}.top .menu{flex:none}}

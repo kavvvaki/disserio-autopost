@@ -27,3 +27,5 @@ ol.prose{padding-inline-start:22px}ol.prose li{margin:8px 0}
 .shelf{scroll-padding-inline:max(20px,calc((100% - 1280px)/2))}
 .f0{top:36%}
 @media (max-width:560px){.wallet{padding:6px 8px 9px;flex:none}.wallet b{font-size:.76rem;letter-spacing:-.05em}.logo b{white-space:nowrap;font-size:.8rem}.logo svg{width:26px}.f0{top:26%}}
+@media (max-width:400px){.top-in,.top .wrap{gap:6px}.logo b{font-size:.72rem}.logo svg{width:22px}.wallet small{display:none}.wallet b{font-size:.68rem}}
+@media (max-width:340px){.logo b{display:none}}

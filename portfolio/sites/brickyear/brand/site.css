@@ -46,3 +46,6 @@ footer{background:var(--ink);color:var(--cream);padding:46px 0 60px}footer nav{d
 /* no 3D in this browser: a still view of Amsterdam instead of an empty field, and the note below the picture's middle */
 .map.still{background:linear-gradient(90deg,#e5472d 0,#e5472dcc 22%,#e5472d00 45%),linear-gradient(0deg,#e5472d 0,#e5472d 26%,#e5472d00 48%),url(/town.webp) 60% 20%/cover no-repeat}.map.still canvas{display:none}#map.still~#msg,#map.still #msg{inset:auto 24px 260px auto;max-width:300px;text-align:start;background:var(--g);padding:8px 12px}
 @media (min-width:900px){body.p-home,body.p-town{--offer:150px 24px auto auto}}
+
+/* narrow phones: long language names shrink, the menu button always stays on the screen */
+@media (max-width:400px){.top{gap:8px;padding-inline:14px}.logo{min-width:0;gap:6px;font-size:21px;flex:0 1 auto}.top .drop:not(.menu){flex:0 1 auto;min-width:0}.top .drop:not(.menu) summary{display:block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:10px;font-size:14px}.top .menu{flex:none}}

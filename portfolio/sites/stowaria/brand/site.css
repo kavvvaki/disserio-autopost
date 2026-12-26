@@ -35,3 +35,6 @@ main>section:not(.hero,.about,.duo,.wide){padding:80px 0}.two{display:grid;grid-
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 @media (max-width:899px){body{--offer:124px 12px auto auto}}
+
+/* narrow phones: long language names shrink, the menu button always stays on the screen */
+@media (max-width:400px){.top{gap:8px;padding-inline:14px}.logo{min-width:0;gap:6px;font-size:21px;flex:0 1 auto}.top .drop:not(.menu){flex:0 1 auto;min-width:0}.top .drop:not(.menu) summary{display:block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:10px;font-size:14px}.top .menu{flex:none}}

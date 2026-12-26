@@ -45,3 +45,6 @@ footer{background:var(--ink);color:var(--cream);padding:44px max(20px,calc((100%
 #ans{gap:12px}#ans button{padding:18px 8px;border-radius:22px}#x b,#ans b{font-size:30px;overflow-wrap:anywhere}#ans .sil{height:100px}#x .sil{height:150px}#res{grid-template-columns:1fr;gap:16px;text-align:center}#mini{width:240px;margin:auto}#field{height:62svh}.desk .w{display:grid}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 .adx{position:relative;z-index:11}
+
+/* narrow phones: long language names shrink, the menu button always stays on the screen */
+@media (max-width:400px){.top{gap:8px;padding-inline:14px}.logo{min-width:0;gap:6px;font-size:21px;flex:0 1 auto}.top .drop:not(.menu){flex:0 1 auto;min-width:0}.top .drop:not(.menu) summary{display:block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:10px;font-size:14px}.top .menu{flex:none}}
