@@ -11,6 +11,7 @@ def get(u, h={}, tries=2):
     print('fail', err, flush=True); return None
 def search(q):
     out = []
+    if q.startswith('commons:'): time.sleep(1); return commons(q[8:])
     if PX:
         d = get('https://api.pexels.com/v1/search?' + urllib.parse.urlencode({'query': q, 'per_page': 6}), {'Authorization': PX})
         for p in json.loads(d or b'{}').get('photos', []): out.append({'id': f"px{p['id']}", 'small': p['src']['medium'], 'big': p['src']['large2x'], 'by': p['photographer'], 'url': p['url']})
