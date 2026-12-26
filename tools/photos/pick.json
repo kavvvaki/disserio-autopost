@@ -22,5 +22,9 @@
 "atomerra/scent/rain": 5,
 "atomerra/scent/mint": 0,
 "atomerra/scent/smoke": 2,
-"atomerra/scent/apple": 4
+"atomerra/scent/apple": 4,
+"atomerra/scent/grass": 4,
+"atomerra/scent/hero": 0,
+"atomerra/scent/soil": 2,
+"atomerra/scent/puddle": 1
 }
