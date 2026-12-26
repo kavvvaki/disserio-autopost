@@ -1,1 +1,1037 @@
-{}
+{
+"stowaria/goods/coffee": {
+"q": "commons:coffee beans",
+"c": []
+},
+"stowaria/goods/tea": {
+"q": "commons:tea plantation leaves",
+"c": []
+},
+"stowaria/goods/sugar": {
+"q": "commons:sugar cubes",
+"c": []
+},
+"stowaria/goods/honey": {
+"q": "commons:honey jar",
+"c": []
+},
+"stowaria/goods/chocolate": {
+"q": "commons:chocolate bar pieces",
+"c": []
+},
+"stowaria/goods/cocoa": {
+"q": "commons:cocoa pods beans",
+"c": [
+{
+"id": "wm41471674",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Cocoa_beans_in_cocoa_pod_at_El_Trapiche%2C_Costa_Rica.jpg/330px-Cocoa_beans_in_cocoa_pod_at_El_Trapiche%2C_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Cocoa_beans_in_cocoa_pod_at_El_Trapiche%2C_Costa_Rica.jpg/1280px-Cocoa_beans_in_cocoa_pod_at_El_Trapiche%2C_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Aude",
+"url": "https://commons.wikimedia.org/wiki/File:Cocoa_beans_in_cocoa_pod_at_El_Trapiche,_Costa_Rica.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm203732690",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Cocoa_Pods_%28Theobroma_cacao%29.jpg/330px-Cocoa_Pods_%28Theobroma_cacao%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Cocoa_Pods_%28Theobroma_cacao%29.jpg/1280px-Cocoa_Pods_%28Theobroma_cacao%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Sannidhishetty",
+"url": "https://commons.wikimedia.org/wiki/File:Cocoa_Pods_(Theobroma_cacao).jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm152195430",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cocoa_bean_roasted2.jpg/330px-Cocoa_bean_roasted2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cocoa_bean_roasted2.jpg/1280px-Cocoa_bean_roasted2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "",
+"url": "https://commons.wikimedia.org/wiki/File:Cocoa_bean_roasted2.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm62647230",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Industries_of_War_-_Candy_-_AT_THE_SOURCE_OF_CHOCOLATE._Harvesting_cocoa_beans_in_Ecuador%2C_for_American_market._Each_pod_is_filled_with_beans_-_NARA_-_31486536.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Industries_of_War_-_Candy_-_AT_THE_SOURCE_OF_CHOCOLATE._Harvesting_cocoa_beans_in_Ecuador%2C_for_American_market._Each_pod_is_filled_with_beans_-_NARA_-_31486536.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Unknown authorUnknown author or not provided",
+"url": "https://commons.wikimedia.org/wiki/File:Industries_of_War_-_Candy_-_AT_THE_SOURCE_OF_CHOCOLATE._Harvesting_cocoa_beans_in_Ecuador,_for_American_market._Each_pod_is_filled_with_beans_-_NARA_-_31486536.jpg",
+"lic": "Public domain"
+},
+{
+"id": "wm32165990",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/National_Cocoa_advisor_Dr_John_Konan_counts_the_number_of_beans_in_a_cocoa_pod._%2810708819954%29.jpg/330px-National_Cocoa_advisor_Dr_John_Konan_counts_the_number_of_beans_in_a_cocoa_pod._%2810708819954%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/National_Cocoa_advisor_Dr_John_Konan_counts_the_number_of_beans_in_a_cocoa_pod._%2810708819954%29.jpg/1280px-National_Cocoa_advisor_Dr_John_Konan_counts_the_number_of_beans_in_a_cocoa_pod._%2810708819954%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Irene Scott/AusAID",
+"url": "https://commons.wikimedia.org/wiki/File:National_Cocoa_advisor_Dr_John_Konan_counts_the_number_of_beans_in_a_cocoa_pod._(10708819954).jpg",
+"lic": "CC BY 2.0"
+},
+{
+"id": "wm32166804",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Hadasha_Kebu_eats_a_cocoa_beans_fresh_from_the_pod._%2810699713996%29.jpg/330px-Hadasha_Kebu_eats_a_cocoa_beans_fresh_from_the_pod._%2810699713996%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Hadasha_Kebu_eats_a_cocoa_beans_fresh_from_the_pod._%2810699713996%29.jpg/1280px-Hadasha_Kebu_eats_a_cocoa_beans_fresh_from_the_pod._%2810699713996%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Department of Foreign Affairs and Trade",
+"url": "https://commons.wikimedia.org/wiki/File:Hadasha_Kebu_eats_a_cocoa_beans_fresh_from_the_pod._(10699713996).jpg",
+"lic": "CC BY 2.0"
+}
+]
+},
+"stowaria/goods/banana": {
+"q": "commons:bananas bunch",
+"c": []
+},
+"stowaria/goods/orange": {
+"q": "commons:oranges fruit",
+"c": []
+},
+"stowaria/goods/apple": {
+"q": "commons:red apples",
+"c": []
+},
+"stowaria/goods/avocado": {
+"q": "commons:avocado halves",
+"c": []
+},
+"stowaria/goods/grape": {
+"q": "commons:grapes bunch vineyard",
+"c": []
+},
+"stowaria/goods/almond": {
+"q": "commons:almonds",
+"c": []
+},
+"stowaria/goods/tomato": {
+"q": "commons:tomatoes",
+"c": []
+},
+"stowaria/goods/fries": {
+"q": "commons:french fries",
+"c": []
+},
+"stowaria/goods/rice": {
+"q": "commons:rice grains",
+"c": [
+{
+"id": "wm11202403",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Rice_grains_%28IRRI%29.jpg/330px-Rice_grains_%28IRRI%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Rice_grains_%28IRRI%29.jpg/1280px-Rice_grains_%28IRRI%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "IRRI Images",
+"url": "https://commons.wikimedia.org/wiki/File:Rice_grains_(IRRI).jpg",
+"lic": "CC BY 2.0"
+},
+{
+"id": "wm163320065",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Rice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg/330px-Rice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Rice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg/1280px-Rice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "JoabJacob",
+"url": "https://commons.wikimedia.org/wiki/File:Rice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm167709439",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Rice_grain_sprouted.jpg/330px-Rice_grain_sprouted.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Rice_grain_sprouted.jpg/1280px-Rice_grain_sprouted.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Inspiron 15 3000",
+"url": "https://commons.wikimedia.org/wiki/File:Rice_grain_sprouted.jpg",
+"lic": "CC BY 4.0"
+},
+{
+"id": "wm73836320",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Rice_grains_for_seeds.jpg/330px-Rice_grains_for_seeds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Rice_grains_for_seeds.jpg/1280px-Rice_grains_for_seeds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Gaurav Dhwaj Khadka",
+"url": "https://commons.wikimedia.org/wiki/File:Rice_grains_for_seeds.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm119056490",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Defective_rice_grains.jpg/330px-Defective_rice_grains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Defective_rice_grains.jpg/1280px-Defective_rice_grains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Chouk Khmer",
+"url": "https://commons.wikimedia.org/wiki/File:Defective_rice_grains.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm155864703",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Mushqbudji_rice_grains_close-up.jpg/330px-Mushqbudji_rice_grains_close-up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Mushqbudji_rice_grains_close-up.jpg/1280px-Mushqbudji_rice_grains_close-up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Zahoor Ahmad Reshi",
+"url": "https://commons.wikimedia.org/wiki/File:Mushqbudji_rice_grains_close-up.jpg",
+"lic": "CC0"
+}
+]
+},
+"stowaria/goods/wheat": {
+"q": "commons:wheat field ears",
+"c": []
+},
+"stowaria/goods/noodles": {
+"q": "commons:instant noodles",
+"c": []
+},
+"stowaria/goods/pepper": {
+"q": "commons:black peppercorns",
+"c": []
+},
+"stowaria/goods/beef": {
+"q": "commons:raw beef steak",
+"c": []
+},
+"stowaria/goods/chicken": {
+"q": "commons:raw chicken meat",
+"c": [
+{
+"id": "wm29132644",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Raw_chicken.jpg/330px-Raw_chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Raw_chicken.jpg/1280px-Raw_chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Bhaskaranaidu",
+"url": "https://commons.wikimedia.org/wiki/File:Raw_chicken.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm58066793",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/HK_MK_%E9%87%91%E7%94%B2%E9%9F%93%E5%9C%8B%E6%96%99%E7%90%86_Gold_Beetle_Korean_Restaurant_food_raw_chicken_meat_April_2017_IX1.jpg/330px-HK_MK_%E9%87%91%E7%94%B2%E9%9F%93%E5%9C%8B%E6%96%99%E7%90%86_Gold_Beetle_Korean_Restaurant_food_raw_chicken_meat_April_2017_IX1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/HK_MK_%E9%87%91%E7%94%B2%E9%9F%93%E5%9C%8B%E6%96%99%E7%90%86_Gold_Beetle_Korean_Restaurant_food_raw_chicken_meat_April_2017_IX1.jpg/1280px-HK_MK_%E9%87%91%E7%94%B2%E9%9F%93%E5%9C%8B%E6%96%99%E7%90%86_Gold_Beetle_Korean_Restaurant_food_raw_chicken_meat_April_2017_IX1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Kowk Shiuamlams",
+"url": "https://commons.wikimedia.org/wiki/File:HK_MK_%E9%87%91%E7%94%B2%E9%9F%93%E5%9C%8B%E6%96%99%E7%90%86_Gold_Beetle_Korean_Restaurant_food_raw_chicken_meat_April_2017_IX1.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm153019797",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Uncooked_raw_kung_pao_chicken.jpg/330px-Uncooked_raw_kung_pao_chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Uncooked_raw_kung_pao_chicken.jpg/1280px-Uncooked_raw_kung_pao_chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Fumikas Sagisavas",
+"url": "https://commons.wikimedia.org/wiki/File:Uncooked_raw_kung_pao_chicken.jpg",
+"lic": "CC0"
+},
+{
+"id": "wm10216823",
+"small": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Raw_chicken_thighs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "gran",
+"url": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
+"lic": "CC BY 3.0"
+},
+{
+"id": "wm101300880",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Raw_leg_chicken_quarters.jpg/330px-Raw_leg_chicken_quarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Raw_leg_chicken_quarters.jpg/1280px-Raw_leg_chicken_quarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Baoothersks",
+"url": "https://commons.wikimedia.org/wiki/File:Raw_leg_chicken_quarters.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm31284776",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Raw_chicken_for_sale.jpg/330px-Raw_chicken_for_sale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Raw_chicken_for_sale.jpg/1280px-Raw_chicken_for_sale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "ProjectManhattan",
+"url": "https://commons.wikimedia.org/wiki/File:Raw_chicken_for_sale.jpg",
+"lic": "CC BY-SA 3.0"
+}
+]
+},
+"stowaria/goods/salmon": {
+"q": "commons:salmon fillet",
+"c": []
+},
+"stowaria/goods/shrimp": {
+"q": "commons:shrimp prawns",
+"c": [
+{
+"id": "wm129495256",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/A_heap_of_shrimp_shells_on_a_plate_in_Tuntorp_1.jpg/330px-A_heap_of_shrimp_shells_on_a_plate_in_Tuntorp_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/A_heap_of_shrimp_shells_on_a_plate_in_Tuntorp_1.jpg/1280px-A_heap_of_shrimp_shells_on_a_plate_in_Tuntorp_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "W.carter",
+"url": "https://commons.wikimedia.org/wiki/File:A_heap_of_shrimp_shells_on_a_plate_in_Tuntorp_1.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm146520013",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Gambas_Al_Ajillo_%28Spanish_Garlic_Shrimp%29.jpg/330px-Gambas_Al_Ajillo_%28Spanish_Garlic_Shrimp%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Gambas_Al_Ajillo_%28Spanish_Garlic_Shrimp%29.jpg/1280px-Gambas_Al_Ajillo_%28Spanish_Garlic_Shrimp%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Banej",
+"url": "https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm195205355",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Red_Lobster%27s_Endless_Shrimp_04.jpg/330px-Red_Lobster%27s_Endless_Shrimp_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Red_Lobster%27s_Endless_Shrimp_04.jpg/1280px-Red_Lobster%27s_Endless_Shrimp_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Harrison Keely",
+"url": "https://commons.wikimedia.org/wiki/File:Red_Lobster%27s_Endless_Shrimp_04.jpg",
+"lic": "CC BY 4.0"
+},
+{
+"id": "wm195205358",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Red_Lobster%27s_Endless_Shrimp_05.jpg/330px-Red_Lobster%27s_Endless_Shrimp_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Red_Lobster%27s_Endless_Shrimp_05.jpg/1280px-Red_Lobster%27s_Endless_Shrimp_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Harrison Keely",
+"url": "https://commons.wikimedia.org/wiki/File:Red_Lobster%27s_Endless_Shrimp_05.jpg",
+"lic": "CC BY 4.0"
+},
+{
+"id": "wm195205344",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Red_Lobster%27s_Endless_Shrimp_02.jpg/330px-Red_Lobster%27s_Endless_Shrimp_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Red_Lobster%27s_Endless_Shrimp_02.jpg/1280px-Red_Lobster%27s_Endless_Shrimp_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Harrison Keely",
+"url": "https://commons.wikimedia.org/wiki/File:Red_Lobster%27s_Endless_Shrimp_02.jpg",
+"lic": "CC BY 4.0"
+},
+{
+"id": "wm156966987",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Shrimp_head_served_at_Japanese_food_restaurant_in_Shinbashi.jpg/330px-Shrimp_head_served_at_Japanese_food_restaurant_in_Shinbashi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Shrimp_head_served_at_Japanese_food_restaurant_in_Shinbashi.jpg/1280px-Shrimp_head_served_at_Japanese_food_restaurant_in_Shinbashi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Syced",
+"url": "https://commons.wikimedia.org/wiki/File:Shrimp_head_served_at_Japanese_food_restaurant_in_Shinbashi.jpg",
+"lic": "CC0"
+}
+]
+},
+"stowaria/goods/cheese": {
+"q": "commons:cheese wheels",
+"c": []
+},
+"stowaria/goods/sunoil": {
+"q": "commons:sunflower oil bottle",
+"c": []
+},
+"stowaria/goods/olive": {
+"q": "commons:olive oil olives",
+"c": []
+},
+"stowaria/goods/palm": {
+"q": "commons:oil palm fruit",
+"c": []
+},
+"stowaria/goods/wine": {
+"q": "commons:red wine barrels",
+"c": []
+},
+"stowaria/goods/beer": {
+"q": "commons:beer glasses",
+"c": []
+},
+"stowaria/goods/tshirt": {
+"q": "commons:folded t-shirts",
+"c": []
+},
+"stowaria/goods/jeans": {
+"q": "commons:blue jeans denim",
+"c": []
+},
+"stowaria/goods/sneakers": {
+"q": "commons:sneakers shoes",
+"c": []
+},
+"stowaria/goods/coat": {
+"q": "commons:winter jacket",
+"c": []
+},
+"stowaria/goods/cotton": {
+"q": "commons:cotton plant boll",
+"c": [
+{
+"id": "wm68777353",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cotton_boll_maturing_on_Bobby_Byrd%27s_cotton_plant_in_Hale_County_near_Plainview%2C_Texas._%2824490395753%29.jpg/330px-Cotton_boll_maturing_on_Bobby_Byrd%27s_cotton_plant_in_Hale_County_near_Plainview%2C_Texas._%2824490395753%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cotton_boll_maturing_on_Bobby_Byrd%27s_cotton_plant_in_Hale_County_near_Plainview%2C_Texas._%2824490395753%29.jpg/1280px-Cotton_boll_maturing_on_Bobby_Byrd%27s_cotton_plant_in_Hale_County_near_Plainview%2C_Texas._%2824490395753%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "USDA NRCS Texas",
+"url": "https://commons.wikimedia.org/wiki/File:Cotton_boll_maturing_on_Bobby_Byrd%27s_cotton_plant_in_Hale_County_near_Plainview,_Texas._(24490395753).jpg",
+"lic": "Public domain"
+},
+{
+"id": "wm68777308",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Cotton_boll_begins_to_open_as_plant_matures_during_2010_crop_year_--_Lubbock%2C_Texas._%2824749585999%29.jpg/330px-Cotton_boll_begins_to_open_as_plant_matures_during_2010_crop_year_--_Lubbock%2C_Texas._%2824749585999%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Cotton_boll_begins_to_open_as_plant_matures_during_2010_crop_year_--_Lubbock%2C_Texas._%2824749585999%29.jpg/1280px-Cotton_boll_begins_to_open_as_plant_matures_during_2010_crop_year_--_Lubbock%2C_Texas._%2824749585999%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "USDA NRCS Texas",
+"url": "https://commons.wikimedia.org/wiki/File:Cotton_boll_begins_to_open_as_plant_matures_during_2010_crop_year_--_Lubbock,_Texas._(24749585999).jpg",
+"lic": "Public domain"
+},
+{
+"id": "wm202967135",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cotton_plant_1.jpg/330px-Cotton_plant_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cotton_plant_1.jpg/1280px-Cotton_plant_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Microrao",
+"url": "https://commons.wikimedia.org/wiki/File:Cotton_plant_1.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm44304832",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Cotton_plant%2C_Ware_County%2C_GA%2C_US.jpg/330px-Cotton_plant%2C_Ware_County%2C_GA%2C_US.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Cotton_plant%2C_Ware_County%2C_GA%2C_US.jpg/1280px-Cotton_plant%2C_Ware_County%2C_GA%2C_US.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Bubba73 (Jud McCranie)",
+"url": "https://commons.wikimedia.org/wiki/File:Cotton_plant,_Ware_County,_GA,_US.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm30874924",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Cotton_plant_from_Imperial%2C_California%2C_ca.1925_%28CHS-2694%29.jpg/330px-Cotton_plant_from_Imperial%2C_California%2C_ca.1925_%28CHS-2694%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Cotton_plant_from_Imperial%2C_California%2C_ca.1925_%28CHS-2694%29.jpg/1280px-Cotton_plant_from_Imperial%2C_California%2C_ca.1925_%28CHS-2694%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Unknown authorUnknown author",
+"url": "https://commons.wikimedia.org/wiki/File:Cotton_plant_from_Imperial,_California,_ca.1925_(CHS-2694).jpg",
+"lic": "Public domain"
+},
+{
+"id": "wm37917179",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Cotton_plants.jpg/330px-Cotton_plants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Cotton_plants.jpg/1280px-Cotton_plants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Mokkie",
+"url": "https://commons.wikimedia.org/wiki/File:Cotton_plants.jpg",
+"lic": "CC BY-SA 4.0"
+}
+]
+},
+"stowaria/goods/sunglasses": {
+"q": "commons:sunglasses",
+"c": []
+},
+"stowaria/goods/umbrella": {
+"q": "commons:umbrellas",
+"c": []
+},
+"stowaria/goods/watch": {
+"q": "commons:wrist watch",
+"c": [
+{
+"id": "wm17105137",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Sonata_wrist_watch.jpg/330px-Sonata_wrist_watch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Sonata_wrist_watch.jpg/1280px-Sonata_wrist_watch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Joydeep",
+"url": "https://commons.wikimedia.org/wiki/File:Sonata_wrist_watch.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm112327550",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/US_Polo_Wrist_Watch.jpg/330px-US_Polo_Wrist_Watch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/US_Polo_Wrist_Watch.jpg/1280px-US_Polo_Wrist_Watch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "RJ Raawat",
+"url": "https://commons.wikimedia.org/wiki/File:US_Polo_Wrist_Watch.jpg",
+"lic": "CC BY 4.0"
+},
+{
+"id": "wm76256958",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Wrist_watch_1.jpg/330px-Wrist_watch_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Wrist_watch_1.jpg/1280px-Wrist_watch_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Gausanchennai",
+"url": "https://commons.wikimedia.org/wiki/File:Wrist_watch_1.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm126182499",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Wrist_Watch_2.jpg/330px-Wrist_Watch_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Wrist_Watch_2.jpg/1280px-Wrist_Watch_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Smk1002",
+"url": "https://commons.wikimedia.org/wiki/File:Wrist_Watch_2.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm84104474",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Analog_Wrist_Watch.jpg/330px-Analog_Wrist_Watch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Analog_Wrist_Watch.jpg/1280px-Analog_Wrist_Watch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Aditya Oberai",
+"url": "https://commons.wikimedia.org/wiki/File:Analog_Wrist_Watch.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm122847164",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Fossil_wrist_watch_2022.jpg/330px-Fossil_wrist_watch_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Fossil_wrist_watch_2022.jpg/1280px-Fossil_wrist_watch_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Cvmontuy",
+"url": "https://commons.wikimedia.org/wiki/File:Fossil_wrist_watch_2022.jpg",
+"lic": "CC BY-SA 4.0"
+}
+]
+},
+"stowaria/goods/perfume": {
+"q": "commons:perfume bottle",
+"c": [
+{
+"id": "wm106254613",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Bottle_of_L%27Aimant_perfume_-_Coty_-1927-1.jpg/330px-Bottle_of_L%27Aimant_perfume_-_Coty_-1927-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Bottle_of_L%27Aimant_perfume_-_Coty_-1927-1.jpg/1280px-Bottle_of_L%27Aimant_perfume_-_Coty_-1927-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "DDupard",
+"url": "https://commons.wikimedia.org/wiki/File:Bottle_of_L%27Aimant_perfume_-_Coty_-1927-1.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm10043289",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Perfume_set_from_Sovjetunio_cca_1965.jpg/330px-Perfume_set_from_Sovjetunio_cca_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Perfume_set_from_Sovjetunio_cca_1965.jpg/1280px-Perfume_set_from_Sovjetunio_cca_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Takkk",
+"url": "https://commons.wikimedia.org/wiki/File:Perfume_set_from_Sovjetunio_cca_1965.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm127091557",
+"small": "https://upload.wikimedia.org/wikipedia/commons/4/46/Czech_Glass_Perfume_Bottle-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"big": "https://upload.wikimedia.org/wikipedia/commons/4/46/Czech_Glass_Perfume_Bottle-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "Tangerineduel",
+"url": "https://commons.wikimedia.org/wiki/File:Czech_Glass_Perfume_Bottle-3.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm127091556",
+"small": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Czech_Glass_Perfume_Bottle-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"big": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Czech_Glass_Perfume_Bottle-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "Tangerineduel",
+"url": "https://commons.wikimedia.org/wiki/File:Czech_Glass_Perfume_Bottle-2.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm106254451",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/A_Suma-perfume_by_Coty.1.jpg/330px-A_Suma-perfume_by_Coty.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/A_Suma-perfume_by_Coty.1.jpg/1280px-A_Suma-perfume_by_Coty.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "DDupard",
+"url": "https://commons.wikimedia.org/wiki/File:A_Suma-perfume_by_Coty.1.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm199123436",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/2025.11.29_Niemen_Stolle_Rosaline_Perfume_Bottle_02.jpg/330px-2025.11.29_Niemen_Stolle_Rosaline_Perfume_Bottle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/2025.11.29_Niemen_Stolle_Rosaline_Perfume_Bottle_02.jpg/1280px-2025.11.29_Niemen_Stolle_Rosaline_Perfume_Bottle_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Illarion Kalashnikov",
+"url": "https://commons.wikimedia.org/wiki/File:2025.11.29_Niemen_Stolle_Rosaline_Perfume_Bottle_02.jpg",
+"lic": "CC BY-SA 4.0"
+}
+]
+},
+"stowaria/goods/diamond": {
+"q": "commons:diamonds loose",
+"c": []
+},
+"stowaria/goods/phone": {
+"q": "commons:smartphone in hand",
+"c": []
+},
+"stowaria/goods/laptop": {
+"q": "commons:laptop computer desk",
+"c": []
+},
+"stowaria/goods/tv": {
+"q": "commons:television living room",
+"c": []
+},
+"stowaria/goods/headphones": {
+"q": "commons:headphones",
+"c": []
+},
+"stowaria/goods/chip": {
+"q": "commons:computer chip macro",
+"c": [
+{
+"id": "wm219088",
+"small": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Computer_sound_card01.JPEG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"big": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Computer_sound_card01.JPEG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "Credits : PD Photo.org",
+"url": "https://commons.wikimedia.org/wiki/File:Computer_sound_card01.JPEG",
+"lic": "Public domain"
+},
+{
+"id": "wm129839407",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Raspberry_Pi_Pico_top.jpg/330px-Raspberry_Pi_Pico_top.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Raspberry_Pi_Pico_top.jpg/1280px-Raspberry_Pi_Pico_top.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Phiarc",
+"url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_top.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm129839408",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Raspberry_Pi_Pico_bottom.jpg/330px-Raspberry_Pi_Pico_bottom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Raspberry_Pi_Pico_bottom.jpg/1280px-Raspberry_Pi_Pico_bottom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Phiarc",
+"url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_bottom.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm129839459",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Raspberry_Pi_Pico_top_and_bottom_composite.jpg/330px-Raspberry_Pi_Pico_top_and_bottom_composite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Raspberry_Pi_Pico_top_and_bottom_composite.jpg/1280px-Raspberry_Pi_Pico_top_and_bottom_composite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Phiarc",
+"url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_top_and_bottom_composite.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm48921824",
+"small": "https://upload.wikimedia.org/wikipedia/commons/0/05/Apparecchio_fotografico_digitale%2C_autofocus%2C_macro_-_Museo_scienza_tecnologia_Milano_14620.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"big": "https://upload.wikimedia.org/wikipedia/commons/0/05/Apparecchio_fotografico_digitale%2C_autofocus%2C_macro_-_Museo_scienza_tecnologia_Milano_14620.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "Hewlett-Packard (progettista/ costruttore)",
+"url": "https://commons.wikimedia.org/wiki/File:Apparecchio_fotografico_digitale,_autofocus,_macro_-_Museo_scienza_tecnologia_Milano_14620.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm71320962",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Intel_Underside_%2844256686%29.jpeg/330px-Intel_Underside_%2844256686%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Intel_Underside_%2844256686%29.jpeg/1280px-Intel_Underside_%2844256686%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Justin Mathews",
+"url": "https://commons.wikimedia.org/wiki/File:Intel_Underside_(44256686).jpeg",
+"lic": "CC BY 3.0"
+}
+]
+},
+"stowaria/goods/battery": {
+"q": "commons:lithium battery cells",
+"c": []
+},
+"stowaria/goods/solar": {
+"q": "commons:solar panels",
+"c": [
+{
+"id": "wm39919919",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Paneles_solares_en_Cari%C3%B1ena%2C_Espa%C3%B1a%2C_2015-01-08%2C_DD_09-12_PAN.JPG/330px-Paneles_solares_en_Cari%C3%B1ena%2C_Espa%C3%B1a%2C_2015-01-08%2C_DD_09-12_PAN.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Paneles_solares_en_Cari%C3%B1ena%2C_Espa%C3%B1a%2C_2015-01-08%2C_DD_09-12_PAN.JPG/1280px-Paneles_solares_en_Cari%C3%B1ena%2C_Espa%C3%B1a%2C_2015-01-08%2C_DD_09-12_PAN.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Diego Delso",
+"url": "https://commons.wikimedia.org/wiki/File:Paneles_solares_en_Cari%C3%B1ena,_Espa%C3%B1a,_2015-01-08,_DD_09-12_PAN.JPG",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm51019608",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ground_mounted_solar_panels.gk.jpg/330px-Ground_mounted_solar_panels.gk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ground_mounted_solar_panels.gk.jpg/1280px-Ground_mounted_solar_panels.gk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Grendelkhan",
+"url": "https://commons.wikimedia.org/wiki/File:Ground_mounted_solar_panels.gk.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm8292751",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/As_solar_firmengebaude.jpg/330px-As_solar_firmengebaude.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/As_solar_firmengebaude.jpg/1280px-As_solar_firmengebaude.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "ChristofferRiemer",
+"url": "https://commons.wikimedia.org/wiki/File:As_solar_firmengebaude.jpg",
+"lic": "CC BY 3.0"
+},
+{
+"id": "wm62013967",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Solar_panels_in_Paysand%C3%BA_Department.jpg/330px-Solar_panels_in_Paysand%C3%BA_Department.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Solar_panels_in_Paysand%C3%BA_Department.jpg/1280px-Solar_panels_in_Paysand%C3%BA_Department.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Mx. Granger",
+"url": "https://commons.wikimedia.org/wiki/File:Solar_panels_in_Paysand%C3%BA_Department.jpg",
+"lic": "CC0"
+},
+{
+"id": "wm201376670",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Solar_panels_%2888336%29.jpg/330px-Solar_panels_%2888336%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Solar_panels_%2888336%29.jpg/1280px-Solar_panels_%2888336%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Manukrishnan80",
+"url": "https://commons.wikimedia.org/wiki/File:Solar_panels_(88336).jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm181545675",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Rooftop_Solar_Panels_3KW.jpg/330px-Rooftop_Solar_Panels_3KW.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Rooftop_Solar_Panels_3KW.jpg/1280px-Rooftop_Solar_Panels_3KW.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Dr. Chinchu C.",
+"url": "https://commons.wikimedia.org/wiki/File:Rooftop_Solar_Panels_3KW.jpg",
+"lic": "CC BY 4.0"
+}
+]
+},
+"stowaria/goods/bulb": {
+"q": "commons:led light bulb",
+"c": []
+},
+"stowaria/goods/fridge": {
+"q": "commons:refrigerator kitchen",
+"c": []
+},
+"stowaria/goods/washer": {
+"q": "commons:washing machine",
+"c": []
+},
+"stowaria/goods/chair": {
+"q": "commons:wooden chair",
+"c": []
+},
+"stowaria/goods/toy": {
+"q": "commons:wooden toys",
+"c": []
+},
+"stowaria/goods/xmas": {
+"q": "commons:christmas ornaments",
+"c": [
+{
+"id": "wm115456295",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Looking_up_at_a_large_Christmas_tree.jpg/330px-Looking_up_at_a_large_Christmas_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Looking_up_at_a_large_Christmas_tree.jpg/1280px-Looking_up_at_a_large_Christmas_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "aismallard",
+"url": "https://commons.wikimedia.org/wiki/File:Looking_up_at_a_large_Christmas_tree.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm96454173",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Golden_Christmas_Tree_Ornament.jpg/330px-Golden_Christmas_Tree_Ornament.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Golden_Christmas_Tree_Ornament.jpg/1280px-Golden_Christmas_Tree_Ornament.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Noah Wulf",
+"url": "https://commons.wikimedia.org/wiki/File:Golden_Christmas_Tree_Ornament.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm141446365",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alpaca_Christmas_ornament_-_November_2023_-_Sarah_Stierch.jpg/330px-Alpaca_Christmas_ornament_-_November_2023_-_Sarah_Stierch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alpaca_Christmas_ornament_-_November_2023_-_Sarah_Stierch.jpg/1280px-Alpaca_Christmas_ornament_-_November_2023_-_Sarah_Stierch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Missvain",
+"url": "https://commons.wikimedia.org/wiki/File:Alpaca_Christmas_ornament_-_November_2023_-_Sarah_Stierch.jpg",
+"lic": "CC BY 4.0"
+},
+{
+"id": "wm126053682",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/String_of_tinsel_on_Christmas_tree.jpg/330px-String_of_tinsel_on_Christmas_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/String_of_tinsel_on_Christmas_tree.jpg/1280px-String_of_tinsel_on_Christmas_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Jennifer C.",
+"url": "https://commons.wikimedia.org/wiki/File:String_of_tinsel_on_Christmas_tree.jpg",
+"lic": "CC BY 2.0"
+},
+{
+"id": "wm24416957",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Angel_on_a_Christmas_tree_%285274608959%29.jpg/330px-Angel_on_a_Christmas_tree_%285274608959%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Angel_on_a_Christmas_tree_%285274608959%29.jpg/1280px-Angel_on_a_Christmas_tree_%285274608959%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Michal Osmenda from Brussels, Belgium",
+"url": "https://commons.wikimedia.org/wiki/File:Angel_on_a_Christmas_tree_(5274608959).jpg",
+"lic": "CC BY-SA 2.0"
+},
+{
+"id": "wm157326043",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Christmas_ornaments_on_the_tree_at_the_Duke_Street_McDonald%27s.jpg/330px-Christmas_ornaments_on_the_tree_at_the_Duke_Street_McDonald%27s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Christmas_ornaments_on_the_tree_at_the_Duke_Street_McDonald%27s.jpg/1280px-Christmas_ornaments_on_the_tree_at_the_Duke_Street_McDonald%27s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Ser Amantio di Nicolao",
+"url": "https://commons.wikimedia.org/wiki/File:Christmas_ornaments_on_the_tree_at_the_Duke_Street_McDonald%27s.jpg",
+"lic": "CC BY-SA 4.0"
+}
+]
+},
+"stowaria/goods/book": {
+"q": "commons:stack of books",
+"c": [
+{
+"id": "wm129378794",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Coffee_Table_book_stack.jpg/330px-Coffee_Table_book_stack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Coffee_Table_book_stack.jpg/1280px-Coffee_Table_book_stack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Gabbybratcher",
+"url": "https://commons.wikimedia.org/wiki/File:Coffee_Table_book_stack.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm89131143",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Stack_of_Books_for_decor.jpg/330px-Stack_of_Books_for_decor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Stack_of_Books_for_decor.jpg/1280px-Stack_of_Books_for_decor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "mycurrency.com",
+"url": "https://commons.wikimedia.org/wiki/File:Stack_of_Books_for_decor.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm182426609",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Stack_of_multicolored_books_on_a_table.jpg/330px-Stack_of_multicolored_books_on_a_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Stack_of_multicolored_books_on_a_table.jpg/1280px-Stack_of_multicolored_books_on_a_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Alexander Grey",
+"url": "https://commons.wikimedia.org/wiki/File:Stack_of_multicolored_books_on_a_table.jpg",
+"lic": "CC0"
+},
+{
+"id": "wm89108546",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Stack_of_school_books_on_top_of_a_table.jpg/330px-Stack_of_school_books_on_top_of_a_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Stack_of_school_books_on_top_of_a_table.jpg/1280px-Stack_of_school_books_on_top_of_a_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "mycurrency.com",
+"url": "https://commons.wikimedia.org/wiki/File:Stack_of_school_books_on_top_of_a_table.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm116757638",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Measuring_tape_next_to_a_stack_of_books_on_a_wooden_table._%2851145551839%29.jpg/330px-Measuring_tape_next_to_a_stack_of_books_on_a_wooden_table._%2851145551839%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Measuring_tape_next_to_a_stack_of_books_on_a_wooden_table._%2851145551839%29.jpg/1280px-Measuring_tape_next_to_a_stack_of_books_on_a_wooden_table._%2851145551839%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Nenad Stojkovic",
+"url": "https://commons.wikimedia.org/wiki/File:Measuring_tape_next_to_a_stack_of_books_on_a_wooden_table._(51145551839).jpg",
+"lic": "CC BY 2.0"
+},
+{
+"id": "wm37987842",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Old_Books_01.JPG/330px-Old_Books_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Old_Books_01.JPG/1280px-Old_Books_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Ch. Maderthoner",
+"url": "https://commons.wikimedia.org/wiki/File:Old_Books_01.JPG",
+"lic": "CC0"
+}
+]
+},
+"stowaria/goods/paper": {
+"q": "commons:toilet paper rolls",
+"c": []
+},
+"stowaria/goods/toothbrush": {
+"q": "commons:toothbrushes",
+"c": []
+},
+"stowaria/goods/candle": {
+"q": "commons:candles",
+"c": []
+},
+"stowaria/goods/flower": {
+"q": "commons:cut flowers roses market",
+"c": []
+},
+"stowaria/goods/medicine": {
+"q": "commons:medicine pills blister",
+"c": []
+},
+"stowaria/goods/piano": {
+"q": "commons:grand piano",
+"c": []
+},
+"stowaria/goods/bike": {
+"q": "commons:bicycle",
+"c": []
+},
+"stowaria/goods/tyre": {
+"q": "commons:car tyres stack",
+"c": []
+},
+"stowaria/goods/car": {
+"q": "commons:cars parking new",
+"c": [
+{
+"id": "wm14955176",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Stacked_parking_New_York_2010.jpg/330px-Stacked_parking_New_York_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Stacked_parking_New_York_2010.jpg/1280px-Stacked_parking_New_York_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Jérôme",
+"url": "https://commons.wikimedia.org/wiki/File:Stacked_parking_New_York_2010.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm148333321",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Car_Parking_for_New_Cumnock_Cemetery_-_geograph.org.uk_-_6324153.jpg/330px-Car_Parking_for_New_Cumnock_Cemetery_-_geograph.org.uk_-_6324153.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Car_Parking_for_New_Cumnock_Cemetery_-_geograph.org.uk_-_6324153.jpg/1280px-Car_Parking_for_New_Cumnock_Cemetery_-_geograph.org.uk_-_6324153.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Billy McCrorie",
+"url": "https://commons.wikimedia.org/wiki/File:Car_Parking_for_New_Cumnock_Cemetery_-_geograph.org.uk_-_6324153.jpg",
+"lic": "CC BY-SA 2.0"
+},
+{
+"id": "wm68341920",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Cars_parking_at_Shihding_Service_Area.jpg/330px-Cars_parking_at_Shihding_Service_Area.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Cars_parking_at_Shihding_Service_Area.jpg/1280px-Cars_parking_at_Shihding_Service_Area.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "芳蘭 徐芳蘭",
+"url": "https://commons.wikimedia.org/wiki/File:Cars_parking_at_Shihding_Service_Area.jpg",
+"lic": "CC BY 2.0"
+},
+{
+"id": "wm31033321",
+"small": "https://upload.wikimedia.org/wikipedia/commons/f/fb/New_York_City_parking_lot_structure_for_cars.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"big": "https://upload.wikimedia.org/wikipedia/commons/f/fb/New_York_City_parking_lot_structure_for_cars.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"by": "Tomwsulcer",
+"url": "https://commons.wikimedia.org/wiki/File:New_York_City_parking_lot_structure_for_cars.JPG",
+"lic": "CC0"
+},
+{
+"id": "wm30454266",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg/330px-New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg/1280px-New_York_City_%28New_York%2C_USA%29%2C_Manhattan_--_2012_--_6703.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Dietmar Rabich",
+"url": "https://commons.wikimedia.org/wiki/File:New_York_City_(New_York,_USA),_Manhattan_--_2012_--_6703.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm53786635",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Front_St._and_car_parking%2C_New_Westminster_-_panoramio.jpg/330px-Front_St._and_car_parking%2C_New_Westminster_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Front_St._and_car_parking%2C_New_Westminster_-_panoramio.jpg/1280px-Front_St._and_car_parking%2C_New_Westminster_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Weixi Zeng",
+"url": "https://commons.wikimedia.org/wiki/File:Front_St._and_car_parking,_New_Westminster_-_panoramio.jpg",
+"lic": "CC BY-SA 3.0"
+}
+]
+},
+"stowaria/goods/ev": {
+"q": "commons:electric car charging",
+"c": [
+{
+"id": "wm31637842",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-02.jpg/330px-Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-02.jpg/1280px-Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "CEphoto, Uwe Aranas",
+"url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-02.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm31607470",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg/330px-Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg/1280px-Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "CEphoto, Uwe Aranas",
+"url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Electric-Car-Charging-Point-at-TUV-Rheinland-01.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm27783265",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Electric_Car_recharging.jpg/330px-Electric_Car_recharging.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Electric_Car_recharging.jpg/1280px-Electric_Car_recharging.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "original: Michael Movchinedited by Felix Müller",
+"url": "https://commons.wikimedia.org/wiki/File:Electric_Car_recharging.jpg",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm82038452",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Electric_car_charging_station_in_Begumpet%2C_Hyderabad.jpg/330px-Electric_car_charging_station_in_Begumpet%2C_Hyderabad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Electric_car_charging_station_in_Begumpet%2C_Hyderabad.jpg/1280px-Electric_car_charging_station_in_Begumpet%2C_Hyderabad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "iMahesh",
+"url": "https://commons.wikimedia.org/wiki/File:Electric_car_charging_station_in_Begumpet,_Hyderabad.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm154332144",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Electric_charging_of_Tokyo_Gas_car_3.jpg/330px-Electric_charging_of_Tokyo_Gas_car_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Electric_charging_of_Tokyo_Gas_car_3.jpg/1280px-Electric_charging_of_Tokyo_Gas_car_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Syced",
+"url": "https://commons.wikimedia.org/wiki/File:Electric_charging_of_Tokyo_Gas_car_3.jpg",
+"lic": "CC0"
+},
+{
+"id": "wm154332071",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Electric_charging_of_Tokyo_Gas_car_2.jpg/330px-Electric_charging_of_Tokyo_Gas_car_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Electric_charging_of_Tokyo_Gas_car_2.jpg/1280px-Electric_charging_of_Tokyo_Gas_car_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Syced",
+"url": "https://commons.wikimedia.org/wiki/File:Electric_charging_of_Tokyo_Gas_car_2.jpg",
+"lic": "CC0"
+}
+]
+},
+"stowaria/goods/oil": {
+"q": "commons:oil pump jack sunset",
+"c": []
+},
+"stowaria/way/port": {
+"q": "commons:container port cranes",
+"c": []
+},
+"stowaria/way/ship": {
+"q": "commons:container ship sea aerial",
+"c": []
+},
+"stowaria/way/farm": {
+"q": "commons:coffee farm harvest",
+"c": []
+},
+"stowaria/way/factory": {
+"q": "commons:factory assembly line",
+"c": []
+},
+"stowaria/way/warehouse": {
+"q": "commons:warehouse shelves",
+"c": []
+},
+"stowaria/way/store": {
+"q": "commons:supermarket shelves",
+"c": []
+},
+"stowaria/way/roast": {
+"q": "commons:coffee roasting machine",
+"c": [
+{
+"id": "wm115841426",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Coffee_roasting_machine%2C_The_Roastery%2C_Coaltown_Coffee%2C_Ammanford%2C_Wales.jpg/330px-Coffee_roasting_machine%2C_The_Roastery%2C_Coaltown_Coffee%2C_Ammanford%2C_Wales.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Coffee_roasting_machine%2C_The_Roastery%2C_Coaltown_Coffee%2C_Ammanford%2C_Wales.jpg/1280px-Coffee_roasting_machine%2C_The_Roastery%2C_Coaltown_Coffee%2C_Ammanford%2C_Wales.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Vouliagmeni",
+"url": "https://commons.wikimedia.org/wiki/File:Coffee_roasting_machine,_The_Roastery,_Coaltown_Coffee,_Ammanford,_Wales.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm162991563",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/A_Toper_coffee_roasting_machine.jpg/330px-A_Toper_coffee_roasting_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/A_Toper_coffee_roasting_machine.jpg/1280px-A_Toper_coffee_roasting_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Robert-brook",
+"url": "https://commons.wikimedia.org/wiki/File:A_Toper_coffee_roasting_machine.jpg",
+"lic": "CC0"
+},
+{
+"id": "wm152963767",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Coffee_roasting_machine_at_C%C3%BAcuta%2C_Colombia.jpg/330px-Coffee_roasting_machine_at_C%C3%BAcuta%2C_Colombia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Coffee_roasting_machine_at_C%C3%BAcuta%2C_Colombia.jpg/1280px-Coffee_roasting_machine_at_C%C3%BAcuta%2C_Colombia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Rramirezj",
+"url": "https://commons.wikimedia.org/wiki/File:Coffee_roasting_machine_at_C%C3%BAcuta,_Colombia.jpg",
+"lic": "CC0"
+},
+{
+"id": "wm15889316",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Coffee_Roasting_Machine.JPG/330px-Coffee_Roasting_Machine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Coffee_Roasting_Machine.JPG/1280px-Coffee_Roasting_Machine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "RudolfSimon",
+"url": "https://commons.wikimedia.org/wiki/File:Coffee_Roasting_Machine.JPG",
+"lic": "CC BY 3.0"
+},
+{
+"id": "wm16532532",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Coffee_roasting_machine_in_Nablus_042_-_Aug_2011.jpg/330px-Coffee_roasting_machine_in_Nablus_042_-_Aug_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Coffee_roasting_machine_in_Nablus_042_-_Aug_2011.jpg/1280px-Coffee_roasting_machine_in_Nablus_042_-_Aug_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Guillaume Paumier",
+"url": "https://commons.wikimedia.org/wiki/File:Coffee_roasting_machine_in_Nablus_042_-_Aug_2011.jpg",
+"lic": "CC BY 3.0"
+},
+{
+"id": "wm36355359",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Coffee_roasting_machine.JPG/330px-Coffee_roasting_machine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Coffee_roasting_machine.JPG/1280px-Coffee_roasting_machine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Erinamukuta",
+"url": "https://commons.wikimedia.org/wiki/File:Coffee_roasting_machine.JPG",
+"lic": "CC BY-SA 4.0"
+}
+]
+},
+"stowaria/way/mine": {
+"q": "commons:open pit mine",
+"c": [
+{
+"id": "wm5213062",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Open_pit_mine.jpg/330px-Open_pit_mine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Open_pit_mine.jpg/1280px-Open_pit_mine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Irene2005",
+"url": "https://commons.wikimedia.org/wiki/File:Open_pit_mine.jpg",
+"lic": "CC BY 2.0"
+},
+{
+"id": "wm93792993",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Sunrise_Dam_Gold_Mine_open_pit_11.jpg/330px-Sunrise_Dam_Gold_Mine_open_pit_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Sunrise_Dam_Gold_Mine_open_pit_11.jpg/1280px-Sunrise_Dam_Gold_Mine_open_pit_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Calistemon",
+"url": "https://commons.wikimedia.org/wiki/File:Sunrise_Dam_Gold_Mine_open_pit_11.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm93792985",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Sunrise_Dam_Gold_Mine_open_pit_04.jpg/330px-Sunrise_Dam_Gold_Mine_open_pit_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Sunrise_Dam_Gold_Mine_open_pit_04.jpg/1280px-Sunrise_Dam_Gold_Mine_open_pit_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Calistemon",
+"url": "https://commons.wikimedia.org/wiki/File:Sunrise_Dam_Gold_Mine_open_pit_04.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm93792986",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Sunrise_Dam_Gold_Mine_open_pit_06.jpg/330px-Sunrise_Dam_Gold_Mine_open_pit_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Sunrise_Dam_Gold_Mine_open_pit_06.jpg/1280px-Sunrise_Dam_Gold_Mine_open_pit_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Calistemon",
+"url": "https://commons.wikimedia.org/wiki/File:Sunrise_Dam_Gold_Mine_open_pit_06.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm23193363",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Boron_mine_pit.jpg/330px-Boron_mine_pit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Boron_mine_pit.jpg/1280px-Boron_mine_pit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Marcin Wichary",
+"url": "https://commons.wikimedia.org/wiki/File:Boron_mine_pit.jpg",
+"lic": "CC BY 2.0"
+},
+{
+"id": "wm93792994",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Sunrise_Dam_Gold_Mine_open_pit_12.jpg/330px-Sunrise_Dam_Gold_Mine_open_pit_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Sunrise_Dam_Gold_Mine_open_pit_12.jpg/1280px-Sunrise_Dam_Gold_Mine_open_pit_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Calistemon",
+"url": "https://commons.wikimedia.org/wiki/File:Sunrise_Dam_Gold_Mine_open_pit_12.jpg",
+"lic": "CC BY-SA 4.0"
+}
+]
+},
+"stowaria/way/sew": {
+"q": "commons:garment factory sewing",
+"c": []
+},
+"stowaria/way/truck": {
+"q": "commons:truck highway cargo",
+"c": []
+},
+"stowaria/way/fishing": {
+"q": "commons:fishing boat",
+"c": []
+},
+"stowaria/way/cows": {
+"q": "commons:cattle farm",
+"c": []
+}
+}
