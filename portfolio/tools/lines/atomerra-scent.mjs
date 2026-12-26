@@ -1,0 +1,2 @@
+export const SAME = [];
+export const LINES = { de: { 'scents.lead': 'Beginnen Sie mit dem Gefühl, nicht mit einer Formel. Bei jedem Geruch sehen Sie, welche Moleküle bestätigt sind und welche nur möglich sind.', 'mol.safe': 'Sicherheitsdaten finden Sie im PubChem-Eintrag unter dem Abschnitt Sicherheit.', 'cmp.stepT': 'Sieben Paare, bei denen sich ein Molekül vor Ihren Augen in ein anderes verwandelt.', 'guess.description': 'Zehn Rätsel über bekannte Gerüche. Je weniger Hinweise Sie nutzen, desto mehr Punkte erhalten Sie.', 'guess.end': 'Sie haben {n} von {m} geschafft' } };
