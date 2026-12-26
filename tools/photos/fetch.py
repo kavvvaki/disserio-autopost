@@ -30,8 +30,15 @@ def openverse(q):  # CC0 photographs from StockSnap and rawpixel, no key needed;
         time.sleep(62)
     r = [p for p in json.loads(d or b'{}').get('results', []) if (p.get('width') or 900) >= 700]; r.sort(key=lambda p: p['source'] != 'stocksnap')
     return [{'id': f"ov{p['id']}", 'small': p['url'], 'big': p['url'], 'by': p.get('creator') or p['source'], 'url': p['foreign_landing_url'], 'lic': p['license']} for p in r[:8]]
+def ask(u):  # Commons sometimes answers 200 with an error or without results when it is busy: ask again
+    d = None
+    for k in range(5):
+        d = get(u)
+        if b'"pages"' in (d or b''): return d
+        print('empty', (d or b'')[:160], flush=True); time.sleep(12 + 15 * k)
+    return d
 def commons(q):  # Wikimedia Commons: public domain, CC0, CC BY and CC BY-SA with the author's name
-    d = get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': f'{q} filetype:bitmap filemime:jpeg', 'gsrlimit': 12, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1280})); out = []
+    d = ask('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': f'{q} filetype:bitmap filemime:jpeg', 'gsrlimit': 12, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1280})); out = []
     for p in sorted(json.loads(d or b'{}').get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99)):
         i = p['imageinfo'][0]; m = i.get('extmetadata', {}); lic = m.get('LicenseShortName', {}).get('value', '')
         if i['width'] < 900 or not re.match(r'(CC0|Public domain|CC BY( |-SA ))', lic): continue
@@ -50,7 +57,8 @@ if sys.argv[1] == 'candidates':
             for i, p in enumerate(c):
                 b = get(p['small'])
                 if b: im.paste(fit(b, 160, 160), (4 + i * 166, 18)); d.text((8 + i * 166, 20), str(i), fill='red')
-            rows.append(im)
+            if c: rows.append(im)
+            else: print('nothing for', n, flush=True)
         for s in range(0, len(rows), 12):
             part = rows[s:s + 12]; sh = Image.new('RGB', (1334, 180 * len(part)), 'white')
             for i, r in enumerate(part): sh.paste(r, (0, 180 * i))
@@ -59,7 +67,8 @@ if sys.argv[1] == 'candidates':
 else:
     C = json.load(open(f'{H}/candidates.json')); P = json.load(open(f'{H}/pick.json')); size = {'spend-it-all': (768, 768)}
     for k, i in P.items():
+        if i is None or i >= len(C.get(k, {}).get('c', [])): continue
         g, n = k.rsplit('/', 1); site, sub = (g.split('/') + [''])[:2]; dst = f"portfolio/sites/{site}/brand/img/{sub + '/' if sub else ''}{n}.webp"; p = C[k]['c'][i]
         old = Image.open(dst).size if os.path.exists(dst) else size.get(site, (960, 800)); b = get(p['big'])
         if not b: continue
-        fit(b, *old).save(dst, 'WEBP', quality=80, method=6); cf = f'portfolio/sites/{site}/brand/photos.json'; cr = json.load(open(cf)) if os.path.exists(cf) else {}; cr[f"{sub + '/' if sub else ''}{n}"] = {'by': p['by'], 'url': p['url'], 'lic': p.get('lic', '')}; json.dump(cr, open(cf, 'w'), ensure_ascii=False, indent=0, sort_keys=True); print('ok', k, flush=True)
+        os.makedirs(os.path.dirname(dst), exist_ok=True); fit(b, *old).save(dst, 'WEBP', quality=80, method=6); cf = f'portfolio/sites/{site}/brand/photos.json'; cr = json.load(open(cf)) if os.path.exists(cf) else {}; cr[f"{sub + '/' if sub else ''}{n}"] = {'by': p['by'], 'url': p['url'], 'lic': p.get('lic', '')}; json.dump(cr, open(cf, 'w'), ensure_ascii=False, indent=0, sort_keys=True); print('ok', k, flush=True)
