@@ -2709,6 +2709,47 @@
    "palette": "coral",
    "service": "snizhenie-ii",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-26T11:39+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Соберите практику в призме",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "otchet-po-praktike",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-26T11:41+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Создай мощный 10D двойник",
+   "kind": "carousel7",
+   "direction": "collage",
+   "layout": "tape",
+   "palette": "mint",
+   "service": "10d-modeli",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-26T11:43+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Сделаем работу идеальной за день",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "red",
+   "service": "dorabotka",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2952,7 +2993,10 @@
   "сделаем ваш проект ярким",
   "статью в scopus поможем",
   "освещаем вашу курсовую в срок",
-  "сессияда жарық көмек"
+  "сессияда жарық көмек",
+  "соберите практику в призме",
+  "создай мощный 10d двойник",
+  "сделаем работу идеальной за день"
  ],
  "cf_budget": {
   "day": "2026-12-26",
@@ -4555,6 +4599,39 @@
    "palette": "coral",
    "idea": "Жарқыраған кристалл тапсырманың шашыраған бөліктерін бір сәулеге жинайды",
    "headline": "Сессияда жарық көмек"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "otchet-po-praktike",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Призма собирает разрозненные части практики в яркий луч готового отчёта.",
+   "headline": "Соберите практику в призме"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "10d-modeli",
+   "direction": "collage",
+   "layout": "tape",
+   "palette": "mint",
+   "idea": "Кристальная мозаика собирает разрозненные части проекта в яркую 10D модель",
+   "headline": "Создай мощный 10D двойник"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "dorabotka",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Магнитный компас собирает разрознённые замечания и указывает путь к идеальному документу.",
+   "headline": "Сделаем работу идеальной за день"
   }
  ],
  "music": [
