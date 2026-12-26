@@ -5,3 +5,4 @@ gemini-flash-lite-latest 429
 gemma-4-31b-it 503
 gemma-4-26b-a4b-it 503
 gemma-4-26b-a4b-it The operation was aborted due to timeout
+05:17:22 gemma-4-31b-it 21/21 {"gemini-3.8-flash 429":8,"gemini-3.5-flash-lite 429":8,"gemini-flash-latest 429":8,"gemini-flash-lite-latest 429":8,"gemma-4-31b-it 503":10,"gemma-4-26b-a4b-it 503":9,"gemma-4-31b-it":1,"gemma-4-31b-it 429":0}
