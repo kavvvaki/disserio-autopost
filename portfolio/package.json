@@ -18,6 +18,7 @@
     "three": "^0.188.0"
   },
   "dependencies": {
+    "@mapbox/mapbox-gl-rtl-text": "0.3.0",
     "motion": "^15.0.3"
   }
 }

@@ -102,7 +102,7 @@ export default {
   "old": "Kayıtlardaki en eskiler",
   "tall": "En yüksekler",
   "per": "Kayıtlarda sadece yıl değil, bir dönem belirtilen {n} bina vardır. Bunlar dönemin sonunda görünür.",
-  "unk": "{n} binanın yılı bilinmiyor: bunlar koyu kırmızı ile çizilmiştir."
+  "unk": "{n} binanın yılı bilinmiyor: bunlar gri ile çizilmiştir."
  },
  "about": {
   "amsterdam": "Kanal kuşağı 17. yüzyılda düzenlenmişti ve evlerinin çoğu hâlâ ayakta duruyor. Bir sonraki büyük dalga, şehrin eski sınırlarının dışına çıktığı 1870'ten sonra geldi.",

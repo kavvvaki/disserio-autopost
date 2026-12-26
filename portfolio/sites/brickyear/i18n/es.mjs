@@ -102,7 +102,7 @@ export default {
   "old": "Los más antiguos del registro",
   "tall": "Los más altos",
   "per": "Para {n} edificios el registro solo indica un periodo, no un año. Aparecen al final de este.",
-  "unk": "El año de {n} edificios es desconocido: se muestran en rojo oscuro."
+  "unk": "El año de {n} edificios es desconocido: se muestran en gris."
  },
  "about": {
   "amsterdam": "El cinturón de canales se trazó en el siglo 17 y la mayoría de sus casas aún siguen en pie. La siguiente gran ola llegó después de 1870, cuando la ciudad se expandió más allá de sus antiguos límites.",

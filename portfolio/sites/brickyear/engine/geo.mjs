@@ -13,3 +13,5 @@ const merc = ([lon, lat]) => [(180 + lon) / 360, (180 - 180 / Math.PI * Math.log
 /** Matrix from metres of a city map to the unit square of web maps. Flat: over seven kilometres the error stays under a metre. */
 export function lay(id) { const o = merc(back(id, 0, 0)), s = REACH[id] / 2, ex = merc(back(id, s, 0)), wx = merc(back(id, -s, 0)), ny = merc(back(id, 0, s)), sy = merc(back(id, 0, -s)), k = 1 / (40075016.686 * Math.cos(MID[id][0] * Math.PI / 180)); return [(ex[0] - wx[0]) / 2 / s, (ex[1] - wx[1]) / 2 / s, 0, 0, (ny[0] - sy[0]) / 2 / s, (ny[1] - sy[1]) / 2 / s, 0, 0, 0, 0, k, 0, o[0], o[1], 0, 1]; }
 export const inCity = (lon, lat) => Object.keys(MID).find((id) => { const [x, y] = TO[id](lat, lon); return Math.abs(x) < REACH[id] && Math.abs(y) < REACH[id]; }) || '';
+/** Adds a city that is packed around its own centre, metres to the east and north of it. */
+export function place(id, lat, lon, reach = 2450) { TO[id] = flat(lon, lat); MID[id] = [lat, lon]; REACH[id] = reach; VIEW[id] = [0, 0, 2600, 0, .7]; }
