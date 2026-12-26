@@ -163,7 +163,7 @@ export default {
   },
   {
    "h": "Atom yang sama, susunan lebih rapat",
-   "t": "Pada kedalaman sekitar 410 km, tekanan menyusun ulang olivin menjadi kristal yang lebih padat, wadsleinit. Lebih dalam lagi terdapat ringwoodit biru, yang dapat menahan air di dalam kristal.",
+   "t": "Pada kedalaman sekitar 410 km, tekanan menyusun ulang olivin menjadi kristal yang lebih padat, wadsleyit. Lebih dalam lagi terdapat ringwoodit biru, yang dapat menahan air di dalam kristal.",
    "easy": "Berat batuan di atas sangat besar sehingga kristal berubah bentuk dan berubah menjadi biru.",
    "deep": "Kedalaman ini tidak sama di setiap tempat: kedalamannya berubah hingga puluhan kilometer seiring suhu. Pada tahun 2014 sebutir ringwoodit ditemukan di dalam intan dari Brasil. Butiran itu mengandung sekitar satu persen air, terikat dalam kristal dan tidak cair.",
    "q": "Apakah ada samudra pada kedalaman ini?",

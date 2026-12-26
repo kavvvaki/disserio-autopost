@@ -14,19 +14,19 @@ export default {
  },
  "home": {
   "title": "Rejse til Jordens indre: 6.371 km i et enkelt scroll",
-  "description": "Gå ned gennem Jordens virkelige lag i sand skala: skorpe, mantel, flydende ydre kerne, fast indre kerne. Dybde, varme og tryk ved hvert skridt med kilder.",
+  "description": "Gå ned gennem Jordens virkelige lag i sand skala: skorpe, kappe, flydende ydre kerne, fast indre kerne. Dybde, varme og tryk ved hvert skridt med kilder.",
   "eye": "Interaktiv rejse",
   "h1": "6.371 km.",
   "h2": "Vejen til Jordens indre",
   "lead": "Scroll ned fra græs og jord gennem stenskorpe og mantel til metalkernen. Tolv stop, cirka ti minutter.",
   "go": "Start nedstigningen",
   "now": "Du er her: {place} · {km}",
-  "globe": "Jorden med en kile skåret ud: skorpe, mantel, flydende ydre kerne, fast indre kerne. Træk for at dreje den.",
+  "globe": "Jorden med en kile skåret ud: skorpe, kappe, flydende ydre kerne, fast indre kerne. Træk for at dreje den.",
   "section": "Et snit af Jorden ved den aktuelle dybde i sand skala",
   "bar": "Hovedlag",
   "four": [
    "Skorpe",
-   "Mantel",
+   "Kappe",
    "Ydre kerne",
    "Indre kerne"
   ]
@@ -78,7 +78,7 @@ export default {
   "strata": "Bjerglag i Grand Canyon. De skrå lag forneden er meget ældre end de flade ovenfor.",
   "gabbro": "Gabbro, bjergetarten i den nedre skorpe.",
   "ship": "JOIDES Resolution, et skib der borede i havbundens videnskab.",
-  "peridotite": "Et stykke af mantlen i sort lava. De grønne korn er olivin.",
+  "peridotite": "Et stykke af kappen i sort lava. De grønne korn er olivin.",
   "olivine": "En stor olivinkrystal.",
   "diamond": "En diamant i kimberlit, bjergarten der bar den op.",
   "press": "En tidlig diamantpresse. Sådanne apparater genskaber trykket fra det indre af Jorden.",
@@ -133,7 +133,7 @@ export default {
     "Hullet nåede mantlen",
     "Lava fyldte hullet"
    ],
-   "w": "Ved omkring 180 °C lukkede stenen hullet igen. Mantlen var stadig mere end 20 km væk."
+   "w": "Ved omkring 180 °C lukkede stenen hullet igen. Kappen var stadig mere end 20 km væk."
   },
   {
    "h": "Skorpen ender",
@@ -165,7 +165,7 @@ export default {
    "h": "Samme atomer, tættere pakning",
    "t": "Ved omkring 410 km omdanner trykket olivin til en tættere krystal, wadsleyit. Dybere kommer blå ringwoodit, som kan holde vand inde i krystallen.",
    "easy": "Vægten af stenen ovenfor er så stor, at krystaller ændrer form og bliver blå.",
-   "deep": "Dybden er ikke den samme overalt: den ændrer sig med nogle tienduvis af kilometer med temperaturen. I 2014 blev et korn af ringwoodit fundet inde i en diamant fra Brasilien. Det indeholdt omkring én procent vand, bundet i krystallen og ikke flydende.",
+   "deep": "Dybden er ikke den samme overalt: den ændrer sig med nogle titals kilometer med temperaturen. I 2014 blev et korn af ringwoodit fundet inde i en diamant fra Brasilien. Det indeholdt omkring én procent vand, bundet i krystallen og ikke flydende.",
    "q": "Er der et ocean på denne dybde?",
    "a": [
     "Nej, vandet er låst inde i krystaller",
@@ -341,7 +341,7 @@ export default {
    },
    "zone": {
     "n": "Overgangszone",
-    "title": "Mantelovergangszone: 410 til 660 km",
+    "title": "Kappens overgangszone: 410 til 660 km",
     "d": "Hvorfor mineraler ændrer sig ved 410 og 660 km, hvad ringwoodit er, og hvordan vand kan gemme sig i sten.",
     "lead": "Mellem cirka 410 og 660 km bevarer klippen sin kemi, men ændrer sine krystaller. Jordskælvsbølger accelererer i to trin.",
     "s": [
@@ -461,7 +461,7 @@ export default {
    }
   },
   "f": {
-   "radius": "Jordens middelryadius",
+   "radius": "Jordens middelradius",
    "polar": "Afstand fra en pol til centrum",
    "equator": "Afstand fra ækvator til centrum",
    "kola": "Dybest borehul",
