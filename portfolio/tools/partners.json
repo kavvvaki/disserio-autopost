@@ -1,0 +1,712 @@
+{
+ "_": "Реестр партнёрок. mitgo — публичные метки владения площадкой в Mitgo/Admitad (не секрет). Что где ставить: DISSERIO/DEVELOPMENT/PARTNERS.md",
+ "mitgo": {
+  "planner.disserio.com": "03fffb9a-0bbc-4bfa-8556-9c1dd9a95e6d",
+  "meridoa.disserio.com": "f532b9e7-9a9a-4d39-aacc-259ce51896d7",
+  "gamenexus.disserio.com": "16bdd01b-9a93-4dcc-a2e0-b831ba0237f7",
+  "faunary.disserio.com": "0e7bf27f-e6ee-454e-b068-3e9a9ec95d76",
+  "stellary.disserio.com": "e2a5889c-c01a-404a-afc4-d56fb28735da",
+  "disserio.com": "4968dd25-1a39-4cea-85ba-4863716e615d"
+ },
+ "amazon": {
+  "tag": "disserio-20",
+  "_": "Блок на английских страницах (на главной не ставится). shop: сайт → [что это, зачем, запрос для поиска Amazon]. Правила: DISSERIO/DEVELOPMENT/PARTNERS.md"
+ },
+ "shop": {
+  "stellary.disserio.com": {
+   "title": "For watching the sky",
+   "items": [
+    [
+     "Beginner telescope",
+     "Shows the Moon’s craters, Saturn’s rings and Jupiter’s moons",
+     "beginner telescope 70mm astronomy"
+    ],
+    [
+     "10x50 binoculars",
+     "The easiest first step: star clusters and comets with both eyes",
+     "10x50 binoculars astronomy"
+    ],
+    [
+     "Planisphere",
+     "A paper star wheel that works without a phone or a battery",
+     "planisphere star chart"
+    ],
+    [
+     "Red light headlamp",
+     "Keeps your eyes used to the dark while you read a chart",
+     "red light headlamp astronomy"
+    ],
+    [
+     "Phone adapter for a telescope",
+     "To take a picture of the Moon through the eyepiece",
+     "telescope phone adapter"
+    ],
+    [
+     "Lunar globe",
+     "The far side of the Moon on your desk",
+     "moon globe"
+    ],
+    [
+     "Books about space",
+     "From atlases of the Solar System to stories of the missions",
+     "astronomy book solar system atlas"
+    ],
+    [
+     "Star projector",
+     "A night sky on the ceiling for a cloudy evening",
+     "star projector planetarium"
+    ]
+   ]
+  },
+  "mycora.disserio.com": {
+   "title": "For the forest and the kitchen",
+   "items": [
+    [
+     "Regional field guide",
+     "A printed guide for your area is the main safety tool",
+     "mushroom field guide identification"
+    ],
+    [
+     "Mushroom knife with a brush",
+     "Cuts the stem and cleans the cap on the spot",
+     "mushroom foraging knife brush"
+    ],
+    [
+     "Mesh foraging bag",
+     "Lets the harvest breathe and keeps your hands free",
+     "mushroom foraging mesh bag"
+    ],
+    [
+     "Hand lens 10x",
+     "Pores, gills and scales are what identification depends on",
+     "10x hand lens loupe"
+    ],
+    [
+     "Growing kit",
+     "Oyster mushrooms on a windowsill, no forest needed",
+     "oyster mushroom growing kit"
+    ],
+    [
+     "Food dehydrator",
+     "The simplest way to keep a big harvest",
+     "food dehydrator"
+    ],
+    [
+     "Spore print paper and notebook",
+     "For collecting and comparing your finds",
+     "field notebook waterproof"
+    ],
+    [
+     "Tick remover",
+     "Small, cheap and worth having in every basket",
+     "tick remover tool"
+    ]
+   ]
+  },
+  "faunary.disserio.com": {
+   "title": "For people who like animals",
+   "items": [
+    [
+     "Binoculars for wildlife",
+     "8x42 is the usual choice for birds and mammals",
+     "8x42 binoculars bird watching"
+    ],
+    [
+     "Field guides",
+     "Tracks, birds and mammals of your region on paper",
+     "animal tracks field guide"
+    ],
+    [
+     "Trail camera",
+     "Shows who visits the garden at night",
+     "trail camera wildlife"
+    ],
+    [
+     "Bird feeder",
+     "The easiest way to see wild animals every morning",
+     "bird feeder outdoor"
+    ],
+    [
+     "Bat or insect house",
+     "A home for useful neighbours",
+     "insect hotel bee house"
+    ],
+    [
+     "Animal encyclopedia",
+     "A big illustrated book for the whole family",
+     "animal encyclopedia illustrated"
+    ],
+    [
+     "Realistic animal figures",
+     "Accurate models for a shelf or a lesson",
+     "realistic animal figures"
+    ],
+    [
+     "Pet first aid kit",
+     "Good to have before you need it",
+     "pet first aid kit"
+    ]
+   ]
+  },
+  "planner.disserio.com": {
+   "title": "For measuring and arranging",
+   "items": [
+    [
+     "Laser distance meter",
+     "Measures a room in a minute, alone",
+     "laser distance meter"
+    ],
+    [
+     "Furniture sliders",
+     "Move a wardrobe without scratching the floor",
+     "furniture sliders"
+    ],
+    [
+     "Painter’s tape",
+     "Mark the outline of a sofa on the floor before you buy it",
+     "painters tape"
+    ],
+    [
+     "Under-bed storage",
+     "Uses the space that is usually empty",
+     "under bed storage"
+    ],
+    [
+     "Floating shelves",
+     "Storage that takes no floor",
+     "floating shelves"
+    ],
+    [
+     "Stud finder",
+     "Shows where it is safe to hang something heavy",
+     "stud finder"
+    ],
+    [
+     "Floor lamp",
+     "Changes a room more than new furniture does",
+     "floor lamp living room"
+    ],
+    [
+     "Anti-tip furniture anchors",
+     "Fix tall furniture to the wall, above all with children at home",
+     "furniture anchors anti tip"
+    ]
+   ]
+  },
+  "tintory.disserio.com": {
+   "title": "For working with colour",
+   "items": [
+    [
+     "Colour wheel",
+     "A pocket tool for mixing and matching",
+     "color wheel artist"
+    ],
+    [
+     "Watercolour set",
+     "To try a palette on paper, not only on a screen",
+     "watercolor paint set"
+    ],
+    [
+     "Alcohol markers",
+     "Quick sketches with even fill",
+     "alcohol markers set"
+    ],
+    [
+     "Colour swatch book",
+     "Real samples to hold against a wall or fabric",
+     "color swatch book"
+    ],
+    [
+     "Books on colour",
+     "Theory and history from classics of the subject",
+     "color theory book"
+    ],
+    [
+     "Paint sample brushes",
+     "For test patches before you paint the whole wall",
+     "paint sample brush set"
+    ],
+    [
+     "Daylight lamp",
+     "Shows colours as they are, even in the evening",
+     "daylight lamp desk art"
+    ],
+    [
+     "Gouache set",
+     "Dense, flat colour that forgives mistakes",
+     "gouache paint set"
+    ]
+   ]
+  },
+  "amoria.disserio.com": {
+   "title": "For the big day and after it",
+   "items": [
+    [
+     "Wedding planner book",
+     "Lists, dates and budgets on paper",
+     "wedding planner book organizer"
+    ],
+    [
+     "Guest book",
+     "For wishes you will read again in ten years",
+     "wedding guest book"
+    ],
+    [
+     "Photo album",
+     "Pictures live longer when they are printed",
+     "wedding photo album"
+    ],
+    [
+     "Card box",
+     "Keeps cards and envelopes in one place",
+     "wedding card box"
+    ],
+    [
+     "Fairy lights",
+     "The cheapest way to change a hall",
+     "fairy lights wedding decor"
+    ],
+    [
+     "Emergency kit",
+     "Pins, thread and plasters for the dress and the shoes",
+     "wedding day emergency kit"
+    ],
+    [
+     "Ring box",
+     "For the ceremony and the photos",
+     "wedding ring box"
+    ],
+    [
+     "Question cards for couples",
+     "A calm evening of talking without phones",
+     "couples conversation cards"
+    ]
+   ]
+  },
+  "onomia.disserio.com": {
+   "title": "For the new name",
+   "items": [
+    [
+     "Baby memory book",
+     "First smile, first word, first step",
+     "baby memory book"
+    ],
+    [
+     "Baby name books",
+     "To compare on paper and mark favourites",
+     "baby name book"
+    ],
+    [
+     "Personalised blanket",
+     "A name on something they will keep",
+     "personalized baby blanket name"
+    ],
+    [
+     "Wooden name puzzle",
+     "The first word a child learns to read",
+     "wooden name puzzle personalized"
+    ],
+    [
+     "Milestone cards",
+     "For photos month by month",
+     "baby milestone cards"
+    ],
+    [
+     "Hand and footprint kit",
+     "They will never be this small again",
+     "baby handprint footprint kit"
+    ],
+    [
+     "Calligraphy pens",
+     "To write the name by hand on cards",
+     "calligraphy pens beginner"
+    ],
+    [
+     "Books on the history of names",
+     "Where names come from and how they travel",
+     "book history of names etymology"
+    ]
+   ]
+  },
+  "normallife.disserio.com": {
+   "title": "For ordinary life",
+   "items": [
+    [
+     "Weekly planner pad",
+     "One page, seven days, no app",
+     "weekly planner pad"
+    ],
+    [
+     "Label maker",
+     "Order you can read",
+     "label maker"
+    ],
+    [
+     "Document organiser",
+     "All the important papers in one folder",
+     "document organizer folder"
+    ],
+    [
+     "Kitchen timer",
+     "For focus, eggs and short breaks",
+     "kitchen timer visual"
+    ],
+    [
+     "Habit tracker",
+     "A small tick a day",
+     "habit tracker journal"
+    ],
+    [
+     "Desk organiser",
+     "A place for every pen",
+     "desk organizer"
+    ],
+    [
+     "Rubber stamps",
+     "For anyone who misses real paperwork",
+     "self inking stamp approved"
+    ],
+    [
+     "Home tool kit",
+     "For the jobs that wait for “someday”",
+     "home tool kit"
+    ]
+   ]
+  },
+  "corporatebs.disserio.com": {
+   "title": "Gifts for people who have meetings",
+   "items": [
+    [
+     "Funny office mug",
+     "“This meeting could have been an email”",
+     "this meeting could have been an email mug"
+    ],
+    [
+     "Noise-cancelling headphones",
+     "The open office, switched off",
+     "noise cancelling headphones"
+    ],
+    [
+     "Desk stress ball",
+     "For the third call in a row",
+     "stress ball desk office"
+    ],
+    [
+     "Desk nameplate",
+     "Any title you like, no promotion needed",
+     "funny desk name plate"
+    ],
+    [
+     "Books about bad jobs",
+     "Clever people on why work feels pointless",
+     "book about pointless jobs office humor"
+    ],
+    [
+     "Party games for the office",
+     "Better than a trust fall",
+     "office party games adults"
+    ],
+    [
+     "Dry-erase desk pad",
+     "For strategies that change by lunch",
+     "dry erase desktop pad"
+    ],
+    [
+     "Under-desk footrest",
+     "Small comfort for long hours",
+     "under desk footrest"
+    ]
+   ]
+  },
+  "spenditall.disserio.com": {
+   "title": "Money, but smaller",
+   "items": [
+    [
+     "Board games about money",
+     "Buy, sell and go bankrupt safely",
+     "board game money business"
+    ],
+    [
+     "Personal finance books",
+     "What to do with the first thousand, not the first billion",
+     "personal finance book beginners"
+    ],
+    [
+     "Budget planner",
+     "See where it goes",
+     "budget planner book"
+    ],
+    [
+     "Cash envelopes",
+     "An old method that still works",
+     "cash envelope wallet budgeting"
+    ],
+    [
+     "Digital coin jar",
+     "Counts the coins for you",
+     "digital coin counting bank"
+    ],
+    [
+     "Play money",
+     "For games, lessons and jokes",
+     "play money realistic"
+    ],
+    [
+     "Books about billionaires",
+     "How fortunes were made and lost",
+     "biography billionaire business book"
+    ],
+    [
+     "Desk calculator",
+     "For very big numbers",
+     "desktop calculator 12 digit"
+    ]
+   ]
+  },
+  "strutvia.disserio.com": {
+   "title": "For people who like how things stand",
+   "items": [
+    [
+     "Bridge building kit",
+     "Test on a table what you built on the screen",
+     "bridge building kit stem"
+    ],
+    [
+     "Magnetic building tiles",
+     "Arches and towers in ten minutes",
+     "magnetic building set architecture"
+    ],
+    [
+     "Books on structures",
+     "Why buildings stand up and why they fall down",
+     "why buildings stand up book"
+    ],
+    [
+     "Digital force gauge",
+     "To measure a load yourself",
+     "digital force gauge"
+    ],
+    [
+     "Architecture model sets",
+     "Famous towers in small scale",
+     "architecture model kit skyscraper"
+    ],
+    [
+     "Engineering notebook",
+     "Grid paper for sketches and sums",
+     "engineering notebook grid"
+    ]
+   ]
+  },
+  "brickyear.disserio.com": {
+   "title": "For fans of cities and models",
+   "items": [
+    [
+     "Architecture brick sets",
+     "Famous skylines in small bricks",
+     "architecture building bricks skyline set"
+    ],
+    [
+     "Books on city history",
+     "How streets and blocks grew over centuries",
+     "history of cities book illustrated"
+    ],
+    [
+     "Wooden 3D building puzzles",
+     "Landmarks to assemble without glue",
+     "3d wooden puzzle building"
+    ],
+    [
+     "City map posters",
+     "A favourite city on the wall",
+     "city map poster"
+    ],
+    [
+     "City building board games",
+     "Plan a town with friends",
+     "city building board game"
+    ],
+    [
+     "Model making tools",
+     "Knife, mat and tweezers for neat work",
+     "model making tool kit"
+    ]
+   ]
+  },
+  "stowaria.disserio.com": {
+   "title": "For packing and moving",
+   "items": [
+    [
+     "Packing cubes",
+     "A suitcase that stays in order",
+     "packing cubes"
+    ],
+    [
+     "Vacuum storage bags",
+     "Half the volume for blankets and coats",
+     "vacuum storage bags"
+    ],
+    [
+     "Ratchet straps",
+     "Keep the load where you put it",
+     "ratchet straps"
+    ],
+    [
+     "Packing puzzle games",
+     "The same task as here, in wood",
+     "wooden packing puzzle"
+    ],
+    [
+     "Luggage scale",
+     "Know the weight before the airport does",
+     "luggage scale digital"
+    ],
+    [
+     "Moving boxes",
+     "Equal sizes stack better",
+     "moving boxes"
+    ]
+   ]
+  },
+  "atomerra.disserio.com": {
+   "title": "For curious chemists",
+   "items": [
+    [
+     "Molecular model kit",
+     "Build the same molecules by hand",
+     "molecular model kit organic chemistry"
+    ],
+    [
+     "Periodic table poster",
+     "Elements on the wall, in colour",
+     "periodic table poster"
+    ],
+    [
+     "Element samples",
+     "Real elements in a display",
+     "periodic table element samples display"
+    ],
+    [
+     "Popular chemistry books",
+     "Stories of the elements for non-chemists",
+     "popular science book elements chemistry"
+    ],
+    [
+     "Crystal growing kit",
+     "Atoms lining up on your windowsill",
+     "crystal growing kit"
+    ],
+    [
+     "Safety goggles",
+     "Before any experiment",
+     "safety goggles chemistry"
+    ]
+   ]
+  },
+  "nadiroc.disserio.com": {
+   "title": "For looking under the ground",
+   "items": [
+    [
+     "Rock and mineral collection",
+     "Labelled samples to compare",
+     "rock and mineral collection labeled"
+    ],
+    [
+     "Geologist’s hammer",
+     "For real rocks, with goggles",
+     "geologist rock hammer"
+    ],
+    [
+     "Hand lens 10x",
+     "Grains and crystals up close",
+     "10x hand lens geology"
+    ],
+    [
+     "Geology field guide",
+     "Name the stone in your hand",
+     "rocks and minerals field guide"
+    ],
+    [
+     "Relief globe",
+     "Mountains and trenches you can feel",
+     "raised relief globe"
+    ],
+    [
+     "Geode breaking kit",
+     "The inside is the surprise",
+     "break your own geodes"
+    ]
+   ]
+  },
+  "pulsaterra.disserio.com": {
+   "title": "For people who watch the Earth",
+   "items": [
+    [
+     "Emergency radio",
+     "Works when the network does not",
+     "emergency weather radio hand crank"
+    ],
+    [
+     "Home emergency kit",
+     "Water, light and bandages in one bag",
+     "emergency kit earthquake"
+    ],
+    [
+     "Volcano and earthquake books",
+     "How the planet moves, in pictures",
+     "volcano earthquake book illustrated"
+    ],
+    [
+     "Relief globe",
+     "Plates and ridges you can feel",
+     "raised relief globe"
+    ],
+    [
+     "Desktop seismograph",
+     "A small model of the real instrument",
+     "seismograph model kit"
+    ],
+    [
+     "Museum putty",
+     "Keeps shelves calm when the ground is not",
+     "museum putty earthquake"
+    ]
+   ]
+  },
+  "evolunda.disserio.com": {
+   "title": "For fans of evolution",
+   "items": [
+    [
+     "Fossil collection",
+     "Real fossils with labels",
+     "real fossil collection kit"
+    ],
+    [
+     "Books on evolution",
+     "From the classics to the newest finds",
+     "evolution book popular science"
+    ],
+    [
+     "Dinosaur models",
+     "Accurate figures for a shelf",
+     "realistic dinosaur figures scientific"
+    ],
+    [
+     "Fossil dig kit",
+     "A small excavation at home",
+     "fossil dig kit"
+    ],
+    [
+     "Tree of life poster",
+     "Everybody’s relatives on one wall",
+     "tree of life evolution poster"
+    ],
+    [
+     "Beginner microscope",
+     "Where life looks strangest",
+     "beginner microscope"
+    ]
+   ]
+  }
+ }
+}

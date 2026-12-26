@@ -4,7 +4,7 @@ name: deploy-portfolio
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/animal-atlas/**', 'portfolio/sites/home-planner/**', 'portfolio/core/**', 'portfolio/worker/**', 'portfolio/wrangler.jsonc', 'portfolio/deploy/faunary/**', 'portfolio/deploy/planner/**', 'portfolio/tools/static/export-atlas.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/adtext.mjs', '.github/workflows/deploy-portfolio.yml']
+    paths: ['portfolio/sites/animal-atlas/**', 'portfolio/sites/home-planner/**', 'portfolio/core/**', 'portfolio/worker/**', 'portfolio/wrangler.jsonc', 'portfolio/deploy/faunary/**', 'portfolio/deploy/planner/**', 'portfolio/tools/static/export-atlas.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/partners.json', 'portfolio/tools/adtext.mjs', '.github/workflows/deploy-portfolio.yml']
   workflow_dispatch:
 permissions: { contents: read }
 jobs:

@@ -22,6 +22,7 @@ try:
     from data import GA4_ID, YM_ID
 except ImportError:
     GA4_ID, YM_ID = '', ''
+MITGO = '<meta name="mitgo-verification" content="4968dd25-1a39-4cea-85ba-4863716e615d">'  # площадка в Admitad (публичная метка), portfolio/tools/partners.json
 try:
     from data import YANDEX_VERIFY, GOOGLE_VERIFY
 except ImportError:
@@ -211,7 +212,7 @@ def page(lang, path, title, desc, body, crumbs=None, schema=None, alt=None, ctx=
 <link rel="canonical" href="{BASE}/{full}">{hreflang}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{BASE}/{full}"><meta property="og:image" content="{BASE}/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{BASE}/assets/og.jpg">
-<meta name="theme-color" content="#0a1a2f">{f'<meta name="yandex-verification" content="{YANDEX_VERIFY}">' if YANDEX_VERIFY else ''}{f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">' if GOOGLE_VERIFY else ''}
+<meta name="theme-color" content="#0a1a2f">{f'<meta name="yandex-verification" content="{YANDEX_VERIFY}">' if YANDEX_VERIFY else ''}{MITGO if not path else ''}{f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">' if GOOGLE_VERIFY else ''}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0a1a2f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">

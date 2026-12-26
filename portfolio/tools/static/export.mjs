@@ -2,6 +2,7 @@
 // so requests are free and unlimited. Usage: node tools/static/export.mjs <site-dir-name>
 import { rootScript, rememberScript, langPanel } from '../locale.mjs';
 import { QUIET, noAds } from '../siteads.mjs';
+import { mitgoTag, withMitgo, withShop } from '../partners.mjs';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -44,7 +45,7 @@ const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // dev prev
 for (const p of R.staticPaths(null, RL).filter((x) => !ONLY || ONLY.test(x))) {
   const loc = p.split('/')[1]; const r = await R.route(ctxFor(loc), p);
   if (r.status) throw new Error(`static path ${p} returned ${r.status}`);
-  r.html = withIcons(QUIET.test(p) ? noAds(r.html) : r.html); const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string
+  r.html = withShop(withMitgo(withIcons(QUIET.test(p) ? noAds(r.html) : r.html), cfg.host, p), cfg.host, p); const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string
   // no WebGL (old phones, some crawlers): the home page shows a still picture of its 3D scene instead of an empty field
   const still = cfg.still && p.split('/').length === 3 ? `<script>addEventListener('load',function(){try{if(document.createElement('canvas').getContext('webgl2'))return}catch(e){}var c=document.getElementById('${cfg.still}');if(c)c.style.cssText+=';display:block!important;opacity:1;background:url(/still.webp) ${cfg.stillAt || '50%'} 50%/cover no-repeat'})</script>` : '';
   write(`${p.slice(1)}index.html`, at < 0 ? r.html : `${r.html.slice(0, at)}<script>${rememberScript}</script>${langPanel}${still}${r.html.slice(at)}`); n++;
@@ -56,7 +57,7 @@ if (missing.length) { console.error(`missing assets (${missing.length}):\n${miss
 write('404.html', withIcons(noAds(R.notFound(ctxFor(cfg.defaultLocale)))));
 // Root: saved choice, then browser languages, then country (tools/locale.mjs); search engines follow x-default.
 const homes = cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpperCase()}</a>`).join(' ');
-write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1">${ICONS}${cfg.yandexVerification ? `<meta name="yandex-verification" content="${cfg.yandexVerification}">` : ''}<link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>${rootScript(cfg.locales, cfg.defaultLocale || 'en')}</script><style>body{background:${cfg.rootBg || '#17181d'};color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
+write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1">${ICONS}${cfg.yandexVerification ? `<meta name="yandex-verification" content="${cfg.yandexVerification}">` : ''}${mitgoTag(cfg.host)}<link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>${rootScript(cfg.locales, cfg.defaultLocale || 'en')}</script><style>body{background:${cfg.rootBg || '#17181d'};color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
 for (const [rel, body] of Object.entries(R.sitemapFiles(origin, cfg.locales, built))) write(rel, body);
 const scrapers = ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'BLEXBot', 'Bytespider', 'PetalBot'];
 write('robots.txt', `${scrapers.map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\n# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
