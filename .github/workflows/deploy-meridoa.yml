@@ -3,7 +3,7 @@ name: deploy-meridoa
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/meridoa/**', 'portfolio/tools/meridoa/**', 'portfolio/deploy/meridoa/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-meridoa.yml']
+    paths: ['portfolio/sites/meridoa/**', 'portfolio/tools/meridoa/**', 'portfolio/deploy/meridoa/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-meridoa.yml']
   workflow_dispatch:
   schedule: [{ cron: '20 4 * * *' }] # official travel advice changes daily; the build also takes the current month and year
 concurrency: { group: deploy-meridoa, cancel-in-progress: false }

@@ -3,7 +3,7 @@ name: deploy-stowaria
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/stowaria/**', 'portfolio/tools/stowaria/**', 'portfolio/deploy/stowaria/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-stowaria.yml']
+    paths: ['portfolio/sites/stowaria/**', 'portfolio/tools/stowaria/**', 'portfolio/deploy/stowaria/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-stowaria.yml']
   workflow_dispatch:
 concurrency: { group: deploy-stowaria, cancel-in-progress: false }
 permissions: { contents: read }

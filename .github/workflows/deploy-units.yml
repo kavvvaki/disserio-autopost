@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["ecosystem/**", "tests/**", "portfolio/tools/adx.mjs", "DISSERIO/BRAND/units/**", "DISSERIO/DEVELOPMENT/*.csv", "DISSERIO/DEVELOPMENT/MASTER_PLAN.md"]
+    paths: ["ecosystem/**", "tests/**", "portfolio/tools/adx.mjs", "portfolio/tools/lang.js", "DISSERIO/BRAND/units/**", "DISSERIO/DEVELOPMENT/*.csv", "DISSERIO/DEVELOPMENT/MASTER_PLAN.md"]
 permissions:
   contents: read
 concurrency: deploy-units

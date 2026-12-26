@@ -3,7 +3,7 @@ name: deploy-vallisea
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/vallisea/**', 'portfolio/tools/vallisea/**', 'portfolio/deploy/vallisea/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-vallisea.yml']
+    paths: ['portfolio/sites/vallisea/**', 'portfolio/tools/vallisea/**', 'portfolio/deploy/vallisea/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-vallisea.yml']
   workflow_dispatch:
 concurrency: { group: deploy-vallisea, cancel-in-progress: false }
 permissions: { contents: read }

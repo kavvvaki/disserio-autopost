@@ -3,7 +3,7 @@ name: deploy-pulsaterra
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/pulsaterra/**', 'portfolio/tools/pulsaterra/**', 'portfolio/deploy/pulsaterra/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-pulsaterra.yml']
+    paths: ['portfolio/sites/pulsaterra/**', 'portfolio/tools/pulsaterra/**', 'portfolio/deploy/pulsaterra/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-pulsaterra.yml']
   workflow_dispatch:
 concurrency: { group: deploy-pulsaterra, cancel-in-progress: false }
 permissions: { contents: read }

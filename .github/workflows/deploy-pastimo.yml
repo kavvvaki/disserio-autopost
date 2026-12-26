@@ -4,7 +4,7 @@ name: deploy-pastimo
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/pastimo/**', 'portfolio/tools/adx.mjs', 'portfolio/deploy/pastimo/**', 'portfolio/tests/pastimo.test.mjs', '.github/workflows/deploy-pastimo.yml']
+    paths: ['portfolio/sites/pastimo/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/deploy/pastimo/**', 'portfolio/tests/pastimo.test.mjs', '.github/workflows/deploy-pastimo.yml']
   workflow_dispatch:
 concurrency: { group: deploy-pastimo, cancel-in-progress: false }
 permissions: { contents: read }

@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, cpSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { rootScript, rememberScript } from '../locale.mjs';
+import { rootScript, rememberScript, langPanel } from '../locale.mjs';
 import { noAds } from '../siteads.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -39,7 +39,7 @@ const table = shards.flatMap((s) => s.prefixes.map((p) => [p, join(SH, s.worker)
 const dirOf = (path) => (table.find(([p]) => path.startsWith(p)) || [null, MAIN])[1];
 const made = new Set();
 const write = (dir, rel, body) => { const f = join(dir, rel), d = dirname(f); if (!made.has(d)) { mkdirSync(d, { recursive: true }); made.add(d); } writeFileSync(f, body); };
-const remember = (h) => { const at = h.lastIndexOf('</body>'); return at < 0 ? h : `${h.slice(0, at)}<script>${rememberScript}</script>${h.slice(at)}`; };
+const remember = (h) => { const at = h.lastIndexOf('</body>'); return at < 0 ? h : `${h.slice(0, at)}<script>${rememberScript}</script>${langPanel}${h.slice(at)}`; };
 const ctxFor = (loc) => ({ locales: cfg.locales, loc, L: Ls[loc], data, assets, origin, site, built, load, Ls });
 
 // The same security headers the Worker used to send.
@@ -62,6 +62,7 @@ for (const d of [MAIN, ...shards.map((s) => join(SH, s.worker))]) { write(d, '40
 // Shared files live in the main Worker.
 cpSync(join(ROOT, 'dist/assets'), join(MAIN, 'assets'), { recursive: true });
 for (const f of readdirSync(DIST)) if (/^(og|s|c|sitemaps|favicon\.(svg|ico)|apple-touch-icon\.png|robots\.txt|ads\.txt|llms\.txt|site\.webmanifest)$/.test(f)) cpSync(join(DIST, f), join(MAIN, f), { recursive: true });
+cpSync(join(ROOT, 'tools/lang.js'), join(MAIN, 'lang.js'));
 write(MAIN, 'sitemap.xml', R.sitemapIndex(origin, cfg.locales, data));
 for (const l of cfg.locales) write(MAIN, `sitemaps/${l}.xml`, R.sitemap(origin, l, built, data));
 const key = /"INDEXNOW_KEY":\s*"([a-f0-9]+)"/.exec(readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8'))?.[1]; if (key) write(MAIN, `${key}.txt`, key);
