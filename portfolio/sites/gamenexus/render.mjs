@@ -4,6 +4,7 @@
 // Design: DISSERIO/DESIGN/gamenexus (v3, owner 25.12.2026): dark, violet/cyan/orange, Russo One + Nunito Sans.
 // Images: official store materials (Steam, Nintendo eShop, Microsoft Store) linked to their stores; our genre art where
 // a game has none. Facts from Wikidata (CC0); session and overall length are our estimates.
+import { WATCH_MAX } from './engine/buy.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { GROUPS, G, COLOR, TABLE_COLORS, TIMES, MOODS, COMPANY, PLATS, SOLO, MULTI, COOP, session, length, lead, hash, deal, similar, kidsOk } from './engine/model.mjs';
@@ -17,6 +18,10 @@ const V6DIR = new URL('./i18n/v6/', import.meta.url);
 const V6 = Object.fromEntries(readdirSync(V6DIR).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, V6DIR), 'utf8'))]));
 const merge = (a, b) => (a && typeof a === 'object' ? Object.fromEntries(Object.keys(a).map((k) => [k, merge(a[k], b?.[k])])) : typeof b === 'string' && b.trim() ? b : a);
 export const v6 = (loc) => merge(V6.en, V6[loc]);
+// Smart buys: the page exists only in languages with a complete translation, so nobody meets a half-English page.
+const V7DIR = new URL('./i18n/v7/', import.meta.url), KEYS = (o) => Object.keys(o).sort().join();
+const V7 = Object.fromEntries(readdirSync(V7DIR).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, V7DIR), 'utf8'))]));
+export const v7 = (loc) => (V7[loc] && KEYS(V7[loc]) === KEYS(V7.en) ? V7[loc] : null);
 export const GAMES = load('games.json');
 export const TABLE = load('tabletop.json');
 export const UPCOMING = load('upcoming.json');
@@ -70,7 +75,7 @@ const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 export const urls = {
   home: (l) => `/${l}/`, game: (l, s) => `/${l}/game/${s}/`, tabletop: (l) => `/${l}/board-games/`, table: (l, s) => `/${l}/board-games/${s}/`,
   genre: (l, g) => `/${l}/genre/${g}/`, platform: (l, p) => `/${l}/platform/${p}/`, list: (l, k) => `/${l}/for/${k}/`, explore: (l) => `/${l}/explore/`,
-  calendar: (l) => `/${l}/coming-soon/`, account: (l) => `/${l}/account/`, tables: (l) => `/${l}/tables/`, top: (l) => `/${l}/top/`, deals: (l) => `/${l}/deals/`, news: (l) => `/${l}/new/`, play: (l) => `/${l}/play/`, guess: (l) => `/${l}/play/guess/`, hl: (l) => `/${l}/play/higher-lower/`, year: (l) => `/${l}/play/year/`, swipe: (l) => `/${l}/swipe/`, roulette: (l) => `/${l}/roulette/`, tier: (l) => `/${l}/tier-list/`, compare: (l) => `/${l}/compare/`, collection: (l) => `/${l}/my-games/`, catalog: (l) => `/${l}/games/`, pro: (l) => `/${l}/pro/`, page: (l, p) => `/${l}/${p}/`,
+  calendar: (l) => `/${l}/coming-soon/`, account: (l) => `/${l}/account/`, tables: (l) => `/${l}/tables/`, top: (l) => `/${l}/top/`, deals: (l) => `/${l}/deals/`, news: (l) => `/${l}/new/`, buy: (l) => `/${l}/smart-buys/`, play: (l) => `/${l}/play/`, guess: (l) => `/${l}/play/guess/`, hl: (l) => `/${l}/play/higher-lower/`, year: (l) => `/${l}/play/year/`, swipe: (l) => `/${l}/swipe/`, roulette: (l) => `/${l}/roulette/`, tier: (l) => `/${l}/tier-list/`, compare: (l) => `/${l}/compare/`, collection: (l) => `/${l}/my-games/`, catalog: (l) => `/${l}/games/`, pro: (l) => `/${l}/pro/`, page: (l, p) => `/${l}/${p}/`,
 };
 const price = (loc) => (['ru', 'kk', 'uk'].includes(loc) ? `${PLANS.pro.kzt.toLocaleString('ru-RU')} ₸ · $${PLANS.pro.usd}` : `$${PLANS.pro.usd}`);
 const title = (g, loc) => { const t = (g.t && g.t[loc]) || g.n; return g.pmin ? t.charAt(0).toLocaleUpperCase(loc) + t.slice(1) : t; };
@@ -89,7 +94,7 @@ const tlen = (L, t) => (t.min ? (t.max && t.max !== t.min ? `${t.min}–${dur(L,
 const P = {
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', pad: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 11.5h.01M18 13.5h.01"/>',
   dice: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>', compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
-  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', chev: '<path d="M9 6l6 6-6 6"/>',
+  wallet: '<path d="M4 7.500A2.500 2.500 0 0 1 6.500 5H18v3M4 7.500V17a2.500 2.500 0 0 0 2.500 2.500H20V8H6.500A2.500 2.500 0 0 1 4 7.500zM16.500 13.700v.1"/>', book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', chev: '<path d="M9 6l6 6-6 6"/>',
   bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.8a3.2 3.2 0 0 1 0 6.4M21 20c0-2.7-1.6-5-4-5.8"/>', flame: '<path d="M12 21c-4 0-7-2.7-7-6.5 0-3.3 2.4-5.4 4-7.5.4 2 1.6 3 3 3.5C12 7 13 4.5 12 2c4 2 7 6.3 7 11.5 0 4.3-3 7.5-7 7.5z"/>',
   trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M10 14.5V18h4v-3.5M8 21h8"/>', crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
@@ -128,17 +133,17 @@ const tile = (ctx, g, cls = '') => `<li class="tile ${cls}">${card(ctx, g)}<span
 const tiles = (ctx, gs, cls = '') => `<ul class="tiles ${cls}">${gs.map((g) => tile(ctx, g)).join('')}</ul>`;
 const mosaic = (ctx, gs) => `<ul class="tiles mosaic">${gs.map((g, i) => tile(ctx, g, i === 0 ? 'big' : '')).join('')}</ul>`;
 
-function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg = {}, ld = [], preload }) {
+function shell(ctx, { title: tt, description, path, body, page = '', robots, cfg = {}, ld = [], preload, only }) {
   const { loc, L, origin, assets } = ctx; const V = L.v2; const Nv = L.nav;
   const canon = `${origin}${path}`;
-  const al = ctx.locales.map((l) => [l, path.replace(`/${loc}/`, `/${l}/`)]);
+  const al = ctx.locales.filter((l) => !only || only(l)).map((l) => [l, path.replace(`/${loc}/`, `/${l}/`)]);
   const altLinks = al.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${path.replace(`/${loc}/`, '/en/')}">`;
-  const langs = al.map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l] || l}</a>`).join('');
+  const langs = ctx.locales.map((l) => [l, !only || only(l) ? path.replace(`/${loc}/`, `/${l}/`) : urls.home(l)]).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l] || l}</a>`).join('');
   const W = L.v3;
-  const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], [v6(loc).news.t, urls.news(loc), 'news', 'spark'], [W.nav.play, urls.play(loc), 'play', 'joy'], [L.v4.nav.tables, urls.tables(loc), 'tables', 'users'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
-  const tabs = [nav[0], nav[3], nav[4], nav[5], nav[9]]; // home, deals, new releases, mini-games, library
+  const nav = [[V.nav.home, urls.home(loc), 'home', 'home'], [V.nav.games, urls.catalog(loc), 'catalog', 'pad'], [W.nav.top, urls.top(loc), 'top', 'trophy'], [W.nav.deals, urls.deals(loc), 'deals', 'tag'], ...(v7(loc) ? [[v7(loc).nav, urls.buy(loc), 'buy', 'wallet']] : []), [v6(loc).news.t, urls.news(loc), 'news', 'spark'], [W.nav.play, urls.play(loc), 'play', 'joy'], [L.v4.nav.tables, urls.tables(loc), 'tables', 'users'], [V.nav.board, urls.tabletop(loc), 'tabletop', 'dice'], [V.nav.explore, urls.explore(loc), 'explore', 'compass'], [V.nav.library, urls.collection(loc), 'collection', 'book']];
+  const by = (k) => nav.find((x) => x[2] === k), tabs = ['home', 'deals', v7(loc) ? 'buy' : 'news', 'play', 'collection'].map(by); // home, deals, new releases, mini-games, library
   const cur = (k) => (page === k || (k === 'catalog' && page === 'game') || (k === 'tabletop' && page === 'table') || (k === 'explore' && ['genre', 'platform', 'list', 'calendar', 'tools', 'swipe', 'roulette', 'tier', 'compare'].includes(page)) || (k === 'play' && ['guess', 'hl', 'year'].includes(page)) ? ' aria-current="page"' : '');
-  const conf = { v6a: v6(loc).auth, heart: ico('heart'), want: L.game.status.want, v6d: { save: v6(loc).deals.save.replace('{s}', '%s'), buy: v6(loc).deals.buy, key: v6(loc).deals.key }, loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
+  const conf = { ...(v7(loc) ? { v7: v7(loc), buyUrl: urls.buy(loc), proUrl: urls.pro(loc) } : {}), v6a: v6(loc).auth, heart: ico('heart'), want: L.game.status.want, v6d: { save: v6(loc).deals.save.replace('{s}', '%s'), buy: v6(loc).deals.buy, key: v6(loc).deals.key }, loc, page, c: L.common, data: assets[`g-${loc}.json`], urls: { game: `/${loc}/game/`, table: `/${loc}/board-games/`, catalog: urls.catalog(loc), tabletop: urls.tabletop(loc), collection: urls.collection(loc) }, groups: Object.fromEntries(GROUPS.map((g) => [g, L.groups[g][0]])), search: V.search, v3: W, v4: L.v4, v5: L.v5, libLabel: V.nav.library, x: assets['x.json'], shots: assets['shots.json'], prices: Object.fromEntries(Object.keys(REGIONS).map((r) => [r, assets[`prices/${r}.json`]])), region: LOC_REGION[loc] || 'us', regions: REGIONS, hls: '/vendor/hls.light.min.js', u3: { top: urls.top(loc), deals: urls.deals(loc), play: urls.play(loc), compare: urls.compare(loc), tier: urls.tier(loc), account: urls.account(loc), tables: urls.tables(loc), pro: urls.pro(loc) }, ...cfg };
   const ad = NO_ADS.has(page) ? popOnly(ctx.adsterra, loc, path) : adxBlock(ctx.adsterra?.native ? (POP_ONLY.has(page) ? { native: ctx.adsterra.native, b728: ctx.adsterra.b728, b300: ctx.adsterra.b300, b320: ctx.adsterra.b320, social: ctx.adsterra.social } : ctx.adsterra) : null, loc, { top: POP_ONLY.has(page) });
   const langBox = `<details class="lang"><summary aria-label="${esc(Nv.lang)}">${ico('globe')}<b>${NATIVE[loc] || loc}</b></summary><div class="lang-menu">${langs}</div></details>`;
   return `<!doctype html>
@@ -162,7 +167,7 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <a class="skip" href="#main">${esc(L.common.skip)}</a>
 <aside class="side" aria-label="${esc(Nv.menu)}">
 <a class="brand" href="${urls.home(loc)}">${MARK_()}<b>GameNexus</b><small>${esc(V.tagline)}</small></a>
-<nav class="snav">${nav.map(([t, u, k, i]) => `<a href="${u}"${cur(k)}>${ico(i)}<span>${esc(t)}</span>${k === 'collection' ? '<i class="badge" data-count hidden></i>' : ''}</a>`).join('')}</nav>
+<nav class="snav">${nav.map(([t, u, k, i]) => `<a href="${u}"${cur(k)}>${ico(i)}<span>${esc(t)}</span>${k === 'collection' ? '<i class="badge" data-count hidden></i>' : k === 'buy' ? '<i class="badge hot" data-hits hidden></i>' : ''}</a>`).join('')}</nav>
 <hr><a class="pro-link" href="${urls.pro(loc)}">${ico('crown')}<span><b>${esc(Nv.pro)}</b><small>${esc(L.v4.pro.banner)}</small></span></a>
 <div class="side-foot">${langBox}</div>
 </aside>
@@ -178,11 +183,11 @@ ${ad}
 <footer class="foot"><div class="foot-in">
 <div><a class="brand" href="${urls.home(loc)}">${MARK_()}<b>GameNexus</b></a><p>${esc(L.footer.about)}</p></div>
 <nav aria-label="${esc(V.explore.kinds)}"><b>${esc(V.explore.kinds)}</b>${GROUPS.slice(0, 8).map((g) => `<a href="${urls.genre(loc, g)}">${esc(L.groups[g][0])}</a>`).join('')}</nav>
-<nav aria-label="${esc(V.explore.lists)}"><b>${esc(V.explore.lists)}</b>${LISTS.map((k) => `<a href="${urls.list(loc, k)}">${esc(L.lists[k][0])}</a>`).join('')}<a href="${urls.calendar(loc)}">${esc(Nv.calendar)}</a><a href="${urls.top(loc)}">${esc(W.nav.top)}</a><a href="${urls.deals(loc)}">${esc(W.nav.deals)}</a><a href="${urls.play(loc)}">${esc(W.nav.play)}</a><a href="${urls.swipe(loc)}">${esc(W.swipe.t)}</a><a href="${urls.roulette(loc)}">${esc(W.roulette.t)}</a><a href="${urls.tier(loc)}">${esc(W.tier.t)}</a><a href="${urls.compare(loc)}">${esc(W.cmp.t)}</a>${['pc', 'ps', 'xbox', 'switch'].map((p) => `<a href="${urls.platform(loc, p)}">${esc(pname(L, p))}</a>`).join('')}</nav>
+<nav aria-label="${esc(V.explore.lists)}"><b>${esc(V.explore.lists)}</b>${LISTS.map((k) => `<a href="${urls.list(loc, k)}">${esc(L.lists[k][0])}</a>`).join('')}<a href="${urls.calendar(loc)}">${esc(Nv.calendar)}</a><a href="${urls.top(loc)}">${esc(W.nav.top)}</a><a href="${urls.deals(loc)}">${esc(W.nav.deals)}</a>${v7(loc) ? `<a href="${urls.buy(loc)}">${esc(v7(loc).t)}</a>` : ''}<a href="${urls.play(loc)}">${esc(W.nav.play)}</a><a href="${urls.swipe(loc)}">${esc(W.swipe.t)}</a><a href="${urls.roulette(loc)}">${esc(W.roulette.t)}</a><a href="${urls.tier(loc)}">${esc(W.tier.t)}</a><a href="${urls.compare(loc)}">${esc(W.cmp.t)}</a>${['pc', 'ps', 'xbox', 'switch'].map((p) => `<a href="${urls.platform(loc, p)}">${esc(pname(L, p))}</a>`).join('')}</nav>
 <nav aria-label="${esc(L.footer.legal)}"><b>${esc(L.footer.legal)}</b><a href="${urls.pro(loc)}">${esc(Nv.pro)}</a>${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(L.pages[p][0])}</a>`).join('')}</nav>
 </div><p class="foot-note">${esc(L.common.honest)} ${esc(W.img)} ${esc(V.ai)} © 2026 Disserio</p></footer>
 </div>
-<nav class="tabbar" aria-label="${esc(Nv.menu)}">${tabs.map(([t, u, k, i]) => `<a href="${u}"${cur(k)}>${ico(i)}<span>${esc(t)}</span>${k === 'collection' ? '<i class="badge" data-count hidden></i>' : ''}</a>`).join('')}</nav>
+<nav class="tabbar" aria-label="${esc(Nv.menu)}">${tabs.map(([t, u, k, i]) => `<a href="${u}"${cur(k)}>${ico(i)}<span>${esc(t)}</span>${k === 'collection' ? '<i class="badge" data-count hidden></i>' : k === 'buy' ? '<i class="badge hot" data-hits hidden></i>' : ''}</a>`).join('')}</nav>
 <script>window.GN=${json(conf)}</script>
 <script type="module" src="${assets['app.js']}"></script>
 </body></html>`;
@@ -322,7 +327,7 @@ ${m?.mv ? `<button type="button" class="trailer" data-trailer="${esc(hlsOf(m))}"
 <ul class="gtags">${g.g.map((x) => `<li><a href="${urls.genre(loc, x)}">${esc(L.groups[x][0])}</a></li>`).join('')}${g.p.map((p) => `<li><span>${esc(pname(L, p))}</span></li>`).join('')}</ul>
 ${stats ? `<div class="stats">${stats}</div>` : ''}
 <p class="g-links">${links}</p>
-${statusBox(ctx, g)}</div></div></section>
+${statusBox(ctx, g)}${m?.st && m.usd && v7(loc) ? `<form class="wform" data-wform="${m.st}" data-id="${g.id}"><label>${ico('wallet')}<span>${esc(v7(loc).target)}</span><input name="to" inputmode="decimal" autocomplete="off" required></label><button class="btn soft sm">${esc(v7(loc).follow)}</button><small data-wnote></small></form>` : ''}</div></div></section>
 <div class="g-about wrapn"><p class="lead">${esc(about)}</p>${(() => { const d = descOf(m, loc); return d ? `<p class="gdesc" lang="${d[1]}">${esc(d[0])}</p>` : ''; })()}
 <p>${esc(fill(Gm.sessionLine, { t: dur(L, s), len: low(L.len[len], loc) }))} ${esc(fill(Gm.playLine, { modes: list(loc, mlist) }))} ${esc(g.a != null ? fill(Gm.ageLine, { a: g.a }) : Gm.noAge)}</p></div>
 ${media}
@@ -440,7 +445,7 @@ function proPage(ctx) {
   const { loc, L } = ctx; const P4 = L.v4.pro; const kz = PAY.kaspi;
   const body = `<header class="phead img"><img src="${IMG('pro')}" alt="" width="1376" height="768"><h1>${esc(P4.h1)}</h1><p class="lead">${esc(P4.lead)}</p></header>
 <div class="pro-grid" data-pro>
-<section class="rbox pro-box"><ul class="ticks">${P4.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="rprice"><b>${esc(fill(P4.price, { p: price(loc) }))}</b><p class="hint" data-pro-state></p></div></section>
+<section class="rbox pro-box"><ul class="ticks">${(v7(loc) ? [`<li><a href="${urls.buy(loc)}#prices">${esc(v7(loc).proT)}</a><br><small>${esc(fill(v7(loc).proP, { m: WATCH_MAX.pro, n: WATCH_MAX.free }))}</small></li>`] : []).join('')}${P4.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="rprice"><b>${esc(fill(P4.price, { p: price(loc) }))}</b><p class="hint" data-pro-state></p></div></section>
 <section class="pay-box"><p class="pay-need hint" data-pay-need hidden>${esc(P4.needLogin)} <a href="${urls.account(loc)}">${esc(L.v4.nav.login)}</a></p>
 ${kz ? `<div class="pay kaspi"><h2>${esc(P4.kaspi)} · ${esc(PLANS.pro.kzt.toLocaleString('ru-RU'))} ₸</h2><p>${esc(P4.kaspiNote)}</p><a class="btn kaspi-btn lg" href="${esc(kz)}" target="_blank" rel="noopener">${esc(P4.kaspi)}${ARROW}</a>
 <form class="kaspi-form" data-kaspi><input name="note" maxlength="200" required placeholder="${esc(P4.kaspiAsk)}" aria-label="${esc(P4.kaspiAsk)}"><button class="btn soft">${esc(P4.kaspiSend)}</button></form><p class="hint" data-kaspi-ok hidden>${esc(P4.kaspiSent)}</p></div>` : ''}
@@ -531,12 +536,13 @@ ${free.length ? `<section class="sec"><div class="sec-head"><h2>${ico('spark')}$
 function newCard(ctx, x) {
   const { loc, L } = ctx; const S = v6(loc); const id = ST_SLUG.get(x.st); const g = id && GAMES.find((y) => y.id === id);
   const href = g ? gameHref(ctx, g) : `https://store.steampowered.com/app/${x.st}/`; const ext = g ? '' : ' rel="noopener nofollow" target="_blank"';
+  const about = loc === 'en' ? x.about : DESC[loc]?.[x.st]; // no English paragraph on a page in another language
   const days = Math.max(0, Math.round((Date.now() - Date.parse(`${x.d}T12:00:00Z`)) / 864e5));
   const when = days === 0 ? S.news.today : fill(S.news.days, { n: days });
   const price = x.free ? `<b>${esc(S.deals.free)}</b>` : x.usd ? (x.usd[2] ? `<s>${esc(money(x.usd[1], 'USD', loc))}</s> <b>${esc(money(x.usd[0], 'USD', loc))}</b>` : `<b>${esc(money(x.usd[0], 'USD', loc))}</b>`) : '';
   return `<li class="deal nw" data-days="${days}" data-on="${x.on || 0}" data-tilt><a class="deal-art" href="${esc(href)}"${ext}><img src="${esc(x.img || headerOf({ st: x.st, hd: x.hd }))}" alt="${esc(x.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="nw-when">${esc(when)}</span>${x.usd?.[2] ? `<span class="deal-pct">−${x.usd[2]}%</span>` : ''}</a>
 <div class="deal-b"><a class="deal-t" href="${esc(href)}"${ext}>${esc(x.n)}</a><p class="deal-meta">${x.mc ? `<span class="mc ${mcTone(x.mc)}">${x.mc}</span>` : ''}${x.on ? `<span><i class="live"></i>${esc(compact(x.on, loc))}</span>` : ''}${x.g.map((k) => `<span>${esc((L.groups[k] || [k])[0])}</span>`).join('')}</p>
-${x.about ? `<p class="nw-about" lang="en">${esc(x.about)}</p>` : ''}<p class="deal-price"${x.usd || x.free ? ` data-price="${x.st}"` : ''}>${price}</p>
+${about ? `<p class="nw-about">${esc(about)}</p>` : ''}<p class="deal-price"${x.usd || x.free ? ` data-price="${x.st}"` : ''}>${price}</p>
 <div class="deal-cta"><a class="btn orange sm" href="https://store.steampowered.com/app/${x.st}/" rel="noopener nofollow" target="_blank">${esc(x.free ? S.deals.play : S.deals.buy)}</a>${x.free ? '' : `<a class="btn key sm" href="${esc(igUrl(x.n, loc))}" rel="sponsored nofollow noopener" target="_blank" title="${esc(L.v5.aff.note)}">${esc(S.deals.key)}</a>`}</div></div></li>`;
 }
 function newsPage(ctx) {
@@ -594,13 +600,24 @@ const tierPage = (ctx) => { const W = ctx.L.v3; const T = W.tier; return appPage
 const comparePage = (ctx) => { const W = ctx.L.v3; const C = W.cmp; return appPage(ctx, { key: 'compare', page: 'compare', path: urls.compare(ctx.loc), h1: C.h1, lead: C.lead, crumb: W.tools.t, crumbUrl: urls.explore(ctx.loc),
   inner: `<div class="tier-bar"><div class="ac"><input data-cadd placeholder="${esc(C.add)}" aria-label="${esc(C.add)}"><div class="ac-list" data-ac hidden role="listbox"></div></div>${regionSel(ctx)}</div><div class="cmp" data-cmp><p class="deal-none">${esc(C.empty)}</p></div>` }); };
 
+/** Smart buys: a set of games for a budget, price targets, and a plan for finishing them. The maths is in engine/buy.mjs. */
+function buyPage(ctx) {
+  const { loc } = ctx, S = v7(loc), path = urls.buy(loc);
+  const body = `<header class="phead slim"><p class="crumb"><a href="${urls.home(loc)}">GameNexus</a> / ${esc(S.t)}</p><h1>${esc(S.h1)}</h1><p class="lead">${esc(S.lead)}</p></header>
+<section class="buy" data-buy><form class="bform" data-bform><label class="bmoney"><span>${esc(S.budget)}</span><input name="sum" inputmode="decimal" autocomplete="off" required></label>${regionSel(ctx)}<label><span>${esc(S.from)}</span><select name="from"><option value="deals">${esc(S.fromDeals)}</option><option value="want">${esc(S.fromWant)}</option><option value="all">${esc(S.fromAll)}</option></select></label><label><span>${esc(S.kinds)}</span><select name="g"><option value="">${esc(S.any)}</option>${GROUPS.map((g) => `<option value="${g}">${esc(ctx.L.groups[g][0])}</option>`).join('')}</select></label><button class="btn orange lg">${esc(S.go)}</button><div class="bquick" data-bquick></div></form><div data-bres aria-live="polite"></div></section>
+<section class="sec" id="prices"><div class="sec-head"><h2>${ico('wallet')}${esc(S.watch)}</h2></div><p class="hint">${esc(S.watchLead)}</p><div class="tier-bar"><div class="ac"><input data-wadd placeholder="${esc(S.watchAdd)}" aria-label="${esc(S.watchAdd)}"><div class="ac-list" data-ac hidden role="listbox"></div></div></div><ul class="wlist" data-wlist></ul><p class="hint" data-wlimit></p></section>
+<section class="sec" id="plan"><div class="sec-head"><h2>${ico('cal')}${esc(S.plan)}</h2></div><p class="hint">${esc(S.planLead)}</p><label class="bweek"><span>${esc(S.perWeek)}: <output data-wkout>6</output></span><input type="range" data-week min="1" max="30" value="6"></label><p data-plansum></p><ol class="plan" data-plan></ol></section>
+<section class="sec wrapn"><h2>${esc(S.faqH)}</h2>${S.faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
+  return shell(ctx, { title: `${S.h1} | GameNexus`, description: S.lead, path, body, page: 'buy', only: (l) => !!v7(l), cfg: { status: ctx.L.game.status }, ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [S.t, path]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: S.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] });
+}
+
 export function notFound(ctx) {
   ctx.L.meta.loc = ctx.loc;
   const { loc, L } = ctx; const [h, t, b] = L.nf;
   return shell(ctx, { title: `${h} — GameNexus`, description: t, path: `/${loc}/404/`, body: `<section class="nf"><h1>${esc(h)}</h1><p class="lead">${esc(t)}</p><a class="btn violet lg" href="${urls.home(loc)}">${esc(b)}</a></section>`, robots: 'noindex', page: 'nf' });
 }
 
-const indexUrls = (l) => [urls.home(l), urls.news(l), urls.tabletop(l), urls.calendar(l), urls.catalog(l), urls.explore(l), urls.top(l), urls.deals(l), urls.play(l), urls.tables(l), urls.guess(l), urls.hl(l), urls.year(l), urls.swipe(l), urls.roulette(l), urls.tier(l), urls.compare(l), urls.pro(l), ...GROUPS.map((g) => urls.genre(l, g)), ...['pc', 'ps', 'xbox', 'switch', 'mobile'].map((p) => urls.platform(l, p)), ...LISTS.map((k) => urls.list(l, k)), ...PAGES.map((p) => urls.page(l, p)), ...PAGED.map((g) => urls.game(l, g.s)), ...TABLE.slice(0, PAGE_TABLE).map((g) => urls.table(l, g.s))];
+const indexUrls = (l) => [urls.home(l), ...(v7(l) ? [urls.buy(l)] : []), urls.news(l), urls.tabletop(l), urls.calendar(l), urls.catalog(l), urls.explore(l), urls.top(l), urls.deals(l), urls.play(l), urls.tables(l), urls.guess(l), urls.hl(l), urls.year(l), urls.swipe(l), urls.roulette(l), urls.tier(l), urls.compare(l), urls.pro(l), ...GROUPS.map((g) => urls.genre(l, g)), ...['pc', 'ps', 'xbox', 'switch', 'mobile'].map((p) => urls.platform(l, p)), ...LISTS.map((k) => urls.list(l, k)), ...PAGES.map((p) => urls.page(l, p)), ...PAGED.map((g) => urls.game(l, g.s)), ...TABLE.slice(0, PAGE_TABLE).map((g) => urls.table(l, g.s))];
 const pageUrls = (l) => [...indexUrls(l), urls.collection(l), urls.account(l)];
 export async function route(ctx, path) {
   ctx.L.meta.loc = ctx.loc;
@@ -616,6 +633,7 @@ export async function route(ctx, path) {
   if (rest === 'tables') return { html: tablesPage(ctx) };
   if (rest === 'deals') return { html: dealsPage(ctx) };
   if (rest === 'new') return { html: newsPage(ctx) };
+  if (rest === 'smart-buys' && v7(ctx.loc)) return { html: buyPage(ctx) };
   if (rest === 'play') return { html: playHub(ctx) };
   if (rest === 'play/guess') return { html: guessPage(ctx) };
   if (rest === 'play/higher-lower') return { html: hlPage(ctx) };

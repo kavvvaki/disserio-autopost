@@ -4,7 +4,7 @@ name: deploy-gamenexus
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/gamenexus/**', 'portfolio/deploy/gamenexus/**', 'portfolio/tests/gamenexus.test.mjs', 'portfolio/tests/gamenexus-api.test.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/partners.json', '.github/workflows/deploy-gamenexus.yml']
+    paths: ['portfolio/sites/gamenexus/**', 'portfolio/deploy/gamenexus/**', 'portfolio/tests/gamenexus.test.mjs', 'portfolio/tests/gamenexus-api.test.mjs', 'portfolio/tests/gamenexus-buy.test.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/partners.json', '.github/workflows/deploy-gamenexus.yml']
   workflow_dispatch:
 concurrency: { group: deploy-gamenexus, cancel-in-progress: false }
 permissions: { contents: read }
@@ -24,7 +24,7 @@ jobs:
       # board game photos from Wikimedia Commons (free licences, author kept); a hiccup there never blocks the deploy
       - run: python3 sites/gamenexus/data/board_fetch.py
         continue-on-error: true
-      - run: node --test tests/gamenexus.test.mjs tests/paid-sites-ads.test.mjs
+      - run: node --test tests/gamenexus.test.mjs tests/gamenexus-buy.test.mjs tests/paid-sites-ads.test.mjs
       - run: node --test --no-warnings tests/gamenexus-api.test.mjs
       - run: node tools/static/export.mjs gamenexus
       - name: Deploy
