@@ -60,7 +60,7 @@ export default {
    ],
    [
     "¿Qué archivos puedo usar?",
-    "DOCX, ODT, TXT y PDF con capa de texto. Primero guarda los archivos DOC antiguos como DOCX. No se pueden leer escaneos sin texto."
+    "Word (DOCX, DOC), RTF, ODT, TXT y PDF con capa de texto. Los escaneos todavía no se reconocen."
    ],
    [
     "¿En qué se diferencia de la comprobación de mi universidad?",

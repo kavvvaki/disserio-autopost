@@ -60,7 +60,7 @@ export default {
    ],
    [
     "Quels fichiers puis-je utiliser ?",
-    "DOCX, ODT, TXT et PDF avec une couche de texte. Enregistrez d'abord un ancien fichier DOC au format DOCX. Un scan sans texte ne peut pas être lu."
+    "Word (DOCX, DOC), RTF, ODT, TXT et PDF avec couche de texte. Les scans ne sont pas encore reconnus.'abord un ancien fichier DOC au format DOCX. Un scan sans texte ne peut pas être lu."
    ],
    [
     "En quoi cela diffère-t-il de la vérification de mon université ?",
