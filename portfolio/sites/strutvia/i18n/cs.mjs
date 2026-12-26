@@ -1,4 +1,3 @@
-// Czech. Machine translation checked by rules; made by tools/translate.mjs.
 export default {
  "nav": {
   "build": "Stavba",
@@ -18,9 +17,9 @@ export default {
  },
  "home": {
   "title": "Strutvia: postavte most a uvidíte, co praskne jako první",
-  "description": "Kreslete mosty, věže a střechy, pojezděte po nich nákladníkem nebo vlakem a sledujte síly v každé části. Deset úkolů a volná stavba.",
+  "description": "Kreslete mosty, věže a střechy, pusťte po nich nákladní auto nebo vlak a sledujte síly v každé části. Deset úkolů a volná stavba.",
   "h": [
-   "TLAKEJTE",
+   "TLAČTE",
    "AŽ PRASKNE"
   ],
   "idle": "Stiskněte a držte",
@@ -29,16 +28,16 @@ export default {
   "lead": "Tento most se ohýbá podle reálného výpočtu. Postavte si vlastní a pojeďte po něm vlakem.",
   "go": "Postavit most",
   "colH": "Červená je v tlaku. Modrá je v tahu.",
-  "colT": "Každá nálož u rovné části udělá jednu ze dvou věcí: stlačí ji nebo natáhne. Barva ukazuje co, jasnost ukazuje, jak blízko je část k limitu.",
+  "colT": "Každé zatížení přímého prvku udělá jednu ze dvou věcí: stlačí ho, nebo natáhne. Barva ukazuje co, jasnost ukazuje, jak blízko je část k limitu.",
   "taskH": "Deset věcí, které musíte udržet",
   "more": "Volná stavba",
-  "moreT": "Libovolný průvan a nálož.",
+  "moreT": "Jakékoli rozpětí a zatížení.",
   "kindsH": "Pět způsobů, jak překonat řeku",
   "whyH": "Proč dlouhá tyč praská dříve"
  },
  "build": {
   "title": "Postavit most: deset úkolů se skutečným výpočtem",
-  "description": "Kreslete části na mřížku, vyberte dřevo, ocel nebo lano a otestujte most nákladníkem nebo vlakem. Nejslabší část se vypočítá.",
+  "description": "Kreslete části na mřížku, vyberte dřevo, ocel nebo lano a otestujte most nákladním autem nebo vlakem. Nejslabší část se vypočítá.",
   "h": "Stavba",
   "yard": "Plátno pro kreslení. Šipkami pohybujete bodem, Enter začíná a končí část.",
   "tasksL": "Úkoly",
@@ -51,7 +50,7 @@ export default {
   },
   "upto": "do {n} m",
   "deck": "Silnice",
-  "cut": "Gumička",
+  "cut": "Guma",
   "undo": "Zpět",
   "clear": "Smazat vše",
   "test": "Testovat",
@@ -72,26 +71,26 @@ export default {
   "noGl": "Tento prohlížeč nepodporuje 3D grafiku, pole pro kreslení se neotevře.",
   "part": "Vydrží {c} v tlaku, {t} v tahu.",
   "partCable": "Vydrží {t} v tahu. Nelze tlačit.",
-  "ok": "Vydrželo",
+  "ok": "Vydržel",
   "okT": "Nejvíce namáhaná část využila {p} své pevnosti. Vaše části váží {kg}.",
   "best": "Velmi lehké.",
   "lighter": "Ještě jedna hvězda, pokud bude lehčí o {kg}.",
   "helped": "Toto začalo s hotovým řešením, proto nemá hvězdy.",
   "stars": "{n} ze 3 hvězd",
-  "fail": "Padlo",
+  "fail": "Spadl",
   "why": {
    "loose": "Spoje se otáčejí jako klouby a něco se zde může volně kmitat. Přidejte trojúhelníky.",
    "hole": "V silnici je díra.",
    "bent": "{m}, {n} m: příliš silný tlak a ohnutí do strany při {f}. Udělejte to kratší nebo silnější.",
-   "crushed": "{m}, {n} m: rozdrceno při {f}. Rozložte nálož na více částí.",
-   "torn": "{m}, {n} m: roztrženo při {f}. Použijte něco pevnějšího nebo přidejte druhou cestu pro nálož."
+   "crushed": "{m}, {n} m: rozdrceno při {f}. Rozložte zatížení na více částí.",
+   "torn": "{m}, {n} m: roztrženo při {f}. Použijte něco pevnějšího nebo přidejte druhou cestu pro zatížení."
   },
-  "span": "Průvan",
-  "ride": "Nálož",
+  "span": "Rozpětí",
+  "ride": "Zatížení",
   "rides": {
    "car": "Auto, 1,4 t",
    "truck": "Nákladní auto, 20 t",
-   "long": "Tir, 40 t",
+   "long": "Kamion, 40 t",
    "train": "Vlak, 120 t"
   },
   "tasks": {
@@ -108,8 +107,8 @@ export default {
     "Břehy drží jen v úrovni silnice. Stavějte nahoru."
    ],
    "arch": [
-    "Žleba",
-    "32 metrů a 40t tir. Do stěn žleby lze opřít."
+    "Rokle",
+    "32 metry a 40t kamion. Do stěn rokle lze opřít."
    ],
    "mast": [
     "Stojka a lana",
@@ -137,7 +136,7 @@ export default {
    ],
    "free": [
     "Volná stavba",
-    "Jakýkoliv průvan, jakákoliv nálož, všechny materiály."
+    "Jakékoli rozpětí, jakékoli zatížení, všechny materiály."
    ]
   },
   "howH": "Jak hrát",
@@ -148,23 +147,23 @@ export default {
    "Hvězdy se dávají za nízkou hmotnost: těžké mosty prostě stojí, lehké jsou chytré."
   ],
   "fineH": "Co web počítá",
-  "fine": "Síly v každé části při každé poloze kol, z hmotnosti částí a nálože, pro kloubové spoje. Část selže, když je roztržena, rozdrcena nebo ohnutá. Vítr (kromě úkolu s věží), vibrace, únavový průvan a samotné spoje nejsou zahrnuty a neexistuje bezpečnostní rezerva. Nepoužívejte pro skutečné stavby."
+  "fine": "Síly v každé části při každé poloze kol, z hmotnosti částí a zatížení, pro kloubové spoje. Část selže, když je roztržena, rozdrcena nebo ohnutá. Vítr (kromě úkolu s věží), vibrace, únava materiálu a samotné spoje nejsou zahrnuty a neexistuje bezpečnostní rezerva. Nepoužívejte pro skutečné stavby."
  },
  "kinds": {
-  "title": "Typy mostů a jak nesou nálož",
-  "description": "Kratézový, obloukový, konzolový, vanový a visutý most pod jedním nákladníkem: které části jsou v tlaku, které v tahu a kdy každý model selže.",
-  "h": "Pět mostů, jeden nákladník",
-  "lead": "Posouvejte nákladník. Poté ho udělejte těžším.",
-  "mass": "Hmotnost nákladníku",
+  "title": "Typy mostů a jak nesou zatížení",
+  "description": "Příhradový, obloukový, konzolový, zavěšený a visutý most pod jedním nákladním autem: které části jsou v tlaku, které v tahu a kdy každý model selže.",
+  "h": "Pět mostů, jedno nákladní auto",
+  "lead": "Posouvejte auto. Pak ho udělejte těžší.",
+  "mass": "Hmotnost auta",
   "broke": "Selhalo při {t}",
-  "view": "Most s nákladníkem",
-  "rec": "Nejdelší průvan",
+  "view": "Most s nákladním autem",
+  "rec": "Největší rozpětí",
   "fine": "Každý model je dlouhý 48 metrů a je vyroben z podobných částí, proto porovnávejte způsob fungování, nikoliv hmotnost selhání.",
   "items": {
    "truss": [
-    "Kratézový most",
-    "Mřížka trojúhelníků. Horní prut je v tlaku, spodní v tahu, šikmé prvky přenášejí nálož na břehy.",
-    "Ikitsuki, Japonsko: 400 m, nejdelší nepřerušovaný kratézový most"
+    "Příhradový most",
+    "Mřížka trojúhelníků. Horní prut je v tlaku, spodní v tahu, šikmé prvky přenášejí zatížení na břehy.",
+    "Ikitsuki, Japonsko: 400 m, nejdelší nepřerušovaný příhradový most"
    ],
    "arch": [
     "Obloukový most",
@@ -177,19 +176,19 @@ export default {
     "Quebec, Kanada: 549 m"
    ],
    "stayed": [
-    "Vanový most",
+    "Zavěšený most",
     "Přímá lana věší silnici na věž. Lana táhnou, věž je v tlaku.",
     "Changtai, Čína: 1 176 m"
    ],
    "suspension": [
     "Visutý most",
-    "Nálož stoupá po závěsících lanech k hlavnímu lanu a hlavní lano táhne za kotvy v zemi. Mřížka pod silnicí brání jejímu kolísání.",
+    "Zatížení stoupá po závěsech k hlavnímu lanu a hlavní lano táhne za kotvy v zemi. Mřížka pod silnicí brání jejímu kolísání.",
     "1915 Çanakkale, Turecko: 2 023 m"
    ]
   }
  },
  "why": {
-  "title": "Proč dlouhá tyč vyhybne: kalkulačka tlaku a tahu",
+  "title": "Proč dlouhá tyč vybočí: kalkulačka tlaku a tahu",
   "description": "Vezměte trubku, prkno nebo lano, změňte jejich délku a tlačte nebo táhněte. Uvidíte, kdy se roztrhne, rozdrtí nebo ohne do strany podle Eulerova vzorce.",
   "h": "Proč věci praskají",
   "lead": "Vezměte jednu část. Natáhněte ji, pak stlačte. Poté ji prodlužte a znovu stlačte.",
@@ -208,9 +207,9 @@ export default {
   "bent": "Ohnuté do strany",
   "slack": "Lano jen povolí",
   "bendH": "Dvakrát delší, čtyřikrát slabší",
-  "bend": "Tah má jen jeden způsob, jak vyhrát: roztrhnout materiál. Délka na tom nezáleží. Tlak má druhý způsob: dlouhá část se ohne do strany dávno předtím, než materiál selže. Limit klesá se čtvercem délky. To odvodil Leonhard Euler v osmnáctém století.",
-  "triH": "Tlač na čtverec",
-  "tri": "Čtverec ze čtyř tyčí na kloubech se může složit, i když žádná tyč není zlomená. Trojúhelník se nesloží, dokud se jedna z jeho stran nezmění v délce. Proto se kratince skládají z trojúhelníků.",
+  "bend": "Tah má jen jeden způsob, jak vyhrát: roztrhnout materiál. Na délce nezáleží. Tlak má druhý způsob: dlouhá část se ohne do strany dávno předtím, než materiál selže. Limit klesá se čtvercem délky. To odvodil Leonhard Euler v osmnáctém století.",
+  "triH": "Zatlačte na čtverec",
+  "tri": "Čtverec ze čtyř tyčí na kloubech se může složit, i když žádná tyč není zlomená. Trojúhelník se nesloží, dokud se jedna z jeho stran nezmění v délce. Proto se příhrady skládají z trojúhelníků.",
   "sq": "Čtverec",
   "tr": "Trojúhelník",
   "shove": "Tlačit",
@@ -224,7 +223,7 @@ export default {
    [
     "Síly",
     [
-     "Metoda maticové tuhosti pro rovinný rám s kloubu. Most má dva stejné rámy, každý bere polovinu zatížení.",
+     "Metoda maticové tuhosti pro rovinný rám s klouby. Most má dva stejné rámy, každý bere polovinu zatížení.",
      "Lana, která by byla v tlaku, povolí a výpočet se opakuje bez nich.",
      "Zatížení přechází přes most v krocích po půl metru."
     ]
@@ -233,13 +232,13 @@ export default {
     "Odolnost",
     [
      "Ocel S235: mez kluzu 235 MPa. Trubky 114 × 5 mm a 219 × 10 mm. Dřevo C24, 200 × 200 mm: 14 MPa v tahu, 21 MPa v tlaku. Lano: 1 000 MPa.",
-     "Vyhnutí podle Eulerova vzorce pro kloubové konce. Bez bezpečnostních faktorů."
+     "Vybočení podle Eulerova vzorce pro kloubové konce. Bez bezpečnostních faktorů."
     ]
    ],
    [
     "Hvězdy",
     [
-     "Tři hvězdy jsou přidělovány za váhu do 1,4násobku váhy lehkého řešení nalezeného počítačovým průzkumem. Může to nebude nejlehčí možné řešení."
+     "Tři hvězdy jsou přidělovány za váhu do 1,4násobku váhy lehkého řešení nalezeného počítačovým průzkumem. Nemusí být nejlehčí možné řešení."
     ]
    ],
    [
@@ -272,7 +271,7 @@ export default {
    "Podmínky",
    [
     "Web je zdarma a slouží k učení.",
-    "Nepoužívejte jej ke návrhu nebo kontrole skutečných konstrukcí. K tomu potřebujete licencovaného inženýra."
+    "Nepoužívejte jej k návrhu nebo kontrole skutečných konstrukcí. K tomu potřebujete licencovaného inženýra."
    ]
   ],
   "contact": [

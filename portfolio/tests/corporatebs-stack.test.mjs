@@ -12,7 +12,7 @@ test('Meeting Stack: turning four times is a full circle, walls and the floor ho
 });
 test('a bingo number always deals the same card; every language has the 2.0 texts', () => {
   const a = dailySeed(777), b = dailySeed(777); for (let i = 0; i < 30; i++) assert.equal(a(), b()); assert.notEqual(dailySeed(1)(), dailySeed(2)());
-  assert.deepEqual(Object.keys(NATIVE).filter((l) => !PLUS[l]), []);
+  assert.deepEqual(cfg.locales.filter((l) => !PLUS[l]), []);
 });
 import * as R from '../sites/corporate-bs/render.mjs';
 import cfg from '../sites/corporate-bs/site.config.mjs';
