@@ -478,3 +478,15 @@ table.list{width:100%;border-collapse:collapse;font-size:.92rem}
 /* Right-to-left languages: the 3D scene keeps its layout; text blocks read right to left. */
 .rtl .intro,.rtl .opanel,.rtl .sci,.rtl .ov-note,.rtl .ofind,.rtl main .wrap,.rtl .foot,.rtl .body-head,.rtl .obs-more{direction:rtl;unicode-bidi:isolate}
 .rtl .intro,.rtl .opanel,.rtl main .wrap,.rtl .foot{text-align:right}
+
+/* header on tablets and small phones: the second row takes the links, language and search always stay on the screen */
+@media (max-width:1180px){
+  .obs .bar{gap:var(--s3)}
+  .obs .ofind{flex:1 1 0;width:auto;min-width:0;max-width:330px}.obs .lang{flex:none}
+}
+@media (min-width:761px) and (max-width:1180px){
+  .obs .links{position:absolute;top:66px;left:var(--s6);right:var(--s6);display:flex;gap:6px}
+  .obs .links button,.obs .links a{white-space:nowrap;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(2,3,10,.45)}
+}
+@media (max-width:760px){.obs .bar .lang{display:block}.obs .ofind{max-width:none}}
+.obs .bar .lang{padding:0;border:0;background:none;height:auto}

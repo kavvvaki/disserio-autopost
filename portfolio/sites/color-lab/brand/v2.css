@@ -90,3 +90,5 @@ header.top .wrap { max-width: 1480px; }
 [data-theme=light] .tx-fluid { opacity: .85; }
 @media (max-width: 760px) { [data-theme=light] .tx-fluid { opacity: 1; } }
 .traits span, .traits a { overflow-wrap: anywhere; }
+/* phones: search gives way, language and theme stay */
+@media (max-width:480px){.top .wrap{gap:8px}.top .find{flex:1 1 0;min-width:0;width:0}.top .lang,.top .theme,.top .logo{flex:none}}

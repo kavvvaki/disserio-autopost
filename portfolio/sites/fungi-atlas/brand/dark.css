@@ -34,3 +34,5 @@ body:is([data-page="home"],[data-page="species"]) .top:not(.solid) .th{backgroun
 [data-theme=dark] .wheel .mbtn:not(.on) path{fill:#1E332B}
 [data-theme=dark] .wheel .mbtn.on text{fill:#10231D}
 [data-theme=dark] .wheel .ring circle{stroke:rgba(232,241,228,.16)}
+/* small laptops: four main sections, the rest is in the footer */
+@media (min-width:981px) and (max-width:1180px){.top .nav a:nth-child(n+5){display:none}}
