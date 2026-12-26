@@ -1,7 +1,7 @@
 {
 "atomerra/scent": {
 "rain": "commons:raindrop splash",
-"soil": "commons:humus soil",
+"soil": "commons:dark garden soil",
 "leaf": "commons:leaf water drops",
 "storm": "commons:lightning storm",
 "citrus": "commons:orange peel citrus slices",
@@ -20,12 +20,14 @@
 "bread": "commons:bread loaf crust",
 "smoke": "commons:campfire",
 "sea": "commons:sea waves rocks",
-"grass": "commons:lawn mower grass clippings",
+"grass": "commons:grass dew drops",
 "eucalyptus": "commons:eucalyptus leaves",
 "ginger": "commons:ginger root",
 "apple": "commons:green apples",
 "strawberry": "commons:strawberries",
 "onion": "commons:onion cut",
-"hero": "commons:raindrops on soil"
+"hero": "commons:seedling soil rain",
+"wet": "commons:wet forest path rain",
+"puddle": "commons:rain puddle drops"
 }
 }
