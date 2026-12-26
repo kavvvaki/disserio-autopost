@@ -1,8 +1,6 @@
-import earcut from 'earcut';
-import { finder, open } from '../engine/pack.mjs';
+import { finder } from '../engine/pack.mjs';
 import { lay } from '../engine/geo.mjs';
 import { ERAS } from '../engine/time.mjs';
-import { unzip } from './town.js';
 const VS = `#version 300 es
 precision highp float; layout(location=0) in vec2 p; layout(location=1) in vec2 q; uniform mat4 M; uniform float T,G; uniform vec3 E; uniform vec2 V; out vec3 w; out vec3 l; flat out float y; flat out float k; out float hi;
 void main(){ k=floor(q.y/4096.); y=q.y-k*4096.; float g=k>1.5?1.:clamp((T-y)/G,0.,1.); g=1.-pow(1.-g,3.); vec3 v=vec3(p*.5,q.x*.1*g); w=v-E; l=v; hi=q.x*.1; bool off=(k<1.5&&T<y)||(V.x>.5&&V.x<1.5&&k>1.5)||(V.x>1.5&&k<1.5); gl_Position=off?vec4(2.,2.,2.,1.):M*vec4(v,1.); }`;
@@ -22,18 +20,12 @@ export const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) /
 export class Years {
   constructor(id, colors) { this.id = 'years'; this.type = 'custom'; this.renderingMode = '3d'; this.city = id; this.L = lay(id); this.T = 9999; this.G = .01; this.F = 0; this.sel = -1; this.hov = -1; this.mode = 0; this.only = 0; this.paint(colors); }
   paint(c) { this.K = new Float32Array(c.eras.flatMap(rgb)); this.H = rgb(c.hot); this.O = rgb(c.none); this.dark = c.dark ? 0 : 1; }
-  async load(u) { this.C = open(await unzip(u)); this.find = finder(this.C); return this; }
+  /** The file is unpacked and turned into triangles in a separate thread, so the page never stops answering. */
+  load(u, worker) { return new Promise((ok, no) => { const w = new Worker(worker, { type: 'module' }); w.onmessage = ({ data }) => { w.terminate(); if (data.error) { no(new Error(data.error)); return; } const { C, buf, ix, first, count, cells } = data; Object.assign(this, { C, first, count, cells, mesh: { buf, ix } }); ok(this); }; w.onerror = (e) => { w.terminate(); no(new Error(e.message || 'worker')); }; w.postMessage(new URL(u, location.href).href); }); }
+  get find() { return this.finder ||= finder(this.C); }
   onAdd(map, gl) {
     this.map = map; const sh = (t, s) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); return h; }, p = this.p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); this.u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); this.u[n] = gl.getUniformLocation(p, n); }
-    // Triangles stand in the order of 400 m squares, so squares outside the screen are not drawn at all; all faces look outwards, so the far walls are skipped.
-    const C = this.C, P = C.xy.length / 2, buf = new Int16Array(P * 8), ix = []; this.first = new Uint32Array(C.n); this.count = new Uint32Array(C.n); const Q = 800, cells = new Map();
-    for (let k = 0; k < C.n; k++) { const i = C.at[k] * 2, q = `${Math.floor(C.xy[i] / Q)},${Math.floor(C.xy[i + 1] / Q)}`; if (!cells.has(q)) cells.set(q, []); cells.get(q).push(k); } this.cells = [];
-    for (const list of cells.values()) { const c = { a: ix.length, x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9, h: 0 };
-      for (const k of list) { const a = C.at[k], n = C.at[k + 1] - a, f = new Array(n * 2), code = C.year[k] + 4096 * C.kind[k]; let turn = 0; this.first[k] = ix.length; c.h = Math.max(c.h, C.high[k] / 10); for (let i = 0; i < n; i++) { const j = a + i, x = C.xy[j * 2], y = C.xy[j * 2 + 1], j2 = a + (i + 1) % n; turn += x * C.xy[j2 * 2 + 1] - C.xy[j2 * 2] * y; f[i * 2] = x; f[i * 2 + 1] = y; if (x < c.x0) c.x0 = x; if (x > c.x1) c.x1 = x; if (y < c.y0) c.y0 = y; if (y > c.y1) c.y1 = y; for (const t of [0, 1]) buf.set([x, y, t ? C.high[k] : 0, code], (j * 2 + t) * 4); }
-        const r = earcut(f); for (let i = 0; i < r.length; i += 3) { const [p, q, z] = [r[i], r[i + 1], r[i + 2]], s = (f[q * 2] - f[p * 2]) * (f[z * 2 + 1] - f[p * 2 + 1]) - (f[z * 2] - f[p * 2]) * (f[q * 2 + 1] - f[p * 2 + 1]); for (const v of s < 0 ? [p, z, q] : [p, q, z]) ix.push((a + v) * 2 + 1); }
-        for (let i = 0; i < n; i++) { let q = (a + i) * 2, z = (a + (i + 1) % n) * 2; if (turn < 0) [q, z] = [z, q]; ix.push(q, z, z + 1, q, z + 1, q + 1); } this.count[k] = ix.length - this.first[k]; }
-      c.n = ix.length - c.a; this.cells.push(c); }
-    this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao); this.b = [gl.createBuffer(), gl.createBuffer()]; gl.bindBuffer(gl.ARRAY_BUFFER, this.b[0]); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.SHORT, false, 8, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.SHORT, false, 8, 4); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.b[1]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ix), gl.STATIC_DRAW); gl.bindVertexArray(null);
+    const { buf, ix } = this.mesh; this.mesh = null; this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao); this.b = [gl.createBuffer(), gl.createBuffer()]; gl.bindBuffer(gl.ARRAY_BUFFER, this.b[0]); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.SHORT, false, 8, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.SHORT, false, 8, 4); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.b[1]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); gl.bindVertexArray(null);
   }
   onRemove(_m, gl) { this.b?.forEach((x) => gl.deleteBuffer(x)); gl.deleteVertexArray(this.vao); gl.deleteProgram(this.p); }
   render(gl, args) {
