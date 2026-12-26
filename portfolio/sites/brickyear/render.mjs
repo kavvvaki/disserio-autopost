@@ -30,7 +30,7 @@ function shell(ctx, { title, description, path, f, body, ld = [], page = '', scr
 <link rel="canonical" href="${origin}${path}">${link}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Brickyear"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${origin}/og.png"><meta property="og:locale" content="${loc}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a9cfc5"><script>try{if(localStorage.getItem("by-theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/handjet-${fam}.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${assets['site.css']}">${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
+${script === 'atlas.js' ? `<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preload" href="/vendor/maplibre-gl.js" as="script"><link rel="modulepreload" href="${assets['years.js']}">` : ''}<link rel="stylesheet" href="${assets['site.css']}">${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 </head>
 <body class="p-${page}"><a class="skip" href="#main">${esc(I.skip)}</a>
 <header class="top"><a class="logo" href="${urls.home(loc)}">${MARK}<b>Brickyear</b></a><nav class="nav">${main}</nav>${seek || '<span class="sp"></span>'}
