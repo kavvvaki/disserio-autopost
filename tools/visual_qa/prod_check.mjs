@@ -23,11 +23,11 @@ for (const s of todo) {
       // Never load real ads from a robot: ad networks count that as invalid traffic. navigator.webdriver stays true
       // (portfolio/tools/adx.mjs then skips Adsterra) and every ad host is blocked as a second lock.
       await ctx.route((u) => isAd(u.href), (r) => r.abort());
-      await ctx.route((u) => isStats(u.href), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: '' }));
+      await ctx.route((u) => isStats(u.href), (r) => r.abort());
       const page = await ctx.newPage(); const bad = []; const errs = [];
       page.on('response', (x) => { if (isAd(x.url())) errs.push(`QA loaded an ad: ${new URL(x.url()).host}`); });
       page.on('response', (x) => { const u = new URL(x.url()); if (u.host === s.host && x.status() >= 400) bad.push(`${x.status()} ${u.pathname}`); });
-      page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error' && !isAd(m.location().url)) errs.push(m.text().slice(0, 200)); });
+      page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error' && !isAd(m.location().url) && !isStats(m.location().url)) errs.push(m.text().slice(0, 200)); });
       let status = 0; try { const resp = await page.goto(`https://${s.host}${p}`, { waitUntil: 'networkidle', timeout: 45000 }); status = resp ? resp.status() : 0; await page.waitForTimeout(1200);
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); }); await page.waitForTimeout(800);
       } catch (e) { errs.push(`load: ${e.message.slice(0, 120)}`); }
