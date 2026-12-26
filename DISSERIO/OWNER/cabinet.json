@@ -1,6 +1,6 @@
 {
   "_rules": "Кабинет владельца admin.disserio.com (закрыт Cloudflare Access: две почты владельца). Оба Клода дописывают сюда каждую новую оплату, рекламу, партнёрку, секрет и задачу владельца. Паролей, кодов и значений секретов здесь не бывает никогда: репозиторий публичный.",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "links": [
     [
       "Деньги: таблица (события, начисления)",
@@ -129,6 +129,26 @@
       "url": "https://app.travelpayouts.com/",
       "code": "партнёр 829378, проект 624541",
       "pays": "PayPal, сама, от $50"
+    },
+    {
+      "name": "Amazon Associates",
+      "what": "Партнёрка Amazon: процент с покупок по ссылкам с сайтов",
+      "status": "Анкета заполнена, ждёт согласия владельца с договором",
+      "sites": "30 сайтов портфеля",
+      "login": "ваш аккаунт Amazon",
+      "url": "https://affiliate-program.amazon.com/home",
+      "code": "желаемый ID: disserio (точный код появится после регистрации)",
+      "pays": "Данные выплат и налоговую анкету вводит владелец"
+    },
+    {
+      "name": "Admitad (Mitgo)",
+      "what": "Партнёрская сеть: сотни магазинов и сервисов",
+      "status": "Площадки созданы, идёт подтверждение сайтов",
+      "sites": "planner (Roomtrace), meridoa, gamenexus, faunary, stellary, disserio.com",
+      "login": "вход через Google",
+      "url": "https://id.mitgo.com/adspaces",
+      "code": "метки сайтов: portfolio/tools/partners.json",
+      "pays": "Из кабинета, реквизиты вводит владелец"
     },
     {
       "name": "Cloudflare",

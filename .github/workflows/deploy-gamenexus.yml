@@ -4,7 +4,7 @@ name: deploy-gamenexus
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/gamenexus/**', 'portfolio/deploy/gamenexus/**', 'portfolio/tests/gamenexus.test.mjs', 'portfolio/tests/gamenexus-api.test.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', '.github/workflows/deploy-gamenexus.yml']
+    paths: ['portfolio/sites/gamenexus/**', 'portfolio/deploy/gamenexus/**', 'portfolio/tests/gamenexus.test.mjs', 'portfolio/tests/gamenexus-api.test.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/partners.json', '.github/workflows/deploy-gamenexus.yml']
   workflow_dispatch:
 concurrency: { group: deploy-gamenexus, cancel-in-progress: false }
 permissions: { contents: read }

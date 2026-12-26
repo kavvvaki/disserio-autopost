@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rootScript, rememberScript, langPanel } from '../locale.mjs';
 import { noAds } from '../siteads.mjs';
+import { mitgoTag, withMitgo } from '../partners.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const id = process.argv[2]; const SD = join(ROOT, 'sites', id);
@@ -50,7 +51,7 @@ let n = 0; const t0 = Date.now(); const bad = [];
 for (const p of pages) {
   const r = await R.route(ctxFor(p.split('/')[1]), p);
   if (!r?.html || r.status) { bad.push(`${p} → ${r?.redirect || r?.status}`); continue; }
-  write(dirOf(p), `${p.slice(1)}index.html`, remember(r.html));
+  write(dirOf(p), `${p.slice(1)}index.html`, remember(withMitgo(r.html, cfg.host, p)));
   if (++n % 50000 === 0) console.log(`${n} pages, ${Math.round((Date.now() - t0) / 1000)}s`);
 }
 if (bad.length) { console.error(`${bad.length} listed pages do not render:\n${bad.slice(0, 20).join('\n')}`); process.exit(1); }
@@ -67,7 +68,7 @@ write(MAIN, 'sitemap.xml', R.sitemapIndex(origin, cfg.locales, data));
 for (const l of cfg.locales) write(MAIN, `sitemaps/${l}.xml`, R.sitemap(origin, l, built, data));
 const key = /"INDEXNOW_KEY":\s*"([a-f0-9]+)"/.exec(readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8'))?.[1]; if (key) write(MAIN, `${key}.txt`, key);
 const icons = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">';
-write(MAIN, 'index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1">${icons}<link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>${rootScript(cfg.locales, cfg.defaultLocale)}</script><style>body{background:${cfg.rootBg || '#0b100e'};color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#e9c46a;margin:0 .3em}</style></head><body><p>${cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpperCase()}</a>`).join(' ')}</p></body></html>`);
+write(MAIN, 'index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1">${icons}${mitgoTag(cfg.host)}<link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>${rootScript(cfg.locales, cfg.defaultLocale)}</script><style>body{background:${cfg.rootBg || '#0b100e'};color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#e9c46a;margin:0 .3em}</style></head><body><p>${cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpperCase()}</a>`).join(' ')}</p></body></html>`);
 
 // Shard configs: routes always match the build.
 const zone = cfg.host.split('.').slice(-2).join('.');
