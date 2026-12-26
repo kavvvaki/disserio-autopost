@@ -79,7 +79,7 @@ function ver() { const E = [...D.edits].sort((a, b) => b.t - a.t); return E.leng
 
 /* ---------- choosing and editing ---------- */
 function bar() {
-  const L = live(); acts.hidden = !D; if (!sel) { acts.innerHTML = `<span class="hint">${esc(A.tapHint)}</span>${L.length ? btn('next', A.next) : ''}`; return; } const e = D.edits.find((x) => x.a < sel.b && x.b > sel.a), s = sel.i >= 0 ? D.res.spans[sel.i] : null, x = s && src(s.id), hid = s && !full() && D.res.sources.indexOf(x) > 0;
+  const L = live(); acts.hidden = !D; acts.classList.toggle('idle', !sel); if (!sel) { acts.innerHTML = `<span class="hint">${esc(A.tapHint)}</span>${L.length ? btn('next', A.next) : ''}`; return; } const e = D.edits.find((x) => x.a < sel.b && x.b > sel.a), s = sel.i >= 0 ? D.res.spans[sel.i] : null, x = s && src(s.id), hid = s && !full() && D.res.sources.indexOf(x) > 0;
   acts.innerHTML = `${s ? btn('prev', A.prev) + btn('next', A.next) : ''}${e ? btn('undo', A.undo) : ''}${s && s.kind === 'taken' && !hid && !e ? btn('quote', A.quote, 'quote', 'go') : ''}${btn('edit', s ? A.reword : A.editH, 'pen', s && !e ? '' : 'go')}${s && !hid && x.url ? `<a class="btn" href="${url(x.url)}" target="_blank" rel="noopener nofollow">${C.ico.out}<span>${esc(A.open)}</span></a>` : ''}${s ? btn('keep', A.keep) : ''}`;
 }
 function pick(i, go = true) { const s = D.res.spans[i]; sel = { i, a: s.a, b: s.b }; tab = 'match'; show(); if (go) into(s.a); if (matchMedia('(min-width:1001px)').matches) $('#card')?.scrollIntoView({ block: 'nearest' }); }
