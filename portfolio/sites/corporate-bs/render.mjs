@@ -7,6 +7,9 @@ import { PHRASES, CATS } from './phrases.mjs';
 import { REPLIES, TONES, BUZZ } from './tools.mjs';
 import { addPack } from './words/pack.mjs';
 import { PLUS } from './plus.mjs';
+import uiEn from './ui/i18n/en.mjs';
+import uiRu from './ui/i18n/ru.mjs';
+const UI = { en: uiEn, ru: uiRu, ...(await loadWords(new URL('./ui/i18n/', import.meta.url))) };
 const PACKS = await loadWords(new URL('./words/i18n/', import.meta.url)); for (const l in PACKS) addPack(l, PACKS[l]);
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -16,7 +19,7 @@ const PAGES = ['about', 'privacy', 'terms', 'contact'];
 const TOOLS = { translator: 'tr', 'job-ad-decoder': 'jobs', 'reply-generator': 'reply', 'meeting-bingo': 'bingo', 'meeting-cost': 'cost', 'kpi-generator': 'kpi', 'performance-review': 'review', interview: 'interview', crisis: 'crisis', 'meeting-stack': 'stack', 'post-generator': 'post' };
 // The 2.0 texts (plus.mjs) join the site's own ones, so that every template below reads one object.
 const ready = new WeakMap();
-const withPlus = (ctx) => { if (!ready.has(ctx.L)) { const L = ctx.L, P = PLUS[ctx.loc]; ready.set(L, { ...L, plus: P, home: { ...L.home, toolsLead: P.kit }, tools: { ...L.tools, stack: [P.name, P.lead], post: [L.fx.li, L.fx.liLead] }, stack: { title: `${P.name} | Corporate BS`, description: P.lead }, post: { title: `${L.fx.li} | Corporate BS`, description: L.fx.liLead } }); } return { ...ctx, L: ready.get(ctx.L) }; };
+const withPlus = (ctx) => { if (!ready.has(ctx.L)) { const L = ctx.L, P = PLUS[ctx.loc]; ready.set(L, { ...L, plus: P, ui: UI[ctx.loc] || uiEn, home: { ...L.home, toolsLead: P.kit }, tools: { ...L.tools, stack: [P.name, P.lead], post: [L.fx.li, L.fx.liLead] }, stack: { title: `${P.name} | Corporate BS`, description: P.lead }, post: { title: `${L.fx.li} | Corporate BS`, description: L.fx.liLead } }); } return { ...ctx, L: ready.get(ctx.L) }; };
 const BY = new Map(PHRASES.map((p) => [p.slug, p]));
 
 export const urls = { home: (l) => `/${l}/`, tool: (l, t) => `/${l}/${t}/`, phrases: (l) => `/${l}/phrases/`, phrase: (l, p) => `/${l}/phrase/${p.slug || p}/`, page: (l, p) => `/${l}/${p}/` };
@@ -29,21 +32,31 @@ const ICON = {
   stack: '<rect x="3" y="15" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M18 3v9M15 9l3 3 3-3"/>', post: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="M13 8h5M6 14h12M6 17h8"/>',
 };
 const icon = (k, s = 26) => `<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-const MARK = '<svg class="mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="2" y="6" width="36" height="26" rx="3" fill="#d35230"/><path d="M8 26l7-8 5 4 10-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 11h4v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="17" y="32" width="6" height="5" fill="#d35230"/></svg>';
+const MARK = '<svg class="mark" viewBox="0 0 46 40" width="44" height="38" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="7"><path d="M6 35 20 5" stroke="#ff8a2b"/><path d="M18 35 32 5" stroke="#ff6a13"/><path d="M30 35 40 14" stroke="#d64f00"/></g></svg>';
+// Pictograms of the page itself, one line style.
+const G = {
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/>', play: '<path d="M7 4v16l13-8z" fill="currentColor"/>', grid: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3z"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 4-6 7.500-6s6.700 2 7.500 6"/>', chat: '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>', swap: '<path d="M4 9h15l-4-4M20 15H5l4 4"/>',
+  bulb: '<path d="M9 18h6M10 21h4M8.500 15c-1.700-1.200-2.500-3-2.500-5a6 6 0 0 1 12 0c0 2-.8 3.800-2.500 5v1h-7z"/>', heart: '<path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15 12 20 12 20z" fill="currentColor"/>', cup: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.500 5M17 6h3c0 3-1 4.500-3.500 5M12 14v4M8 20h8"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+};
+const gi = (k, s = 20) => `<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${G[k]}</svg>`;
 const toxClass = (t) => (t >= 75 ? 'tox-4' : t >= 55 ? 'tox-3' : t >= 35 ? 'tox-2' : t >= 15 ? 'tox-1' : 'tox-0');
+const slugs = Object.keys(TOOLS), hue = (slug) => `c${slugs.indexOf(slug) % 6}`;
+const toolLink = (loc, L, slug) => `<a class="${hue(slug)}" href="${urls.tool(loc, slug)}">${icon(TOOLS[slug], 22)}${esc(L.tools[TOOLS[slug]][0])}</a>`;
 
 function shell(ctx, { title, description, path, alts, body, ld = [], robots, page = '' }) {
-  const { loc, L, origin, assets } = ctx; const S = L.site;
+  const { loc, L, origin, assets } = ctx; const S = L.site, U = L.ui;
   title = fitTitle(title); const canon = `${origin}${path}`;
   const altLinks = alts ? alts.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${origin}${p}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${origin}${alts.find(([l]) => l === 'en')[1]}">` : '';
   const langs = (alts || ctx.locales.map((l) => [l, urls.home(l)])).map(([l, p]) => `<a href="${p}" hreflang="${l}" lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${NATIVE[l]}</a>`).join('');
-  const nav = [['translator', urls.tool(loc, 'translator')], ['tools', `${urls.home(loc)}#tools`], ['phrases', urls.phrases(loc)], ['crisis', urls.tool(loc, 'crisis')]];
-  const { noname, and, safe, sample } = L.more;
-  const cfg = { loc, page, plus: L.plus, slugs: Object.keys(TOOLS), ...(PACKS[loc] && (page === 'home' || Object.values(TOOLS).includes(page)) && { pack: PACKS[loc] }), L: { more: { noname, and, safe, sample }, tr: L.tr, jobs: L.jobs, rep: L.rep, bingo: L.bingo, cost: L.cost, kpi: L.kpi, review: L.review, interview: L.interview, crisis: L.crisis, fx: L.fx } };
+  const link = (n, h) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(n)}</a>`;
+  const { noname, and, safe, sample, when, ask } = L.more, tool = page === 'home' || page === 'tr';
+  const packs = tool ? Object.fromEntries(ctx.locales.map((l) => [l, assets[`p-${l}.json`]]).filter(([, u]) => u)) : undefined;
+  const cfg = { loc, page, plus: L.plus, slugs, packs, ...(PACKS[loc] && (page === 'home' || Object.values(TOOLS).includes(page)) && { pack: PACKS[loc] }), L: { more: { noname, and, safe, sample, ...(tool && { when, ask, whenT: L.more.whenT }) }, tr: L.tr, jobs: L.jobs, rep: L.rep, bingo: L.bingo, cost: L.cost, kpi: L.kpi, review: L.review, interview: L.interview, crisis: L.crisis, fx: L.fx, ui: { tr: U.tr, cost: U.cost, crisis: U.crisis, book: U.book } } };
   const sub = ['ru', 'uk', 'bg', 'sr', 'kk'].includes(loc) ? 'cyrillic' : 'latin';
-  const tick = PHRASES.slice(0, 24).map((p, i) => { const up = (p.tox * 7 + i * 13) % 5 !== 0; return `<span>${esc(p[loc].p.replace(/[.…!?]+$/, '').toUpperCase().slice(0, 34))} <b class="${up ? 'up' : 'dn'}">${up ? '▲' : '▼'} ${((p.tox * 37 + i * 11) % 97 / 10 + 0.3).toFixed(1)}%</b></span>`; }).join('');
+  const top = [link(S.nav.phrases, urls.phrases(loc)), link(S.nav.crisis, urls.tool(loc, 'crisis')), link(S.pages.about, urls.page(loc, 'about'))].join('');
   return `<!doctype html>
-<html lang="${loc}"${isRtl(loc) ? ' dir="rtl"' : ''} data-theme="dark">
+<html lang="${loc}"${isRtl(loc) ? ' dir="rtl"' : ''} data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -51,10 +64,10 @@ function shell(ctx, { title, description, path, alts, body, ld = [], robots, pag
 <meta name="robots" content="${robots || 'index,follow,max-image-preview:large'}">
 <link rel="canonical" href="${canon}">${altLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Corporate BS"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canon}"><meta property="og:locale" content="${ogLocale(loc)}"><meta property="og:image" content="${origin}/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1533">
+<meta name="theme-color" content="#f4f5fb">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/unbounded-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-${themeHead('cbs.theme')}<link rel="stylesheet" href="${assets['site.css']}">
+<link rel="preload" href="/assets/fonts/onest-${sub}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${themeHead('cbs.theme3')}<link rel="stylesheet" href="${assets['site.css']}">
 ${ctx.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.adsense}" crossorigin="anonymous"></script>` : ''}
 ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('')}
 </head>
@@ -62,17 +75,16 @@ ${ld.map((j) => `<script type="application/ld+json">${json(j)}</script>`).join('
 <a class="skip" href="#main">${esc(S.skip)}</a>
 <header class="top"><div class="wrap top-in">
 <a class="logo" href="${urls.home(loc)}">${MARK}<span><b>Corporate BS</b><small>${esc(S.tagline)}</small></span></a>
-<nav class="nav" aria-label="main">${nav.map(([k, h]) => `<a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(S.nav[k])}</a>`).join('')}</nav>
-${themeButton(loc, 'th')}<details class="lang"><summary aria-label="${esc(S.lang)}">${loc.toUpperCase()}</summary><div class="lang-menu">${langs}</div></details>
-</div>
-<div class="ticker" aria-label="${esc(S.ticker)}"><div class="ticker-in">${tick}${tick}</div></div></header>
+<nav class="nav" aria-label="main">${link(U.nav.home, urls.home(loc))}<details data-pop><summary>${esc(S.nav.tools)}</summary><div class="nav-list">${slugs.map((t) => toolLink(loc, L, t)).join('')}</div></details>${top}</nav>
+<div class="tools-r"><details class="lang"><summary aria-label="${esc(S.lang)}">${gi('globe', 19)}${loc.toUpperCase()}</summary><div class="lang-menu">${langs}</div></details>${themeButton(loc, 'th')}<a class="rank" href="${urls.home(loc)}#ladder" title="${esc(L.plus.pos)}"><i>${gi('user', 18)}</i><b data-rank>${esc(L.plus.ranks[0])}</b></a><details class="menu" data-pop><summary aria-label="${esc(S.nav.tools)}">${gi('menu', 22)}</summary><div class="menu-list">${link(U.nav.home, urls.home(loc))}${top}${slugs.map((t) => toolLink(loc, L, t)).join('')}</div></details></div>
+</div></header>
 <main id="main">
 ${body}
 </main>
 ${adxBlock(ctx.adsterra, loc)}
 <footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="${urls.home(loc)}">${MARK}<span><b>Corporate BS</b></span></a><p>${esc(S.footer)}</p></div>
-<nav aria-label="tools">${Object.entries(TOOLS).map(([slug, k]) => `<a href="${urls.tool(loc, slug)}">${esc(L.tools[k][0])}</a>`).join('')}</nav>
+<nav aria-label="tools">${slugs.map((slug) => `<a href="${urls.tool(loc, slug)}">${esc(L.tools[TOOLS[slug]][0])}</a>`).join('')}</nav>
 <nav aria-label="footer">${PAGES.map((p) => `<a href="${urls.page(loc, p)}">${esc(S.pages[p])}</a>`).join('')}<a href="${urls.phrases(loc)}">${esc(S.nav.phrases)}</a><a href="https://disserio.com/">${esc(S.more)}</a></nav>
 </div></footer>
 <script type="application/json" id="cbs-config">${json(cfg)}</script>
@@ -84,37 +96,57 @@ const alt = (ctx, fn) => ctx.locales.map((l) => [l, fn(l)]);
 const crumbs = (items) => `<nav class="crumbs" aria-label="breadcrumbs">${items.map(([n, h], i) => (i < items.length - 1 ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`)).join('<span aria-hidden="true">/</span>')}</nav>`;
 const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${ctx.origin}${h}` })) });
 const pic = (name, cls = '', w = 960, h = 800, eager = false) => `<img class="${cls}" src="/img/${name}.webp" alt="" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="this.classList.add('img-off')">`;
-const toolCard = (loc, L, slug, i) => { const k = TOOLS[slug]; return `<li><a class="tool-card c${i % 4}" href="${urls.tool(loc, slug)}">${pic(slug, 'tool-ph')}${icon(k, 30)}<b>${esc(L.tools[k][0])}</b><span>${esc(L.tools[k][1])}</span></a></li>`; };
+const tile = (k) => `<span class="tile">${icon(k, 25)}</span>`;
+const toolCard = (loc, L, slug) => { const k = TOOLS[slug]; return `<li><a class="tool-card ${hue(slug)}" href="${urls.tool(loc, slug)}">${pic(slug, 'tool-ph')}${tile(k)}<b>${esc(L.tools[k][0])}</b><span>${esc(L.tools[k][1])}</span></a></li>`; };
 const phraseRow = (loc, p) => `<li><a class="phrase ${toxClass(p.tox)}" href="${urls.phrase(loc, p)}"><q>${esc(p[loc].p)}</q><span>${esc(p[loc].m)}</span><i style="--t:${p.tox}%" aria-hidden="true"></i></a></li>`;
-// The translator widget: on the home page and on its own page.
-const translator = (L, big, loc) => { const T = L.tr, P = L.plus, ex = !big && BY.get('we-are-a-family'); const x = ex?.[loc]; return `<div class="tr-box${big ? ' big' : ''}" data-translator>
-<label class="tr-in"><span>${esc(T.in)}</span><textarea rows="${big ? 5 : 4}" placeholder="${esc(T.ph)}" data-tr-text>${x ? esc(x.p) : ''}</textarea></label>
-<div class="tr-row"><button class="btn primary" type="button" data-tr-go>${esc(T.go)}</button><button class="btn ghost" type="button" data-tr-example>${esc(T.examples)}</button></div>
-<div class="tr-out" data-tr-out${x ? '' : ' hidden'}><p class="tr-label">${esc(T.out)}</p><p class="tr-meaning" data-tr-meaning>${x ? esc(x.m) : ''}</p>
-<div class="meters"><div class="meter"><span>${esc(T.tox)}</span><b data-tr-tox>${ex ? ex.tox : 0}</b><i><em data-tr-toxbar${ex ? ` style="width:${ex.tox}%"` : ''}></em></i><small data-tr-level>${ex ? esc(T.levels[Math.min(4, Math.floor(ex.tox / 20))]) : ''}</small></div><div class="meter"><span>${esc(T.bs)}</span><b data-tr-bs>${ex ? 100 : 0}</b><i><em data-tr-bsbar${ex ? ' style="width:100%"' : ''}></em></i></div></div>
-<div class="sticky"><p class="tr-label">${esc(T.reply)}</p><p data-tr-reply>${x ? esc(x.r) : ''}</p><button class="btn small" type="button" data-tr-copy>${esc(T.copy)}</button></div>
-<div class="tr-row"><button class="btn ghost small" type="button" data-tr-listen hidden>${esc(P.listen)}</button><button class="btn ghost small" type="button" data-tr-link>${esc(P.link)}</button><button class="btn ghost small" type="button" data-tr-pic>${esc(P.pic)}</button></div>
-<div data-tr-found></div></div></div>`; };
-// A chart that only goes up: the house style of every slide here.
-const upChart = () => { const pts = [8, 12, 10, 18, 16, 27, 31, 29, 44, 52, 61, 88]; const d = pts.map((v, i) => `${i ? 'L' : 'M'}${20 + i * 30},${190 - v * 1.8}`).join(' '); return `<svg class="up-chart" viewBox="0 0 380 210" aria-hidden="true"><g stroke="rgba(255,255,255,.12)">${[40, 80, 120, 160].map((y) => `<line x1="20" x2="370" y1="${y}" y2="${y}"/>`).join('')}</g>${pts.map((v, i) => `<rect x="${12 + i * 30}" y="${190 - v * 1.8}" width="16" height="${v * 1.8}" rx="2" fill="${i === pts.length - 1 ? '#21a366' : 'rgba(255,255,255,.14)'}"/>`).join('')}<path d="${d}" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="up-line"/><circle cx="${20 + 11 * 30}" cy="${190 - 88 * 1.8}" r="7" fill="#ffd84d" class="up-dot"/></svg>`; };
+// The translator: the working panel of the first screen and of its own page. Before the first run it shows a real example, never an empty box.
+const translator = (ctx, big) => {
+  const { loc, L } = ctx, T = L.tr, P = L.plus, U = L.ui.tr, ex = BY.get('we-are-a-family')[loc];
+  const tones = [['polite', U.polite], ['firm', U.firm], ['smile', U.smile]].map(([k, n], i) => `<label><input type="radio" name="ans" value="${k}"${i === 2 ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('');
+  return `<div class="tr-box" data-translator>
+<div class="tr-dir"><div class="dir" role="group"><button type="button" aria-pressed="true" data-dir="human">${esc(U.toHuman)}</button><button type="button" aria-pressed="false" data-dir="corp">${esc(U.toCorp)}</button></div><label class="pick" data-tr-pick><span>${esc(U.answerIn)}</span><select data-tr-lang>${ctx.locales.map((l) => `<option value="${l}"${l === loc ? ' selected' : ''}>${NATIVE[l]}</option>`).join('')}</select></label></div>
+<div class="tr-in"><textarea rows="${big ? 6 : 4}" maxlength="2000" placeholder="${esc(T.ph)}" aria-label="${esc(T.in)}" data-tr-text></textarea><div class="bar"><button type="button" data-tr-example>${esc(U.example)}</button><button type="button" data-tr-paste hidden>${esc(U.paste)}</button><button type="button" data-tr-clear hidden>${esc(U.clear)}</button><b data-tr-count>${esc(fill(U.count, { n: 0, max: 2000 }))}</b></div></div>
+<div class="tr-row"><p class="note-small">${esc(U.privacy)}</p><button class="btn primary grow" type="button" data-tr-go>${gi('bolt', 18)}<span data-tr-golabel>${esc(T.go)}</span></button></div>
+<div class="hint" data-tr-hint><span class="bulb">${gi('bulb', 34)}</span><p>“${esc(ex.p)}”<b>${esc(ex.m)}</b></p><button class="btn small" type="button" data-tr-example>${esc(T.examples)}</button></div>
+<div class="tr-out" data-tr-out hidden aria-live="polite"><div><p class="tr-label">${esc(T.out)}</p><p class="tr-meaning" data-tr-meaning></p></div>
+<div class="meters"><div class="meter"><span>${esc(T.tox)}</span><b data-tr-tox>0</b><i><em data-tr-toxbar></em></i><small data-tr-level></small></div><div class="meter"><span>${esc(T.bs)}</span><b data-tr-bs>0</b><i><em data-tr-bsbar></em></i></div></div>
+<div class="answer"><p class="tr-label">${esc(T.reply)}</p><fieldset class="seg">${tones}</fieldset><p data-tr-reply></p><button class="btn small" type="button" data-tr-copy>${esc(T.copy)}</button></div>
+<details class="why"><summary>${esc(U.why)}</summary><div><div class="marked" data-tr-marked></div><div data-tr-found></div><label class="sel"><span>${esc(L.more.whenT)}</span><select data-tr-cat>${Object.entries(CATS).map(([k, v]) => `<option value="${k}">${esc(v[loc])}</option>`).join('')}</select></label><p data-tr-when></p><p class="tr-label">${esc(U.askThem)}</p><ul data-tr-ask></ul></div></details>
+<details class="why"><summary>${esc(U.how)}</summary><div><p>${esc(U.method)}</p></div></details>
+<div class="tr-row"><button class="btn small" type="button" data-tr-listen hidden>${esc(P.listen)}</button><button class="btn small" type="button" data-tr-link>${esc(P.link)}</button><button class="btn small" type="button" data-tr-pic>${esc(P.pic)}</button></div></div>
+<div class="tr-out" data-tr-corp hidden aria-live="polite"><p class="tr-label">${esc(U.corpOut)}</p><ul class="found" data-tr-corplist></ul></div></div>`;
+};
+const panel = (ctx, big) => { const { loc, L } = ctx, tab = (s) => `<a href="${urls.tool(loc, s)}"${s === 'translator' ? ' aria-current="true"' : ''}>${icon(TOOLS[s], 20)}${esc(s === 'translator' ? L.site.nav.translator : L.tools[TOOLS[s]][0])}</a>`; return `<div class="panel" id="translate"><nav class="tabs" aria-label="${esc(L.site.nav.tools)}">${['translator', 'job-ad-decoder', 'kpi-generator'].map(tab).join('')}<a href="${big ? urls.home(loc) : ''}#tools">${gi('grid', 19)}${esc(L.ui.nav.more)}</a></nav>${translator(ctx, big)}</div>`; };
 
-const ladder = (L) => `<div class="ladder" data-ladder><div><small>${esc(L.plus.pos)}</small><b data-rank>${esc(L.plus.ranks[0])}</b></div><ol>${L.plus.ranks.map((x, i) => `<li${i ? '' : ' class="on"'}><i></i><span>${esc(x)}</span></li>`).join('')}</ol><p>${esc(L.plus.tip)}</p></div>`;
+const ladder = (L) => `<div class="ladder" id="ladder" data-ladder><div><small>${esc(L.plus.pos)}</small><b data-rank>${esc(L.plus.ranks[0])}</b></div><ol>${L.plus.ranks.map((x, i) => `<li${i ? '' : ' class="on"'}><i></i><span>${esc(x)}</span></li>`).join('')}</ol><p>${esc(L.plus.tip)}</p></div>`;
 const postForm = (L) => `<div class="li-form" data-li><input maxlength="80" placeholder="${esc(L.fx.liPh)}" aria-label="${esc(L.fx.liPh)}" data-li-in><button class="btn primary" type="button" data-li-go>${esc(L.fx.liGo)}</button></div>`;
-const postCard = (L) => `<article class="li-post" data-li-post hidden><header><span class="li-ava" aria-hidden="true"></span><div><b>${esc(L.more.you)}</b><small>${esc(L.more.now)}</small></div></header><p data-li-text></p><footer><span data-li-likes>0</span> 👍 ❤️ 👏<small class="li-demo">${esc(L.fx.liDemo)}</small><button class="btn small ghost" type="button" data-li-copy>${esc(L.fx.liCopy)}</button></footer></article>`;
+const postCard = (L) => `<article class="li-post" data-li-post hidden><header><span class="li-ava" aria-hidden="true"></span><div><b>${esc(L.more.you)}</b><small>${esc(L.more.now)}</small></div></header><p data-li-text></p><footer><span data-li-likes>0</span> 👍 ❤️ 👏<small class="li-demo">${esc(L.fx.liDemo)}</small><button class="btn small" type="button" data-li-copy>${esc(L.fx.liCopy)}</button></footer></article>`;
 
 function home(ctx) {
-  const { loc, L } = ctx; const H = L.home;
-  const top = ['we-are-a-family', 'lets-circle-back', 'per-my-last-email', 'exposure', 'quick-sync', 'rockstar', 'synergy', 'pizza-party'].map((s) => phraseRow(loc, BY.get(s))).join('');
-  const body = `<section class="deck"><div class="wrap deck-in">
-<div class="slide hero-slide" data-deck><p class="slide-bar">${esc(H.slide)}<span><b data-deck-n>1</b> / 87</span></p><div class="deck-face" data-deck-face><figure class="stock">${pic('standup', '', 1280, 800, true)}<figcaption>${esc(L.fx.stock)}</figcaption></figure><h1>${esc(H.h1)}</h1><p class="lead">${esc(H.lead)}</p>${upChart()}<span class="note n1" aria-hidden="true">${esc(L.more.engagement)}</span><span class="note n2" aria-hidden="true">${esc(L.more.team)}</span></div><button class="btn small deck-next" type="button" data-deck-next>${esc(L.plus.next)} →</button></div>
-${translator(L, false, loc)}
+  const { loc, L } = ctx; const H = L.home, U = L.ui, C = U.cards;
+  const top = ['we-are-a-family', 'lets-circle-back', 'per-my-last-email', 'exposure', 'quick-sync', 'rockstar', 'synergy', 'pizza-party', PHRASES.find((p) => p.cat === 'feedback').slug].filter((s) => BY.has(s)).map((s) => phraseRow(loc, BY.get(s))).join('');
+  const fact = (g, n, t) => `<li>${gi(g, 26)}<span><b>${esc(n)}</b><small>${esc(t)}</small></span></li>`;
+  const near = ctx.locales.filter((l) => l !== loc).slice(0, 7);
+  const body = `<section class="hero"><div class="wrap hero-in">
+<div class="hero-l"><p class="badge"><i>${gi('bolt', 15)}</i>${esc(U.hero.badge)}</p><h1>${esc(U.hero.h1).replace(/(^| )(\p{L}{1,2}) (?=\p{L})/gu, '$1$2\u00a0')}${/^(zh|ja)$/.test(loc) ? '' : ' '}<em>${esc(U.hero.accent)}<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9c60-7 130-7 170-4M120 12c60-6 120-6 172-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em></h1><p class="lead">${esc(U.hero.lead)}</p>
+<div class="hero-cta"><a class="btn hot" href="#translate" data-start>${gi('play', 20)}${esc(U.hero.start)}</a><a class="btn line" href="#tools">${gi('grid')}${esc(U.hero.all)}</a></div>
+<ul class="facts-row">${fact('chat', PHRASES.length, U.hero.phrases)}${fact('grid', slugs.length, U.hero.tools)}${fact('globe', ctx.locales.length, U.hero.langs)}${fact('heart', U.hero.free, U.hero.freeSub)}</ul>
+<svg class="swoop" viewBox="0 0 104 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 52C40 52 74 38 94 10M76 12l19-4 3 20"/></svg></div>
+<div style="position:relative;min-width:0"><svg class="sparks" viewBox="0 0 62 62" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M10 26 20 6M26 34 46 18M32 48l22-4"/></svg>${panel(ctx, false)}</div>
 </div></section>
-<section class="wrap band" id="tools"><h2>${esc(H.tools)}</h2><p class="sub">${esc(H.toolsLead)}</p>${ladder(L)}<ul class="tools">${Object.keys(TOOLS).filter((t) => t !== 'translator').map((t, i) => toolCard(loc, L, t, i)).join('')}</ul></section>
+<section class="wrap quick">
+<ul class="strip">${['reply-generator', 'kpi-generator', 'interview', 'meeting-bingo', 'meeting-cost', 'meeting-stack'].map((s) => `<li><a class="${hue(s)}" href="${urls.tool(loc, s)}">${tile(TOOLS[s])}${esc(L.tools[TOOLS[s]][0])}</a></li>`).join('')}</ul>
+<div class="dk day" data-crisis><div><h2>${gi('bolt', 22)}${esc(L.site.nav.crisis)}</h2><p data-crisis-text>…</p><a class="btn small" href="${urls.tool(loc, 'crisis')}">${esc(C.crisisRead)} →</a></div><div class="paper" aria-hidden="true">${esc(C.sticker)}</div></div>
+<div class="dk topics"><h2>${gi('cup', 24)}${esc(C.topics)}<a class="all" href="${urls.phrases(loc)}">${esc(C.topicsAll)} →</a></h2><ul class="chips">${Object.entries(CATS).map(([k, v]) => `<li><a href="${urls.phrases(loc)}#${k}">${esc(v[loc])}</a></li>`).join('')}</ul></div>
+<div class="lt"><h2>${gi('globe', 26)}${esc(fill(C.langs, { n: ctx.locales.length }))}</h2><p>${esc(C.langsLead)}</p><ul class="chips">${near.map((l) => `<li><a href="${urls.home(l)}" hreflang="${l}" lang="${l}">${NATIVE[l]}</a></li>`).join('')}${ctx.locales.length > near.length + 1 ? `<li><button type="button" data-langs>+${ctx.locales.length - near.length - 1}</button></li>` : ''}</ul></div>
+<div class="dk pod" data-pod><h2>${gi('chat', 24)}${esc(C.day)}</h2><q data-pod-p>${esc(BY.get('synergy')[loc].p)}</q><p data-pod-m>${esc(BY.get('synergy')[loc].m)}</p><a class="btn small" href="${urls.phrase(loc, 'synergy')}" data-pod-a>${esc(L.phr.means)} →</a></div>
+</section>
+<section class="wrap band" id="tools"><h2>${esc(H.tools)}</h2><p class="sub">${esc(H.toolsLead)}</p>${ladder(L)}<ul class="tools">${slugs.filter((t) => t !== 'translator').map((t) => toolCard(loc, L, t)).join('')}</ul></section>
 <section class="wrap band li-sec"><div class="li-copy"><h2>${esc(L.fx.li)}</h2><p class="sub">${esc(L.fx.liLead)}</p>${postForm(L)}</div>${postCard(L)}</section>
+<section class="wrap band"><h2>${esc(H.popular)}</h2><ul class="phrases">${top}</ul><p><a class="btn" href="${urls.phrases(loc)}">${esc(L.site.nav.phrases)} →</a></p></section>
 <section class="wrap band culture"><h2>${esc(L.fx.culture)}</h2><p class="sub">${esc(L.fx.cultureLead)}</p><ul class="culture-grid">${Object.entries(L.fx.caps).map(([k, c]) => `<li><figure>${pic(k)}<figcaption>${esc(c)}</figcaption></figure></li>`).join('')}</ul></section>
-<section class="wrap band"><h2>${esc(H.popular)}</h2><ul class="phrases">${top}</ul><p><a class="btn ghost" href="${urls.phrases(loc)}">${esc(L.site.nav.phrases)} →</a></p></section>
-<section class="wrap band"><div class="crisis-card" data-crisis><p class="slide-bar">${esc(H.crisis)}<span data-crisis-date></span></p><p class="crisis-text" data-crisis-text>…</p><a class="btn small" href="${urls.tool(loc, 'crisis')}">${esc(L.crisis.share)}</a></div></section>`;
-  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Corporate BS', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }] });
+<section class="wrap band"><h2>${esc(U.faq.title)}</h2><div class="faq">${U.faq.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
+  return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), alts: alt(ctx, urls.home), body, page: 'home', ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Corporate BS', url: `${ctx.origin}${urls.home(loc)}`, inLanguage: loc }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: U.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] });
 }
 
 // Each tool page: header slide, the tool's own markup, then the other tools.
@@ -124,28 +156,28 @@ function toolPage(ctx, slug) {
   const items = [['Corporate BS', urls.home(loc)], [name, urls.tool(loc, slug)]];
   const R = REPLIES[loc];
   const ui = {
-    tr: translator(L, true, loc),
-    jobs: `<div class="tool-ui" data-jobs><textarea rows="9" placeholder="${esc(L.jobs.ph)}" data-jobs-text></textarea><button class="btn primary" type="button" data-jobs-go>${esc(L.jobs.go)}</button><div data-jobs-out hidden><div class="meters"><div class="meter"><span>${esc(L.jobs.score)}</span><b data-jobs-tox>0</b><i><em data-jobs-bar></em></i></div><div class="meter"><span>${esc(L.jobs.jobs)}</span><b data-jobs-n>1</b></div></div><div class="marked" data-jobs-marked></div><h3>${esc(L.jobs.flags)}</h3><ul class="flags" data-jobs-flags></ul><div class="sticky"><p class="tr-label">${esc(L.jobs.advice)}</p><ul>${L.jobs.ask.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div></div></div>`,
+    tr: '',
+    jobs: `<div class="tool-ui" data-jobs><textarea rows="9" placeholder="${esc(L.jobs.ph)}" data-jobs-text></textarea><button class="btn primary" type="button" data-jobs-go>${esc(L.jobs.go)}</button><div data-jobs-out hidden><div class="meters"><div class="meter"><span>${esc(L.jobs.score)}</span><b data-jobs-tox>0</b><i><em data-jobs-bar></em></i></div><div class="meter"><span>${esc(L.jobs.jobs)}</span><b data-jobs-n>1</b></div></div><div class="marked" data-jobs-marked></div><h3>${esc(L.jobs.flags)}</h3><ul class="flags" data-jobs-flags></ul><p class="note-small">${esc(L.ui.jobs.note)}</p><div class="asks"><p class="tr-label">${esc(L.jobs.advice)}</p><ul>${L.jobs.ask.map((a) => `<li>${esc(a)}</li>`).join('')}</ul><button class="btn small" type="button" data-jobs-copy>${esc(L.ui.jobs.copy)}</button></div></div></div>`,
     reply: `<div class="tool-ui" data-reply><label class="sel"><span>${esc(L.rep.situation)}</span><select data-rep-sit>${R.map((r, i) => `<option value="${i}">${esc(r.t)}</option>`).join('')}</select></label><fieldset class="seg"><legend>${esc(L.rep.tone)}</legend>${TONES[loc].map((t, i) => `<label><input type="radio" name="tone" value="${i}"${i ? '' : ' checked'}><span>${esc(t)}</span></label>`).join('')}</fieldset><div class="email" data-rep-out><p class="email-head">${esc(L.more.to)}: <b>${esc(L.more.boss)}</b></p><p data-rep-text>${esc(R[0].a[0])}</p></div><div class="tr-row"><button class="btn primary" type="button" data-rep-copy>${esc(L.rep.copy)}</button></div><p class="note-small">${esc(L.rep.warn)}</p></div>`,
     bingo: `<div class="tool-ui" data-bingo><div class="bingo" data-bingo-grid></div><div class="tr-row"><button class="btn primary" type="button" data-bingo-new>${esc(L.bingo.go)}</button><button class="btn ghost" type="button" data-bingo-link>${esc(L.plus.link)}</button><button class="btn ghost" type="button" data-bingo-print>${esc(L.plus.print)}</button></div><p class="bingo-win" data-bingo-win hidden>${esc(L.bingo.win)}</p></div>`,
-    cost: `<div class="tool-ui cost" data-cost><div class="cost-grid"><label class="sel"><span>${esc(L.cost.people)}</span><input type="number" min="1" max="500" value="8" data-cost-p></label><label class="sel"><span>${esc(L.cost.salary)}</span><input type="number" min="1000" step="1000" value="${loc === 'ru' ? 1800000 : 75000}" data-cost-s></label></div><p class="cost-money" data-cost-out>0</p><p class="cost-per" data-cost-per></p><div class="tr-row"><button class="btn primary" type="button" data-cost-go>${esc(L.cost.start)}</button></div><p class="tr-label">${esc(L.cost.could)}</p><ul class="cost-things" data-cost-things></ul><p class="note-small">${esc(L.cost.note)}</p></div>`,
-    kpi: `<div class="tool-ui" data-kpi><div class="tr-row"><button class="btn primary" type="button" data-kpi-go>${esc(L.kpi.go)}</button></div><div class="slide kpi-slide"><p class="slide-bar">${esc(L.kpi.quarter)}<span>Q${1 + (new Date().getMonth() / 3 | 0)}</span></p><ol class="kpis" data-kpi-list></ol></div></div>`,
+    cost: (() => { const C = L.cost, V = L.ui.cost; return `<div class="tool-ui cost" data-cost><div class="cost-grid"><label class="sel"><span>${esc(C.people)}</span><input type="number" min="1" max="500" value="8" inputmode="numeric" data-cost-p></label><label class="sel"><span>${esc(C.salary)}</span><input type="number" min="0" step="1000" value="75000" inputmode="numeric" data-cost-s></label><label class="sel"><span>${esc(V.currency)}</span><select data-cost-cur>${['USD', 'EUR', 'GBP', 'KZT', 'RUB', 'UAH', 'TRY', 'PLN', 'INR', 'JPY', 'CNY', 'BRL'].map((x) => `<option>${x}</option>`).join('')}</select></label><label class="sel"><span>${esc(V.minutes)}</span><input type="number" min="5" max="600" step="5" value="60" inputmode="numeric" data-cost-m></label><label class="sel"><span>${esc(V.often)}</span><select data-cost-f><option value="1">${esc(V.once)}</option><option value="50" selected>${esc(V.weekly)}</option><option value="250">${esc(V.daily)}</option></select></label></div><ul class="plan" aria-live="polite"><li><small>${esc(V.planned)}</small><b data-cost-one></b></li><li><small>${esc(V.perPerson)}</small><b data-cost-each></b></li><li><small>${esc(V.perYear)}</small><b data-cost-year></b></li></ul><p class="cost-money" data-cost-out>0</p><p class="cost-per" data-cost-per></p><div class="tr-row"><button class="btn primary" type="button" data-cost-go>${esc(C.start)}</button><button class="btn" type="button" data-cost-reset>${esc(V.reset)}</button></div><p class="tr-label">${esc(C.could)}</p><ul class="cost-things" data-cost-things></ul><p class="note-small">${esc(V.formula)} ${esc(C.note)}</p></div>`; })(),
+    kpi: `<div class="tool-ui" data-kpi><div class="tr-row"><button class="btn primary" type="button" data-kpi-go>${esc(L.kpi.go)}</button></div><div class="kpi-slide"><p class="slide-bar">${esc(L.kpi.quarter)}<span>Q${1 + (new Date().getMonth() / 3 | 0)}</span></p><ol class="kpis" data-kpi-list></ol></div></div>`,
     review: `<div class="tool-ui" data-review><label class="sel"><span>${esc(L.review.name)}</span><input maxlength="40" data-review-name value="${esc(L.more.name)}"></label><div class="tr-row"><button class="btn primary" type="button" data-review-go>${esc(L.review.go)}</button></div><div class="email" data-review-out hidden><p class="email-head">${esc(L.review.rating)}: <b data-review-rating></b></p><p data-review-text></p></div></div>`,
     interview: `<div class="tool-ui" data-interview><div class="iv" data-iv><button class="btn primary" type="button" data-iv-start>${esc(L.interview.start)}</button></div></div>`,
-    crisis: `<div class="crisis-card big" data-crisis><p class="slide-bar">${esc(L.crisis.date)}<span data-crisis-date></span></p><p class="crisis-text" data-crisis-text>…</p><div class="tr-row"><button class="btn primary" type="button" data-crisis-share>${esc(L.crisis.share)}</button></div><p class="note-small">${esc(L.crisis.tomorrow)}</p></div>`,
+    crisis: `<div class="crisis-card big" data-crisis><p class="slide-bar">${esc(L.crisis.date)}<span data-crisis-date></span></p><p class="crisis-text" data-crisis-text>…</p><div class="tr-row"><button class="btn primary" type="button" data-crisis-share>${esc(L.crisis.share)}</button></div><p class="note-small">${esc(L.crisis.tomorrow)} <span data-crisis-next></span></p></div><h2 style="margin-top:44px">${esc(L.ui.crisis.archive)}</h2><ul class="old" data-crisis-old></ul>`,
     stack: `<div class="tool-ui st" data-stack><div class="st-board"><div class="st-days" data-st-days aria-hidden="true"></div><canvas data-st-c width="400" height="640" tabindex="0" role="img" aria-label="${esc(L.plus.name)}"></canvas><div class="st-over" data-st-over><p data-st-msg>${esc(L.plus.lead)}</p><button class="btn primary" type="button" data-st-go>${esc(L.cost.start)}</button></div></div><div class="st-side"><div class="st-num"><small>${esc(L.plus.won)}</small><b data-st-n aria-live="polite">0</b></div><div class="st-num"><small>${esc(L.plus.best)}</small><b data-st-best>0</b></div><p class="st-now" data-st-now></p><div class="st-pad" aria-hidden="true"><button type="button" class="btn" data-k="l" tabindex="-1">←</button><button type="button" class="btn" data-k="u" tabindex="-1">⟳</button><button type="button" class="btn" data-k="r" tabindex="-1">→</button><button type="button" class="btn" data-k="d" tabindex="-1">⤓</button></div><p class="note-small">${esc(L.plus.keys)}</p></div></div>`,
     post: `<div class="tool-ui">${postForm(L)}${postCard(L)}</div>`,
   }[k];
   const body = `<div class="wrap page-head tool-head"><div>${crumbs(items)}<h1>${esc(k === 'tr' ? L.tr.h1 : k === 'crisis' ? L.crisis.h1 : name)}</h1><p class="lead">${esc(blurb)}</p></div><figure class="stock">${pic(slug, '', 960, 800, true)}<figcaption>${esc(L.fx.stock)}</figcaption></figure></div>
-<section class="wrap tool-wrap" data-tool="${k}">${ui}</section>
+<section class="wrap tool-wrap" data-tool="${k}">${k === 'tr' ? panel(ctx, true) : ui}</section>
 ${L.more.how[k] ? `<section class="wrap band"><h2>${esc(L.more.howT)}</h2><ol class="how">${L.more.how[k].map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>` : ''}
-<section class="wrap band"><h2>${esc(L.home.tools)}</h2><ul class="tools">${Object.keys(TOOLS).filter((t) => t !== slug).map((t, i) => toolCard(loc, L, t, i)).join('')}</ul></section>`;
+<section class="wrap band"><h2>${esc(L.home.tools)}</h2><ul class="tools">${Object.keys(TOOLS).filter((t) => t !== slug).map((t) => toolCard(loc, L, t)).join('')}</ul></section>`;
   return shell(ctx, { title: meta.title, description: meta.description, path: urls.tool(loc, slug), alts: alt(ctx, (l) => urls.tool(l, slug)), body, page: k, ld: [crumbLd(ctx, items), { '@context': 'https://schema.org', '@type': 'WebApplication', name, applicationCategory: 'EntertainmentApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: `${ctx.origin}${urls.tool(loc, slug)}` }] });
 }
 
 function phrasesIndex(ctx) {
   const { loc, L } = ctx; const F = L.phr;
-  const body = `<div class="wrap page-head">${crumbs([['Corporate BS', urls.home(loc)], [F.h1, urls.phrases(loc)]])}<h1>${esc(F.h1)}</h1><p class="lead">${esc(fill(F.lead, { n: PHRASES.length }))}</p><nav class="cats">${Object.entries(CATS).map(([k, v]) => `<a href="#${k}">${esc(v[loc])}</a>`).join('')}</nav></div>
+  const body = `<div class="wrap page-head">${crumbs([['Corporate BS', urls.home(loc)], [F.h1, urls.phrases(loc)]])}<h1>${esc(F.h1)}</h1><p class="lead">${esc(fill(F.lead, { n: PHRASES.length }))}</p><ul class="chips cats">${Object.entries(CATS).map(([k, v]) => `<li><a href="#${k}">${esc(v[loc])}</a></li>`).join('')}</ul><label class="sel book-find"><span>${esc(L.ui.book.search)}</span><input type="search" data-book></label><p class="sub" data-book-none hidden>${esc(L.ui.book.none)}</p></div>
 ${Object.entries(CATS).map(([k, v]) => `<section class="wrap band" id="${k}"><h2>${esc(v[loc])}</h2><ul class="phrases">${PHRASES.filter((p) => p.cat === k).map((p) => phraseRow(loc, p)).join('')}</ul></section>`).join('')}`;
   return shell(ctx, { title: F.idx, description: F.idxD, path: urls.phrases(loc), alts: alt(ctx, urls.phrases), body });
 }
@@ -199,4 +231,5 @@ export function sitemapFiles(origin, locales, built) {
 const OG = new URL('./brand/og.png', import.meta.url);
 
 const IMG = new URL('./brand/img/', import.meta.url);
-export const extraFiles = () => { const out = {}; try { out['og.png'] = readFileSync(new URL('./brand/og.png', import.meta.url)); } catch {} try { for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) out[`img/${f}`] = readFileSync(new URL(f, IMG)); } catch {} return out; };
+// Phrase packs for the answer in another language, loaded only when a visitor picks it.
+export const extraFiles = (locales = ['en', 'ru']) => { const out = {}; for (const l of locales) if (PHRASES[0][l]) out[`data/p-${l}.json`] = JSON.stringify(Object.fromEntries(PHRASES.map((p) => [p.slug, [p[l].p, p[l].m, p[l].r]]))); try { out['og.png'] = readFileSync(new URL('./brand/og.png', import.meta.url)); } catch {} try { for (const f of readdirSync(IMG)) if (f.endsWith('.webp')) out[`img/${f}`] = readFileSync(new URL(f, IMG)); } catch {} return out; };
