@@ -1,0 +1,10 @@
+import { features } from '../engine/osm.mjs';
+import { REGISTER, registerAt, toFeatures } from '../engine/registers.mjs';
+export const get = async (u, ms = 9000, o = {}) => { const r = await fetch(u, { signal: AbortSignal.timeout(ms), ...o }); if (!r.ok) throw new Error(`${r.status} ${u.slice(0, 80)}`); return r.json(); };
+const SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+export async function overpass(q, ms = 28000) { for (const u of SERVERS) try { return await get(u, ms, { method: 'POST', body: `data=${encodeURIComponent(q)}`, headers: { 'content-type': 'application/x-www-form-urlencoded' } }); } catch { /* the second server */ } return null; }
+/** Dated buildings around a point: the national register where there is one, otherwise what people wrote into OpenStreetMap. { list, m: how many buildings were looked at, reg } or null when nothing answered. */
+export async function dated(x, y) {
+  const key = registerAt(x, y); if (key) { const R = REGISTER[key], one = async (i) => (await get(R.url(x, y, key === 'nl' ? 650 : 600, i), 40000)).features || []; try { const first = await one(0), rest = first.length === 1000 ? await Promise.allSettled([1000, 2000, 3000].map(one)) : [], all = toFeatures(key, [...first, ...rest.flatMap((r) => r.value || [])]), list = all.filter((f) => f.properties.k < 2); if (list.length > 5) return { list, m: all.length, reg: key }; } catch (e) { console.warn(e.message); } }
+  const dy = .0095, dx = dy / Math.cos(y / 57.3), bb = [y - dy, x - dx, y + dy, x + dx].map((n) => n.toFixed(5)).join(), j = await overpass(`[out:json][timeout:25][bbox:${bb}];way[building];out count;nwr[building][~"^(start_date|construction_date|year_of_construction)$"~"."];out tags geom 6000;`); if (!j) return null; const list = features(j.elements.filter((e) => e.type !== 'count')).filter((f) => f.properties.k < 2); return { list, m: Math.max(list.length, +(j.elements.find((e) => e.type === 'count')?.tags.total || 0)), reg: '' };
+}
