@@ -57,7 +57,7 @@ if sys.argv[1] == 'candidates':
             sh.save(f"{H}/sheet-{g.replace('/', '-')}-{int(time.time())}-{s // 12}.jpg", quality=72)
         json.dump(C, open(f, 'w'), ensure_ascii=False, indent=0)
 else:
-    C = json.load(open(f'{H}/candidates.json')); P = json.load(open(f'{H}/pick.json')); size = {'spend-it-all': (768, 768)}
+    C = json.load(open(f'{H}/candidates.json')); P = json.load(open(f'{H}/pick.json')); size = {'spend-it-all': (768, 768), 'evolunda': (800, 640)}
     for k, i in P.items():
         g, n = k.rsplit('/', 1); site, sub = (g.split('/') + [''])[:2]; dst = f"portfolio/sites/{site}/brand/img/{sub + '/' if sub else ''}{n}.webp"; p = C[k]['c'][i]
         old = Image.open(dst).size if os.path.exists(dst) else size.get(site, (960, 800)); b = get(p['big'])
