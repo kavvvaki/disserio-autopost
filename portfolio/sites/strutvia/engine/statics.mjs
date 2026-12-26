@@ -1,12 +1,12 @@
 // Pin-jointed frames in a plane, direct stiffness method. Metres, newtons, kilograms. One plane carries half of the bridge.
 export const G = 9.81;
 const tube = (d, t) => { const r = d / 2, q = r - t; return { A: Math.PI * (r * r - q * q), I: Math.PI / 4 * (r ** 4 - q ** 4) }; };
-/** E modulus, tension and compression strength, density. Strength is characteristic, without a safety factor. */
+/** E modulus, tension and compression strength, density. Strength is characteristic, without a safety factor. cost: play money for a metre. */
 export const MAT = {
-  steel: { ...tube(.1143, .005), E: 210e9, ft: 235e6, fc: 235e6, rho: 7850, max: 8, r: .13 },
-  heavy: { ...tube(.2191, .01), E: 210e9, ft: 235e6, fc: 235e6, rho: 7850, max: 12, r: .22 },
-  wood: { A: .04, I: .2 ** 4 / 12, E: 11e9, ft: 14e6, fc: 21e6, rho: 420, max: 6, r: .19 },
-  cable: { A: .00125, I: 0, E: 160e9, ft: 1000e6, fc: 0, rho: 7850, max: 40, r: .06 },
+  steel: { ...tube(.1143, .005), E: 210e9, ft: 235e6, fc: 235e6, rho: 7850, max: 8, r: .13, cost: 90 },
+  heavy: { ...tube(.2191, .01), E: 210e9, ft: 235e6, fc: 235e6, rho: 7850, max: 12, r: .22, cost: 260 },
+  wood: { A: .04, I: .2 ** 4 / 12, E: 11e9, ft: 14e6, fc: 21e6, rho: 420, max: 6, r: .19, cost: 40 },
+  cable: { A: .00125, I: 0, E: 160e9, ft: 1000e6, fc: 0, rho: 7850, max: 40, r: .06, cost: 60 },
   rope: { A: .008, I: 0, E: 160e9, ft: 1000e6, fc: 0, rho: 7850, max: 60, r: .12 },
   deck: { A: .05, I: 0, E: 30e9, ft: 25e6, fc: 25e6, rho: 5000, max: 4, r: .2, stiff: true },
 };
@@ -14,6 +14,9 @@ export const len = (n, m) => Math.hypot(n[m.b].x - n[m.a].x, n[m.b].y - n[m.a].y
 export const weight = (k, l) => MAT[k].A * MAT[k].rho * l;
 /** Weight without the road, both planes. */
 export const mass = (M) => 2 * M.members.reduce((s, m) => s + (m.m === 'deck' ? 0 : 1) * weight(m.m, len(M.nodes, m)), 0);
+/** Play money for the drawn parts; a pier has one price. */
+export const PIER = 3000;
+export const cost = (lines) => Math.round(lines.reduce((s, [a, b, c, d, m]) => s + (m === 'pier' ? PIER : m === 'deck' ? 0 : MAT[m].cost * Math.hypot(c - a, d - b)), 0));
 /** Largest force a member can take: buckling (Euler) or crushing in compression, tearing in tension. */
 export function limit(k, l, N) { const m = MAT[k]; if (N >= 0) return m.ft * m.A; if (m.stiff) return m.fc * m.A; return Math.min(m.fc * m.A, Math.PI ** 2 * m.E * m.I / (l * l)); }
 export const buckles = (k, l) => !MAT[k].stiff && k !== 'cable' && k !== 'rope' && Math.PI ** 2 * MAT[k].E * MAT[k].I / (l * l) < MAT[k].fc * MAT[k].A;
@@ -28,9 +31,16 @@ export function solve(M, loads, self = true) { const { nodes, members } = M, n =
 /** Loads of wheels standing on the deck: every axle is shared between the two ends of its deck piece. A wheel over a hole gives null. */
 export function wheels(M, axles, x0, L) { const o = M.nodes.map(() => null); for (const [dx, kg] of axles) { const x = x0 - dx; if (x <= 0 || x >= L) continue; const i = M.members.findIndex((m) => { if (m.m !== 'deck') return false; const a = M.nodes[m.a].x, b = M.nodes[m.b].x; return Math.min(a, b) <= x && Math.max(a, b) >= x; }); if (i < 0) return null; const m = M.members[i], a = M.nodes[m.a].x, b = M.nodes[m.b].x, t = (x - a) / (b - a), f = -kg * G / 2; for (const [k, v] of [[m.a, f * (1 - t)], [m.b, f * t]]) { o[k] ||= [0, 0]; o[k][1] += v; } } return o; }
 /** Whole crossing or slow loading. Gives the worst use of every member and the first failure. */
-export function trial(M, T, step = .5) { const worst = M.members.map(() => 0), force = M.members.map(() => 0); let sag = 0; const look = (loads, at) => { if (!loads) return { at, why: 'hole' }; const r = solve(M, loads); if (!r) return { at, why: 'loose' }; r.use.forEach((v, i) => { if (v > worst[i]) { worst[i] = v; force[i] = r.N[i]; } }); for (let i = 1; i < r.u.length; i += 2) sag = Math.min(sag, r.u[i]); const b = r.use.findIndex((v) => v > 1 && v === Math.max(...r.use)); return b < 0 ? null : { at, why: r.N[b] > 0 ? 'torn' : buckles(M.members[b].m, r.L[b]) ? 'bent' : 'crushed', member: b }; };
-  const end = (bad) => ({ ok: !bad, bad, worst, force, sag, mass: mass(M), top: Math.max(0, ...worst) }); if (T.axles) { const tail = Math.max(...T.axles.map((a) => a[0])); for (let x = 0; x <= T.L + tail + 1e-9; x += step) { const b = look(wheels(M, T.axles, x, T.L), x); if (b) return end(b); } return end(null); } for (let k = 0; k <= 10; k++) { const b = look(hang(M, T.hold, k / 10), k / 10); if (b) return end(b); } return end(null); }
+/** log: the busiest part and the sag at every step, for the graph and the rewind. */
+export function trial(M, T, step = .5) { const log = [], worst = M.members.map(() => 0), force = M.members.map(() => 0); let sag = 0; const look = (loads, at) => { if (!loads) return { at, why: 'hole' }; const r = solve(M, loads); if (!r) return { at, why: 'loose' }; r.use.forEach((v, i) => { if (v > worst[i]) { worst[i] = v; force[i] = r.N[i]; } }); for (let i = 1; i < r.u.length; i += 2) sag = Math.min(sag, r.u[i]); log.push({ at, top: Math.max(0, ...r.use), sag: Math.min(0, ...r.u.filter((_, i) => i % 2)) }); const b = r.use.findIndex((v) => v > 1 && v === Math.max(...r.use)); return b < 0 ? null : { at, why: r.N[b] > 0 ? 'torn' : buckles(M.members[b].m, r.L[b]) ? 'bent' : 'crushed', member: b }; };
+  const end = (bad) => ({ ok: !bad, bad, log, worst, force, sag, mass: mass(M), top: Math.max(0, ...worst) }); if (T.axles) { const tail = Math.max(...T.axles.map((a) => a[0])); for (let x = 0; x <= T.L + tail + 1e-9; x += step) { const b = look(wheels(M, T.axles, x, T.L), x); if (b) return end(b); } return end(null); } for (let k = 0; k <= 10; k++) { const b = look(hang(M, T.hold, k / 10), k / 10); if (b) return end(b); } return end(null); }
 /** hold: [[x, y, kg, sideways N]] */
 export function hang(M, hold, k) { const o = M.nodes.map(() => null); for (const [x, y, kg, fx = 0] of hold) { const i = M.nodes.findIndex((p) => p.x === x && p.y === y); if (i < 0 || !M.members.some((m) => m.a === i || m.b === i)) return null; o[i] = [fx * k / 2, -kg * G * k / 2]; } return o; }
 /** Which parts go after the first one: the rest is solved again and again until nothing is overloaded or nothing holds. The road parts where the first failure was. */
 export function cascade(M, loads, first) { const dead = new Set(first >= 0 ? [first] : []), mid = (m) => (M.nodes[m.a].x + M.nodes[m.b].x) / 2; for (let k = 0; k < 40; k++) { const left = M.members.map((_, i) => i).filter((i) => !dead.has(i)), r = loads && solve({ nodes: M.nodes, members: left.map((i) => M.members[i]) }, loads); if (!r) break; const over = r.use.reduce((b, v, i) => (v > .98 && v > (r.use[b] ?? 0) ? i : b), -1); if (over < 0) { if (first >= 0) M.members.forEach((m, i) => { const f = M.members[first]; if (m.m !== 'deck' && [m.a, m.b].some((n) => n === f.a || n === f.b)) dead.add(i); }); break; } dead.add(left[over]); } const at = first >= 0 ? mid(M.members[first]) : null; if (at != null) { let b = -1; M.members.forEach((m, i) => { if (m.m === 'deck' && (b < 0 || Math.abs(mid(m) - at) < Math.abs(mid(M.members[b]) - at))) b = i; }); if (b >= 0) dead.add(b); } return dead; }
+/** Why a frame cannot even be calculated: nothing drawn, parts hanging in the air, or a joint that swings (its number). A trace of stiffness is added to every joint, so the free one shows itself by moving most. */
+export function loose(M) { const parts = M.members.filter((m) => m.m !== 'deck'); if (!parts.length) return { why: 'empty' };
+  const root = M.nodes.map((_, i) => i), up = (i) => { while (root[i] !== i) i = root[i]; return i; }; let base = -1; M.nodes.forEach((n, i) => { if (n.fix) { if (base < 0) base = i; else root[up(i)] = up(base); } }); M.members.forEach((m) => { root[up(m.a)] = up(m.b); }); const away = parts.find((m) => up(m.a) !== up(base)); if (away) return { why: 'floating', node: away.a };
+  const n = M.nodes.length, D = 2 * n, K = Array.from({ length: D }, () => new Float64Array(D)), f = new Float64Array(D); M.members.forEach((m) => { const l = len(M.nodes, m), c = (M.nodes[m.b].x - M.nodes[m.a].x) / l, s = (M.nodes[m.b].y - M.nodes[m.a].y) / l, v = [-c, -s, c, s], q = [2 * m.a, 2 * m.a + 1, 2 * m.b, 2 * m.b + 1]; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) K[q[a]][q[b]] += v[a] * v[b] / l; });
+  const used = new Set(M.members.flatMap((m) => [m.a, m.b])); for (let i = 0; i < D; i++) { K[i][i] += M.nodes[i >> 1].fix || !used.has(i >> 1) ? 1e6 : 1e-5; f[i] = i % 2 ? -1 : .37; } for (let j = 0; j < D; j++) for (let i = j + 1; i < D; i++) { const k = K[i][j] / K[j][j]; if (!k) continue; for (let c = j; c < D; c++) K[i][c] -= k * K[j][c]; f[i] -= k * f[j]; } for (let i = D - 1; i >= 0; i--) { for (let c = i + 1; c < D; c++) f[i] -= K[i][c] * f[c]; f[i] /= K[i][i]; }
+  let at = -1, best = 1e3; for (let i = 0; i < n; i++) { const v = Math.hypot(f[2 * i], f[2 * i + 1]); if (v > best) { best = v; at = i; } } return { why: 'swing', node: at }; }
