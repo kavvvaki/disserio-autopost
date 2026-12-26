@@ -72,6 +72,21 @@ export default {
   "press": "Presión",
   "est": "Estimación"
  },
+ "photo": {
+  "by": "Foto",
+  "kola": "La boca cerrada de la perforación de Kola. El número es su profundidad en metros.",
+  "strata": "Capas de roca en el Gran Cañón. Las rocas inferiores inclinadas son mucho más antiguas que las planas de arriba.",
+  "gabbro": "Gabro, la roca de la corteza inferior.",
+  "ship": "JOIDES Resolution, un barco que perforó el fondo del océano para la ciencia.",
+  "peridotite": "Un trozo del manto en lava negra. Los granos verdes son olivino.",
+  "olivine": "Un gran cristal de olivino.",
+  "diamond": "Un diamante en kimberlita, la roca que lo trajo a la superficie.",
+  "press": "Una prensa de diamantes antigua. Estos aparatos repiten la presión del interior de la Tierra.",
+  "pallasite": "Un meteorito pallasita: hierro con cristales de olivino. Puede provenir del borde del núcleo de un pequeño planeta destruido.",
+  "aurora": "Una aurora vista desde la órbita. El campo magnético guía las partículas del Sol hacia los polos.",
+  "lehmann": "Inge Lehmann, quien descubrió el núcleo interno.",
+  "iron": "El interior de un meteorito de hierro tras pulirlo y atacarlo con ácido."
+ },
  "method": {
   "obs": "Medido directamente",
   "wave": "Por ondas sísmicas",
@@ -519,6 +534,7 @@ export default {
     "shP": "Sombra P: las ondas P directas no llegan aquí",
     "shS": "Sombra S: el núcleo líquido detiene las ondas S",
     "trace": "Lo que registra la estación",
+    "weak": "Aquí solo llega una onda débil desviada por el núcleo interno, después de {t}. Así se descubrió el núcleo interno.",
     "deg": "{n} grados alrededor de la Tierra, {km}",
     "time": "{m} min {s} s después del sismo",
     "n1": [
@@ -527,7 +543,7 @@ export default {
     ],
     "n2": [
      "Por qué hay una sombra",
-     "A partir de unos 103 grados, las ondas S desaparecen: el núcleo externo es líquido. Las ondas P son desviadas por el núcleo y dejan un anillo vacío entre unos 103 y 143 grados. Así se descubrió el núcleo."
+     "A partir de unos 100 grados las ondas S desaparecen: el núcleo externo es líquido. Las ondas P son desviadas por el núcleo y dejan un anillo vacío entre los 100 y 143 grados aproximadamente. Así se descubrió el núcleo."
     ],
     "n3": [
      "Qué se simplifica",
