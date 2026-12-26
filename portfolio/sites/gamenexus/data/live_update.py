@@ -28,6 +28,12 @@ for g in todo:
 print('details added', sum(1 for g in todo if (M.get(g['id']) or {}).get('st')), 'of', len(todo), flush=True)
 ids = sorted({m['st'] for m in M.values() if m.get('st')})
 with cf.ThreadPoolExecutor(6) as ex: on = dict(ex.map(players, ids))
+# New releases need regional prices too, or a page mixes dollars with roubles.
+try: ids = sorted(set(ids) | {g['st'] for g in json.load(open(f'{HERE}/steam_new.json'))['g']})
+except Exception as e: print('new releases skipped', e)
+# The lowest price seen since 26 December 2026: {cc: {app: [price, day]}}. Past days cannot be fetched later, so it is collected from now on.
+low = json.load(open(f'{HERE}/low.json')) if os.path.exists(f'{HERE}/low.json') else {}
+day = time.strftime('%Y-%m-%d', time.gmtime())
 CC = ['us', 'gb', 'de', 'ru', 'kz', 'ua', 'tr', 'br', 'in', 'jp', 'kr', 'cn', 'pl', 'id', 'vn', 'mx', 'ca', 'au', 'ar']
 os.makedirs(f'{HERE}/prices', exist_ok=True); us = {}
 for cc in CC:
@@ -36,11 +42,15 @@ for cc in CC:
         j = get(f"https://store.steampowered.com/api/appdetails?appids={','.join(map(str, ids[i:i + 100]))}&filters=price_overview&cc={cc}")
         for k, v in (j or {}).items():
             po = (v or {}).get('data'); po = po.get('price_overview') if isinstance(po, dict) else None
-            if po: res[k] = [po['final'], po['initial'], po['discount_percent'], po['currency']]
+            if po:
+                res[k] = [po['final'], po['initial'], po['discount_percent'], po['currency']]
+                was = low.setdefault(cc, {}).get(k)
+                if not was or po['final'] < was[0]: low[cc][k] = [po['final'], day]
         time.sleep(2)
     if res: json.dump(res, open(f'{HERE}/prices/{cc}.json', 'w'), separators=(',', ':'))
     if cc == 'us': us = res
     print(cc, len(res), flush=True)
+json.dump(low, open(f'{HERE}/low.json', 'w'), separators=(',', ':'))
 for m in M.values():
     st = m.get('st')
     if not st: continue

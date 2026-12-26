@@ -154,3 +154,12 @@ test('after sign-in only a page of this site can be opened', async () => {
     const r = await api.linked('steam', `7656119800000000${n}`, `P${n}`, null, back); assert.equal(r.redirect, to, back);
   }
 });
+
+test('price targets: synced, checked and kept to the limit of the plan', async () => {
+  const { call, db } = server(); await call('W', 'POST', '/api/auth/register', { nick: 'Wendy', password: 'secret123' });
+  assert.equal((await call('nobody', 'PUT', '/api/watch', { items: [] })).status, 401);
+  const it = (n) => ({ st: n, id: `Q${n}`, r: 'kz', to: 1000 + n });
+  let r = await call('W', 'PUT', '/api/watch', { items: [it(1), it(2), { st: 'x', id: 'Q1', r: 'kz', to: 5 }, { st: 5, id: '<b>', r: 'kz', to: 5 }, { st: 6, id: 'Q6', r: 'zzz', to: 5 }] }); assert.deepEqual(r.body.items.map((x) => x.st).sort(), [1, 2]);
+  r = await call('W', 'PUT', '/api/watch', { items: [], removed: [1] }); assert.deepEqual(r.body.items, [it(2)]);
+  r = await call('W', 'PUT', '/api/watch', { items: Array.from({ length: 30 }, (_, i) => it(i + 10)) }); assert.equal(r.body.items.length, LIMITS.free.watch); assert.equal(db.prepare('SELECT count(*) n FROM watch').get().n, LIMITS.free.watch);
+});

@@ -11,7 +11,10 @@ LANG = {'en': 'english', 'ru': 'russian', 'es': 'spanish', 'de': 'german', 'fr':
         'da': 'danish', 'nb': 'norwegian', 'bg': 'bulgarian'}
 BUDGET = int(os.environ.get('GN_DESC_MAX', '1200'))
 games = json.loads((HERE / 'games.json').read_text()); media = json.loads((HERE / 'media.json').read_text())
-apps = []; seen = set()
+# the most played new releases go first: they stand on the home page
+try: apps = [g['st'] for g in sorted(json.loads((HERE / 'steam_new.json').read_text())['g'], key=lambda g: -(g['on'] or 0))[:30]]
+except Exception: apps = []
+seen = set(apps)
 for g in games:
     st = (media.get(g['id']) or {}).get('st')
     if st and st not in seen: seen.add(st); apps.append(st)

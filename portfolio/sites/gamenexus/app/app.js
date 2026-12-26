@@ -1,5 +1,6 @@
 // GameNexus v2 client: search suggestions, hero carousel, quick play, library (localStorage), catalog, board games.
 import { COLOR, TABLE_COLORS, SOLO, MULTI, COOP, session, lead, hash, deal, kidsOk, similar } from '../engine/model.mjs';
+import { WATCH_MAX, basket, plan, targets } from '../engine/buy.mjs';
 import { coverOf, headerOf, heroOf, shot, shotCount, hlsOf, storeUrl, mcTone, compact, money, REGIONS } from '../engine/media.mjs';
 
 const C = window.GN || {}; const c = C.c || {};
@@ -47,6 +48,8 @@ const card = (g, s, t) => (g.pmin ? cover(g, s, t) : gcard(g, s, t));
 const modes = (g) => [g.m & SOLO && C.modes?.solo, g.m & COOP && C.modes?.coop, g.m & MULTI && C.modes?.multi].filter(Boolean);
 const tile = (g, cls = '') => `<li class="tile ${cls}">${card(g)}<span class="tile-m">${g.pmin ? `${esc(players(g))} · ${esc(tlen(g))}` : `${esc(dur(session(g)))}${modes(g).length ? ` · ${esc(modes(g).join(' · '))}` : ''}`}</span></li>`;
 const norm = (s = '') => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+// A game is found by the title on the page and by its original one: «witcher» works on a Russian page too.
+const hay = (g) => (g.hay ??= `${norm(g.title)} ${String(g.page || g.s || '').replace(/-/g, ' ')}`);
 
 // ---------- search with suggestions ----------
 const sf = $('[data-search]');
@@ -55,7 +58,7 @@ if (sf) {
   const show = async () => {
     const raw = inp.value.trim(); const qv = norm(raw); if (qv.length < 2) { box.hidden = true; return; }
     const D = await data();
-    const hits = [...D.games, ...D.table].filter((x) => norm(x.title).includes(qv) || (x.ser && norm(x.ser).includes(qv)))
+    const hits = [...D.games, ...D.table].filter((x) => hay(x).includes(qv) || (x.ser && norm(x.ser).includes(qv)))
       .sort((a, b) => (norm(a.title).startsWith(qv) ? 0 : 1) - (norm(b.title).startsWith(qv) ? 0 : 1) || b.pop - a.pop).slice(0, 7);
     sel = -1;
     box.innerHTML = hits.length ? hits.map((g, i) => `<a href="${href(g)}" role="option" id="sg${i}">${g.pmin ? `<i class="sw" style="--c:${TABLE_COLORS[hash(g.id + 'c') % TABLE_COLORS.length]}"></i>` : `<img src="${esc(coverOf(g.m3)?.src || `/img/g-${lead(g)}.webp`)}" alt="" width="36" height="48" referrerpolicy="no-referrer">`}<span><b>${esc(g.title)}</b><span>${esc(g.pmin ? (C.tableName || '') : C.groups[lead(g)])}${g.d ? ` · ${g.d.slice(0, 4)}` : g.y ? ` · ${g.y}` : ''}</span></span></a>`).join('') + `<a class="all" href="${C.urls.catalog}?q=${encodeURIComponent(raw)}">${esc(C.search.all)}</a>`
@@ -176,7 +179,7 @@ if (cf) {
   const sp = new URLSearchParams(location.search); if (sp.get('q')) cf.q.value = sp.get('q');
   const run = async (keep) => {
     const D = await data(); const qv = norm(cf.q.value.trim()); const g = cf.g.value; const p = cf.p.value; const s = cf.s.value;
-    res = D.games.filter((x) => (!g || x.g.includes(g)) && (!p || x.p.includes(p)) && (!qv || norm(x.title).includes(qv) || (x.dev && norm(x.dev).includes(qv)) || (x.ser && norm(x.ser).includes(qv))));
+    res = D.games.filter((x) => (!g || x.g.includes(g)) && (!p || x.p.includes(p)) && (!qv || hay(x).includes(qv) || (x.dev && norm(x.dev).includes(qv)) || (x.ser && norm(x.ser).includes(qv))));
     res.sort(s === 'new' ? (a, b) => b.d.localeCompare(a.d) : s === 'old' ? (a, b) => a.d.localeCompare(b.d) : s === 'az' ? (a, b) => a.title.localeCompare(b.title, C.loc) : (a, b) => b.pop - a.pop);
     if (!keep) n = 49;
     grid.innerHTML = res.slice(0, n).map((x, i) => tile(x, i === 0 && !qv && res.length > 4 ? 'big' : '')).join('') || `<li class="deal-none">${esc(c.none)}</li>`;
@@ -309,17 +312,20 @@ if (tabs) {
 
 // Regional Steam prices: every [data-price] follows the visitor's region.
 const REGK = 'gn-region';
-const region = () => store.get(REGK, null) || C.region || 'us';
+const region = () => store.get(REGK, null) || store.get('gn-cc', null) || C.region || 'us';
+// Prices follow the country of the visitor, not the language: asked once from Cloudflare's own page, nothing is stored on a server.
+if (!store.get(REGK, null) && !store.get('gn-cc', null)) fetch('/cdn-cgi/trace').then((r) => r.text()).then((t) => { const cc = (t.match(/loc=(\w\w)/)?.[1] || '').toLowerCase(); if (!cc) return; const EU = 'at be cy ee es fi fr gr hr ie it lt lu lv mt nl pt si sk'.split(' '); const r = C.regions?.[cc] ? cc : EU.includes(cc) ? 'de' : ''; if (r) { store.set('gn-cc', r); paintPrices(); cmpRender?.(); dealsRun?.(); dispatchEvent(new Event('gn-region')); } }).catch(() => {});
 const priceCache = {};
 const loadPrices = async (r) => priceCache[r] || (priceCache[r] = C.prices?.[r] ? fetch(C.prices[r]).then((x) => x.json()).catch(() => ({})) : Promise.resolve({}));
 const priceHtml = (p) => (p[2] ? `<s>${esc(money(p[1], p[3], C.loc))}</s> <b>${esc(money(p[0], p[3], C.loc))}</b>` : `<b>${esc(money(p[0], p[3], C.loc))}</b>`);
 async function paintPrices() {
-  const els = $$('[data-price]'); if (!els.length) return; const P = await loadPrices(region());
-  for (const el of els) { const p = P[el.dataset.price]; if (p) el.innerHTML = priceHtml(p); const t = el.closest('[data-st]'); if (t && p) { t.dataset.p = p[0]; t.dataset.d = p[2];
+  $$('[data-region]').forEach((s) => { s.value = region(); }); const els = $$('[data-price]'); if (!els.length) return; const P = await loadPrices(region());
+  const US = region() === 'us' ? P : await loadPrices('us');
+  for (const el of els) { const p = P[el.dataset.price]; if (p) el.innerHTML = priceHtml(p); else if (US[el.dataset.price] && Object.keys(P).length) el.innerHTML = `<i class="nosale">${esc(C.v7?.noRegion || '—')}</i>`; /* no dollars among roubles: the game is not sold there */ const t = el.closest('[data-st]'); if (t && p) { t.dataset.p = p[0]; t.dataset.d = p[2];
     const pc = t.querySelector('[data-pct]'); if (pc) pc.textContent = `−${p[2]}%`; const sv = t.querySelector('[data-save]'); if (sv && el.dataset.saveTpl) sv.textContent = el.dataset.saveTpl.replace('%s', money(Math.max(0, p[1] - p[0]), p[3], C.loc)); } }
   $$('[data-region]').forEach((s) => { s.value = region(); });
 }
-document.addEventListener('change', (e) => { if (e.target.matches('[data-region]')) { store.set(REGK, e.target.value); paintPrices(); cmpRender?.(); dealsRun?.(); } });
+document.addEventListener('change', (e) => { if (e.target.matches('[data-region]')) { store.set(REGK, e.target.value); dispatchEvent(new Event('gn-region')); paintPrices(); cmpRender?.(); dealsRun?.(); } });
 let dealsRun = null; let cmpRender = null;
 const df = $('[data-dfilter]');
 if (df) {
@@ -359,7 +365,7 @@ if (hero) { hero.addEventListener('mouseenter', () => hero.classList.add('paused
 function autocomplete(input, onPick, { filter } = {}) {
   const box = input.parentElement.querySelector('[data-ac]'); let items = []; let sel = -1;
   const draw = async () => { const q = norm(input.value.trim()); if (q.length < 2) { box.hidden = true; return; } const D = await data();
-    items = D.games.filter((g) => (!filter || filter(g)) && norm(g.title).includes(q)).sort((a, b) => (norm(a.title).startsWith(q) ? 0 : 1) - (norm(b.title).startsWith(q) ? 0 : 1) || b.pop - a.pop).slice(0, 8); sel = -1;
+    items = D.games.filter((g) => (!filter || filter(g)) && hay(g).includes(q)).sort((a, b) => (norm(a.title).startsWith(q) ? 0 : 1) - (norm(b.title).startsWith(q) ? 0 : 1) || b.pop - a.pop).slice(0, 8); sel = -1;
     box.innerHTML = items.map((g, i) => { const im = headerOf(g.m3); return `<button type="button" role="option" data-i="${i}">${im ? `<img src="${esc(im)}" alt="" referrerpolicy="no-referrer">` : `<img src="/img/g-${lead(g)}.webp" alt="">`}<span>${esc(g.title)}</span><small>${esc(g.d.slice(0, 4))}</small></button>`; }).join(''); box.hidden = !items.length; };
   let tm; input.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(draw, 100); });
   input.addEventListener('keydown', (e) => { const bs = $$('button', box); if (box.hidden || !bs.length) return; if (/Arrow(Down|Up)/.test(e.key)) { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, i) => b.setAttribute('aria-selected', i === sel)); } else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); bs[sel].click(); } else if (e.key === 'Escape') box.hidden = true; });
@@ -831,3 +837,44 @@ ${canPasskey() ? `<button type="button" class="btn glass lg wide" data-ad-pk>${e
 const wantPaint = () => $$('[data-want]').forEach((b) => b.setAttribute('aria-pressed', !!list()[b.dataset.want]));
 document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-want]'); if (!b) return; e.preventDefault(); setStatus(b.dataset.want, list()[b.dataset.want] ? null : 'want'); wantPaint(); });
 wantPaint(); new MutationObserver(() => wantPaint()).observe(document.querySelector('[data-dgrid]') || document.createElement('i'), { childList: true });
+
+// =================== v7: smart buys, price targets, a playing plan ===================
+const S7 = C.v7; const WATCH = 'gn-watch', WSYNC = 'gn-watch-synced';
+if (S7) {
+  const watch = () => store.get(WATCH, []); const cap = () => (ME?.pro ? WATCH_MAX.pro : WATCH_MAX.free); const digits = (cur) => (['JPY', 'KRW', 'VND', 'IDR', 'KZT', 'INR', 'RUB'].includes(cur) ? 0 : 2);
+  const curOf = (P, r) => Object.values(P)[0]?.[3] || C.regions[r]; const toMinor = (v) => Math.round(parseFloat(String(v).replace(/\s/g, '').replace(',', '.')) * 100); const plainNum = (n, cur) => (n / 100).toFixed(digits(cur)).replace(/\.00$/, '');
+  let wt = 0; const push = () => { clearTimeout(wt); wt = setTimeout(syncWatch, 900); };
+  async function syncWatch() { if (!ME) return; const l = watch(), was = store.get(WSYNC, []); try { const r = await apiCall('/api/watch', 'PUT', { items: l.filter((x) => !was.some((w) => w[0] === x.st && w[1] === x.to)), removed: was.map((w) => w[0]).filter((s) => !l.some((x) => x.st === s)) }); store.set(WATCH, r.items); store.set(WSYNC, r.items.map((x) => [x.st, x.to])); hits(); dispatchEvent(new Event('gn-watch')); } catch { /* offline: next time */ } }
+  const setWatch = (x) => { const l = watch().filter((y) => y.st !== x.st); if (l.length >= cap() && !watch().some((y) => y.st === x.st)) { toast(fill(S7.limit, { n: WATCH_MAX.free, m: WATCH_MAX.pro })); return false; } store.set(WATCH, [x, ...l]); push(); hits(); return true; };
+  const dropWatch = (st) => { store.set(WATCH, watch().filter((x) => x.st !== st)); push(); hits(); };
+  const priced = async () => { const l = watch(); const by = {}; for (const r of new Set(l.map((x) => x.r))) by[r] = await loadPrices(r); return l.flatMap((x) => targets([x], by[x.r])).sort((a, b) => b.hit - a.hit || a.gap - b.gap); };
+  async function hits() { const n = watch().length ? (await priced()).filter((x) => x.hit).length : 0; $$('[data-hits]').forEach((b) => { b.textContent = n; b.hidden = !n; b.title = fill(S7.reached, { n }); }); }
+  hits(); meLoad().then((me) => { if (me) syncWatch(); });
+  // the form on a game's page
+  const wf = $('[data-wform]');
+  if (wf) { const st = +wf.dataset.wform; const paint = async () => { const r = region(); const P = await loadPrices(r); const p = P[st]; wf.hidden = !p; if (!p) return; const mine = watch().find((x) => x.st === st && x.r === r); wf.to.value = plainNum(mine ? mine.to : Math.round(p[0] * .7 / 100) * 100 || p[0], p[3]); $('button', wf).textContent = mine ? S7.remove : S7.follow; $('[data-wnote]', wf).textContent = `${fill(S7.watchNow, { p: money(p[0], p[3], C.loc) })}${mine ? ` · ${S7.following}` : ''}`; wf.dataset.on = mine ? '1' : ''; };
+    paint(); addEventListener('gn-region', paint); addEventListener('gn-watch', paint); wf.to.addEventListener('input', () => { if (wf.dataset.on) { wf.dataset.on = ''; $('button', wf).textContent = S7.follow; } });
+    wf.addEventListener('submit', (e) => { e.preventDefault(); if (wf.dataset.on) dropWatch(st); else { const to = toMinor(wf.to.value); if (!(to > 0)) return wf.to.focus(); setWatch({ st, id: wf.dataset.id, r: region(), to }); } paint(); }); }
+  const root = $('[data-buy]');
+  if (root) (async () => {
+    const D = await data(); const f = $('[data-bform]'); const out = $('[data-bres]'); let not = new Set(); const byS = new Map(D.games.filter((g) => g.m3?.st).map((g) => [g.m3.st, g]));
+    const quick = async () => { const P = await loadPrices(region()); const cur = curOf(P, region()); const mid = Object.values(P).map((x) => x[1]).sort((a, b) => a - b)[Math.floor(Object.keys(P).length / 2)] || 2000; const nice = (v) => { const e = 10 ** Math.floor(Math.log10(v)); return Math.round(v / e * 2) / 2 * e; }; const l = [.7, 1.5, 3, 6].map((k) => nice(mid * k)); f.sum.value = plainNum(l[1], cur); $('[data-bquick]').innerHTML = l.map((v) => `<button type="button" class="chip-btn" data-sum="${plainNum(v, cur)}">${esc(money(v, cur, C.loc))}</button>`).join(''); };
+    await quick(); $('[data-bquick]').addEventListener('click', (e) => { const b = e.target.closest('[data-sum]'); if (b) { f.sum.value = b.dataset.sum; not = new Set(); draw(); } });
+    const draw = async () => {
+      const r = region(), P = await loadPrices(r), sum = toMinor(f.sum.value), l = list(); if (!(sum > 0)) return f.sum.focus(); const cur = curOf(P, r), src = f.from.value, g0 = f.g.value;
+      const items = D.games.flatMap((g) => { const p = g.m3?.st && P[g.m3.st]; if (!p || not.has(g.id) || (g0 && !g.g.includes(g0))) return []; const s = l[g.id]; if (src === 'want' ? s !== 'want' : s && s !== 'want') return []; if (src === 'deals' && !p[2]) return []; return [{ g, now: p[0], was: p[1], pct: p[2] }]; });
+      const B = basket(items, sum); if (!B.length) { out.innerHTML = `<p class="empty">${esc(S7.none)}</p>`; return; } const now = B.reduce((a, x) => a + x.now, 0), was = B.reduce((a, x) => a + x.was, 0);
+      out.innerHTML = `<div class="btot"><p><small>${esc(S7.total)}</small><b>${esc(money(now, cur, C.loc))}</b></p>${was > now ? `<p><small>${esc(S7.was)}</small><s>${esc(money(was, cur, C.loc))}</s></p><p class="good">${esc(fill(S7.saved, { s: money(was - now, cur, C.loc) }))}</p>` : ''}<p class="hint">${esc(fill(S7.left, { s: money(sum - now, cur, C.loc) }))}</p></div><ul class="bset">${B.map((x) => `<li>${card(x.g)}<div><a class="bt" href="${href(x.g)}">${esc(x.g.title)}</a><p class="bwhy">${esc(x.g.m3.mc && x.g.m3.on ? fill(S7.why, { a: x.g.m3.mc, b: compact(x.g.m3.on, C.loc) }) : x.g.g.map((k) => C.groups[k]).slice(0, 2).join(' · '))}</p><p class="deal-price">${priceHtml(P[x.g.m3.st])}</p><p class="bact"><a class="btn orange sm" href="https://store.steampowered.com/app/${x.g.m3.st}/" target="_blank" rel="noopener nofollow">Steam</a><button type="button" class="btn soft sm" data-bwant="${x.g.id}" aria-pressed="${l[x.g.id] === 'want'}">${esc(S7.want)}</button><button type="button" class="linkbtn" data-bnot="${x.g.id}">${esc(S7.swap)}</button></p></div></li>`).join('')}</ul>`;
+    };
+    f.addEventListener('submit', (e) => { e.preventDefault(); not = new Set(); draw(); }); f.addEventListener('change', (e) => { if (e.target.name && e.target.name !== 'sum') draw(); }); addEventListener('gn-region', async () => { await quick(); draw(); drawW(); });
+    out.addEventListener('click', (e) => { const n = e.target.closest('[data-bnot]'), w = e.target.closest('[data-bwant]'); if (n) { not.add(n.dataset.bnot); draw(); } if (w) { w.setAttribute('aria-pressed', String(setStatus(w.dataset.bwant, 'want') === 'want')); drawP(); } });
+    // price targets
+    const ul = $('[data-wlist]'); const drawW = async () => { const l = await priced(); ul.innerHTML = l.length ? l.map((x) => { const g = D.byId.get(x.id) || byS.get(x.st); return `<li class="${x.hit ? 'got' : ''}">${g ? card(g) : ''}<div><a class="bt" href="${g ? href(g) : '#'}">${esc(g?.title || '')}</a><p>${x.now === null ? esc(S7.noRegion) : `${esc(fill(S7.watchNow, { p: money(x.now, x.cur, C.loc) }))} · ${esc(S7.watchTo)} <b>${esc(money(x.to, x.cur, C.loc))}</b> <small>${x.r.toUpperCase()}</small>`}</p></div><p class="ws">${x.now === null ? '' : x.hit ? `<a class="btn orange sm" href="https://store.steampowered.com/app/${x.st}/" target="_blank" rel="noopener nofollow">${esc(S7.hit)}</a>` : esc(fill(S7.wait, { n: Math.ceil((1 - x.to / x.now) * 100) }))}</p><button type="button" class="linkbtn" data-wdrop="${x.st}" aria-label="${esc(S7.remove)}: ${esc(g?.title || '')}">×</button></li>`; }).join('') : `<li class="empty">${esc(S7.empty)}</li>`; $('[data-wlimit]').innerHTML = ME?.pro ? '' : `${esc(fill(S7.limit, { n: WATCH_MAX.free, m: WATCH_MAX.pro }))} <a href="${C.proUrl}">Pro</a>`; };
+    drawW(); addEventListener('gn-watch', drawW); ul.addEventListener('click', (e) => { const b = e.target.closest('[data-wdrop]'); if (b) { dropWatch(+b.dataset.wdrop); drawW(); } });
+    let sold = await loadPrices(region()); addEventListener('gn-region', async () => { sold = await loadPrices(region()); }); autocomplete($('[data-wadd]'), async (g) => { const r = region(), p = g.m3?.st && (await loadPrices(r))[g.m3.st]; if (!p) return toast(S7.noRegion); const v = prompt7(g, p); v.then((to) => { if (to && setWatch({ st: g.m3.st, id: g.id, r, to })) drawW(); }); }, { filter: (g) => g.m3?.st && sold[g.m3.st] });
+    function prompt7(g, p) { return new Promise((ok) => { const li = document.createElement('li'); li.className = 'wnew'; li.innerHTML = `${card(g)}<form><label><span>${esc(g.title)} · ${esc(fill(S7.watchNow, { p: money(p[0], p[3], C.loc) }))}</span><input inputmode="decimal" aria-label="${esc(S7.target)}" value="${plainNum(Math.round(p[0] * .7 / 100) * 100 || p[0], p[3])}"></label><button class="btn orange sm">${esc(S7.follow)}</button></form>`; $('.empty', ul)?.remove(); $$('.wnew', ul).forEach((x) => x.remove()); ul.prepend(li); const i = $('input', li); i.focus(); i.select(); $('form', li).onsubmit = (e) => { e.preventDefault(); const to = toMinor(i.value); if (to > 0) { li.remove(); ok(to); } else i.focus(); }; }); }
+    // the plan
+    const wk = $('[data-week]'); wk.value = store.get('gn-week', 6); const drawP = () => { const l = list(), gs = ['playing', 'want'].flatMap((s) => Object.keys(l).filter((k) => l[k] === s)).map((id) => D.byId.get(id)).filter((g) => g && !g.pmin); $('[data-wkout]').textContent = wk.value; const Pn = plan(gs, +wk.value), h = Pn.reduce((a, x) => a + (x.n || 0), 0); $('[data-plansum]').textContent = h ? fill(S7.allHours, { n: h.toLocaleString(C.loc), w: Math.ceil(h / +wk.value).toLocaleString(C.loc) }) : ''; $('[data-plan]').innerHTML = Pn.length ? Pn.map((x) => `<li>${card(x.g)}<div><a class="bt" href="${href(x.g)}">${esc(x.g.title)}</a><p>${x.n === null ? esc(S7.noEnd) : `${esc(fill(S7.hours, { n: x.n }))} · ${esc(fill(S7.done, { d: new Intl.DateTimeFormat(C.loc, { day: 'numeric', month: 'long', year: 'numeric' }).format(x.end) }))}`}</p></div></li>`).join('') : `<li class="empty">${esc(S7.planEmpty)}</li>`; };
+    drawP(); wk.addEventListener('input', () => { store.set('gn-week', +wk.value); drawP(); }); addEventListener('gn-lib', drawP); draw();
+  })();
+}

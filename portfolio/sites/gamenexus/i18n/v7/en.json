@@ -1,0 +1,63 @@
+{
+ "nav": "Smart buys",
+ "t": "Smart buys",
+ "h1": "What to buy for your budget",
+ "lead": "Set how much you want to spend and get the best set of games for it. Follow prices and see when you will finish what you have.",
+ "budget": "Budget",
+ "from": "Choose from",
+ "fromWant": "My “want to play” list",
+ "fromDeals": "Today's discounts",
+ "fromAll": "Everything on sale in Steam",
+ "go": "Build my set",
+ "kinds": "Genre",
+ "any": "Any",
+ "none": "Nothing fits this budget yet. Raise it or choose another source.",
+ "total": "Together",
+ "was": "Without discounts",
+ "saved": "You save {s}",
+ "left": "Left over: {s}",
+ "swap": "Not this one",
+ "want": "Want to play",
+ "watch": "My price targets",
+ "watchLead": "Set the price you are ready to pay. When a game drops to it, it moves to the top and a mark appears in the menu.",
+ "watchAdd": "Add a game",
+ "watchNow": "now {p}",
+ "watchTo": "my price",
+ "hit": "Time to buy",
+ "wait": "{n}% to go",
+ "noRegion": "Not sold in this region",
+ "empty": "Nothing yet. Find a game above or press “Follow the price” on its page.",
+ "limit": "The free plan follows {n} games. With Pro it is {m}.",
+ "remove": "Remove",
+ "follow": "Follow the price",
+ "following": "You follow this price",
+ "target": "My price",
+ "plan": "When will I finish it?",
+ "planLead": "Your “playing” and “want to play” games one after another. The hours are an estimate by genre, not a promise.",
+ "perWeek": "Hours a week",
+ "hours": "about {n} h",
+ "done": "finished by {d}",
+ "noEnd": "no ending: play as long as you like",
+ "planEmpty": "Add games to your library and the plan appears here.",
+ "est": "estimate",
+ "allHours": "{n} hours in all, about {w} weeks",
+ "faqH": "Questions",
+ "faq": [
+  [
+   "How are the games chosen?",
+   "We compare critics' scores, how many people play right now, the number of reviews and today's discount, then find the set that is worth the most together and fits your budget. One game per series."
+  ],
+  [
+   "Where do the prices come from?",
+   "From Steam, for your region, once a day. The final price is the one on the store page."
+  ],
+  [
+   "Do I need an account?",
+   "No. Everything works in this browser. With an account your price targets follow you to other devices."
+  ]
+ ],
+ "reached": "{n} games reached your price",
+ "why": "Metacritic {a} · {b} playing now",
+ "proT": "More with Pro",
+ "proP": "Up to {m} price targets instead of {n}, no ads."
+}

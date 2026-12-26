@@ -1,6 +1,7 @@
 // GameNexus API: accounts (nickname + password, recovery codes, passkeys, Google when the owner adds a client),
 // library sync, Tables (groups that pick what to play together), moderation and Pro (Paddle, Kaspi with manual check).
 // Runs inside one SQLite Durable Object. Pages stay static; only /api/* reaches this code.
+import { WATCH_MAX } from '../engine/buy.mjs';
 import { PLANS, PAY } from '../pay/plans.mjs';
 
 const enc = new TextEncoder(); const dec = new TextDecoder();
@@ -17,7 +18,7 @@ const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u0
 
 // Site owners: these accounts open /admin/ while signed in (no token to keep). A nick is public, the password stays theirs.
 export const ADMINS = ['kavvvaki'];
-export const LIMITS = { free: { tables: 3, members: 12, polls: 5 }, pro: { tables: 25, members: 60, polls: 50 } };
+export const LIMITS = { free: { tables: 3, members: 12, polls: 5, watch: WATCH_MAX.free }, pro: { tables: 25, members: 60, polls: 50, watch: WATCH_MAX.pro } };
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, nick TEXT UNIQUE COLLATE NOCASE, pw TEXT, salt TEXT, created INT, pro_until INT DEFAULT 0, xp INT DEFAULT 0, google TEXT UNIQUE, banned INT DEFAULT 0);
 CREATE TABLE IF NOT EXISTS codes(user INT, hash TEXT, used INT DEFAULT 0);
@@ -25,6 +26,7 @@ CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY, user INT, exp INT);
 CREATE TABLE IF NOT EXISTS passkeys(id TEXT PRIMARY KEY, user INT, alg INT, key TEXT, created INT, counter INT DEFAULT 0);
 CREATE TABLE IF NOT EXISTS challenges(id TEXT PRIMARY KEY, value TEXT, user INT, exp INT);
 CREATE TABLE IF NOT EXISTS library(user INT, game TEXT, status TEXT, t INT, PRIMARY KEY(user, game));
+CREATE TABLE IF NOT EXISTS watch(user INT, st INT, game TEXT, region TEXT, target INT, t INT, PRIMARY KEY(user, st));
 CREATE TABLE IF NOT EXISTS tbls(id TEXT PRIMARY KEY, name TEXT, about TEXT, owner INT, code TEXT UNIQUE, created INT, hidden INT DEFAULT 0);
 CREATE TABLE IF NOT EXISTS members(tbl TEXT, user INT, role TEXT, joined INT, PRIMARY KEY(tbl, user));
 CREATE TABLE IF NOT EXISTS polls(id INTEGER PRIMARY KEY, tbl TEXT, user INT, kind TEXT, title TEXT, options TEXT, created INT, closed INT DEFAULT 0);
@@ -118,6 +120,7 @@ export class Api {
     if (m === 'GET' && path === '/api/auth/google') return this.googleStart(u);
     if (m === 'GET' && path === '/api/auth/google/callback') return this.googleBack(u, me);
     if (m === 'PUT' && path === '/api/library') return this.libSync(need(), body);
+    if (m === 'PUT' && path === '/api/watch') return this.watchSync(need(), body);
     if (m === 'PUT' && path === '/api/xp') { need(); const x = Math.max(0, Math.min(1e7, body.xp | 0)); this.run('UPDATE users SET xp = MAX(xp, ?) WHERE id = ?', x, me.id); return { json: { xp: this.one('SELECT xp FROM users WHERE id = ?', me.id).xp } }; }
     if (m === 'GET' && path === '/api/tables') return { json: this.myTables(need()) };
     if (m === 'POST' && path === '/api/tables') return this.createTable(need(), body);
@@ -256,6 +259,14 @@ export class Api {
     return this.linked('discord', String(d.id), d.username || 'discord', me, c.value);
   }
 
+  // ---------- price targets: the newest ones are kept up to the limit of the plan ----------
+  watchSync(u, b) {
+    const t = now(), max = this.limits(u).watch;
+    for (const x of (Array.isArray(b.items) ? b.items : []).slice(0, 400)) { const st = x?.st | 0, to = x?.to | 0; if (st < 1 || to < 1 || !QID.test(x.id) || !/^[a-z]{2}$/.test(x.r)) continue; this.run('INSERT OR REPLACE INTO watch(user, st, game, region, target, t) VALUES (?, ?, ?, ?, ?, ?)', u.id, st, x.id, x.r, to, t); }
+    for (const st of (Array.isArray(b.removed) ? b.removed : []).slice(0, 400)) this.run('DELETE FROM watch WHERE user = ? AND st = ?', u.id, st | 0);
+    const rows = this.q('SELECT st, game, region, target FROM watch WHERE user = ? ORDER BY t DESC, rowid ASC', u.id); for (const r of rows.slice(max)) this.run('DELETE FROM watch WHERE user = ? AND st = ?', u.id, r.st);
+    return { json: { items: rows.slice(0, max).map((r) => ({ st: r.st, id: r.game, r: r.region, to: r.target })), max } };
+  }
   // ---------- library ----------
   libSync(u, b) {
     const items = Object.entries(b.list || {}).slice(0, 5000); const t = now();
