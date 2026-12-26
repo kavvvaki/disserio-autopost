@@ -5,10 +5,11 @@ void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-
 /** Noise, colour ramps and the endless stone texture, shared with the plates. */
 export const TOOLS = `const float R=6371.,PI=3.14159265;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
-float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
-float no(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*no(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
-float n1(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
+// One texel holds a random value and its three neighbours, so smooth noise costs a single fetch and stays exact at any zoom.
+uniform sampler2D uNoise;
+float no(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);vec4 v=texelFetch(uNoise,ivec2(i)&255,0);return mix(mix(v.x,v.y,f.x),mix(v.z,v.w,f.x),f.y);}
+float fb(vec2 p){mat2 m=mat2(1.6,1.2,-1.2,1.6);vec4 x;x.x=no(p);p=m*p+7.3;x.y=no(p);p=m*p+7.3;x.z=no(p);p=m*p+7.3;x.w=no(p);return dot(x,vec4(.5,.25,.125,.0625));}
+float n1(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);vec2 v=texelFetch(uNoise,ivec2(int(i)&255,77),0).xy;return mix(v.x,v.y,f);}
 float ss(float a,float b,float x){return smoothstep(a,b,x);}
 vec3 rp(float l,vec3 a,vec3 b,vec3 c){vec3 x=l<.5?mix(a,b,l*2.):mix(b,c,l*2.-1.);return mix(vec3(dot(x,vec3(.3,.59,.11))),x,.8);}
 #define RGB(r,g,b) (vec3(r,g,b)/255.)
@@ -18,10 +19,11 @@ vec4 tile(float k,vec2 u){if(k>3.5&&k<4.5)return textureLod(uRock,vec3(u,k),0.);
 vec4 tx(float k,vec2 q,float fp){float L=log2(max(fp,1e-6)*560.),f=floor(L),t=ss(.15,.85,L-f),s=exp2(f),a=h1(f)*7.,b=h1(f+1.)*7.;if(k>3.5&&k<4.5)a=b=0.;return mix(tile(k,q/s+a),tile(k,q/(s*2.)+b),t);}
 float zn(vec2 q,float fp){float L=log2(max(fp,1e-6)*360.),f=floor(L),t=ss(.1,.9,L-f),s=exp2(f);return mix(fb(q/s+h1(f)*9.),fb(q/(s*2.)+h1(f+1.)*9.),t);}
 `;
-export const FRAG = `#version 300 es
+const FRAG = (view) => (`#version 300 es
+#define VIEW ${view}
 precision highp float;precision highp int;precision highp sampler2DArray;
 out vec4 O;
-uniform vec2 uAt;uniform float uT,uRad,uMove,uTint,uDark,uHot,uLandOn;uniform int uFlat;uniform vec3 uCam;uniform mat3 uRot;uniform vec4 uOpen,uShow;
+uniform vec2 uAt;uniform float uT,uRad,uMove,uTint,uDark,uHot,uLandOn;uniform vec3 uCam;uniform mat3 uRot;uniform vec4 uOpen,uShow;
 uniform sampler2DArray uRock;uniform sampler2D uGlobe,uLand;
 ${TOOLS}float land(float x){float a=abs(x);float v=3.3*exp(-abs(x-64.)/7.)*ss(140.,90.,x);return (n1(x*.11+3.)*.9+n1(x*.5)*.35+n1(x*2.3)*.09-.25)*ss(.6,9.,a)*ss(150.,128.,x)+v;}
 float floorAt(float x){return 4.3-3.*ss(190.,148.,x)*ss(140.,150.,x)*0.+4.2*exp(-abs(x-262.)/11.)+n1(x*.3)*.25;}
@@ -83,7 +85,7 @@ M rock(float d,float a,vec2 q,float fp,float g){
 vec3 heatC(float x){return x<.33?mix(RGB(48,46,60),RGB(132,56,50),x*3.):x<.66?mix(RGB(132,56,50),RGB(222,104,52),x*3.-1.):mix(RGB(222,104,52),RGB(255,232,170),x*3.-2.);}
 float temp(float d){return d<35.?mix(15.,500.,max(d,0.)/35.):d<100.?mix(500.,1300.,(d-35.)/65.):d<660.?mix(1300.,1700.,(d-100.)/560.):d<2700.?mix(1700.,2310.,(d-660.)/2040.):d<2891.?mix(2310.,3800.,(d-2700.)/191.):d<5150.?mix(3800.,5700.,(d-2891.)/2259.):mix(5700.,5900.,(d-5150.)/1221.);}
 vec3 tint(vec3 c,float d){if(uTint<.5)return c;float l=dot(c,vec3(.3,.6,.1));vec3 k=vec3(1);if(uTint<1.5)k=heatC(temp(d)/5900.);else k=d<2891.?RGB(150,132,112):d<5150.?RGB(94,140,170):RGB(196,190,180);return mix(c,k*(.62+l*.8),.86);}
-vec4 flat_(vec2 f){vec2 p=(f-uAt)*uCam.z;float X=uCam.x+p.x,Y=uCam.y-p.y,r=length(vec2(X,R-Y)),d=R-Y>0.?Y-X*X/(r+R-Y):R-r,a=atan(X,R-Y)*R,fp=uCam.z,tp=top(a);
+${view==='flat_'?`vec4 flat_(vec2 f){vec2 p=(f-uAt)*uCam.z;float X=uCam.x+p.x,Y=uCam.y-p.y,r=length(vec2(X,R-Y)),d=R-Y>0.?Y-X*X/(r+R-Y):R-r,a=atan(X,R-Y)*R,fp=uCam.z,tp=top(a);
  float big=ss(20.,60.,fp);tp=mix(tp,0.,big);
  vec4 bg=vec4(0);
  if(d<max(tp+fp,step(fp,.0011)*.0012)){ // above ground: paper, a thin blue air at large scale, the sea, the meadow
@@ -96,7 +98,7 @@ vec4 flat_(vec2 f){vec2 p=(f-uAt)*uCam.z;float X=uCam.x+p.x,Y=uCam.y-p.y,r=lengt
  if(r<1221.){ // the inner core stays a ball
   vec3 S=vec3(X,R-Y,sqrt(max(1221.*1221.-r*r,0.)))/1221.;float q=max(dot(S,L),0.);c*=mix(1.,.45+.85*q,.75);c+=pow(max(dot(S,normalize(L+vec3(0,0,1))),0.),30.)*.22;}
  float cov=ss(-fp,fp,d-tp);vec4 o=mix(bg,vec4(c,1.),cov);return mix(o,vec4(bg.rgb/max(bg.a,.001),1.),step(0.,d)*step(d,.0012)*bg.a*step(fp,.0011)*step(a,100.));}
-// ball without a wedge = two convex halves
+`:`// ball without a wedge = two convex halves
 bool half_(vec3 o,vec3 v,vec3 n,float t0,float t1,out float t,out bool cut){float a=dot(v,n),b=-dot(o,n);cut=false;t=t0;if(abs(a)<1e-6)return b<0.;float h=b/a;if(a>0.){if(h>t0){t=h;cut=true;}return t<t1;}return h>t0;}
 vec4 globe(vec2 f){vec2 p=(f-uAt)/uRad;float rr=length(p);if(rr>1.12)return vec4(0);
  vec3 o=vec3(p,3.)*uRot,v=vec3(0,0,-1)*uRot;float rs[4]=float[4](1.,3480./R,3480./R,1221.5/R);float best=1e9;vec3 bn=vec3(0);int bi=-1;bool bc=false;
@@ -114,4 +116,10 @@ vec4 globe(vec2 f){vec2 p=(f-uAt)/uRad;float rr=length(p);if(rr>1.12)return vec4
   if(bc){float ax=length(P.xz);c*=mix(.7,1.,ss(.0,.5,ax+(1.-uOpen.x/1.571)*0.+.12));float near=exp(-max(r-3480.,0.)/900.);if(d<2891.&&uTint<.5)c+=RGB(120,48,18)*near*.24;}
   if(bi==3&&!bc&&uTint<.5)c+=RGB(200,92,30)*pow(1.-max(dot(uRot*bn,vec3(0,0,1)),0.),2.)*.5;}
  float al=bi==0||rr>.99?ss(1.+1./uRad,1.-1./uRad,rr):1.;return mix(bg,vec4(c,1.),al);}
-void main(){vec4 c=uFlat==1?flat_(gl_FragCoord.xy):globe(gl_FragCoord.xy);if(c.a>.001)c.rgb/=c.a;vec3 k=1.-exp(-c.rgb*1.45);k=mix(k,k*k*(3.-2.*k),.55);c.rgb=mix(c.rgb,k,step(.6,c.a))*c.a;O=vec4(min(c.rgb,vec3(c.a)),c.a);}`;
+`}void main(){vec4 c=VIEW(gl_FragCoord.xy);if(c.a>.001)c.rgb/=c.a;vec3 k=1.-exp(-c.rgb*1.45);k=mix(k,k*k*(3.-2.*k),.55);c.rgb=mix(c.rgb,k,step(.6,c.a))*c.a;O=vec4(min(c.rgb,vec3(c.a)),c.a);}`);
+/** The section and the globe are two programs: on Windows one program with both took seventeen seconds to compile, the two take about one each. */
+export const FLAT = FRAG('flat_'), GLOBE = FRAG('globe');
+/** The random table for no() and n1(): R value here, G to the right, B below, A both. */
+export function noise(gl, unit) { const n = 256, v = new Uint8Array(n * n), o = new Uint8Array(n * n * 4); let a = 20261226; for (let i = 0; i < v.length; i++) { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; v[i] = (t ^ (t >>> 14)) >>> 24; }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4, r = (x + 1) & 255, d = ((y + 1) & 255) * n; o[i] = v[y * n + x]; o[i + 1] = v[y * n + r]; o[i + 2] = v[d + x]; o[i + 3] = v[d + r]; }
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, n, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, o); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); gl.activeTexture(gl.TEXTURE0); }

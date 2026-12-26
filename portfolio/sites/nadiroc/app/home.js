@@ -24,7 +24,7 @@ function view(q) {
 const lines = [35, 410, 660, 2891, 5150], pool = []; const tag = (i) => pool[i] || (pool[i] = tags.appendChild(document.createElement('div')));
 function names(v) {
   let n = 0; const put = (cls, x, y, t, h = 0) => { const e = tag(n++); if (e.className !== cls || e.dataset.t !== t) { e.className = cls; e.dataset.t = t; e.innerHTML = ''; e.append(Object.assign(document.createElement('span'), { textContent: t })); } e.style.cssText = `transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)${h ? `;height:${h.toFixed(1)}px` : ''}`; };
-  if (v.flat && wide) { const Y = (z) => v.at[1] + (z - v.z) / v.km, edge = rtl > 0 ? W - 196 : 196, dx = (edge - v.at[0]) * v.km, bend = (z) => { const r = R - z; return r > Math.abs(dx) ? r - Math.sqrt(r * r - dx * dx) : null; }, top = 90, bot = H - 150;
+  if (v.flat && wide) { const Y = (z) => v.at[1] + (z - v.z) / v.km, edge = rtl > 0 ? W - 214 : 214, dx = (edge - v.at[0]) * v.km, bend = (z) => { const r = R - z; return r > Math.abs(dx) ? r - Math.sqrt(r * r - dx * dx) : null; }, top = 90, bot = H - 150;
     for (const z of lines) { const b = bend(z); if (b === null || (z === 35 && v.km > 1.2)) continue; const y = Y(z + b); if (y > top && y < bot && v.km > .004) put('ln', edge, y, fill(T.u.km, { n: nf(z) })); }
     for (const [t, a, z] of T.lay) { const m = (d) => { const b = bend(Math.min(d, R - 1)); return b === null ? Infinity : Y(d + b); }, y0 = Math.max(top, m(a)), y1 = Math.min(bot, m(z)); if (y1 - y0 > 46 && v.km > .0006) put('nm', edge, (y0 + y1) / 2, t); }
     const k = Y(12.262), k0 = Y(0); if (v.km < .16 && v.km > .006 && k > 60 && k0 < H) { const x = v.at[0] - (v.x || 0) / v.km; if (x > 0 && x < W) put('kola', x, Math.max(k0, 0), T.kola, k - Math.max(k0, 0)); } }
@@ -50,7 +50,7 @@ function frame(now) {
   if (playing) { const y = scrollY + dt * speed * H * .00016 * (1 + 2.4 * Math.abs(Math.sin(Math.PI * (p % 1)))); acc += y - scrollY; if (acc >= 1) { const s = Math.floor(acc); acc -= s; scrollBy({ top: s, behavior: 'instant' }); } if (scrollY + H >= tops[N + 1] - 4) play(false); }
   const next = calm ? to : lerp(p, to, 1 - Math.exp(-dt / 110)), moving = Math.abs(next - p) > 2e-5; p = moving ? next : to; const v = view(p), slow = (v.move || (p > 8 && p < 11.5)) && move; if (slow) tm += dt / 1000;
   if (!moving && !dirty && !slow && p < 12) return; if (!moving && !dirty && slow && now - last < 45) return;
-  const onEnd = scrollY > tops[N + 1] + H * .3; if (onEnd && !dirty) return; dirty = false; last = now; v.t = 40 + tm; if (!body.classList.contains('drawn')) { const i = Math.round(p); if (pre.i !== i) { pre.i = i; pre.style.backgroundImage = p > .7 ? `url(/img/s${i}.webp)` : ''; } } if (G && !lost) { G.draw(v); if (moving) G.pace(dt); } names(v); numbers(v);
+  const onEnd = scrollY > tops[N + 1] + H * .3; if (onEnd && !dirty) return; dirty = false; last = now; v.t = 40 + tm; if (!body.classList.contains('drawn')) { const i = p > .4 ? Math.max(1, Math.round(p)) : 0; if (pre.i !== i) { pre.i = i; pre.style.backgroundImage = i ? `url(/img/s${i}.webp)` : ''; } } if (G && !lost) { G.draw(v); if (moving) G.pace(dt); } names(v); numbers(v);
 }
 let last = 0, acc = 0; const pre = $('#pre');
 function on() { if (raf) return; measure(); was = performance.now(); raf = requestAnimationFrame(frame); } function off() { cancelAnimationFrame(raf); raf = 0; }
