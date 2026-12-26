@@ -1,6 +1,154 @@
 {
  "jobs": [
   {
+   "l": "es",
+   "s": "textavera"
+  },
+  {
+   "l": "de",
+   "s": "textavera"
+  },
+  {
+   "l": "fr",
+   "s": "textavera"
+  },
+  {
+   "l": "pt",
+   "s": "textavera"
+  },
+  {
+   "l": "tr",
+   "s": "textavera"
+  },
+  {
+   "l": "uk",
+   "s": "textavera"
+  },
+  {
+   "l": "zh",
+   "s": "textavera"
+  },
+  {
+   "l": "ar",
+   "s": "textavera"
+  },
+  {
+   "l": "id",
+   "s": "textavera"
+  },
+  {
+   "l": "vi",
+   "s": "textavera"
+  },
+  {
+   "l": "pl",
+   "s": "textavera"
+  },
+  {
+   "l": "it",
+   "s": "textavera"
+  },
+  {
+   "l": "ja",
+   "s": "textavera"
+  },
+  {
+   "l": "ko",
+   "s": "textavera"
+  },
+  {
+   "l": "hi",
+   "s": "textavera"
+  },
+  {
+   "l": "fa",
+   "s": "textavera"
+  },
+  {
+   "l": "th",
+   "s": "textavera"
+  },
+  {
+   "l": "nl",
+   "s": "textavera"
+  },
+  {
+   "l": "ro",
+   "s": "textavera"
+  },
+  {
+   "l": "cs",
+   "s": "textavera"
+  },
+  {
+   "l": "sv",
+   "s": "textavera"
+  },
+  {
+   "l": "hu",
+   "s": "textavera"
+  },
+  {
+   "l": "el",
+   "s": "textavera"
+  },
+  {
+   "l": "he",
+   "s": "textavera"
+  },
+  {
+   "l": "da",
+   "s": "textavera"
+  },
+  {
+   "l": "nb",
+   "s": "textavera"
+  },
+  {
+   "l": "fi",
+   "s": "textavera"
+  },
+  {
+   "l": "bg",
+   "s": "textavera"
+  },
+  {
+   "l": "sr",
+   "s": "textavera"
+  },
+  {
+   "l": "hr",
+   "s": "textavera"
+  },
+  {
+   "l": "sk",
+   "s": "textavera"
+  },
+  {
+   "l": "sl",
+   "s": "textavera"
+  },
+  {
+   "l": "et",
+   "s": "textavera"
+  },
+  {
+   "l": "lv",
+   "s": "textavera"
+  },
+  {
+   "l": "lt",
+   "s": "textavera"
+  },
+  {
+   "l": "ms",
+   "s": "textavera"
+  },
+  {
+   "l": "bn",
+   "s": "textavera"
+  },
+  {
    "l": "sr",
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
