@@ -1,0 +1,1960 @@
+{
+ "doi": {
+  "10.1128/am.13.6.935-938.1965": {
+   "doi": "10.1128/am.13.6.935-938.1965",
+   "t": "Geosmin, an Earthy-Smelling Substance Isolated from Actinomycetes",
+   "y": 1965,
+   "j": "Applied Microbiology",
+   "a": "Gerber, Lechevalier",
+   "c": 695
+  },
+  "10.1038/201993a0": {
+   "doi": "10.1038/201993a0",
+   "t": "Nature of Argillaceous Odour",
+   "y": 1964,
+   "j": "Nature",
+   "a": "BEAR, THOMAS",
+   "c": 49
+  },
+  "10.1016/0016-7037(66)90025-1": {
+   "doi": "10.1016/0016-7037(66)90025-1",
+   "t": "Genesis of petrichor",
+   "y": 1966,
+   "j": "Geochimica et Cosmochimica Acta",
+   "a": "Bear, Thomas",
+   "c": 12
+  },
+  "10.1038/ncomms7083": {
+   "doi": "10.1038/ncomms7083",
+   "t": "Aerosol generation by raindrop impact on soil",
+   "y": 2015,
+   "j": "Nature Communications",
+   "a": "Joung, Buie",
+   "c": 210
+  },
+  "10.1038/s41564-020-0697-x": {
+   "doi": "10.1038/s41564-020-0697-x",
+   "t": "Developmentally regulated volatiles geosmin and 2-methylisoborneol attract a soil arthropod to Streptomyces bacteria promoting spore dispersal",
+   "y": 2020,
+   "j": "Nature Microbiology",
+   "a": "Becher, Verschut, Bibb",
+   "c": 172
+  },
+  "10.1002/anie.201309508": {
+   "doi": "10.1002/anie.201309508",
+   "t": "Nature’s Chemical Signatures in Human Olfaction: A Foodborne Perspective for Future Biotechnology",
+   "y": 2014,
+   "j": "Angewandte Chemie International Edition",
+   "a": "Dunkel, Steinhaus, Kotthoff",
+   "c": 556
+  },
+  "10.1021/jf9505988": {
+   "doi": "10.1021/jf9505988",
+   "t": "Studies on Character Impact Odorants of Coffee Brews",
+   "y": 1996,
+   "j": "Journal of Agricultural and Food Chemistry",
+   "a": "Semmelroch, Grosch",
+   "c": 272
+  },
+  "10.1016/0031-9422(91)80003-J": {
+   "doi": "10.1016/0031-9422(91)80003-j",
+   "t": "The biogeneration of green odour by green leaves",
+   "y": 1993,
+   "j": "Phytochemistry",
+   "a": "Hatanaka",
+   "c": 552
+  },
+  "10.1016/j.foodchem.2005.08.023": {
+   "doi": "10.1016/j.foodchem.2005.08.023",
+   "t": "Antioxidant activity of anacardic acids",
+   "y": 2006,
+   "j": "Food Chemistry",
+   "a": "Kubo, Masuoka, Ha",
+   "c": 155
+  },
+  "10.1021/jf960366o": {
+   "doi": "10.1021/jf960366o",
+   "t": "Evaluation of the Character Impact Odorants in Fresh Strawberry Juice by Quantitative Measurements and Sensory Studies on Model Mixtures",
+   "y": 1997,
+   "j": "Journal of Agricultural and Food Chemistry",
+   "a": "Schieberle, Hofmann",
+   "c": 307
+  },
+  "10.1038/237452a0": {
+   "doi": "10.1038/237452a0",
+   "t": "Atmospheric Dimethyl Sulphide and the Natural Sulphur Cycle",
+   "y": 1972,
+   "j": "Nature",
+   "a": "LOVELOCK, MAGGS, RASMUSSEN",
+   "c": 646
+  },
+  "10.1038/419685a": {
+   "doi": "10.1038/419685a",
+   "t": "An onion enzyme that makes the eyes water",
+   "y": 2002,
+   "j": "Nature",
+   "a": "Imai, Tsuge, Tomotake",
+   "c": 150
+  },
+  "10.1002/anie.199211351": {
+   "doi": "10.1002/anie.199211351",
+   "t": "The Organosulfur Chemistry of the Genus\n                    <i>Allium</i>\n                    – Implications for the Organic Chemistry of Sulfur",
+   "y": 1992,
+   "j": "Angewandte Chemie International Edition in English",
+   "a": "Block",
+   "c": 891
+  }
+ },
+ "q": {
+  "rain": [
+   {
+    "doi": "10.1038/ncomms7083",
+    "t": "Aerosol generation by raindrop impact on soil",
+    "y": 2015,
+    "j": "Nature Communications",
+    "a": "Joung, Buie",
+    "c": 210
+   },
+   {
+    "doi": "10.25071/2292-4736/40393",
+    "t": "Petrichor and After Hardeman’s ‘Petrichor’",
+    "y": 2025,
+    "j": "UnderCurrents: Journal of Critical Environmental Studies",
+    "a": "Budde, Hardeman",
+    "c": 0
+   },
+   {
+    "doi": "10.1097/00010694-197502000-00007",
+    "t": "SOIL ERODIBILITY AS DETERMINED BY RAINDROP TECHNIQUE",
+    "y": 1975,
+    "j": "Soil Science",
+    "a": "BRUCE-OKINE, LAL",
+    "c": 62
+   },
+   {
+    "doi": "10.1016/s0021-8502(03)00098-3",
+    "t": "A moment model for simulating raindrop scavenging of aerosols",
+    "y": 2003,
+    "j": "Journal of Aerosol Science",
+    "a": "Jung, Kim, Lee",
+    "c": 46
+   },
+   {
+    "doi": "10.1097/00010694-195804000-00002",
+    "t": "PERMEABILITY MEASUREMENTS OF SOIL CRUSTS FORMED BY RAINDROP IMPACT",
+    "y": 1958,
+    "j": "Soil Science",
+    "a": "MCINTYRE",
+    "c": 341
+   },
+   {
+    "doi": "10.1097/00010694-195805000-00005",
+    "t": "SOIL SPLASH AND THE FORMATION OF SURFACE CRUSTS BY RAINDROP IMPACT",
+    "y": 1958,
+    "j": "Soil Science",
+    "a": "MCINTYRE",
+    "c": 209
+   },
+   {
+    "doi": "10.1097/00010694-198503000-00008",
+    "t": "AGGREGATE BREAKDOWN IN RELATION TO RAINDROP ENERGY",
+    "y": 1985,
+    "j": "Soil Science",
+    "a": "WUSTAMIDIN, DOUGLAS",
+    "c": 16
+   },
+   {
+    "doi": "10.1016/s0021-8502(97)85187-7",
+    "t": "Hodar - inline holography applied to raindrop and snowflake in situ measurements",
+    "y": 1997,
+    "j": "Journal of Aerosol Science",
+    "a": "Vössing, Borrmann, Uhlig",
+    "c": 0
+   },
+   {
+    "doi": "10.1111/j.1365-2389.1981.tb01684.x",
+    "t": "RAINDROP IMPACT STRESS",
+    "y": 1981,
+    "j": "Journal of Soil Science",
+    "a": "GHADIRI, PAYNE",
+    "c": 60
+   }
+  ],
+  "mib": [
+   {
+    "doi": "10.1016/s0273-1223(99)00531-4",
+    "t": "The drinking water taste and odor wheel for the millennium: Beyond geosmin and 2-methylisoborneol",
+    "y": 1999,
+    "j": "Water Science and Technology",
+    "a": "",
+    "c": 45
+   },
+   {
+    "doi": "10.1016/s0043-1354(96)00362-4",
+    "t": "Evaluation of granular activated carbons for removal of methylisoborneol to below odor threshold concentration in drinking water",
+    "y": 1997,
+    "j": "Water Research",
+    "a": "Chen",
+    "c": 52
+   },
+   {
+    "doi": "10.2166/wst.1999.0248",
+    "t": "The Drinking Water Taste and Odor Wheel for the Millennium: Beyond Geosmin and 2-Methylisoborneol",
+    "y": 1999,
+    "j": "Water Science and Technology",
+    "a": "Suffet, Khiari, Bruchet",
+    "c": 116
+   },
+   {
+    "doi": "10.2166/wst.1988.0250",
+    "t": "Biological Degradation of Musty Odor Compounds, 2-Methylisoborneol and Geosmin, in a Bio-Activated Carbon Filter",
+    "y": 1988,
+    "j": "Water Science and Technology",
+    "a": "Yagi, Nakashima, Muramoto",
+    "c": 32
+   },
+   {
+    "doi": "10.1016/s0273-1223(99)00564-8",
+    "t": "Characterization of  producing 2-methylisoborneol and geosmin",
+    "y": 1999,
+    "j": "Water Science and Technology",
+    "a": "",
+    "c": 3
+   },
+   {
+    "doi": "10.2166/wst.2013.451",
+    "t": "Occurrence of earthy and musty odor compounds (geosmin, 2-methylisoborneol and 2,4,6-trichloroanisole) in biologically treated wastewater",
+    "y": 2013,
+    "j": "Water Science and Technology",
+    "a": "Urase, Sasaki",
+    "c": 28
+   },
+   {
+    "doi": "10.2166/aqua.2025.249",
+    "t": "Geosmin and 2-methylisoborneol monitoring versus a combination of sensory and chemical analyses in drinking water odor evaluation",
+    "y": 2025,
+    "j": "AQUA — Water Infrastructure, Ecosystems and Society",
+    "a": "Yin, Hokanson, Thompson",
+    "c": 2
+   },
+   {
+    "doi": "10.2166/wst.1988.0218",
+    "t": "The Relationship between Concentration and Sensory Properties of 2-Methylisoborneol and Geosmin in Drinking Water",
+    "y": 1988,
+    "j": "Water Science and Technology",
+    "a": "Ito, Okumura, Yamamoto",
+    "c": 5
+   },
+   {
+    "doi": "10.2965/jwet.23-007",
+    "t": "Levels of Two Earthy and Musty Odor Compounds, 2-Methylisoborneol and          Geosmin, in Wastewater and Concentration Variations during Treatment",
+    "y": 2023,
+    "j": "Journal of Water and Environment Technology",
+    "a": "Hosoda, Yasui, Nishikawa",
+    "c": 1
+   }
+  ],
+  "ozone": [
+   {
+    "doi": "10.1038/s41598-022-23068-1",
+    "t": "A study on the relationship between odor hedonic ratings and individual odor detection threshold",
+    "y": 2022,
+    "j": "Scientific Reports",
+    "a": "Bontempi, Jacquot, Brand",
+    "c": 18
+   },
+   {
+    "doi": "10.1093/chemse/24.3.337",
+    "t": "Odor Identification, Consistency of Label Use, Olfactory Threshold and their Relationships to Odor Memory over the Human Lifespan",
+    "y": 1999,
+    "j": "Chemical Senses",
+    "a": "Lehrner",
+    "c": 151
+   },
+   {
+    "doi": "10.2171/jao.39.186",
+    "t": "Evaluation of olfactory detection threshold of odor in mice using operant learning procedure",
+    "y": 2008,
+    "j": "Journal of Japan Association on Odor Environment",
+    "a": "HOJO, KUROKAWA, TSUKAHARA",
+    "c": 2
+   },
+   {
+    "doi": "10.3390/s120404105",
+    "t": "Effect of Functional Group and Carbon Chain Length on the Odor Detection Threshold of Aliphatic Compounds",
+    "y": 2012,
+    "j": "Sensors",
+    "a": "Zarzo",
+    "c": 30
+   },
+   {
+    "doi": "10.1016/j.xpro.2023.102635",
+    "t": "Protocol for quantifying the odor detection threshold of mice",
+    "y": 2023,
+    "j": "STAR Protocols",
+    "a": "Johnson, Williams, Dewan",
+    "c": 6
+   },
+   {
+    "doi": "10.1093/chemse/bjg075",
+    "t": "Human Odor Detectability: New Methodology Used to Determine Threshold and Variation",
+    "y": 2003,
+    "j": "Chemical Senses",
+    "a": "Walker",
+    "c": 71
+   },
+   {
+    "doi": "10.1007/s00787-011-0177-1",
+    "t": "Odor detection threshold, but not odor identification, is impaired in children with autism",
+    "y": 2011,
+    "j": "European Child &amp; Adolescent Psychiatry",
+    "a": "Dudova, Vodicka, Havlovicova",
+    "c": 87
+   },
+   {
+    "doi": "10.1618/jhes.1.65",
+    "t": "A Comparison of Odor Evaluation Indicators Based on Odor Threshold Value and Those Based on Unpleasantness of Body Odor, and Their Effectiveness in the Management of Indoor Air Quality",
+    "y": 1997,
+    "j": "Journal of the Human-Environment System",
+    "a": "Mitsuda, Ohsako, Isoda",
+    "c": 3
+   },
+   {
+    "doi": "10.7717/peerj.767",
+    "t": "Maintenance energy requirements of odor detection, explosive detection and human detection working dogs",
+    "y": 2015,
+    "j": "PeerJ",
+    "a": "Mullis, Witzel, Price",
+    "c": 12
+   }
+  ],
+  "storm": [
+   {
+    "doi": "10.1029/2023ea003372",
+    "t": "The Impact of Lightning NOx Production on Ground‐Level Ozone in Tehran",
+    "y": 2024,
+    "j": "Earth and Space Science",
+    "a": "Gharaylou, Pegahfar, Alizadeh",
+    "c": 8
+   },
+   {
+    "doi": "10.1063/pt.5.027885",
+    "t": "Ethanol fuels may increase ground-level ozone production",
+    "y": 2014,
+    "j": "Physics Today",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1209/0295-5075/110/49001",
+    "t": "Lightning origination and thunderstorm ground enhancements terminated by the lightning flash",
+    "y": 2015,
+    "j": "Europhysics Letters",
+    "a": "Chilingarian, Hovsepyan, Khanikyanc",
+    "c": 31
+   },
+   {
+    "doi": "10.2174/1652803401002010012",
+    "t": "Detection of Possible Thunderstorm Formation Inferred from Weather Element Changes at Ground Level on a Mountain Slope",
+    "y": 2010,
+    "j": "Journal of Lightning Research",
+    "a": "Vishnu, Das, Sampath",
+    "c": 7
+   },
+   {
+    "doi": "10.1016/j.astropartphys.2016.04.006",
+    "t": "Extensive air showers, lightning, and thunderstorm ground enhancements",
+    "y": 2016,
+    "j": "Astroparticle Physics",
+    "a": "Chilingarian, Hovsepyan, Kozliner",
+    "c": 18
+   },
+   {
+    "doi": "10.1029/2004jd005556",
+    "t": "Lightning‐generated NO\n                    <sub>\n                      <i>X</i>\n                    </sub>\n                    and its impact on tropospheric ozone production: A three‐dimensional modeling study of a Stratosphere‐Troposphere Experiment: Radiation, Aerosols and Ozone (STERAO‐A) thunderstorm",
+    "y": 2005,
+    "j": "Journal of Geophysical Research: Atmospheres",
+    "a": "DeCaria, Pickering, Stenchikov",
+    "c": 165
+   },
+   {
+    "doi": "10.1016/j.atmosres.2021.105577",
+    "t": "Thunderstorm charge structures favouring cloud-to-ground lightning",
+    "y": 2021,
+    "j": "Atmospheric Research",
+    "a": "Salvador, Pineda, Montanyà",
+    "c": 30
+   },
+   {
+    "doi": "10.21275/art20175152",
+    "t": "A Novel Approach for Thunderstorm and Lightning Detection System",
+    "y": 2017,
+    "j": "International Journal of Science and Research (IJSR)",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1016/j.atmosres.2018.03.004",
+    "t": "Thunderstorm climatology in the Mediterranean using cloud-to-ground lightning observations",
+    "y": 2018,
+    "j": "Atmospheric Research",
+    "a": "Galanaki, Lagouvardos, Kotroni",
+    "c": 60
+   }
+  ],
+  "citrus": [
+   {
+    "doi": "10.3390/foods14030344",
+    "t": "Characterization of Key Aroma Compounds of Zhuyeqing by Aroma Extract Dilution Analysis, Quantitative Measurements, Aroma Recombination, and Omission Studies",
+    "y": 2025,
+    "j": "Foods",
+    "a": "Wang, Han, Zhang",
+    "c": 15
+   },
+   {
+    "doi": "10.1016/j.meatsci.2014.01.002",
+    "t": "Characterization of the key aroma compounds in beef extract using aroma extract dilution analysis",
+    "y": 2014,
+    "j": "Meat Science",
+    "a": "Takakura, Sakamoto, Hirai",
+    "c": 34
+   },
+   {
+    "doi": "10.1016/j.microc.2018.10.024",
+    "t": "Characterization of key aroma compounds in fresh and roasted terebinth fruits using aroma extract dilution analysis and GC–MS-Olfactometry",
+    "y": 2019,
+    "j": "Microchemical Journal",
+    "a": "Amanpour, Guclu, Kelebek",
+    "c": 39
+   },
+   {
+    "doi": "10.1016/j.foodchem.2018.03.056",
+    "t": "Characterization and comparison of key aroma compounds in raw and dry porcini mushroom ( Boletus edulis ) by aroma extract dilution analysis, quantitation and aroma recombination experiments",
+    "y": 2018,
+    "j": "Food Chemistry",
+    "a": "Zhang, Pu, Sun",
+    "c": 168
+   },
+   {
+    "doi": "10.1080/09168451.2014.877184",
+    "t": "Characterization of the key aroma compounds in pork soup stock by using an aroma extract dilution analysis",
+    "y": 2014,
+    "j": "Bioscience, Biotechnology, and Biochemistry",
+    "a": "Takakura, Osanai, Masuzawa",
+    "c": 23
+   },
+   {
+    "doi": "10.3136/fstr.20.109",
+    "t": "Characterization of the Key Aroma Compounds in Chicken Soup Stock Using Aroma Extract Dilution Analysis",
+    "y": 2014,
+    "j": "Food Science and Technology Research",
+    "a": "Takakura, Mizushima, Hayashi",
+    "c": 20
+   },
+   {
+    "doi": "10.1016/j.foodchem.2023.136027",
+    "t": "Characterization of key aroma compounds in aged Qingxiangxing baijiu by comparative aroma extract dilution analysis, quantitative measurements, aroma recombination, and omission studies",
+    "y": 2023,
+    "j": "Food Chemistry",
+    "a": "Wang, Wu, Xiang",
+    "c": 82
+   },
+   {
+    "doi": "10.1021/jf0108720",
+    "t": "Comparison of Key Aroma Compounds in Cooked Brown Rice Varieties Based on Aroma Extract Dilution Analyses",
+    "y": 2002,
+    "j": "Journal of Agricultural and Food Chemistry",
+    "a": "Jezussek, Juliano, Schieberle",
+    "c": 167
+   },
+   {
+    "doi": "10.1007/s11694-016-9418-9",
+    "t": "Characterization of key aroma compounds in a representative aromatic extracts from citrus and astragalus honeys based on aroma extract dilution analyses",
+    "y": 2016,
+    "j": "Journal of Food Measurement and Characterization",
+    "a": "Uckun, Selli",
+    "c": 32
+   }
+  ],
+  "pine": [
+   {
+    "doi": "10.1127/nova.hedwigia/42/1986/597",
+    "t": "Phylloplane Inhabiting Fungi of Pine Needles (Pinus sylvestris L.) in Berlin (West)",
+    "y": 1986,
+    "j": "Nova Hedwigia",
+    "a": "Kahlki, Kloidt, Lysek",
+    "c": 1
+   },
+   {
+    "doi": "10.9756/iajir/v6i1/1910001",
+    "t": "Utilization of the Acetone solution of α-Pinene and pine needles of Pinus sylvestris (L) for the quality improvement of cocoons and silk fibres spinned by fifth instar larvae of silkworm, Bombyx mori (L) (Race : PM x CSR2)",
+    "y": 2019,
+    "j": "International Academic Journal of Innovative Research",
+    "a": "B. Khyade, S. Chape, B. Ghadge",
+    "c": 0
+   },
+   {
+    "doi": "10.1016/s0031-9422(00)86937-x",
+    "t": "Polyisoprenols in Pinus sylvestris needles",
+    "y": 1974,
+    "j": "Phytochemistry",
+    "a": "Hannus, Pensar",
+    "c": 16
+   },
+   {
+    "doi": "10.1007/s11104-013-1817-7",
+    "t": "Long-term effects of boron and copper on phenolics and monoterpenes in Scots pine (Pinus sylvestris L.) needles",
+    "y": 2013,
+    "j": "Plant and Soil",
+    "a": "Rummukainen, Julkunen-Tiitto, Ryyppö",
+    "c": 8
+   },
+   {
+    "doi": "10.1046/j.1365-2435.2000.t01-1-00457.x",
+    "t": "Emission and content of monoterpenes in intact and wounded needles of the Mediterranean Pine, <i>Pinus pinea</i>",
+    "y": 2000,
+    "j": "Functional Ecology",
+    "a": "Loreto, Nascetti, Graverini",
+    "c": 93
+   },
+   {
+    "doi": "10.1111/j.1601-5223.1975.tb01529.x",
+    "t": "Inheritance of glutamate-oxalate-transaminases (GOT) from needles and endosperms of Pinus sylvestris",
+    "y": 2009,
+    "j": "Hereditas",
+    "a": "Rudin",
+    "c": 19
+   },
+   {
+    "doi": "10.1007/bf00194453",
+    "t": "Pinus sylvestris L. needles contain extracellular CuZn superoxide dismutase",
+    "y": 1994,
+    "j": "Planta",
+    "a": "Streller, Wingsle",
+    "c": 1
+   },
+   {
+    "doi": "10.1016/0031-9422(88)83141-8",
+    "t": "Monoaryl and cyclohexenone glycosides from needles of Pinus sylvestris",
+    "y": 1988,
+    "j": "Phytochemistry",
+    "a": "Andersson, Lundgren",
+    "c": 61
+   },
+   {
+    "doi": "10.1016/0031-9422(90)85223-3",
+    "t": "A resin acid from Pinus sylvestris needles",
+    "y": 1990,
+    "j": "Phytochemistry",
+    "a": "Buratti, Allais, Barbier",
+    "c": 5
+   }
+  ],
+  "forest": [
+   {
+    "doi": "10.1002/chin.199339322",
+    "t": "ChemInform Abstract: Catalytic Incineration for Odour Abatement and VOC (Volatile Organic Compounds) Destruction.",
+    "y": 1993,
+    "j": "ChemInform",
+    "a": "HERMIA, VIGNERON",
+    "c": 0
+   },
+   {
+    "doi": "10.65410/syji220240524en1",
+    "t": "Phytoncides and Forest Volatile Organic Compounds: Ecological Foundations, Chemical Diversity, and Relevance for Forest Therapy",
+    "y": 2024,
+    "j": "Shinrin-Yoku Journal",
+    "a": "Guziak",
+    "c": 0
+   },
+   {
+    "doi": "10.1021/jo01074a627",
+    "t": "Notes- Crystalline Racemic Bornyl Acetate",
+    "y": 1960,
+    "j": "The Journal of Organic Chemistry",
+    "a": "Considine",
+    "c": 0
+   },
+   {
+    "doi": "10.14214/df.154",
+    "t": "Exchange of volatile organic compounds in the boreal forest floor",
+    "y": 2012,
+    "j": "Dissertationes Forestales",
+    "a": "Aaltonen",
+    "c": 0
+   },
+   {
+    "doi": "10.1016/j.atmosenv.2023.119657",
+    "t": "Continuous monitoring of volatile organic compounds through sensorization. Automatic sampling during pollution/odour/nuisance episodic events",
+    "y": 2023,
+    "j": "Atmospheric Environment",
+    "a": "Gallego, Perales, Calaf",
+    "c": 25
+   },
+   {
+    "doi": "10.1038/s41598-025-06944-4",
+    "t": "Holographically sensing of volatile organic compounds using cellulose acetate-based photopolymer film",
+    "y": 2025,
+    "j": "Scientific Reports",
+    "a": "Sharma, Mohanta, Kumar",
+    "c": 2
+   },
+   {
+    "doi": "10.2166/wst.2018.223",
+    "t": "A comparison of removal performance of volatile organic and sulfurous compounds between odour abatement systems",
+    "y": 2018,
+    "j": "Water Science and Technology",
+    "a": "Shammay, Evanson, Stuetz",
+    "c": 12
+   },
+   {
+    "doi": "10.1016/j.biortech.2019.121857",
+    "t": "Filling in sewage sludge biodrying gaps: Greenhouse gases, volatile organic compounds and odour emissions",
+    "y": 2019,
+    "j": "Bioresource Technology",
+    "a": "González, Guerra, Colón",
+    "c": 33
+   },
+   {
+    "doi": "10.14719/pst.2115",
+    "t": "Evolutionary Insights into the Enzymes involved in the Biosynthesis of the Volatile Organic Compounds Isoprene and Pinene in Plants",
+    "y": 2023,
+    "j": "Plant Science Today",
+    "a": "Bhattacharya, Bhowmick, Ganguli",
+    "c": 0
+   }
+  ],
+  "eucalyptus": [
+   {
+    "doi": "10.26538/tjnpr/v7i4.16",
+    "t": "Climatological effects on Chemical Composition, Biological Activity of Essential oil from Eucalyptus globulus Leaves and Seeds",
+    "y": 2023,
+    "j": "Tropical Journal of Natural Product Research",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1080/0972060x.2017.1304832",
+    "t": "Essential Oil Composition and Biological Activities of<i>Eucalyptus globulus</i>Leaves Extracts from Tunisia",
+    "y": 2017,
+    "j": "Journal of Essential Oil Bearing Plants",
+    "a": "Jerbi, Derbali, Elfeki",
+    "c": 41
+   },
+   {
+    "doi": "10.1080/10412905.2000.9699541",
+    "t": "Essential Oil of<i>Eucalyptus camaldulensis</i>Dehn. from South Florida: A High Cryptone/Low Cineole Eucalyptus",
+    "y": 2000,
+    "j": "Journal of Essential Oil Research",
+    "a": "Pappas, Sheppard-Hanger",
+    "c": 16
+   },
+   {
+    "doi": "10.1080/0972060x.2020.1843549",
+    "t": "Chemical Composition of the Essential Oil from the Leaves of <i>Eucalyptus globulus</i> Labill. Growing in Southwest Algeria",
+    "y": 2020,
+    "j": "Journal of Essential Oil Bearing Plants",
+    "a": "Benabdesslem, Hachem, Mébarki",
+    "c": 14
+   },
+   {
+    "doi": "10.1016/j.phymed.2010.06.018",
+    "t": "Synergistic properties of the terpenoids aromadendrene and 1,8-cineole from the essential oil of Eucalyptus globulus against antibiotic-susceptible and antibiotic-resistant pathogens",
+    "y": 2010,
+    "j": "Phytomedicine",
+    "a": "Mulyaningsih, Sporer, Zimmermann",
+    "c": 311
+   },
+   {
+    "doi": "10.1080/0972060x.2020.1862710",
+    "t": "Effect of Seasonal Variation on Chemical Composition, Antidiabetic and Antioxidant Potentials of Leaf Essential Oil of <i>Eucalyptus globulus</i> L.",
+    "y": 2020,
+    "j": "Journal of Essential Oil Bearing Plants",
+    "a": "Usman, Oguntoye, Ismaeel",
+    "c": 19
+   },
+   {
+    "doi": "10.54021/seesv5n2-560",
+    "t": "Essential oil composition and antibacterial activity of eucalyptus globulus from Southwest Algeria",
+    "y": 2024,
+    "j": "STUDIES IN ENGINEERING AND EXACT SCIENCES",
+    "a": "Djellouli, Ziane, Elhendi",
+    "c": 2
+   },
+   {
+    "doi": "10.17268/sci.agropecu.2010.02.05",
+    "t": "Modeling and optimization of extraction process of eucalyptus essential oil (Eucalyptus globulus)",
+    "y": 2010,
+    "j": "Scientia agropecuaria",
+    "a": "Moreno, López, Siche",
+    "c": 5
+   },
+   {
+    "doi": "10.3390/antibiotics12030474",
+    "t": "Antibacterial Properties of Eucalyptus globulus Essential Oil against MRSA: A Systematic Review",
+    "y": 2023,
+    "j": "Antibiotics",
+    "a": "Elangovan, Mudgil",
+    "c": 67
+   }
+  ],
+  "lavender": [
+   {
+    "doi": "10.1055/s-0033-1351977",
+    "t": "Pharmacokinetics of linalool and linalyl acetate in rats after repeated oral administration of silexan, an essential oil from Lavandula angustifolia flowers",
+    "y": 2013,
+    "j": "Planta Medica",
+    "a": "Nöldner, Germer, Koch",
+    "c": 2
+   },
+   {
+    "doi": "10.1055/s-0031-1282802",
+    "t": "Pharmacokinetics of linalool and linalyl acetate, the two main constituents of silexan, an essential oil from Lavandula angustifolia flowers, in rats",
+    "y": 2011,
+    "j": "Planta Medica",
+    "a": "Nöldner, Germer, Koch",
+    "c": 7
+   },
+   {
+    "doi": "10.1016/j.jep.2020.113127",
+    "t": "Anti-psoriatic effect of Lavandula angustifolia essential oil and its major components linalool and linalyl acetate",
+    "y": 2020,
+    "j": "Journal of Ethnopharmacology",
+    "a": "Rai, Sinha, Yadav",
+    "c": 117
+   },
+   {
+    "doi": "10.1080/10412905.2005.9698855",
+    "t": "Enantiomeric Distribution of Linalool, Linalyl Acetate and Camphor in Bulgarian Lavender Oil",
+    "y": 2005,
+    "j": "Journal of Essential Oil Research",
+    "a": "Baser, Özek, Konakchiev",
+    "c": 13
+   },
+   {
+    "doi": "10.1080/13102818.2023.2288929",
+    "t": "Identification of QTL controlling the ratio of linalool to linalyl acetate in the flowers of\n            <i>Lavandula angustifolia</i>\n            Mill var. Hemus",
+    "y": 2023,
+    "j": "Biotechnology &amp; Biotechnological Equipment",
+    "a": "Rusanov, Vassileva, Rusanova",
+    "c": 7
+   },
+   {
+    "doi": "10.3390/molecules23102694",
+    "t": "Lavandula angustifolia Essential Oil and Linalool Counteract Social Aversion Induced by Social Defeat",
+    "y": 2018,
+    "j": "Molecules",
+    "a": "Caputo, Reguilon, Mińarro",
+    "c": 44
+   },
+   {
+    "doi": "10.1080/10412905.1997.9700727",
+    "t": "Composition of the Essential Oil of Lavender (<i>Lavandula angustifolia</i>Mill.) from Lithuania",
+    "y": 1997,
+    "j": "Journal of Essential Oil Research",
+    "a": "Venskutonis, Dapkevicius, Baranauskiene",
+    "c": 31
+   },
+   {
+    "doi": "10.58985/jeopc.2026.v04i03.88",
+    "t": "Impacts of an essential oil-based fungicide on the activity of pollinators visiting Lavender (Lavandula angustifolia) plants",
+    "y": 2026,
+    "j": "Journal of Essential Oil and Plant Composition",
+    "a": "Stewart, Wilson",
+    "c": 0
+   },
+   {
+    "doi": "10.1080/0972060x.2009.10643729",
+    "t": "Chemical Composition of the Essential Oil of <i>Lavandula angustifolia</i> Cultivated in Poland",
+    "y": 2009,
+    "j": "Journal of Essential Oil Bearing Plants",
+    "a": "Smigielski, Raj, Krosowiak",
+    "c": 65
+   }
+  ],
+  "rose": [
+   {
+    "doi": "10.1016/j.indcrop.2022.115470",
+    "t": "Manures, vermicompost, and chemical fertilizer impacts on the yield and volatile compounds of the damask rose (Rosa damascena Mill.) flower petals",
+    "y": 2022,
+    "j": "Industrial Crops and Products",
+    "a": "Hamedi, Ghasemi Pirbalouti, Rajabzadeh",
+    "c": 33
+   },
+   {
+    "doi": "10.1021/acs.jafc.9b03391",
+    "t": "Identification of Odor-Active Trace Compounds in Blooming Flower of Damask Rose (<i>Rosa damascena</i>)",
+    "y": 2019,
+    "j": "Journal of Agricultural and Food Chemistry",
+    "a": "Ohashi, Miyazawa, Ishizaki",
+    "c": 22
+   },
+   {
+    "doi": "10.1038/s41598-023-44461-4",
+    "t": "Variation in antioxidant capacity, antioxidant activity and mineral composition during flower development of oil-bearing rose (Rosa damascena Mill.)",
+    "y": 2023,
+    "j": "Scientific Reports",
+    "a": "Önder",
+    "c": 28
+   },
+   {
+    "doi": "10.1016/j.fbio.2022.102062",
+    "t": "Bioactive compounds and volatile aroma compounds in rose (Rosa damascena Mill.) vinegar during the aging period",
+    "y": 2022,
+    "j": "Food Bioscience",
+    "a": "Özdemir, Budak",
+    "c": 32
+   },
+   {
+    "doi": "10.2171/jao.43.54",
+    "t": "Detection of &lt;i&gt;β&lt;/i&gt;-Damascone and &lt;i&gt;β&lt;/i&gt;-Damascenone from Living Roses (&lt;i&gt;Rosa damascena Trigintipetala&lt;/i&gt;)",
+    "y": 2012,
+    "j": "Journal of Japan Association on Odor Environment",
+    "a": "ISHIDA, TAZOE, YABUKI",
+    "c": 0
+   },
+   {
+    "doi": "10.19113/sdufenbed.1021987",
+    "t": "Effects of Top-Pruning Time on Fresh Flower Yield, Rose Oil Content and Compounds in Oil-Bearing Rose (Rosa damascena Mill.)",
+    "y": 2022,
+    "j": "Süleyman Demirel Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+    "a": "Erbaş, Kazaz, Baydar",
+    "c": 4
+   },
+   {
+    "doi": "10.1016/j.indcrop.2011.11.010",
+    "t": "Low variability of flower volatiles of Rosa damascena Mill. plants from rose plantations along the Rose Valley, Bulgaria",
+    "y": 2012,
+    "j": "Industrial Crops and Products",
+    "a": "Rusanov, Kovacheva, Rusanova",
+    "c": 29
+   },
+   {
+    "doi": "10.5958/j.0975-6892.5.2.016",
+    "t": "Volatile constituents of rose water of Damask rose (Rosa damascena Mill.) from Uttarakhand Himalayas",
+    "y": 2013,
+    "j": "Medicinal Plants - International Journal of Phytomedicines and Related Industries",
+    "a": "Lohani, Andola, Chauhan",
+    "c": 4
+   },
+   {
+    "doi": "10.1007/s00217-012-1703-1",
+    "t": "Reducing methyl eugenol content in Rosa damascena Mill rose oil by changing the traditional rose flower harvesting practices",
+    "y": 2012,
+    "j": "European Food Research and Technology",
+    "a": "Rusanov, Kovacheva, Rusanova",
+    "c": 22
+   }
+  ],
+  "mint": [
+   {
+    "doi": "10.1016/s0021-9673(01)88366-7",
+    "t": "Estimation of menthone, menthofuran, menthyl acetate and menthol in peppermint oil by capillary gas chromatography",
+    "y": 1982,
+    "j": "Journal of Chromatography A",
+    "a": "Sang",
+    "c": 11
+   },
+   {
+    "doi": "10.1038/scientificamerican01131883-5859dsupp",
+    "t": "Japanese Oil of Peppermint and Menthol Crystals",
+    "y": 1883,
+    "j": "Scientific American",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1039/an9315600702",
+    "t": "Evaluation of the menthone content of peppermint oil",
+    "y": 1931,
+    "j": "The Analyst",
+    "a": "Reilly, Noonan, Drumm",
+    "c": 2
+   },
+   {
+    "doi": "10.1016/j.microb.2026.100749",
+    "t": "Effects of menthone and menthol extracts from peppermint (Mentha piperita L.) on mecC-harboring methicillin-resistant Staphylococcus aureus",
+    "y": 2026,
+    "j": "The Microbe",
+    "a": "Rafique, Gilani, Ahmad",
+    "c": 0
+   },
+   {
+    "doi": "10.1002/jssc.201100670",
+    "t": "Simple preparative gas chromatographic method for isolation of menthol and menthone from peppermint oil, with quantitative GC‐MS and <sup>1</sup>H NMR assay",
+    "y": 2011,
+    "j": "Journal of Separation Science",
+    "a": "Park, Yang, Hyun",
+    "c": 24
+   },
+   {
+    "doi": "10.1080/0972060x.2020.1828177",
+    "t": "Menthol, Balance of Menthol/Menthone, and Essential Oil Contents of <i>Mentha × Piperita</i> L. under Foliar-Applied Chitosan and Inoculation of Arbuscular Mycorrhizal Fungi",
+    "y": 2020,
+    "j": "Journal of Essential Oil Bearing Plants",
+    "a": "Goudarzian, Pirbalouti, Hossaynzadeh",
+    "c": 32
+   },
+   {
+    "doi": "10.20902/ijptr.2017.10324",
+    "t": "Extraction of Menthol using Different Methods from Peppermint Oil",
+    "y": 2017,
+    "j": "International Journal of PharmTech Research",
+    "a": "Gade, More",
+    "c": 1
+   },
+   {
+    "doi": "10.21127/yaoyigc20230002",
+    "t": "Menthol Oxidation to Menthone: An Important Chemical Transformation",
+    "y": 2023,
+    "j": "General Chemistry",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1055/s-0031-1300064",
+    "t": "Pharmacokinetics of Menthol and Carvone after Administration of an Enteric Coated Formulation Containing Peppermint Oil and Caraway Oil",
+    "y": 2011,
+    "j": "Arzneimittelforschung",
+    "a": "Mascher, Kikuta, Schiel",
+    "c": 5
+   }
+  ],
+  "carvone": [
+   {
+    "doi": "10.1002/ffj.2730020303",
+    "t": "Isolation and determination of optically pure carvone enantiomers from caraway (<i>Carum carvi</i> L.), dill (<i>Anethum graveolens</i> L.), spearmint (<i>Mentha spicata</i> L.) and <i>Mentha longifolia</i> (L.) Huds.",
+    "y": 1987,
+    "j": "Flavour and Fragrance Journal",
+    "a": "Ravid, Bassat, Putievsky",
+    "c": 15
+   },
+   {
+    "doi": "10.1002/ffj.2730070511",
+    "t": "Chiral GC analysis of (S)(+)‐ and (R)(−)‐carvone with high enantiomeric purity in caraway, dill and spearmint oils",
+    "y": 1992,
+    "j": "Flavour and Fragrance Journal",
+    "a": "Ravid, Putievsky, Katzir",
+    "c": 28
+   },
+   {
+    "doi": "10.1093/chemse/bjm039",
+    "t": "Response Accuracy and Odor Sampling Time in Mice Trained to Discriminate between Enantiomers of Carvone and Those of Terpinen-4-ol",
+    "y": 2007,
+    "j": "Chemical Senses",
+    "a": "Slotnick",
+    "c": 8
+   },
+   {
+    "doi": "10.1021/ed053p105",
+    "t": "Steam distillation of essential oils - Carvone from caraway",
+    "y": 1976,
+    "j": "Journal of Chemical Education",
+    "a": "Garin",
+    "c": 5
+   },
+   {
+    "doi": "10.1093/chemse/25.1.77",
+    "t": "Odor Distinctiveness between Enantiomers of Linalool: Difference in Perception and Responses Elicited by Sensory Test and Forehead Surface Potential Wave Measurement",
+    "y": 2000,
+    "j": "Chemical Senses",
+    "a": "Sugawara",
+    "c": 64
+   },
+   {
+    "doi": "10.1002/chin.200229185",
+    "t": "ChemInform Abstract: Water‐Soluble Constituents of Caraway: Carvone Derivatives and Their Glucosides.",
+    "y": 2002,
+    "j": "ChemInform",
+    "a": "Matsumura, Ishikawa, Kitajima",
+    "c": 0
+   },
+   {
+    "doi": "10.1093/hr/uhae151",
+    "t": "Spearmint targets microtubules by (−)-carvone",
+    "y": 2024,
+    "j": "Horticulture Research",
+    "a": "Hering, Schmit, Herzog",
+    "c": 3
+   },
+   {
+    "doi": "10.1016/0305-1978(95)00021-l",
+    "t": "Essential oils of spearmint (Carvone-rich) plants from the island of Crete (Greece)",
+    "y": 1995,
+    "j": "Biochemical Systematics and Ecology",
+    "a": "Kokkini, Karousou, Lanaras",
+    "c": 98
+   },
+   {
+    "doi": "10.1016/s0306-4522(03)00402-0",
+    "t": "Detection and discrimination of carvone enantiomers in rats with olfactory bulb lesions",
+    "y": 2003,
+    "j": "Neuroscience",
+    "a": "Slotnick, Bisulco",
+    "c": 15
+   }
+  ],
+  "cinnamon": [
+   {
+    "doi": "10.1080/10412905.1996.9700654",
+    "t": "Cinnamaldehyde, the Major Component of Leaf, Stembark and Rootbark Oil of<i>Cinnamomum pauciflorum</i>Nees.",
+    "y": 1996,
+    "j": "Journal of Essential Oil Research",
+    "a": "Nath, Hazarika, Baruah",
+    "c": 3
+   },
+   {
+    "doi": "10.1080/0972060x.2016.1165151",
+    "t": "Essential Oil Composition of Bark of<i>Cinnamomum zeylanicum</i>",
+    "y": 2016,
+    "j": "Journal of Essential Oil Bearing Plants",
+    "a": "Kazemi, Mokhtariniya",
+    "c": 10
+   },
+   {
+    "doi": "10.14393/bj-v35n1a2019-41710",
+    "t": "Evaluation of the antimicrobial activity of Cinnamomum zeylanicum essential oil and trans-Cinnamaldehyde against resistant Mycobacterium tuberculosis",
+    "y": 2019,
+    "j": "Bioscience Journal",
+    "a": "Mota, Campelo, Frota",
+    "c": 9
+   },
+   {
+    "doi": "10.1080/10412905.1994.9698360",
+    "t": "Eugenol as the Major Component of the Leaf Oils of<i>Cinnamomum impressinervium</i>Meissn.",
+    "y": 1994,
+    "j": "Journal of Essential Oil Research",
+    "a": "Nath, Sarma Baruah",
+    "c": 11
+   },
+   {
+    "doi": "10.1080/0972060x.2012.10644121",
+    "t": "Antifungal Activity of the Essential Oil of<i>Cinnamomum zeylanicum</i>Blume and Eugenol on<i>Aspergillus flavus</i>",
+    "y": 2012,
+    "j": "Journal of Essential Oil Bearing Plants",
+    "a": "Trajano, Lima, Souza",
+    "c": 13
+   },
+   {
+    "doi": "10.11113/jt.v78.9942",
+    "t": "THE MODE OF ANTIMICROBIAL ACTION OF Cinnamomum burmannii’s ESSENTIAL OIL &amp; CINNAMALDEHYDE",
+    "y": 2016,
+    "j": "Jurnal Teknologi",
+    "a": "Awang, Taher, Susanti",
+    "c": 3
+   },
+   {
+    "doi": "10.15242/ijacebs.c1213073",
+    "t": "Antimicrobial Activity and Synergic Effect of Cinnamomum burmannii’s Essential Oil &amp; its isolated compound (Cinnamaldehyde)",
+    "y": 2014,
+    "j": "International Journal of Advances in Chemical Engineering and Biological Sciences",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1080/0972060x.2008.10643629",
+    "t": "Essential Oil Composition of<i>Cinnamomum loureiroi</i>Grown in China Extracted by Supercritical Fluid Extraction",
+    "y": 2008,
+    "j": "Journal of Essential Oil Bearing Plants",
+    "a": "Jiang, Li, Wang",
+    "c": 4
+   },
+   {
+    "doi": "10.1080/10412905.1993.9698302",
+    "t": "Chemical Composition of the Essential Oil of<i>Cinnamomum cambodianum</i>H. Lee.",
+    "y": 1993,
+    "j": "Journal of Essential Oil Research",
+    "a": "Duñg, Sothy, Lô",
+    "c": 4
+   }
+  ],
+  "clove": [
+   {
+    "doi": "10.1016/s0031-9422(00)90024-4",
+    "t": "β-Caryophyllene in native clove bud oil",
+    "y": 1972,
+    "j": "Phytochemistry",
+    "a": "Walter",
+    "c": 4
+   },
+   {
+    "doi": "10.1016/j.phytochem.2021.112928",
+    "t": "A robust method for simultaneous quantification of eugenol, eugenyl acetate, and β-caryophyllene in clove essential oil by vibrational spectroscopy",
+    "y": 2021,
+    "j": "Phytochemistry",
+    "a": "Tarhan",
+    "c": 36
+   },
+   {
+    "doi": "10.1016/j.ibiod.2018.12.004",
+    "t": "Chemical composition of clove bud oil and development of clove bud oil loaded niosomes against three larvae species",
+    "y": 2019,
+    "j": "International Biodeterioration &amp; Biodegradation",
+    "a": "Kalaiselvi, Aswin Jeno, Roopan",
+    "c": 26
+   },
+   {
+    "doi": "10.22373/ekw.v10i1.17387",
+    "t": "In-Silico Analysis of Eugenol and Beta-Caryophyllene Compounds in Clove (Syzygium aromaticum L.) on NF-kB Protein As Anti-inflammatory Agent In Atherosclerosis",
+    "y": 2024,
+    "j": "Elkawnie",
+    "a": "Kusumorini, Suryani, Ayuni",
+    "c": 3
+   },
+   {
+    "doi": "10.3797/scipharm.1109-11",
+    "t": "Scavenger Activity Evaluation of the Clove Bud Essential Oil (Eugenia caryophyllus) and Eugenol Derivatives Employing ABTS+ Decolorization",
+    "y": 2011,
+    "j": "Scientia Pharmaceutica",
+    "a": "Merchán Arenas",
+    "c": 31
+   },
+   {
+    "doi": "10.3136/fstr.23.385",
+    "t": "Eugenol Enrichment of Clove Bud Essential Oil Using Different Microwave-assisted Distillation Methods",
+    "y": 2017,
+    "j": "Food Science and Technology Research",
+    "a": "Golmakani, Zare, Razzaghi",
+    "c": 65
+   },
+   {
+    "doi": "10.5650/jos.61.641",
+    "t": "Antioxidant and Antimicrobial Activities of Clove Bud Essential Oil and Eugenol Nanoparticles in Alcohol-Free Microemulsion",
+    "y": 2012,
+    "j": "Journal of Oleo Science",
+    "a": "Hamed, Sadek, Edris",
+    "c": 101
+   },
+   {
+    "doi": "10.3390/molecules30030504",
+    "t": "Enhanced Eugenol Composition in Clove Essential Oil by Deep Eutectic Solvent-Based Ultrasonic Extraction and Microwave-Assisted Hydrodistillation",
+    "y": 2025,
+    "j": "Molecules",
+    "a": "Suttiarporn, Taithaisong, Namkhot",
+    "c": 22
+   },
+   {
+    "doi": "10.1016/j.lwt.2012.11.011",
+    "t": "Characterization of beta-cyclodextrin inclusion complexes containing essential oils (trans-cinnamaldehyde, eugenol, cinnamon bark, and clove bud extracts) for antimicrobial delivery applications",
+    "y": 2013,
+    "j": "LWT - Food Science and Technology",
+    "a": "Hill, Gomes, Taylor",
+    "c": 374
+   }
+  ],
+  "ginger": [
+   {
+    "doi": "10.5511/plantbiotechnology.14.1020a",
+    "t": "Biosynthesis of geranial, a potent aroma compound in ginger rhizome (&lt;i&gt;Zingiber officinale&lt;/i&gt;): Molecular cloning and characterization of geraniol dehydrogenase",
+    "y": 2014,
+    "j": "Plant Biotechnology",
+    "a": "Iijima, Koeduka, Suzuki",
+    "c": 33
+   },
+   {
+    "doi": "10.1007/s12161-026-03248-9",
+    "t": "Microwave-Mediated Pretreatment Coupled with Hydrodistillation Extraction of High-Zingiberene Essential Oil from Ginger Rhizome: Process Optimization, Composition, and Bioactivity",
+    "y": 2026,
+    "j": "Food Analytical Methods",
+    "a": "Zhang, Zhang, He",
+    "c": 1
+   },
+   {
+    "doi": "10.3126/aej.v27i.98402",
+    "t": "Survey of Ginger Rhizome Fly and Associated Rhizome Rot in Major Ginger Producing District of Nepal",
+    "y": 2026,
+    "j": "Journal of Agriculture and Environment",
+    "a": "Gautam, Thapa, Tiwari",
+    "c": 0
+   },
+   {
+    "doi": "10.23880/ipcm-16000142",
+    "t": "Antibacterial Activity of Ginger (Zingiber Officinale Rosc.) Rhizome: A Mini Review",
+    "y": 2018,
+    "j": "International Journal of Pharmacognosy &amp; Chinese Medicine",
+    "a": "Abdallah",
+    "c": 11
+   },
+   {
+    "doi": "10.1021/np9800699",
+    "t": "Rapid and Simple Isolation of Zingiberene from Ginger Essential Oil",
+    "y": 1998,
+    "j": "Journal of Natural Products",
+    "a": "Millar",
+    "c": 28
+   },
+   {
+    "doi": "10.14719/pst.4288",
+    "t": "Biological management of rhizome rot in ginger (Zingiber officinale ) plants and stored ginger seeds",
+    "y": 2024,
+    "j": "Plant Science Today",
+    "a": "Anith, Nandana",
+    "c": 0
+   },
+   {
+    "doi": "10.32854/d8vs3838",
+    "t": "Pectobacterium brasiliense, causal agent of rhizome rot in ginger (Zingiber officinale Roscoe)",
+    "y": 2025,
+    "j": "Agro Productividad",
+    "a": "Sosa Pérez, Luna Martínez, Ortega Acosta",
+    "c": 0
+   },
+   {
+    "doi": "10.3126/jafu.v6i2.88453",
+    "t": "Ginger Rhizome Fly, Mimegralla coeruleifrons (Macquart, 1844), Management by Planting Appropriate Seed Rhizome Size and Suitable Variety",
+    "y": 2025,
+    "j": "Journal of Agriculture and Forestry University",
+    "a": "Gautam",
+    "c": 1
+   },
+   {
+    "doi": "10.5958/2349-4433.2026.00013.1",
+    "t": "Integrated Management of Rhizome Rot in Ginger",
+    "y": 2026,
+    "j": "Journal of Krishi Vigyan",
+    "a": "Singh",
+    "c": 0
+   }
+  ],
+  "chocolate": [
+   {
+    "doi": "10.1021/jf960670h",
+    "t": "Evaluation of Key Odorants in Milk Chocolate and Cocoa Mass by Aroma Extract Dilution Analyses",
+    "y": 1997,
+    "j": "Journal of Agricultural and Food Chemistry",
+    "a": "Schnermann, Schieberle",
+    "c": 184
+   },
+   {
+    "doi": "10.2533/chimia.2021.981",
+    "t": "Key Odorants of Cocoa",
+    "y": 2021,
+    "j": "CHIMIA",
+    "a": "Chetschik",
+    "c": 0
+   },
+   {
+    "doi": "10.1007/bf02660744",
+    "t": "Seeding effects on solidification behavior of cocoa butter and dark chocolate. II. Physical properties of dark chocolate",
+    "y": 1989,
+    "j": "Journal of the American Oil Chemists' Society",
+    "a": "Hachiya, Koyano, Sato",
+    "c": 38
+   },
+   {
+    "doi": "10.1108/nfs-04-2026-0193",
+    "t": "Cocoa for cognition: dark chocolate and its potential against Alzheimer’s: a narrative review",
+    "y": 2026,
+    "j": "Nutrition &amp; Food Science",
+    "a": "Mohajeri",
+    "c": 0
+   },
+   {
+    "doi": "10.59236/emro.v13i8a4830",
+    "t": "Dark Side of Chocolate",
+    "y": 2011,
+    "j": "Educational Media Reviews Online",
+    "a": "Maxwell",
+    "c": 0
+   },
+   {
+    "doi": "10.3389/fimmu.2017.00677",
+    "t": "Cocoa and Dark Chocolate Polyphenols: From Biology to Clinical Applications",
+    "y": 2017,
+    "j": "Frontiers in Immunology",
+    "a": "Magrone, Russo, Jirillo",
+    "c": 133
+   },
+   {
+    "doi": "10.3390/fermentation9020166",
+    "t": "Key Aromatic Volatile Compounds from Roasted Cocoa Beans, Cocoa Liquor, and Chocolate",
+    "y": 2023,
+    "j": "Fermentation",
+    "a": "Quelal, Hurtado, Benavides",
+    "c": 54
+   },
+   {
+    "doi": "10.1021/jf990312p",
+    "t": "Phenol Antioxidant Quantity and Quality in Foods:  Cocoa, Dark Chocolate, and Milk Chocolate",
+    "y": 1999,
+    "j": "Journal of Agricultural and Food Chemistry",
+    "a": "Vinson, Proch, Zubik",
+    "c": 135
+   },
+   {
+    "doi": "10.12873/453bohorquez",
+    "t": "Sensory attributes and potential health benefits: an untrained consumer panel’s evaluation of peruvian dark chocolate  at varying cocoa levels (40%, 60%, 72%)",
+    "y": 2025,
+    "j": "Nutrición Clínica y Dietética Hospitalaria",
+    "a": "Bohórquez-Medina, Bohórquez-Medina, Zubieta",
+    "c": 0
+   }
+  ],
+  "bread": [
+   {
+    "doi": "10.1007/bf01197621",
+    "t": "The role of free amino acids present in yeast as precursors of the odorants 2-acetyl-1-pyrroline and 2-acetyltetrahydropyridine in wheat bread crust",
+    "y": 1990,
+    "j": "Zeitschrift f�r Lebensmittel-Untersuchung und -Forschung",
+    "a": "Schieberle",
+    "c": 117
+   },
+   {
+    "doi": "10.1007/bf01193177",
+    "t": "Potent odorants of rye bread crust-differences from the crumb and from wheat bread crust",
+    "y": 1994,
+    "j": "Zeitschrift f�r Lebensmittel-Untersuchung und -Forschung",
+    "a": "Schieberle, Grosch",
+    "c": 92
+   },
+   {
+    "doi": "10.1021/acs.jafc.1c05638",
+    "t": "Impact of Malt Extract Addition on Odorants in Wheat Bread Crust and Crumb",
+    "y": 2021,
+    "j": "Journal of Agricultural and Food Chemistry",
+    "a": "Rögner, Mall, Steinhaus",
+    "c": 16
+   },
+   {
+    "doi": "10.1002/chin.199735303",
+    "t": "ChemInform Abstract: Penicillin Acylase‐Mediated Synthesis of 2‐Acetyl‐1‐pyrroline and of 2‐ Propionyl‐1‐pyrroline, Key Roast‐Smelling Odorants in Food. Inclusion Complexes with β‐Cyclodextrin and Their NMR and MS Characterization.",
+    "y": 1997,
+    "j": "ChemInform",
+    "a": "FAVINO, FRONZA, FUGANTI",
+    "c": 0
+   },
+   {
+    "doi": "10.1021/jo961474c",
+    "t": "Penicillin Acylase-Mediated Synthesis of 2-Acetyl-1-pyrroline and of 2-Propionyl-1-pyrroline, Key Roast-Smelling Odorants in Food. Inclusion Complexes with β-Cyclodextrin and Their NMR and MS Characterization",
+    "y": 1996,
+    "j": "The Journal of Organic Chemistry",
+    "a": "Favino, Fronza, Fuganti",
+    "c": 37
+   },
+   {
+    "doi": "10.1007/bf01202626",
+    "t": "Potent odorants of the wheat bread crumb Differences to the crust and effect of a longer dough fermentation",
+    "y": 1991,
+    "j": "Zeitschrift f�r Lebensmittel-Untersuchung und -Forschung",
+    "a": "Schieberle, Grosch",
+    "c": 223
+   },
+   {
+    "doi": "10.1007/bf02044297",
+    "t": "Identification of the volatile flavour compounds of wheat bread crust — comparison with rye bread crust",
+    "y": 1985,
+    "j": "Zeitschrift für Lebensmittel-Untersuchung und -Forschung",
+    "a": "Schieberle, Grosch",
+    "c": 83
+   },
+   {
+    "doi": "10.1002/(sici)1096-9888(199708)32:8<807::aid-jms534>3.0.co;2-j",
+    "t": "Fast Atom Bombardment Mass Spectrometric and Tandem Mass Spectrometric Investigation in Thioglycerol on Protonated Non-covalentAssociations of β-Cyclodextrin with 2-Acetyl,2-Propionyl-1-pyrroline and 5-Acetyl-2,3-dihydro-1,4-thiazine, Roast Smelling Odorants in Food. Role of the Matrix",
+    "y": 1997,
+    "j": "Journal of Mass Spectrometry",
+    "a": "Mele, Panzeri, Selva",
+    "c": 12
+   },
+   {
+    "doi": "10.1002/(sici)1096-9888(199708)32:8<807::aid-jms534>3.3.co;2-a",
+    "t": "Fast Atom Bombardment Mass Spectrometric and Tandem Mass Spectrometric Investigation in Thioglycerol on Protonated Noncovalent Associations of -Cyclodextrin with 2-Acetyl, 2-Propionyl-1-pyrroline and 5-Acetyl-2,3-dihydro-1,4-thiazine, Roast Smelling Odorants in Food. Role of the Matrix",
+    "y": 1997,
+    "j": "Journal of Mass Spectrometry",
+    "a": "Mele, Panzeri, Selva",
+    "c": 0
+   }
+  ],
+  "banana": [
+   {
+    "doi": "10.1016/s0031-9422(00)85580-6",
+    "t": "l-Leucine as a precursor of isoamyl alcohol and isoamyl acetate, volatile aroma constituents of banana fruit discs",
+    "y": 1970,
+    "j": "Phytochemistry",
+    "a": "Myers, Issenberg, Wick",
+    "c": 49
+   },
+   {
+    "doi": "10.1333/s00897112333a",
+    "t": "The Synthesis of Isoamyl Acetate (Banana Oil) via an SN2 Reaction",
+    "y": 2011,
+    "j": "The Chemical Educator",
+    "a": "Breton",
+    "c": 0
+   },
+   {
+    "doi": "10.1093/chemse/26.5.533",
+    "t": "Evaluation of the Key Odorants of Foods by Dilution Experiments, Aroma Models and Omission",
+    "y": 2001,
+    "j": "Chemical Senses",
+    "a": "Grosch",
+    "c": 634
+   },
+   {
+    "doi": "10.1016/j.ijbiomac.2025.144281",
+    "t": "Advances, strategies, and application of immobilized lipase for aroma compound synthesis: Focus on benzyl acetate, isoamyl acetate, and ethyl valerate",
+    "y": 2025,
+    "j": "International Journal of Biological Macromolecules",
+    "a": "Balaei, Khodarahmi, Mohammadi",
+    "c": 8
+   },
+   {
+    "doi": "10.1080/00268976.2012.679630",
+    "t": "Structural studies on banana oil, isoamyl acetate, by means of microwave spectroscopy and quantum chemical calculations",
+    "y": 2012,
+    "j": "Molecular Physics",
+    "a": "Sutikdja, Jelisavac, Stahl",
+    "c": 33
+   },
+   {
+    "doi": "10.1016/j.foodres.2024.115035",
+    "t": "Unveiling the aroma profile of anhydrous milk fat: Insights into key odorants during biocatalysis by aroma extract dilution analysis, aroma recombination, and omission experiment",
+    "y": 2024,
+    "j": "Food Research International",
+    "a": "Elbarbary, Seddiek, Shao",
+    "c": 11
+   },
+   {
+    "doi": "10.3390/molecules25246050",
+    "t": "Identification of Aroma Composition and Key Odorants Contributing to Aroma Characteristics of White Teas",
+    "y": 2020,
+    "j": "Molecules",
+    "a": "Chen, Zhu, Yan",
+    "c": 80
+   },
+   {
+    "doi": "10.1016/j.indcrop.2022.116115",
+    "t": "Study on aroma-profile, key odorants and ontogenetic variability of black turmeric (Curcuma caesia Roxb.) essential oil: An aroma perspective",
+    "y": 2023,
+    "j": "Industrial Crops and Products",
+    "a": "Mahanta, Lahon, Kalita",
+    "c": 13
+   },
+   {
+    "doi": "10.1016/j.foodres.2008.12.005",
+    "t": "Enzymatic synthesis of banana flavour (isoamyl acetate) by Bacillus licheniformis S-86 esterase",
+    "y": 2009,
+    "j": "Food Research International",
+    "a": "Torres, Baigorí, Swathy",
+    "c": 80
+   }
+  ],
+  "apple": [
+   {
+    "doi": "10.1016/j.fluid.2014.07.032",
+    "t": "Liquid–liquid equilibria of water+acetic acid+2-ethyl hexyl acetate ternary system",
+    "y": 2014,
+    "j": "Fluid Phase Equilibria",
+    "a": "İnce, Lalikoglu",
+    "c": 8
+   },
+   {
+    "doi": "10.1016/j.fluid.2016.06.054",
+    "t": "Isobaric molar heat capacities of 1-ethyl-3-methylimidazolium acetate and 1-hexyl-3-methylimidazolium acetate up to 16 MPa",
+    "y": 2016,
+    "j": "Fluid Phase Equilibria",
+    "a": "Su, Liu, Zhu",
+    "c": 25
+   },
+   {
+    "doi": "10.1016/s0039-9140(97)02190-5",
+    "t": "Liquid-liquid extraction separation of iron (III) with 2-ethyl hexyl phosphonic acid mono 2-ethyl hexyl ester",
+    "y": 1997,
+    "j": "Talanta",
+    "a": "Jayachandran",
+    "c": 20
+   },
+   {
+    "doi": "10.1080/07366290701634594",
+    "t": "Characterization of Extraction of Chromatographic Materials Containing Bis(2‐ethyl‐1‐hexyl)Phosphoric Acid, 2‐Ethyl‐1‐Hexyl (2‐Ethyl‐1‐Hexyl) Phosphonic Acid, and Bis(2,4,4‐Trimethyl‐1‐Pentyl)Phosphinic Acid",
+    "y": 2007,
+    "j": "Solvent Extraction and Ion Exchange",
+    "a": "McAlister, Horwitz",
+    "c": 80
+   },
+   {
+    "doi": "10.1002/masy.200900009",
+    "t": "Preparation of Stable Miniemulsions of Poly(2‐ethyl hexyl acrylate‐co‐vinyl acetate)",
+    "y": 2010,
+    "j": "Macromolecular Symposia",
+    "a": "Fonseca, McKenna, Dubé",
+    "c": 6
+   },
+   {
+    "doi": "10.1021/jf2042517",
+    "t": "Grape Contribution to Wine Aroma: Production of Hexyl Acetate, Octyl Acetate, and Benzyl Acetate during Yeast Fermentation Is Dependent upon Precursors in the Must",
+    "y": 2012,
+    "j": "Journal of Agricultural and Food Chemistry",
+    "a": "Dennis, Keyzers, Kalua",
+    "c": 149
+   },
+   {
+    "doi": "10.1021/acs.jced.3c00604",
+    "t": "Vapor–Liquid Equilibrium Experiment and Thermodynamic Correlation of <i>n</i>-Propanol + <i>n</i>-Propyl Acetate + 1-Ethyl-3-methylimidazolium Acetate and 1-Hexyl-3-methylimidazolium Acetate",
+    "y": 2024,
+    "j": "Journal of Chemical &amp; Engineering Data",
+    "a": "Li, Gu, Sun",
+    "c": 5
+   },
+   {
+    "doi": "10.1016/j.cdc.2024.101119",
+    "t": "Measurement and correlation of the isobaric vapor-liquid equilibria data of 2-Ethyl Hexanol + 2-Ethyl Hexyl Acrylate and Acrylic Acid + 2-Ethyl Hexyl Acrylate systems",
+    "y": 2024,
+    "j": "Chemical Data Collections",
+    "a": "Wahab, Nawaz, Ahmed",
+    "c": 0
+   },
+   {
+    "doi": "10.1134/s107042722109010x",
+    "t": "Vinyl Acetate Semi-Continuous Emulsion Terpolymerization with Butyl Acrylate and 2-Ethyl Hexyl Acrylate Monomers",
+    "y": 2021,
+    "j": "Russian Journal of Applied Chemistry",
+    "a": "Guemmour, Kheffache",
+    "c": 2
+   }
+  ],
+  "almond": [
+   {
+    "doi": "10.23918/eajse.v5i1p25",
+    "t": "Qualitative and Quantitative Analysis of Amygdalin in Sweet and Bitter Almond Kernel in Erbil City Using GC-FID Technique",
+    "y": 2019,
+    "j": "Eurasian Journal of Science and Engineering",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.17660/actahortic.2018.1219.1",
+    "t": "Comparison of amygdalin and benzaldehyde levels in California almond (<i>Prunus dulcis</i>) varietals",
+    "y": 2018,
+    "j": "Acta Horticulturae",
+    "a": "Luo, Kim, Mitchell-Silbaugh",
+    "c": 4
+   },
+   {
+    "doi": "10.1366/000370202760295368",
+    "t": "Noninvasive Assay for Cyanogenic Constituents in Plants by Raman Spectroscopy: Content and Distribution of Amygdalin in Bitter Almond (\n                    <i>Prunus Amygdalus</i>\n                    )",
+    "y": 2002,
+    "j": "Applied Spectroscopy",
+    "a": "Micklander, Brimer, Engelsen",
+    "c": 27
+   },
+   {
+    "doi": "10.1016/s0095-9561(16)30248-1",
+    "t": "N. F. Authorizes Substitution of: Amaranth for Cudbear Benzaldehyde for Bitter Almond",
+    "y": 1941,
+    "j": "Journal of the American Pharmaceutical Association (Practical Pharmacy ed.)",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1007/s40278-016-15271-z",
+    "t": "Amygdalin/bitter apricot kernel",
+    "y": 2016,
+    "j": "Reactions Weekly",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1002/cbdv.202502174",
+    "t": "Metal Ion–Enhanced Self‐Assembly Properties of Amygdalin Extracted From Bitter Almond: Characterization and Potential Antiviral Applications",
+    "y": 2025,
+    "j": "Chemistry &amp; Biodiversity",
+    "a": "Lu, Zhou, Ma",
+    "c": 0
+   },
+   {
+    "doi": "10.1042/bj1030528",
+    "t": "The enzymic hydrolysis of amygdalin",
+    "y": 1967,
+    "j": "Biochemical Journal",
+    "a": "Haisman, Knight",
+    "c": 61
+   },
+   {
+    "doi": "10.1038/scientificamerican06211851-314i",
+    "t": "Bitter Almond Soap",
+    "y": 1851,
+    "j": "Scientific American",
+    "a": "",
+    "c": 0
+   },
+   {
+    "doi": "10.1021/jf970143d",
+    "t": "Authentication of Bitter Almond Oil and Cinnamon Oil:  Application of the SNIF-NMR Method to Benzaldehyde",
+    "y": 1997,
+    "j": "Journal of Agricultural and Food Chemistry",
+    "a": "Remaud, Debon, Martin",
+    "c": 58
+   }
+  ],
+  "smoke": [
+   {
+    "doi": "10.1111/j.1755-0238.2011.00128.x",
+    "t": "Guaiacol and 4-methylguaiacol accumulate in wines made from smoke-affected fruit because of hydrolysis of their conjugates",
+    "y": 2011,
+    "j": "Australian Journal of Grape and Wine Research",
+    "a": "SINGH, CHONG, PITT",
+    "c": 55
+   },
+   {
+    "doi": "10.1007/bf01353067",
+    "t": "Determination of phenol, guaiacol and 4-methylguaiacol in wood smoke and smoked fish-products by gas-liquid chromatography",
+    "y": 1979,
+    "j": "Zeitschrift f�r Lebensmittel-Untersuchung und -Forschung",
+    "a": "Luten, Ritskes, Weseman",
+    "c": 15
+   },
+   {
+    "doi": "10.5344/ajev.2009.60.1.98",
+    "t": "Effect of Pre- and Postveraison Smoke Exposure on Guaiacol and 4-Methylguaiacol Concentration in Mature Grapes",
+    "y": 2009,
+    "j": "American Journal of Enology and Viticulture",
+    "a": "Sheppard, Dhesi, Eggers",
+    "c": 40
+   },
+   {
+    "doi": "10.1002/chin.199441027",
+    "t": "ChemInform Abstract: Mass‐Resolved Excitation Spectra of Guaiacol and 4‐Methylguaiacol and Geometry Assignment of the Minimum Energy Conformations of Guaiacol",
+    "y": 1994,
+    "j": "ChemInform",
+    "a": "KONIJN, STEENVOORDEN, KISTEMAKER",
+    "c": 0
+   },
+   {
+    "doi": "10.1021/j100072a002",
+    "t": "Mass-Resolved Excitation Spectra of Guaiacol and 4-Methylguaiacol and Geometry Assignment of the Minimum Energy Conformations of Guaiacol",
+    "y": 1994,
+    "j": "The Journal of Physical Chemistry",
+    "a": "Konijn, Steenvoorden, Kistemaker",
+    "c": 14
+   },
+   {
+    "doi": "10.3389/fchem.2017.00120",
+    "t": "Influence of the Chemical Structure on Odor Qualities and Odor Thresholds of Halogenated Guaiacol-Derived Odorants",
+    "y": 2017,
+    "j": "Frontiers in Chemistry",
+    "a": "Juhlke, Lorber, Wagenstaller",
+    "c": 6
+   },
+   {
+    "doi": "10.1063/1.4824019",
+    "t": "Ultraviolet spectroscopy of fundamental lignin subunits: Guaiacol, 4-methylguaiacol, syringol, and 4-methylsyringol",
+    "y": 2013,
+    "j": "The Journal of Chemical Physics",
+    "a": "Dean, Navotnaya, Parobek",
+    "c": 59
+   },
+   {
+    "doi": "10.1007/s00107-026-02484-4",
+    "t": "Odor-active VOCs in overlaid engineered wood panels: sources, characteristics, and mitigation strategies for low-odor products",
+    "y": 2026,
+    "j": "European Journal of Wood and Wood Products",
+    "a": "Liu, Zhu",
+    "c": 0
+   },
+   {
+    "doi": "10.1016/j.foodchem.2017.04.070",
+    "t": "Influence of the chemical structure on the odor qualities and odor thresholds of guaiacol-derived odorants, Part 1: Alkylated, alkenylated and methoxylated derivatives",
+    "y": 2017,
+    "j": "Food Chemistry",
+    "a": "Schranz, Lorber, Klos",
+    "c": 37
+   }
+  ],
+  "sea": [
+   {
+    "doi": "10.5194/bg-18-2161-2021",
+    "t": "A decade of dimethyl sulfide (DMS), dimethylsulfoniopropionate (DMSP) and dimethyl sulfoxide (DMSO) measurements in the southwestern Baltic Sea",
+    "y": 2021,
+    "j": "Biogeosciences",
+    "a": "Zhao, Schlundt, Booge",
+    "c": 11
+   },
+   {
+    "doi": "10.5194/bg-14-5765-2017",
+    "t": "Quantification of dimethyl sulfide (DMS) production in the sea anemone\n                    <i>Aiptasia</i>\n                    sp. to simulate the sea-to-air flux from coral reefs",
+    "y": 2017,
+    "j": "Biogeosciences",
+    "a": "Franchini, Steinke",
+    "c": 4
+   },
+   {
+    "doi": "10.1002/chin.198852226",
+    "t": "ChemInform Abstract: Reactions of the (μ‐Hydrido)bis(μ‐dimethyl sulfide)bis(trichlorotungstate(III)) Ion and Trichlorotungsten(III)bis(μ‐dimethyl sulfide)(μ‐hydrido)(dimethyl sulfide)dichlorotungsten(III).",
+    "y": 1988,
+    "j": "ChemInform",
+    "a": "BOORMAN, MOYNIHAN, RICHARDSON",
+    "c": 0
+   },
+   {
+    "doi": "10.1021/ic00291a033",
+    "t": "Reactions of the (.mu.-hydrido)bis(.mu.-dimethyl sulfide)bis(trichlorotungstate(III)) ion and trichlorotungsten(III)bis(.mu.-dimethyl sulfide)(.mu.-hydrido)(dimethyl sulfide)dichlorotungsten(III)",
+    "y": 1988,
+    "j": "Inorganic Chemistry",
+    "a": "Boorman, Moynihan, Richardson",
+    "c": 5
+   },
+   {
+    "doi": "10.4319/lo.2009.54.1.0250",
+    "t": "Dimethyl sulfide production in a saline eutrophic lake, Salton Sea, California",
+    "y": 2009,
+    "j": "Limnology and Oceanography",
+    "a": "Reese, Anderson",
+    "c": 16
+   },
+   {
+    "doi": "10.1002/chin.199022031",
+    "t": "ChemInform Abstract: Reaction of Dimethyl Sulfide‐Triborane(7) with Dimethyl Sulfide. A Formation Reaction of Pentaborane(9).",
+    "y": 1990,
+    "j": "ChemInform",
+    "a": "ISHII, KODAMA",
+    "c": 0
+   },
+   {
+    "doi": "10.1007/bf01027686",
+    "t": "A new fungus which degrades hydrogen sulfide, methanethiol, dimethyl sulfide and dimethyl disulfide",
+    "y": 1991,
+    "j": "Biotechnology Letters",
+    "a": "Phae, Shoda",
+    "c": 27
+   },
+   {
+    "doi": "10.1021/ic00329a049",
+    "t": "Reaction of dimethyl sulfide-triborane(7) with dimethyl sulfide. A formation reaction of pentaborane(9)",
+    "y": 1990,
+    "j": "Inorganic Chemistry",
+    "a": "Ishii, Kodama",
+    "c": 11
+   },
+   {
+    "doi": "10.5194/acp-2-17-2002",
+    "t": "Modelling the contribution of sea salt and dimethyl sulfide derived aerosol to marine CCN",
+    "y": 2002,
+    "j": "Atmospheric Chemistry and Physics",
+    "a": "Yoon, Brimblecombe",
+    "c": 38
+   }
+  ],
+  "grass": [
+   {
+    "doi": "10.1016/0031-9422(73)80435-2",
+    "t": "Formation of cis-3-hexenal, trans-2-hexenal and cis-3-hexenol in macerated Thea sinensis leaves",
+    "y": 1973,
+    "j": "Phytochemistry",
+    "a": "Hatanaka, Harada",
+    "c": 90
+   },
+   {
+    "doi": "10.1371/journal.pone.0077465",
+    "t": "Early Transcriptome Analyses of Z-3-Hexenol-Treated Zea mays Revealed Distinct Transcriptional Networks and Anti-Herbivore Defense Potential of Green Leaf Volatiles",
+    "y": 2013,
+    "j": "PLoS ONE",
+    "a": "Engelberth, Contreras, Dalvi",
+    "c": 86
+   },
+   {
+    "doi": "10.1007/s11105-014-0756-7",
+    "t": "(Z)-3-Hexenal, One of the Green Leaf Volatiles, Increases Susceptibility of Rice to the White-Backed Planthopper Sogatella furcifera",
+    "y": 2014,
+    "j": "Plant Molecular Biology Reporter",
+    "a": "Wang, Zhou, Xin",
+    "c": 18
+   },
+   {
+    "doi": "10.3390/plants15030342",
+    "t": "Altered Environmental Conditions Affect Responses to the Green Leaf Volatile Z-3-Hexenol in Zea mays",
+    "y": 2026,
+    "j": "Plants",
+    "a": "Engelberth, Engelberth",
+    "c": 1
+   },
+   {
+    "doi": "10.1186/1756-0500-7-807",
+    "t": "Green leaf volatiles, fire and nonanoic acid activate MAPkinases in the model grass species Lolium temulentum",
+    "y": 2014,
+    "j": "BMC Research Notes",
+    "a": "Dombrowski, Martin",
+    "c": 18
+   },
+   {
+    "doi": "10.1038/s41598-021-92073-7",
+    "t": "Smell of green leaf volatiles attracts white storks to freshly cut meadows",
+    "y": 2021,
+    "j": "Scientific Reports",
+    "a": "Wikelski, Quetting, Cheng",
+    "c": 23
+   },
+   {
+    "doi": "10.1021/es405355d",
+    "t": "Soft Ionization Chemical Analysis of Secondary Organic Aerosol from Green Leaf Volatiles Emitted by Turf Grass",
+    "y": 2014,
+    "j": "Environmental Science &amp; Technology",
+    "a": "Jain, Zahardis, Petrucci",
+    "c": 24
+   },
+   {
+    "doi": "10.1104/pp.18.00632",
+    "t": "Identification of a Hexenal Reductase That Modulates the Composition of Green Leaf Volatiles",
+    "y": 2018,
+    "j": "Plant Physiology",
+    "a": "Tanaka, Ikeda, Shiojiri",
+    "c": 64
+   },
+   {
+    "doi": "10.1186/s12870-019-1799-6",
+    "t": "Transcriptome analysis of the model grass Lolium temulentum exposed to green leaf volatiles",
+    "y": 2019,
+    "j": "BMC Plant Biology",
+    "a": "Dombrowski, Kronmiller, Hollenbeck",
+    "c": 12
+   }
+  ],
+  "smell": [
+   {
+    "doi": "10.1037/0735-7044.121.5.1132",
+    "t": "Binary mixture perception is affected by concentration of odor components.",
+    "y": 2007,
+    "j": "Behavioral Neuroscience",
+    "a": "McNamara, Magidson, Linster",
+    "c": 17
+   },
+   {
+    "doi": "10.1006/lmot.2000.1070",
+    "t": "Associative Learning and Odor Quality Perception: How Sniffing an Odor Mixture Can Alter the Smell of Its Parts",
+    "y": 2001,
+    "j": "Learning and Motivation",
+    "a": "Stevenson",
+    "c": 52
+   },
+   {
+    "doi": "10.1093/chemse/13.2.191",
+    "t": "Concentration-dependent changes of perceived odor quality",
+    "y": 1988,
+    "j": "Chemical Senses",
+    "a": "Gross-Isseroff, Lancet",
+    "c": 154
+   },
+   {
+    "doi": "10.1093/chemse/16.4.349",
+    "t": "Context-dependent changes in the perception of odor quality",
+    "y": 1991,
+    "j": "Chemical Senses",
+    "a": "Lawless, Glatter, Hohn",
+    "c": 39
+   },
+   {
+    "doi": "10.1068/ic944",
+    "t": "Color Congruent Odorant is Perceived Prominently in Mixture Odor",
+    "y": 2011,
+    "j": "i-Perception",
+    "a": "Arao, Suzuki, Katayama",
+    "c": 0
+   },
+   {
+    "doi": "10.3758/bf03205922",
+    "t": "Similarities between odor mixtures with known components",
+    "y": 1984,
+    "j": "Perception &amp; Psychophysics",
+    "a": "Gregson",
+    "c": 3
+   },
+   {
+    "doi": "10.1093/chemse/bjag029",
+    "t": "Experience with odor–taste mixtures reshapes odor concentration-dependent ingestive behavior",
+    "y": 2026,
+    "j": "Chemical Senses",
+    "a": "Ferreira, White, Samuelsen",
+    "c": 0
+   },
+   {
+    "doi": "10.1016/j.neuron.2014.10.012",
+    "t": "Configural and Elemental Coding of Natural Odor Mixture Components in the Human Brain",
+    "y": 2014,
+    "j": "Neuron",
+    "a": "Howard, Gottfried",
+    "c": 71
+   },
+   {
+    "doi": "10.2171/jao.47.2",
+    "t": "Analysis of odor concentration-dependent olfactory preference change &lt;i&gt;using C. elegans&lt;/i&gt;",
+    "y": 2016,
+    "j": "Journal of Japan Association on Odor Environment",
+    "a": "HIROTSU",
+    "c": 0
+   }
+  ],
+  "structure": [
+   {
+    "doi": "10.1126/science.aal2014",
+    "t": "Predicting human olfactory perception from chemical features of odor molecules",
+    "y": 2017,
+    "j": "Science",
+    "a": "Keller, Gerkin, Guan",
+    "c": 362
+   },
+   {
+    "doi": "10.1093/chemse/bjad039",
+    "t": "Appetite-regulating hormones modulate odor perception and odor-evoked activity in hypothalamus and olfactory cortices",
+    "y": 2023,
+    "j": "Chemical Senses",
+    "a": "Zhao, Bhutani, Kahnt",
+    "c": 14
+   },
+   {
+    "doi": "10.1177/0301006616663216",
+    "t": "The Olfactory Mosaic: Bringing an Olfactory Network Together for Odor Perception",
+    "y": 2016,
+    "j": "Perception",
+    "a": "Courtiol, Wilson",
+    "c": 53
+   },
+   {
+    "doi": "10.1093/chemse/bjl051",
+    "t": "Individual Differences in Odor Imaging Ability Reflect Differences in Olfactory and Emotional Perception",
+    "y": 2007,
+    "j": "Chemical Senses",
+    "a": "Bensafi, Rouby",
+    "c": 60
+   },
+   {
+    "doi": "10.1016/j.foodres.2026.119339",
+    "t": "Human perception of coffee aroma and its odor-active molecules: role of the olfactory threshold and the OBPIIa gene",
+    "y": 2026,
+    "j": "Food Research International",
+    "a": "Diana, Melis, Solari",
+    "c": 3
+   },
+   {
+    "doi": "10.1093/chemse/24.3.337",
+    "t": "Odor Identification, Consistency of Label Use, Olfactory Threshold and their Relationships to Odor Memory over the Human Lifespan",
+    "y": 1999,
+    "j": "Chemical Senses",
+    "a": "Lehrner",
+    "c": 151
+   },
+   {
+    "doi": "10.1037/xhp0000469",
+    "t": "Superior olfactory language and cognition in odor-color synaesthesia.",
+    "y": 2018,
+    "j": "Journal of Experimental Psychology: Human Perception and Performance",
+    "a": "Speed, Majid",
+    "c": 16
+   },
+   {
+    "doi": "10.1371/journal.pone.0234688",
+    "t": "Predicting human odor perception represented by continuous values from mass spectra of essential oils resembling chemical mixtures",
+    "y": 2020,
+    "j": "PLOS ONE",
+    "a": "Debnath, Nakamoto",
+    "c": 29
+   },
+   {
+    "doi": "10.2171/jao.50.27",
+    "t": "Olfactory perception in Multiple Chemical Sensitivity patients",
+    "y": 2019,
+    "j": "Journal of Japan Association on Odor Environment",
+    "a": "BAMBA, AZUMA, AZUMA",
+    "c": 0
+   }
+  ]
+ }
+}

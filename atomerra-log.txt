@@ -1,0 +1,126 @@
+methylisoborneol 11062802 2-Methylisoborneol C11H20O 168.28 2371-42-8
+octanal 454 Octanal C8H16O 128.21 124-13-0
+decanal 8175 Decanal C10H20O 156.26 112-31-2
+citral 638011 Citral C10H16O 152.23 5392-40-5
+alpha-pinene 440968 (-)-alpha-Pinene C10H16 136.23 7785-26-4
+beta-pinene 440967 (-)-beta-Pinene C10H16 136.23 18172-67-3
+bornyl-acetate 93009 Bornyl acetate, (-)- C12H20O2 196.29 5655-61-8
+furfurylthiol 7363 2-Furanmethanethiol C5H6OS 114.17 98-02-2
+guaiacol 460 Guaiacol C7H8O2 124.14 90-05-1
+methylguaiacol 7144 2-Methoxy-4-Methylphenol C8H10O2 138.16 93-51-6
+dimethylpyrazine 26334 2-Ethyl-3,5-dimethylpyrazine C8H12N2 136.19 13925-07-0
+methional 18635 Methional C4H8OS 104.17 3268-49-3
+damascenone 5366074 beta-Damascenone C13H18O 190.28 23726-93-4
+menthone 26447 Menthone C10H18O 154.25 89-80-5
+carvone-r 439570 Carvone, (-)- C10H14O 150.22 6485-40-1
+carvone-s 16724 Carvone, (+)- C10H14O 150.22 2244-16-8
+eucalyptol 2758 1,8-Cineole C10H18O 154.25 470-82-6
+hydroxybenzaldehyde 126 4-Hydroxybenzaldehyde C7H6O2 122.12 123-08-0
+linalyl-acetate 8294 Linalyl Acetate C12H20O2 196.29 115-95-7
+coumarin 323 Coumarin C9H6O2 146.14 91-64-5
+caryophyllene 5281515 (-)-Caryophyllene C15H24 204.35 87-44-5
+diallyl-disulfide 16590 Diallyl Disulfide C6H10S2 146.3 2179-57-9
+isobutyl-acetate 8038 Isobutyl Acetate C6H12O2 116.16 110-19-0
+phenylethanol 6054 2-Phenylethanol C8H10O 122.16 60-12-8
+geraniol 637566 Geraniol C10H18O 154.25 106-24-1
+citronellol 7793 Beta-citronellol, (S)- C10H20O 156.26 7540-51-4
+rose-oxide 1712087 Rose oxide, cis-(-)- C10H18O 154.25 3033-23-6
+hexenal 643941 (Z)-3-Hexenal C6H10O 98.14 6789-80-6
+hexenol 5281167 3-Hexenol C6H12O 100.16 928-96-1
+hexanal 6184 Hexanal C6H12O 100.16 66-25-1
+acetylpyrroline 522834 2-Acetyl-1-pyrroline C6H9NO 111.14 85213-22-5
+maltol 8369 Maltol C6H6O3 126.11 118-71-8
+methylbutanal 11552 3-Methylbutanal C5H10O 86.13 590-86-3
+phenylacetaldehyde 998 Phenylacetaldehyde C8H8O 120.15 122-78-1
+dimethyl-sulfide 1068 Dimethyl Sulfide C2H6S 62.14 75-18-3
+furaneol 19309 Furaneol C6H8O3 128.13 3658-77-3
+ethyl-butyrate 7762 Ethyl butyrate C6H12O2 116.16 105-54-4
+decalactone 12813 Gamma-Decalactone C10H18O2 170.25 706-14-9
+ethyl-methylbutyrate 24020 Ethyl 2-methylbutyrate C7H14O2 130.18 7452-79-1
+hexyl-acetate 8908 Hexyl Acetate C8H16O2 144.21 142-92-7
+zingiberene 92776 (-)-Zingiberene C15H24 204.35 495-60-3
+propanethial-oxide 441491 thiopropanal S-oxide C3H6OS 90.15 32157-29-2
+dipropyl-disulfide 12377 Dipropyl disulfide C6H14S2 150.3 629-19-6
+thymol 6989 Thymol C10H14O 150.22 89-83-8
+anethole 637563 Anethole C10H12O 148.2 104-46-1
+diacetyl 650 Butanedione C4H6O2 86.09 431-03-8
+rotundone 5321003 (-)-Rotundone C15H22O 218.33 18374-76-0
+nootkatone 1268142 (+)-Nootkatone C15H22O 218.33 4674-50-4
+limonene-s 439250 Limonene, (-)- C10H16 136.23 5989-54-8
+ionone 638014 I2-Ionone C13H20O 192.3 79-77-6
+indole 798 Indole C8H7N 117.15 120-72-9
+trimethylamine 1146 Trimethylamine C3H9N 59.11 75-50-3
+geosmin 29746 Geosmin C12H22O 182.3 19700-21-1
+vanillin 1183 Vanillin C8H8O3 152.15 121-33-5
+menthol 1254 Menthol C10H20O 156.26 1490-04-6
+limonene 22311 1-Methyl-4-Prop-1-En-2-Ylcyclohexene C10H16 136.23 138-86-3
+cinnamaldehyde 637511 Cinnamaldehyde C9H8O 132.16 104-55-2
+eugenol 3314 Eugenol C10H12O2 164.2 97-53-0
+allicin 65036 Allicin C6H10OS2 162.3 539-86-6
+isoamyl-acetate 31276 Isoamyl Acetate C7H14O2 130.18 123-92-2
+benzaldehyde 240 Benzaldehyde C7H6O 106.12 100-52-7
+linalool 6549 Linalool C10H18O 154.25 78-70-6
+camphor 2537 Camphor C10H16O 152.23 76-22-2
+caffeine 2519 Caffeine C8H10N4O2 194.19 58-08-2
+capsaicin 1548943 Capsaicin C18H27NO3 305.4 404-86-4
+theobromine 5429 Theobromine C7H8N4O2 180.16 83-67-0
+theanine 439378 L-Theanine C7H14N2O3 174.2 3081-61-6
+quinine 3034034 Quinine C20H24N2O2 324.4 130-95-0
+glucose 5793 D-Glucose C6H12O6 180.16 50-99-7
+sucrose 5988 Sucrose C12H22O11 342.3 57-50-1
+aspartame 134601 Aspartame C14H18N2O5 294.3 22839-47-0
+saccharin 5143 Saccharin C7H5NO3S 183.19 81-07-2
+acetic-acid 176 Acetic Acid C2H4O2 60.05 64-19-7
+citric-acid 311 Citric Acid C6H8O7 192.12 77-92-9
+lactic-acid 612 Lactic Acid C3H6O3 90.08 50-21-5
+ascorbic-acid 54670067 L-Ascorbic Acid C6H8O6 176.12 50-81-7
+oleic-acid 445639 Oleic Acid C18H34O2 282.5 112-80-1
+beta-carotene 5280489 Beta-Carotene C40H56 536.9 7235-40-7
+curcumin 969516 Curcumin C21H20O6 368.4 458-37-7
+water 962 Water H2O 18.015 7732-18-5
+oxygen 977 Oxygen O2 31.999 7782-44-7
+nitrogen 947 Nitrogen N2 28.014 7727-37-9
+ozone 24823 Ozone O3 47.998 10028-15-6
+carbon-dioxide 280 Carbon Dioxide CO2 44.009 124-38-9
+carbon-monoxide 281 Carbon Monoxide CO 28.01 630-08-0
+methane 297 Methane CH4 16.043 74-82-8
+nitrous-oxide 948 Nitrous Oxide N2O 44.013 10024-97-2
+hydrogen-sulfide 402 Hydrogen Sulfide H2S 34.08 7783-06-4
+ethanol 702 Ethanol C2H6O 46.07 64-17-5
+methanol 887 Methanol CH4O 32.042 67-56-1
+acetone 180 Acetone C3H6O 58.08 67-64-1
+ammonia 222 Ammonia H3N 17.031 7664-41-7
+hydrogen-peroxide 784 Hydrogen Peroxide H2O2 34.015 7722-84-1
+propane 6334 Propane C3H8 44.1 74-98-6
+butane 7843 Butane C4H10 58.12 106-97-8
+glycerol 753 Glycerol C3H8O3 92.09 56-81-5
+naphthalene 931 Naphthalene C10H8 128.17 91-20-3
+indigo 10215 Indigo C16H10N2O2 262.26 482-89-3
+benzene 241 Benzene C6H6 78.11 71-43-2
+ethylene 6325 Ethylene C2H4 28.05 74-85-1
+acetylene 6326 Acetylene C2H2 26.04 74-86-2
+formaldehyde 712 Formaldehyde CH2O 30.026 50-00-0
+sulfuric-acid 1118 Sulfuric Acid H2O4S 98.08 7664-93-9
+hydrogen-chloride 313 Hydrochloric Acid ClH 36.46 7647-01-0
+adrenaline 5816 Epinephrine C9H13NO3 183.2 51-43-4
+dopamine 681 Dopamine C8H11NO2 153.18 51-61-6
+serotonin 5202 Serotonin C10H12N2O 176.21 50-67-9
+melatonin 896 Melatonin C13H16N2O2 232.28 73-31-4
+histamine 774 Histamine C5H9N3 111.15 51-45-6
+testosterone 6013 Testosterone C19H28O2 288.4 58-22-0
+estradiol 5757 Estradiol C18H24O2 272.4 50-28-2
+cortisol 5754 Cortisol C21H30O5 362.5 50-23-7
+cholesterol 5997 Cholesterol C27H46O 386.7 57-88-5
+adenosine-triphosphate 5957 5'-Atp C10H16N5O13P3 507.18 56-65-5
+adenine 190 Adenine C5H5N5 135.13 73-24-5
+glycine 750 Glycine C2H5NO2 75.07 56-40-6
+tryptophan 6305 L-Tryptophan C11H12N2O2 204.22 73-22-3
+urea 1176 Urea CH4N2O 60.056 57-13-6
+retinol 445354 Retinol C20H30O 286.5 68-26-8
+cholecalciferol 5280795 Vitamin D3 C27H44O 384.6 67-97-0
+aspirin 2244 Aspirin C9H8O4 180.16 50-78-2
+paracetamol 1983 Acetaminophen C8H9NO2 151.16 103-90-2
+ibuprofen 3672 Ibuprofen, (+-)- C13H18O2 206.28 58560-75-1
+penicillin-g 5904 Penicillin G C16H18N2O4S 334.4 61-33-6
+nicotine 89594 Nicotine C10H14N2 162.23 54-11-5
+BAD 
