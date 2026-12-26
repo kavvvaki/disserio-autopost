@@ -22,7 +22,7 @@ class UnitAds(unittest.TestCase):
                 open(os.path.join(d, f), "w", encoding="utf-8").write('<html lang="ru"><body><footer><div>x</div></footer></body></html>')
             self.assertEqual(ads.inject(d, "science"), 1)
             s = open(os.path.join(d, "index.html"), encoding="utf-8").read()
-            self.assertEqual(s.count("/14/"), 1); self.assertIn("<script>navigator.webdriver||(function(h,k)", s); self.assertIn(ads.KEYS["science"], s); self.assertIn("Adsterra", re.search(r"<footer>.*</footer>", s).group(0))
+            self.assertEqual(s.count("/14/"), 1); self.assertIn("<script>navigator.webdriver||(function(t,go)", s); self.assertIn(ads.KEYS["science"], s); self.assertIn("adx-consent", s); self.assertIn("Разрешить", s); self.assertIn("Adsterra", re.search(r"<footer>.*</footer>", s).group(0))
             self.assertNotIn("/14/", open(os.path.join(d, "404.html"), encoding="utf-8").read())
 
 

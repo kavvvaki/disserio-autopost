@@ -5,10 +5,11 @@ import json, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KEYS = json.load(open(os.path.join(ROOT, "ads.json"), encoding="utf-8"))
-_ADX = open(os.path.join(os.path.dirname(ROOT), "portfolio", "tools", "adx.mjs"), encoding="utf-8").read()
-BAR = re.search(r"^const bar = `(function\(h,k\)\{.*\})`;$", _ADX, re.M).group(1)
-HOST = re.search(r"https://bauval\.org", _ADX).group(0)
-if "\\" in BAR or "${" in BAR: raise SystemExit("ads.py: const bar в adx.mjs больше не простая строка")
+import subprocess
+_T = os.path.join(os.path.dirname(ROOT), "portfolio", "tools", "adx.mjs")
+_J = json.loads(subprocess.run(["node", "--input-type=module", "-e", "const m=await import(process.argv[1]);process.stdout.write(JSON.stringify({bar:m.bar,gate:m.gate,host:m.HOST,ask:m.CONSENT}))", "file://" + _T], capture_output=True, text=True, check=True, encoding="utf-8").stdout)
+BAR, GATE, HOST, ASK = _J["bar"], _J["gate"], _J["host"], _J["ask"]
+AGAIN = "localStorage.removeItem('adx-consent');this.textContent='\u2713 '+this.textContent;this.disabled=true"  # без фигурных скобок: проверка страниц считает их забытым шаблоном
 NOTE = {
     "ru": "На сайте есть реклама Adsterra, она может использовать cookie.", "kk": "Сайтта Adsterra жарнамасы бар, ол cookie қолдануы мүмкін.",
     "en": "This site shows Adsterra ads, which may use cookies.", "uk": "На сайті є реклама Adsterra, вона може використовувати cookie.",
@@ -34,7 +35,8 @@ def inject(site_dir, uid):
             p = os.path.join(root, f); s = open(p, encoding="utf-8").read()
             if "</body>" not in s: continue
             lang = (re.search(r'<html[^>]*\blang="([a-z]+)', s) or [0, "en"])[1]
-            note = f'<p class="ad-note" style="margin:12px 0 0;font-size:13px;opacity:.75">{NOTE.get(lang, NOTE["en"])}</p>'
+            ask = ASK.get(lang, ASK["en"])
+            note = f'<p class="ad-note" style="margin:12px 0 0;font-size:13px;opacity:.75">{NOTE.get(lang, NOTE["en"])} <button type="button" style="border:0;background:none;padding:6px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer" onclick="{AGAIN}">{ask[4]}</button></p>'
             i = s.rfind("</footer>")
             if i >= 0:
                 j = s.rfind("</div>", 0, i); at = j if j >= 0 and not s[j + 6:i].strip() else i
@@ -42,6 +44,6 @@ def inject(site_dir, uid):
             else:   # у сайта нет подвала (images): строка в самом низу страницы
                 k = s.rfind("</body>"); s = s[:k] + note.replace("margin:12px 0 0", "margin:0;padding:14px 16px;text-align:center") + s[k:]
             k = s.rfind("</body>")
-            s = s[:k] + f'<script>navigator.webdriver||({BAR})("{HOST}","{key}")</script>\n' + s[k:]  # робот проверки рекламу не грузит: ложных показов нет
+            s = s[:k] + f'<script>navigator.webdriver||({GATE})({json.dumps(ask[:3], ensure_ascii=False)},function(){{({BAR})("{HOST}","{key}")}})</script>\n' + s[k:]  # робот проверки рекламу не грузит: ложных показов нет
             open(p, "w", encoding="utf-8", newline="\n").write(s); n += 1
     return n

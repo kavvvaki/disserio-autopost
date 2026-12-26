@@ -1,5 +1,6 @@
 // The advertising paragraph of every privacy page that shows Adsterra and Google ads. It states what the sites do
-// today: ads load without a consent prompt (owner decision, 23.12.2026). If a prompt returns, change this text too.
+// today. In Europe ads wait for the visitor's answer (owner, 26.12.2026): that sentence and the link to change the answer come from tools/consent.json
+// and are added to every privacy page by finishAds() in siteads.mjs.
 import { LABEL } from './adx.mjs';
 const g = '<a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>';
 const TEXT = {

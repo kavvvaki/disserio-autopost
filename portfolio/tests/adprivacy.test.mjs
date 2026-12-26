@@ -1,7 +1,9 @@
-// Privacy pages must describe the ads the sites really show: both networks named, no promise to ask for consent.
+// Privacy pages must describe the ads the sites really show: both networks named. The question for Europe and the link that changes the answer
+// are added to every privacy page by the static export (finishAds), so the texts of the sites themselves do not promise it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { adPrivacy, AD_LOCALES } from '../tools/adtext.mjs';
+import { finishAds } from '../tools/siteads.mjs';
 
 const SITES = { 'animal-atlas': 'Faunary', 'home-planner': 'Roomtrace', 'fungi-atlas': 'Mycora', 'color-lab': 'Tintory', 'space-atlas': 'Stellary', 'name-atlas': 'Onomia' };
 // "consent" in each language: the promise the pages no longer keep
@@ -23,3 +25,7 @@ for (const [dir, brand] of Object.entries(SITES)) {
     }
   });
 }
+test('the export adds the consent line to a privacy page, once, and nowhere else', () => {
+  const cfg = { ads: { adsterra: { native: 'x' } } }, page = '<main><p>a</p></main>', h = finishAds(page, cfg, '/de/privacy/', 'de');
+  assert.ok(h.includes('In Europa wird Werbung nur geladen') && h.includes('adx-consent')); assert.equal(finishAds(h, cfg, '/de/privacy/', 'de'), h); assert.equal(finishAds(page, cfg, '/de/', 'de'), page); assert.equal(finishAds(page, {}, '/de/privacy/', 'de'), page);
+});

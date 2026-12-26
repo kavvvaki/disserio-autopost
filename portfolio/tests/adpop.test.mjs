@@ -2,11 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { adxBlock } from '../tools/adx.mjs';
+import { adxBlock, gate, eu, adTop, CONSENT, gateGoogle } from '../tools/adx.mjs';
+import { readdirSync } from 'node:fs';
 const keys = { native: '', b300: 'k2', b728: '', b320: '', social: 'k1' }, html = adxBlock(keys, 'en'), sb = (a) => JSON.parse(adxBlock(a, 'en').match(/data-adx='([^']*)'/)[1]).sb;
 test('the page script is valid', () => { const m = [...html.matchAll(/<script>([\s\S]*)<\/script>\s*$/g)]; assert.equal(m.length, 1); new vm.Script(m[0][1]); });
 test('the code from the panel, with the key of the site', () => { assert.ok(html.includes("'/14/'+k") && html.includes("'data-cfasync','false'")); assert.equal(sb(keys), 'k1'); assert.equal(sb({ ...keys, social: undefined }), null); });
-test('no window, button or cover of our own', () => { for (const x of ['data-adx-sheet', "createElement('button')", '\\u00d7', 'position:fixed']) assert.ok(!html.includes(x), x); });
+test('no window, button or cover of our own around ads: the only one is the question for Europe', () => { const ads = html.replace(gate, ''); assert.notEqual(ads, html); for (const x of ['data-adx-sheet', "createElement('button')", '\\u00d7', 'position:fixed']) assert.ok(!ads.includes(x), x); });
 test("the network's cap is not reset", () => { for (const x of ["sb_count_'+k+'='+", "'sb_main_'+k+'='+"]) assert.ok(!html.includes(x), x); });
 // Owner, 26.12.2026: as it comes from Adsterra. Every page, at once, with nothing of ours around it.
 const src = html.match(/if\(c\.sb\)\((function\(h,k\)\{[\s\S]*\})\)\(c\.h,c\.sb\);/)[1];
@@ -14,3 +15,12 @@ const visit = () => { const store = {}, cookies = []; return () => { let n = 0; 
 test('every page loads it once, right away', () => { const go = visit(); assert.deepEqual([go()[0], go()[0], go()[0]], [1, 1, 1]); });
 test("the network's waiting cookies are cleaned once and then left alone", () => { const go = visit(); assert.equal(go()[1], 2); assert.equal(go()[1], 2); });
 test('no timer, page counter or tap trigger of our own', () => { for (const x of ['setTimeout', 'setInterval', 'sessionStorage', 'touchstart', 'pointerdown', 'scroll']) assert.ok(!src.includes(x), x); });
+// Owner, 26.12.2026: visitors in Europe are asked about ad cookies first.
+const zone = (tz) => vm.runInNewContext(`(${eu})()`, { Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: tz }) }) } });
+test('Europe is asked, the rest of the world is not', () => { for (const z of ['Europe/Berlin', 'Europe/London', 'Europe/Zurich', 'Atlantic/Reykjavik', 'Asia/Nicosia']) assert.ok(zone(z), z); for (const z of ['Asia/Almaty', 'Europe/Moscow', 'Europe/Kyiv', 'Europe/Istanbul', 'America/New_York', 'Asia/Ho_Chi_Minh']) assert.ok(!zone(z), z); });
+const ask = (tz, saved) => { const store = saved ? { 'adx-consent': JSON.stringify(saved) } : {}, made = []; let went = 0; const el = (t) => ({ t, style: {}, setAttribute() {}, appendChild() {}, remove() { this.gone = 1; } }); vm.runInNewContext(`(${gate})(['q','yes','no'],go)`, { go: () => went++, Date, JSON, Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: tz }) }) }, localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } }, document: { createElement: (t) => { const e = el(t); made.push(e); return e; }, body: { appendChild() {} } } }); return { press: (i) => made.filter((e) => e.t === 'button')[i].onclick(), n: () => went, asked: made.length > 0, store }; };
+test('nothing loads before the answer; refusing is kept and is as easy as allowing', () => { let a = ask('Europe/Paris'); assert.ok(a.asked && a.n() === 0); a.press(1); assert.equal(a.n(), 0); assert.equal(JSON.parse(a.store['adx-consent']).a, 0); a = ask('Europe/Paris'); a.press(0); assert.equal(a.n(), 1); });
+test('the answer is remembered for six months, others are never asked', () => { const now = Date.now(); let a = ask('Europe/Paris', { a: 1, t: now }); assert.ok(!a.asked && a.n() === 1); a = ask('Europe/Paris', { a: 0, t: now }); assert.ok(!a.asked && a.n() === 0); a = ask('Europe/Paris', { a: 1, t: now - 2e10 }); assert.ok(a.asked && a.n() === 0); a = ask('Asia/Almaty'); assert.ok(!a.asked && a.n() === 1); });
+test('the question exists in every language of every site', () => { const dir = new URL('../sites/', import.meta.url); for (const id of readdirSync(dir)) { let f = []; try { f = readdirSync(new URL(`${id}/i18n/`, dir)); } catch { /* no texts */ } for (const x of f) if (/^[a-z]{2}\.mjs$/.test(x) && x !== 'ui.mjs') assert.ok(CONSENT[x.slice(0, 2)]?.length === 5, `${id} ${x}`); } });
+test("Google waits too, and its account stays readable", () => { const h = gateGoogle('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1" crossorigin="anonymous"></script>'); assert.ok(h.includes('name="google-adsense-account" content="ca-pub-1"') && h.includes('adx-consent') && !h.includes('<script async')); });
+test('the line under the header keeps its place from the first paint', () => { assert.ok(/id="adx-top"[^>]*min-height:86px/.test(adTop('en'))); });
