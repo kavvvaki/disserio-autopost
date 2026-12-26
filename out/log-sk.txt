@@ -1,5 +1,3 @@
-14:09:12 gemma-4-26b-a4b-it 25/25 {"gemini-3.8-flash 429":19,"gemini-3.5-flash-lite 429":19,"gemini-flash-latest 429":19,"gemini-flash-lite-latest 429":19,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 503":19,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 503":8,"gemma-4-31b-it":1,"gemma-4-26b-a4b-it":1}
-14:11:59 gemma-4-31b-it 36/36 {"gemini-3.8-flash 429":20,"gemini-3.5-flash-lite 429":20,"gemini-flash-latest 429":20,"gemini-flash-lite-latest 429":20,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 503":22,"gemma-4-26b-a4b-it 429":2,"gemma-4-31b-it 503":15,"gemma-4-31b-it":2,"gemma-4-26b-a4b-it":1}
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
@@ -35,6 +33,8 @@ gemma-4-26b-a4b-it The operation was aborted due to timeout
 14:38:40 gemma-4-26b-a4b-it 3/3 {"gemini-3.8-flash 429":38,"gemini-3.5-flash-lite 429":38,"gemini-flash-latest 429":38,"gemini-flash-lite-latest 429":38,"gemma-4-31b-it 429":6,"gemma-4-26b-a4b-it 503":49,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 503":61,"gemma-4-31b-it":7,"gemma-4-26b-a4b-it":16}
 14:39:44 gemma-4-26b-a4b-it 3/3 {"gemini-3.8-flash 429":39,"gemini-3.5-flash-lite 429":39,"gemini-flash-latest 429":39,"gemini-flash-lite-latest 429":39,"gemma-4-31b-it 429":8,"gemma-4-26b-a4b-it 503":53,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 503":61,"gemma-4-31b-it":7,"gemma-4-26b-a4b-it":17}
 14:40:19 gemma-4-26b-a4b-it 11/11 {"gemini-3.8-flash 429":39,"gemini-3.5-flash-lite 429":39,"gemini-flash-latest 429":39,"gemini-flash-lite-latest 429":39,"gemma-4-31b-it 429":8,"gemma-4-26b-a4b-it 503":55,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 503":63,"gemma-4-31b-it":7,"gemma-4-26b-a4b-it":18}
+gemma-4-26b-a4b-it The operation was aborted due to timeout
+gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
