@@ -13,7 +13,7 @@ export default {
   "learn": "Zistiť viac"
  },
  "home": {
-  "title": "Cesta do stredu Zeme: 6 371 km v jednom scrollovaní",
+  "title": "Cesta do stredu Zeme: 6 371 km jedným posúvaním",
   "description": "Zostúpte cez skutočné vrstvy Zeme v mierke: kôra, plášť, tekuté vonkajšie jadro, pevné vnútorné jadro. Hĺbka, teplota a tlak na každom kroku so zdrojmi.",
   "eye": "Interaktívna cesta",
   "h1": "6 371 km.",
@@ -75,7 +75,7 @@ export default {
  "photo": {
   "by": "Foto",
   "kola": "Uzavreté ústie Kolského vrtu. Číslo udáva hĺbku v metroch.",
-  "strata": "Vrsty hornín v Grand Cayone. Naklonené spodné horniny sú oveľa staršie ako ploché horniny navrchu.",
+  "strata": "Vrstvy hornín v Grand Canyone. Naklonené spodné horniny sú oveľa staršie ako ploché horniny navrchu.",
   "gabbro": "Gabro, hornina spodnej kôry.",
   "ship": "JOIDES Resolution, loď, ktorá vedecky vŕtala dno oceánu.",
   "peridotite": "Kus plášťa v čiernej láve. Zelené zrná sú olivín.",
@@ -124,8 +124,8 @@ export default {
   },
   {
    "h": "Najhlbšia diera, akú ľudia vyvŕtali",
-   "t": "Kolský vrt na severe Rúska sa zastavil v hĺbke 12 262 metrov. Trvalo to takmer 20 rokov a je to stále len tretina cesty cez kôru.",
-   "easy": "Ľudia vŕtali takmer 20 rokov a dostali sa do hĺbki 12 km. Pre Zem je to len drobná škrabanka.",
+   "t": "Kolský vrt na severe Ruska sa zastavil v hĺbke 12 262 metrov. Trvalo to takmer 20 rokov a je to stále len tretina cesty cez kôru.",
+   "easy": "Ľudia vŕtali takmer 20 rokov a dostali sa do hĺbky 12 km. Pre Zem je to len drobná škrabanka.",
    "deep": "Hornina na dne mala asi 180 °C, oveľa viac, než sa čakalo, a správala sa ako tuhý plast, ktorý tiekol späť do vrtu. Vrt predstavuje 0,19 % cesty do stredu. Niektoré ropné vrty sú dlhšie, ale vedú do strany a nejdú tak hlboko.",
    "q": "Čo zastavilo vŕtanie na Kolskom vrte?",
    "a": [
@@ -133,7 +133,7 @@ export default {
     "Vrt dosiahol plášť",
     "Láva zaplavila vrt"
    ],
-   "w": "Pri teplote asi 180 °C hornina opäť uzavrela dieru. Do pláště stále chýbalo viac ako 20 km."
+   "w": "Pri teplote asi 180 °C hornina opäť uzavrela dieru. Do plášťa stále chýbalo viac ako 20 km."
   },
   {
    "h": "Kôra sa končí",
@@ -152,7 +152,7 @@ export default {
    "h": "Platne v pohybe",
    "t": "Kôra a vrchná časť plášťa tvoria tuhé platne hrubé asi 100 km. Pohybujú sa rýchlosťou niekoľkých centimetrov za rok. Tam, kde jedna klesá pod druhú, nad ňou vyrastajú sopky.",
    "easy": "Vonkajší obal Zeme je rozlámaný na obrovské kusy. Pohybujú sa tak pomaly, ako vám rastú nechty.",
-   "deep": "Hornina pod platňami je stále pevná, ale dostatočne horúca na to, aby sa posúvala. Voda vytlačená zo zanorujúcej sa platne znižuje bod topenia, takže v hĺbke asi 100 km vzniká malé množstvo magmy, ktorá stúpa k sopkám. Tavnina tvorí niekoľko percent horniny, nejde o jazero.",
+   "deep": "Hornina pod platňami je stále pevná, ale dostatočne horúca na to, aby sa posúvala. Voda vytlačená zo klesajúcej platne znižuje bod topenia, takže v hĺbke asi 100 km vzniká malé množstvo magmy, ktorá stúpa k sopkám. Tavnina tvorí niekoľko percent horniny, nejde o jazero.",
    "q": "Na čom spočívajú platne?",
    "a": [
     "Na horúcej pevnej hornine, ktorá pomaly tečie",
@@ -189,7 +189,7 @@ export default {
   },
   {
    "h": "Viac ako polovica planéty",
-   "t": "Spodná plášť zaberá asi 56 % objemu Zeme. Je to pevná hornina, ktorá sa veľmi pomaly pretáča: horúce časti stúpajú, studené klesajú.",
+   "t": "Spodný plášť zaberá asi 56 % objemu Zeme. Je to pevná hornina, ktorá sa veľmi pomaly pretáča: horúce časti stúpajú, studené klesajú.",
    "easy": "Toto je najväčšia vrstva. Hornina je tvrdá, ale za milióny rokov sa pohybuje ako veľmi hustý med.",
    "deep": "Cesta zo spodku plášťa na vrch trvá približne sto miliónov rokov. Čiarkované čiary ukazujú predstavu tohto pohybu. Skutočný vzor je zložitejší a vedci ho čítajú z rýchlosti vĺn zemetrasenia.",
    "q": "V akom stave je plášť?",
@@ -204,7 +204,7 @@ export default {
    "h": "Hornina sa stretáva s kovom",
    "t": "V hĺbke 2 891 km sa kameň končí a začína sa tekuté železo. Hustota narastá takmer dvojnásobne, viac ako medzi vzduchom a vodou v hmotnosti na liter.",
    "easy": "Tu končia horniny a začína roztavený kov. Je to najostrejšia hranica vo vnútri Zeme.",
-   "deep": "Posledných 200 km mantly tvoria dve obrovské hromady horúcej, hustej horniny pod Afrikou a pod Tichým oceánom. V tejto tenkej zóne teplota stúpa o viac ako tisíc stupňov. Odhady pre túto hranicu sú od približne 3 300 do 4 000 °C.",
+   "deep": "Posledných 200 km plášťa tvoria dve obrovské hromady horúcej, hustej horniny pod Afrikou a pod Tichým oceánom. V tejto tenkej zóne teplota stúpa o viac ako tisíc stupňov. Odhady pre túto hranicu sú od približne 3 300 do 4 000 °C.",
    "q": "Čo sa mení pri 2 891 km?",
    "a": [
     "Tvrdá hornina ustupuje tekutému železu",
@@ -215,9 +215,9 @@ export default {
   },
   {
    "h": "More tekutého železa",
-   "t": "Vonkajšie jadró je tekuté železo s niklom a niekoľkými ľahšími prvkami. Tekú desiatky kilometrov za rok a toto pohyblivé jadró vytvára magnetické pole.",
+   "t": "Vonkajšie jadro je tekuté železo s niklom a niekoľkými ľahšími prvkami. Tečie desiatky kilometrov za rok a tento pohyb vytvára magnetické pole.",
    "easy": "Tu je všetko z roztaveného kovu. Pohybuje sa, a preto kompas ukazuje sever.",
-   "deep": "Kov je tekutý takmer ako voda. Zdola ho ohrieva a otáčanie Zeme ho mieša, takže vznikajú elektrické prúdy, ktoré udržujú pole živé. Polia sa už mnohokrát prestriedli, naposledy pred približne 780 000 rokmi.",
+   "deep": "Kov je tekutý takmer ako voda. Zdola ho ohrieva a otáčanie Zeme ho mieša, takže vznikajú elektrické prúdy, ktoré udržujú pole živé. Póly sa už mnohokrát vymenili, naposledy pred približne 780 000 rokmi.",
    "q": "Čo vytvára magnetické pole Zeme?",
    "a": [
     "Pohyb tekutého železa",
@@ -237,7 +237,7 @@ export default {
     "Pretože je studené",
     "Pretože je z kameňa"
    ],
-   "w": "Tlak je asi 3,3 milióna atmosférok. Na povrchu by také horúce železo vrieť."
+   "w": "Tlak je asi 3,3 milióna atmosfér. Na povrchu by také horúce železo vrelo."
   },
   {
    "h": "Vnútri kovovej gule",
@@ -254,7 +254,7 @@ export default {
   },
   {
    "h": "Stred",
-   "t": "Tu nevážite nič: planéta vás tiahne rovnomerne vo všetkých smeroch. Tlak je 3,6 milióna atmosférok a je tu asi tak horúco ako na povrchu Slnka.",
+   "t": "Tu nevážite nič: planéta vás tiahne rovnomerne vo všetkých smeroch. Tlak je 3,6 milióna atmosfér a je tu asi tak horúco ako na povrchu Slnka.",
    "easy": "Ste v úplnom strede. Kamkoľvek pôjdete, je to nahor.",
    "deep": "Priemerný polomer Zeme je 6 371 km, ale skutočná vzdialenosť závisí od miesta: 6 357 km od póla a 6 378 km od rovníka. Teplotu tu nikto nenameral. Odhady siahajú od približne 5 200 do 6 000 °C.",
    "q": "Koľko by ste vážili v strede?",
@@ -279,11 +279,11 @@ export default {
   "hole": "Vykopte tunel na druhú stranu",
   "cut": "Rozdeľte Zem na vrstvy",
   "quiz": "Urobte si záverečný kvíz",
-  "sheet": "Vytlačte si jednostranový súhrn"
+  "sheet": "Vytlačte si súhrn na jednej strane"
  },
  "layers": {
   "title": "Vrstvy Zeme: hĺbka, hrúbka, teplota, tlak",
-  "description": "Osem častí Zeme od zemskej kory až po stred: v jakom hĺbke sa nachádzajú, z čoho sa skladajú, akú majú teplotu a ako o tom vieme.",
+  "description": "Osem častí Zeme od zemskej kôry až po stred: v akej hĺbke sa nachádzajú, z čoho sa skladajú, akú majú teplotu a ako o tom vieme.",
   "h": "Vrstvy Zeme",
   "lead": "Od zeme pod vašimi nohami až po kov v strede. Výšky na obrázku sú v mierke.",
   "from": "{a} až {b} km",
@@ -296,13 +296,13 @@ export default {
   "value": "Hodnota",
   "how": "Ako sa to vie",
   "src": "Zdroj",
-  "see": "Pozrite si toto miesto v expidícii",
+  "see": "Pozrite si toto miesto v expedícii",
   "checked": "Overené {d}",
   "items": {
    "crust": {
-    "n": "Zemská kora",
-    "title": "Zemská kora: hrúbka, horniny a Moho",
-    "d": "Aká je hrúbka zemskej kôry pod kontinentmi a oceánmi, z čoho sa skladá a ako hlboko do nej ľudia vyvrtali.",
+    "n": "Zemská kôra",
+    "title": "Zemská kôra: hrúbka, horniny a Moho",
+    "d": "Aká je hrúbka zemskej kôry pod kontinentmi a oceánmi, z čoho sa skladá a ako hlboko sa do nej ľudia prevŕtali.",
     "lead": "Zemská kôra je tenká kamenná koža planéty. Keby bola Zem jablkom, kôra by bola tenšia ako jeho šupka.",
     "s": [
      [
@@ -311,43 +311,43 @@ export default {
      ],
      [
       "Jednotná hrúbka neexistuje",
-      "Uebebnice často udávajú 35 km. To je priemer pre nížiny. Pod Tibetom dosahuje kôra hrúbku asi 70 km a pod dnom oceánu okolo 7. Náš nástroj ukazuje hodnotu pre vaše mesto."
+      "Učebnice často udávajú 35 km. To je priemer pre nížiny. Pod Tibetom dosahuje kôra hrúbku asi 70 km a pod dnom oceánu okolo 7. Náš nástroj ukazuje hodnotu pre vaše mesto."
      ],
      [
       "Ako hlboko sme sa dostali",
-      "Najhlbší vrt na Kola dosiahol 12 262 metrov. Viaceré projekty sa pokúšali prevŕtať tenkú oceánsku kôru až do mantlu, zatial sa to však nepodarilo."
+      "Najhlbší vrt na polostrove Kola dosiahol 12 262 metrov. Viaceré projekty sa pokúšali prevŕtať tenkú oceánsku kôru až do plášťa, zatiaľ sa to však nepodarilo."
      ]
     ]
    },
    "upper": {
-    "n": "Vrchný mantel a platne",
-    "title": "Vrchný mantel: tektonické platne a pevná hornina, ktorá tečie",
-    "d": "Čo leží pod kôrou, prečo sa platne pohybujú a prečo mantel nie je oceánom lávy.",
+    "n": "Vrchný plášť a platne",
+    "title": "Vrchný plášť: tektonické platne a pevná hornina, ktorá tečie",
+    "d": "Čo leží pod kôrou, prečo sa platne pohybujú a prečo plášť nie je oceánom lávy.",
     "lead": "Pod kôrou leží peridotit, ťažká zelená hornina. Je pevná a napriek tomu tečie niekoľko centimetrov za rok.",
     "s": [
      [
       "Hore tuhá, dolu mäkká",
-      "Vrch mantlu je dostatočne studený, aby bol tuhý. Spolu s kôrou tvorí platne. Hlbšie, blízko bodu topenia, je hornina slabšia. Táto zóna sa nazýva astenosféra a platne po nej kĺžu."
+      "Vrch plášťa je dostatočne studený, aby bol tuhý. Spolu s kôrou tvorí platne. Hlbšie, blízko bodu topenia, je hornina slabšia. Táto zóna sa nazýva astenosféra a platne po nej kĺžu."
      ],
      [
       "Odkiaľ pochádza magma",
-      "Hornina sa topí tam, kde klesá tlak, napríklad pod oceánskymi chrbátmi, alebo kam sa dostáva voda, ako nad ponárajúcou sa platňou. Zvyčajne sa roztopí len niekoľko percent horniny. Magma sa zhromažďuje a stúpa, zatiaľ čo zvyšok zostáva pevný."
+      "Hornina sa topí tam, kde klesá tlak, napríklad pod oceánskymi chrbátmi, alebo kam sa dostáva voda, ako nad klesajúcou platňou. Zvyčajne sa roztopí len niekoľko percent horniny. Magma sa zhromažďuje a stúpa, zatiaľ čo zvyšok zostáva pevný."
      ],
      [
       "Zelené kamene v láve",
-      "Sopky občas vynášajú kusy mantlu na povrch. Vyzerajú ako zelený cukor v čiernej láve. Zelené zrná sú olivín a klenotníci číre kusy nazývajú peridot."
+      "Sopky občas vynášajú kusy plášťa na povrch. Vyzerajú ako zelený cukor v čiernej láve. Zelené zrná sú olivín a klenotníci číre kusy nazývajú peridot."
      ]
     ]
    },
    "zone": {
     "n": "Prechodová zóna",
-    "title": "Prechodová zóna mantlu: 410 až 660 km",
+    "title": "Prechodová zóna plášťa: 410 až 660 km",
     "d": "Prečo sa minerály menia v hĺbke 410 a 660 km, čo je ringwoodit a ako sa voda môže ukrývať v kameni.",
     "lead": "Medzi hĺbkou asi 410 a 660 km si hornina zachováva zloženie, ale mení svoje kryštály. Vlny zemetrasení sa tu zrýchľujú v dvoch krokoch.",
     "s": [
      [
       "Dva kroky nadol",
-      "V hĺbke okolo 410 km sa olivín mení na wadsleyit a blízko 520 km na ringwoodit. Okolo 660 km sa ringwoodit rozpadá na bridgmanit a ferroperiklas. Hranice sa ohýbajú v závislosti od teploty: studené ponárajúce sa platne prvú hranicu zdvíhajú a druhú zatláčajú nadol."
+      "V hĺbke okolo 410 km sa olivín mení na wadsleyit a blízko 520 km na ringwoodit. Okolo 660 km sa ringwoodit rozpadá na bridgmanit a ferroperiklas. Hranice sa ohýbajú v závislosti od teploty: studené klesajúce platne prvú hranicu zdvíhajú a druhú zatláčajú nadol."
      ],
      [
       "Voda bez oceánu",
@@ -355,19 +355,19 @@ export default {
      ],
      [
       "Najhlbšie zemetrasenia",
-      "Zemetrasenia vznikajú vo vnútri studených ponárajúcich sa platní do hĺbky asi 700 km. Hlbšie je hornina príliš mäkká na to, aby sa lámala."
+      "Zemetrasenia vznikajú vo vnútri studených klesajúcich platní do hĺbky asi 700 km. Hlbšie je hornina príliš mäkká na to, aby sa lámala."
      ]
     ]
    },
    "lower": {
-    "n": "Spodný mantel",
-    "title": "Spodný mantel: najväčšia vrstva Zeme",
-    "d": "Spodný mantel zaberá viac ako polovicu objemu Zeme. Z čoho sa skladá a ako sa pohybuje.",
+    "n": "Spodný plášť",
+    "title": "Spodný plášť: najväčšia vrstva Zeme",
+    "d": "Spodný plášť zaberá viac ako polovicu objemu Zeme. Z čoho sa skladá a ako sa pohybuje.",
     "lead": "Od 660 do 2 891 km sa rozprestiera najväčšia časť planéty: pevná hornina pod obrovským tlakom.",
     "s": [
      [
       "Vládne jeden minerál",
-      "Asi tri štvrtiny spodného mantlu tvorí bridgmanit. Na povrchu nie je stabilný. Vedci vytvárajú jeho drobné zrná tak, že stláčajú vzorky medzi dvoma diamantmi a zahrievajú ich laserom."
+      "Asi tri štvrtiny spodného plášťa tvorí bridgmanit. Na povrchu nie je stabilný. Vedci vytvárajú jeho drobné zrná tak, že stláčajú vzorky medzi dvoma diamantmi a zahrievajú ich laserom."
      ],
      [
       "Pomalý obeh",
@@ -381,8 +381,8 @@ export default {
    },
    "border": {
     "n": "Okraj jadra",
-    "title": "Hranica medzi mantelom a jadrom: kde hornina naráža na tekuté železo",
-    "d": "Najostrejšia hranica vo vnútri Zeme v hĺbke 2 891 km: teplo, hustota, obrovské nakhody hornín.",
+    "title": "Hranica medzi plášťom a jadrom: kde hornina naráža na tekuté železo",
+    "d": "Najostrejšia hranica vo vnútri Zeme v hĺbke 2 891 km: teplo, hustota, obrovské masy hornín.",
     "lead": "V hĺbke 2 891 km leží pevná hornina na tekutom kole. Žiadna iná hranica vo vnútri Zeme nie je taká ostrá.",
     "s": [
      [
@@ -431,7 +431,7 @@ export default {
      ],
      [
       "Inge Lehmann",
-      "V roku 1936 dánska seismologička Inge Lehmann vysvetlila slabé vlny, ktoré tam nemali čo hľadať. Jej práca má jeden z najkratších názvov v vede: P′. Dôkaz, že guľa je pevná, prišiel v roku 1971 vdaka dozvukom celej Zeme po silných zemetraseniach."
+      "V roku 1936 dánska seismologička Inge Lehmann vysvetlila slabé vlny, ktoré tam nemali čo hľadať. Jej práca má jeden z najkratších názvov v vede: P′. Dôkaz, že guľa je pevná, prišiel v roku 1971 vďaka doznievaniu celej Zeme po silných zemetraseniach."
      ],
      [
       "Rastie",
@@ -442,7 +442,7 @@ export default {
    "centre": {
     "n": "Stred Zeme",
     "title": "Centrum Zeme: čo sa tam nachádza",
-    "d": "Aké by to bolo v centre Zeme: hmotnosť, tlak, teplota a ako ďaleko je od vášho domova.",
+    "d": "Aké by to bolo v strede Zeme: hmotnosť, tlak, teplota a ako ďaleko je od vášho domova.",
     "lead": "Bod, odkiaľ každý smer vedie nahor. Nikto ho nikdy nenavštívi, a predsa o ňom veľa vieme.",
     "s": [
      [
@@ -451,7 +451,7 @@ export default {
      ],
      [
       "Ako ďaleko je to",
-      "Priemer je 6 371 km. Zem je mierne sploštená, takže od pólu je to 6 357 km a od rovníka 6 378 km. Bod na povrchu, ktorý je najďalej od centra, je vrchol Chimboraza v Ekvádore, nie Everest."
+      "Priemer je 6 371 km. Zem je mierne sploštená, takže od pólu je to 6 357 km a od rovníka 6 378 km. Bod na povrchu, ktorý je najďalej od stredu, je vrchol Chimboraza v Ekvádore, nie Everest."
      ],
      [
       "Tlak a teplota",
@@ -491,9 +491,9 @@ export default {
    "icbP": "Tlak na jeho okraji",
    "icbT": "Teplota topenia železa na jeho okraji",
    "icT": "Teplota podľa údajov NASA",
-   "cP": "Tlak v centre",
-   "cRho": "Hustota v centre",
-   "cT": "Teplota v centre",
+   "cP": "Tlak v strede",
+   "cRho": "Hustota v strede",
+   "cT": "Teplota v strede",
    "wave": "Čas, za ktorý P-vlna prejde Zemou naskrz"
   },
   "u": {
@@ -518,7 +518,7 @@ export default {
     "title": "Seizmické vlny skrz Zem: simulátor P- a S-vlny",
     "d": "Spustite zemetrasenie, sledujte, ako sa P- a S-vlny ohýbajú vo vnútri Zeme, a zistite, kedy dorazia do hociktorého mesta.",
     "h": "Pošlite vlnu skrz Zem",
-    "lead": "Vyberte, kde zemetrasenie začína a kde stojí stanica. Casy a časy sú vypočítané podľa modelu Zeme PREM.",
+    "lead": "Vyberte, kde zemetrasenie začína a kde stojí stanica. Dráhy a časy sú vypočítané podľa modelu Zeme PREM.",
     "from": "Zemetrasenie",
     "to": "Stanica",
     "real": "Nedávne skutočné zemetrasenia",
@@ -579,7 +579,7 @@ export default {
    },
    "profile": {
     "n": "Teplota, tlak, hustota",
-    "title": "Teplota, tlak a hustota vo vnútri Zeme podľa hĺbki",
+    "title": "Teplota, tlak a hustota vo vnútri Zeme podľa hĺbky",
     "d": "Posuňte čiaru do ľubovoľnej hĺbky a prečítajte teplotu, tlak, hustotu, gravitáciu a rýchlosť vĺn.",
     "h": "Aké je to v tejto hĺbke?",
     "lead": "Presuňte čiaru do ľubovoľnej hĺbky. Tlak, hustota a gravitácia zodpovedajú modelu PREM, teplota je odhad v určitom rozmedzí.",
@@ -608,13 +608,13 @@ export default {
     ],
     "n2": [
      "Prečo teplota rastie tak rýchlo pri povrchu",
-     "V kôre sa s každým kilometrom oteplí o 25 až 30 stupňov. Ak by to tak pokračovalo, v centre by bolo 160 000 stupňov. Hlbšie sa mantia premiešava sama a teplota rastie pomaly."
+     "V kôre sa s každým kilometrom oteplí o 25 až 30 stupňov. Ak by to tak pokračovalo, v strede by bolo 160 000 stupňov. Hlbšie sa plášť premiešava sama a teplota rastie pomaly."
     ]
    },
    "plates": {
-    "n": "Pohyb plátní",
-    "title": "Tektonika plátní: subdukcia a konvekcia plášťa",
-    "d": "Tri hranice plátní na jednom obrázku: kde sa rozchádzajú, ponorkujú a kĺžu, a ako prúdi pevný plášť.",
+    "n": "Pohyb platní",
+    "title": "Tektonika platní: subdukcia a konvekcia plášťa",
+    "d": "Tri hranice platní na jednom obrázku: kde sa rozchádzajú, zanárajú a kĺžu, a ako prúdi pevný plášť.",
     "h": "Ako sa pohybujú platne",
     "lead": "Milióny rokov za minútu. Vyberte okraj a nastavte rýchlosť.",
     "kinds": [
@@ -633,7 +633,7 @@ export default {
      "ridge": "Oceánsky chrbát",
      "trench": "Priekopa",
      "volcano": "Sopky",
-     "slab": "Ponárajúca sa platňa",
+     "slab": "Klesajúca platňa",
      "mount": "Hory",
      "root": "Koreň hôr",
      "ocean": "Oceán",
@@ -643,11 +643,11 @@ export default {
     },
     "n1": [
      "Plášť nie je láva",
-     "Je to tvrdá hornina. Tekú, pretože na to mali milióny rokov. Magma vzniká len na malých miestach označených na výkresku."
+     "Je to tvrdá hornina. Tečie, pretože na to mali milióny rokov. Magma vzniká len na malých miestach označených na výkrese."
     ],
     "n2": [
      "Čo ťahá platne",
-     "Hlavnou silou je váha ponoreného okraja: ten ťahá plat za sebou. Platne s dlhými ponorenými okrajmi sa pohybujú najrýchlejšie."
+     "Hlavnou silou je váha klesajúceho okraja: ten ťahá plat za sebou. Platne s dlhými klesajúcimi okrajmi sa pohybujú najrýchlejšie."
     ],
     "n3": [
      "Čo je zjednodušené",
@@ -657,17 +657,17 @@ export default {
    "cut": {
     "n": "Zem v reze",
     "title": "3D model vrstiev Zeme, ktorý si môžete rozobrať",
-    "d": "Otáčajte Zemiu, otvárajte ju, skrytávajte vrstvy a porovnávajte ich hrúbku. Funguje aj v telefóne.",
-    "h": "Rozoberte Zemiu",
+    "d": "Otáčajte Zem, otvárajte ju, skrývajte vrstvy a porovnávajte ich hrúbku. Funguje aj v telefóne.",
+    "h": "Rozoberte Zem",
     "lead": "Otáčajte, otvárajte, odstraňujte vrstvy. Klepnite na vrstvu, aby ste si o nej prečítali.",
     "open": "Otváranie",
     "tilt": "Sklon",
     "turn": "Otáčanie",
     "zoom": "Veľkosť",
     "show": "Ukázať",
-    "skin": "Kôra a mantla",
-    "core": "Vonkajšie jadró",
-    "ball": "Vnútorné jadró",
+    "skin": "Kôra a plášť",
+    "core": "Vonkajšie jadro",
+    "ball": "Vnútorné jadro",
     "col": "Farby",
     "cols": [
      "Horniny",
@@ -684,15 +684,15 @@ export default {
     ],
     "n2": [
      "Farby",
-     "Sledujú minerály: olivín je zelený, ringwoodit je modrý. Vo vnútri Zeme všetko žiarí od tepla, takže by ste videli len svetlo."
+     "Sledujú minerály: olivín je zelený, ringwoodit je modrý. Vo vnútri Zeme všetko žiari od tepla, takže by ste videli len svetlo."
     ]
    },
    "scale": {
     "n": "Čo je 6 371 km?",
     "title": "Aký je vzdialenosť do stredu Zeme? Porovnanie v reálnom meradle",
-    "d": "Everest, Mariánska priezupina a Kolská vrteška vedľa polomeru Zeme na jednej reálnej mierke.",
+    "d": "Everest, Mariánska priekopa a Kolský vrt vedľa polomeru Zeme na jednej reálnej mierke.",
     "h": "Čo je 6 371 km?",
-    "lead": "Všetko, čo ľudia vystúpli, potopili a vykopali, na jednej mierke spolu s cestou do stredu.",
+    "lead": "Všetko, čo ľudia zdolali, kam sa ponorili a čo vykopali, na jednej mierke spolu s cestou do stredu.",
     "zoom": "Priblíženie",
     "steps": [
      "Celá cesta",
@@ -714,7 +714,7 @@ export default {
     ],
     "trip": "Ak by ste mohli cestovať priamo nadol",
     "by": [
-     "Pšošky, 5 km/h bez odpočinku",
+     "Pešo, 5 km/h bez odpočinku",
      "Autom, 100 km/h",
      "Lietadlom, 900 km/h",
      "S P-vlna"
@@ -741,8 +741,8 @@ export default {
   "picsT": "Horniny sú znázornené pomocou skenov skutočných kameňov (CC0). Fotografie majú voľné licencie, autori sú uvedení tu.",
   "draw": "Čo je nakreslené a čo je zmerané",
   "drawT": [
-   "Prerez je nakreslený v pravom merítku. Šírka obrázka je vždy uvedená vedľa neho.",
-   "Farby zodpovedajú minerálom. Klyny, šípky a prúh sopky sú nákresy.",
+   "Prierez je nakreslený v pravom merítku. Šírka obrázka je vždy uvedená vedľa neho.",
+   "Farby zodpovedajú minerálom. Kliny, šípky a dym sopky sú nákresy.",
    "NASA a USGS vysvetľujú niektoré veci jednoduchšie. Napríklad na stránke NASA sa o plášti uvádza, že je to zmes roztavených hornín. USGS a seizmológia hovoria, že je pevný, a tak tvrdíme aj my."
   ]
  }

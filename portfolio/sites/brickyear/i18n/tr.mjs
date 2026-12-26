@@ -279,8 +279,8 @@ export default {
   "t": "Rakamlar ne söylüyor",
   "up": "Önceki on yıla göre {x} kat daha fazla: {a} karşı {b}.",
   "down": "Önceki on yıla göre {x} kat daha az: {a} karşı {b}.",
-  "same": "Önceki on yıla yaklaşık olarak aynı: {a} karşı {b}.",
-  "cum": "Bugün {c} içinde bulunan binaların {p}'si bu on yılın sonunda zaten oradaydı.",
+  "same": "Önceki on yılla yaklaşık olarak aynı: {a} karşı {b}.",
+  "cum": "Bugün {c} içinde bulunan binaların {p} kadarı bu on yılın sonunda zaten oradaydı.",
   "other": "Diğer şehirlerdeki aynı on yıl",
   "none": "hiçbir şey kalmadı",
   "chart": "{c} için tüm on yıllar",
@@ -331,5 +331,6 @@ export default {
     "Sorular, hatalar, yeni şehirler: info@soavtor.org."
    ]
   ]
- }
+ },
+ "land": {"title": "{c}: şehirler kaç yaşında? {k} şehrin karşılaştırması", "description": "{c}, {k} şehir ve yılı bilinen {n} bina: en eski ve en yeni şehir hangisi, bina bina.", "h": "{c}: yaşına göre şehirler", "lead": "{k} şehir, yılı bilinen {n} bina. 3D haritasını açmak için bir şehir seçin.", "cols": ["Şehir", "Binalar", "Yarısı şundan eski", "1900 öncesi", "1990 sonrası"], "dec": "Bu şehirlerin tümü, on yıllara göre", "sort": "En eskiler önce", "all": "Ülkeler"},
 };

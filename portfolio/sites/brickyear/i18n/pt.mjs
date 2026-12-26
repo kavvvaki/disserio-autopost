@@ -279,7 +279,7 @@ export default {
   "t": "O que os números dizem",
   "up": "{x} vezes mais que na década anterior: {a} contra {b}.",
   "down": "{x} vezes menos que na década anterior: {a} contra {b}.",
-  "same": "Cerca de quanto na década anterior: {a} contra {b}.",
+  "same": "Quase tantos quanto na década anterior: {a} contra {b}.",
   "cum": "{p} de todos os edifícios que existem hoje em {c} já estavam lá ao final desta década.",
   "other": "A mesma década em outras cidades",
   "none": "nada restou",
@@ -331,5 +331,6 @@ export default {
     "Dúvidas, erros, novas cidades: info@soavtor.org."
    ]
   ]
- }
+ },
+ "land": {"title": "{c}: que idade têm as cidades? {k} cidades comparadas", "description": "{n} edifícios com ano conhecido em {k} cidades ({c}): qual é a mais antiga e qual é a mais nova, casa por casa.", "h": "{c}: cidades por idade", "lead": "{k} cidades, {n} edifícios com ano conhecido. Escolha uma cidade para abrir o mapa 3D.", "cols": ["Cidade", "Edifícios", "Metade é anterior a", "Antes de 1900", "Desde 1990"], "dec": "Todas estas cidades por década", "sort": "As mais antigas primeiro", "all": "Países"},
 };

@@ -331,5 +331,6 @@ export default {
     "Fragen, Fehler, neue Städte: info@soavtor.org."
    ]
   ]
- }
+ },
+ "land": {"title": "{c}: Wie alt sind die Städte? {k} Städte im Vergleich", "description": "{n} Gebäude mit bekanntem Baujahr in {k} Städten ({c}): Welche Stadt ist die älteste, welche die neueste, Haus für Haus.", "h": "{c}: Städte nach Alter", "lead": "{k} Städte, {n} Gebäude mit bekanntem Baujahr. Wählen Sie eine Stadt, um ihre 3D-Karte zu öffnen.", "cols": ["Stadt", "Gebäude", "Die Hälfte ist älter als", "Vor 1900", "Seit 1990"], "dec": "Alle diese Städte nach Jahrzehnten", "sort": "Die ältesten zuerst", "all": "Länder"},
 };
