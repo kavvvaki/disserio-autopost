@@ -88,6 +88,8 @@ export default {
   "zin": "Zooma in",
   "zout": "Zooma ut",
   "fit": "Visa allt",
+  "full": "Helskärm",
+  "outline": "Lösningens kontur",
   "grid": "Rutnätsteg",
   "pier": "Stöd",
   "pierT": "Står på flodbädden. Tryck på en punkt under vägen.",

@@ -88,6 +88,8 @@ export default {
   "zin": "Yakınlaştır",
   "zout": "Uzaklaştır",
   "fit": "Tümünü göster",
+  "full": "Tam ekran",
+  "outline": "Çözümün ana hatları",
   "grid": "Izgara adımı",
   "pier": "Ayak",
   "pierT": "Nehir yatağına oturur. Yolun altındaki bir noktaya tıklayın.",

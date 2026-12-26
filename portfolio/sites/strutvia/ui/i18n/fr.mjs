@@ -88,6 +88,8 @@ export default {
   "zin": "Zoom avant",
   "zout": "Zoom arrière",
   "fit": "Tout afficher",
+  "full": "Plein écran",
+  "outline": "Contour de la solution",
   "grid": "Pas de la grille",
   "pier": "Pile",
   "pierT": "Repose sur le lit de la rivière. Cliquez sur un point sous la route.",

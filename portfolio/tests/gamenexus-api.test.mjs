@@ -147,3 +147,10 @@ test('Steam sign-in: Steam must confirm the answer; new account, then link; owne
     r = await call('o', 'POST', '/api/admin/overview', {}); assert.equal(r.status, 200); assert.ok(r.body.users >= 2);
   } finally { globalThis.fetch = real; }
 });
+
+test('after sign-in only a page of this site can be opened', async () => {
+  const { sql } = server(); const api = new Api(sql, {}, ORIGIN);
+  for (const [n, back, to] of [[1, '/ru/tables/', '/ru/tables/'], [2, '//evil.example', '/'], [3, '/\\\\evil.example', '/'], [4, 'https://evil.example', '/'], [5, 'javascript:alert(1)', '/'], [6, '/en/account/?a=1', '/en/account/?a=1']]) {
+    const r = await api.linked('steam', `7656119800000000${n}`, `P${n}`, null, back); assert.equal(r.redirect, to, back);
+  }
+});

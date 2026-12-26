@@ -88,6 +88,8 @@ export default {
   "zin": "Aproximar",
   "zout": "Afastar",
   "fit": "Mostrar tudo",
+  "full": "Tela cheia",
+  "outline": "Contorno da solução",
   "grid": "Passo da grade",
   "pier": "Pilar",
   "pierT": "Fica no leito do rio. Toque em um ponto abaixo da estrada.",

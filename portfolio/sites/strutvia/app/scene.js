@@ -28,7 +28,7 @@ const body = { // drawn around the front axle, y up, metres
 
 export function scene(canvas, { calm = false, plain = false } = {}) {
   const g = canvas.getContext('2d'), back = document.createElement('canvas'), bg = back.getContext('2d'); let W = 0, H = 0, D = 1, s = 20, ox = 0, oy = 0, t = null, key = '', raf = 0, last = 0;
-  const X = (x) => x * s + ox, Y = (y) => oy - y * s, S = { t: null, M: null, pos: null, use: null, N: null, dead: null, sel: -1, dots: null, from: null, to: null, good: true, ghost: null, swing: -1, load: null, fallen: null, tick: null, dirty: true, dim: true };
+  const X = (x) => x * s + ox, Y = (y) => oy - y * s, S = { t: null, M: null, pos: null, use: null, N: null, dead: null, sel: -1, dots: null, from: null, to: null, good: true, ghost: null, mat: '', swing: -1, load: null, fallen: null, tick: null, dirty: true, dim: true };
   const size = () => { const r = canvas.getBoundingClientRect(); W = r.width; H = r.height; D = Math.min(2, devicePixelRatio || 1); canvas.width = back.width = Math.round(W * D); canvas.height = back.height = Math.round(H * D); key = ''; S.dirty = true; };
   // ---- landscape, drawn once for every position of the view
   function land() {
@@ -60,7 +60,7 @@ export function scene(canvas, { calm = false, plain = false } = {}) {
   const seg = (a, b, w, c, cap = 'round') => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = cap; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); };
   const LOOK = { wood: ['#8a5a2b', '#d79a56', '#edbf85'], steel: ['#33496b', '#7189ab', '#a9bbd4'], heavy: ['#24395c', '#516b92', '#8fa6c6'], cable: ['#1f2b40', '#46556e', '#7f8da3'], rope: ['#1f2b40', '#46556e', '#7f8da3'], deck: ['#3c4759', '#5d697c', '#8d99ab'] };
   const wide = (m) => Math.max(m === 'cable' ? 2.2 : 4.5, MAT[m].r * 2 * s * (m === 'heavy' ? 1.05 : 1.2));
-  function part(m, a, b, use, N, sel, faint) { const w = wide(m.m), c = LOOK[m.m]; if (faint) { g.setLineDash([w * 1.4, w * 1.6]); seg(a, b, Math.max(3, w * .7), 'rgba(40,100,232,.5)'); g.setLineDash([]); return; } if (sel) { seg(a, b, w + 12, 'rgba(40,140,255,.28)'); seg(a, b, w + 6, 'rgba(40,140,255,.55)'); }
+  function part(m, a, b, use, N, sel, faint) { const w = wide(m.m), c = LOOK[m.m]; if (faint) { const now = m.m === S.mat; g.setLineDash(m.m === 'cable' ? [9, 6] : [w * 1.4, w * 1.6]); seg(a, b, Math.max(now ? 4 : 3, w * .7), now ? 'rgba(124,58,237,.95)' : 'rgba(40,100,232,.32)'); g.setLineDash([]); return; } /* the outline: parts of the chosen material stand out */ if (sel) { seg(a, b, w + 12, 'rgba(40,140,255,.28)'); seg(a, b, w + 6, 'rgba(40,140,255,.55)'); }
     if (use == null) { seg(a, b, w + 2, c[0]); seg(a, b, w, c[1]); if (w > 5) seg(a, b, w * .3, c[2]); return; }
     const k = Math.min(1, Math.sqrt(use)), col = N > 0 ? COL.pull : COL.push, slack = (m.m === 'cable' || m.m === 'rope') && Math.abs(N) < 1; if (slack) { g.strokeStyle = '#8b97aa'; g.lineWidth = Math.max(1.5, w * .7); g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.quadraticCurveTo((X(a[0]) + X(b[0])) / 2, (Y(a[1]) + Y(b[1])) / 2 + s * .8, X(b[0]), Y(b[1])); g.stroke(); return; }
     if (use > .97) seg(a, b, w + 9, 'rgba(208,44,51,.35)'); seg(a, b, w + 2.5, mix(COL.idle, col, .55 + k * .3).replace('rgb', 'rgb')); seg(a, b, w, mix(COL.idle, col, .15 + k * .85)); if (w > 5) seg(a, b, w * .26, 'rgba(255,255,255,.4)');

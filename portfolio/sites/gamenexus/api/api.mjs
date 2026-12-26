@@ -221,7 +221,7 @@ export class Api {
       this.run('INSERT INTO links(provider, sub, user, name) VALUES (?, ?, ?, ?)', provider, sub, user.id, clean(name, 60));
     }
     if (user.banned) fail(403, 'banned');
-    return { redirect: back && back.startsWith('/') && !back.startsWith('//') ? back : '/', cookie: await this.start(user.id) };
+    return { redirect: back && /^\/(?![\/\\])[\w\-.\/?=&%#]*$/.test(back) ? back : '/', cookie: await this.start(user.id) };
   }
 
   // ---------- Steam (OpenID 2.0: no key needed; Steam itself confirms the answer) ----------
