@@ -102,7 +102,7 @@ export default {
   "old": "Les plus vieux du registre",
   "tall": "Les plus hauts",
   "per": "Pour {n} bâtiments, le registre donne seulement une période, pas une année. Ils apparaissent à la fin de celle-ci.",
-  "unk": "L'année de {n} bâtiments est inconnue : ils sont dessinés en rouge foncé."
+  "unk": "L'année de {n} bâtiments est inconnue : ils sont dessinés en gris."
  },
  "about": {
   "amsterdam": "La ceinture de canaux a été aménagée au 17e siècle et la plupart de ses maisons sont toujours debout. La vague suivante est survenue après 1870, quand la ville a dépassé ses anciennes limites.",

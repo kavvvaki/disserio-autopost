@@ -102,7 +102,7 @@ export default {
   "old": "Älteste im Register",
   "tall": "Höchste",
   "per": "Für {n} Gebäude gibt das Register nur einen Zeitraum an, kein Jahr. Sie erscheinen am Ende dieses Zeitraums.",
-  "unk": "Das Baujahr von {n} Gebäuden ist unbekannt: Sie sind dunkelrot gezeichnet."
+  "unk": "Das Baujahr von {n} Gebäuden ist unbekannt: Sie sind grau gezeichnet."
  },
  "about": {
   "amsterdam": "Der Grachtengürtel wurde im 17. Jahrhundert angelegt, und die meisten Häuser stehen noch. Die nächste große Welle kam nach 1870, als die Stadt über ihre alten Grenzen hinauswuchs.",
