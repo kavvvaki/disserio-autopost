@@ -14,6 +14,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Dictyostelium_discoideum_06.jpg"
 },
+"life/anemone": {
+"by": "Smithsonian Environmental Research Center",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Nematostella_vectensis_(I1419)_999_(30695685804).jpg"
+},
 "life/ant": {
 "by": "Carlos Delgado",
 "lic": "CC BY-SA 3.0",
@@ -23,6 +28,11 @@
 "by": "Uoaei1",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Malus_domestica_Mitterbach_20221027_02.jpg"
+},
+"life/armadillo": {
+"by": "Enrique González",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Tatu_(dasypus_novemcinctus),_Uruguay,_2020.jpg"
 },
 "life/avocado": {
 "by": "B.navez",
@@ -34,15 +44,35 @@
 "lic": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_(6337857516).jpg"
 },
+"life/baboon": {
+"by": "Giles Laurent",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:044_Olive_baboon_with_baby_on_the_back_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+},
+"life/bacterium": {
+"by": "NIAID",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg"
+},
 "life/bamboo": {
 "by": "Jules Verne Times Two",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Bamboo_(Phyllostachys_edulis),_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian,_Lisbon,_Portugal_julesvernex2.jpg"
 },
+"life/banana": {
+"by": "Forest &amp; Kim Starr",
+"lic": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Starr_050407-6297_Musa_sp..jpg"
+},
 "life/bat": {
 "by": "Jakub Hałun",
 "lic": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Pteropus_in_the_Singapore_Zoo,_20240206_0948_6316.jpg"
+},
+"life/bear": {
+"by": "Robert F. Tobler",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg"
 },
 "life/beaver": {
 "by": "NasserHalaweh",
@@ -69,6 +99,31 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Japanese_Buckwheat_Flower.JPG"
 },
+"life/butterfly": {
+"by": "Robek",
+"lic": "CC BY 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Papilio_demoleus_butterfly.jpg"
+},
+"life/cabbage": {
+"by": "Elrond",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Rotkohl_(Brassica_oleracea_convar).JPG"
+},
+"life/cactus": {
+"by": "Zeynel Cebeci",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hint_inciri_-_Indian_fig_-_Opuntia_ficus-indica_01.JPG"
+},
+"life/camel": {
+"by": "Jjron",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg"
+},
+"life/cannabis": {
+"by": "Chmee2",
+"lic": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cannabis_sativa_plant_(4).JPG"
+},
 "life/capuchin": {
 "by": "Hobbyfotowiki",
 "lic": "CC0",
@@ -84,6 +139,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Daucus-carota-Sitia-Crete-Greece.jpg"
 },
+"life/cat": {
+"by": "Alvesgaspar",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg"
+},
 "life/centipede": {
 "by": "J. Roe",
 "lic": "CC BY 4.0",
@@ -93,6 +153,26 @@
 "by": "Benny Trapp",
 "lic": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:BennyTrapp_Chamaeleo_chamaeleon_Samos_Griechenland.jpg"
+},
+"life/champignon": {
+"by": "0x010C",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:2016-01_Agaricus_bisporus_07.jpg"
+},
+"life/cherry": {
+"by": "Benjamin Gimmel, BenHur",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fr%C3%BChling_bl%C3%BChender_Kirschenbaum.jpg"
+},
+"life/chicken": {
+"by": "dhfischer",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Gallus_gallus,_Khao_Yai_Lam_Ta_Khong,_Thailand_477443293.jpg"
+},
+"life/chimp": {
+"by": "Giles Laurent",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:013_Alpha_male_chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg"
 },
 "life/chlorella": {
 "by": "ja:User:NEON / User:NEON_ja",
@@ -109,15 +189,40 @@
 "lic": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Naja-naja-kobra-kopf.jpg"
 },
+"life/cockroach": {
+"by": "Lmbuga",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Blattodea._Cascuda._Santiago_de_Compostela_1.jpg"
+},
 "life/cocoa": {
 "by": "Bernard Gagnon",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Theobroma_cacao_fruit.jpg"
 },
+"life/coconut": {
+"by": "Ivar Leidus",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Coconuts_-_single_and_cracked_open.jpg"
+},
+"life/coelacanth": {
+"by": "JaffaFalcon",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Comoran_Coelacanth_Latimeria_chalumnae_Comoros_Pavilion_Expo_2020_Dubai_Photo_by_Prof_Dr_Norman_Ali_Khalaf.jpg"
+},
+"life/coffee": {
+"by": "Kızıldeniz",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Coffea_arabica_3.jpg"
+},
 "life/comb": {
 "by": "Vidar A from Gozo, Malta",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Mnemiopsis_leidyi_-_Oslofjord,_Norway.jpg"
+},
+"life/coral": {
+"by": "",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Brain_coral.jpg"
 },
 "life/cotton": {
 "by": "Krzysztof Ziarnek, Kenraiz",
@@ -134,15 +239,35 @@
 "lic": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Crabe_marbr%C3%A9_(Pachygrapsus_marmoratus)_Takelsa.jpg"
 },
+"life/crocodile": {
+"by": "Tomascastelazo",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Crocodylus_acutus_in_la_manzanilla_2.jpg"
+},
 "life/crow": {
 "by": "Frank Schulenburg",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Corvus_corax_clarionensis,_Point_Reyes_National_Seashore.jpg"
 },
+"life/cucumber": {
+"by": "Dr. Jan Hinrichs-Berger, Landwirtschaftliches Technologiezentrum Augustenberg, K",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus_-_St%C3%A4ngelbrand_-_Stagonosporopsis_cucurbitacearum-1-Hinrichs-Berger.jpg"
+},
+"life/cucumbersea": {
+"by": "Diego Delso",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pepino_de_mar_negro_(Holothuria_forskali),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2021-09-10,_DD_59.jpg"
+},
 "life/cuttlefish": {
 "by": "Diego Delso",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Sepia_com%C3%BAn_(Sepia_officinalis),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_62.jpg"
+},
+"life/dandelion": {
+"by": "Petar Milošević",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_side_makro.jpg"
 },
 "life/deer": {
 "by": "Lviatour",
@@ -154,10 +279,25 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Sarcophilus_harrisii_taranna.jpg"
 },
+"life/dog": {
+"by": "Patrick Alexander from Las Cruces, NM",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Canis_lupus_familiaris_-_Flickr_-_aspidoscelis.jpg"
+},
+"life/dolphin": {
+"by": "Giles Laurent",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:010_Atlantic_bottlenose_dolphin_jumping_at_Pelican_point_Photo_by_Giles_Laurent.jpg"
+},
 "life/donkey": {
 "by": "Lilly M",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Equus_asinus_Kadzid%C5%82owo_001.jpg"
+},
+"life/dragonfly": {
+"by": "Tim Bekaert",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Orthetrum_cancellatum.jpg"
 },
 "life/duck": {
 "by": "Acarpentier",
@@ -174,15 +314,30 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Lumbricus_terrestris_(26559560801).jpg"
 },
+"life/echidna": {
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Short-beaked_echidna_(Tachyglossus_aculeatus_setosus)_Scottsdale.jpg"
+},
 "life/eel": {
 "by": "NasserHalaweh",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Anguillidae_Anguilla_anguilla_1.jpg"
 },
+"life/elephant": {
+"by": "Diego Delso",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Elefante_africano_de_sabana_(Loxodonta_africana),_parque_nacional_de_Amboseli,_Kenia,_2024-05-22,_DD_07.jpg"
+},
 "life/falcon": {
 "by": "Carlos Delgado",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_-_01.jpg"
+},
+"life/fern": {
+"by": "Johannes Reimer",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Polypodiopsida_2.jpg"
 },
 "life/flamingo": {
 "by": "Diego Delso",
@@ -199,6 +354,11 @@
 "lic": "CC BY 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:R%C3%B8d_r%C3%A6v_(Vulpes_vulpes).jpg"
 },
+"life/frog": {
+"by": "LiquidGhoul",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Australia_green_tree_frog_(Litoria_caerulea)_crop.jpg"
+},
 "life/garlic": {
 "by": "Ivar Leidus",
 "lic": "CC BY-SA 4.0",
@@ -214,6 +374,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fhandgibbon_(Hylobates_lar).jpg"
 },
+"life/ginkgo": {
+"by": "Franz van Duns",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_leaves_in_radial_arrangement_-_2019-10-25_focus_stack.jpg"
+},
 "life/giraffe": {
 "by": "Hans Hillewaert",
 "lic": "CC BY-SA 4.0",
@@ -223,6 +388,11 @@
 "by": "Anil Öztas",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Capra_aegagrus_hircus,_Neuss_(DE)_--_2023_--_0012.jpg"
+},
+"life/goldfish": {
+"by": "George Chernilevsky",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Carassius_wild_golden_fish_2013_G1.jpg"
 },
 "life/goose": {
 "by": "Diego Delso",
@@ -254,6 +424,26 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Lepus_europaeus_(Uitkerke).jpg"
 },
+"life/hedgehog": {
+"by": "Michael Gäbler",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_(Linnaeus,_1758).jpg"
+},
+"life/hippo": {
+"by": "Diego Delso",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hipop%C3%B3tamo_(Hippopotamus_amphibius),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_82.jpg"
+},
+"life/horse": {
+"by": "Kieran Roy Powell",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pembrokeshire_Equus_caballus.jpg"
+},
+"life/horseshoe": {
+"by": "Kaldari",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Atlantic_horseshoe_crab_(Limulus_polyphemus).jpg"
+},
 "life/hummingbird": {
 "by": "Charles J. Sharp",
 "lic": "CC BY-SA 4.0",
@@ -274,10 +464,30 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:190_Rock_hyrax_family_in_Damaraland_Photo_by_Giles_Laurent.jpg"
 },
+"life/jellyfish": {
+"by": "W.carter",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Lion%27s_mane_jellyfish_in_Gullmarn_fjord_at_S%C3%A4mstad_8.jpg"
+},
+"life/kangaroo": {
+"by": "JJ Harrison (https://www.jjharrison.com.au/)",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Macropus_giganteus_-_Brunkerville.jpg"
+},
+"life/kelp": {
+"by": "Olivier Barbaroux",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Algues_brunes_(Laminaria_digitata)_(Ifremer_00532-64355).jpg"
+},
 "life/kiwi": {
 "by": "Glen Fergus",
 "lic": "CC BY-SA 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:Tokoeka.jpg"
+},
+"life/koala": {
+"by": "Diliff",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg"
 },
 "life/komodo": {
 "by": "Charles J. Sharp",
@@ -289,6 +499,11 @@
 "lic": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Siebenpunkt-Marienk%C3%A4fer_(Coccinella_septempunctata)_auf_Bl%C3%BCte_im_FFH-Gebiet_%22Viernheimer_Waldheide_und_angrenzende_Fl%C3%A4chen%22.jpg"
 },
+"life/lamprey": {
+"by": "Stephanie Tran",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Petromyzon_marinus_282284066.jpg"
+},
 "life/lavender": {
 "by": "Andrey Butko",
 "lic": "CC BY-SA 3.0",
@@ -298,6 +513,11 @@
 "by": "EvanBaldonado",
 "lic": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:European_medicinal_leech_(Hirudo_medicinalis)_at_the_California_Academy_of_Sciences_01.jpg"
+},
+"life/lemur": {
+"by": "Richard Bartz, Munich aka Makro Freak",
+"lic": "CC BY-SA 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Katta_Lemur_catta.jpg"
 },
 "life/lion": {
 "by": "Charles J. Sharp",
@@ -329,10 +549,30 @@
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Neoceratodus_forsteri_20220508_b.jpg"
 },
+"life/macaque": {
+"by": "Frank Schulenburg",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Kopfstudie_eines_Japanmakaken_(Macaca_fuscata)_im_Jigokudani_Yaen_K%C5%8Den,_Japan.jpg"
+},
+"life/maize": {
+"by": "Roger Culos",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Zea_mays_%27Ottofile_giallo_Tortonese%27_MHNT.BOT.2015.34.1.jpg"
+},
+"life/malaria": {
+"by": "Microrao",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Plasmodium_falciparum_gametocyte.jpg"
+},
 "life/manatee": {
 "by": "Galen Rathbun",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg"
+},
+"life/mango": {
+"by": "Ivar Leidus",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
 },
 "life/mantis": {
 "by": "Charles J. Sharp",
@@ -344,15 +584,35 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Lamiaceae_Mentha_spicata_1.jpg"
 },
+"life/mole": {
+"by": "Didier Descouens",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Talpa_europaea_MHNT_Tete.jpg"
+},
+"life/moose": {
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Elk_(Alces_alces_alces)_female_Oppdal.jpg"
+},
 "life/mosquito": {
 "by": "CDC / James D. Gathany",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
 },
+"life/moss": {
+"by": "Mænsard vokser",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Muschio_Bryophyta_in_Val_Vigezzo_-_Toceno_VCO,_Piedmont,_Italy_2020-09-12.jpg"
+},
 "life/mouse": {
 "by": "Dion Art",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C_(Mus_musculus),_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0.jpg"
+},
+"life/mushroom": {
+"by": "Dominicus Johannes Bergsma",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Vliegenzwam_(Amanita_muscaria)._Locatie_De_Famberhorst._27-09-2020_(d.j.b.).jpg"
 },
 "life/nautilus": {
 "by": "J. Baecker",
@@ -364,6 +624,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Een_solitaire_Eik_(Quercus)._Locatie._De_Famberhorst._26-04-2020._(actm.)_01.jpg"
 },
+"life/octopus": {
+"by": "H. Zell",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg"
+},
 "life/olive": {
 "by": "Christian Ferrer",
 "lic": "CC BY-SA 4.0",
@@ -373,6 +638,11 @@
 "by": "H. Zell",
 "lic": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Allium_cepa_viviparum_003.JPG"
+},
+"life/opossum": {
+"by": "Célio Moura Neto",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Monodelphis_domestica_175946692.jpg"
 },
 "life/orange": {
 "by": "Syrio",
@@ -394,10 +664,20 @@
 "lic": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_equestris_Surigao_type_(Schauer)_Rchb.f.-_Linnaea_22-_864_(1850)._20220507_112824.jpg"
 },
+"life/ostrich": {
+"by": "Wilfredo Rodríguez (Wilfredor)",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_(captive)_in_Jardim_Zool%C3%B3gico_de_Curitiba.jpg"
+},
 "life/otter": {
 "by": "Bernard Landgraf",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Fischotter,_Lutra_Lutra.JPG"
+},
+"life/owl": {
+"by": "Carlos Delgado",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_sibiricus_-_01.JPG"
 },
 "life/oyster": {
 "by": "Missvain",
@@ -409,6 +689,11 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Panda_g%C3%A9ant_(Ailuropoda_melanoleuca)_(1).jpg"
 },
+"life/pangolin": {
+"by": "Frendi Apen Irawan",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Trenggiling_Sunda_Sunda_Pangolin_Manis_javanica.jpg"
+},
 "life/paramecium": {
 "by": "DavidpBowman",
 "lic": "CC BY-SA 4.0",
@@ -419,6 +704,21 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Melopsittacus_undulatus_-_Vogelpark_Steinen_01.jpg"
 },
+"life/pea": {
+"by": "Rasbak",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Doperwt_rijserwt_peulen_Pisum_sativum.jpg"
+},
+"life/peanut": {
+"by": "Ivar Leidus",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg"
+},
+"life/penguin": {
+"by": "Grendelkhan",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Three_Aptenodytes_patagonicus_at_Edinburgh_Zoo_2.jpg"
+},
 "life/penicillium": {
 "by": "Convallaria majalis",
 "lic": "CC BY-SA 4.0",
@@ -428,6 +728,11 @@
 "by": "PierreSelim",
 "lic": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_var._Fiesta_-_MHNT.jpg"
+},
+"life/pigeon": {
+"by": "Lewis Hulbert",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Feral_pigeon_(Columba_livia_domestica),_2017-05-27.jpg"
 },
 "life/pike": {
 "by": "Jik jik",
@@ -464,6 +769,11 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:European_rabbit_(Oryctolagus_cuniculus)_kitten.jpg"
 },
+"life/raccoon": {
+"by": "Rhododendrites",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Raccoon_in_Central_Park_(35264).jpg"
+},
 "life/rat": {
 "by": "Chuck Homler d/b/a Focus On Wildlife",
 "lic": "CC BY-SA 4.0",
@@ -474,15 +784,30 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Giant_Manta_AdF.jpg"
 },
+"life/rhino": {
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:South-western_black_rhinoceros_(Diceros_bicornis_occidentalis)_female.jpg"
+},
 "life/rice": {
 "by": "Syariful Msth",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Oryza_sativa_L.jpg"
 },
+"life/rose": {
+"by": "Agnes Monkelbaan",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Bloem_van_een_Rosa_canina_01-06-2026._(actm.).jpg"
+},
 "life/roundworm": {
 "by": "Gannu03",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Caenorhabditis_elegans_under_a_light_microscope_02.jpg"
+},
+"life/salamander": {
+"by": "Petar Milošević",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fire_salamander_(Salamandra_Salamandra).jpg"
 },
 "life/salmon": {
 "by": "Hans-Petter Fjeld",
@@ -493,6 +818,16 @@
 "by": "George Chernilevsky",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Pandinus_imperator_2009_G1.jpg"
+},
+"life/seahorse": {
+"by": "Hans Hillewaert",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg"
+},
+"life/seal": {
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg"
 },
 "life/sequoia": {
 "by": "Krzysztof Ziarnek, Kenraiz",
@@ -509,10 +844,30 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Toften%C3%A4s_Naturreservat_Tj%C3%B6rn_2019_08_07_Ovis_aries_4.jpg"
 },
+"life/shrimp": {
+"by": "self",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Penaeus_monodon.jpg"
+},
+"life/sloth": {
+"by": "Stefan Laube (Tauchgurke)",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Bradypus.jpg"
+},
+"life/snail": {
+"by": "George Chernilevsky",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Helix_pomatia_2026_G1.jpg"
+},
 "life/snake": {
 "by": "Darius Bauzys",
 "lic": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:The_Grass_Snake_-_Natrix_natrix.jpg"
+},
+"life/sparrow": {
+"by": "Rhododendrites",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:House_sparrow_male_in_Prospect_Park_(53532).jpg"
 },
 "life/sperm": {
 "by": "Gabriel Barathieu",
@@ -544,6 +899,11 @@
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Sciurus_carolinensis_(gray_morph)_on_a_rock,_Jardin_universitaire_Roger-Van_den_Hende,_Quebec_City.jpg"
 },
+"life/stork": {
+"by": "Richard Bartz",
+"lic": "CC BY-SA 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:White_Stork_Wei%C3%9Fstorch_Ciconia_ciconia.jpg"
+},
 "life/strawberry": {
 "by": "Ermell",
 "lic": "CC BY-SA 4.0",
@@ -554,10 +914,20 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:St%C3%B6r_-_Sturgeon.jpg"
 },
+"life/sunflower": {
+"by": "böhringer friedrich",
+"lic": "CC BY-SA 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Sonnenblume_Helianthus_1.JPG"
+},
 "life/tapeworm": {
 "by": "Roberto J. Galindo",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Taenia_solium_scolex.JPG"
+},
+"life/tardigrade": {
+"by": "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Tard%C3%ADgrado_g%C3%A9nero_Milnesium.jpg"
 },
 "life/tarsier": {
 "by": "Kok Leng Yeo",
@@ -568,6 +938,11 @@
 "by": "AxelBoldt at en.wikipedia",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Csinensis.jpg"
+},
+"life/tick": {
+"by": "W.alter",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ixodes_ricinus_on_dry_grass.jpg"
 },
 "life/tiger": {
 "by": "Charles J. Sharp",
@@ -593,6 +968,11 @@
 "by": "Palauenc05",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Hermanni_boettgeri_Pag.jpg"
+},
+"life/treeshrew": {
+"by": "Donald Davesne",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Tupaia_belangeri_244672319.jpg"
 },
 "life/truffle": {
 "by": "Diego Delso",
@@ -629,10 +1009,35 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg"
 },
+"life/waterlily": {
+"by": "DerHexer",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Nymphaea_alba_in_Duisburg.jpg"
+},
+"life/watermelon": {
+"by": "Eiku",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Citrullus_lanatus_var._citroides_(Citre)_03_-_young_plant.jpg"
+},
 "life/whale": {
 "by": "Waielbi",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Balaenoptera_acutorostrata_-_Minke_whale_-_Horta.jpg"
+},
+"life/wheat": {
+"by": "User:Bluemoose",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Wheat_close-up.JPG"
+},
+"life/willow": {
+"by": "H. Zell",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Salix_alba_-_Lake_Constance.jpg"
+},
+"life/wolf": {
+"by": "Clément Bardot",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Loup_gris_(Canis_lupus_).jpg"
 },
 "life/woodlouse": {
 "by": "Michel Langeveld",
