@@ -1,7 +1,8 @@
+// Vietnamese. Machine translation checked by rules; made by tools/translate.mjs.
 export default {
  "myths": {
   "title": "Các lầm tưởng về bên trong Trái Đất, được kiểm chứng",
-  "d": "Lớp phủ có phải là dung nham? Lõi trong có lỏng không? Con người đã khoan tới lớp phủ chưa? Mười hai quan niệm phổ biến được đối chiếu với nguồn.",
+  "d": "Lớp manti là dung nham? Lõi trong là chất lỏng? Con người đã khoan tới lớp manti chưa? Mười hai quan niệm phổ biến được kiểm chứng qua các nguồn tài liệu.",
   "h": "Sự thật và lầm tưởng",
   "lead": "Hãy quyết định trước, sau đó mở câu trả lời. Mỗi câu trả lời đều có nguồn dẫn.",
   "myth": "Lầm tưởng",
@@ -14,8 +15,8 @@ export default {
   "all": "Tất cả",
   "items": [
    [
-    "Lớp phủ là một đại dương dung nham",
-    "Lớp phủ là đá rắn. Sóng S của động đất truyền qua được lớp phủ, mà sóng này không thể đi qua chất lỏng. Qua hàng triệu năm, đá chảy rất chậm và chỉ những phần nhỏ bị nóng chảy."
+    "Lớp manti là một đại dương dung nham",
+    "Lớp manti là đá rắn. Sóng S của động đất truyền qua nó, trong khi chúng không thể truyền qua chất lỏng. Qua hàng triệu năm, đá chảy dần và chỉ có một phần nhỏ bị nóng chảy."
    ],
    [
     "Nhân trong ở trạng thái lỏng",
@@ -55,7 +56,7 @@ export default {
    ],
    [
     "Âm thanh của địa ngục đã được ghi lại trong lỗ khoan Kola",
-    "Bản ghi âm nổi tiếng là một trò đùa từ cuối những năm 1980. Không có micro nào có thể sống sót ở đáy, và dự án đã bị đóng cửa vì thiếu kinh phí cũng như quá nóng."
+    "Bản ghi âm nổi tiếng đó là một trò lừa đảo vào cuối những năm 1980. Không có micrô nào có thể tồn tại ở dưới đáy, và dự án đã bị đóng cửa do thiếu kinh phí và nhiệt độ quá cao."
    ],
    [
     "Nếu bạn đào xuyên qua Trái Đất, bạn sẽ trồi lên ở Trung Quốc",
@@ -204,7 +205,7 @@ export default {
     "Độ sâu mà tốc độ sóng động đất thay đổi đột ngột."
    ],
    [
-    "Đinamô",
+    "Dynamo",
     "Quá trình biến chuyển động của kim loại thành từ trường."
    ],
    [
@@ -288,7 +289,7 @@ export default {
     "Mô hình Trái Đất từ năm 1981: mật độ và tốc độ sóng ở mọi độ sâu."
    ],
    [
-    "Rin-gụ-dít",
+    "Ringwoodite",
     "Một dạng ô-li-vin màu xanh đậm ở độ sâu từ 520 đến 660 km."
    ],
    [
@@ -388,10 +389,10 @@ export default {
   "state": "Trạng thái",
   "temp": "Nhiệt độ, °C",
   "made7": [
-   "đá granit, đá gơn-ní, đá bazan, đá gabro",
+   "granite, gneiss, bazan, gabbro",
    "đá pẹ-ri-đốt chứa ô-li-vin",
-   "vát-xli-ít, rin-gụ-dít",
-   "chủ yếu là brít-ma-nít",
+   "wadsleyite, ringwoodite",
+   "chủ yếu là bridgmanite",
    "sắt, niken, các nguyên tố nhẹ",
    "sắt, niken"
   ],
