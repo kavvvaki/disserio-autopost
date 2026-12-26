@@ -75,17 +75,17 @@ export default {
  "photo": {
   "by": "Foto",
   "kola": "La bocca chiusa del pozzo di Kola. Il numero è la sua profondità in metri.",
-  "strata": "Strati di roccia nel Grand Canyon. Le rocce inclinate in basso sono molto più antiche di quelle piatte sopra.",
+  "strata": "Strati di roccia nel Grand Canyon. Le rocce inferiori inclinate sono molto più antiche di quelle piatte sopra.",
   "gabbro": "Gabbro, la roccia della crosta inferiore.",
-  "ship": "JOIDES Resolution, una nave che ha perforato il fondo dell’oceano per la scienza.",
-  "peridotite": "Un pezzo di mantello nella lava nera. I granelli verdi sono olivina.",
+  "ship": "JOIDES Resolution, una nave che ha perforato il fondo oceanico per la scienza.",
+  "peridotite": "Un pezzo del mantello in roccia scura. I grani verdi sono olivina.",
   "olivine": "Un grande cristallo di olivina.",
-  "diamond": "Un diamante nella kimberlite, la roccia che lo ha portato in superficie.",
-  "press": "Una delle prime presse a diamanti. Questi strumenti ripetono la pressione delle profondità della Terra.",
-  "pallasite": "Una meteorite pallasite: ferro con cristalli di olivina. Forse viene dal bordo del nucleo di un piccolo pianeta distrutto.",
-  "aurora": "Un’aurora vista dall’orbita. Il campo magnetico guida le particelle del Sole verso i poli.",
-  "lehmann": "Inge Lehmann, che scoprì il nucleo interno.",
-  "iron": "L’interno di una meteorite di ferro, lucidata e trattata con acido."
+  "diamond": "Un diamante in kimberlite, la roccia che lo ha portato in superficie.",
+  "press": "Un vecchio torchio per diamanti. Tali dispositivi replicano la pressione della Terra profonda.",
+  "pallasite": "Un meteorite pallasite: ferro con cristalli di olivina. Potrebbe provenire dal bordo del nucleo di un piccolo pianeta distrutto.",
+  "aurora": "Un'aurora vista dall'orbita. Il campo magnetico guida le particelle del Sole verso i poli.",
+  "lehmann": "Inge Lehmann, che ha scoperto il nucleo interno.",
+  "iron": "L'interno di un meteorite di ferro dopo lucidatura e acidatura."
  },
  "method": {
   "obs": "Misurato direttamente",
@@ -525,25 +525,25 @@ export default {
     "realNo": "L'elenco dei terremoti recenti non è stato caricato. Scegli invece una città.",
     "run": "Avvia il terremoto",
     "stop": "Pausa",
-    "p": "P-wave",
-    "s": "S-wave",
-    "pAt": "La P-wave arriva dopo",
-    "sAt": "La S-wave arriva dopo",
+    "p": "Ondata P",
+    "s": "Ondata S",
+    "pAt": "L'ondata P arriva dopo",
+    "sAt": "L'ondata S arriva dopo",
     "no": "non arriva direttamente",
     "dist": "Distanza",
-    "shP": "Zona d'ombra delle P-wave: le P-wave dirette non arrivano qui",
-    "shS": "Zona d'ombra delle S-wave: il nucleo esterno liquido blocca le S-wave",
+    "shP": "Ombra P: le onde P dirette non arrivano qui",
+    "shS": "Ombra S: il nucleo esterno ferma le onde S",
     "trace": "Cosa registra la stazione",
-    "weak": "Qui arriva solo un’onda debole, deviata dal nucleo interno, dopo {t}. Così è stato scoperto il nucleo interno.",
+    "weak": "Qui arriva solo una debole onda deviata dal nucleo interno, dopo {t}. Così è stato scoperto il nucleo interno.",
     "deg": "{n} gradi attorno alla Terra, {km}",
     "time": "{m} min {s} s dopo il sisma",
     "n1": [
      "Due tipi di onde",
-     "Le P-wave comprimono e dilatano la roccia, come il suono. Possono attraversare qualsiasi cosa. Le S-wave la scuotono lateralmente e sono più lente. Non possono attraversare un liquido."
+     "Le onde P spingono e tirano la roccia, come il suono. Passano attraverso qualsiasi cosa. Le onde S la scuotono lateralmente e sono più lente. Non possono passare attraverso il nucleo esterno."
     ],
     "n2": [
      "Perché c'è un'ombra",
-     "Oltre circa 103 gradi le S-wave scompaiono: il nucleo esterno è liquido. Le P-wave vengono deviate dal nucleo e lasciano un anello vuoto tra circa 103 e 143 gradi. È così che è stato scoperto il nucleo."
+     "Oltre circa 100 gradi le onde S scompaiono: il nucleo esterno è fluido. Le onde P vengono deviate dal nucleo e lasciano un anello vuoto tra circa 100 e 143 gradi. Così è stato scoperto il nucleo."
     ],
     "n3": [
      "Cosa è stato semplificato",
