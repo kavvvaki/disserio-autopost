@@ -88,6 +88,8 @@ export default {
   "zin": "Inzoomen",
   "zout": "Uitzoomen",
   "fit": "Toon alles",
+  "full": "Volledig scherm",
+  "outline": "Omtrek van de oplossing",
   "grid": "Rasterstap",
   "pier": "Steunpunt",
   "pierT": "Staat op de rivierbodem. Druk op een punt onder de weg.",

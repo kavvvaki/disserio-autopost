@@ -88,6 +88,8 @@ export default {
   "zin": "Perbesar",
   "zout": "Perkecil",
   "fit": "Tampilkan semua",
+  "full": "Layar penuh",
+  "outline": "Garis bentuk solusi",
   "grid": "Langkah kisi",
   "pier": "Pilar",
   "pierT": "Berdiri di dasar sungai. Tekan titik di bawah jalan.",

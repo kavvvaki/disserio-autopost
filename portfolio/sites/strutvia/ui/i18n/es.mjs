@@ -88,6 +88,8 @@ export default {
   "zin": "Acercar",
   "zout": "Alejar",
   "fit": "Ver todo",
+  "full": "Pantalla completa",
+  "outline": "Contorno de la solución",
   "grid": "Paso de rejilla",
   "pier": "Apoyo",
   "pierT": "Se apoya en el lecho del río. Pulsa un punto debajo de la carretera.",

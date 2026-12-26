@@ -88,6 +88,8 @@ export default {
   "zin": "放大",
   "zout": "缩小",
   "fit": "显示全部",
+  "full": "全屏",
+  "outline": "答案轮廓",
   "grid": "网格步长",
   "pier": "支墩",
   "pierT": "立在河床上。点击道路下方的点。",

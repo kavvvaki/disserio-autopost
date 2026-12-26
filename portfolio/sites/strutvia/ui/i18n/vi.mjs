@@ -88,6 +88,8 @@ export default {
   "zin": "Phóng to",
   "zout": "Thu nhỏ",
   "fit": "Hiện toàn bộ",
+  "full": "Toàn màn hình",
+  "outline": "Đường nét lời giải",
   "grid": "Bước lưới",
   "pier": "Trụ",
   "pierT": "Đứng dưới đáy sông. Nhấn một điểm bên dưới mặt đường.",

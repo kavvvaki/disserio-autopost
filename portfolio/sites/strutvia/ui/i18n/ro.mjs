@@ -88,6 +88,8 @@ export default {
   "zin": "Zoom in",
   "zout": "Zoom out",
   "fit": "Afișează tot",
+  "full": "Ecran complet",
+  "outline": "Conturul soluției",
   "grid": "Pas grilă",
   "pier": "Sprijin",
   "pierT": "Stă pe fundul râului. Apasă un punct sub drum.",

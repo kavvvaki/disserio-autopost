@@ -88,6 +88,8 @@ export default {
   "zin": "Ingrandisci",
   "zout": "Rimpicciolisci",
   "fit": "Mostra tutto",
+  "full": "Schermo intero",
+  "outline": "Contorno della soluzione",
   "grid": "Passo griglia",
   "pier": "Appoggio",
   "pierT": "Poggia sul letto del fiume. Premi un punto sotto la strada.",

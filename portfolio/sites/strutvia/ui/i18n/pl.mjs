@@ -88,6 +88,8 @@ export default {
   "zin": "Powiększ",
   "zout": "Pomniejsz",
   "fit": "Pokaż wszystko",
+  "full": "Pełny ekran",
+  "outline": "Zarys rozwiązania",
   "grid": "Krok siatki",
   "pier": "Opora",
   "pierT": "Stoi na dnie. Kliknij punkt poniżej drogi.",

@@ -88,6 +88,8 @@ export default {
   "zin": "Vergrößern",
   "zout": "Verkleinern",
   "fit": "Alles zeigen",
+  "full": "Vollbild",
+  "outline": "Umriss der Lösung",
   "grid": "Gitterschritt",
   "pier": "Stütze",
   "pierT": "Steht auf dem Flussbett. Drücke einen Punkt unter der Straße.",
