@@ -125,7 +125,7 @@ export default {
  },
  "guess": {
   "title": "Adivina la edad de un edificio: un juego en 3D",
-  "description": "Ocho edificios reales de Ámsterdam, Róterdam, Manhattan y París sin colores. ¿Puedes saber cuándo se construyeron?",
+  "description": "Ocho casas reales de Ámsterdam, París, Manhattan y otras 46 ciudades, sin colores. ¿Adivina cuándo se construyeron?",
   "h": "¿Cuándo se construyó?",
   "q": "Casa {i} de {n}",
   "yes": "Correcto",

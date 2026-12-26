@@ -125,7 +125,7 @@ export default {
  },
  "guess": {
   "title": "Adivinhe a idade de um edifício: um quiz em 3D",
-  "description": "Oito edifícios reais de Amsterdã, Roterdã, Manhattan e Paris sem cores. Você consegue dizer quando foram construídos?",
+  "description": "Oito casas reais de Amsterdã, Paris, Manhattan e mais 46 cidades, sem cores. Consegue adivinhar quando foram construídas?",
   "h": "Quando foi construído?",
   "q": "Casa {i} de {n}",
   "yes": "Certo",

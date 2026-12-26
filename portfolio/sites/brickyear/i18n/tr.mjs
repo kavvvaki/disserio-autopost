@@ -125,7 +125,7 @@ export default {
  },
  "guess": {
   "title": "Bir binanın yaşını tahmin edin: 3D bilgi yarışması",
-  "description": "Amsterdam, Rotterdam, Manhattan ve Paris'ten renksiz sekiz gerçek bina. Ne zaman inşa edildiklerini tahmin edebilir misiniz?",
+  "description": "Amsterdam, Paris, Manhattan ve 46 şehirden sekiz gerçek ev, renksiz. Ne zaman yapıldıklarını tahmin edebilir misiniz?",
   "h": "Ne zaman inşa edildi?",
   "q": "{n} binadan {i}. bina",
   "yes": "Doğru",
