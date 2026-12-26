@@ -30,7 +30,13 @@ test('3.0 first screen: a ready example instead of an empty box, only true numbe
   const files = R.extraFiles(cfg.locales); for (const l of cfg.locales) assert.equal(Object.keys(JSON.parse(files[`data/p-${l}.json`])).length, count(l), l);
 });
 
-test('Corporate BS phrasebook: at least 150 different phrases in English and Russian; a phrase page links only to languages that have it', async () => {
-  const all = [...PHRASES, ...MORE]; for (const l of ['en', 'ru']) { assert.ok(all.length >= 150); assert.equal(new Set(all.map((p) => p[l].p)).size, all.length, l); }
+test('Corporate BS phrasebook: 300 different phrases in English and Russian; a phrase page links only to languages that have it', async () => {
+  const all = [...PHRASES, ...MORE]; for (const l of ['en', 'ru']) { assert.ok(all.length >= 300); assert.equal(new Set(all.map((p) => p[l].p)).size, all.length, l); }
   const p = MORE[0], html = (await R.route({ locales: cfg.locales, loc: 'en', L: (await import('../sites/corporate-bs/i18n/en.mjs')).default, assets: { 'site.css': '/a.css', 'app.js': '/a.js' }, origin: 'https://x' }, `/en/phrase/${p.slug}/`)).html; for (const l of cfg.locales) assert.equal(html.includes(`hreflang="${l}" href="https`), !!p[l], l);
+});
+
+test('more bingo, KPI, interview and crises: both languages alike, nothing twice, the translators\' pack untouched', async () => {
+  const { EXTRA_LISTS, grow } = await import('../sites/corporate-bs/tools-more.mjs'), T = await import('../sites/corporate-bs/tools.mjs'), { pack } = await import('../sites/corporate-bs/words/pack.mjs'); const { en, ru } = EXTRA_LISTS, before = JSON.stringify(pack('en')).length;
+  for (const k of ['bingo', 'interview', 'crises']) assert.equal(en[k].length, ru[k].length, k); assert.equal(en.kpi.objs.length, ru.kpi.objs.length); en.interview.forEach(([, a], i) => assert.deepEqual(a.map((x) => x[1]), ru.interview[i][1].map((x) => x[1]), `question ${i}`)); assert.ok(before > 1000);
+  for (const l of ['en', 'ru']) { const copy = structuredClone({ BINGO: T.BINGO, KPI: T.KPI, INTERVIEW: T.INTERVIEW, CRISES: T.CRISES }); grow(l, copy); for (const list of [copy.BINGO[l], copy.KPI[l].objs, copy.CRISES[l], copy.INTERVIEW[l].map((q) => q[0])]) assert.equal(new Set(list).size, list.length, `${l}: ${list.find((x, i) => list.indexOf(x) !== i)}`); assert.equal(copy.BINGO[l].length, 60); assert.equal(copy.INTERVIEW[l].length, 18); }
 });

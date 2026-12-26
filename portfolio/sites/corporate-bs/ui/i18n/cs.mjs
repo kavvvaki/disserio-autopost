@@ -26,7 +26,7 @@ export default {
   "count": "{n} z {max}",
   "answerIn": "Jazyk odpovědi",
   "why": "Proč si to myslíme",
-  "whyNone": "Nenalezdli jsme žádnou známou frázi, takže jde o odhad podle celkového tónu.",
+  "whyNone": "Nenalezli jsme žádnou známou frázi, takže jde o odhad podle celkového tónu.",
   "how": "Jak to počítáme",
   "method": "Ostrost je váha nejsilnější rozpoznané fráze. Mlha je podíl slov, která nic neslibují. Obě jsou satirické a neměří skutečného člověka.",
   "polite": "Zdvořile",

@@ -3,7 +3,7 @@ export default {
  "hero": {
   "badge": "Överlevnadskit för kontoret",
   "h1": "Vi översätter företagsspråk till",
-  "accent": "människa",
+  "accent": "mänskligt språk",
   "lead": "Vi avkodar vaga meddelanden, visar den verkliga betydelsen och hjälper dig att svara utan onödigt drama.",
   "start": "Börja översätta",
   "all": "Alla verktyg",
@@ -35,7 +35,7 @@ export default {
   "askThem": "Bra frågor att ställa",
   "privacy": "Texten stannar i din webbläsare. Vi får inte se den.",
   "corpPh": "Säg det med vanliga ord. Till exempel: Jag vill inte göra det här",
-  "corpOut": "Närmaste kontorsfraserna",
+  "corpOut": "Närmaste kontorsfraser",
   "corpNone": "Inget liknande än så länge. Försök med kortare och enklare ord.",
   "toCorpGo": "Gör det till företagssnack"
  },
