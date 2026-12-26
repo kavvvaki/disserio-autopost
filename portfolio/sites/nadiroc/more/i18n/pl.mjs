@@ -26,7 +26,7 @@ export default {
   "bar": "Główne warstwy",
   "four": [
    "Skorupa",
-   "Mantia",
+   "Płaszcz",
    "Jądro zewnętrzne",
    "Jądro wewnętrzne"
   ]
@@ -74,16 +74,16 @@ export default {
  },
  "photo": {
   "by": "Zdjęcie",
-  "kola": "Zamknięty wylot odwiertu na Półwyspie Kolskim. Liczba to jego głębokość w metrach.",
-  "strata": "Warstwy skał w Wielkim Kanionie. Pochylone skały na dole są znacznie starsze niż płaskie u góry.",
-  "gabbro": "Gabro, skała dolnej skorupy.",
-  "ship": "JOIDES Resolution, statek, który wiercił dno oceanu dla nauki.",
-  "peridotite": "Kawałek płaszcza w czarnej lawie. Zielone ziarna to oliwin.",
+  "kola": "Zamknięty wlot odwiertu Kola. Liczba to jego głębokość w metrach.",
+  "strata": "Warstwy skalne w Wielkim Kanionie. Pochylone dolne skały są znacznie starsze niż płaskie górne.",
+  "gabbro": "Gabbro, skała dolnej skorupy.",
+  "ship": "JOIDES Resolution, statek, który wiercił w dnie oceanu do celów naukowych.",
+  "peridotite": "Kawałek płaszcza w czarnej skalnej masie. Zielone ziarna to oliwin.",
   "olivine": "Duży kryształ oliwinu.",
-  "diamond": "Diament w kimberlicie, skale, która wyniosła go w górę.",
-  "press": "Jedna z pierwszych pras diamentowych. Takie urządzenia odtwarzają ciśnienie głębi Ziemi.",
-  "pallasite": "Meteoryt pallasyt: żelazo z kryształami oliwinu. Być może pochodzi z brzegu jądra małej, zniszczonej planety.",
-  "aurora": "Zorza polarna widziana z orbity. Pole magnetyczne prowadzi cząstki ze Słońca ku biegunom.",
+  "diamond": "Diament w kimberlicie, skale, która wyniosła go na powierzchnię.",
+  "press": "Wczesna prasa diamentowa. Takie urządzenia odtwarzają ciśnienie wnętrza Ziemi.",
+  "pallasite": "Niezwykły meteoryt pallasyt: żelazo z kryształami oliwinu. Pochodzi prawdopodobnie z pobrzeża jądra małej zniszczonej planety.",
+  "aurora": "Zorza polarna widziana z orbity. Pole magnetyczne kieruje cząstki ze Słońca do biegunów.",
   "lehmann": "Inge Lehmann, która odkryła jądro wewnętrzne.",
   "iron": "Wnętrze meteorytu żelaznego po wypolerowaniu i wytrawieniu."
  },
@@ -113,7 +113,7 @@ export default {
    "h": "Powierzchnia",
    "t": "Trawa, cienka warstwa gleby i skała tuż pod nią. Całe życie, jakie widziałeś, mieści się w tej linii.",
    "easy": "Stoisz na ziemi. Pod trawą znajduje się gleba, a pod glebą skała.",
-   "deep": "Gleba ma zazwyczaj mniej niż dwa metry głębokości. Powstaje, gdy skała ulega rozdrobnieniu i mieszka się z martwymi szczątkami roślin, wodą oraz powietrzem. Mikroby żyją znacznie głębiej: znaleziono je w szczelinach na głębokości kilku kilometrów.",
+   "deep": "Gleba ma zazwyczaj mniej niż dwa metry głębokości. Powstaje, gdy skała ulega rozdrobnieniu i miesza się z martwymi szczątkami roślin, wodą oraz powietrzem. Mikroby żyją znacznie głębiej: znaleziono je w szczelinach na głębokości kilku kilometrów.",
    "q": "Co leży tuż pod glebą prawie wszędzie?",
    "a": [
     "Stała skała",
@@ -127,11 +127,11 @@ export default {
    "t": "Kolski odwiert supergłęboki na północy Rosji zatrzymał się na głębokości 12 262 metrów. Wiercenie zajęło prawie 20 lat, a to wciąż zaledwie jedna trzecia miąższości skorupy.",
    "easy": "Ludzie wiercili przez prawie 20 lat i dotarli do głębokości 12 km. Dla Ziemi to zaledwie drobna rysa.",
    "deep": "Skała na dnie miała około 180 °C, znacznie więcej niż oczekiwano, i wpływała z powrotem do otworu niczym sztywny plastik. Otwór stanowi 0,19% drogi do centrum. Niektóre odwierty naftowe są dłuższe, ale biegną w bok i nie sięgają tak głęboko.",
-   "q": "Co zatrzymało wiercenia na Kolskim?",
+   "q": "Co zatrzymało wiercenia na Półwyspie Kolskim?",
    "a": [
     "Ciepło, które zmiękczyło skałę",
     "Otwór dotarł do płaszcza",
-    "Lawą wypełnił otwór"
+    "Lawa wypełniła otwór"
    ],
    "w": "W temperaturze około 180 °C skała ponownie zamknęła otwór. Do płaszcza pozostawało ponad 20 km."
   },
@@ -140,7 +140,7 @@ export default {
    "t": "Pod kontynentami skorupa ma zazwyczaj 30–50 km grubości, pod oceanami tylko około 7. Poniżej rodzaj skał się zmienia: granicę tę nazywa się Moho.",
    "easy": "Tutaj kończy się twarda skorupa Ziemi. Jest gruba pod lądem i cienka pod morzem.",
    "deep": "W 1909 roku Andrija Mohorovičić zauważył, że niektóre fale sejsmiczne docierają zbyt wcześnie: pędziły przez szybsze skały położone głębiej. Granit i gabro ustępują miejsca perydotytowi, ciężkiej zielonej skale pełnej oliwinu. Pod Tybetem granica leży na głębokości około 70 km.",
-   "q": "Gdzie skorupa ziemska jest najcieńszka?",
+   "q": "Gdzie skorupa ziemska jest najcieńsza?",
    "a": [
     "Pod oceanami",
     "Pod wysokimi górami",
@@ -163,35 +163,35 @@ export default {
   },
   {
    "h": "Te same atomy, gęstsze upakowanie",
-   "t": "Na głębokości około 410 km ciśnienie przekształca oliwin w gęstszy kryształ – wadsleyit. Głębiej występuje niebieski ringwudyt, który potrafi wiązać wodę wewnątrz kryształu.",
+   "t": "Na głębokości około 410 km ciśnienie przekształca oliwin w gęstszy kryształ – wadsleyit. Głębiej występuje niebieski ringwoodyt, który potrafi wiązać wodę wewnątrz kryształu.",
    "easy": "Ciężar skał nad nimi jest tak wielki, że kryształy zmieniają kształt i stają się niebieskie.",
-   "deep": "Głębokość nie jest wszędzie taka sama: zmienia się o kilkadziesiąt kilometrów w zależności od temperatury. W 2014 roku wewnątrz diamentu z Brazylii znaleziono ziarno ringwudytu. Zawierało ono około 1% wody, związanej w krysztale, a nie w formie ciekłej.",
+   "deep": "Głębokość nie jest wszędzie taka sama: zmienia się o kilkadziesiąt kilometrów w zależności od temperatury. W 2014 roku wewnątrz diamentu z Brazylii znaleziono ziarno ringwoodytu. Zawierało ono około 1% wody, związanej w krysztale, a nie w formie ciekłej.",
    "q": "Czy na tej głębokości jest ocean?",
    "a": [
     "Nie, woda jest uwięziona w kryształach",
     "Tak, ciekły",
     "Tak, ale zamarznięty"
    ],
-   "w": "Ringwudyt wiąże wodę jako część swojego kryształu. Nie można by w niej pływać."
+   "w": "Ringwoodyt wiąże wodę jako część swojego kryształu. Nie można by w niej pływać."
   },
   {
-   "h": "Brama do dolnej mantii",
-   "t": "Na głębokości około 660 km ringwudyt rozpada się, tworząc bridgmanit – najpowszechniejszy minerał na Ziemi. Poniżej tej linii prawie nie zaczynają się trzęsienia ziemi.",
+   "h": "Brama do dolnego płaszcza",
+   "t": "Na głębokości około 660 km ringwoodyt rozpada się, tworząc bridgmanit – najpowszechniejszy minerał na Ziemi. Poniżej tej linii prawie nie zaczynają się trzęsienia ziemi.",
    "easy": "Tutaj zaczyna się największa część Ziemi. Składa się z minerału, którego nikt nie utrzyma w dłoni.",
-   "deep": "Niektóre tonące płyty zatrzymują się tutaj i układają płasko, inne idą dalej w dół. Brydżmanit rozpada się po ustąpieniu ciśnienia, więc w naturze zaobserwowano go dopiero w 2014 roku, wewnątrz meteorytu.",
+   "deep": "Niektóre tonące płyty zatrzymują się tutaj i układają płasko, inne idą dalej w dół. Bridgmanit rozpada się po ustąpieniu ciśnienia, więc w naturze zaobserwowano go dopiero w 2014 roku, wewnątrz meteorytu.",
    "q": "Który minerał jest najpowszechniejszy na Ziemi?",
    "a": [
     "Bridgmanit",
     "Kwarc",
     "Diament"
    ],
-   "w": "Wypełnia on większą część dolnego pułapu, a dolny płaszcz stanowi ponad połowę Ziemi."
+   "w": "Wypełnia on większą część dolnego płaszcza, a dolny płaszcz stanowi ponad połowę Ziemi."
   },
   {
    "h": "Ponad połowa planety",
    "t": "Dolny płaszcz zajmuje około 56% objętości Ziemi. To skała w stanie stałym, która przemieszcza się niezwykle powoli: gorące fragmenty unoszą się, a zimne opadają.",
    "easy": "To jest największa warstwa. Skała jest twarda, ale przez miliony lat porusza się jak bardzo gęsty miód.",
-   "deep": "Podróż z dna płaszcza na górę zajmuje rzędu stu milionów lat. Przerywane linie pokazują ideę tego ruchu. Prawdziwy wzór jest bardziej skomplikowany, a naukowcy odczytują go z prędkości fal sejsmicznych.",
+   "deep": "Podróż z dna płaszcza na górę zajmuje około stu milionów lat. Przerywane linie pokazują ideę tego ruchu. Prawdziwy wzór jest bardziej skomplikowany, a naukowcy odczytują go z prędkości fal sejsmicznych.",
    "q": "W jakim stanie skupienia jest płaszcz?",
    "a": [
     "Stały, ale płynie bardzo powoli",
@@ -230,8 +230,8 @@ export default {
    "h": "Żelazo znów staje się stałe",
    "t": "Na głębokości około 5150 km żelazo znów jest stałe. Jest tu cieplej niż w cieczy powyżej, ale ciśnienie nie pozwala mu się roztopić.",
    "easy": "Metal staje się twardy, choć jest bardzo gorący. Jest ściskany zbyt mocno, aby się stopić.",
-   "deep": "W 1936 roku Inge Lehmann wyjaśniła słabe fale w cieniu jądra: odbiły się one od czegoś w jego wnętrzu. Żelazo topi się tutaj w temperaturze około 5960 °C, plus minus 500. W miarę stygnięcia Ziemi inner core rośnie o około milimetr rocznie.",
-   "q": "Dlaczego inner core jest stałe?",
+   "deep": "W 1936 roku Inge Lehmann wyjaśniła słabe fale w cieniu jądra: odbiły się od czegoś w jego wnętrzu. Żelazo topi się tutaj w temperaturze około 5960 °C, plus minus 500. W miarę jak Ziemia stygnie, jądro wewnętrzne rośnie o około milimetr rocznie.",
+   "q": "Dlaczego jądro wewnętrzne jest stałe?",
    "a": [
     "Z powodu ciśnienia",
     "Ponieważ jest zimne",
@@ -241,7 +241,7 @@ export default {
   },
   {
    "h": "Wewnątrz metalowej kuli",
-   "t": "Inner core to kula z żelaza i niklu o promieniu około 1221 km. Księżyc jest około półtora raza szerszy.",
+   "t": "Jądro wewnętrzne to kula z żelaza i niklu o promieniu około 1221 km. Księżyc jest około półtora raza szerszy.",
    "easy": "W środku Ziemi znajduje się metalowa kula. Jest mniejsza od Księżyca.",
    "deep": "Fale przechodzą przez nią szybciej od bieguna do bieguna niż wzdłuż równika, co sugeruje, że jej kryształy są ułożone w jednym kierunku. Wzór na ilustracji pochodzi z meteorytu żelaznego – najbliższej jądra planety rzeczy, jaką możemy wziąć do ręki.",
    "q": "Co jest większe, jądro wewnętrzne czy Księżyc?",
@@ -255,7 +255,7 @@ export default {
   {
    "h": "Środek",
    "t": "Nic tu nie ważysz: planeta ciągnie cię jednakowo we wszystkich kierunkach. Ciśnienie wynosi 3,6 miliona atmosfer, a temperatura jest niemal taka sama jak na powierzchni Słońca.",
-   "easy": "Jesteś w samym środku. Dokądek pójdziesz, wszędzie jest w górę.",
+   "easy": "Jesteś w samym środku. Dokądkolwiek pójdziesz, wszędzie jest pod górę.",
    "deep": "Średni promień Ziemi wynosi 6371 km, ale rzeczywista odległość zależy od miejsca: 6357 km od bieguna i 6378 km od równika. Nikt tutaj nie mierzył temperatury. Szacunki wahają się od około 5200 do 6000 °C.",
    "q": "Ile ważyłbyś w środku?",
    "a": [
@@ -301,8 +301,8 @@ export default {
   "items": {
    "crust": {
     "n": "Skorupa ziemska",
-    "title": "Skorupa ziemska: miąższość, skały i nieciągłość Mohorovičićia",
-    "d": "Jak gruba jest skorupa pod kontynentami i oceanami, z czego jest zbudowana i jak głęboko w nią odwiertano.",
+    "title": "Skorupa ziemska: miąższość, skały i nieciągłość Mohorovičicia",
+    "d": "Jak gruba jest skorupa pod kontynentami i oceanami, z czego jest zbudowana i jak głęboko się w nią wwiercono.",
     "lead": "Skorupa to cienka kamienna powłoka planety. Gdyby Ziemia była jabłkiem, skorupa byłaby cieńsza niż skórka.",
     "s": [
      [
@@ -315,19 +315,19 @@ export default {
      ],
      [
       "Jak daleko dotarliśmy",
-      "Najgłębszy odwiert, Kola, osiągnął 12 262 metry. Kilka projektów próbowało przewiercić cienką skorupę oceaniczną do mantlii, ale żaden jeszcze tam nie dotarł."
+      "Najgłębszy odwiert, Kola, osiągnął 12 262 metry. Kilka projektów próbowało przewiercić cienką skorupę oceaniczną do płaszcza, ale żaden jeszcze tam nie dotarł."
      ]
     ]
    },
    "upper": {
-    "n": "Górna mantlia i płyty",
-    "title": "Górna mantlia: płyty tektoniczne i skała stała, która płynie",
-    "d": "Co leży pod skorupą, dlaczego płyty się poruszają i dlaczego mantlia nie jest oceanem lawy.",
+    "n": "Górny płaszcz i płyty",
+    "title": "Górny płaszcz: płyty tektoniczne i skała stała, która płynie",
+    "d": "Co leży pod skorupą, dlaczego płyty się poruszają i dlaczego płaszcz nie jest oceanem lawy.",
     "lead": "Pod skorupą leży perydotyt, ciężka zielona skała. Jest stała, a jednak płynie o kilka centymetrów rocznie.",
     "s": [
      [
       "Sztywna u góry, miękka niżej",
-      "Szczyt mantlii jest na tyle zimny, że pozostaje sztywny. Razem ze skorupą tworzy płyty. Głębiej, blisko temperatury topnienia, skała jest słabsza. Tę strefę nazywamy astenosferą, a płyty po niej ślizgają się."
+      "Szczyt płaszcza jest na tyle zimny, że pozostaje sztywny. Razem ze skorupą tworzy płyty. Głębiej, blisko temperatury topnienia, skała jest słabsza. Tę strefę nazywamy astenosferą, a płyty po niej ślizgają się."
      ],
      [
       "Skąd bierze się magma",
@@ -342,16 +342,16 @@ export default {
    "zone": {
     "n": "Strefa przejściowa",
     "title": "Strefa przejściowa płaszcza: od 410 do 660 km",
-    "d": "Dlaczego minerały zmieniają się na głębokości 410 i 660 km, czym jest ringwudyt i jak woda może ukrywać się w skale.",
+    "d": "Dlaczego minerały zmieniają się na głębokości 410 i 660 km, czym jest ringwoodyt i jak woda może ukrywać się w skale.",
     "lead": "W przedziale od około 410 do 660 km skała zachowuje swój skład chemiczny, lecz jej kryształy ulegają zmianie. Fale sejsmiczne przyspieszają w dwóch etapach.",
     "s": [
      [
       "Dwa stopnie w dół",
-      "Na głębokości około 410 km oliwin przekształca się w wadsleit, a w pobliżu 520 km w ringwudyt. Około 660 km ringwudyt rozpa się na bridgmanit i ferroperyklaz. Granice te wyginają się pod wpływem temperatury: zimne, pogrążające się płyty podnoszą pierwszą i spychają w dół drugą."
+      "Na głębokości około 410 km oliwin przekształca się w wadsleyit, a w pobliżu 520 km w ringwoodyt. Około 660 km ringwoodyt rozpada się na bridgmanit i ferroperyklaz. Granice te wyginają się pod wpływem temperatury: zimne, pogrążające się płyty podnoszą pierwszą i spychają w dół drugą."
      ],
      [
       "Woda bez oceanu",
-      "Wadsleyit i ringwoodyt mogąmieć w swoich kryształach procent wody lub więcej. Jeśli ta strefa jest wszędzie mokra, mieści w sobie mnóstwo wody, ale nikt nie wie, jak bardzo jest wilgotna. Jedno ziarnko z brazylijskiego diamentu jest dowodem tylko dla jednego miejsca."
+      "Wadsleyit i ringwoodyt mogą mieć w swoich kryształach procent wody lub więcej. Jeśli ta strefa jest wszędzie mokra, mieści w sobie mnóstwo wody, ale nikt nie wie, jak bardzo jest wilgotna. Jedno ziarnko z brazylijskiego diamentu jest dowodem tylko dla jednego miejsca."
      ],
      [
       "Najgłębsze trzęsienia ziemi",
@@ -361,13 +361,13 @@ export default {
    },
    "lower": {
     "n": "Dolny płaszcz",
-    "title": "Dolna mantia: największa warstwa Ziemi",
-    "d": "Dolna mantia mieści ponad połowę objętości Ziemi. Z czego się składa i jak się porusza.",
+    "title": "Dolny płaszcz: największa warstwa Ziemi",
+    "d": "Dolny płaszcz mieści ponad połowę objętości Ziemi. Z czego się składa i jak się porusza.",
     "lead": "Od 660 do 2891 km rozciąga się największa część planety: twarda skała pod ogromnym ciśnieniem.",
     "s": [
      [
       "Rządzi jeden minerał",
-      "Około trzy czwarte dolnej mantii to bridgmanit. Na powierzchni nie jest on stabilny. Naukowcy tworzą jego malutkie ziarna, ściskając próbki między dwoma diamentami i podgrzewając je laserem."
+      "Około trzech czwartych dolnego płaszcza to bridgmanit. Na powierzchni nie jest on stabilny. Naukowcy tworzą jego malutkie ziarna, ściskając próbki między dwoma diamentami i podgrzewając je laserem."
      ],
      [
       "Powolny obrót",
@@ -381,7 +381,7 @@ export default {
    },
    "border": {
     "n": "Krawędź jądra",
-    "title": "Granica mantiowo-rdzeniowa: gdzie skała spotyka płynne żelazo",
+    "title": "Granica płaszcza i jądra: gdzie skała spotyka płynne żelazo",
     "d": "Najostrzejsza granica wewnątrz Ziemi na głębokości 2891 km: temperatura, gęstość, ogromne sterty skał.",
     "lead": "Na głębokości 2891 km stała skała spoczywa na płynnym metalu. Żadna inna granica wewnątrz Ziemi nie jest tak ostra.",
     "s": [
@@ -407,7 +407,7 @@ export default {
     "s": [
      [
       "Skąd wiemy, że jest płynne",
-      "S-wave potrząsają materią na boki, a ciecz temu nie stawia oporu. Żadna fala S-wave nigdy nie przeszła przez jądro zewnętrzne. P-wave przechodzą przez nie, ale zwalniają i załamują się."
+      "S-fale potrząsają materią na boki, a ciecz temu nie ulega. Żadna fala S nigdy nie przeszła przez jądro zewnętrzne. P-fale przechodzą przez nie, ale zwalniają i zakrzywiają się."
      ],
      [
       "Dynamo",
@@ -475,7 +475,7 @@ export default {
    "d520": "Pojawia się ringwoodit",
    "d660": "Druga przemiana minerałów",
    "p660": "Ciśnienie na 660 km",
-   "water": "Woda w ziarnie ringwooditu",
+   "water": "Woda w ziarnie ringwoodytu",
    "lmVol": "Udział objętości Ziemi",
    "lmThick": "Grubość",
    "cmb": "Głębokość granicy",
@@ -506,7 +506,7 @@ export default {
   }
  },
  "lab": {
-  "title": "Laboratorium Ziemi: fale seismiczne, pole magnetyczne, płyty",
+  "title": "Laboratorium Ziemi: fale sejsmiczne, pole magnetyczne, płyty",
   "description": "Sześć eksperymentów dotyczących wnętrza Ziemi uruchamianych w przeglądarce: fale, pole magnetyczne, ciepło i ciśnienie, płyty, przekrój Ziemi, prawdziwa skala.",
   "h": "Laboratorium",
   "lead": "Sześć eksperymentów. Zmieniasz coś, a Ziemia odpowiada.",
@@ -514,8 +514,8 @@ export default {
   "reset": "Resetuj",
   "items": {
    "waves": {
-    "n": "Fale seismiczne",
-    "title": "Fale seismiczne w Ziemi: symulator fal P i S",
+    "n": "Fale sejsmiczne",
+    "title": "Fale sejsmiczne w Ziemi: symulator fal P i S",
     "d": "Wywołaj trzęsienie ziemi, obserwuj, jak fale P i S załamują się we wnętrzu Ziemi, i sprawdź, kiedy dotrą do dowolnego miasta.",
     "h": "Wyślij falę przez Ziemię",
     "lead": "Wybierz miejsce trzęsienia ziemi oraz lokalizację stacji. Drogi i czasy są obliczane na podstawie modelu Ziemi PREM.",
@@ -534,7 +534,7 @@ export default {
     "shP": "Cień P: bezpośrednie fale P tutaj nie docierają",
     "shS": "Cień S: płynne jądro zatrzymuje fale S",
     "trace": "Zapis stacji",
-    "weak": "Dociera tu tylko słaba fala ugięta przez jądro wewnętrzne, po {t}. Tak odkryto jądro wewnętrzne.",
+    "weak": "Dociera tu tylko słaba fala zakrzywiona przez jądro wewnętrzne, po {t}. W ten sposób odkryto jądro wewnętrzne.",
     "deg": "{n} stopni wokół Ziemi, {km}",
     "time": "{m} min {s} s po trzęsieniu",
     "n1": [
@@ -543,7 +543,7 @@ export default {
     ],
     "n2": [
      "Dlaczego powstaje cień",
-     "Powyżej około 103 stopni fale S zanikają: jądro zewnętrzne jest płynne. Fale P są uginane przez jądro, co tworzy pusty pierścień między około 103 a 143 stopniami. W ten sposób odkryto jądro."
+     "Poza około 100 stopni S-fale znikają: jądro zewnętrzne jest płynne. P-fale są zakrzywiane przez jądro i pozostawiają pusty pierścień między około 100 a 143 stopniami. W ten sposób odkryto jądro."
     ],
     "n3": [
      "Co uproszczono",
@@ -570,7 +570,7 @@ export default {
     ],
     "n2": [
      "Bieguny wędrują i zamieniają się miejscami",
-     "Biegun magnetyczny przesuwa się o dziesiątki kilometrów rocznie. Pełne zamiany następują bez żadnego rytmu: co dziesiątysięcy lat lub raz na pięćdziesiąt milionów. Ostatnia miała miejsce około 780 000 lat temu."
+     "Biegun magnetyczny przesuwa się o dziesiątki kilometrów rocznie. Pełne zamiany następują bez żadnego rytmu: co dziesięć tysięcy lat albo raz na pięćdziesiąt milionów. Ostatnia miała miejsce około 780 000 lat temu."
     ],
     "n3": [
      "Czy nas chroni?",
@@ -613,8 +613,8 @@ export default {
    },
    "plates": {
     "n": "Ruch płyt",
-    "title": "Tektonika płyt: subdukcja i konwekcja w mantli",
-    "d": "Trzy rodzaje granic płyt na jednym rysunku: tam, gdzie się rozsuwają, toną i ocierają o siebie, oraz jak płynie solidna skała mantli.",
+    "title": "Tektonika płyt: subdukcja i konwekcja w płaszczu",
+    "d": "Trzy rodzaje granic płyt na jednym rysunku: tam, gdzie się rozsuwają, toną i ocierają o siebie, oraz jak płynie stała skała płaszcza.",
     "h": "Jak poruszają się płyty",
     "lead": "Miliony lat w minutę. Wybierz granicę i ustaw prędkość.",
     "kinds": [
@@ -624,7 +624,7 @@ export default {
     ],
     "kindT": [
      "Między płytami podnosi się gorąca skała, jej niewielka część topi się i rośnie nowe dno oceanu. W ten sposób Atlantyk staje się szerszy.",
-     "Stara, zimna płyta oceaniczna jest cięższa i tonie. Zawarta w niej woda sprawia, że mantla nieco się topi, a nad nią wyrasta łańcuch wulkanów. Tak dzieje się wokół Pacyfiku.",
+     "Stara, zimna płyta oceaniczna jest cięższa i tonie. Zawarta w niej woda sprawia, że płaszcz nieco się topi, a nad nią wyrasta łańcuch wulkanów. Tak dzieje się wokół Pacyfiku.",
      "Obie płyty są lekkie i żadna nie zatonie. Skorupa spiętrza się w góry, tworząc głęboki korzeń pod nimi. Tak wyrosły Himalaje."
     ],
     "speed": "Prędkość",
@@ -638,11 +638,11 @@ export default {
      "root": "Korzenie gór",
      "ocean": "Ocean",
      "cont": "Kontynent",
-     "mantle": "Stała mantel, płynąca powoli",
+     "mantle": "Stały płaszcz, płynie powoli",
      "melt": "Niewielki stop"
     },
     "n1": [
-     "Mantle to nie lawa",
+     "Płaszcz to skała stała",
      "To skała w stanie stałym. Płynie, ponieważ ma na to miliony lat. Magma powstaje tylko w niewielu miejscach zaznaczonych na rysunku."
     ],
     "n2": [
@@ -684,13 +684,13 @@ export default {
     ],
     "n2": [
      "Kolory",
-     "Odpowiadają minerałom: oliwin jest zielony, ringwudyt niebieski. Wewnątrz Ziemi wszystko świeci od ciepła, więc w rzeczywistości widziałbyś tylko światło."
+     "Odpowiadają minerałom: oliwin jest zielony, ringwoodyt niebieski. Wewnątrz Ziemi wszystko świeci od ciepła, więc w rzeczywistości widziałbyś tylko światło."
     ]
    },
    "scale": {
     "n": "Czym jest 6371 km?",
     "title": "Jak daleko jest do środka Ziemi? Porównanie w prawdziwej skali",
-    "d": "Mount Everest, Rów Mariański i odwiert kolański w porównaniu z promieniem Ziemi w jednej skali.",
+    "d": "Mount Everest, Rów Mariański i odwiert Kola w porównaniu z promieniem Ziemi w jednej skali.",
     "h": "Czym jest 6371 km?",
     "lead": "Wszystko, dokąd ludzie dotarli wspinając się, nurkując i drążąc, na jednej linijce z drogą do centrum.",
     "zoom": "Skala",
@@ -704,7 +704,7 @@ export default {
      "Mount Everest, 8,8 km w górę",
      "Samolot rejsowy, 11 km w górę",
      "Rów Mariański, 10,9 km",
-     "Odwiert kolański, 12,3 km",
+     "Odwiert Kola, 12,3 km",
      "Podstawa skorupy, ok. 35 km",
      "Początek kosmosu, 100 km w górę",
      "Stacja kosmiczna, ok. 400 km w górę",
@@ -743,7 +743,7 @@ export default {
   "drawT": [
    "Przekrój narysowano w prawdziwej skali. Szerokość obrazu jest zawsze podana obok niego.",
    "Kolory odpowiadają minerałom. Kliny, strzałki oraz linia wulkanu to rysunki.",
-   "NASA i USGS wyjaśniają pewne rzeczy prostszymi słowami. Na przykład na stronie NASA mantkię nazwano mieszaniną stopionych skał. USGS i sejsmologia twierdzą, że jest ona stała, i my również."
+   "NASA i USGS wyjaśniają pewne rzeczy prostszymi słowami. Na przykład na stronie NASA płaszcz nazwano mieszaniną stopionych skał. USGS i sejsmologia twierdzą, że jest on stały, i my również."
   ]
  }
 };

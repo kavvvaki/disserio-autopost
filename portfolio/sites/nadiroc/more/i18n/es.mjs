@@ -59,7 +59,7 @@ export default {
   "norm": "Normal",
   "deep": "Más detalle",
   "know": "¿Cómo lo sabemos?",
-  "check": "Comruébalo",
+  "check": "Compruébalo",
   "right": "Correcto.",
   "wrong": "No del todo.",
   "more": "Más sobre esta capa",
@@ -74,18 +74,18 @@ export default {
  },
  "photo": {
   "by": "Foto",
-  "kola": "La boca cerrada del pozo de Kola. El número es su profundidad en metros.",
-  "strata": "Capas de roca en el Gran Cañón. Las rocas inclinadas de abajo son mucho más antiguas que las planas de arriba.",
+  "kola": "La boca cerrada de la perforación de Kola. El número es su profundidad en metros.",
+  "strata": "Capas de roca en el Gran Cañón. Las rocas inferiores inclinadas son mucho más antiguas que las planas de arriba.",
   "gabbro": "Gabro, la roca de la corteza inferior.",
   "ship": "JOIDES Resolution, un barco que perforó el fondo del océano para la ciencia.",
-  "peridotite": "Un trozo de manto en lava negra. Los granos verdes son olivino.",
-  "olivine": "Un cristal grande de olivino.",
-  "diamond": "Un diamante en kimberlita, la roca que lo llevó hasta arriba.",
-  "press": "Una de las primeras prensas de diamante. Estos aparatos repiten la presión de las profundidades de la Tierra.",
-  "pallasite": "Un meteorito palasito: hierro con cristales de olivino. Quizá viene del borde del núcleo de un pequeño planeta destruido.",
-  "aurora": "Una aurora vista desde la órbita. El campo magnético lleva las partículas del Sol hacia los polos.",
-  "lehmann": "Inge Lehmann, que descubrió el núcleo interno.",
-  "iron": "El interior de un meteorito de hierro, pulido y atacado con ácido."
+  "peridotite": "Un trozo del manto en lava negra. Los granos verdes son olivino.",
+  "olivine": "Un gran cristal de olivino.",
+  "diamond": "Un diamante en kimberlita, la roca que lo trajo a la superficie.",
+  "press": "Una prensa de diamantes antigua. Estos aparatos repiten la presión del interior de la Tierra.",
+  "pallasite": "Un meteorito pallasita: hierro con cristales de olivino. Puede provenir del borde del núcleo de un pequeño planeta destruido.",
+  "aurora": "Una aurora vista desde la órbita. El campo magnético guía las partículas del Sol hacia los polos.",
+  "lehmann": "Inge Lehmann, quien descubrió el núcleo interno.",
+  "iron": "El interior de un meteorito de hierro tras pulirlo y atacarlo con ácido."
  },
  "method": {
   "obs": "Medido directamente",
@@ -152,7 +152,7 @@ export default {
    "h": "Placas en movimiento",
    "t": "La corteza y la parte superior del manto forman placas rígidas de unos 100 km de espesor. Se mueven unos pocos centímetros al año. Donde una se hunde bajo otra, se forman volcanes encima.",
    "easy": "La capa exterior de la Tierra está dividida en enormes fragmentos. Se mueven tan lento como crecen tus uñas.",
-   "deep": "La roca debajo de las placas sigue siendo sólida, pero es lo suficientemente caliente como para fluir lentamente. El agua expulsada de una placa que se hunde reduce el punto de fusión, por lo que se forman pequeñas cantidades de magma a unos 100 km que ascienden hacia los volcanes. El fundido es solo unos pocos por ciento de la roca, no un lago.",
+   "deep": "La roca debajo de las placas sigue siendo sólida, pero es lo suficientemente caliente como para fluir lentamente. El agua expulsada de una placa que se hunde reduce el punto de fusión, por lo que se forman pequeñas cantidades de magma a unos 100 km que ascienden hacia los volcanes. Lo fundido es solo un pequeño porcentaje de la roca, no un lago.",
    "q": "¿Sobre qué descansan las placas?",
    "a": [
     "Roca sólida caliente que fluye lentamente",
@@ -202,7 +202,7 @@ export default {
   },
   {
    "h": "La roca se encuentra con el metal",
-   "t": "A 2891 km la roca termina y comienza el hierro líquido. La densidad aumenta casi al doble, más que el peso por litro entre el aire y el agua.",
+   "t": "A 2891 km la roca termina y comienza el hierro líquido. La densidad casi se duplica: por litro, el salto es mayor que entre el aire y el agua.",
    "easy": "Aquí termina la roca y comienza el metal fundido. Es la frontera más brusca del interior de la Tierra.",
    "deep": "Los últimos 200 km del manto contienen dos enormes acumulaciones de roca caliente y densa, bajo África y bajo el Pacífico. En esta delgada zona la temperatura sube más de mil grados. Las estimaciones para la frontera van desde unos 3300 hasta los 4000 °C.",
    "q": "¿Qué cambia a los 2891 km?",
@@ -230,7 +230,7 @@ export default {
    "h": "El hierro se vuelve sólido",
    "t": "A unos 5.150 km el hierro vuelve a ser sólido. Hace más calor aquí que en el líquido superior, pero la presión no le permite fundirse.",
    "easy": "El metal se vuelve duro, aunque está muy caliente. Está comprimido con tanta fuerza que no puede fundirse.",
-   "deep": "En 1936, Inge Lehmann explicó unas débiles ondas en la sombra del núcleo: habían rebotado contra algo en su interior. El hierro se funde aquí a unos 5.960 °C, más menos 500. A medida que la Tierra se enfría, el núcleo interno crece aproximadamente un milímetro al año.",
+   "deep": "En 1936, Inge Lehmann explicó unas débiles ondas en la sombra del núcleo: habían rebotado contra algo en su interior. El hierro se funde aquí a unos 5.960 °C, con un margen de 500. A medida que la Tierra se enfría, el núcleo interno crece aproximadamente un milímetro al año.",
    "q": "¿Por qué el núcleo interno es sólido?",
    "a": [
     "Debido a la presión",
@@ -273,7 +273,7 @@ export default {
   "share": "Comparte tu viaje",
   "msg": "Bajé 6.371 km hasta el centro de la Tierra. {q} respuestas correctas en el camino.",
   "again": "Sube y comienza de nuevo",
-  "next": "¿A dónde ahora?",
+  "next": "¿Y ahora adónde?",
   "lab": "Envía una onda sísmica a través de la Tierra",
   "city": "Mira qué hay bajo tu ciudad",
   "hole": "Cava un túnel hacia el otro lado",
@@ -306,8 +306,8 @@ export default {
     "lead": "La corteza es la fina piel de piedra del planeta. Si la Tierra fuera una manzana, la corteza sería más delgada que la cáscara.",
     "s": [
      [
-      "Dos cortesas diferentes",
-      "Bajo los continentes la corteza es gruesa y ligera: granito y neis arriba, rocas más oscuras y pesadas abajo. Bajo los océanos es fina y oscura, hecha de basalto y gabro. La corteza oceánica es joven, en ninguna parte mucho más antigua de unos 200 millones de años, porque vuelve a hundirse en el manto."
+      "Dos cortezas diferentes",
+      "Bajo los continentes la corteza es gruesa y ligera: granito y neis arriba, rocas más oscuras y pesadas abajo. Bajo los océanos es fina y oscura, hecha de basalto y gabro. La corteza oceánica es joven, en ninguna parte mucho más antigua que unos 200 millones de años, porque vuelve a hundirse en el manto."
      ],
      [
       "No existe un único grosor",
@@ -331,7 +331,7 @@ export default {
      ],
      [
       "De dónde viene el magma",
-      "La roca se funde donde la presión disminuye, como bajo las dorsales oceánicas, o donde entra agua, como sobre una placa que se hunde. Normalmente solo se funde unos pocos por ciento de la roca. El magma se acumula y asciende, mientras el resto permanece sólido."
+      "La roca se funde donde la presión disminuye, como bajo las dorsales oceánicas, o donde entra agua, como sobre una placa que se hunde. Normalmente solo se funde un pequeño porcentaje de la roca. El magma se acumula y asciende, mientras el resto permanece sólido."
      ],
      [
       "Piedras verdes en la lava",
@@ -351,7 +351,7 @@ export default {
      ],
      [
       "Agua sin océano",
-      "La wadsleyita y la ringwoodita pueden retener un uno por ciento o más de agua en sus cristales. Si la zona está húmeda en todas partes, contiene una gran cantidad de agua, pero nadie sabe cuán húmeda es en realidad. Un grano extraído de un diamante brasileño es una prueba directa para un solo lugar."
+      "La wadsleyita y la ringwoodita pueden retener un 1 % o más de agua en sus cristales. Si la zona está húmeda en todas partes, contiene una gran cantidad de agua, pero nadie sabe cuán húmeda es en realidad. Un grano extraído de un diamante brasileño es una prueba directa para un solo lugar."
      ],
      [
       "Los terremotos más profundos",
@@ -534,7 +534,7 @@ export default {
     "shP": "Sombra P: las ondas P directas no llegan aquí",
     "shS": "Sombra S: el núcleo líquido detiene las ondas S",
     "trace": "Lo que registra la estación",
-    "weak": "Aquí solo llega una onda débil, desviada por el núcleo interno, después de {t}. Así se descubrió el núcleo interno.",
+    "weak": "Aquí solo llega una onda débil desviada por el núcleo interno, después de {t}. Así se descubrió el núcleo interno.",
     "deg": "{n} grados alrededor de la Tierra, {km}",
     "time": "{m} min {s} s después del sismo",
     "n1": [
@@ -543,7 +543,7 @@ export default {
     ],
     "n2": [
      "Por qué hay una sombra",
-     "A partir de unos 103 grados, las ondas S desaparecen: el núcleo externo es líquido. Las ondas P son desviadas por el núcleo y dejan un anillo vacío entre unos 103 y 143 grados. Así se descubrió el núcleo."
+     "A partir de unos 100 grados las ondas S desaparecen: el núcleo externo es líquido. Las ondas P son desviadas por el núcleo y dejan un anillo vacío entre los 100 y 143 grados aproximadamente. Así se descubrió el núcleo."
     ],
     "n3": [
      "Qué se simplifica",
@@ -604,7 +604,7 @@ export default {
     ],
     "n1": [
      "Qué está medido y qué no",
-     "La densidad se obtiene a partir de las ondas sísmicas y de la masa de la Tierra, con una precisión de aproximadamente un uno por ciento. La temperatura en el núcleo se conoce solo con un margen de varios cientos de grados."
+     "La densidad se obtiene a partir de las ondas sísmicas y de la masa de la Tierra, con una precisión de aproximadamente un 1 %. La temperatura en el núcleo se conoce solo con un margen de varios cientos de grados."
     ],
     "n2": [
      "Por qué el calor aumenta tan rápido en la parte superior",

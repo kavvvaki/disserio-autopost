@@ -265,7 +265,7 @@ export default {
     "Yer kabuğu ile manto arasındaki sınır, kısaca Moho."
    ],
    [
-    "Ruhubat",
+    "Olivin",
     "Üst mantonun yeşil minerali."
    ],
    [

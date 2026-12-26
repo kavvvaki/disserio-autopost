@@ -1,9 +1,11 @@
 import { readyLocales } from '../../tools/words.mjs';
+// A language goes live only after its texts were read and spell-checked (tools/nadiroc/spell.py, lint.mjs, fixes.mjs).
+const CHECKED = ['en', 'ru', 'de', 'es', 'fr', 'it', 'pt', 'nl', 'pl', 'tr', 'uk', 'kk', 'ro'];
 export default {
   id: 'nadiroc',
   host: 'nadiroc.disserio.com',
   brand: { name: 'Nadiroc' },
-  locales: await readyLocales(import.meta.url, ['i18n', 'more/i18n', 'extra/i18n']), // every complete translation
+  locales: (await readyLocales(import.meta.url, ['i18n', 'more/i18n', 'extra/i18n'])).filter((l) => CHECKED.includes(l)), // every complete translation
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',

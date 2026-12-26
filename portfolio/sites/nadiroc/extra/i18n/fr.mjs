@@ -391,7 +391,7 @@ export default {
   "made7": [
    "granit, gneiss, basalte, gabbro",
    "péridotite avec de l'olivine",
-   "wadsléite, ringwoodite",
+   "wadsleyite, ringwoodite",
    "principalement de bridgmanite",
    "fer, nickel, éléments légers",
    "fer, nickel"

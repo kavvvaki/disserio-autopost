@@ -75,17 +75,17 @@ export default {
  "photo": {
   "by": "Foto",
   "kola": "La bocca chiusa del pozzo di Kola. Il numero è la sua profondità in metri.",
-  "strata": "Strati di roccia nel Grand Canyon. Le rocce inclinate in basso sono molto più antiche di quelle piatte sopra.",
+  "strata": "Strati di roccia nel Grand Canyon. Le rocce inferiori inclinate sono molto più antiche di quelle piatte sopra.",
   "gabbro": "Gabbro, la roccia della crosta inferiore.",
-  "ship": "JOIDES Resolution, una nave che ha perforato il fondo dell’oceano per la scienza.",
-  "peridotite": "Un pezzo di mantello nella lava nera. I granelli verdi sono olivina.",
+  "ship": "JOIDES Resolution, una nave che ha perforato il fondo oceanico per la scienza.",
+  "peridotite": "Un pezzo del mantello in roccia scura. I grani verdi sono olivina.",
   "olivine": "Un grande cristallo di olivina.",
-  "diamond": "Un diamante nella kimberlite, la roccia che lo ha portato in superficie.",
-  "press": "Una delle prime presse a diamanti. Questi strumenti ripetono la pressione delle profondità della Terra.",
-  "pallasite": "Una meteorite pallasite: ferro con cristalli di olivina. Forse viene dal bordo del nucleo di un piccolo pianeta distrutto.",
-  "aurora": "Un’aurora vista dall’orbita. Il campo magnetico guida le particelle del Sole verso i poli.",
-  "lehmann": "Inge Lehmann, che scoprì il nucleo interno.",
-  "iron": "L’interno di una meteorite di ferro, lucidata e trattata con acido."
+  "diamond": "Un diamante in kimberlite, la roccia che lo ha portato in superficie.",
+  "press": "Un vecchio torchio per diamanti. Tali dispositivi replicano la pressione della Terra profonda.",
+  "pallasite": "Un meteorite pallasite: ferro con cristalli di olivina. Potrebbe provenire dal bordo del nucleo di un piccolo pianeta distrutto.",
+  "aurora": "Un'aurora vista dall'orbita. Il campo magnetico guida le particelle del Sole verso i poli.",
+  "lehmann": "Inge Lehmann, che ha scoperto il nucleo interno.",
+  "iron": "L'interno di un meteorite di ferro dopo lucidatura e attacco con acido."
  },
  "method": {
   "obs": "Misurato direttamente",
@@ -120,7 +120,7 @@ export default {
     "Lava calda",
     "Un mare sotterraneo"
    ],
-   "w": "Il suolo è un sottile strato di roccia solida. La lava risale solo dai vulcani."
+   "w": "Il suolo è una pelle sottile sopra la roccia solida. La lava risale solo dai vulcani."
   },
   {
    "h": "Il pozzo più profondo mai scavato",
@@ -139,7 +139,7 @@ export default {
    "h": "La crosta finisce",
    "t": "Sotto i continenti la crosta è spessa di solito da 30 a 50 km, sotto gli oceani solo circa 7. Più in basso la roccia cambia: questo confine è chiamato Moho.",
    "easy": "Qui finisce la dura crosta della Terra. È spessa sotto le terre emerse e sottile sotto il mare.",
-   "deep": "Nel 1909 Andrija Mohorovičić notò che alcune onde sismiche arrivano troppo presto: avevano corso attraverso roccia più veloce sottostante. Granito e gabbro lasciano il posto alla peridotite, una pesante roccia verde ricca di olivina. Sotto il Tibet il confine si trova a circa 70 km.",
+   "deep": "Nel 1909 Andrija Mohorovičić notò che alcune onde sismiche arrivano troppo presto: avevano attraversato, più in basso, una roccia più veloce. Granito e gabbro lasciano il posto alla peridotite, una pesante roccia verde ricca di olivina. Sotto il Tibet il confine si trova a circa 70 km.",
    "q": "Dove la crosta è più sottile?",
    "a": [
     "Sotto gli oceani",
@@ -152,7 +152,7 @@ export default {
    "h": "Placche in movimento",
    "t": "La crosta e la parte superiore del mantello formano placche rigide spesse circa 100 km. Si muovono di pochi centimetri all'anno. Dove una placca sprofonda sotto un'altra, sopra di essa nascono i vulcani.",
    "easy": "Il guscio esterno della Terra è diviso in enormi pezzi. Si muovono lentamente, quanto crescono le unghie.",
-   "deep": "La roccia sotto le placche è ancora solida, ma abbastanza calda da scorrere lentamente. L'acqua espulsa da una placca che sprofonda abbassa il punto di fusione; così, a circa 100 km di profondità, si formano piccole quantità di magma che risalgono verso i vulcani. Il fuso è solo una piccola percentuale della roccia, non un lago.",
+   "deep": "La roccia sotto le placche è ancora solida, ma abbastanza calda da scorrere lentamente. L'acqua espulsa da una placca che sprofonda abbassa il punto di fusione; così, a circa 100 km di profondità, si formano piccole quantità di magma che risalgono verso i vulcani. La parte fusa è solo una piccola percentuale della roccia, non un lago.",
    "q": "Su cosa poggiano le placche?",
    "a": [
     "Roccia solida e calda che scorre lentamente",
@@ -191,7 +191,7 @@ export default {
    "h": "Più della metà del pianeta",
    "t": "Il mantello inferiore occupa circa il 56% del volume della Terra. È roccia solida che si muove molto lentamente: le parti calde salgono, quelle fredde affondano.",
    "easy": "Questo è lo strato più grande. La roccia è dura, ma nel corso di milioni di anni si muove come miele molto denso.",
-   "deep": "Un viaggio dal fondo del mantello alla superficie richiede circa cento milioni di anni. Le linee tratteggiate mostrano l'idea di questo movimento. Il modello reale è più intricato e gli scienziati lo deducono dalla velocità delle onde sismiche.",
+   "deep": "Un viaggio dal fondo del mantello alla sua cima richiede circa cento milioni di anni. Le linee tratteggiate mostrano l'idea di questo movimento. Il modello reale è più intricato e gli scienziati lo deducono dalla velocità delle onde sismiche.",
    "q": "In quale stato si trova il mantello?",
    "a": [
     "Solido, ma scorre molto lentamente",
@@ -237,7 +237,7 @@ export default {
     "Perché è freddo",
     "Perché è fatto di pietra"
    ],
-   "w": "La pressione è di circa 3,3 milioni di atmosfere. In superficie un ferro così caldo bolle."
+   "w": "La pressione è di circa 3,3 milioni di atmosfere. In superficie un ferro così caldo bollirebbe."
   },
   {
    "h": "All'interno della sfera metallica",
@@ -254,7 +254,7 @@ export default {
   },
   {
    "h": "Il centro",
-   "t": "Qui non pesate nulla: il pianeta vi attrae ugualmente in tutte le direzioni. La pressione è di 3,6 milioni di atmosfere e la temperatura è simile a quella della superficie del Sole.",
+   "t": "Qui non pesi nulla: il pianeta ti attrae ugualmente in tutte le direzioni. La pressione è di 3,6 milioni di atmosfere e la temperatura è simile a quella della superficie del Sole.",
    "easy": "Sei proprio nel mezzo. Qualsiasi direzione prendi, è in salita.",
    "deep": "Il raggio medio della Terra è di 6.371 km, ma la distanza reale dipende dal luogo: 6.357 km da un polo e 6.378 km dall'equatore. Nessuno ha mai misurato la temperatura qui. Le stime variano da circa 5.200 a 6.000 °C.",
    "q": "Quanto peseresti al centro?",
@@ -347,11 +347,11 @@ export default {
     "s": [
      [
       "Due fasi verso il basso",
-      "A circa 410 km l'olivina si trasforma in wadsleyite e, vicino a 520 km, in ringwoodite. A circa 660 km la ringwoodite si divide in bridgmanite e ferropericlasi. I confini variano con la temperatura: le placte fredde che affondano alzano il primo confine e spingono verso il basso il secondo."
+      "A circa 410 km l'olivina si trasforma in wadsleyite e, vicino a 520 km, in ringwoodite. A circa 660 km la ringwoodite si divide in bridgmanite e ferropericlasio. I confini variano con la temperatura: le placche fredde che affondano alzano il primo confine e spingono verso il basso il secondo."
      ],
      [
       "Acqua senza oceano",
-      "La wadsleyite e la ringwoodite possono trattenere nei loro cristalli una percentuale o più di acqua. Se la zona è umida ovunque, trattiene molta acqua, ma nessuno sa quanto sia umida. Un granulo proveniente da un diamante brasiliano costituisce la prova diretta per un solo punto."
+      "La wadsleyite e la ringwoodite possono trattenere nei loro cristalli l'uno per cento o più di acqua. Se la zona è umida ovunque, trattiene molta acqua, ma nessuno sa quanto sia umida. Un granulo proveniente da un diamante brasiliano costituisce la prova diretta per un solo punto."
      ],
      [
       "I terremoti più profondi",
@@ -435,7 +435,7 @@ export default {
      ],
      [
       "Sta crescendo",
-      "La Terra si raffredda lentamente e il ferro si solidifica sulla sfera, circa un millimetro all'anno. Gli elementi leggeri rimasti indietro salgono e mescolano il nucleo esterno. Il momento in cui il nucleo interno ha iniziato a crescere è ancora oggetto di dibattito: le stime variano da circa mezzo miliardo a più di un miliardo e mezzo di anni fa."
+      "La Terra si raffredda lentamente e il ferro si solidifica sulla sfera, circa un millimetro all'anno. Gli elementi leggeri rimasti indietro salgono e mescolano il nucleo liquido. Il momento in cui il nucleo interno ha iniziato a crescere è ancora oggetto di dibattito: le stime variano da circa mezzo miliardo a più di un miliardo e mezzo di anni fa."
      ]
     ]
    },
@@ -446,7 +446,7 @@ export default {
     "lead": "Il punto in cui qualsiasi direzione è verso l'alto. Nessuno ci andrà mai, eppure ne sappiamo molto.",
     "s": [
      [
-      "Non westereste nulla",
+      "Non pesereste nulla",
       "Il pianeta intorno a voi tira in egual misura in tutte le direzioni. Scendendo, la gravità cambia a malapena fino al nucleo, per poi azzerarsi."
      ],
      [
@@ -525,25 +525,25 @@ export default {
     "realNo": "L'elenco dei terremoti recenti non è stato caricato. Scegli invece una città.",
     "run": "Avvia il terremoto",
     "stop": "Pausa",
-    "p": "P-wave",
-    "s": "S-wave",
-    "pAt": "La P-wave arriva dopo",
-    "sAt": "La S-wave arriva dopo",
+    "p": "Ondata P",
+    "s": "Ondata S",
+    "pAt": "L'ondata P arriva dopo",
+    "sAt": "L'ondata S arriva dopo",
     "no": "non arriva direttamente",
     "dist": "Distanza",
-    "shP": "Zona d'ombra delle P-wave: le P-wave dirette non arrivano qui",
-    "shS": "Zona d'ombra delle S-wave: il nucleo esterno liquido blocca le S-wave",
+    "shP": "Ombra P: le onde P dirette non arrivano qui",
+    "shS": "Ombra S: il nucleo esterno ferma le onde S",
     "trace": "Cosa registra la stazione",
-    "weak": "Qui arriva solo un’onda debole, deviata dal nucleo interno, dopo {t}. Così è stato scoperto il nucleo interno.",
+    "weak": "Qui arriva solo una debole onda deviata dal nucleo interno, dopo {t}. Così è stato scoperto il nucleo interno.",
     "deg": "{n} gradi attorno alla Terra, {km}",
     "time": "{m} min {s} s dopo il sisma",
     "n1": [
      "Due tipi di onde",
-     "Le P-wave comprimono e dilatano la roccia, come il suono. Possono attraversare qualsiasi cosa. Le S-wave la scuotono lateralmente e sono più lente. Non possono attraversare un liquido."
+     "Le onde P spingono e tirano la roccia, come il suono. Passano attraverso qualsiasi cosa. Le onde S la scuotono lateralmente e sono più lente. Non possono passare attraverso il nucleo esterno."
     ],
     "n2": [
      "Perché c'è un'ombra",
-     "Oltre circa 103 gradi le S-wave scompaiono: il nucleo esterno è liquido. Le P-wave vengono deviate dal nucleo e lasciano un anello vuoto tra circa 103 e 143 gradi. È così che è stato scoperto il nucleo."
+     "Oltre circa 100 gradi le onde S scompaiono: il nucleo esterno è fluido. Le onde P vengono deviate dal nucleo e lasciano un anello vuoto tra circa 100 e 143 gradi. Così è stato scoperto il nucleo."
     ],
     "n3": [
      "Cosa è stato semplificato",

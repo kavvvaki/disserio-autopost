@@ -235,7 +235,7 @@ export default {
    [
     "Manto superiore",
     "da 35 a 410 km",
-    "Periditite verde. È solida ma fluisce di pochi centimetri all'anno e trasporta i continenti."
+    "Peridotite verde. È solida ma fluisce di pochi centimetri all'anno e trasporta i continenti."
    ],
    [
     "Zona di transizione",

@@ -53,8 +53,8 @@ export default {
   "jump": "Git: {place}",
   "lin": "Gerçek ölçek",
   "lay": "Katmanlara göre",
-  "linT": "Sağdaki kural doğrusal: yer kabuğu kendi çizgisinden daha incedir.",
-  "layT": "Sağdaki kural her durağa aynı adımı verir, böylece ince katmanlar okunabilir.",
+  "linT": "Sağdaki cetvel doğrusaldır: yer kabuğu kendi çizgisinden daha incedir.",
+  "layT": "Sağdaki cetvel her durağa aynı adımı verir, böylece ince katmanlar okunabilir.",
   "easy": "Daha basit",
   "norm": "Normal",
   "deep": "Daha fazla detay",
@@ -85,7 +85,7 @@ export default {
   "pallasite": "Bir pallasit göktaşı: olivin kristalli demir. Küçük, yok olmuş bir gezegenin çekirdeğinin kenarından geliyor olabilir.",
   "aurora": "Yörüngeden görülen bir kutup ışığı. Manyetik alan, Güneş'ten gelen parçacıkları kutuplara yönlendirir.",
   "lehmann": "İç çekirdeği keşfeden Inge Lehmann.",
-  "iron": "Cilalama ve daşlama sonrasında demir bir göktaşı."
+  "iron": "Cilalama ve asitle dağlama sonrasında demir bir göktaşı."
  },
  "method": {
   "obs": "Doğrudan ölçüldü",
@@ -125,22 +125,22 @@ export default {
   {
    "h": "İnsanların açtığı en derin delik",
    "t": "Rusya'nın kuzeyindeki Kola sondaj kuyusu 12.262 metrede durdu. Neredeyse 20 yıl sürdü ve hâlâ yer kabuğunun sadece üçte biri.",
-   "easy": "İnsanlar neredeyse 20 yıl boyunca sondaj yaptı ve 12 km aşağı indi. Bu, Dünya için çok ufak bir çziziktir.",
-   "deep": "Dipteki kaya yaklaşık 180 °C idi, beklenenden çok daha sıcak ve sert plastik gibi deliğe geri aktı. Kuyu merkezin yolunun %0,19'udur. Bazı petrol kuyuları daha uzundur, ancak yanlara doğru giderler ve o kadar derinlere inmezler.",
+   "easy": "İnsanlar neredeyse 20 yıl boyunca sondaj yaptı ve 12 km aşağı indi. Bu, Dünya için çok ufak bir çiziktir.",
+   "deep": "Dipteki kaya yaklaşık 180 °C idi, beklenenden çok daha sıcak ve sert plastik gibi deliğe geri aktı. Kuyu, merkeze giden yolun %0,19'udur. Bazı petrol kuyuları daha uzundur, ancak yanlara doğru giderler ve o kadar derinlere inmezler.",
    "q": "Kola'da sondajı ne durdurdu?",
    "a": [
     "Kayayı yumuşatan sıcaklık",
     "Kuyu mantoya ulaştı",
-    "Delüğü lav doldurdu"
+    "Deliği lav doldurdu"
    ],
    "w": "Yaklaşık 180 °C'de kaya deliği tekrar kapattı. Mantoya hâlâ 20 km'den fazla mesafe vardı."
   },
   {
    "h": "Yer kabuğu bitiyor",
    "t": "Kıtaların altında yer kabuğu genellikle 30 ila 50 km kalınlığındadır, okyanusların altında ise sadece yaklaşık 7. Altında kaya değişir: bu sınır Moho olarak adlandırılır.",
-   "easy": "Dünya'nın sert derisi burada biter. Karada kalın, denizde incedir.",
+   "easy": "Dünya'nın sert derisi burada biter. Karaların altında kalın, denizin altında incedir.",
    "deep": "1909'da Andrija Mohorovičić, bazı deprem dalgalarının çok erken geldiğini fark etti: alttaki daha hızlı kayadan geçmişlerdi. Granit ve gabro yerini olivin dolu ağır yeşil bir kaya olan peridotite bırakır. Tibet altında sınır yaklaşık 70 km'dedir.",
-   "q": "Yer kabuğu en incedir?",
+   "q": "Yer kabuğu en ince nerededir?",
    "a": [
     "Okyanusların altında",
     "Yüksek dağların altında",
@@ -149,10 +149,10 @@ export default {
    "w": "Okyanusal kabuk yaklaşık 7 km kalınlığındadır. Dağlar en kalın kabuk üzerinde durur."
   },
   {
-   "h": "Harekete geçin tektonik plakalar",
+   "h": "Hareket eden levhalar",
    "t": "Yer kabuğu ve mantonun üst kısmı yaklaşık 100 km kalınlığında sert tektonik plakalar oluşturur. Yılda birkaç santimetre hareket ederler. Birinin diğeri altına battığı yerde üzerinde volkanlar büyür.",
    "easy": "Dünya'nın dış kabuğu devasa parçalara ayrılmıştır. Tırnaklarınızın uzadığı kadar yavaş hareket ederler.",
-   "deep": "Tektonik plakaların altındaki kaya hala katıdır, ancak sürünmeye yetecek kadar sıcaktır. Batan bir plakadan sıkışıp çıkan su erime noktasını düşürür, böylece yaklaşık 100 km derinlikte küçük miktarlarda magma oluşur ve volkanlara yükselir. Eriyik kayanın yüzde birkaçidir, bir göl değildir.",
+   "deep": "Tektonik plakaların altındaki kaya hala katıdır, ancak sürünmeye yetecek kadar sıcaktır. Batan bir plakadan sıkışıp çıkan su erime noktasını düşürür, böylece yaklaşık 100 km derinlikte küçük miktarlarda magma oluşur ve volkanlara yükselir. Eriyik kayanın yüzde birkaçıdır, bir göl değildir.",
    "q": "Tektonik plakalar neyin üzerinde durur?",
    "a": [
     "Yavaşça akan sıcak katı kaya",
@@ -163,8 +163,8 @@ export default {
   },
   {
    "h": "Aynı atomlar, daha sıkı paketlenme",
-   "t": "Yaklaşık 410 km'de basınç, olivini daha yoğun bir kristal olan vadseleite dönüştürür. Daha derinde, kristal içinde su tutabilen mavi ringwoodit gelir.",
-   "easy": "Yukarıdaki kayanın ağırlığı o kadar büyüktür ki kristalleri şekil değiştirip maviye döner.",
+   "t": "Yaklaşık 410 km'de basınç, olivini daha yoğun bir kristal olan wadsleyite dönüştürür. Daha derinde, kristal içinde su tutabilen mavi ringwoodit gelir.",
+   "easy": "Yukarıdaki kayanın ağırlığı o kadar büyüktür ki kristaller şekil değiştirip maviye döner.",
    "deep": "Derinlik her yerde aynı değildir: sıcaklıkla birlikte onlarca kilometre değişir. 2014 yılında Brezilya'dan bir elmasın içinde bir ringwoodit tanesi bulundu. Kristale bağlı, sıvı olmayan yaklaşık yüzde bir su tutuyordu.",
    "q": "Bu derinlikte bir okyanus var mı?",
    "a": [
@@ -178,7 +178,7 @@ export default {
    "h": "Alt mantoya açılan kapı",
    "t": "Yaklaşık 660 km derinlikte ringwoodit parçalanarak Yerküre'nin en yaygın minerali olan bridgmanite dönüşür. Bu çizginin altında neredeyse hiç deprem başlamaz.",
    "easy": "Yerküre'nin en büyük kısmı burada başlar. Kimsenin elinde tutamayacağı bir mineralden oluşur.",
-   "deep": "Batmakta olan bazı tectonic plate'ler burada durup yataylaşır, bazıları ise aşağıya doğru devam eder. Bridgmanit basınç kalktığında bozulur, bu yüzden doğada ilk kez 2014 yılında bir göktaşının içinde görülmüştür.",
+   "deep": "Bazı batan levhalar burada durur ve yatay olarak uzanır, diğerleri ise aşağıya inmeye devam eder. Bridgmanit, basınç ortadan kalktığında parçalanır; bu yüzden doğada ilk kez 2014 yılında bir göktaşının içinde görülmüştür.",
    "q": "Yerküre'de en yaygın bulunan mineral hangisidir?",
    "a": [
     "Bridgmanit",
@@ -191,14 +191,14 @@ export default {
    "h": "Gezegenin yarısından fazlası",
    "t": "Alt manto, Yerküre hacminin yaklaşık %56'sını kaplar. Sıcak kısımların yükseldiği, soğuk kısımların battığı, çok yavaş hareket eden katı kayadan oluşur.",
    "easy": "Burası en büyük katmandır. Kaya serttir, ancak milyonlarca yıl boyunca çok koyu kıvamlı bir bal gibi hareket eder.",
-   "deep": "Mantonun tabanından tepesine bir yolculuk yüz milyon yıl kadar sürer. Kesik çizgiler bu hareketin fikrini gösterir. Gerçek desen daha karışıktır ve bilim insanları bunu earthquake wave'lerin hızından okur.",
+   "deep": "Mantonun tabanından tepesine kadar bir yolculuk yaklaşık yüz milyon yıl sürer. Kesik çizgiler bu hareketin fikrini gösterir. Gerçek örüntü daha karışıktır ve bilim insanları bunu deprem dalgalarının hızından okur.",
    "q": "Manto hangi haldedir?",
    "a": [
     "Katı, ancak çok yavaş akar",
     "Sıvı lav",
     "Gaz"
    ],
-   "w": "Deprem P-wave ve S-wave'leri mantodan geçer ve S-wave'ler sıvından geçemez."
+   "w": "Deprem S dalgaları mantodan geçer ancak bir sıvının içinden geçemez."
   },
   {
    "h": "Kaya ile metalin buluştuğu yer",
@@ -211,17 +211,17 @@ export default {
     "Sıvı demir yerini kayaya bırakır",
     "Hiçbir şey, sadece renk"
    ],
-   "w": "S-wave'ler burada durur. Beno Gutenberg ve diğerleri sınırı bu şekilde belirlemiştir."
+   "w": "S dalgaları burada durur. Beno Gutenberg ve diğerleri sınırı bu şekilde belirlemiştir."
   },
   {
    "h": "Sıvı demir denizi",
-   "t": "Dış çekirdek; nikel ve bazı hafif elementler içeren sıvı demirdir. Yılda onlarca kilometre hızla akar ve bu hareket magnetic field'ı oluşturur.",
+   "t": "Dış çekirdek; nikel ve bazı hafif elementler içeren sıvı demirdir. Yılda onlarca kilometre hızla akar ve bu hareket manyetik alanı oluşturur.",
    "easy": "Buradaki her şey erimiş metaldir. Hareket eder ve bu sayede pusula kuzeyi gösterir.",
    "deep": "Metal su kadar akıcıdır. Alttan ısıtılır ve Yerküre'nin dönmesiyle karıştırılır; böylece elektrik akımları ortaya çıkar ve alanı canlı tutar. Kutuplar birçok kez yer değiştirdi; son olarak yaklaşık 780.000 yıl önce.",
-   "q": "Yerküre'nin magnetic field'ını ne oluşturur?",
+   "q": "Yerküre'nin manyetik alanını ne oluşturur?",
    "a": [
     "Hareket eden sıvı demir",
-    "Kutuptaki dev bir Mıknatıs",
+    "Kutuptaki dev bir mıknatıs",
     "Ay"
    ],
    "w": "Bu kadar sıcak bir demir kütlesi mıknatıs olamaz. Alan, hareket eden metal içindeki akımlar tarafından oluşturulur."
@@ -230,8 +230,8 @@ export default {
    "h": "Demir katılaşır",
    "t": "Yaklaşık 5.150 km'de demir yeniden katıdır. Burası üstteki sıvıdan daha sıcaktır, ancak basınç erimesine izin vermez.",
    "easy": "Metal çok sıcak olmasına rağmen sertleşir. Erimeyecek kadar güçlü bir şekilde sıkıştırılmıştır.",
-   "deep": "1936 yılında Inge Lehmann, çekirdeğin gölgesindeki zayıf dalgaları açıkladı: bu dalgalar çekirdeğin içindeki bir şeyden yansımıştı. Demir burada yaklaşık 5.960 °C'de (500 yukarı veya aşağı) erir. Yerküre soğudukça inner core yılda yaklaşık bir milimetre büyür.",
-   "q": "inner core neden katıdır?",
+   "deep": "1936 yılında Inge Lehmann, çekirdeğin gölgesindeki zayıf dalgaları açıklayarak bunların çekirdeğin içindeki bir şeyden yansıdığını belirtmiştir. Demir burada artı eksi 500 derece belirsizlikle yaklaşık 5.960 °C'de erir. Dünya soğudukça iç çekirdek yılda yaklaşık bir milimetre büyür.",
+   "q": "İç çekirdek neden katıdır?",
    "a": [
     "Basınç nedeniyle",
     "Soğuk olduğu için",
@@ -241,20 +241,20 @@ export default {
   },
   {
    "h": "Metal topun içinde",
-   "t": "inner core, yaklaşık 1.221 km yarıçapına sahip demir ve nikelden oluşan bir toptur. Ay, bundan yaklaşık bir buçuk kat daha büyüktür.",
+   "t": "İç çekirdek, yaklaşık 1.221 km yarıçapına sahip bir demir ve nikel topudur. Ay, bundan yaklaşık bir buçuk kat daha büyüktür.",
    "easy": "Yerküre'nin ortasında metal bir top vardır. Ay'dan daha küçüktür.",
    "deep": "Dalgalar burayı kutuptan kutba ekvator boyunca olduğundan daha hızlı geçer, bu nedenle kristalleri aynı hizaya gelmiş gibidir. Resimdeki desen, bir gezegen çekirdeğine ellerimizle ulaşabileceğimiz en yakın şey olan demir bir göktaşından alınmıştır.",
-   "q": "Hangisi daha büyüktür, inner core mu yoksa Ay mı?",
+   "q": "Hangisi daha büyüktür, iç çekirdek mi yoksa Ay mı?",
    "a": [
     "Ay",
-    "inner core",
+    "İç çekirdek",
     "Aynı boyuttalar"
    ],
-   "w": "Ay'ın yarıçapı 1.737 km, inner core'un yarıçapı ise yaklaşık 1.221 km'dir."
+   "w": "Ay'ın yarıçapı 1.737 km, iç çekirdeğin yarıçapı ise yaklaşık 1.221 km'dir."
   },
   {
    "h": "Merkez",
-   "t": "Burada hiçbir şey ağırlığınız yoktur: gezegen sizi her yöne eşit şekilde çeker. Basınç 3,6 milyon atmosferdir ve sıcaklık Güneş'in yüzeyi kadardır.",
+   "t": "Burada hiç ağırlığınız yoktur: gezegen sizi her yöne eşit şekilde çeker. Basınç 3,6 milyon atmosferdir ve sıcaklık Güneş'in yüzeyi kadardır.",
    "easy": "Tam ortadasınız. Hangi yöne giderseniz gidin yukarı çıkarsınız.",
    "deep": "Yerküre'nin ortalama yarıçapı 6.371 km'dir, ancak gerçek mesafe yere göre değişir: kutuptan 6.357 km ve ekvatordan 6.378 km. Kimse buradaki sıcaklığı ölçmemiştir. Tahminler yaklaşık 5.200 ila 6.000 °C arasındadır.",
    "q": "Merkezde ne kadar ağırlığınız olurdu?",
@@ -274,16 +274,16 @@ export default {
   "msg": "Yerküre'nin merkezine 6.371 km indim. Yol boyunca {q} doğru cevap.",
   "again": "Yukarı dön ve yeniden başla",
   "next": "Sırada ne var",
-  "lab": "Yerküre'nin içinden bir earthquake wave gönder",
+  "lab": "Dünya'nın içinden bir deprem dalgası gönderin",
   "city": "Şehrinizin altında ne olduğunu görün",
-  "hole": "Diğer tarafa bir tünel kaz",
+  "hole": "Diğer tarafa bir tünel kazın",
   "cut": "Yerküre'yi katmanlarına ayır",
-  "quiz": "Final quiz'ini çöz",
+  "quiz": "Son testi çöz",
   "sheet": "Tek sayfalık bir özet yazdır"
  },
  "layers": {
   "title": "Yerküre'nin Katmanları: derinlik, kalınlık, sıcaklık, basınç",
-  "description": "Kabuktan merkeze Yerküre'nin sekiz parçası: ne kadar derindeler, neceden yapılmışlar, ne kadar sıcaklar ve bunu nasıl biliyoruz.",
+  "description": "Kabuktan merkeze Yerküre'nin sekiz parçası: ne kadar derindeler, neyden yapılmışlar, ne kadar sıcaklar ve bunu nasıl biliyoruz.",
   "h": "Yerküre'nin Katmanları",
   "lead": "Altınızdaki topraktan ortadaki metale kadar. Çizimdeki yükseklikler ölçeklidir.",
   "from": "{a} ile {b} km arası",
@@ -300,10 +300,10 @@ export default {
   "checked": "{d} tarihinde kontrol edildi",
   "items": {
    "crust": {
-    "n": "Crust",
-    "title": "Earth's crust: thickness, rocks and the Moho",
-    "d": "Kabuğun kıtalar ve okyanuslar altında ne kadar kalın olduğu, neceden yapıldığı ve insanların içine ne kadar derin sondaj yaptığı.",
-    "lead": "Crust, gezegenin ince taş derisidir. Yerküre bir elma olsaydı, crust kabuktan daha ince olurdu.",
+    "n": "Yer kabuğu",
+    "title": "Yer kabuğu: kalınlık, kayalar ve Mohorovičić süreksizliği",
+    "d": "Kabuğun kıtalar ve okyanuslar altında ne kadar kalın olduğu, neyden yapıldığı ve insanların içine ne kadar derin sondaj yaptığı.",
+    "lead": "Yer kabuğu, gezegenin ince taş derisidir. Dünya bir elma olsaydı, kabuk kabuğundan daha ince olurdu.",
     "s": [
      [
       "İki farklı kabuk",
@@ -387,7 +387,7 @@ export default {
     "s": [
      [
       "Her şeyde bir sıçrama",
-      "Yoğunluk, metreküp başına yaklaşık 5,6 gramdan 9,9 grama çıkar. S-dalgaları kaybolur. Sıcaklık, yaklaşık 200 km içinde bin dereceden fazla artar."
+      "Yoğunluk, santimetreküp başına yaklaşık 5,6 gramdan 9,9 grama çıkar. S-dalgaları kaybolur. Sıcaklık, yaklaşık 200 km içinde bin dereceden fazla artar."
      ],
      [
       "İki dev yığın",
@@ -464,12 +464,12 @@ export default {
    "radius": "Dünyanın ortalama yarıçapı",
    "polar": "Kutuptan merkeze uzaklık",
    "equator": "Ekvatordan merkeze uzaklık",
-   "kola": "En derin borehole",
-   "kolaT": "Borehole tabanındaki sıcaklık",
-   "crustC": "Kıtaların altındaki crust",
-   "crustO": "Okyanusların altındaki crust",
-   "crustMax": "Tibet altındaki crust",
-   "plate": "Tectonic plate hızı",
+   "kola": "En derin sondaj kuyusu",
+   "kolaT": "Kuyu tabanındaki sıcaklık",
+   "crustC": "Kıtalar altındaki yer kabuğu",
+   "crustO": "Okyanuslar altındaki yer kabuğu",
+   "crustMax": "Tibet altındaki yer kabuğu",
+   "plate": "Levhaların hızı",
    "d410": "İlk mineral değişimi",
    "t410": "410 km'deki sıcaklık",
    "d520": "Ringwoodit ortaya çıkar",
@@ -486,15 +486,15 @@ export default {
    "ocThick": "Kalınlık",
    "flow": "Sıvı metalin hızı",
    "flip": "Manyetik kutupların son değişimi",
-   "icb": "Inner core derinliği",
-   "icR": "Inner core yarıçapı",
+   "icb": "İç çekirdeğin derinliği",
+   "icR": "İç çekirdeğin yarıçapı",
    "icbP": "Kenarındaki basınç",
    "icbT": "Kenarında demirin erime noktası",
    "icT": "NASA'ya göre sıcaklık",
    "cP": "Merkezdeki basınç",
    "cRho": "Merkezdeki yoğunluk",
    "cT": "Merkezdeki sıcaklık",
-   "wave": "Bir P-wave dalgasının Dünyayı baştan başa geçmesi için gereken süre"
+   "wave": "Bir P dalgasının Dünya'yı baştan başa geçmesi için gereken süre"
   },
   "u": {
    "yrs": "{n} yıl önce",
@@ -506,8 +506,8 @@ export default {
   }
  },
  "lab": {
-  "title": "Dünya laboratuvarı: deprem dalgaları, manyetik alan, tectonic plate",
-  "description": "Dünyanın iç kısmı hakkında tarayıcınızda çalışan altı deney: dalgalar, manyetik alan, sıcaklık ve basınç, tectonic plate, kesit halinde Dünya, gerçek ölçek.",
+  "title": "Dünya laboratuvarı: deprem dalgaları, manyetik alan, levhalar",
+  "description": "Tarayıcınızda çalışan, Dünya'nın içi hakkında altı deney: dalgalar, manyetik alan, ısı ve basınç, levhalar, kesit halinde Dünya ve gerçek ölçek.",
   "h": "Laboratuvar",
   "lead": "Altı deney. Siz bir şeyi değiştirirsiniz ve Dünya yanıt verir.",
   "note": "Model",
@@ -515,35 +515,35 @@ export default {
   "items": {
    "waves": {
     "n": "Deprem dalgaları",
-    "title": "Dünya içinden seismik dalgalar: P ve S wave simülatörü",
-    "d": "Bir deprem başlatın, P-wave ve S-wave dalgalarının Dünya içinde nasıl büküldüğünü izleyin ve herhangi bir şehre ne zaman ulaştıklarını görün.",
+    "title": "Dünya içinden sismik dalgalar: P ve S dalgaları simülatörü",
+    "d": "Bir deprem başlatın, P ve S dalgalarının Dünya içinde nasıl büküldüğünü izleyin ve herhangi bir şehre ne zaman ulaştıklarını görün.",
     "h": "Dünyanın içinden bir dalga gönderin",
-    "lead": "Depremin nerede başladığını ve seismic station konumunu seçin. Yollar ve zamanlar Dünyanın PREM modelinden hesaplanır.",
+    "lead": "Depremin nerede başladığını ve istasyonun nerede durduğunu seçin. Rotalar ve süreler, Dünya'nın PREM modelinden hesaplanır.",
     "from": "Deprem",
-    "to": "Seismic station",
+    "to": "İstasyon",
     "real": "Son gerçek depremler",
     "realNo": "Son depremlerin listesi yüklenemedi. Bunun yerine bir şehir seçin.",
     "run": "Depremi başlat",
     "stop": "Duraklat",
-    "p": "P-wave",
-    "s": "S-wave",
-    "pAt": "P-wave varış süresi:",
-    "sAt": "S-wave varış süresi:",
+    "p": "P dalgası",
+    "s": "S dalgası",
+    "pAt": "P dalgasının varış süresi:",
+    "sAt": "S dalgasının varış süresi:",
     "no": "doğrudan ulaşmaz",
     "dist": "Mesafe",
-    "shP": "P gölgesi: doğrudan P-wave dalgaları buraya gelmez",
-    "shS": "S gölgesi: sıvı outer core, S-wave dalgalarını durdurur",
-    "trace": "Seismic station kaydı",
-    "weak": "{t} sonra buraya yalnızca inner core tarafından bükülmüş zayıf bir dalga ulaşır. Inner core bu şekilde keşfedilmiştir.",
+    "shP": "P gölgesi: Doğrudan P dalgaları buraya gelmez",
+    "shS": "S gölgesi: Sıvı dış çekirdek S dalgalarını durdurur",
+    "trace": "İstasyonun kaydettiği veri",
+    "weak": "Buraya yalnızca iç çekirdek tarafından bükülen zayıf bir dalga {t} sonra ulaşır. İç çekirdek bu şekilde keşfedilmiştir.",
     "deg": "Dünya çevresinde {n} derece, {km}",
     "time": "Depremden {m} dk {s} sn sonra",
     "n1": [
      "İki tür dalga",
-     "P-wave dalgaları sesi andıracak şekilde kayayı itip çeker. Her şeyin içinden geçerler. S-wave dalgaları ise onu yanlara doğru sallar ve daha yavaştır. Sıvının içinden geçemezler."
+     "P dalgaları, ses gibi kayayı sıkıştırır ve çeker. Her şeyin içinden geçerler. S dalgaları ise kayayı yana doğru sarsar ve daha yavaştır. Sıvı içinden geçemezler."
     ],
     "n2": [
      "Gölge neden var?",
-     "Yaklaşık 100 derecenin ötesinde S-wave dalgaları kaybolur: outer core sıvıdır. P-wave dalgaları core tarafından bükülür ve yaklaşık 100 ile 143 derece arasında boş bir halka bırakır. Core bu şekilde keşfedilmiştir."
+     "Yaklaşık 100 dereceden sonra S dalgaları kaybolur: dış çekirdek sıvıdır. P dalgaları çekirdek tarafından bükülür ve yaklaşık 100 ile 143 derece arasında boş bir halka bırakır. Çekirdek bu şekilde keşfedilmiştir."
     ],
     "n3": [
      "Ne basitleştirildi?",
@@ -552,9 +552,9 @@ export default {
    },
    "field": {
     "n": "Manyetik alan",
-    "title": "Dünyanın manyetik alanı: core bunu nasıl oluşturur?",
+    "title": "Dünyanın manyetik alanı: çekirdek bunu nasıl oluşturur?",
     "d": "Sıvı demirin manyetik alanı nasıl yönlendirdiğini izleyin, ekseni eğin ve kutupları ters çevirin. Bir kavram modeli.",
-    "h": "Core içindeki dinamolar",
+    "h": "Çekirdekteki dinamo",
     "lead": "Sıvı demir hareket eder, akımlar akar, bir alan büyür. Hareketi değiştirin ve alanın ne yaptığını görün.",
     "flow": "Metalin hareketi",
     "tilt": "Manyetik eksenin eğimi",
@@ -566,7 +566,7 @@ export default {
     "comp": "Pusula",
     "n1": [
      "Bu bir tahmin değil, bir kavramdır",
-     "Çizim, dinamo fikrini göstermektedir. Core gerçek modelleri süper bilgisayarlarda çalıştırılır ve yine de gerçek koşullara ulaşamaz."
+     "Çizim, dinamo fikrini göstermektedir. Çekirdeğin gerçek modelleri süper bilgisayarlarda çalıştırılır ve yine de gerçek koşullara ulaşamaz."
     ],
     "n2": [
      "Kutuplar yer değiştirir ve gezinir",
@@ -588,8 +588,8 @@ export default {
     "press": "Basınç",
     "dens": "Yoğunluk",
     "grav": "Yer çekimi",
-    "vp": "P-wave hızı",
-    "vs": "S-wave hızı",
+    "vp": "P dalgası hızı",
+    "vs": "S dalgası hızı",
     "range": "muhtemelen {a} ile {b} arasında",
     "state": "Durum",
     "solid": "katı",
@@ -604,17 +604,17 @@ export default {
     ],
     "n1": [
      "Ölçülenler ve ölçülemeyenler",
-     "Yoğunluk, earthquake dalgalarından ve dünyanın kütlesinden elde edilir; yaklaşık yüzde bir hassasiyetle bilinir. Core içindeki sıcaklık yalnızca birkaç yüz derecelik bir hata payıyla bilinmektedir."
+     "Yoğunluk, deprem dalgalarından ve Dünya'nın kütlesinden elde edilir ve yaklaşık yüzde bir doğrulukla bilinir. Çekirdekteki sıcaklık ise yalnızca birkaç yüz derecelik bir hata payıyla bilinmektedir."
     ],
     "n2": [
      "Isı neden yüzeye yakın bu kadar hızlı artıyor?",
-     "Crust içinde her kilometrede sıcaklık yaklaşık 25 ila 30 derece artar. Bu durum böyle devam etseydi, merkezde sıcaklık 160.000 derece olurdu. Derinlerde mantle kendi kendini karıştırır ve ısı daha yavaş artar."
+     "Yer kabuğunda her kilometre başına sıcaklık yaklaşık 25 ila 30 derece artar. Bu durum devam etseydi merkez 160.000 derecede olurdu. Daha derinde manti kendi kendini karıştırır ve ısı yavaşça artar."
     ]
    },
    "plates": {
     "n": "Levha hareketleri",
     "title": "Levha tektoniği: dalma-batma ve manto konveksiyonu",
-    "d": "Tek bir çizimde üç levha sınırı: ayrıldıkları, battıkları ve kayıştıkları yerler ile katı mantonun hareketi.",
+    "d": "Tek bir çizimde üç levha sınırı: ayrıldıkları, battıkları ve kaydıkları yerler ile katı mantonun hareketi.",
     "h": "Levhalar nasıl hareket eder",
     "lead": "Bir dakikada milyonlarca yıl. Bir sınır seçin ve hızı ayarlayın.",
     "kinds": [

@@ -1,7 +1,7 @@
 // German. Machine translation checked by rules; made by tools/translate.mjs.
 export default {
  "myths": {
-  "title": "Mythen über das Erdinneren auf dem Prüfstand",
+  "title": "Mythen über das Erdinnere auf dem Prüfstand",
   "d": "Ist der Erdmantel aus Lava? Ist der innere Kern flüssig? Haben Menschen bis zum Erdmantel gebohrt? Zwölf gängige Annahmen im Datenvergleich.",
   "h": "Fakten und Mythen",
   "lead": "Entscheiden Sie zuerst und öffnen Sie dann die Antwort. Jede Antwort hat eine Quelle.",
@@ -83,7 +83,7 @@ export default {
   "again": "Noch einmal",
   "see": "Zu dieser Tiefe gehen",
   "share": "Ergebnis kopieren",
-  "msg": "Mein Ergebnis beim Quiz über das Erdinneren: {n} von {all}.",
+  "msg": "Mein Ergebnis beim Quiz über das Erdinnere: {n} von {all}.",
   "best": "Bestes Ergebnis: {n}",
   "items": [
    [
@@ -174,7 +174,7 @@ export default {
    ],
    [
     "Basalt",
-    "Ein dunkles vukanisches Gestein. Der Ozeanboden besteht daraus."
+    "Ein dunkles vulkanisches Gestein. Der Ozeanboden besteht daraus."
    ],
    [
     "Bridgmanit",

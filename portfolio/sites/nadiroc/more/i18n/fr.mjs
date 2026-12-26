@@ -40,7 +40,7 @@ export default {
   "speed": "Vitesse",
   "read": "Lire sans animation",
   "anim": "Activer l'animation",
-  "list": "Tous les arrêts",
+  "list": "Toutes les étapes",
   "close": "Fermer",
   "mark": "Enregistrer cette profondeur",
   "marked": "Enregistré",
@@ -75,17 +75,17 @@ export default {
  "photo": {
   "by": "Photo",
   "kola": "La bouche fermée du forage de Kola. Le nombre est sa profondeur en mètres.",
-  "strata": "Couches de roche dans le Grand Canyon. Les roches inclinées du bas sont bien plus anciennes que les roches plates du haut.",
-  "gabbro": "Le gabbro, la roche de la croûte inférieure.",
-  "ship": "Le JOIDES Resolution, un navire qui a foré le fond de l’océan pour la science.",
-  "peridotite": "Un morceau de manteau dans une lave noire. Les grains verts sont de l’olivine.",
-  "olivine": "Un grand cristal d’olivine.",
-  "diamond": "Un diamant dans la kimberlite, la roche qui l’a fait remonter.",
-  "press": "Une des premières presses à diamants. Ces appareils recréent la pression des profondeurs de la Terre.",
-  "pallasite": "Une météorite pallasite : du fer avec des cristaux d’olivine. Elle vient peut-être du bord du noyau d’une petite planète détruite.",
-  "aurora": "Une aurore vue depuis l’orbite. Le champ magnétique guide les particules du Soleil vers les pôles.",
-  "lehmann": "Inge Lehmann, qui a découvert le noyau interne.",
-  "iron": "L’intérieur d’une météorite de fer, polie puis attaquée à l’acide."
+  "strata": "Couches de roche dans le Grand Canyon. Les roches inférieures inclinées sont beaucoup plus anciennes que les plates au-dessus.",
+  "gabbro": "Gabbro, la roche de la croûte inférieure.",
+  "ship": "JOIDES Resolution, un navire qui a forage le plancher océanique pour la science.",
+  "peridotite": "Un morceau du manteau dans de la roche sombre. Les grains verts sont de l'olivine.",
+  "olivine": "Un grand cristal d'olivine.",
+  "diamond": "Un diamant dans de la kimberlite, la roche qui l'a remonte.",
+  "press": "Une ancienne presse à diamants. De tels appareils répètent la pression des profondeurs de la Terre.",
+  "pallasite": "Une météorite pallasite : fer avec des cristaux d'olivine. Elle peut provenir du bord du noyau d'une petite planète détruite.",
+  "aurora": "Une aurore vue depuis l'orbite. Le champ magnétique guide les particules du Soleil vers les pôles.",
+  "lehmann": "Inge Lehmann, qui a découvert la graine.",
+  "iron": "L'intérieur d'une météorite de fer après polissage et attaque acide."
  },
  "method": {
   "obs": "Mesuré directement",
@@ -221,7 +221,7 @@ export default {
    "q": "Qu'est-ce qui crée le champ magnétique de la Terre ?",
    "a": [
     "Le mouvement du fer liquide",
-    "Un aiment géant au pôle",
+    "Un aimant géant au pôle",
     "La Lune"
    ],
    "w": "Une telle masse de fer brûlant ne peut pas être un aimant. Le champ est produit par les courants dans le métal en mouvement."
@@ -268,7 +268,7 @@ export default {
  ],
  "end": {
   "h": "Vous êtes arrivé au centre",
-  "t": "Vous avez franchi {n} arrêts sur {all} et répondu correctement à {q} questions.",
+  "t": "Vous avez franchi {n} étapes sur {all} et répondu correctement à {q} questions.",
   "first": "Répondez aux questions en chemin pour voir votre score ici.",
   "share": "Partager le voyage",
   "msg": "Je suis descendu à 6 371 km de profondeur vers le centre de la Terre. {q} bonnes réponses en chemin.",
@@ -276,7 +276,7 @@ export default {
   "next": "Où aller ensuite",
   "lab": "Envoyer une onde sismique à travers la Terre",
   "city": "Voir ce qui se trouve sous votre ville",
-  "hole": "Creuser un tunnel de l'autre côté",
+  "hole": "Creuser un tunnel vers l'autre côté",
   "cut": "Démonter la Terre",
   "quiz": "Faire le quiz final",
   "sheet": "Imprimer une fiche récapitulative"
@@ -382,7 +382,7 @@ export default {
    "border": {
     "n": "Limite du noyau",
     "title": "Limite manteau-noyau : là où la roche rencontre le fer liquide",
-    "d": "La frontière la plus tranchée à l'intérieur de la Terre, à 2 891 km : chaleur, densité, amassements géants de roche.",
+    "d": "La frontière la plus tranchée à l'intérieur de la Terre, à 2 891 km : chaleur, densité, amas géants de roche.",
     "lead": "À 2 891 km de profondeur, la roche solide repose sur du métal liquide. Aucune autre frontière à l'intérieur de la Terre n'est aussi nette.",
     "s": [
      [
@@ -407,7 +407,7 @@ export default {
     "s": [
      [
       "Comment savons-nous qu'il est liquide",
-      "Les S-waves secouent la matière de côté, ce que les liquides ne permettent pas. Aucune S-wave n'a jamais traversé le noyau externe. Les P-waves le traversent, mais ralentissent et sont déviées."
+      "Les ondes S secouent la matière de côté, et un liquide ne résiste pas à cela. Aucune onde S n'a jamais traversé le noyau externe. Les ondes P le traversent, mais ralentissent et se courbent."
      ],
      [
       "Une dynamo",
@@ -464,8 +464,8 @@ export default {
    "radius": "Rayon moyen de la Terre",
    "polar": "Distance d'un pôle au centre",
    "equator": "Distance de l'équateur au centre",
-   "kola": "Borehole le plus profond",
-   "kolaT": "Température au fond du borehole",
+   "kola": "Forage le plus profond",
+   "kolaT": "Température au fond du forage",
    "crustC": "Croûte continentale",
    "crustO": "Croûte océanique",
    "crustMax": "Croûte sous le Tibet",
@@ -534,7 +534,7 @@ export default {
     "shP": "Zone d'ombre P : les ondes P directes ne parviennent pas ici",
     "shS": "Zone d'ombre S : le noyau externe bloque les ondes S",
     "trace": "Enregistrement de la station",
-    "weak": "Seule une onde faible, déviée par le noyau interne, arrive ici, après {t}. C’est ainsi que le noyau interne a été découvert.",
+    "weak": "Seule une faible onde courbée par la graine arrive ici, après {t}. C'est ainsi que la graine a été trouvée.",
     "deg": "{n} degrés autour de la Terre, {km}",
     "time": "{m} min {s} s après le séisme",
     "n1": [
@@ -543,7 +543,7 @@ export default {
     ],
     "n2": [
      "Pourquoi une zone d'ombre",
-     "Au-delà d'environ 103 degrés, les ondes S disparaissent : le noyau externe est liquide. Les ondes P sont déviées par le noyau, ce qui laisse un anneau vide entre environ 103 et 143 degrés. C'est ainsi que l'on a découvert le noyau."
+     "Au-delà d'environ 100 degrés, les ondes S disparaissent : le noyau externe est liquide. Les ondes P sont courbées par le noyau et laissent un anneau vide entre environ 100 et 143 degrés. C'est ainsi que le noyau a été trouvé."
     ],
     "n3": [
      "Ce qui est simplifié",

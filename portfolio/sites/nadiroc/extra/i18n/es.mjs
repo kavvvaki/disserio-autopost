@@ -349,7 +349,7 @@ export default {
     [
      "Muestre una onda P con un muelle empujado longitudinalmente y una onda S con una cuerda agitada lateralmente. 5 min",
      "En el laboratorio, provoque un terremoto y mueva la estación hasta que las ondas S desaparezcan. 15 min",
-     "En parejas: encuentren la distancia a la que empieza la sombra y dibújenla. 15 min",
+     "En parejas: encuentren la distancia a la que empieza la sombra y márquenla en un dibujo. 15 min",
      "Discutan qué cambiaría si el núcleo fuera sólido. 10 min"
     ]
    ],

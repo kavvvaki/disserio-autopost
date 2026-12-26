@@ -61,15 +61,15 @@ export default {
    ],
    [
     "Mesmos átomos, mais compactados",
-    "Aos 410 km, a pressão reconstrói a olivina em outro cristal, a wadsleyite."
+    "Aos 410 km, a pressão reconstrói a olivina em outro cristal, a wadsleyita."
    ],
    [
     "Rocha azul com água dentro",
-    "Depois vem a ringwoodite. Em 2014, um grão encontrado em um diamante brasileiro continha cerca de um por cento de água, presa no cristal."
+    "Depois vem a ringwoodita. Em 2014, um grão encontrado em um diamante brasileiro continha cerca de um por cento de água, presa no cristal."
    ],
    [
     "O mineral mais comum da Terra",
-    "A bridgmanite preenche o manto inferior, e ninguém consegue pegá-la: sem a pressão, ela se desfaz."
+    "A bridgmanita preenche o manto inferior, e ninguém consegue pegá-la: sem a pressão, ela se desfaz."
    ],
    [
     "A rocha termina",
@@ -240,12 +240,12 @@ export default {
    [
     "Zona de transição",
     "410 a 660 km",
-    "A olivina transforma-se em wadsleyite e depois em ringwoodite azul. Terremotos quase nunca começam em profundidades maiores."
+    "A olivina transforma-se em wadsleyita e depois em ringwoodita azul. Terremotos quase nunca começam em profundidades maiores."
    ],
    [
     "Manto inferior",
     "660 a 2.891 km",
-    "Mais da metade do volume da Terra, composta principalmente de bridgmanite."
+    "Mais da metade do volume da Terra, composta principalmente de bridgmanita."
    ],
    [
     "Núcleo externo",
@@ -287,7 +287,7 @@ export default {
    [
     "Imagens",
     [
-     "O núcleo de pedra é um desenho. As cores seguem minerais reais: a olivina é verde, a ringwoodite é azul. No manto real, tudo brilha devido ao calor."
+     "O núcleo de pedra é um desenho. As cores seguem minerais reais: a olivina é verde, a ringwoodita é azul. No manto real, tudo brilha devido ao calor."
     ]
    ]
   ]
