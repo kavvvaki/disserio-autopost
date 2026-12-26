@@ -1,0 +1,10 @@
+[0;93m2026-12-26 15:47:26.797977132 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/9225 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 9225/9225 [00:00<00:00, 307207.32 examples/s]
+Generating validation split:   0%|          | 0/1204 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 1204/1204 [00:00<00:00, 262116.79 examples/s]
+Generating phi4_ood_test split:   0%|          | 0/1487 [00:00<?, ? examples/s]Generating phi4_ood_test split: 100%|██████████| 1487/1487 [00:00<00:00, 354451.58 examples/s]
+Traceback (most recent call last):
+  File "/home/runner/work/disserio-autopost/disserio-autopost/prep.py", line 11, in <module>
+    tj = json.load(open(get(R, 'onnx/tokenizer.json'))); T = Tokenizer.from_file(get(R, 'onnx/tokenizer.json')); T.no_padding(); T.no_truncation()
+                                                                                                                 ^^^^^^^^^^^^
+AttributeError: 'tokenizers.Tokenizer' object has no attribute 'no_padding'. Did you mean: 'padding'?
