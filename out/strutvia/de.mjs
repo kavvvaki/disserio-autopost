@@ -177,7 +177,7 @@ export default {
     "Quebec, Kanada: 549 m"
    ],
    "stayed": [
-    "Schräg ``",
+    "Schrägseilbrücke",
     "Gerade Kabel hängen die Straße von einem Turm ab. Die Kabel ziehen, der Turm wird gedrückt.",
     "Changtai, China: 1.176 m"
    ],
