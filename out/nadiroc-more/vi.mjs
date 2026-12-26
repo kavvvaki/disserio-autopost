@@ -14,7 +14,7 @@ export default {
  },
  "home": {
   "title": "Hành trình đến tâm Trái Đất: 6.371 km trong một lần cuộn",
-  "description": "Đi xuống qua các lớp thực sự của Trái Đất theo đúng tỷ lệ: lớp vỏ, lớp manti, nhân ngoài dạng lỏng, nhân trong dạng rắn. Độ sâu, nhiệt độ và áp suất ở mỗi bước, kèm theo nguồn.",
+  "description": "Hãy đi xuyên qua các lớp thực sự của Trái Đất theo đúng tỉ lệ: vỏ, lớp manti, lõi ngoài lỏng, lõi trong rắn. Độ sâu, nhiệt độ và áp suất ở mỗi bước, kèm theo các nguồn tham khảo.",
   "eye": "Hành trình tương tác",
   "h1": "6.371 km.",
   "h2": "Đường đến tâm Trái Đất",
@@ -113,7 +113,7 @@ export default {
    "h": "Bề mặt",
    "t": "Cỏ, một lớp đất mỏng và đá ngay bên dưới nó. Toàn bộ sự sống bạn từng thấy đều nằm gọn trong đường này.",
    "easy": "Bạn đang đứng trên mặt đất. Dưới cỏ là đất, và dưới đất là đá.",
-   "deep": "Đất thường sâu chưa tới hai mét. Nó hình thành khi đá vỡ vụn và trộn lẫn với thực vật chết, nước và không khí. Vi khuẩn sống sâu hơn nhiều: chúng đã được tìm thấy trong các khe nứt sâu vài kilômét.",
+   "deep": "Đất thường có độ sâu chưa đến hai mét. Nó hình thành khi đá bị vỡ vụn và trộn lẫn với thực vật chết, nước và không khí. Vi sinh vật sống sâu hơn nhiều: chúng đã được tìm thấy trong các vết nứt sâu vài km.",
    "q": "Điều gì nằm ngay dưới lớp đất ở hầu hết mọi nơi?",
    "a": [
     "Đá rắn",
@@ -307,7 +307,7 @@ export default {
     "s": [
      [
       "Hai lớp vỏ khác nhau",
-      "Dưới các lục địa, lớp vỏ dày và nhẹ: đá granit và gơn-ít ở trên, các loại đá sậm màu và nặng hơn ở bên dưới. Dưới các đại dương, lớp vỏ mỏng và sậm màu, được cấu tạo từ bazan và gabrô. Lớp vỏ đại dương còn trẻ, không ở đâu có tuổi đời lớn hơn khoảng 200 triệu năm, bởi vì nó chìm ngược trở lại vào tầng mác-tê."
+      "Dưới các lục địa, vỏ Trái Đất dày và nhẹ: đá hoa cương và gneiss ở trên, các loại đá tối màu và nặng hơn ở dưới. Dưới các đại dương, nó mỏng và tối màu, cấu tạo từ đá bazan và gabbro. Vỏ đại dương còn trẻ, không nơi nào già hơn khoảng 200 triệu năm, vì nó chìm ngược trở lại vào lớp manti."
      ],
      [
       "Không có một độ dày duy nhất",
@@ -323,7 +323,7 @@ export default {
     "n": "Tầng mác-tê trên và các mảng",
     "title": "Tầng mác-tê trên: các mảng kiến tạo và đá rắn có thể dịch chuyển",
     "d": "Những gì nằm dưới lớp vỏ, lý do các mảng chuyển động, và lý do tầng mác-tê không phải là một đại dương dung nham.",
-    "lead": "Bên dưới lớp vỏ là pê-ri-đô-tit, một loại đá màu xanh lá nặng. Nó là đá rắn, nhưng vẫn dịch chuyển vài xăng-ti-mét mỗi năm.",
+    "lead": "Bên dưới lớp vỏ là peridotite, một loại đá xanh nặng. Nó ở trạng thái rắn, nhưng vẫn chảy vài centimet mỗi năm.",
     "s": [
      [
       "Cứng ở trên, mềm ở dưới",
@@ -351,7 +351,7 @@ export default {
      ],
      [
       "Nước không có đại dương",
-      "Wadsleyite và ringwoodite có thể giữ một phần trăm hoặc nhiều hơn lượng nước trong các tinh thể của chúng. Nếu toàn bộ vùng này ẩm ướt, nó chứa rất nhiều nước, nhưng không ai biết nó ẩm đến mức nào. Một hạt từ viên kim cương ở Bra-xin là bằng chứng trực tiếp cho chỉ một địa điểm duy nhất."
+      "Wadsleyite và ringwoodite có thể giữ một phần trăm hoặc nhiều hơn lượng nước trong tinh thể của chúng. Nếu vùng này ẩm ướt ở mọi nơi, nó chứa rất nhiều nước, nhưng không ai biết nó ẩm ướt đến mức nào. Một hạt từ kim cương Brazil là bằng chứng trực tiếp chỉ cho một nơi duy nhất."
      ],
      [
       "Những trận động đất sâu nhất",
@@ -415,7 +415,7 @@ export default {
      ],
      [
       "Nó không phải là sắt nguyên chất",
-      "Lõi ngoài nhẹ hơn sắt nguyên chất ở mức áp suất này. Phải có một chất nhẹ nào đó được trộn vào: si-líc, ô-xi, lưu huỳnh, các-bon hoặc hi-đrô. Chất nào và bao nhiêu vẫn là một câu hỏi ngỏ."
+      "Lõi ngoài nhẹ hơn sắt nguyên chất ở áp suất này. Phải có thành phần nhẹ nào đó trộn lẫn vào: silic, oxy, lưu huỳnh, cacbon hoặc hydro. Việc đó là chất nào và với hàm lượng bao nhiêu vẫn còn là một câu hỏi chưa có lời giải."
      ]
     ]
    },
