@@ -2,13 +2,9 @@
 
 Working name DeepEarth. RDAP showed nadiroc.com unregistered on 2026-12-24 and one web search found no product with this name; trademark registers were not searched. The name joins nadir and rock.
 
-- Descent: 12 stops from soil to the centre along a drawn drill core, 6,371 km. Depth, heat, pressure and gravity are calculated.
-- Under you: crust of any city from CRUST1.0 (Laske et al., 2013; one value per square degree), surface rock and recorded layers from Macrostrat (CC BY 4.0, asked by the visitor's browser; recorded layers mostly in North America).
-- Through the Earth: straight tunnel between two places, fall time by the PREM density (38 min 11 s through the centre, as in Klotz, 2015).
-- True scale: 12 km, one pixel is two metres.
-- Layers: charts and table, drawn without scripts.
-- The core is a drawing and the site says so. Core temperatures may be wrong by about 500 °C.
-- Cities GeoNames CC BY 4.0, names Wikidata in 40 languages.
-- Look: colours of real minerals, a new page colour at every stop, Alumni Sans and Commissioner.
-- Browser check: `node tools/nadiroc/check.mjs` (several minutes, no shorter time limit). Crust table is made from crust1.bnds: seven bytes per cell, gzip.
-- Left: 38 languages, Adsterra units (free site with the pop-up).
+- Expedition: 12 stops, 6,371 km, one drawing at true scale from 50 metres to the whole disc. Every stop has three levels of text, numbers with sources, a question. Play, speed, bookmarks, link to a depth, reading mode, projector mode.
+- Layers: index with a true-scale slice, 8 pages with facts, photos and sources.
+- Lab: earthquake waves (PREM ray tracing, real USGS quakes), cutaway 3D Earth, conditions by depth, plates, dynamo, true scale.
+- Learn: 12 myths, 20 questions, 36 words, 3 lessons with a class quiz by link, printable summary and worksheet.
+- Tools: under your city (CRUST1.0, Macrostrat), tunnel through the Earth, 12 km at true scale.
+- Free. No accounts. Design and decisions: DISSERIO/DESIGN/nadiroc/PLAN.md. Paid plans wait for the owner's payment system and price.

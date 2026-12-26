@@ -184,3 +184,5 @@ AdSense: `ca-pub-6333627116855311`. Доход Adsterra почти нулево�
 - **Ночь на 26.12, Клод В.** Выключатель `?ads=off` убран 26.12.2026. Предложение языка (`rememberScript`) теперь убирается при первом касании страницы.
 - Переводы Strutvia, Brickyear, Nadiroc, Pulsaterra, Stowaria, Atomerra, Evolunda и всех инструментов идут в `claude/translate-3`; Клоду А эти сайты не дублировать. Новый текст в `en.mjs`/`ru.mjs` временно выключает язык, пока его не переведут: после правок запускайте перевод снова (push `job.json`).
 
+
+- **26.12.2026, Клод В, Nadiroc 2.0.** План: `DISSERIO/DESIGN/nadiroc/PLAN.md`. Новые языки в общих файлах: `tw` (традиционный китайский, hreflang zh-Hant), `sl`, `ur`, `fil`; добавлены в `tools/words.mjs`, `locale.mjs`, `consent.json`, `adx.mjs`, `adtext.mjs`. Другие сайты не меняются, пока у них нет этих файлов.
