@@ -1,0 +1,1 @@
+const q = document.querySelector('#q'), L = [...document.querySelectorAll('.gl div')], f = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''); q.oninput = () => { const k = f(q.value.trim()); let n = 0; for (const l of L) { l.hidden = !!k && !f(l.textContent).includes(k); if (!l.hidden) n++; } document.querySelector('#no').hidden = n > 0; };

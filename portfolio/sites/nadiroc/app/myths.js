@@ -1,0 +1,4 @@
+import { $, $$, T, nf, fill } from './common.js';
+const L = $$('.mt li'); let ok = 0; const store = (v) => { try { v ? sessionStorage.setItem('nr-m', JSON.stringify(v)) : 0; return JSON.parse(sessionStorage.getItem('nr-m') || '{}'); } catch { return v || {}; } }; const A = store();
+const mark = (l, y) => { const v = l.dataset.v, good = v === 'part' || (v === 'fact') === (y === '1'); l.querySelectorAll('[data-y]').forEach((b) => { b.className = b.dataset.y === y ? (good ? 'ok' : 'no') : ''; b.disabled = true; }); l.querySelector('details').open = true; if (good) ok++; $('#sc').textContent = fill(T.score, { n: nf(ok), all: nf(L.length) }); };
+L.forEach((l) => { l.querySelectorAll('[data-y]').forEach((b) => (b.onclick = () => { A[l.id] = b.dataset.y; store(A); mark(l, b.dataset.y); })); if (A[l.id]) mark(l, A[l.id]); });
