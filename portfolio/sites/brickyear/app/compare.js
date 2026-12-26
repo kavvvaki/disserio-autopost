@@ -2,9 +2,10 @@ import { $, C, T, esc, fill, num, pct } from './common.js';
 import { ERAS } from '../engine/time.mjs';
 import { inCity } from '../engine/geo.mjs';
 import { pick, plain, shard } from '../engine/parts.mjs';
-import { ages, features } from '../engine/osm.mjs';
-// Any place of the world next to the four registers: years written into OpenStreetMap within about a kilometre of the centre.
-const get = async (u, ms = 9000, o = {}) => { const r = await fetch(u, { signal: AbortSignal.timeout(ms), ...o }); if (!r.ok) throw new Error(r.status); return r.json(); }, files = new Map(), rows = (s) => { const k = shard(s); if (!files.has(k)) files.set(k, get(`/w/${k}.json`).catch(() => [])); return files.get(k); };
+import { ages } from '../engine/osm.mjs';
+import { dated, get } from './live.js';
+// Any place of the world next to the four city files: years of the national register or of OpenStreetMap around the centre.
+const files = new Map(), rows = (s) => { const k = shard(s); if (!files.has(k)) files.set(k, get(`/w/${k}.json`).catch(() => [])); return files.get(k); };
 let land = (c) => c; try { const d = new Intl.DisplayNames([C.lang], { type: 'region' }); land = (c) => { try { return d.of(c); } catch { return c; } }; } catch { /* codes instead of names */ }
 const q = $('#q'), box = $('#hits'), out = $('#mine'); let hits = [], list = [], turn = 0;
 const draw = () => { box.innerHTML = hits.map((h, i) => `<li role="option" data-i="${i}"><b>${esc(h.t)}</b><span>${esc(h.s)}</span></li>`).join(''); box.hidden = !hits.length; q.setAttribute('aria-expanded', String(!!hits.length)); };
@@ -12,8 +13,8 @@ q.oninput = async () => { const me = ++turn, s = q.value; hits = /^[a-z0-9]{2}/.
 const keep = () => history.replaceState(null, '', list.length ? `#c=${list.map((x) => [encodeURIComponent(x.t), ...x.p.map((v) => v.toFixed(4))].join(',')).join(';')}` : location.pathname);
 async function add(h) {
   if (list.length > 3 || list.some((x) => Math.hypot(x.p[0] - h.p[0], x.p[1] - h.p[1]) < .01)) return; const id = inCity(h.p[0], h.p[1]); if (id) { $(`#c-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } list.push(h); keep(); const e = document.createElement('article'); e.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h2>${esc(h.t)}</h2><button class="rm" aria-label="${esc(C.A.unsave)}: ${esc(h.t)}">×</button></div><p role="status">${esc(C.A.loading)}</p>`; e.querySelector('.rm').onclick = () => { list = list.filter((x) => x !== h); e.remove(); keep(); }; out.append(e);
-  const dy = .0095, dx = dy / Math.cos(h.p[1] / 57.3), bb = [h.p[1] - dy, h.p[0] - dx, h.p[1] + dy, h.p[0] + dx].map((x) => x.toFixed(5)).join(), Q = `[out:json][timeout:25][bbox:${bb}];way[building];out count;nwr[building][~"^(start_date|construction_date|year_of_construction)$"~"."];out tags geom 6000;`; let j; for (const u of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter']) try { j = await get(u, 28000, { method: 'POST', body: `data=${encodeURIComponent(Q)}`, headers: { 'content-type': 'application/x-www-form-urlencoded' } }); break; } catch { /* the second server */ }
-  const say = $('p', e); if (!j) { say.textContent = C.A.busy; return; } const y = features(j.elements.filter((x) => x.type !== 'count')).filter((f) => f.properties.k < 2).map((f) => f.properties.y), a = ages(y, ERAS), m = Math.max(a.n, +(j.elements.find((x) => x.type === 'count')?.tags.total || 0)); say.textContent = `${fill(C.A.sample, { n: num(a.n), m: num(m) })}${a.n >= 30 ? `, ${fill(T.half, { m: a.med })}` : ''}`; if (a.n < 30) { say.insertAdjacentHTML('afterend', `<p>${esc(C.A.few)}</p>`); return; }
+  const r = await dated(h.p[0], h.p[1]);
+  const say = $('p', e); if (!r) { say.textContent = C.A.busy; return; } const a = ages(r.list.map((f) => f.properties.y), ERAS), m = r.m; say.textContent = `${fill(C.A.sample, { n: num(a.n), m: num(m) })}${a.n >= 30 ? `, ${fill(T.half, { m: a.med })}` : ''}`; if (a.n < 30) { say.insertAdjacentHTML('afterend', `<p>${esc(C.A.few)}</p>`); return; }
   e.insertAdjacentHTML('beforeend', `<ul class="stack">${a.part.map((p, i) => `<li style="flex:${p.toFixed(2)} 0 0;--c:var(--e${i})" class="t${i}"><span class="vh">${esc(C.eras[i])}: </span><span${p < 6 ? ' class="vh"' : p < 13 ? ' class="sm"' : ''}>${pct(p)}</span></li>`).join('')}</ul>`);
 }
 const go = (h) => { hits = []; draw(); q.value = ''; add(h).catch(() => {}); };
