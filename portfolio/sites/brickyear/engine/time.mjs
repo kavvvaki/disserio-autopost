@@ -16,3 +16,8 @@ export const share = (dec, a, b) => { let s = 0; for (const d in dec) if (+d >= 
 /** How many buildings of a sorted list stand by the end of a year; unknown years (0) are left out. */
 export const until = (year, y) => { let a = 0, b = year.length, u = 0, w = year.length; while (u < w) { const m = (u + w) >> 1; if (year[m] === 0) u = m + 1; else w = m; } while (a < b) { const m = (a + b) >> 1; if (year[m] <= y) a = m + 1; else b = m; } return Math.max(0, a - u); };
 export const decades = (dec) => Object.keys(dec).map(Number).filter((d) => d >= 1600 && dec[d] >= 60).sort((a, b) => a - b);
+/** Colours of the 3D stages of the site (quiz, decades): the same patina and brick as the atlas, by day and by night. */
+export const STAGE = {
+  light: { ground: '#a9cfc5', line: '#98c1b6', old: '#7f9c94', ink: '#15302f', eras: ['#6f1d2b', '#cf4526', '#eba23c', '#357f8d', '#2f4a9c'], hot: '#ffe14a' },
+  dark: { ground: '#0f2422', line: '#16302d', old: '#35524d', ink: '#e3f1ea', eras: ['#b8465a', '#f0643c', '#ffc05c', '#5fc3cf', '#7f9bff'], hot: '#fff27a' },
+};

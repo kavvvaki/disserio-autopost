@@ -1,7 +1,6 @@
-# Brickyear (cities by the year of every building)
-Planned as a paid site (posters, later); at launch everything is free and there is no pay button. No pop-up ads; one native block is allowed when its unit exists.
-- Home and city pages: 3D city (WebGL 2), the time line raises each standing building in its year; click a building for its year and height; address search. 4 cities, one page per decade with 60+ buildings.
-- Guess the age: eight real houses without colours. Poster: any view in four colour themes, PNG 2400x3200 made on the device. Four cities: shares by age.
-- Data, made by tools/brickyear/data.mjs: Dutch register BAG with 3DBAG outlines and heights (CC BY 4.0), New York Building Footprints (NYC Open Data), Paris "Emprise batie" by Apur (ODbL; data/paris.bin stays under ODbL and is offered for download on the sources page).
-- Limits said on the site: only standing buildings, register years, simplified outlines, periods in Paris, three corrected towers.
-- Left: 38 languages, old maps and photos with permission, more cities, paid large posters (needs Paddle approval of the domain), native ad unit.
+# Brickyear (atlas of the world's buildings by year)
+- Home and city pages: working screen `app/atlas.js`: world map (MapLibre, OpenFreeMap tiles), continents, layers, saved places, card of a building, time line. Four cities have years from registers and are drawn by our shader `app/years.js`.
+- Anywhere else: outlines and heights of OpenStreetMap; years (`start_date`) are read from Overpass only when the visitor asks. Unknown years stay grey, spans are striped. Years are never guessed.
+- Compare: any place next to the four registers. Quiz: houses of the day (same for everyone) or random. Poster: four cities, PNG 2400x3200 made on the device.
+- Free, no pay button until a payment provider and a price are approved. Ads by the common rules (`ads.top`), never over the map.
+- Data: tools/brickyear/data.mjs (registers), data/world.json.gz (GeoNames). Plan, licences and readiness: DISSERIO/DESIGN/brickyear/PLAN.md. Check: node tools/brickyear/check.mjs.
