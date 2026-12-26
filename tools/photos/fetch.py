@@ -20,7 +20,7 @@ def search(q):
         d = get('https://pixabay.com/api/?' + urllib.parse.urlencode({'key': PB, 'q': q, 'image_type': 'photo', 'safesearch': 'true', 'per_page': 6}))
         for p in json.loads(d or b'{}').get('hits', []): out.append({'id': f"pb{p['id']}", 'small': p['webformatURL'], 'big': p['largeImageURL'], 'by': p['user'], 'url': p['pageURL']})
     if len(out) < 3: out += openverse(q)
-    if len(out) < 2: out += commons(q)
+    pass
     return out[:8]
 def openverse(q):  # CC0 photographs from StockSnap and rawpixel, no key needed; anonymous use allows about 20 requests a minute
     u = 'https://api.openverse.org/v1/images/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm', 'source': 'stocksnap,rawpixel', 'extension': 'jpg', 'page_size': 14, 'mature': 'false'}); d = None
