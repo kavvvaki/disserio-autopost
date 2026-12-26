@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - id: p
         run: |
-          jq -c '.jobs[]' job.json | while read -r j; do l=$(echo "$j" | jq -r .l); n=''; for x in $(echo "$j" | jq -r .s); do [ -f "out/$x/$l.mjs" ] || n="$n $x"; done; [ -n "$n" ] && jq -nc --arg l "$l" --arg s "${n# }" '{l: $l, s: $s}'; done | jq -sc . > /tmp/k; echo "jobs=$(cat /tmp/k)" >> $GITHUB_OUTPUT
+          jq -c '.jobs[]' job.json | while read -r j; do l=$(echo "$j" | jq -r .l); n=''; for x in $(echo "$j" | jq -r .s); do { [ -f "out/$x/$l.mjs" ] && ! jq -e --arg k "$x/$l" '.again // [] | index($k)' job.json >/dev/null; } || n="$n $x"; done; [ -n "$n" ] && jq -nc --arg l "$l" --arg s "${n# }" '{l: $l, s: $s}'; done | jq -sc . > /tmp/k; echo "jobs=$(cat /tmp/k)" >> $GITHUB_OUTPUT
   tr:
     name: ${{ matrix.l }}
     needs: plan
