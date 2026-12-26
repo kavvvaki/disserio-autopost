@@ -76,7 +76,7 @@ export default {
   "by": "Ảnh",
   "kola": "Miệng giếng khoan Kola đã đóng. Con số là độ sâu tính bằng mét.",
   "strata": "Các lớp đá trong Hẻm núi lớn. Các lớp đá nghiêng bên dưới cổ hơn nhiều so với các lớp phẳng bên trên.",
-  "gabro": "Gabbro, loại đá của lớp vỏ dưới.",
+  "gabbro": "Gabbro, loại đá của lớp vỏ dưới.",
   "ship": "JOIDES Resolution, con tàu khoan đáy đại dương vì khoa học.",
   "peridotite": "Một miếng lớp phủ trong dung nham đen. Các hạt màu xanh lá cây là olivin.",
   "olivine": "Một tinh thể lớn của olivin.",
