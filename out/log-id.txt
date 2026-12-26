@@ -2,16 +2,6 @@ gemini-3.8-flash 429
 gemini-3.5-flash-lite 429
 gemini-flash-latest 429
 gemini-flash-lite-latest 429
+gemma-4-31b-it 429
+gemma-4-26b-a4b-it 429
 gemma-4-31b-it 503
-gemma-4-26b-a4b-it 503
-08:13:24 gemini-3.5-flash-lite 101/101 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite 429":0,"gemini-flash-latest 429":3,"gemini-flash-lite-latest 429":1,"gemma-4-31b-it 503":1,"gemma-4-26b-a4b-it 503":1,"gemini-3.5-flash-lite":1}
-08:13:25 gemini-flash-lite-latest 124/128 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite 429":0,"gemini-flash-latest 429":3,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":1,"gemma-4-26b-a4b-it 503":1,"gemini-3.5-flash-lite":1,"gemini-flash-lite-latest":1}
-08:13:39 gemini-flash-lite-latest 95/95 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite 429":0,"gemini-flash-latest 429":3,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":1,"gemma-4-26b-a4b-it 503":1,"gemini-3.5-flash-lite":1,"gemini-flash-lite-latest":2}
-08:13:40 gemini-flash-lite-latest 134/134 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite 429":0,"gemini-flash-latest 429":3,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":1,"gemma-4-26b-a4b-it 503":1,"gemini-3.5-flash-lite":1,"gemini-flash-lite-latest":3}
-08:14:34 gemini-3.5-flash-lite 67/67 {"gemini-3.8-flash 429":5,"gemini-3.5-flash-lite 429":0,"gemini-flash-latest 429":4,"gemini-flash-lite-latest 429":1,"gemma-4-31b-it 503":2,"gemma-4-26b-a4b-it 503":2,"gemini-3.5-flash-lite":2,"gemini-flash-lite-latest":3}
-08:14:35 gemini-flash-lite-latest 4/4 {"gemini-3.8-flash 429":5,"gemini-3.5-flash-lite 429":1,"gemini-flash-latest 429":4,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":2,"gemma-4-26b-a4b-it 503":2,"gemini-3.5-flash-lite":2,"gemini-flash-lite-latest":4}
-08:14:40 gemini-flash-lite-latest 111/111 {"gemini-3.8-flash 429":5,"gemini-3.5-flash-lite 429":1,"gemini-flash-latest 429":4,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":2,"gemma-4-26b-a4b-it 503":2,"gemini-3.5-flash-lite":2,"gemini-flash-lite-latest":5}
-08:14:40 gemini-flash-lite-latest 134/134 {"gemini-3.8-flash 429":5,"gemini-3.5-flash-lite 429":1,"gemini-flash-latest 429":4,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":2,"gemma-4-26b-a4b-it 503":2,"gemini-3.5-flash-lite":2,"gemini-flash-lite-latest":6}
-08:14:43 gemini-flash-lite-latest 58/58 {"gemini-3.8-flash 429":7,"gemini-3.5-flash-lite 429":1,"gemini-flash-latest 429":6,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":2,"gemma-4-26b-a4b-it 503":2,"gemini-3.5-flash-lite":2,"gemini-flash-lite-latest":7}
-08:14:45 gemini-flash-lite-latest 149/151 {"gemini-3.8-flash 429":7,"gemini-3.5-flash-lite 429":1,"gemini-flash-latest 429":6,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":2,"gemma-4-26b-a4b-it 503":2,"gemini-3.5-flash-lite":2,"gemini-flash-lite-latest":8}
-08:14:46 gemini-flash-lite-latest 2/2 {"gemini-3.8-flash 429":7,"gemini-3.5-flash-lite 429":1,"gemini-flash-latest 429":6,"gemini-flash-lite-latest 429":0,"gemma-4-31b-it 503":2,"gemma-4-26b-a4b-it 503":2,"gemini-3.5-flash-lite":2,"gemini-flash-lite-latest":9}
