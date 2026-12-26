@@ -72,6 +72,21 @@ export default {
   "press": "Pression",
   "est": "estimation"
  },
+ "photo": {
+  "by": "Photo",
+  "kola": "La bouche fermée du forage de Kola. Le nombre est sa profondeur en mètres.",
+  "strata": "Couches de roche dans le Grand Canyon. Les roches inférieures inclinées sont beaucoup plus anciennes que les plates au-dessus.",
+  "gabbro": "Gabbro, la roche de la croûte inférieure.",
+  "ship": "JOIDES Resolution, un navire qui a forage le plancher océanique pour la science.",
+  "peridotite": "Un morceau du manteau dans de la roche sombre. Les grains verts sont de l'olivine.",
+  "olivine": "Un grand cristal d'olivine.",
+  "diamond": "Un diamant dans de la kimberlite, la roche qui l'a remonte.",
+  "press": "Une ancienne presse à diamants. De tels appareils répètent la pression des profondeurs de la Terre.",
+  "pallasite": "Une météorite pallasite : fer avec des cristaux d'olivine. Elle peut provenir du bord du noyau d'une petite planète détruite.",
+  "aurora": "Une aurore vue depuis l'orbite. Le champ magnétique guide les particules du Soleil vers les pôles.",
+  "lehmann": "Inge Lehmann, qui a découvert la graine.",
+  "iron": "L'intérieur d'une météorite de fer après polissage et attaque acide."
+ },
  "method": {
   "obs": "Mesuré directement",
   "wave": "D'après les ondes sismiques",
@@ -392,7 +407,7 @@ export default {
     "s": [
      [
       "Comment savons-nous qu'il est liquide",
-      "Les S-waves secouent la matière de côté, ce que les liquides ne permettent pas. Aucune S-wave n'a jamais traversé le noyau externe. Les P-waves le traversent, mais ralentissent et sont déviées."
+      "Les ondes S secouent la matière de côté, et un liquide ne résiste pas à cela. Aucune onde S n'a jamais traversé le noyau externe. Les ondes P le traversent, mais ralentissent et se courbent."
      ],
      [
       "Une dynamo",
@@ -519,6 +534,7 @@ export default {
     "shP": "Zone d'ombre P : les ondes P directes ne parviennent pas ici",
     "shS": "Zone d'ombre S : le noyau externe bloque les ondes S",
     "trace": "Enregistrement de la station",
+    "weak": "Seule une faible onde courbée par la graine arrive ici, après {t}. C'est ainsi que la graine a été trouvée.",
     "deg": "{n} degrés autour de la Terre, {km}",
     "time": "{m} min {s} s après le séisme",
     "n1": [
@@ -527,7 +543,7 @@ export default {
     ],
     "n2": [
      "Pourquoi une zone d'ombre",
-     "Au-delà d'environ 103 degrés, les ondes S disparaissent : le noyau externe est liquide. Les ondes P sont déviées par le noyau, ce qui laisse un anneau vide entre environ 103 et 143 degrés. C'est ainsi que l'on a découvert le noyau."
+     "Au-delà d'environ 100 degrés, les ondes S disparaissent : le noyau externe est liquide. Les ondes P sont courbées par le noyau et laissent un anneau vide entre environ 100 et 143 degrés. C'est ainsi que le noyau a été trouvé."
     ],
     "n3": [
      "Ce qui est simplifié",
