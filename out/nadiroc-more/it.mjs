@@ -72,6 +72,21 @@ export default {
   "press": "Pressione",
   "est": "stima"
  },
+ "photo": {
+  "by": "Foto",
+  "kola": "La bocca chiusa del pozzo di Kola. Il numero è la sua profondità in metri.",
+  "strata": "Strati di roccia nel Grand Canyon. Le rocce inclinate in basso sono molto più antiche di quelle piatte sopra.",
+  "gabbro": "Gabbro, la roccia della crosta inferiore.",
+  "ship": "JOIDES Resolution, una nave che ha perforato il fondo dell’oceano per la scienza.",
+  "peridotite": "Un pezzo di mantello nella lava nera. I granelli verdi sono olivina.",
+  "olivine": "Un grande cristallo di olivina.",
+  "diamond": "Un diamante nella kimberlite, la roccia che lo ha portato in superficie.",
+  "press": "Una delle prime presse a diamanti. Questi strumenti ripetono la pressione delle profondità della Terra.",
+  "pallasite": "Una meteorite pallasite: ferro con cristalli di olivina. Forse viene dal bordo del nucleo di un piccolo pianeta distrutto.",
+  "aurora": "Un’aurora vista dall’orbita. Il campo magnetico guida le particelle del Sole verso i poli.",
+  "lehmann": "Inge Lehmann, che scoprì il nucleo interno.",
+  "iron": "L’interno di una meteorite di ferro, lucidata e trattata con acido."
+ },
  "method": {
   "obs": "Misurato direttamente",
   "wave": "Dalle onde sismiche",
@@ -519,6 +534,7 @@ export default {
     "shP": "Zona d'ombra delle P-wave: le P-wave dirette non arrivano qui",
     "shS": "Zona d'ombra delle S-wave: il nucleo esterno liquido blocca le S-wave",
     "trace": "Cosa registra la stazione",
+    "weak": "Qui arriva solo un’onda debole, deviata dal nucleo interno, dopo {t}. Così è stato scoperto il nucleo interno.",
     "deg": "{n} gradi attorno alla Terra, {km}",
     "time": "{m} min {s} s dopo il sisma",
     "n1": [
