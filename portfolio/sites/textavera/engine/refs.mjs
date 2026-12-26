@@ -1,6 +1,8 @@
 // Textavera: is every source in the list real? Crossref and OpenAlex are asked for each entry; texts written by AI often name works that do not exist.
 import { words, parts } from './text.mjs';
-export function entries(text) { const P = parts(text); if (P.refs < 0) return []; const lines = text.slice(P.refs).split('\n').slice(1).map((x) => x.trim()).filter(Boolean), out = []; const num = lines.filter((x) => /^\[?\d{1,3}[\].)]/.test(x)).length > lines.length * .4;
+export function entries(text) { const P = parts(text); return P.refs < 0 ? [] : split(text.slice(P.refs).split('\n').slice(1)); }
+/** Lines of a list into its entries: a long entry may take several lines when the list is numbered. */
+export function split(raw) { const lines = raw.map((x) => x.trim()).filter(Boolean), out = []; const num = lines.filter((x) => /^\[?\d{1,3}[\].)]/.test(x)).length > lines.length * .4;
   for (const l of lines) { if (/^(?:приложени|appendix|қосымша|anhang|annexe)/i.test(l)) break; if (num && !/^\[?\d{1,3}[\].)]/.test(l) && out.length) out[out.length - 1] += ` ${l}`; else out.push(l); } return out.map((x) => x.replace(/^\[?\d{1,3}[\].)]\s*/, '')).filter((x) => x.length > 20).slice(0, 200); }
 const set = (s) => new Set(words(s).map((x) => x.w).filter((w) => w.length > 3)); export const alike = (title, entry) => { const t = set(title), e = set(entry); if (t.size < 2) return 0; let n = 0; for (const w of t) if (e.has(w)) n++; return n / t.size; };
 /** real: found and the year agrees; year: found, another year; law: laws, standards and web pages that no library lists; none: nothing alike. */

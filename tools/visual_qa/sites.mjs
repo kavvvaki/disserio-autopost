@@ -26,5 +26,6 @@ export const SITES = [
   { name: 'Evolunda', host: 'evolunda.disserio.com', dir: 'evolunda', pages: ['/ru/', '/en/', '/pl/life/rabbit/', '/pt/related/human-dog/'] },
   { name: 'Stowaria', host: 'stowaria.disserio.com', dir: 'stowaria', pages: ['/ru/', '/en/', '/fr/country/mt/', '/en/goods/diamond/'] },
   { name: 'Brickyear', host: 'brickyear.disserio.com', dir: 'brickyear', pages: ['/ru/', '/en/', '/ru/paris/', '/en/new-york/1840s/'] },
+  { name: 'Textavera', host: 'textavera.disserio.com', dir: 'textavera', pages: ['/ru/', '/en/', '/kk/', '/ru/reference-checker/', '/en/compare-documents/', '/kk/clear-writing/', '/ru/languages/'] },
 ];
 export const WIDTHS = [[1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [360, 780]];
