@@ -1,19 +1,43 @@
-// Only /api/* runs code. The text of a paper never comes here: an order holds a number, a sum, an address and a fingerprint of the text.
-// Secrets ADMIN_TOKEN, TG_TOKEN and TG_CHAT are set by the deploy workflow; without them payments stay off.
+// Only /api/* runs code. The similarity check never sends a paper here. Live wording does: the text goes to an open model on this account,
+// comes back and is not written anywhere, neither to the storage nor to the logs.
+// Secrets ADMIN_TOKEN, TG_TOKEN and TG_CHAT are set by the deploy workflow; without them payments and the owner's access stay off.
 import { DurableObject } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
+import { ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, rewrite, sha } from '../../sites/textavera/api/live.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
-const DAY = 864e5;
+const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
 export class Shop extends DurableObject {
-  constructor(ctx, env) { super(ctx, env); ctx.blockConcurrencyWhile(async () => { Orders.migrate(ctx.storage.sql); if (!(await ctx.storage.getAlarm())) await ctx.storage.setAlarm(Date.now() + DAY); }); }
-  api() { const { TG_TOKEN, TG_CHAT } = this.env; return new Orders(this.ctx.storage.sql, this.env, { origin: 'https://textavera.disserio.com', tell: TG_TOKEN && TG_CHAT ? async (text) => { const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: TG_CHAT, text, disable_web_page_preview: true }) }); if (!r.ok) throw new Error('telegram'); } : null }); }
+  constructor(ctx, env) { super(ctx, env); ctx.blockConcurrencyWhile(async () => { Orders.migrate(ctx.storage.sql); Meter.migrate(ctx.storage.sql); if (!(await ctx.storage.getAlarm())) await ctx.storage.setAlarm(Date.now() + DAY); }); }
+  get meter() { return (this._m ||= new Meter(this.ctx.storage.sql)); }
+  tell() { const { TG_TOKEN, TG_CHAT } = this.env; return TG_TOKEN && TG_CHAT ? async (text) => { const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: TG_CHAT, text, disable_web_page_preview: true }) }); if (!r.ok) throw new Error('telegram'); } : null; }
+  api() { return new Orders(this.ctx.storage.sql, this.env, { origin: SITE, tell: this.tell() }); }
   async fetch(req) { return this.api().handle(req, req.headers.get('x-ip') || ''); }
-  async alarm() { await this.api().tidy(); await this.ctx.storage.setAlarm(Date.now() + DAY); }
+  async alarm() { await this.api().tidy(); this.meter.tidy(); await this.ctx.storage.setAlarm(Date.now() + DAY); }
+  order(id, key) { const o = this.api().mine(new URL(`${SITE}/?id=${encodeURIComponent(id)}&key=${encodeURIComponent(key)}`)); return o?.paid && o.plan === 'live' ? { size: o.pages } : null; }
+  take(x) { return this.meter.take(x); } give(x) { return this.meter.give(x); } left(who) { return this.meter.left(who); }
+  /** The link with free access goes to the owner's chat, at most five a day. */
+  async pass(id) { const n = this.meter.used(`pass:${id.slice(0, 8)}`, this.meter.day()); const tell = this.tell(); if (n >= 5 || !tell || !this.env.ADMIN_TOKEN) return false; this.meter.add(`pass:${id.slice(0, 8)}`, this.meter.day(), 1); await tell(`Textavera: ваш бесплатный доступ без ограничений.\nОткройте на том устройстве, где будете работать:\n${SITE}/api/pass?t=${await makePass(this.env.ADMIN_TOKEN, id)}\nНе пересылайте эту ссылку.`); return true; }
+}
+async function live(req, env, shop) {
+  const a = ask(await req.json().catch(() => null)); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503);
+  const id = req.headers.get('x-order'), key = req.headers.get('x-key'); let kind = 'free', who = (await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24), size = 0;
+  if (await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass'))) { kind = 'pass'; who = 'pass'; } else if (id && key) { const o = await shop.order(id, key); if (!o) return J({ error: 'unpaid' }, 402); kind = 'order'; who = id; size = o.size; }
+  const t = await shop.take({ kind, who, n: a.n, size }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
+  try { const { out, used } = await rewrite((x) => env.AI.run(MODEL, x), a), back = out.reduce((n, x, i) => n + (x.ok ? 0 : a.lines[i].length), 0); await shop.give({ kind, who, day: t.day, back, est: t.est, used }); return J({ out, left: t.left === null ? null : t.left + back }); }
+  catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); console.log('live', String(e?.message).slice(0, 160)); return J({ error: 'busy' }, 503); }
 }
 export default {
   async fetch(req, env) {
-    const { pathname } = new URL(req.url); if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    if (!PAY.on && pathname === '/api/order' && req.method === 'POST') return Response.json({ error: 'off' }, { status: 503 });
-    const h = new Headers(req.headers); h.set('x-ip', req.headers.get('cf-connecting-ip') || ''); return env.ORDERS.get(env.ORDERS.idFromName('textavera')).fetch(new Request(req, { headers: h }));
+    const u = new URL(req.url), p = u.pathname; if (!p.startsWith('/api/')) return env.ASSETS.fetch(req); const shop = env.ORDERS.get(env.ORDERS.idFromName('textavera')), post = req.method === 'POST', from = req.headers.get('origin');
+    if (p === '/api/live' || p === '/api/pass') {
+      if (post && from && from !== SITE) return J({ error: 'origin' }, 403); if (p === '/api/live' && post) return live(req, env, shop);
+      if (p === '/api/live') { const free = await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')); return J({ pass: free, left: free ? null : await shop.left((await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24)) }); }
+      if (post) { const b = await req.json().catch(() => ({})), id = await mailKey(b.mail || ''); if (FRIENDS.has(id)) await shop.pass(id).catch(() => false); return J({ ok: true }); } // the same answer for every address
+      const t = u.searchParams.get('t'); if (!(await goodPass(env.ADMIN_TOKEN, t))) return new Response('Ссылка не подходит или устарела', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+      return new Response(`<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Textavera</title><script>try{localStorage.setItem('tx-pass',${JSON.stringify(t)})}catch(e){}location.replace('/')</script>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+    }
+    if (p === '/api/order' && post) { const id = await mailKey((await req.clone().json().catch(() => ({}))).mail || ''); if (FRIENDS.has(id)) return J({ pass: await shop.pass(id).catch(() => false) }); }
+    if (!PAY.on && p === '/api/order' && post) return J({ error: 'off' }, 503);
+    const h = new Headers(req.headers); h.set('x-ip', req.headers.get('cf-connecting-ip') || ''); return shop.fetch(new Request(req, { headers: h }));
   },
 };
