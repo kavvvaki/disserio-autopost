@@ -15,7 +15,7 @@ jobs:
           curl -sS -A "$A" -I "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip" | head -12; curl -sS -A "$A" -I "http://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip" | head -12
           for v in 17 22; do curl -fsSL -A "$A" --retry 5 -o b.zip "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS${v}_V202601.zip"; unzip -q -o b.zip -d baci$v; rm b.zip; ls -la baci$v; done
           curl -fsSL --retry 5 -o fao.zip "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip" && unzip -q -o fao.zip -d fao && mv "$(ls -S fao/*.csv | head -1)" fao.csv || echo NO FAO
-          curl -fsSL --retry 5 -o lpi.json "https://api.worldbank.org/v2/country/all/indicator/LP.LPI.OVRL.XQ?format=json&per_page=9000" || true; ls -la
+          curl -fsSL --retry 5 -o lpi.json "https://api.worldbank.org/v2/country/all/indicator/LP.LPI.OVRL.XQ?format=json&per_page=2000&date=2018:2023" || true; ls -la
       - run: cd portfolio && node tools/stowaria/history.mjs /tmp/d 2>&1 | tee /tmp/log.txt
       - if: always()
         run: |
