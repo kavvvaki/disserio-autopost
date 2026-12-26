@@ -13,14 +13,14 @@ export default {
  },
  "home": {
   "title": "Utazás a Föld közé: 6371 km egyetlen görgetéssel",
-  "description": "Haladjon le a Föld valódi rétegein a tényleges skálán: földkéreg, mantó, folyékony külső mag, szilárd belső mag. Minden lépésnél mélység, hő és nyomás forrásokkal együtt.",
+  "description": "Haladjon le a Föld valódi rétegein a tényleges skálán: földkéreg, köpeny, folyékony külső mag, szilárd belső mag. Minden lépésnél mélység, hő és nyomás forrásokkal együtt.",
   "eye": "Interaktív utazás",
   "h1": "6371 km.",
   "h2": "Az út a Föld közé",
-  "lead": "Görgessen le a fűtől és a talajtól a kőzetes földkéreg és mantó, majd a fém mag felé. Tizenkét állomás, körülbelül tíz perc.",
+  "lead": "Görgessen le a fűtől és a talajtól a kőzetes földkérgen és a köpenyen át, majd a fém mag felé. Tizenkét állomás, körülbelül tíz perc.",
   "go": "Indítás",
   "now": "Itt vagy: {place} · {km}",
-  "globe": "A Föld egy kidobott ékszellettel: kéreg, manto, folyékony külső mag, szilárd belső mag. Forgasd el!",
+  "globe": "A Föld egy kivágott ékkel: kéreg, köpeny, folyékony külső mag, szilárd belső mag. Forgasd el!",
   "section": "A Föld keresztmetszete a jelenlegi mélységben, valódi skálán",
   "bar": "Fő rétegek",
   "four": [
@@ -73,11 +73,11 @@ export default {
  },
  "photo": {
   "by": "Fotó",
-  "kola": "A Kolai fúrólyuk lezárt szája. A szám a mélységet mutat méterben.",
+  "kola": "A kolai fúrólyuk lezárt szája. A szám a mélységet mutat méterben.",
   "strata": "Kőzetrétegek a Grand Canyonban. A ferdén fekvő alsó kőzetek sokkal régebbek, mint a felettük lévő sík rétegek.",
   "gabbro": "Gabbro, az alsó kéreg kőzete.",
   "ship": "JOIDES Resolution, egy hajó, amely tudományos célból fúrt bele az óceán fenekébe.",
-  "peridotite": "Egy darab mantó fekete lávában. A zöld szemcsék olivinok.",
+  "peridotite": "Egy darab köpeny fekete lávában. A zöld szemcsék olivinok.",
   "olivine": "Egy nagy olivin kristály.",
   "diamond": "Egy gyémánt kimberlitben, a kőzetben, amely felvitte.",
   "press": "Egy korai gyémántprés. Az ilyen eszközök utánozzák a Föld mélyének nyomását.",
@@ -99,8 +99,8 @@ export default {
   "kéreg alja",
   "tektonikus lemezek alatt",
   "átmeneti zóna",
-  "alsó manto teteje",
-  "alsó manto",
+  "az alsó köpeny teteje",
+  "alsó köpeny",
   "mag széle",
   "külső mag",
   "belső mag széle",
@@ -123,7 +123,7 @@ export default {
   },
   {
    "h": "A legmélyebb lyuk, amit az ember tudott fúrni",
-   "t": "Oroszország északi részén a Kolai fúrólyuk 12 262 méternél megállt. A fúrás majdnem 20 évet vett igénybe, és ez még csak a földkéreg harmada.",
+   "t": "Oroszország északi részén a kolai fúrólyuk 12 262 méternél megállt. A fúrás majdnem 20 évet vett igénybe, és ez még csak a földkéreg harmada.",
    "easy": "Az emberek majdnem 20 évig fúrtak, és lejutottak 12 kilométert. Ez csak egy apró karcolás a Földön.",
    "deep": "Az alján lévő kőzet körülbelül 180 °C volt, sokkal forróbb a vártnál, és úgy folyt vissza a lyukba, mint a kemény műanyag. Ez az út 0,19%-a a középig. Egyes olajfúró lyukak hosszabbak, de azok oldalirányba mennek, és nem olyan mélyre.",
    "q": "Mi állította meg a fúrást Kolánál?",
@@ -132,13 +132,13 @@ export default {
     "A fúrás elérte a kőreget",
     "Lava töltötte meg a lyukat"
    ],
-   "w": "Kb. 180 °C-on a kőzet újra bezárta a lyukat. A manto még több mint 20 km távolságra volt."
+   "w": "Kb. 180 °C-on a kőzet újra bezárta a lyukat. A köpeny még több mint 20 km távolságra volt."
   },
   {
    "h": "A kéreg vége",
    "t": "A kontinensek alatt a kéreg vastagsága általában 30-50 km, az óceánok alatt pedig csak kb. 7 km. Alatta más a kőzet: ezt a határt Mohonak nevezik.",
    "easy": "A Föld kemény héja itt ér véget. A szárazföld alatt vastag, a tenger alatt pedig vékony.",
-   "deep": "1909-ben Andrija Mohorovičić észrevette, hogy egyes földrengés-hullámok túl korán érkeznek: az alatta lévő gyorsabb kőzeteken haladtak keresztül. A gránit és a gabbro peridotitnak ad teret, amely egy olivinben gazdag, nehéz, zöld kőzet. Tibet alatt a határ körülbelül 70 km mélyen található.",
+   "deep": "1909-ben Andrija Mohorovičić észrevette, hogy egyes földrengés-hullámok túl korán érkeznek: az alatta lévő gyorsabb kőzeteken haladtak keresztül. A gránit és a gabbro peridotitnak adja át a helyét, amely egy olivinben gazdag, nehéz, zöld kőzet. Tibet alatt a határ körülbelül 70 km mélyen található.",
    "q": "Hol a legvékonyabb a kéreg?",
    "a": [
     "Az óceánok alatt",
@@ -149,20 +149,20 @@ export default {
   },
   {
    "h": "Mozgó lemezek",
-   "t": "A kéreg és a mantó felső része kb. 100 km vastag merev lemezeket alkot. Ezek évente néhány centimétert mozognak. Ahol az egyik lemez a másik alá süllyed, ott vulkánok alakulnak ki.",
+   "t": "A kéreg és a köpeny felső része kb. 100 km vastag merev lemezeket alkot. Ezek évente néhány centimétert mozognak. Ahol az egyik lemez a másik alá süllyed, ott vulkánok alakulnak ki.",
    "easy": "A Föld külső héja óriási darabokra tört. Olyan lassú a mozgásuk, mint a köröm növekedése.",
    "deep": "A lemezek alatti kőzet még szilárd, de elég forró ahhoz, hogy lassan kússzon. A süllyedő lemezből kipréselődő víz csökkenti az olvadáspontot, ezért körülbelül 100 km mélyen kis mennyiségű magma keletkezik, és felemelkedik a vulkánokhoz. Az olvadék a kőzetnek csak néhány százaléka, nem egy tó.",
-   "q": "Mitől nyugszanak a lemezek?",
+   "q": "Min nyugszanak a lemezek?",
    "a": [
-    "Forró, szilárd kőzettől, amely lassan folyik",
+    "Forró, szilárd kőzeten, amely lassan folyik",
     "Egy lava-óceánon",
     "Vízön"
    ],
-   "w": "A körege szilárd. Millió éven át folyik, mint a jég a gleccserben."
+   "w": "A köpeny szilárd. Millió éven át folyik, mint a jég a gleccserben."
   },
   {
    "h": "Ugyanazok az atomok, sűrűbb szerkezet",
-   "t": "Kb. 410 km mélységben a nyomás átalakítja az olivint egy sűrűbb kristályvá, a wadsleyité. Mélyebben a kék ringwoodit következik, amely képes vizet tárolni a kristály belsejében.",
+   "t": "Kb. 410 km mélységben a nyomás átalakítja az olivint egy sűrűbb kristállyá, wadsleyitté. Mélyebben a kék ringwoodit következik, amely képes vizet tárolni a kristály belsejében.",
    "easy": "A felső kőzet súlya olyan nagy, hogy a kristályok megváltoztatják a formájukat és kékes színűvé válnak.",
    "deep": "A mélység nincs mindenhol egyforma: a hőmérséklettől néhány tíz kilométerrel változik. 2014-ben egy ringwoodit szemcsét találtak egy brazilországi gyémánt belsejében. Kb. egy százalék vizet tartalmazott, amely a kristályban volt kötve, nem pedig folyékony formában.",
    "q": "Van itt lent óceán?",
@@ -171,11 +171,11 @@ export default {
     "Igen, egy folyékony",
     "Igen, de megfagyott"
    ],
-   "w": "A ringwudit a kristályrácsa részeként tárolja a vizet. Nem lehetne benne úszni."
+   "w": "A ringwoodit a kristályrácsa részeként tárolja a vizet. Nem lehetne benne úszni."
   },
   {
    "h": "Az ajtó az alsó köpenybe",
-   "t": "Körülbelül 660 km mélyen a ringwudit bomlásnak indul, és megjelenik a bridgmanit, a Föld leggyakoribb ásványa. E vonal alatt szinte sosem pattannak ki földrengések.",
+   "t": "Körülbelül 660 km mélyen a ringwoodit bomlásnak indul, és megjelenik a bridgmanit, a Föld leggyakoribb ásványa. E vonal alatt szinte sosem pattannak ki földrengések.",
    "easy": "Itt kezdődik a Föld legnagyobb része. Olyan ásvány alkotja, amelyet senki sem tud a kezében tartani.",
    "deep": "Egyes süllyedő kőzetlemezek itt megállnak és elsimulnak, mások tovább haladnak lefelé. A bridgmanit nyomás hiányában szétesik, ezért a természetben csak 2014-ben, egy meteoritban sikerült megpillantani.",
    "q": "Melyik a Föld leggyakoribb ásványa?",
@@ -197,7 +197,7 @@ export default {
     "Folyékony láva",
     "Gáz"
    ],
-   "w": "Az S-hullámok átjutnak a köpenyeken, folyadékon azonban nem tudnak áthaladni."
+   "w": "Az S-hullámok átjutnak a köpenyen, folyadékon azonban nem tudnak áthaladni."
   },
   {
    "h": "A kőzet és a fém találkozása",
@@ -216,14 +216,14 @@ export default {
    "h": "A folyékony vas tengere",
    "t": "A külső mag folyékony vas, nikkel és néhány könnyebb elem keveréke. Évente több tíz kilométert is mozog, és ez a mozgás hozza létre a mágneses mezőt.",
    "easy": "Itt minden olvadt fém. Mozog, és emiatt mutat észak felé a tájoló.",
-   "deep": "A fém nagyjából annyira folyós, mint a víz. Alulról melegíti a belső hő és a Föld forgása keveri, így elektromos áramlatok keletkeznek, amelyek fenntartják a mezőt. A pólusok sokszor helyet cseréltek, utoljára mintegy 780 000 évvel ezelőtt.",
+   "deep": "A fém nagyjából annyira folyós, mint a víz. Alulról melegíti a belső hő és a Föld forgása keveri, így elektromos áramok keletkeznek, amelyek fenntartják a mezőt. A pólusok sokszor helyet cseréltek, utoljára mintegy 780 000 évvel ezelőtt.",
    "q": "Mi hozza létre a Föld mágneses mezőjét?",
    "a": [
-    "A áramló folyékony vas",
+    "Az áramló folyékony vas",
     "Egy hatalmas mágnes a póluson",
     "A Hold"
    ],
-   "w": "Egy ennyire forró vastömb nem lehet mágnes. A mezőt a mozgó fémben fellépő áramlatok keltsék."
+   "w": "Egy ennyire forró vastömb nem lehet mágnes. A mezőt a mozgó fémben fellépő áramok keltik."
   },
   {
    "h": "A vas visszanyeri szilárd állagát",
@@ -306,7 +306,7 @@ export default {
     "s": [
      [
       "Két különböző kéreg",
-      "A kontinensek alatt a kéreg vastag és könnyű: felül gránit és gneisz, alul sötétebb és nehezebb kőzetek. Az óceánok alatt vékony és sötét, bazaltból és gabbrokért áll. Az óceáni kéreg fiatal, sehol sem sokkal idősebb, mint körülbelül 200 millió év, mert visszasüllyed a köpenybe."
+      "A kontinensek alatt a kéreg vastag és könnyű: felül gránit és gneisz, alul sötétebb és nehezebb kőzetek. Az óceánok alatt vékony és sötét, bazaltból és gabbróból áll. Az óceáni kéreg fiatal, sehol sem sokkal idősebb, mint körülbelül 200 millió év, mert visszasüllyed a köpenybe."
      ],
      [
       "Nincs egyetlen vastagság",
@@ -314,7 +314,7 @@ export default {
      ],
      [
       "Meddig jutottunk el",
-      "A leghálogabb fúrólyuk, a Kolai, 12 262 méterre ért. Számos projekt próbált átfúrni a vékony óceáni kéregen a palástig, de egynek sem sikerült."
+      "A legmélyebb fúrólyuk, a Kola, 12 262 méterre ért. Számos projekt próbált átfúrni a vékony óceáni kérget a köpenyig, de egynek sem sikerült."
      ]
     ]
    },
@@ -346,7 +346,7 @@ export default {
     "s": [
      [
       "Két lépés lefelé",
-      "Körülbelül 410 km-nél az olivin wadsleyitté, 520 km közelében pedig ringvuditté alakul. Körülbelül 660 km-nél a ringvudit bridgmanitté és ferropériklázzá alakul át. A határok a hőmérséklettel módosulnak: a hideg, süllyedő lemezek az első határt megemelik, a másodikat pedig lehajtják."
+      "Körülbelül 410 km-nél az olivin wadsleyitté, 520 km közelében pedig ringwooditté alakul. Körülbelül 660 km-nél a ringwoodit bridgmanittá és ferropériklázzá alakul át. A határok a hőmérséklettel módosulnak: a hideg, süllyedő lemezek az első határt megemelik, a másodikat pedig lehajtják."
      ],
      [
       "Víz óceán nélkül",
@@ -471,10 +471,10 @@ export default {
    "plate": "A lemezek sebessége",
    "d410": "Az ásványok első változása",
    "t410": "Hőmérséklet 410 km mélyen",
-   "d520": "A ringwudit megjelenése",
+   "d520": "A ringwoodit megjelenése",
    "d660": "Az ásványok második változása",
    "p660": "Nyomás 660 km mélyen",
-   "water": "Víz a ringwudit szemcséjében",
+   "water": "Víz a ringwoodit szemcséjében",
    "lmVol": "A Föld térfogatának aránya",
    "lmThick": "Vastagság",
    "cmb": "A határ mélysége",
@@ -581,7 +581,7 @@ export default {
     "title": "Hőmérséklet, nyomás és sűrűség a Föld belsejében mélység szerint",
     "d": "Húzz egy vonalat bármilyen mélységbe, majd olvasd le a hőmérsékletet, a nyomást, a sűrűséget, a gravitációt és a hullámsebességet.",
     "h": "Milyen a viszonyok ezen a mélységen?",
-    "lead": "Vidd a vonalat tetszőleges mélységre. A nyomás, a sűrűség és a gravitàció a PREM modellt követi, a hőmérséklet tartományos becslés.",
+    "lead": "Vidd a vonalat tetszőleges mélységre. A nyomás, a sűrűség és a gravitáció a PREM modellt követi, a hőmérséklet tartományos becslés.",
     "at": "Mélység",
     "temp": "Hőmérséklet",
     "press": "Nyomás",
@@ -612,7 +612,7 @@ export default {
    },
    "plates": {
     "n": "Mozgó lemezek",
-    "title": "Lemeztetónika: szubdukció és palástkonvekció",
+    "title": "Lemeztektonika: szubdukció és köpenykonvekció",
     "d": "Három lemezhatár egyetlen rajzon: ahol távolodnak, süllyednek és egymásnak feszülnek, és hogyan áramlik a szilárd köpeny.",
     "h": "Hogyan mozognak a lemezek",
     "lead": "Millió évek egy percben. Válassz egy határt, és állítsd be a sebességet.",
@@ -689,7 +689,7 @@ export default {
    "scale": {
     "n": "Mi az a 6371 km?",
     "title": "Mennyire van a Föld közepe? Valódi méretarányú összehasonlítás",
-    "d": "Az Everest, a Mariánás-árok és a Kola-lyuk a Föld sugara mellett, egyetlen valódi vonalzóra.",
+    "d": "Az Everest, a Mariana-árok és a Kola-lyuk a Föld sugara mellett, egyetlen valódi vonalzóra.",
     "h": "Mi az a 6371 km?",
     "lead": "Minden, amire az ember felmászott, ahová lemerült és ahová lefúrt, egyetlen vonalzón a középpont felé vezető úttal.",
     "zoom": "Nagyítás",
@@ -700,7 +700,7 @@ export default {
      "15 km"
     ],
     "items": [
-     "Csecsu-hegy, 8,8 km magasan",
+     "Everest, 8,8 km magasan",
      "Utasszállító repülőgép, 11 km magasan",
      "Mariana-árok, 10,9 km mélyen",
      "Kola-fúrás, 12,3 km",
