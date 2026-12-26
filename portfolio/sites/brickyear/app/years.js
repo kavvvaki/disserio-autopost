@@ -1,5 +1,5 @@
 import { finder } from '../engine/pack.mjs';
-import { lay } from '../engine/geo.mjs';
+import { lay, place } from '../engine/geo.mjs';
 import { ERAS } from '../engine/time.mjs';
 const VS = `#version 300 es
 precision highp float; layout(location=0) in vec2 p; layout(location=1) in vec2 q; uniform mat4 M; uniform float T,G; uniform vec3 E; uniform vec2 V; out vec3 w; out vec3 l; flat out float y; flat out float k; out float hi;
@@ -18,7 +18,7 @@ export const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) /
 
 /** One city with years, drawn by our own shader inside the world map: the whole time line is a single number, nothing is loaded again. */
 export class Years {
-  constructor(id, colors) { this.id = 'years'; this.type = 'custom'; this.renderingMode = '3d'; this.city = id; this.L = lay(id); this.T = 9999; this.G = .01; this.F = 0; this.sel = -1; this.hov = -1; this.mode = 0; this.only = 0; this.paint(colors); }
+  constructor(id, colors, at) { if (at) place(id, ...at); /* this file is loaded on its own and keeps its own list of cities */ this.id = 'years'; this.type = 'custom'; this.renderingMode = '3d'; this.city = id; this.L = lay(id); this.T = 9999; this.G = .01; this.F = 0; this.sel = -1; this.hov = -1; this.mode = 0; this.only = 0; this.paint(colors); }
   paint(c) { this.K = new Float32Array(c.eras.flatMap(rgb)); this.H = rgb(c.hot); this.O = rgb(c.none); this.dark = c.dark ? 0 : 1; }
   /** The file is unpacked and turned into triangles in a separate thread, so the page never stops answering. */
   load(u, worker) { return new Promise((ok, no) => { const w = new Worker(worker, { type: 'module' }); w.onmessage = ({ data }) => { w.terminate(); if (data.error) { no(new Error(data.error)); return; } const { C, buf, ix, first, count, cells } = data; Object.assign(this, { C, first, count, cells, mesh: { buf, ix } }); ok(this); }; w.onerror = (e) => { w.terminate(); no(new Error(e.message || 'worker')); }; w.postMessage(new URL(u, location.href).href); }); }
