@@ -52,3 +52,7 @@ Lighthouse (локально): доступность 100, SEO 100, сдвиг 0
 - Поиск крупных городов на языке читателя (Wikidata, те же имена, что у Nadiroc): `w/n-<язык>.json`, до 1 868 городов. Латинское написание тоже находит и показано рядом.
 - Для нового языка в `i18n` нужен ещё блок `land`.
 - События четырёх городов на шкале времени и списком на странице города (`EVENTS` в `render.mjs`, слова в блоке `events`), у каждого ссылка на источник.
+
+## Языки (26.12.2026)
+- На сайте 18 из 40. Остальные переводит очередь `claude/translate-3`.
+- Сборка нового языка: `git -C <копия translate-3> fetch origin claude/translate-3` → `node tools/finish.mjs <копия> brickyear brickyear/i18n` (недостающие строки дописать в `tools/lines/brickyear.mjs`) → прочитать весь текст → правки в `tools/lines/fix.mjs` → `LANGS="xx xx" node tools/brickyear/check.mjs`. То же для Strutvia (`strutvia`, `strutvia-ui`, `strutvia-more`).

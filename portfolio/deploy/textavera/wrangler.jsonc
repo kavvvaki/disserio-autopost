@@ -1,0 +1,13 @@
+// Textavera: static pages and a small Worker for /api/* (orders of the paid report) with one SQLite Durable Object.
+{
+  "name": "site-textavera",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "../../dist-static/textavera.disserio.com", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "durable_objects": { "bindings": [{ "name": "ORDERS", "class_name": "Shop" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shop"] }],
+  // The route keeps the zone-wide *.disserio.com/* route from catching this host.
+  "routes": [{ "pattern": "textavera.disserio.com", "custom_domain": true }, { "pattern": "textavera.disserio.com/*", "zone_name": "disserio.com" }],
+  "observability": { "enabled": true },
+  "workers_dev": false
+}
