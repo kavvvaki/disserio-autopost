@@ -30,7 +30,9 @@ test('color math', () => {
 test('every static page renders and stays under the asset limit', async () => {
   const all = R.staticPaths(null, cfg.locales);
   assert.equal(new Set(all).size, all.length, 'unique');
-  assert.ok(all.length > 15000 && all.length < 19500, `pages ${all.length}`);
+  const own = new Set((cfg.shards || []).map((s) => s.locales)); const parts = [cfg.locales.filter((l) => ![...own].some((x) => x.includes(l))), ...own];
+  for (const p of parts) { const n = all.filter((x) => p.includes(x.split('/')[1])).length; assert.ok(n < 19500, `${p}: ${n} pages`); }
+  assert.ok(all.length > 15000, `pages ${all.length}`);
   const assets = { 'site.css': '/a.css', 'app.js': '/a.js', 'tools.js': '/t.js', 'colors.json': '/i.json' };
   const sample = all.filter((_, i) => i % 97 === 0).concat(all.filter((p) => !p.includes('/color/')));
   for (const p of sample) {
