@@ -3,7 +3,7 @@ name: deploy-nadiroc
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/nadiroc/**', 'portfolio/tools/nadiroc/**', 'portfolio/deploy/nadiroc/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-nadiroc.yml']
+    paths: ['portfolio/sites/nadiroc/**', 'portfolio/tools/nadiroc/**', 'portfolio/deploy/nadiroc/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/partners.json', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-nadiroc.yml']
   workflow_dispatch:
 concurrency: { group: deploy-nadiroc, cancel-in-progress: false }
 permissions: { contents: read }

@@ -8,7 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rootScript, rememberScript, langPanel } from '../locale.mjs';
 import { noAds } from '../siteads.mjs';
-import { mitgoTag, withMitgo } from '../partners.mjs';
+import { mitgoTag, withMitgo, withShop } from '../partners.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const id = process.argv[2]; const SD = join(ROOT, 'sites', id);
@@ -51,7 +51,7 @@ let n = 0; const t0 = Date.now(); const bad = [];
 for (const p of pages) {
   const r = await R.route(ctxFor(p.split('/')[1]), p);
   if (!r?.html || r.status) { bad.push(`${p} → ${r?.redirect || r?.status}`); continue; }
-  write(dirOf(p), `${p.slice(1)}index.html`, remember(withMitgo(r.html, cfg.host, p)));
+  write(dirOf(p), `${p.slice(1)}index.html`, remember(withShop(withMitgo(r.html, cfg.host, p), cfg.host, p)));
   if (++n % 50000 === 0) console.log(`${n} pages, ${Math.round((Date.now() - t0) / 1000)}s`);
 }
 if (bad.length) { console.error(`${bad.length} listed pages do not render:\n${bad.slice(0, 20).join('\n')}`); process.exit(1); }

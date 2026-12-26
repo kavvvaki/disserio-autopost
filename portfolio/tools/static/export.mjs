@@ -2,7 +2,7 @@
 // so requests are free and unlimited. Usage: node tools/static/export.mjs <site-dir-name>
 import { rootScript, rememberScript, langPanel } from '../locale.mjs';
 import { QUIET, noAds } from '../siteads.mjs';
-import { mitgoTag, withMitgo } from '../partners.mjs';
+import { mitgoTag, withMitgo, withShop } from '../partners.mjs';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -45,7 +45,7 @@ const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // dev prev
 for (const p of R.staticPaths(null, RL).filter((x) => !ONLY || ONLY.test(x))) {
   const loc = p.split('/')[1]; const r = await R.route(ctxFor(loc), p);
   if (r.status) throw new Error(`static path ${p} returned ${r.status}`);
-  r.html = withMitgo(withIcons(QUIET.test(p) ? noAds(r.html) : r.html), cfg.host, p); const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string
+  r.html = withShop(withMitgo(withIcons(QUIET.test(p) ? noAds(r.html) : r.html), cfg.host, p), cfg.host, p); const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string
   // no WebGL (old phones, some crawlers): the home page shows a still picture of its 3D scene instead of an empty field
   const still = cfg.still && p.split('/').length === 3 ? `<script>addEventListener('load',function(){try{if(document.createElement('canvas').getContext('webgl2'))return}catch(e){}var c=document.getElementById('${cfg.still}');if(c)c.style.cssText+=';display:block!important;opacity:1;background:url(/still.webp) ${cfg.stillAt || '50%'} 50%/cover no-repeat'})</script>` : '';
   write(`${p.slice(1)}index.html`, at < 0 ? r.html : `${r.html.slice(0, at)}<script>${rememberScript}</script>${langPanel}${still}${r.html.slice(at)}`); n++;

@@ -3,7 +3,7 @@ name: deploy-atomerra
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/atomerra/**', 'portfolio/tools/atomerra/**', 'portfolio/deploy/atomerra/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-atomerra.yml']
+    paths: ['portfolio/sites/atomerra/**', 'portfolio/tools/atomerra/**', 'portfolio/deploy/atomerra/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/partners.json', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-atomerra.yml']
   workflow_dispatch:
 concurrency: { group: deploy-atomerra, cancel-in-progress: false }
 permissions: { contents: read }
