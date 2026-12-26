@@ -74,7 +74,7 @@ export default {
  },
  "photo": {
   "by": "Foto",
-  "kola": "Den lukkede åpningen til Kolaborehullet. Tallet er dybden i meter.",
+  "kola": "Den lukkede åpningen av Kola-borehullet. Tallet er dybden i meter.",
   "strata": "Bergartslag i Grand Canyon. De skrå lagene nederst er mye eldre enn de flate over.",
   "gabbro": "Gabbro, bergart i den nedre skorpen.",
   "ship": "JOIDES Resolution, et skip som boret i havbunnen for vitenskapen.",
@@ -124,13 +124,13 @@ export default {
   },
   {
    "h": "Det dypeste hullet mennesker har laget",
-   "t": "Kolahullet nord i Russland stoppet på 12 262 meter. Det tok nesten 20 år, og det er fremdeles bare en tredjedel gjennom skorpen.",
+   "t": "Kola-borehullet i nordlige Russland stoppet på 12 262 meter. Det tok nesten 20 år, og det er fortsatt bare en tredjedel av veien gjennom jordskorpen.",
    "easy": "Folk boret i nesten 20 år og kom seg 12 km ned. Det er en bitte liten ripe på jorden.",
-   "deep": "Steinen på bunnen var om lag 180 °C, mye varmere enn ventet, og den fløt tilbake i hullet som stiv plast. Brønnen er 0,19% av veien til sentrum. Noen oljebrønner er lengre, men de går på tvers og går ikke så dypt.",
+   "deep": "Bergarten i bunnen var omtrent 180 °C, mye varmere enn forventet, og den fløt tilbake i hullet som stiv plast. Brønnen er 0,19 % av veien til sentrum. Noen oljebrønner er lengre, men de går sidelengs og går ikke like dypt.",
    "q": "Hva stoppet boringen på Kola?",
    "a": [
     "Varme som gjorde berget mykt",
-    "Hulllet nådde mantelen",
+    "Hullet nådde mantelen",
     "Lava fylte hullet"
    ],
    "w": "Ved omtrent 180 °C lukket berget hullet igjen. Mantelen var fremdeles mer enn 20 km unna."
@@ -150,16 +150,16 @@ export default {
   },
   {
    "h": "Plater i bevegelse",
-   "t": "Skorpa og den øverste delen av mantelen danner stive plater som er omtrent 100 km tykke. De beveger seg noen få centimeter i året. Der en plate synker under en annen, vokser vulkaner opp over den.",
+   "t": "Jordskorpen og den øverste delen av mantelen danner stive plater som er omtrent 100 km tykke. De beveger seg noen centimeter i året. Der én synker under en annen, vokser det vulkaner over den.",
    "easy": "Jordas ytre skall er delt opp i enorme biter. De beveger seg like sakte som neglene dine vokser.",
-   "deep": "Berget under platene er fremdeles fast, men varmt nok til å sige. Vann som presses ut av en synkende plate, senker smeltepunktet, slik at små mengder magma dannes på omtrent 100 km dyp og stiger opp til vulkaner. Smelten utgjør noen få prosent av berget, det er ingen sjø.",
+   "deep": "Bergarten under platene er fortsatt fast, men varm nok til å deformeres sakte. Vann som presses ut av en synkende plate senker smeltepunktet, slik at små mengder magma dannes på omtrent 100 km dybde og stiger opp til vulkaner. Smelten utgjør noen få prosent av bergarten, det er ikke en innsjø.",
    "q": "Hva hviler platene på?",
    "a": [
     "Varmt, fast berg som flyter sakte",
     "Et hav av lava",
     "Vann"
    ],
-   "w": "Mantelen er fast. Over millioner av år flyter den, som is i en bre."
+   "w": "Mantelen er fast. Over millioner av år flyter den, som is i en isbre."
   },
   {
    "h": "Samme atomer, tettere pakking",
@@ -256,7 +256,7 @@ export default {
    "h": "Senteret",
    "t": "Du veier ingenting her: planeten trekker likt i deg i alle retninger. Trykket er 3,6 millioner atmosfærer, og det er omtrent like varmt som overflaten på solen.",
    "easy": "Du er helt i midten. Uansett hvilken vei du går, er det opp.",
-   "deep": "Gjennomsnittsradiusen til jorden er 6 371 km, men den virkelige avstanden avhenger av stedet: 6 357 km fra en pol og 6 378 km fra ekvator. Ingen har målt temperaturen her. Estimater løper fra omtrent 5 200 til 6 000 °C.",
+   "deep": "Jordens gjennomsnittlige radius er 6 371 km, men den faktiske avstanden avhenger av stedet: 6 357 km fra en pol og 6 378 km fra ekvator. Ingen har målt temperaturen her. Estimater ligger på omtrent 5 200 til 6 000 °C.",
    "q": "Hvor mye ville du veid i sentrum?",
    "a": [
     "Ingenting",
@@ -269,14 +269,14 @@ export default {
  "end": {
   "h": "Du har nådd sentrum",
   "t": "Du passerte {n} av {all} stopp og svarte riktig på {q} spørsmål.",
-  "first": "Svar på spørsmålene på veien for å se poengsummen din her.",
+  "first": "Svar på spørsmålene underveis for å se poengsummen din her.",
   "share": "Del reisen din",
   "msg": "Jeg gikk 6 371 km ned til jordens sentrum. {q} riktige svar på veien.",
   "again": "Gå opp igjen og start på nytt",
   "next": "Hvor neste",
   "lab": "Send en jordskjelvbølge gjennom jorden",
   "city": "Se hva som ligger under byen din",
-  "hole": "Grav en tunell til den andre siden",
+  "hole": "Grav en tunnel til den andre siden",
   "cut": "Ta jorden fra hverandre",
   "quiz": "Ta den avsluttende quizen",
   "sheet": "Skriv ut et sammendrag på én side"
@@ -303,7 +303,7 @@ export default {
     "n": "Skorpe",
     "title": "Jordens skorpe: tykkelse, bergarter og Moho",
     "d": "Hvor tykk skorpen er under kontinenter og anerkjente hav, hva den er laget av, og hvor langt folk har boret inn i den.",
-    "lead": "Skorpen er planetens tynne steinhud. Hvis jorden var et eple, ville skorpen være tynnere enn skallet.",
+    "lead": "Jordskorpen er planetens tynne steinhud. Hvis jorden var et eple, ville jordskorpen vært tynnere enn skallet.",
     "s": [
      [
       "To forskjellige skorper",
@@ -331,7 +331,7 @@ export default {
      ],
      [
       "Hvor magma kommer fra",
-      "Bergarter smelter der trykket faller, som under oseanrygger, eller der vann trenger inn i dem, som over en synkende plate. Vanligvis smelter bare noen få prosent av bergarten. Magmaen samler seg og stiger, og resten forblir solid."
+      "Stein smelter der trykket faller, som under midtoseaniske rygger, eller der vann trenger inn, som over en plate som synker. Vanligvis smelter bare noen få prosent av steinen. Magmaen samler seg og stiger, mens resten forblir fast."
      ],
      [
       "Grønne steiner i lava",
@@ -342,7 +342,7 @@ export default {
    "zone": {
     "n": "Overgangssone",
     "title": "Mantelens overgangssone: 410 til 660 km",
-    "d": "Hvorfor mineraler endrer seg ved 410 og 660 km, hva ringwooditt er, and hvordan vann kan gjemme seg i stein.",
+    "d": "Hvorfor mineraler endres ved 410 og 660 km, hva ringvuditt er, og hvordan vann kan skjule seg i stein.",
     "lead": "Mellom omtrent 410 og 660 km beholder bergarten kjemien sin, men endrer krystallene. Jordskjelvbølger øker farten i to trinn.",
     "s": [
      [
@@ -375,7 +375,7 @@ export default {
      ],
      [
       "Synt med jordskjelv",
-      "Bølger beveger seg langsommere gjennom varm bergart og raskere gjennom kald bergart. Ut fra tusenvis av jordskjelv bygger datamaskiner et bilde som likner en medisinsk skanning, og finner gamle plater som synker langt under oseanene som slukukte dem."
+      "Bølger beveger seg saktere gjennom varm stein og raskere gjennom kald stein. Fra tusenvis av jordskjelv lager datamaskiner et bilde som ligner en medisinsk skanning, og finner gamle plater som synker dypt under havene som svelget dem."
      ]
     ]
    },
@@ -426,7 +426,7 @@ export default {
     "lead": "En solid kule av jern og nikkel med en radius på omtrent 1221 km. Den ble oppdaget ved å lytte til jordskjelv.",
     "s": [
      [
-      "Solid fordi den er presset sammen",
+      "Fast fordi det er presset sammen",
       "Jernets smeltepunkt stiger med trykket. Ved kanten av den indre kjernen er det omtrent 5960 °C, pluss minus 500. Metallet der er nær det punktet, og dypere nede vinner trykket."
      ],
      [
@@ -461,7 +461,7 @@ export default {
    }
   },
   "f": {
-   "radius": "Jordens gjennomsnittsradius",
+   "radius": "Jordens gjennomsnittlige radius",
    "polar": "Avstand fra en pol til sentrum",
    "equator": "Avstand fra ekvator til sentrum",
    "kola": "Dypeste dypboring",
@@ -490,7 +490,7 @@ export default {
    "icR": "Radius til den indre kjernen",
    "icbP": "Trykk ved kanten",
    "icbT": "Smeltepunkt for jern ved kanten",
-   "icT": "Temperaturifølge NASA",
+   "icT": "Temperatur ifølge NASA",
    "cP": "Trykk i sentrum",
    "cRho": "Tetthet i sentrum",
    "cT": "Temperatur i sentrum",
@@ -507,7 +507,7 @@ export default {
  },
  "lab": {
   "title": "Jordlaboratorium: jordskjelvbølger, magnetfelt, plater",
-  "description": "Seks eksperimenter om Jordens indre som kjører i nettleseren din: bølger, magnetfelt, varme og trykk, plater, en gjenomskåret Jorden, i riktig skala.",
+  "description": "Seks eksperimenter om jordens indre som kjører i nettleseren din: bølger, magnetfelt, varme og trykk, plater, et tverrsnitt av jorden, i ekte skala.",
   "h": "Laboratoriet",
   "lead": "Seks eksperimenter. Du endrer noe, og Jorden svarer.",
   "note": "Modell",
@@ -560,21 +560,21 @@ export default {
     "tilt": "Helning på den magnetiske aksen",
     "flip": "Bytt om polene",
     "stopT": "Metallet står stille. Uten bevegelse ville feltet svinne hen i løpet av noen ti tusen år.",
-    "onT": "Feltet holder seg: bevegelse skaper like mye som det som taptes.",
+    "onT": "Feltet opprettholdes: bevegelse skaper like mye som går tapt.",
     "weakT": "Bevegelsen er svakt, og feltet blir svakere.",
     "flipT": "Polene bytter plass. I virkeligheten tar dette tusenvis av år.",
     "comp": "Kompass",
     "n1": [
      "Dette er et konsept, ikke en prognose",
-     "Tegningen viser ideen om dynamoen. Reelle modeller av kjernen kjører på superdatamaskiner og klarer fremdeles ikke å nå de virkelige forholdene."
+     "Tegningen viser prinsippet for dynamoen. Ekte modeller av kjernen kjøres på superdatamaskiner, men kan likevel ikke gjenskape de faktiske forholdene."
     ],
     "n2": [
      "Poler vandrer og bytter plass",
-     "Den magnetiske polen flytter seg med ti nametere i året. Fullstendige ombyttinger kommer uten rytme: hvert tiende tusen år eller en gang i femti millioner. Den siste var for om lag 780 000 år siden."
+     "Den magnetiske polen flytter seg flere titalls kilometer i året. Polvendinger skjer uten rytme: hvert tiende tusende år eller én gang hvert femtiende millionte år. Den siste var for omtrent 780 000 år siden."
     ],
     "n3": [
      "Beskytter det oss?",
-     "Feltet avviser ladede partikler fra Solen. Under etbytte blir det svakere, men forsvinner ikke, og luften beskytter oss også."
+     "Feltet avleder ladede partikler fra solen. Under en polvending blir det svakere, men forsvinner ikke, og atmosfæren beskytter oss også."
     ]
    },
    "profile": {
@@ -604,7 +604,7 @@ export default {
     ],
     "n1": [
      "Hva som er målt og hva som ikke er det",
-     "Tetthet kommer fra jordskjelvbølger og fra Jordens masse, og den er kjent med rundt én percents nøyaktighet. Temperaturen i kjernen er bare kjent innenfor flere hundre grader."
+     "Tettheten bestemmes av jordskjelvbølger og Jordens masse, og er kjent med en nøyaktighet på omtrent 1 prosent. Temperaturen i kjernen er bare kjent innenfor noen få hundre grader."
     ],
     "n2": [
      "Hvorfor varmen stiger så raskt på overflaten",
@@ -613,25 +613,25 @@ export default {
    },
    "plates": {
     "n": "Bevegelige plater",
-    "title": "Platetektonikk: subduksjon og mantelvekst",
+    "title": "Platetektonikk: subduksjon og mantelkonveksjon",
     "d": "Tre platefarser i en tegning: der de skilles, synker og sklir, og hvordan den faste mantelen strømmer.",
     "h": "Hvordan plater beveger seg",
     "lead": "Millioner av år på et minutt. Velg en grense og still inn farten.",
     "kinds": [
      "Platene skilles",
-     "Én plate synker",
+     "En plate synker",
      "Kontinenter kolliderer"
     ],
     "kindT": [
      "Varm stein stiger mellom platene, litt av den smelter, og nye havbunner vokser. Slik blir Atlanterhavet bredere.",
-     "Den gamle, kalde havplaten er tyngre og synker. Vann fra den får mantelen til å smelte litt, og en rad med vulkaner vokser over. Dette skjer rundt Stillehavet.",
+     "Den gamle, kalde havbunnsplaten er tyngre og synker. Vann fra den får mantelen til å smelte litt, og en rekke vulkaner vokser opp over den. Dette skjer rundt Stillehavet.",
      "Begge platene er lette, og ingen vil synke. Skorpen hoper seg opp i fjell og en dyp rot under dem. Slik vokste Himalayafjellene."
     ],
     "speed": "Fart",
     "years": "{n} millioner år",
     "labels": {
-     "ridge": "Midthavsrygg",
-     "trench": "Dyphavsgrop",
+     "ridge": "Havrygg",
+     "trench": "Havgrøft",
      "volcano": "Vulkaner",
      "slab": "Synkende plate",
      "mount": "Fjell",
@@ -690,7 +690,7 @@ export default {
    "scale": {
     "n": "Hva er 6 371 km?",
     "title": "Hvor langt er det til jordens sentrum? Sammenligning i riktig målestokk",
-    "d": "Everest, Mariana-gropen og Kolaborehull ved siden av jordens radius på én ekte linjal.",
+    "d": "Everest, Marianergropen og Kola-borehullet ved siden av jordens radius, på én ekte linjal.",
     "h": "Hva er 6 371 km?",
     "lead": "Alt mennesker har klatret, dykket og boret, på én linjal med veien til sentrum.",
     "zoom": "Målestokk",
@@ -736,7 +736,7 @@ export default {
  "how": {
   "title": "Kilder og metode: hvordan vi vet hva som er inne i jorden",
   "facts": "Hvert tall med sin kilde",
-  "factsT": "Vi beholder en verdi, et intervall, metoden, kilden og datoen for siste sjekk. Grenser inne i jorden er gjennomsnitt: i virkeligheten er de ujevne.",
+  "factsT": "Vi lagrer en verdi, et område, metoden, kilden og datoen for siste sjekk. Grenser inne i jorden er gjennomsnitt: i virkeligheten er de ujevne.",
   "pics": "Bilder og teksturer",
   "picsT": "Bergarter er tegnet med skanninger av ekte steiner (CC0). Bilder har frie lisenser, opphavspersonene er nevnt her.",
   "draw": "Hva som er tegnet og hva som er målt",
