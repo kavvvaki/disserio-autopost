@@ -2778,6 +2778,34 @@
    "palette": "blue",
    "service": "biznes-plan",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-26T16:19+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Отчёт по практике? Помощь",
+   "palette": "lime",
+   "service": "otchet-po-praktike",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-26T16:20+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Светящийся перевод за 2 дня",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "perevod-redaktura",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -3026,7 +3054,9 @@
   "создай мощный 10d двойник",
   "сделаем работу идеальной за день",
   "3 күнде жарық код",
-  "зарядите план за 3 дня"
+  "зарядите план за 3 дня",
+  "отчёт по практике помощь",
+  "светящийся перевод за 2 дня"
  ],
  "cf_budget": {
   "day": "2026-12-26",
@@ -4684,6 +4714,28 @@
    "palette": "blue",
    "idea": "Энергетический аккумулятор идей собирает разрозненные цифры в готовый бизнес‑план за 3 дня.",
    "headline": "Зарядите план за 3 дня"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "otchet-po-praktike",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "lime",
+   "idea": "motion",
+   "headline": "Отчёт по практике? Помощь"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "perevod-redaktura",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Перевод — прозрачный мост, соединяющий ваш исследовательский мир с международной аудиторией",
+   "headline": "Светящийся перевод за 2 дня"
   }
  ],
  "music": [
@@ -4705,6 +4757,7 @@
   "7ad25fea-23d1-4197-a1a0-b16d1d5c80c5",
   "f3acf2f1-965e-4d50-99a4-43436f1c94fb",
   "3b4580e1-1454-4b4c-a03a-e03bf4af0849",
-  "76bf7404-d5bb-4acb-be4d-4df8c3d10bd0"
+  "76bf7404-d5bb-4acb-be4d-4df8c3d10bd0",
+  "311ba94a-3222-4289-80a3-97edc841ebda"
  ]
 }
