@@ -1,0 +1,62 @@
+{
+ "nav": "Compras inteligentes",
+ "t": "Compras inteligentes",
+ "h1": "O que comprar com o seu orçamento",
+ "lead": "Diga quanto quer gastar e receba o melhor conjunto de jogos por esse valor. Acompanhe os preços e veja quando vai terminar o que já tem.",
+ "budget": "Orçamento",
+ "from": "Escolher entre",
+ "fromWant": "Minha lista “Quero jogar”",
+ "fromDeals": "Ofertas de hoje",
+ "fromAll": "Tudo o que é vendido na Steam",
+ "go": "Montar conjunto",
+ "kinds": "Gênero",
+ "any": "Qualquer",
+ "none": "Nada cabe nesse orçamento ainda. Aumente o valor ou escolha outra fonte.",
+ "total": "No total",
+ "was": "Sem descontos",
+ "saved": "Você economiza {s}",
+ "left": "Sobram {s}",
+ "swap": "Este não",
+ "want": "Quero jogar",
+ "watch": "Meus preços-alvo",
+ "watchLead": "Defina quanto você aceita pagar. Quando um jogo chegar a esse preço, ele vai para o topo e uma marca aparece no menu.",
+ "watchAdd": "Adicionar um jogo",
+ "watchNow": "agora {p}",
+ "watchTo": "meu preço",
+ "hit": "Hora de comprar",
+ "wait": "faltam {n}%",
+ "noRegion": "Não é vendido nesta região",
+ "empty": "Nada por aqui ainda. Procure um jogo acima ou toque em “Acompanhar preço” na página dele.",
+ "limit": "De graça você acompanha {n} jogos. Com o Pro, {m}.",
+ "remove": "Remover",
+ "follow": "Acompanhar preço",
+ "following": "Você acompanha este preço",
+ "target": "Meu preço",
+ "plan": "Quando vou terminar?",
+ "planLead": "Seus jogos de “Jogando” e “Quero jogar”, um depois do outro. As horas são uma estimativa por gênero, não uma promessa.",
+ "perWeek": "Horas por semana",
+ "hours": "cerca de {n} h",
+ "done": "termina até {d}",
+ "noEnd": "sem fim: jogue o quanto quiser",
+ "planEmpty": "Adicione jogos à sua biblioteca e o plano aparece aqui.",
+ "allHours": "{n} horas no total, cerca de {w} semanas",
+ "faqH": "Perguntas",
+ "faq": [
+  [
+   "Como os jogos são escolhidos?",
+   "Comparamos as notas da crítica, quantas pessoas jogam agora, o número de análises e o desconto de hoje, e buscamos o conjunto mais valioso que cabe no seu orçamento. Um jogo por série."
+  ],
+  [
+   "De onde vêm os preços?",
+   "Da Steam, para a sua região, uma vez por dia. O preço final é o que está na página da loja."
+  ],
+  [
+   "Preciso de uma conta?",
+   "Não. Tudo funciona neste navegador. Com uma conta, seus preços-alvo acompanham você em outros aparelhos."
+  ]
+ ],
+ "reached": "Jogos que chegaram ao seu preço: {n}",
+ "why": "Metacritic {a} · {b} jogando agora",
+ "proT": "Mais com o Pro",
+ "proP": "Até {m} preços-alvo em vez de {n}, sem anúncios."
+}

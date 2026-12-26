@@ -1,0 +1,62 @@
+{
+ "nav": "Šikovné nákupy",
+ "t": "Šikovné nákupy",
+ "h1": "Čo kúpiť za váš rozpočet",
+ "lead": "Zadajte, koľko chcete minúť, a dostanete najlepšiu zostavu hier za túto sumu. Sledujte ceny a zistite, kedy dohráte to, čo už máte.",
+ "budget": "Rozpočet",
+ "from": "Vyberať z",
+ "fromWant": "Môj zoznam „Chcem hrať“",
+ "fromDeals": "Dnešné zľavy",
+ "fromAll": "Všetko, čo sa predáva na Steame",
+ "go": "Zostaviť výber",
+ "kinds": "Žáner",
+ "any": "Ľubovoľný",
+ "none": "Do tohto rozpočtu sa zatiaľ nič nezmestí. Zvýšte ho alebo zvoľte iný zdroj.",
+ "total": "Spolu",
+ "was": "Bez zliav",
+ "saved": "Ušetríte {s}",
+ "left": "Zostane {s}",
+ "swap": "Túto nie",
+ "want": "Chcem hrať",
+ "watch": "Moje cieľové ceny",
+ "watchLead": "Zadajte cenu, ktorú ste ochotní zaplatiť. Keď na ňu hra klesne, posunie sa hore a v ponuke sa objaví značka.",
+ "watchAdd": "Pridať hru",
+ "watchNow": "teraz {p}",
+ "watchTo": "moja cena",
+ "hit": "Čas kúpiť",
+ "wait": "zostáva {n} %",
+ "noRegion": "V tomto regióne sa nepredáva",
+ "empty": "Zatiaľ nič. Nájdite hru vyššie alebo na jej stránke stlačte „Sledovať cenu“.",
+ "limit": "Zadarmo sledujete {n} hier. S Pro {m}.",
+ "remove": "Odstrániť",
+ "follow": "Sledovať cenu",
+ "following": "Túto cenu sledujete",
+ "target": "Moja cena",
+ "plan": "Kedy to dohrám?",
+ "planLead": "Vaše hry zo zoznamov „Hrá sa“ a „Chcem hrať“ jedna po druhej. Hodiny sú odhad podľa žánru, nie sľub.",
+ "perWeek": "Hodín týždenne",
+ "hours": "asi {n} h",
+ "done": "dohrané do {d}",
+ "noEnd": "bez konca: hrajte, ako dlho chcete",
+ "planEmpty": "Pridajte hry do knižnice a plán sa objaví tu.",
+ "allHours": "Spolu {n} h, asi {w} týž.",
+ "faqH": "Otázky",
+ "faq": [
+  [
+   "Ako sa hry vyberajú?",
+   "Porovnávame hodnotenia kritikov, koľko ľudí práve hrá, počet recenzií a dnešnú zľavu a hľadáme najhodnotnejšiu zostavu, ktorá sa zmestí do rozpočtu. Z každej série jedna hra."
+  ],
+  [
+   "Odkiaľ sú ceny?",
+   "Zo Steamu, pre váš región, raz denne. Konečná cena je tá na stránke obchodu."
+  ],
+  [
+   "Potrebujem účet?",
+   "Nie. Všetko funguje v tomto prehliadači. S účtom máte cieľové ceny aj na ďalších zariadeniach."
+  ]
+ ],
+ "reached": "Hry, ktoré dosiahli vašu cenu: {n}",
+ "why": "Metacritic {a} · práve hrá {b}",
+ "proT": "Viac s Pro",
+ "proP": "Až {m} cieľových cien namiesto {n} a bez reklám."
+}

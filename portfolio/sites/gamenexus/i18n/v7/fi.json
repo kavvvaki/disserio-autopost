@@ -1,0 +1,62 @@
+{
+ "nav": "Fiksut ostokset",
+ "t": "Fiksut ostokset",
+ "h1": "Mitä ostaa budjetillasi",
+ "lead": "Kerro, paljonko haluat käyttää, ja saat parhaan pelivalikoiman sillä rahalla. Seuraa hintoja ja katso, milloin saat pelattua läpi sen, mitä sinulla jo on.",
+ "budget": "Budjetti",
+ "from": "Valitse joukosta",
+ "fromWant": "Oma listani ”Haluaisin pelata”",
+ "fromDeals": "Päivän alennukset",
+ "fromAll": "Kaikki, mitä Steamissa myydään",
+ "go": "Kokoa valikoima",
+ "kinds": "Lajityyppi",
+ "any": "Mikä tahansa",
+ "none": "Tähän budjettiin ei vielä mahdu mitään. Nosta sitä tai valitse toinen lähde.",
+ "total": "Yhteensä",
+ "was": "Ilman alennuksia",
+ "saved": "Säästät {s}",
+ "left": "Jäljelle jää {s}",
+ "swap": "Ei tätä",
+ "want": "Haluaisin pelata",
+ "watch": "Tavoitehintani",
+ "watchLead": "Kerro hinta, jonka olet valmis maksamaan. Kun peli halpenee siihen, se nousee listan kärkeen ja valikkoon tulee merkki.",
+ "watchAdd": "Lisää peli",
+ "watchNow": "nyt {p}",
+ "watchTo": "oma hintani",
+ "hit": "Aika ostaa",
+ "wait": "vielä {n} %",
+ "noRegion": "Ei myynnissä tällä alueella",
+ "empty": "Ei vielä mitään. Etsi peli yltä tai paina sen sivulla ”Seuraa hintaa”.",
+ "limit": "Ilmaiseksi voit seurata {n} peliä. Prolla {m} peliä.",
+ "remove": "Poista",
+ "follow": "Seuraa hintaa",
+ "following": "Seuraat tätä hintaa",
+ "target": "Oma hintani",
+ "plan": "Milloin saan sen läpi?",
+ "planLead": "Listojesi ”Pelaan nyt” ja ”Haluaisin pelata” pelit peräkkäin. Tunnit ovat lajityypin mukainen arvio, eivät lupaus.",
+ "perWeek": "Tunteja viikossa",
+ "hours": "noin {n} h",
+ "done": "valmis {d}",
+ "noEnd": "ei loppua: pelaa niin kauan kuin haluat",
+ "planEmpty": "Lisää pelejä kirjastoosi, niin suunnitelma ilmestyy tähän.",
+ "allHours": "Yhteensä {n} h, noin {w} viikkoa",
+ "faqH": "Kysymyksiä",
+ "faq": [
+  [
+   "Miten pelit valitaan?",
+   "Vertaamme kriitikoiden arvosanoja, tämänhetkistä pelaajamäärää, arvostelujen määrää ja päivän alennusta ja etsimme arvokkaimman valikoiman, joka mahtuu budjettiisi. Yksi peli sarjaa kohden."
+  ],
+  [
+   "Mistä hinnat tulevat?",
+   "Steamista, omalle alueellesi, kerran päivässä. Lopullinen hinta on kaupan sivulla."
+  ],
+  [
+   "Tarvitsenko tilin?",
+   "Et. Kaikki toimii tässä selaimessa. Tilin kanssa tavoitehinnat näkyvät myös muilla laitteillasi."
+  ]
+ ],
+ "reached": "Hintasi saavuttaneet pelit: {n}",
+ "why": "Metacritic {a} · {b} pelaa nyt",
+ "proT": "Enemmän Prolla",
+ "proP": "Jopa {m} tavoitehintaa {n} sijaan, ilman mainoksia."
+}

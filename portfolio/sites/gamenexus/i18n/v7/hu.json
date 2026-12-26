@@ -1,0 +1,62 @@
+{
+ "nav": "Okos vásárlás",
+ "t": "Okos vásárlás",
+ "h1": "Mit vegyél a keretedből",
+ "lead": "Add meg, mennyit szánsz rá, és megkapod a legjobb játékcsomagot ennyi pénzért. Kövesd az árakat, és nézd meg, mikor végzel azzal, ami már megvan.",
+ "budget": "Keret",
+ "from": "Válogatás innen",
+ "fromWant": "„Játszanám” listám",
+ "fromDeals": "Mai akciók",
+ "fromAll": "Minden, ami kapható a Steamen",
+ "go": "Csomag összeállítása",
+ "kinds": "Műfaj",
+ "any": "Bármelyik",
+ "none": "Ebbe a keretbe még semmi sem fér bele. Emeld meg, vagy válassz másik forrást.",
+ "total": "Összesen",
+ "was": "Kedvezmény nélkül",
+ "saved": "Megtakarítás: {s}",
+ "left": "Marad: {s}",
+ "swap": "Ezt ne",
+ "want": "Játszanám",
+ "watch": "Célárak",
+ "watchLead": "Add meg, mennyit fizetnél érte. Ha a játék ára idáig csökken, a lista tetejére kerül, és jelzés jelenik meg a menüben.",
+ "watchAdd": "Játék hozzáadása",
+ "watchNow": "most {p}",
+ "watchTo": "az én áram",
+ "hit": "Ideje megvenni",
+ "wait": "még {n}%",
+ "noRegion": "Ebben a régióban nem kapható",
+ "empty": "Még üres. Keress fent egy játékot, vagy nyomd meg az oldalán az „Ár követése” gombot.",
+ "limit": "Ingyen {n} játékot követhetsz. Próval {m} játékot.",
+ "remove": "Eltávolítás",
+ "follow": "Ár követése",
+ "following": "Követed ezt az árat",
+ "target": "Az én áram",
+ "plan": "Mikor fejezem be?",
+ "planLead": "A „Játszom” és „Játszanám” listád játékai egymás után. Az órák műfaj szerinti becslések, nem ígéret.",
+ "perWeek": "Óra hetente",
+ "hours": "kb. {n} óra",
+ "done": "kész eddig: {d}",
+ "noEnd": "nincs vége: játssz, ameddig szeretnél",
+ "planEmpty": "Adj játékokat a könyvtáradhoz, és itt megjelenik a terv.",
+ "allHours": "Összesen {n} óra, kb. {w} hét",
+ "faqH": "Kérdések",
+ "faq": [
+  [
+   "Hogyan választjuk ki a játékokat?",
+   "Összevetjük a kritikusok pontszámait, a jelenlegi játékosszámot, az értékelések számát és a mai kedvezményt, majd megkeressük a keretbe férő legértékesebb csomagot. Sorozatonként egy játék."
+  ],
+  [
+   "Honnan vannak az árak?",
+   "A Steamről, a te régiódra, naponta egyszer. A végleges ár a bolt oldalán látható."
+  ],
+  [
+   "Kell hozzá fiók?",
+   "Nem. Minden működik ebben a böngészőben. Fiókkal a célárak a többi eszközödön is ott lesznek."
+  ]
+ ],
+ "reached": "Az áradat elérő játékok: {n}",
+ "why": "Metacritic {a} · most {b} játszik",
+ "proT": "Több a Próval",
+ "proP": "Akár {m} célár {n} helyett, hirdetések nélkül."
+}

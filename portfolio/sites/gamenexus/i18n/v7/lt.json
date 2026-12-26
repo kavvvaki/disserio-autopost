@@ -1,0 +1,62 @@
+{
+ "nav": "Protingi pirkiniai",
+ "t": "Protingi pirkiniai",
+ "h1": "Ką pirkti už savo biudžetą",
+ "lead": "Nurodykite, kiek norite išleisti, ir gausite geriausią žaidimų rinkinį už tą sumą. Sekite kainas ir sužinokite, kada užbaigsite tai, ką jau turite.",
+ "budget": "Biudžetas",
+ "from": "Rinktis iš",
+ "fromWant": "Mano sąrašas „Noriu žaisti“",
+ "fromDeals": "Šiandienos nuolaidos",
+ "fromAll": "Viskas, kas parduodama „Steam“",
+ "go": "Sudaryti rinkinį",
+ "kinds": "Žanras",
+ "any": "Bet kuris",
+ "none": "Į šį biudžetą kol kas niekas netelpa. Padidinkite jį arba pasirinkite kitą šaltinį.",
+ "total": "Iš viso",
+ "was": "Be nuolaidų",
+ "saved": "Sutaupote {s}",
+ "left": "Liks {s}",
+ "swap": "Ne šį",
+ "want": "Noriu žaisti",
+ "watch": "Mano norimos kainos",
+ "watchLead": "Nurodykite kainą, kurią esate pasirengę mokėti. Kai žaidimas iki jos atpigs, jis pakils į viršų, o meniu atsiras ženklas.",
+ "watchAdd": "Pridėti žaidimą",
+ "watchNow": "dabar {p}",
+ "watchTo": "mano kaina",
+ "hit": "Metas pirkti",
+ "wait": "dar {n} %",
+ "noRegion": "Šiame regione neparduodama",
+ "empty": "Kol kas tuščia. Raskite žaidimą aukščiau arba jo puslapyje paspauskite „Sekti kainą“.",
+ "limit": "Nemokamai galima sekti {n} žaidimų. Su „Pro“ – {m}.",
+ "remove": "Pašalinti",
+ "follow": "Sekti kainą",
+ "following": "Sekate šią kainą",
+ "target": "Mano kaina",
+ "plan": "Kada jį užbaigsiu?",
+ "planLead": "Jūsų sąrašų „Žaidžiu“ ir „Noriu žaisti“ žaidimai vienas po kito. Valandos apytikslės, pagal žanrą.",
+ "perWeek": "Valandų per savaitę",
+ "hours": "apie {n} val.",
+ "done": "baigsite iki {d}",
+ "noEnd": "be pabaigos: žaiskite, kiek norite",
+ "planEmpty": "Pridėkite žaidimų į biblioteką ir planas atsiras čia.",
+ "allHours": "Iš viso {n} val., apie {w} sav.",
+ "faqH": "Klausimai",
+ "faq": [
+  [
+   "Kaip parenkami žaidimai?",
+   "Lyginame kritikų įvertinimus, kiek žmonių žaidžia dabar, atsiliepimų skaičių ir šiandienos nuolaidą, tada randame vertingiausią rinkinį, telpantį į biudžetą. Po vieną žaidimą iš serijos."
+  ],
+  [
+   "Iš kur kainos?",
+   "Iš „Steam“, jūsų regionui, kartą per dieną. Galutinė kaina nurodyta parduotuvės puslapyje."
+  ],
+  [
+   "Ar reikia paskyros?",
+   "Ne. Viskas veikia šioje naršyklėje. Su paskyra norimos kainos bus ir kituose įrenginiuose."
+  ]
+ ],
+ "reached": "Žaidimų, pasiekusių jūsų kainą: {n}",
+ "why": "Metacritic {a} · dabar žaidžia {b}",
+ "proT": "Daugiau su „Pro“",
+ "proP": "Iki {m} norimų kainų vietoj {n}, be reklamos."
+}

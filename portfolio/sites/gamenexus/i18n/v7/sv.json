@@ -1,0 +1,62 @@
+{
+ "nav": "Smarta köp",
+ "t": "Smarta köp",
+ "h1": "Vad du kan köpa för din budget",
+ "lead": "Ange hur mycket du vill lägga och få den bästa uppsättningen spel för pengarna. Följ priser och se när du är klar med det du redan har.",
+ "budget": "Budget",
+ "from": "Välj från",
+ "fromWant": "Min lista ”Vill spela”",
+ "fromDeals": "Dagens rabatter",
+ "fromAll": "Allt som säljs på Steam",
+ "go": "Sätt ihop paket",
+ "kinds": "Genre",
+ "any": "Alla",
+ "none": "Inget ryms i den här budgeten än. Höj den eller välj en annan källa.",
+ "total": "Totalt",
+ "was": "Utan rabatt",
+ "saved": "Du sparar {s}",
+ "left": "Kvar: {s}",
+ "swap": "Inte det här",
+ "want": "Vill spela",
+ "watch": "Mina målpriser",
+ "watchLead": "Ange priset du är beredd att betala. När ett spel sjunker dit hamnar det högst upp och ett märke syns i menyn.",
+ "watchAdd": "Lägg till ett spel",
+ "watchNow": "nu {p}",
+ "watchTo": "mitt pris",
+ "hit": "Dags att köpa",
+ "wait": "{n} % kvar",
+ "noRegion": "Säljs inte i den här regionen",
+ "empty": "Inget än. Sök upp ett spel ovan eller tryck på ”Följ priset” på dess sida.",
+ "limit": "Gratis följer du {n} spel. Med Pro är det {m}.",
+ "remove": "Ta bort",
+ "follow": "Följ priset",
+ "following": "Du följer det här priset",
+ "target": "Mitt pris",
+ "plan": "När är jag klar med det?",
+ "planLead": "Dina spel i ”Spelar” och ”Vill spela”, ett efter ett. Timmarna är en uppskattning efter genre, inget löfte.",
+ "perWeek": "Timmar i veckan",
+ "hours": "cirka {n} h",
+ "done": "klart till {d}",
+ "noEnd": "inget slut: spela så länge du vill",
+ "planEmpty": "Lägg till spel i ditt bibliotek så visas planen här.",
+ "allHours": "{n} timmar totalt, cirka {w} veckor",
+ "faqH": "Frågor",
+ "faq": [
+  [
+   "Hur väljs spelen?",
+   "Vi jämför kritikerbetyg, hur många som spelar just nu, antalet recensioner och dagens rabatt och hittar den mest värda uppsättningen som ryms i din budget. Ett spel per serie."
+  ],
+  [
+   "Varifrån kommer priserna?",
+   "Från Steam, för din region, en gång om dagen. Slutpriset är det som står på butikssidan."
+  ],
+  [
+   "Behöver jag ett konto?",
+   "Nej. Allt fungerar i den här webbläsaren. Med ett konto följer dina målpriser med till andra enheter."
+  ]
+ ],
+ "reached": "Spel som nått ditt pris: {n}",
+ "why": "Metacritic {a} · {b} spelar nu",
+ "proT": "Mer med Pro",
+ "proP": "Upp till {m} målpriser i stället för {n}, utan annonser."
+}

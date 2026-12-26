@@ -1,0 +1,62 @@
+{
+ "nav": "Nutikad ostud",
+ "t": "Nutikad ostud",
+ "h1": "Mida oma eelarvega osta",
+ "lead": "Kirjuta, kui palju tahad kulutada, ja saad selle raha eest parima mängukomplekti. Jälgi hindu ja vaata, millal saad läbi selle, mis juba olemas.",
+ "budget": "Eelarve",
+ "from": "Vali hulgast",
+ "fromWant": "Minu loend „Soovin mängida“",
+ "fromDeals": "Tänased allahindlused",
+ "fromAll": "Kõik, mida Steamis müüakse",
+ "go": "Koosta komplekt",
+ "kinds": "Žanr",
+ "any": "Kõik",
+ "none": "Sellesse eelarvesse ei mahu veel midagi. Suurenda seda või vali teine allikas.",
+ "total": "Kokku",
+ "was": "Ilma allahindluseta",
+ "saved": "Säästad {s}",
+ "left": "Alles jääb {s}",
+ "swap": "Mitte see",
+ "want": "Soovin mängida",
+ "watch": "Minu soovihinnad",
+ "watchLead": "Kirjuta hind, mida oled valmis maksma. Kui mäng selleni odavneb, tõuseb see loendi algusesse ja menüüsse ilmub märk.",
+ "watchAdd": "Lisa mäng",
+ "watchNow": "praegu {p}",
+ "watchTo": "minu hind",
+ "hit": "Aeg osta",
+ "wait": "veel {n}%",
+ "noRegion": "Selles piirkonnas ei müüda",
+ "empty": "Veel pole midagi. Otsi ülalt mäng või vajuta selle lehel „Jälgi hinda“.",
+ "limit": "Tasuta saad jälgida {n} mängu. Proga {m} mängu.",
+ "remove": "Eemalda",
+ "follow": "Jälgi hinda",
+ "following": "Jälgid seda hinda",
+ "target": "Minu hind",
+ "plan": "Millal ma selle läbi saan?",
+ "planLead": "Sinu loendite „Mängin“ ja „Soovin mängida“ mängud üksteise järel. Tunnid on žanri järgi hinnatud, mitte lubadus.",
+ "perWeek": "Tunde nädalas",
+ "hours": "umbes {n} h",
+ "done": "valmis {d}",
+ "noEnd": "lõppu pole: mängi, kui kaua tahad",
+ "planEmpty": "Lisa mänge oma kogusse ja plaan ilmub siia.",
+ "allHours": "Kokku {n} h, umbes {w} nädalat",
+ "faqH": "Küsimused",
+ "faq": [
+  [
+   "Kuidas mänge valitakse?",
+   "Võrdleme kriitikute hindeid, praegust mängijate arvu, arvustuste hulka ja tänast allahindlust ning leiame kõige väärtuslikuma komplekti, mis eelarvesse mahub. Igast sarjast üks mäng."
+  ],
+  [
+   "Kust hinnad pärinevad?",
+   "Steamist, sinu piirkonna jaoks, kord päevas. Lõplik hind on poe lehel."
+  ],
+  [
+   "Kas mul on kontot vaja?",
+   "Ei. Kõik töötab selles brauseris. Kontoga on soovihinnad ka teistes seadmetes."
+  ]
+ ],
+ "reached": "Sinu hinnani jõudnud mänge: {n}",
+ "why": "Metacritic {a} · praegu mängib {b}",
+ "proT": "Proga rohkem",
+ "proP": "Kuni {m} soovihinda {n} asemel, ilma reklaamita."
+}

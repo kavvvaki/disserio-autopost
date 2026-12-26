@@ -1,0 +1,62 @@
+{
+ "nav": "Slim kopen",
+ "t": "Slim kopen",
+ "h1": "Wat koop je voor je budget?",
+ "lead": "Geef aan hoeveel je wilt uitgeven en krijg de beste set games voor dat bedrag. Volg prijzen en zie wanneer je klaar bent met wat je al hebt.",
+ "budget": "Budget",
+ "from": "Kiezen uit",
+ "fromWant": "Mijn lijst ‘Wil ik spelen’",
+ "fromDeals": "Kortingen van vandaag",
+ "fromAll": "Alles wat Steam verkoopt",
+ "go": "Set samenstellen",
+ "kinds": "Genre",
+ "any": "Alle",
+ "none": "Er past nog niets binnen dit budget. Verhoog het of kies een andere bron.",
+ "total": "Samen",
+ "was": "Zonder korting",
+ "saved": "Je bespaart {s}",
+ "left": "Over: {s}",
+ "swap": "Deze niet",
+ "want": "Wil ik spelen",
+ "watch": "Mijn streefprijzen",
+ "watchLead": "Geef aan wat je wilt betalen. Zakt een game tot die prijs, dan komt hij bovenaan te staan en verschijnt er een teken in het menu.",
+ "watchAdd": "Game toevoegen",
+ "watchNow": "nu {p}",
+ "watchTo": "mijn prijs",
+ "hit": "Tijd om te kopen",
+ "wait": "nog {n}%",
+ "noRegion": "Niet te koop in deze regio",
+ "empty": "Nog niets. Zoek hierboven een game of druk op zijn pagina op ‘Prijs volgen’.",
+ "limit": "Gratis volg je {n} games. Met Pro zijn het er {m}.",
+ "remove": "Verwijderen",
+ "follow": "Prijs volgen",
+ "following": "Je volgt deze prijs",
+ "target": "Mijn prijs",
+ "plan": "Wanneer heb ik het uitgespeeld?",
+ "planLead": "Je games uit ‘Aan het spelen’ en ‘Wil ik spelen’ na elkaar. De uren zijn een schatting per genre, geen belofte.",
+ "perWeek": "Uren per week",
+ "hours": "ongeveer {n} u",
+ "done": "klaar op {d}",
+ "noEnd": "geen einde: speel zo lang je wilt",
+ "planEmpty": "Voeg games toe aan je bibliotheek en hier verschijnt de planning.",
+ "allHours": "{n} uur in totaal, ongeveer {w} weken",
+ "faqH": "Vragen",
+ "faq": [
+  [
+   "Hoe worden de games gekozen?",
+   "We vergelijken recensiecijfers, hoeveel mensen nu spelen, het aantal beoordelingen en de korting van vandaag, en zoeken de set die samen het meest waard is en binnen je budget past. Eén game per serie."
+  ],
+  [
+   "Waar komen de prijzen vandaan?",
+   "Van Steam, voor jouw regio, één keer per dag. De prijs op de winkelpagina is de definitieve."
+  ],
+  [
+   "Heb ik een account nodig?",
+   "Nee. Alles werkt in deze browser. Met een account heb je je streefprijzen ook op andere apparaten."
+  ]
+ ],
+ "reached": "Games die je prijs hebben bereikt: {n}",
+ "why": "Metacritic {a} · {b} spelen nu",
+ "proT": "Meer met Pro",
+ "proP": "Tot {m} streefprijzen in plaats van {n}, zonder reclame."
+}

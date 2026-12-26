@@ -1,0 +1,62 @@
+{
+ "nav": "Nunua kwa akili",
+ "t": "Nunua kwa akili",
+ "h1": "Nunua nini kwa bajeti yako",
+ "lead": "Andika kiasi unachotaka kutumia upate seti bora ya michezo kwa pesa hiyo. Fuatilia bei na uone lini utamaliza ulichonacho.",
+ "budget": "Bajeti",
+ "from": "Chagua kutoka",
+ "fromWant": "Orodha yangu ya “Nataka kucheza”",
+ "fromDeals": "Punguzo za leo",
+ "fromAll": "Kila kinachouzwa kwenye Steam",
+ "go": "Tengeneza seti",
+ "kinds": "Aina",
+ "any": "Yoyote",
+ "none": "Bado hakuna kinachotosha bajeti hii. Iongeze au chagua chanzo kingine.",
+ "total": "Jumla",
+ "was": "Bila punguzo",
+ "saved": "Unaokoa {s}",
+ "left": "Zinabaki {s}",
+ "swap": "Sio huu",
+ "want": "Nataka kucheza",
+ "watch": "Bei ninazolenga",
+ "watchLead": "Andika bei uliyo tayari kulipa. Mchezo ukishuka hadi hapo, hupanda juu na alama huonekana kwenye menyu.",
+ "watchAdd": "Ongeza mchezo",
+ "watchNow": "sasa {p}",
+ "watchTo": "bei yangu",
+ "hit": "Wakati wa kununua",
+ "wait": "bado {n}%",
+ "noRegion": "Hauuzwi katika eneo hili",
+ "empty": "Bado hakuna kitu. Tafuta mchezo hapo juu au bonyeza “Fuatilia bei” kwenye ukurasa wake.",
+ "limit": "Bila malipo unafuatilia michezo {n}. Kwa Pro ni {m}.",
+ "remove": "Ondoa",
+ "follow": "Fuatilia bei",
+ "following": "Unafuatilia bei hii",
+ "target": "Bei yangu",
+ "plan": "Nitamaliza lini?",
+ "planLead": "Michezo yako ya “Inachezwa” na “Nataka kucheza” mmoja baada ya mwingine. Saa ni makadirio kulingana na aina, si ahadi.",
+ "perWeek": "Saa kwa wiki",
+ "hours": "takriban saa {n}",
+ "done": "utamaliza kufikia {d}",
+ "noEnd": "hauna mwisho: cheza utakavyo",
+ "planEmpty": "Ongeza michezo kwenye maktaba yako na mpango utaonekana hapa.",
+ "allHours": "Jumla saa {n}, takriban wiki {w}",
+ "faqH": "Maswali",
+ "faq": [
+  [
+   "Michezo huchaguliwaje?",
+   "Tunalinganisha alama za wahakiki, idadi ya wanaocheza sasa, idadi ya maoni na punguzo la leo, kisha tunatafuta seti yenye thamani kubwa zaidi inayotosha bajeti. Mchezo mmoja kwa kila mfululizo."
+  ],
+  [
+   "Bei zinatoka wapi?",
+   "Kutoka Steam, kwa eneo lako, mara moja kwa siku. Bei ya mwisho ni ile iliyo kwenye ukurasa wa duka."
+  ],
+  [
+   "Je, ninahitaji akaunti?",
+   "Hapana. Kila kitu hufanya kazi kwenye kivinjari hiki. Ukiwa na akaunti, bei unazolenga hukufuata kwenye vifaa vingine."
+  ]
+ ],
+ "reached": "Michezo iliyofikia bei yako: {n}",
+ "why": "Metacritic {a} · {b} wanacheza sasa",
+ "proT": "Zaidi na Pro",
+ "proP": "Hadi bei {m} unazolenga badala ya {n}, bila matangazo."
+}
