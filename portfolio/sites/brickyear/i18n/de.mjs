@@ -125,7 +125,7 @@ export default {
  },
  "guess": {
   "title": "Das Alter eines Gebäudes erraten: ein 3D-Quiz",
-  "description": "Acht echte Gebäude aus Amsterdam, Rotterdam, Manhattan und Paris ohne Farben. Können Sie sagen, wann sie gebaut wurden?",
+  "description": "Acht echte Häuser aus Amsterdam, Paris, Manhattan und 46 weiteren Städten, ohne Farben. Erraten Sie, wann sie gebaut wurden?",
   "h": "Wann wurde es gebaut?",
   "q": "Haus {i} von {n}",
   "yes": "Richtig",
