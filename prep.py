@@ -8,16 +8,37 @@ from sklearn.metrics import roc_auc_score
 os.makedirs('out', exist_ok=True); R = 'Tamarillo/ai-text-forensics-guard-small'; LANGS = ['es', 'fr', 'de', 'pt', 'zh', 'ja', 'ar', 'hi', 'it']; WIKI = {'zh': 24000, 'ja': 24000}
 def soft(l): e = np.exp(l - l.max(-1, keepdims=True)); return (e / e.sum(-1, keepdims=True))[:, 1]
 D = {s: load_dataset('Tamarillo/multilingual-ai-text-forensics-2026', split=s) for s in ('train', 'validation', 'phi4_ood_test')}
-tj = json.load(open(get(R, 'onnx/tokenizer.json'))); T = Tokenizer.from_file(get(R, 'onnx/tokenizer.json')); T.no_padding(); T.no_truncation()
+tj = json.load(open(get(R, 'onnx/tokenizer.json'))); T = Tokenizer.from_file(get(R, 'onnx/tokenizer.json')); [getattr(T, f)() for f in ('no_padding', 'no_truncation') if hasattr(T, f)]
 print('tokenizer', tj['model']['type'], len(tj['model']['vocab']), len(tj['model']['merges']), json.dumps(tj['normalizer'])[:300], json.dumps(tj['pre_tokenizer'])[:300], json.dumps(tj['post_processor'])[:600], {k: v for k, v in tj['model'].items() if k not in ('vocab', 'merges')}); print('empty', T.encode('').ids, 'added', len(tj['added_tokens']))
 m = onnx.load(get(R, 'onnx/model_fp16.onnx')); g = m.graph; print('in', [i.name for i in g.input], 'out', [o.name for o in g.output]); emb = [t for t in g.initializer if t.dims and t.dims[0] > 200000]; print('emb', [(t.name, list(t.dims), t.data_type) for t in emb], 'uses', [(n.op_type, list(n.input)) for n in g.node if any(t.name in n.input for t in emb)]); E = numpy_helper.to_array(emb[0])
 full = ort.InferenceSession(get(R, 'onnx/model_fp16.onnx'), providers=['CPUExecutionProvider'])
 names = [i.name for i in g.input]
 def run(s, ids): ids = ids[:512]; return float(soft(s.run(['logits'], {k: (np.array([ids], np.int64) if k == 'input_ids' else np.ones((1, len(ids)), np.int64)) for k in names})[0].astype(np.float64))[0])
-# the shared body: every weight except the vocabulary, one file for all languages
-body, off = open('out/body.bin', 'wb'), {}; big = [t for t in g.initializer if t.name != emb[0].name and len(numpy_helper.to_array(t).tobytes()) > 1024]
-for t in big: b = numpy_helper.to_array(t).tobytes(); off[t.name] = (body.tell(), len(b)); body.write(b); body.write(b'\0' * (-len(b) % 64))
-body.close(); print('body', os.path.getsize('out/body.bin'))
+from onnxruntime.quantization import quantize_dynamic, QuantType
+shared = {}
+def small_emb(src, small, dst):
+    mm = onnx.ModelProto(); mm.CopyFrom(src)
+    for t in mm.graph.initializer:
+        if t.name == emb[0].name: t.CopyFrom(numpy_helper.from_array(small.astype(numpy_helper.to_array(t).dtype), t.name))
+    onnx.save(mm, dst)
+def split(src, l, tag):
+    """Every big weight that is the same for all languages goes to one file, the rest to a file of the language."""
+    q = onnx.load(src); own = open(f'out/{tag}-{l}.bin', 'wb'); path = f'out/{tag}-body.bin'
+    for t in q.graph.initializer:
+        arr = numpy_helper.to_array(t); b = arr.tobytes()
+        if len(b) < 1024: continue
+        if t.dims[0] > 9000: f, o = f'{tag}-{l}.bin', own.tell(); own.write(b); own.write(b'\0' * (-len(b) % 64))
+        else:
+            k = (tag, t.name)
+            if k in shared: o, h = shared[k]; assert h == hash(b), t.name
+            else:
+                with open(path, 'ab') as w: o = w.tell(); w.write(b); w.write(b'\0' * (-len(b) % 64))
+                shared[k] = (o, hash(b))
+            f = f'{tag}-body.bin'
+        t.ClearField('raw_data'); t.ClearField('int32_data'); t.ClearField('float_data'); t.data_location = TensorProto.EXTERNAL; del t.external_data[:]
+        for a, v in (('location', f), ('offset', o), ('length', len(b))): x = t.external_data.add(); x.key = a; x.value = str(v)
+    own.close(); onnx.save(q, f'out/{tag}-{l}.onnx')
+m32 = onnx.load(get(R, 'onnx/model.onnx')); e32 = [t for t in m32.graph.initializer if t.dims and t.dims[0] > 200000]; print('emb32', [(t.name, list(t.dims)) for t in e32], 'size', len(m32.SerializeToString()) if m32.ByteSize() < 2**31 else '')
 vocab, merges = tj['model']['vocab'], [tuple(x) if isinstance(x, list) else tuple(x.split(' ', 1)) for x in tj['model']['merges']]; made = {}
 for a, b in merges: made.setdefault(a + b, (a, b))
 special = {a['content'] for a in tj['added_tokens'] if a['special']}; inv = {i: t for t, i in vocab.items()}
@@ -45,19 +66,15 @@ for l in LANGS:
             elif isinstance(o, list): [fix(v) for v in o]
         fix(k['post_processor'])
     json.dump(k, open(f'out/tok-{l}.json', 'w'), ensure_ascii=False, separators=(',', ':')); t2 = Tokenizer.from_file(f'out/tok-{l}.json')
-    small = E[[vocab[t] for t in order]]; open(f'out/emb-{l}.bin', 'wb').write(small.tobytes())
-    mm = onnx.ModelProto(); mm.CopyFrom(m)
-    for t in mm.graph.initializer:
-        if t.name == emb[0].name: del t.dims[:]; t.dims.extend(small.shape); t.ClearField('raw_data'); t.ClearField('int32_data'); f, o, n = f'emb-{l}.bin', 0, small.nbytes
-        elif t.name in off: t.ClearField('raw_data'); t.ClearField('int32_data'); f, (o, n) = 'body.bin', off[t.name]
-        else: continue
-        t.data_location = TensorProto.EXTERNAL; del t.external_data[:]
-        for a, b in (('location', f), ('offset', o), ('length', n)): x = t.external_data.add(); x.key = a; x.value = str(b)
-    onnx.save(mm, f'out/model-{l}.onnx'); s2 = ort.InferenceSession(f'out/model-{l}.onnx', providers=['CPUExecutionProvider'])
+    small = E[[vocab[t] for t in order]]; os.makedirs('tmp', exist_ok=True)
+    small_emb(m, small, 'tmp/f16.onnx'); split('tmp/f16.onnx', l, 'f16')
+    keepname = emb[0].name; emb[0].name = e32[0].name; small_emb(m32, small, 'tmp/f32.onnx'); emb[0].name = keepname
+    quantize_dynamic('tmp/f32.onnx', 'tmp/q8.onnx', weight_type=QuantType.QInt8, per_channel=True, op_types_to_quantize=['MatMul', 'Gather']); split('tmp/q8.onnx', l, 'q8')
+    s2 = ort.InferenceSession(f'out/f16-{l}.onnx', providers=['CPUExecutionProvider']); s3 = ort.InferenceSession(f'out/q8-{l}.onnx', providers=['CPUExecutionProvider'])
     ev = [r for s in ('validation', 'phi4_ood_test') for r in D[s] if r['lang'] == l][:240]
     if not ev: ev = [r for r in D['validation'] if r['lang'] == 'es'][:40]
-    a = [run(full, T.encode(r['text']).ids) for r in ev]; b = [run(s2, t2.encode(r['text']).ids) for r in ev]; y = [r['label'] for r in ev]; h = [q for q, z in zip(b, y) if z == 0]
-    print(l, 'vocab', len(new), 'merges', len(mg), 'emb', small.nbytes, 'onnx', os.path.getsize(f'out/model-{l}.onnx'), 'n', len(ev), 'AUC full %.4f small %.4f' % (roc_auc_score(y, a), roc_auc_score(y, b)), 'mean diff %.4f' % np.mean(np.abs(np.array(a) - np.array(b))), 'humans over 0.5: %.3f, over 0.8: %.3f' % (np.mean([q > .5 for q in h]), np.mean([q > .8 for q in h])), 'ai found at 0.5: %.3f' % np.mean([q > .5 for q, z in zip(b, y) if z]), flush=True)
+    a = [run(full, T.encode(r['text']).ids) for r in ev]; b = [run(s2, t2.encode(r['text']).ids) for r in ev]; c = [run(s3, t2.encode(r['text']).ids) for r in ev]; y = [r['label'] for r in ev]; h = [q for q, z in zip(b, y) if z == 0]
+    print(l, 'vocab', len(new), 'merges', len(mg), 'q8 own', os.path.getsize(f'out/q8-{l}.bin'), 'q8 body', os.path.getsize('out/q8-body.bin'), 'f16 body', os.path.getsize('out/f16-body.bin'), 'n', len(ev), 'AUC full %.4f small %.4f' % (roc_auc_score(y, a), roc_auc_score(y, b)), 'q8 AUC %.4f diff %.4f' % (roc_auc_score(y, c), np.mean(np.abs(np.array(a) - np.array(c)))), 'mean diff %.4f' % np.mean(np.abs(np.array(a) - np.array(b))), 'humans over 0.5: %.3f, over 0.8: %.3f' % (np.mean([q > .5 for q in h]), np.mean([q > .8 for q in h])), 'ai found at 0.5: %.3f' % np.mean([q > .5 for q, z in zip(b, y) if z]), flush=True)
 RU, EN = 'toiletsandpaper/russian-ai-text-detector-bert', 'Tamarillo/ai-text-forensics-guard-tiny-en'
 for r, f, o in ((RU, 'model.onnx', 'model-ru.onnx'), (RU, 'tokenizer.json', 'tok-ru.json'), (RU, 'inference.json', 'spec-ru.json'), (EN, 'onnx/model_fp16.onnx', 'model-en.onnx'), (EN, 'onnx/tokenizer.json', 'tok-en.json')): shutil.copy(get(r, f), f'out/{o}')
 open('out/SOURCES.txt', 'w').write('ru: https://huggingface.co/toiletsandpaper/russian-ai-text-detector-bert (MIT)\nen: https://huggingface.co/Tamarillo/ai-text-forensics-guard-tiny-en (Apache-2.0)\nother languages: https://huggingface.co/Tamarillo/ai-text-forensics-guard-small (Apache-2.0), base jhu-clsp/mmBERT-small (MIT); the vocabulary is cut by language, the weights are the same\n')
