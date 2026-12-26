@@ -1,6 +1,78 @@
 {
  "jobs": [
   {
+   "l": "hu",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "el",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "cs",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "nb",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "vi",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "hi",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "sv",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "he",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "fa",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "hr",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "sk",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "bg",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "sr",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "ms",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "bn",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "ur",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "sl",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
+   "l": "fil",
+   "s": "nadiroc-more nadiroc-extra nadiroc"
+  },
+  {
    "l": "de",
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
@@ -45,10 +117,6 @@
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
   {
-   "l": "hi",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
    "l": "ar",
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
@@ -61,31 +129,11 @@
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
   {
-   "l": "vi",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
    "l": "nl",
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
   {
-   "l": "cs",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
    "l": "ro",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "hu",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "el",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "sv",
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
   {
@@ -97,55 +145,7 @@
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
   {
-   "l": "nb",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
    "l": "th",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "he",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "fa",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "sk",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "hr",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "sr",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "bg",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "ms",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "bn",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "ur",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "sl",
-   "s": "nadiroc-more nadiroc-extra nadiroc"
-  },
-  {
-   "l": "fil",
    "s": "nadiroc-more nadiroc-extra nadiroc"
   },
   {
@@ -454,12 +454,21 @@
   }
  ],
  "again": [
-  "nadiroc-more/de",
-  "nadiroc-more/es",
-  "nadiroc-more/fr",
-  "nadiroc-more/it",
-  "nadiroc-more/pl",
-  "nadiroc-more/pt",
-  "nadiroc-more/tr"
+  "nadiroc-extra/cs",
+  "nadiroc-extra/el",
+  "nadiroc-extra/hu",
+  "nadiroc-extra/nb",
+  "nadiroc-extra/vi",
+  "nadiroc-more/cs",
+  "nadiroc-more/el",
+  "nadiroc-more/hi",
+  "nadiroc-more/hu",
+  "nadiroc-more/nb",
+  "nadiroc-more/vi",
+  "nadiroc/cs",
+  "nadiroc/el",
+  "nadiroc/hu",
+  "nadiroc/nb",
+  "nadiroc/vi"
  ]
 }
