@@ -56,6 +56,10 @@
 "moose": "commons:Alces alces",
 "treeshrew": "commons:Tupaia belangeri",
 "tarsier": "commons:Carlito syrichta",
-"baboon": "commons:Papio anubis"
+"baboon": "commons:Papio anubis",
+"starfish": "commons:Asterias rubens",
+"turtle": "commons:green sea turtle",
+"archaeon": "commons:Halobacterium",
+"anteater": "commons:giant anteater"
 }
 }
