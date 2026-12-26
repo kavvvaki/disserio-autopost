@@ -1,6 +1,6 @@
 // Exports a small site (≤ 20k files) as plain files for an assets-only Worker: no code runs per request,
 // so requests are free and unlimited. Usage: node tools/static/export.mjs <site-dir-name>
-import { rootScript, rememberScript } from '../locale.mjs';
+import { rootScript, rememberScript, langPanel } from '../locale.mjs';
 import { QUIET, noAds } from '../siteads.mjs';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -47,7 +47,7 @@ for (const p of R.staticPaths(null, RL).filter((x) => !ONLY || ONLY.test(x))) {
   r.html = withIcons(QUIET.test(p) ? noAds(r.html) : r.html); const at = r.html.lastIndexOf('</body>'); // the last one: ad code carries a </body> inside a string
   // no WebGL (old phones, some crawlers): the home page shows a still picture of its 3D scene instead of an empty field
   const still = cfg.still && p.split('/').length === 3 ? `<script>addEventListener('load',function(){try{if(document.createElement('canvas').getContext('webgl2'))return}catch(e){}var c=document.getElementById('${cfg.still}');if(c)c.style.cssText+=';display:block!important;opacity:1;background:url(/still.webp) ${cfg.stillAt || '50%'} 50%/cover no-repeat'})</script>` : '';
-  write(`${p.slice(1)}index.html`, at < 0 ? r.html : `${r.html.slice(0, at)}<script>${rememberScript}</script>${still}${r.html.slice(at)}`); n++;
+  write(`${p.slice(1)}index.html`, at < 0 ? r.html : `${r.html.slice(0, at)}<script>${rememberScript}</script>${langPanel}${still}${r.html.slice(at)}`); n++;
   for (const m of r.html.matchAll(/(?:src|href)="(\/(?:img|brand)\/[^"?#]+)"/g)) if (!refs.has(m[1])) refs.set(m[1], p);
 }
 // Asset gate: every local image a page points to must exist in the build, or the build fails.
@@ -64,6 +64,7 @@ write('robots.txt', `${scrapers.map((b) => `User-agent: ${b}\nDisallow: /\n`).jo
 if (R.llmsTxt) write('llms.txt', R.llmsTxt(origin, cfg.locales)); else { const E = Ls.en || Ls[cfg.defaultLocale]; const S = E.site || {}; const tag = S.tagline || E.home?.description || '';
   write('llms.txt', `# ${cfg.brand.name}\n\n> ${tag}\n\n${E.home?.description ? `${E.home.description}\n\n` : ''}## Main pages\n\n${cfg.locales.map((l) => `- [${cfg.brand.name} (${l})](${origin}/${l}/)`).join('\n')}\n\n## Full list\n\n- [Sitemap](${origin}/sitemap.xml)\n`); }
 if (cfg.ads?.adsense) write('ads.txt', `google.com, ${cfg.ads.adsense.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
+copyFileSync(join(ROOT, 'tools/lang.js'), join(OUT, 'lang.js'));
 if (cfg.still) copyFileSync(join(SD, 'brand/img/still.webp'), join(OUT, 'still.webp'));
 for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) copyFileSync(join(SD, 'brand', f), join(OUT, f));
 if (cfg.indexnow) { const k = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8').match(/"INDEXNOW_KEY":\s*"([a-f0-9]+)"/)?.[1]; if (k) write(`${k}.txt`, k); }

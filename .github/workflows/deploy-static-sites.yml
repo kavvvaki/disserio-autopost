@@ -3,7 +3,7 @@ name: deploy-static-sites
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/color-lab/**', 'portfolio/sites/space-atlas/**', 'portfolio/sites/fungi-atlas/**', 'portfolio/sites/normal-office/**', 'portfolio/sites/corporate-bs/**', 'portfolio/sites/spend-it-all/**', 'portfolio/sites/amoria/**', 'portfolio/sites/name-atlas/**', 'portfolio/tools/static/export.mjs', 'portfolio/tools/adtext.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/words.mjs', 'portfolio/tools/locale.mjs', 'portfolio/deploy/**', '.github/workflows/deploy-static-sites.yml']
+    paths: ['portfolio/sites/color-lab/**', 'portfolio/sites/space-atlas/**', 'portfolio/sites/fungi-atlas/**', 'portfolio/sites/normal-office/**', 'portfolio/sites/corporate-bs/**', 'portfolio/sites/spend-it-all/**', 'portfolio/sites/amoria/**', 'portfolio/sites/name-atlas/**', 'portfolio/tools/static/export.mjs', 'portfolio/tools/adtext.mjs', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/words.mjs', 'portfolio/tools/locale.mjs', 'portfolio/deploy/**', '.github/workflows/deploy-static-sites.yml']
   workflow_dispatch:
 permissions: { contents: read }
 jobs:

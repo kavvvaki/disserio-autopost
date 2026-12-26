@@ -171,7 +171,7 @@ def doc(*, site, lang, path, title, desc, body, robots, langs, ahash, nav=(), ld
 <main id="main">{body}</main>
 <footer class="k-foot"><div class="k-foot-in"><div class="k-foot-brand"><a class="k-brand" href="https://disserio.com/">{mk}<b>DISSERIO</b></a><p>{t("family", lang)}</p><p><a href="https://disserio.com/">{t("portal", lang)}</a> · <a href="https://disserio.com/kontakty/">{t("contacts", lang)}</a></p></div>{family_footer(uid, lang)}<p class="k-copy">{t("footer", lang)}</p></div></footer>
 <script>window.__K={{lang:"{lang}",site:"{uid}",sb:"{SUPABASE_URL}",key:"{site.get('sb_key', '')}"{(",t:" + json.dumps(KITJS[lang], ensure_ascii=False).replace("</", "<\\/")) if lang in KITJS else ""}}}</script>
-<script src="/assets/kit.js?v={ahash}" defer></script>{site.get("scripts_html", "")}
+<script src="/assets/kit.js?v={ahash}" defer></script><script src="/assets/lang.js?v={ahash}" defer></script>{site.get("scripts_html", "")}
 </body></html>
 """
 
@@ -182,6 +182,7 @@ def copy_assets(site_dir, d, fonts, font_css=""):
     if os.path.exists(dst): shutil.rmtree(dst)
     shutil.copytree(os.path.join(site_dir, "assets"), dst)
     for f in ("kit.css", "kit.js"): shutil.copy(os.path.join(KIT, f), os.path.join(dst, f))
+    shutil.copy(os.path.join(REPO, "portfolio", "tools", "lang.js"), os.path.join(dst, "lang.js"))  # панель языков одна на все сайты
     os.makedirs(os.path.join(dst, "f"), exist_ok=True)
     for f in fonts: shutil.copy(os.path.join(KIT, "fonts", f), os.path.join(dst, "f", f))
     for f in ("apple-touch-icon.png",):

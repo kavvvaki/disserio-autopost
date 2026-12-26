@@ -342,7 +342,7 @@ def page(lang, mp, s, tools, robots, ahash):
 <input type="search" id="c-q" aria-label="{E(s["country_pick"])}"><ul class="list" id="c-list"></ul></dialog>
 <script>window.__IMG={data_js}</script>
 <script>document.getElementById("rules-chips").addEventListener("click",function(e){{var b=e.target.closest("button");if(!b)return;var r=b.dataset.r;this.querySelectorAll("button").forEach(function(c){{c.setAttribute("aria-pressed",String(c===b))}});document.querySelectorAll("#rules tbody tr").forEach(function(t){{t.hidden=!!r&&t.dataset.r!==r}});document.querySelector("#rules .tbl").classList.add("open")}});document.getElementById("rules-more").onclick=function(){{document.querySelector("#rules .tbl").classList.add("open");this.hidden=true}};</script>
-<script src="/assets/studio.js?v={ahash}" defer></script><script src="/assets/fx.js?v={ahash}" defer></script>
+<script src="/assets/studio.js?v={ahash}" defer></script><script src="/assets/fx.js?v={ahash}" defer></script><script src="/assets/lang.js?v={ahash}" defer></script>
 </body></html>
 """
 
@@ -363,6 +363,7 @@ def build(d, u, page_indexable, tools=()):
     dst = os.path.join(d, "assets")
     if os.path.exists(dst): shutil.rmtree(dst)
     shutil.copytree(src, dst)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'portfolio', 'tools', 'lang.js'), os.path.join(dst, 'lang.js'))  # панель языков одна на все сайты
     # Cloudflare не принимает файлы больше 25 МиБ: большая модель уходит частями, cutout.js склеивает их
     big = os.path.join(dst, "cutout", "isnet.onnx")
     with open(big, "rb") as f: data = f.read()

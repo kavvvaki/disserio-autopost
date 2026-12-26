@@ -3,7 +3,7 @@ name: deploy-mindaltis
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/mindaltis/**', 'portfolio/sites/mechanica/pay/**', 'portfolio/sites/mechanica/app/pro.js', 'portfolio/tools/mindaltis/**', 'portfolio/deploy/mindaltis/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-mindaltis.yml']
+    paths: ['portfolio/sites/mindaltis/**', 'portfolio/sites/mechanica/pay/**', 'portfolio/sites/mechanica/app/pro.js', 'portfolio/tools/mindaltis/**', 'portfolio/deploy/mindaltis/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-mindaltis.yml']
   workflow_dispatch:
 concurrency: { group: deploy-mindaltis, cancel-in-progress: false }
 permissions: { contents: read }

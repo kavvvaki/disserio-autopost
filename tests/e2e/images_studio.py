@@ -150,7 +150,7 @@ def main():
         c = ctx(b, locale="de-DE", country="DE", tz="Europe/Berlin"); page = watch(c.new_page())
         page.goto(base + "/"); page.wait_for_url("**/de/"); ok(page.url.endswith("/de/"), f"автоязык: / → /de/ ({page.url})")
         ok(page.locator("#tiles-local .tile").first.get_attribute("data-mp") == "amazon", "DE: Amazon первым")
-        page.click(".lang summary"); page.click(".lang a[hreflang=en]"); page.wait_for_load_state()
+        page.click(".lang summary"); page.click("dialog.dl a[hreflang=en]"); page.wait_for_load_state()
         page.goto(base + "/"); page.wait_for_timeout(400)
         ok(page.url == base + "/", f"после ручного выбора английского автопереход не срабатывает ({page.url})")
         c.close()

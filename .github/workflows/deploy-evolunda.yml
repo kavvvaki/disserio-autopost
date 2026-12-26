@@ -3,7 +3,7 @@ name: deploy-evolunda
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/evolunda/**', 'portfolio/tools/evolunda/**', 'portfolio/deploy/evolunda/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-evolunda.yml']
+    paths: ['portfolio/sites/evolunda/**', 'portfolio/tools/evolunda/**', 'portfolio/deploy/evolunda/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-evolunda.yml']
   workflow_dispatch:
 concurrency: { group: deploy-evolunda, cancel-in-progress: false }
 permissions: { contents: read }

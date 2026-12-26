@@ -3,7 +3,7 @@ name: deploy-orbiddle
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/orbiddle/**', 'portfolio/tools/orbiddle/**', 'portfolio/deploy/orbiddle/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-orbiddle.yml']
+    paths: ['portfolio/sites/orbiddle/**', 'portfolio/tools/orbiddle/**', 'portfolio/deploy/orbiddle/**', 'portfolio/tools/adx.mjs', 'portfolio/tools/lang.js', 'portfolio/tools/siteads.mjs', '.github/workflows/deploy-orbiddle.yml']
   workflow_dispatch:
 concurrency: { group: deploy-orbiddle, cancel-in-progress: false }
 permissions: { contents: read }
