@@ -11,7 +11,8 @@ J = [(f"spend-it-all/items/{k}", f"{BETTER.get(k, d)}. {STYLE.format(bg=SPEND_BG
 J += [(f"corporate-bs/{k}", f"{d}. {CORP_STYLE}", 960, 800) for k, d in {**CORP, "reply-generator": "a smiling woman typing at a plain black laptop with the screen side hidden, a paper halo on a wire above her head and tiny red paper devil horns, colleagues behind her"}.items()]
 J += [(f"amoria/{k}", f"{d}. {AMORIA2_STYLE}", w, h) for k, (d, w, h) in AMORIA2.items() if k != "v2/values"]
 J += [(f"normal-office/{k}", f"{OFFICE[k]}. {OFFICE_STYLE}", 896, 896) for k in OFFICE if k not in ("hero", "queue", "window")]
-J[0:0] = [j for j in J if j[0].split("/")[-1] in ("yacht", "translator", "clerk")]  # three samples first
+NEW = {"meeting-stack": "a stressed office worker at a desk catching a falling tower of big colourful plain cardboard blocks that pile up around him, a blank wall calendar behind", "post-generator": "a proud businesswoman on a small stage in an office holding a golden trophy shaped like a paper clip, colleagues applaud and throw confetti"}
+J[0:0] = [(f"corporate-bs/{k}", f"{d}. {CORP_STYLE}", 960, 800) for k, d in {**NEW, "pivot": CORP["pivot"]}.items()]
 seen = set(); J = [j for j in J if not (j[0] in seen or seen.add(j[0]))]
 for k, p, w, h in J[part::parts]:
     dst = f"{H}/new/{k}.webp"
