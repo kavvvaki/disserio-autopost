@@ -1,4 +1,4 @@
-import { $, $$ } from './common.js';
-const q = $('#q'), low = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/[₀-₉]/g, (d) => d.charCodeAt(0) - 8320).trim();
-q.addEventListener('input', () => { const v = low(q.value); let n = 0; for (const s of $$('.shelfs')) { let k = 0; for (const l of s.querySelectorAll('li')) { l.hidden = !low(l.dataset.q).includes(v); k += !l.hidden; } s.hidden = !k; n += k; } $('#none').hidden = n > 0; });
-document.body.classList.add('live');
+import { T, $, $$, fill } from './common.js';
+const low = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/[₀-₉]/g, (d) => d.charCodeAt(0) - 8320).trim(), F = ['fq', 'fg', 'fs', 'fw'].map((i) => $(`#${i}`));
+function run() { const [q, g, s, w] = F.map((e) => e.value), v = low(q), [a, b] = w ? w.split('-').map(Number) : [0, 1e9]; let n = 0; for (const c of $$('.shelfs')) { let k = 0; for (const l of c.querySelectorAll('li')) { const d = l.dataset; l.hidden = !(low(d.q).includes(v) && (!g || d.g.split(' ').includes(g)) && (!s || d.s.split(' ').includes(s)) && +d.w >= a && +d.w < b); k += !l.hidden; } c.hidden = !k; n += k; } $('#none').hidden = n > 0; $('#cnt').textContent = fill(T.found, { n }); const p = new URLSearchParams(); [['q', q], ['g', g], ['s', s], ['w', w]].forEach(([k, x]) => x && p.set(k, x)); history.replaceState(null, '', p.size ? `#?${p}` : location.pathname); }
+F.forEach((e) => e.addEventListener('input', run)); if (location.hash.startsWith('#?')) { const p = new URLSearchParams(location.hash.slice(2)); ['q', 'g', 's', 'w'].forEach((k, i) => { if (p.get(k)) F[i].value = p.get(k); }); run(); } document.body.classList.add('live');
