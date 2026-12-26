@@ -2750,6 +2750,34 @@
    "palette": "red",
    "service": "dorabotka",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-26T14:27+00:00",
+   "task": "ig_story",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "3 күнде жарық код",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "programmirovanie",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-26T14:29+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Зарядите план за 3 дня",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "blue",
+   "service": "biznes-plan",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -2996,7 +3024,9 @@
   "сессияда жарық көмек",
   "соберите практику в призме",
   "создай мощный 10d двойник",
-  "сделаем работу идеальной за день"
+  "сделаем работу идеальной за день",
+  "3 күнде жарық код",
+  "зарядите план за 3 дня"
  ],
  "cf_budget": {
   "day": "2026-12-26",
@@ -4632,6 +4662,28 @@
    "palette": "red",
    "idea": "Магнитный компас собирает разрознённые замечания и указывает путь к идеальному документу.",
    "headline": "Сделаем работу идеальной за день"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-26",
+   "lang": "kk",
+   "service": "programmirovanie",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Кристалл, кодтың жинақталмаған бөліктерін біртұтас шешім сәулесіне жинайды",
+   "headline": "3 күнде жарық код"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "biznes-plan",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "blue",
+   "idea": "Энергетический аккумулятор идей собирает разрозненные цифры в готовый бизнес‑план за 3 дня.",
+   "headline": "Зарядите план за 3 дня"
   }
  ],
  "music": [
