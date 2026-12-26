@@ -63,7 +63,7 @@ async def main():
             ok((await page.inner_text("#h-out")).endswith("#qr"), f"{tag}: подпись собрана")
             # ссылки
             await page.goto(base + "/link-in-bio/"); await page.fill("#b-links", "Сайт | https://a.kz\nПлохо | javascript:alert(1)")
-            fr = page.frame_locator("#b-frame"); ok(await fr.locator("a").count() == 1, f"{tag}: только http(s)-ссылки в превью")
+            fr = page.frame_locator("#b-frame"); await fr.locator("a").first.wait_for(); await page.wait_for_timeout(300); ok(await fr.locator("a").count() == 1, f"{tag}: только http(s)-ссылки в превью")
             async with page.expect_download() as d: await page.click("#b-dl")
             ok("https://a.kz" in open(await (await d.value).path(), encoding="utf-8").read(), f"{tag}: index.html скачан")
             # UTM
