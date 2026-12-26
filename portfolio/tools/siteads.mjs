@@ -3,7 +3,7 @@
 // Kept free of ads: legal and contact pages, payment, paid reports, and the safety advice page.
 import { adxBlock, adTop, consentLink, gateGoogle } from './adx.mjs';
 import { adEntry } from './adentry.mjs';
-export const QUIET = /\/(privacy|terms|contact|report|full-report|pro|pricing|pay|safety)(\/|$)/;
+export const QUIET = /\/(privacy|terms|contact|report|full-report|pro|pricing|pay|safety|quake)(\/|$)/;
 export const siteAds = (cfg, loc, path) => (cfg.ads?.adsterra && !QUIET.test(path) ? adxBlock(cfg.ads.adsterra, loc) : '');
 // Only the pop-up, no blocks in the page: for screens with a tool or a game.
 export const popOnly = (a, loc, path) => (a?.social && !QUIET.test(path) ? adxBlock({ social: a.social }, loc) : '');
