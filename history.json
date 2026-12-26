@@ -2806,6 +2806,34 @@
    "palette": "coral",
    "service": "perevod-redaktura",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-26T18:01+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Свет ГОСТ в каждый документ",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "oformlenie-gost",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-26T18:04+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Световой реле диплома",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "vkr-diplom",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -3056,7 +3084,9 @@
   "3 күнде жарық код",
   "зарядите план за 3 дня",
   "отчёт по практике помощь",
-  "светящийся перевод за 2 дня"
+  "светящийся перевод за 2 дня",
+  "свет гост в каждый документ",
+  "световой реле диплома"
  ],
  "cf_budget": {
   "day": "2026-12-26",
@@ -4736,6 +4766,28 @@
    "palette": "coral",
    "idea": "Перевод — прозрачный мост, соединяющий ваш исследовательский мир с международной аудиторией",
    "headline": "Светящийся перевод за 2 дня"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "oformlenie-gost",
+   "direction": "surreal",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Призма собирает разрознённые части работы в яркий луч ГОСТ‑соответствия",
+   "headline": "Свет ГОСТ в каждый документ"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-26",
+   "lang": "ru",
+   "service": "vkr-diplom",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Идеальный реактор собирает ваши наработки в готовый диплом за 14 дней",
+   "headline": "Световой реле диплома"
   }
  ],
  "music": [
