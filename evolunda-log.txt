@@ -1,0 +1,8 @@
+synthesis opentree16.1 2025-12-20 00:55:58
+broken {"ott241834":"mrcaott165688ott412972","ott474506":"mrcaott616ott617"}
+dated nodes found 61 of 64
+not the same: archt: ours 7, tree 9 (lizard,snake); archo: ours 6, tree 9 (lizard,snake,turtle); dino: ours 5, tree 9 (lizard,snake,turtle,crocodile)
+without a place bacterium,kiwi
+wikidata items 757 of 947
+by name too 925
+species 221 nodes 2985 labels 0
