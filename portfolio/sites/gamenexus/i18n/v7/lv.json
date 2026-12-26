@@ -1,0 +1,62 @@
+{
+ "nav": "Gudri pirkumi",
+ "t": "Gudri pirkumi",
+ "h1": "Ko pirkt par savu budžetu",
+ "lead": "Norādiet, cik vēlaties tērēt, un saņemiet labāko spēļu komplektu par šo summu. Sekojiet cenām un uzziniet, kad pabeigsiet to, kas jums jau ir.",
+ "budget": "Budžets",
+ "from": "Izvēlēties no",
+ "fromWant": "Mans saraksts „Gribu spēlēt”",
+ "fromDeals": "Šodienas atlaides",
+ "fromAll": "Viss, ko pārdod Steam",
+ "go": "Izveidot komplektu",
+ "kinds": "Žanrs",
+ "any": "Jebkurš",
+ "none": "Šajā budžetā pagaidām nekas neietilpst. Palieliniet to vai izvēlieties citu avotu.",
+ "total": "Kopā",
+ "was": "Bez atlaidēm",
+ "saved": "Ietaupāt {s}",
+ "left": "Paliek {s}",
+ "swap": "Ne šo",
+ "want": "Gribu spēlēt",
+ "watch": "Manas vēlamās cenas",
+ "watchLead": "Norādiet cenu, ko esat gatavs maksāt. Kad spēle kļūst tik lēta, tā paceļas saraksta augšā un izvēlnē parādās atzīme.",
+ "watchAdd": "Pievienot spēli",
+ "watchNow": "tagad {p}",
+ "watchTo": "mana cena",
+ "hit": "Laiks pirkt",
+ "wait": "vēl {n}%",
+ "noRegion": "Šajā reģionā netiek pārdota",
+ "empty": "Pagaidām tukšs. Atrodiet spēli augstāk vai tās lapā nospiediet „Sekot cenai”.",
+ "limit": "Bez maksas var sekot {n} spēlēm. Ar Pro – {m}.",
+ "remove": "Noņemt",
+ "follow": "Sekot cenai",
+ "following": "Jūs sekojat šai cenai",
+ "target": "Mana cena",
+ "plan": "Kad es to pabeigšu?",
+ "planLead": "Jūsu sarakstu „Spēlēju pašlaik” un „Gribu spēlēt” spēles cita pēc citas. Stundas ir aptuvenas, pēc žanra.",
+ "perWeek": "Stundas nedēļā",
+ "hours": "ap {n} h",
+ "done": "pabeigsiet līdz {d}",
+ "noEnd": "bez beigām: spēlējiet, cik vēlaties",
+ "planEmpty": "Pievienojiet spēles bibliotēkai, un šeit parādīsies plāns.",
+ "allHours": "Kopā {n} h, ap {w} ned.",
+ "faqH": "Jautājumi",
+ "faq": [
+  [
+   "Kā tiek izvēlētas spēles?",
+   "Salīdzinām kritiķu vērtējumus, cik cilvēku spēlē šobrīd, atsauksmju skaitu un šodienas atlaidi, tad atrodam vērtīgāko komplektu, kas ietilpst budžetā. Viena spēle no sērijas."
+  ],
+  [
+   "No kurienes ir cenas?",
+   "No Steam, jūsu reģionam, reizi dienā. Galīgā cena ir veikala lapā."
+  ],
+  [
+   "Vai vajadzīgs konts?",
+   "Nē. Viss darbojas šajā pārlūkā. Ar kontu vēlamās cenas būs arī citās ierīcēs."
+  ]
+ ],
+ "reached": "Spēles, kas sasniegušas jūsu cenu: {n}",
+ "why": "Metacritic {a} · tagad spēlē {b}",
+ "proT": "Vairāk ar Pro",
+ "proP": "Līdz {m} vēlamajām cenām {n} vietā, bez reklāmām."
+}

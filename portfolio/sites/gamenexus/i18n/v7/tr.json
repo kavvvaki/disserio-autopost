@@ -1,0 +1,62 @@
+{
+ "nav": "Akıllı alışveriş",
+ "t": "Akıllı alışveriş",
+ "h1": "Bütçenle ne almalı",
+ "lead": "Ne kadar harcamak istediğini yaz, o paraya en iyi oyun setini al. Fiyatları takip et, elindekileri ne zaman bitireceğini gör.",
+ "budget": "Bütçe",
+ "from": "Nereden seçilsin",
+ "fromWant": "“Oynamak istiyorum” listem",
+ "fromDeals": "Bugünün indirimleri",
+ "fromAll": "Steam’de satılan her şey",
+ "go": "Setimi hazırla",
+ "kinds": "Tür",
+ "any": "Hepsi",
+ "none": "Bu bütçeye henüz bir şey uymuyor. Artır ya da başka bir kaynak seç.",
+ "total": "Toplam",
+ "was": "İndirimsiz",
+ "saved": "{s} tasarruf",
+ "left": "Kalan: {s}",
+ "swap": "Bu olmasın",
+ "want": "Oynamak istiyorum",
+ "watch": "Hedef fiyatlarım",
+ "watchLead": "Ödemeye hazır olduğun fiyatı yaz. Oyun o fiyata düşünce listenin başına geçer ve menüde bir işaret belirir.",
+ "watchAdd": "Oyun ekle",
+ "watchNow": "şu an {p}",
+ "watchTo": "benim fiyatım",
+ "hit": "Alma zamanı",
+ "wait": "%{n} kaldı",
+ "noRegion": "Bu bölgede satılmıyor",
+ "empty": "Henüz bir şey yok. Yukarıdan bir oyun bul ya da sayfasında “Fiyatı takip et”e bas.",
+ "limit": "Ücretsiz olarak {n} oyun takip edilir. Pro ile {m}.",
+ "remove": "Kaldır",
+ "follow": "Fiyatı takip et",
+ "following": "Bu fiyatı takip ediyorsun",
+ "target": "Benim fiyatım",
+ "plan": "Ne zaman bitiririm?",
+ "planLead": "“Oynuyorum” ve “Oynamak istiyorum” listelerindeki oyunların sırayla. Saatler türe göre tahmindir, söz değildir.",
+ "perWeek": "Haftada kaç saat",
+ "hours": "yaklaşık {n} saat",
+ "done": "bitiş: {d}",
+ "noEnd": "sonu yok: istediğin kadar oyna",
+ "planEmpty": "Kütüphanene oyun ekle, plan burada görünsün.",
+ "allHours": "Toplam {n} saat, yaklaşık {w} hafta",
+ "faqH": "Sorular",
+ "faq": [
+  [
+   "Oyunlar nasıl seçiliyor?",
+   "Eleştirmen puanlarını, şu an kaç kişinin oynadığını, inceleme sayısını ve bugünkü indirimi karşılaştırıp bütçene sığan en değerli seti buluyoruz. Her seriden bir oyun."
+  ],
+  [
+   "Fiyatlar nereden geliyor?",
+   "Steam’den, bölgen için, günde bir kez. Kesin fiyat mağaza sayfasındaki fiyattır."
+  ],
+  [
+   "Hesap gerekli mi?",
+   "Hayır. Her şey bu tarayıcıda çalışır. Hesabın varsa hedef fiyatların diğer cihazlarına da gelir."
+  ]
+ ],
+ "reached": "Fiyatına ulaşan oyunlar: {n}",
+ "why": "Metacritic {a} · şu an {b} kişi oynuyor",
+ "proT": "Pro ile daha fazlası",
+ "proP": "{n} yerine {m} hedef fiyat, reklamsız."
+}

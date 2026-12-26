@@ -1,0 +1,62 @@
+{
+ "nav": "Acquisti furbi",
+ "t": "Acquisti furbi",
+ "h1": "Cosa comprare con il tuo budget",
+ "lead": "Indica quanto vuoi spendere e ottieni il miglior gruppo di giochi per quella cifra. Segui i prezzi e scopri quando finirai quello che hai già.",
+ "budget": "Budget",
+ "from": "Scegli tra",
+ "fromWant": "La mia lista «Voglio giocarci»",
+ "fromDeals": "Offerte di oggi",
+ "fromAll": "Tutto quello che si vende su Steam",
+ "go": "Componi il gruppo",
+ "kinds": "Genere",
+ "any": "Qualsiasi",
+ "none": "Niente rientra ancora in questo budget. Aumentalo o scegli un’altra fonte.",
+ "total": "In tutto",
+ "was": "Senza sconti",
+ "saved": "Risparmi {s}",
+ "left": "Avanzano {s}",
+ "swap": "Questo no",
+ "want": "Voglio giocarci",
+ "watch": "I miei prezzi obiettivo",
+ "watchLead": "Indica il prezzo che sei disposto a pagare. Quando un gioco ci arriva, sale in cima e nel menu compare un segno.",
+ "watchAdd": "Aggiungi un gioco",
+ "watchNow": "ora {p}",
+ "watchTo": "il mio prezzo",
+ "hit": "È ora di comprare",
+ "wait": "manca il {n}%",
+ "noRegion": "Non in vendita in questa regione",
+ "empty": "Ancora niente. Cerca un gioco qui sopra o premi «Segui il prezzo» nella sua pagina.",
+ "limit": "Gratis segui {n} giochi. Con Pro {m}.",
+ "remove": "Rimuovi",
+ "follow": "Segui il prezzo",
+ "following": "Segui questo prezzo",
+ "target": "Il mio prezzo",
+ "plan": "Quando lo finirò?",
+ "planLead": "I tuoi giochi in «Ci sto giocando» e «Voglio giocarci», uno dopo l’altro. Le ore sono una stima per genere, non una promessa.",
+ "perWeek": "Ore a settimana",
+ "hours": "circa {n} h",
+ "done": "finito entro il {d}",
+ "noEnd": "senza finale: gioca quanto vuoi",
+ "planEmpty": "Aggiungi giochi alla tua libreria e il piano comparirà qui.",
+ "allHours": "{n} ore in tutto, circa {w} settimane",
+ "faqH": "Domande",
+ "faq": [
+  [
+   "Come vengono scelti i giochi?",
+   "Confrontiamo i voti della critica, quante persone giocano adesso, il numero di recensioni e lo sconto di oggi, poi cerchiamo il gruppo che vale di più e rientra nel tuo budget. Un gioco per serie."
+  ],
+  [
+   "Da dove arrivano i prezzi?",
+   "Da Steam, per la tua regione, una volta al giorno. Il prezzo finale è quello sulla pagina del negozio."
+  ],
+  [
+   "Serve un account?",
+   "No. Tutto funziona in questo browser. Con un account i prezzi obiettivo ti seguono sugli altri dispositivi."
+  ]
+ ],
+ "reached": "Giochi arrivati al tuo prezzo: {n}",
+ "why": "Metacritic {a} · {b} stanno giocando",
+ "proT": "Di più con Pro",
+ "proP": "Fino a {m} prezzi obiettivo invece di {n}, senza pubblicità."
+}

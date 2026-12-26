@@ -1,0 +1,62 @@
+{
+ "nav": "Cumpărături istețe",
+ "t": "Cumpărături istețe",
+ "h1": "Ce să cumperi cu bugetul tău",
+ "lead": "Spune cât vrei să cheltui și primești cel mai bun set de jocuri pentru suma aceea. Urmărește prețurile și află când termini ce ai deja.",
+ "budget": "Buget",
+ "from": "Alege din",
+ "fromWant": "Lista mea „Vreau să îl joc”",
+ "fromDeals": "Reducerile de azi",
+ "fromAll": "Tot ce se vinde pe Steam",
+ "go": "Alcătuiește setul",
+ "kinds": "Gen",
+ "any": "Oricare",
+ "none": "Nimic nu încape încă în acest buget. Mărește-l sau alege altă sursă.",
+ "total": "În total",
+ "was": "Fără reduceri",
+ "saved": "Economisești {s}",
+ "left": "Rămân {s}",
+ "swap": "Nu acesta",
+ "want": "Vreau să îl joc",
+ "watch": "Prețurile mele țintă",
+ "watchLead": "Spune cât ești dispus să plătești. Când un joc coboară până acolo, urcă în capul listei și apare un semn în meniu.",
+ "watchAdd": "Adaugă un joc",
+ "watchNow": "acum {p}",
+ "watchTo": "prețul meu",
+ "hit": "E timpul să cumperi",
+ "wait": "mai sunt {n}%",
+ "noRegion": "Nu se vinde în această regiune",
+ "empty": "Încă nimic. Caută un joc mai sus sau apasă „Urmărește prețul” pe pagina lui.",
+ "limit": "Gratuit urmărești {n} jocuri. Cu Pro, {m}.",
+ "remove": "Elimină",
+ "follow": "Urmărește prețul",
+ "following": "Urmărești acest preț",
+ "target": "Prețul meu",
+ "plan": "Când îl termin?",
+ "planLead": "Jocurile tale din „În joc” și „Vreau să îl joc”, unul după altul. Orele sunt o estimare după gen, nu o promisiune.",
+ "perWeek": "Ore pe săptămână",
+ "hours": "circa {n} h",
+ "done": "gata până la {d}",
+ "noEnd": "fără final: joacă oricât vrei",
+ "planEmpty": "Adaugă jocuri în bibliotecă și planul apare aici.",
+ "allHours": "{n} h în total, circa {w} săptămâni",
+ "faqH": "Întrebări",
+ "faq": [
+  [
+   "Cum sunt alese jocurile?",
+   "Comparăm notele criticilor, câți oameni joacă acum, numărul de recenzii și reducerea de azi, apoi căutăm setul cel mai valoros care încape în buget. Un singur joc din fiecare serie."
+  ],
+  [
+   "De unde sunt prețurile?",
+   "De pe Steam, pentru regiunea ta, o dată pe zi. Prețul final este cel de pe pagina magazinului."
+  ],
+  [
+   "Am nevoie de cont?",
+   "Nu. Totul merge în acest browser. Cu un cont, prețurile țintă te însoțesc și pe alte dispozitive."
+  ]
+ ],
+ "reached": "Jocuri ajunse la prețul tău: {n}",
+ "why": "Metacritic {a} · joacă acum {b}",
+ "proT": "Mai mult cu Pro",
+ "proP": "Până la {m} prețuri țintă în loc de {n}, fără reclame."
+}

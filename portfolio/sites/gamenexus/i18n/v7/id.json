@@ -1,0 +1,62 @@
+{
+ "nav": "Belanja cerdas",
+ "t": "Belanja cerdas",
+ "h1": "Beli apa dengan anggaranmu",
+ "lead": "Tulis berapa yang ingin kamu keluarkan dan dapatkan paket gim terbaik untuk uang itu. Pantau harga dan lihat kapan kamu menamatkan yang sudah ada.",
+ "budget": "Anggaran",
+ "from": "Pilih dari",
+ "fromWant": "Daftar “Ingin main” saya",
+ "fromDeals": "Diskon hari ini",
+ "fromAll": "Semua yang dijual di Steam",
+ "go": "Susun paket",
+ "kinds": "Genre",
+ "any": "Semua",
+ "none": "Belum ada yang pas dengan anggaran ini. Naikkan atau pilih sumber lain.",
+ "total": "Total",
+ "was": "Tanpa diskon",
+ "saved": "Hemat {s}",
+ "left": "Sisa {s}",
+ "swap": "Jangan yang ini",
+ "want": "Ingin main",
+ "watch": "Target harga saya",
+ "watchLead": "Tulis harga yang mau kamu bayar. Saat gim turun ke harga itu, ia naik ke atas dan muncul tanda di menu.",
+ "watchAdd": "Tambah gim",
+ "watchNow": "sekarang {p}",
+ "watchTo": "harga saya",
+ "hit": "Saatnya beli",
+ "wait": "{n}% lagi",
+ "noRegion": "Tidak dijual di wilayah ini",
+ "empty": "Belum ada apa-apa. Cari gim di atas atau tekan “Pantau harga” di halamannya.",
+ "limit": "Gratis bisa memantau {n} gim. Dengan Pro {m}.",
+ "remove": "Hapus",
+ "follow": "Pantau harga",
+ "following": "Kamu memantau harga ini",
+ "target": "Harga saya",
+ "plan": "Kapan saya tamat?",
+ "planLead": "Gim di “Sedang main” dan “Ingin main” satu per satu. Jamnya perkiraan menurut genre, bukan janji.",
+ "perWeek": "Jam per minggu",
+ "hours": "sekitar {n} jam",
+ "done": "tamat pada {d}",
+ "noEnd": "tanpa akhir: main sepuasnya",
+ "planEmpty": "Tambahkan gim ke koleksimu, rencananya muncul di sini.",
+ "allHours": "Total {n} jam, sekitar {w} minggu",
+ "faqH": "Pertanyaan",
+ "faq": [
+  [
+   "Bagaimana gim dipilih?",
+   "Kami membandingkan nilai kritikus, jumlah pemain saat ini, jumlah ulasan, dan diskon hari ini, lalu mencari paket paling bernilai yang muat di anggaranmu. Satu gim per seri."
+  ],
+  [
+   "Harganya dari mana?",
+   "Dari Steam, untuk wilayahmu, sekali sehari. Harga akhir adalah yang tertera di halaman toko."
+  ],
+  [
+   "Perlu akun?",
+   "Tidak. Semua berjalan di peramban ini. Dengan akun, target hargamu ikut ke perangkat lain."
+  ]
+ ],
+ "reached": "Gim yang mencapai hargamu: {n}",
+ "why": "Metacritic {a} · {b} sedang main",
+ "proT": "Lebih banyak dengan Pro",
+ "proP": "Hingga {m} target harga, bukan {n}, tanpa iklan."
+}

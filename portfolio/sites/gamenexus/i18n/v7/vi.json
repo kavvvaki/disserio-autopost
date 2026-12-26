@@ -1,0 +1,62 @@
+{
+ "nav": "Mua thông minh",
+ "t": "Mua thông minh",
+ "h1": "Mua gì với ngân sách của bạn",
+ "lead": "Nhập số tiền muốn chi và nhận bộ game tốt nhất cho số tiền đó. Theo dõi giá và xem khi nào bạn chơi xong những gì đang có.",
+ "budget": "Ngân sách",
+ "from": "Chọn từ",
+ "fromWant": "Danh sách “Muốn chơi” của tôi",
+ "fromDeals": "Giảm giá hôm nay",
+ "fromAll": "Mọi game đang bán trên Steam",
+ "go": "Ghép bộ game",
+ "kinds": "Thể loại",
+ "any": "Tất cả",
+ "none": "Chưa có gì vừa với ngân sách này. Hãy tăng thêm hoặc chọn nguồn khác.",
+ "total": "Tổng cộng",
+ "was": "Giá gốc",
+ "saved": "Tiết kiệm {s}",
+ "left": "Còn lại {s}",
+ "swap": "Không lấy game này",
+ "want": "Muốn chơi",
+ "watch": "Giá mong muốn của tôi",
+ "watchLead": "Đặt mức giá bạn sẵn sàng trả. Khi game giảm đến mức đó, nó sẽ lên đầu danh sách và menu hiện dấu báo.",
+ "watchAdd": "Thêm game",
+ "watchNow": "hiện tại {p}",
+ "watchTo": "giá của tôi",
+ "hit": "Đến lúc mua",
+ "wait": "còn {n}%",
+ "noRegion": "Không bán ở khu vực này",
+ "empty": "Chưa có gì. Tìm game ở trên hoặc nhấn “Theo dõi giá” trên trang của game.",
+ "limit": "Miễn phí theo dõi được {n} game. Với Pro là {m}.",
+ "remove": "Xóa",
+ "follow": "Theo dõi giá",
+ "following": "Bạn đang theo dõi giá này",
+ "target": "Giá của tôi",
+ "plan": "Khi nào tôi chơi xong?",
+ "planLead": "Các game trong “Đang chơi” và “Muốn chơi” lần lượt từng game. Số giờ là ước tính theo thể loại, không phải cam kết.",
+ "perWeek": "Số giờ mỗi tuần",
+ "hours": "khoảng {n} giờ",
+ "done": "xong vào {d}",
+ "noEnd": "không có hồi kết: chơi bao lâu tùy bạn",
+ "planEmpty": "Thêm game vào thư viện, kế hoạch sẽ hiện ở đây.",
+ "allHours": "Tổng {n} giờ, khoảng {w} tuần",
+ "faqH": "Câu hỏi",
+ "faq": [
+  [
+   "Game được chọn thế nào?",
+   "Chúng tôi so sánh điểm của giới phê bình, số người đang chơi, số lượt đánh giá và mức giảm hôm nay, rồi tìm bộ game giá trị nhất vừa ngân sách. Mỗi loạt game chỉ chọn một."
+  ],
+  [
+   "Giá lấy từ đâu?",
+   "Từ Steam, theo khu vực của bạn, mỗi ngày một lần. Giá cuối cùng là giá trên trang cửa hàng."
+  ],
+  [
+   "Có cần tài khoản không?",
+   "Không. Mọi thứ chạy ngay trong trình duyệt này. Có tài khoản thì giá mong muốn sẽ theo bạn sang thiết bị khác."
+  ]
+ ],
+ "reached": "Số game đã đạt giá của bạn: {n}",
+ "why": "Metacritic {a} · {b} đang chơi",
+ "proT": "Nhiều hơn với Pro",
+ "proP": "Tối đa {m} mức giá mong muốn thay vì {n}, không quảng cáo."
+}

@@ -1,0 +1,62 @@
+{
+ "nav": "Beli bijak",
+ "t": "Beli bijak",
+ "h1": "Apa yang patut dibeli dengan bajet anda",
+ "lead": "Tulis jumlah yang ingin dibelanjakan dan dapatkan set permainan terbaik untuk wang itu. Pantau harga dan lihat bila anda akan menamatkan yang sedia ada.",
+ "budget": "Bajet",
+ "from": "Pilih daripada",
+ "fromWant": "Senarai “Ingin main” saya",
+ "fromDeals": "Diskaun hari ini",
+ "fromAll": "Semua yang dijual di Steam",
+ "go": "Bina set",
+ "kinds": "Genre",
+ "any": "Semua",
+ "none": "Belum ada yang muat dengan bajet ini. Naikkan atau pilih sumber lain.",
+ "total": "Jumlah",
+ "was": "Tanpa diskaun",
+ "saved": "Jimat {s}",
+ "left": "Baki {s}",
+ "swap": "Bukan yang ini",
+ "want": "Ingin main",
+ "watch": "Harga sasaran saya",
+ "watchLead": "Tulis harga yang anda sanggup bayar. Apabila permainan turun ke harga itu, ia naik ke atas dan tanda muncul dalam menu.",
+ "watchAdd": "Tambah permainan",
+ "watchNow": "kini {p}",
+ "watchTo": "harga saya",
+ "hit": "Masa untuk beli",
+ "wait": "{n}% lagi",
+ "noRegion": "Tidak dijual di rantau ini",
+ "empty": "Belum ada apa-apa. Cari permainan di atas atau tekan “Pantau harga” di halamannya.",
+ "limit": "Percuma untuk {n} permainan. Dengan Pro, {m}.",
+ "remove": "Buang",
+ "follow": "Pantau harga",
+ "following": "Anda memantau harga ini",
+ "target": "Harga saya",
+ "plan": "Bila saya akan tamat?",
+ "planLead": "Permainan dalam “Sedang dimainkan” dan “Ingin main” satu demi satu. Jumlah jam ialah anggaran mengikut genre, bukan janji.",
+ "perWeek": "Jam seminggu",
+ "hours": "kira-kira {n} jam",
+ "done": "tamat menjelang {d}",
+ "noEnd": "tiada penghujung: main selama mana anda suka",
+ "planEmpty": "Tambah permainan ke pustaka anda dan pelan akan muncul di sini.",
+ "allHours": "{n} jam semuanya, kira-kira {w} minggu",
+ "faqH": "Soalan",
+ "faq": [
+  [
+   "Bagaimana permainan dipilih?",
+   "Kami membandingkan markah pengkritik, bilangan pemain sekarang, jumlah ulasan dan diskaun hari ini, lalu mencari set paling bernilai yang muat dalam bajet. Satu permainan bagi setiap siri."
+  ],
+  [
+   "Dari mana harganya?",
+   "Dari Steam, untuk rantau anda, sekali sehari. Harga muktamad ialah yang tertera di halaman kedai."
+  ],
+  [
+   "Perlukah akaun?",
+   "Tidak. Semuanya berfungsi dalam pelayar ini. Dengan akaun, harga sasaran anda ada pada peranti lain juga."
+  ]
+ ],
+ "reached": "Permainan yang mencapai harga anda: {n}",
+ "why": "Metacritic {a} · {b} sedang bermain",
+ "proT": "Lebih banyak dengan Pro",
+ "proP": "Sehingga {m} harga sasaran, bukan {n}, tanpa iklan."
+}

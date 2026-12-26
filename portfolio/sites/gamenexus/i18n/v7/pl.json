@@ -1,0 +1,62 @@
+{
+ "nav": "Mądre zakupy",
+ "t": "Mądre zakupy",
+ "h1": "Co kupić w Twoim budżecie",
+ "lead": "Podaj, ile chcesz wydać, a dostaniesz najlepszy zestaw gier za tę kwotę. Śledź ceny i sprawdź, kiedy skończysz to, co już masz.",
+ "budget": "Budżet",
+ "from": "Wybieraj z",
+ "fromWant": "Moja lista „Chcę zagrać”",
+ "fromDeals": "Dzisiejsze promocje",
+ "fromAll": "Wszystko, co sprzedaje Steam",
+ "go": "Ułóż zestaw",
+ "kinds": "Gatunek",
+ "any": "Dowolny",
+ "none": "W tym budżecie nic się jeszcze nie mieści. Zwiększ go albo wybierz inne źródło.",
+ "total": "Razem",
+ "was": "Bez zniżek",
+ "saved": "Oszczędzasz {s}",
+ "left": "Zostaje {s}",
+ "swap": "Nie ta",
+ "want": "Chcę zagrać",
+ "watch": "Moje ceny docelowe",
+ "watchLead": "Podaj cenę, którą chcesz zapłacić. Gdy gra do niej stanieje, trafi na górę listy, a w menu pojawi się znacznik.",
+ "watchAdd": "Dodaj grę",
+ "watchNow": "teraz {p}",
+ "watchTo": "moja cena",
+ "hit": "Czas kupować",
+ "wait": "brakuje {n}%",
+ "noRegion": "Niedostępna w tym regionie",
+ "empty": "Na razie pusto. Znajdź grę powyżej albo kliknij „Śledź cenę” na jej stronie.",
+ "limit": "Za darmo śledzisz {n} gier. Z Pro {m}.",
+ "remove": "Usuń",
+ "follow": "Śledź cenę",
+ "following": "Śledzisz tę cenę",
+ "target": "Moja cena",
+ "plan": "Kiedy to skończę?",
+ "planLead": "Twoje gry z list „Gram” i „Chcę zagrać” jedna po drugiej. Godziny to szacunek według gatunku, nie obietnica.",
+ "perWeek": "Godziny w tygodniu",
+ "hours": "około {n} godz.",
+ "done": "koniec do {d}",
+ "noEnd": "bez zakończenia: graj, ile chcesz",
+ "planEmpty": "Dodaj gry do biblioteki, a plan pojawi się tutaj.",
+ "allHours": "Łącznie {n} godz., około {w} tyg.",
+ "faqH": "Pytania",
+ "faq": [
+  [
+   "Jak wybierane są gry?",
+   "Porównujemy oceny krytyków, liczbę grających teraz osób, liczbę recenzji i dzisiejszą zniżkę, a potem szukamy zestawu o największej wartości, który mieści się w budżecie. Jedna gra z serii."
+  ],
+  [
+   "Skąd są ceny?",
+   "Ze Steama, dla Twojego regionu, raz dziennie. Ostateczna cena to ta na stronie sklepu."
+  ],
+  [
+   "Czy potrzebuję konta?",
+   "Nie. Wszystko działa w tej przeglądarce. Z kontem ceny docelowe masz też na innych urządzeniach."
+  ]
+ ],
+ "reached": "Gry, które osiągnęły Twoją cenę: {n}",
+ "why": "Metacritic {a} · teraz gra {b}",
+ "proT": "Więcej z Pro",
+ "proP": "Do {m} cen docelowych zamiast {n} i bez reklam."
+}

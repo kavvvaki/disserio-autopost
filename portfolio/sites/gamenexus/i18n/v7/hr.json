@@ -1,0 +1,62 @@
+{
+ "nav": "Pametna kupnja",
+ "t": "Pametna kupnja",
+ "h1": "Što kupiti za svoj budžet",
+ "lead": "Upišite koliko želite potrošiti i dobijte najbolji komplet igara za taj iznos. Pratite cijene i saznajte kada ćete završiti ono što već imate.",
+ "budget": "Budžet",
+ "from": "Biraj iz",
+ "fromWant": "Moj popis „Želim igrati”",
+ "fromDeals": "Današnji popusti",
+ "fromAll": "Sve što se prodaje na Steamu",
+ "go": "Složi komplet",
+ "kinds": "Žanr",
+ "any": "Bilo koji",
+ "none": "Još ništa ne stane u ovaj budžet. Povećajte ga ili odaberite drugi izvor.",
+ "total": "Ukupno",
+ "was": "Bez popusta",
+ "saved": "Ušteda {s}",
+ "left": "Ostaje {s}",
+ "swap": "Ne ovu",
+ "want": "Želim igrati",
+ "watch": "Moje željene cijene",
+ "watchLead": "Upišite cijenu koju ste spremni platiti. Kad igra padne na nju, penje se na vrh, a u izborniku se pojavljuje oznaka.",
+ "watchAdd": "Dodaj igru",
+ "watchNow": "sada {p}",
+ "watchTo": "moja cijena",
+ "hit": "Vrijeme za kupnju",
+ "wait": "još {n} %",
+ "noRegion": "Ne prodaje se u ovoj regiji",
+ "empty": "Još nema ničega. Pronađite igru iznad ili pritisnite „Prati cijenu” na njezinoj stranici.",
+ "limit": "Besplatno pratite {n} igara. Uz Pro {m}.",
+ "remove": "Ukloni",
+ "follow": "Prati cijenu",
+ "following": "Pratite ovu cijenu",
+ "target": "Moja cijena",
+ "plan": "Kada ću to prijeći?",
+ "planLead": "Vaše igre s popisa „Igram” i „Želim igrati” jedna za drugom. Sati su procjena prema žanru, ne obećanje.",
+ "perWeek": "Sati tjedno",
+ "hours": "oko {n} h",
+ "done": "gotovo do {d}",
+ "noEnd": "bez kraja: igrajte koliko želite",
+ "planEmpty": "Dodajte igre u knjižnicu i plan će se pojaviti ovdje.",
+ "allHours": "Ukupno {n} h, oko {w} tj.",
+ "faqH": "Pitanja",
+ "faq": [
+  [
+   "Kako se igre biraju?",
+   "Uspoređujemo ocjene kritičara, koliko ljudi trenutačno igra, broj recenzija i današnji popust te tražimo najvredniji komplet koji stane u budžet. Jedna igra po serijalu."
+  ],
+  [
+   "Odakle su cijene?",
+   "Sa Steama, za vašu regiju, jednom dnevno. Konačna je cijena ona na stranici trgovine."
+  ],
+  [
+   "Trebam li račun?",
+   "Ne. Sve radi u ovom pregledniku. Uz račun željene cijene imate i na drugim uređajima."
+  ]
+ ],
+ "reached": "Igre koje su dosegnule vašu cijenu: {n}",
+ "why": "Metacritic {a} · sada igra {b}",
+ "proT": "Više uz Pro",
+ "proP": "Do {m} željenih cijena umjesto {n}, bez oglasa."
+}

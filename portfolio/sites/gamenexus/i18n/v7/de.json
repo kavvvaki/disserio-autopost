@@ -1,0 +1,62 @@
+{
+ "nav": "Clever kaufen",
+ "t": "Clever kaufen",
+ "h1": "Was du für dein Budget kaufen kannst",
+ "lead": "Gib an, wie viel du ausgeben willst, und erhalte das beste Spielepaket dafür. Verfolge Preise und sieh, wann du durchhast, was du schon besitzt.",
+ "budget": "Budget",
+ "from": "Auswählen aus",
+ "fromWant": "Meine Liste „Will ich spielen“",
+ "fromDeals": "Heutige Angebote",
+ "fromAll": "Alles, was es bei Steam gibt",
+ "go": "Paket zusammenstellen",
+ "kinds": "Genre",
+ "any": "Beliebig",
+ "none": "Für dieses Budget passt noch nichts. Erhöhe es oder wähle eine andere Quelle.",
+ "total": "Zusammen",
+ "was": "Ohne Rabatt",
+ "saved": "Du sparst {s}",
+ "left": "Übrig: {s}",
+ "swap": "Dieses nicht",
+ "want": "Will ich spielen",
+ "watch": "Meine Wunschpreise",
+ "watchLead": "Gib den Preis an, den du zahlen würdest. Fällt ein Spiel darauf, rückt es nach oben und im Menü erscheint eine Markierung.",
+ "watchAdd": "Spiel hinzufügen",
+ "watchNow": "jetzt {p}",
+ "watchTo": "mein Preis",
+ "hit": "Zeit zu kaufen",
+ "wait": "noch {n} %",
+ "noRegion": "In dieser Region nicht erhältlich",
+ "empty": "Noch nichts da. Such oben ein Spiel oder tippe auf seiner Seite auf „Preis verfolgen“.",
+ "limit": "Kostenlos verfolgst du {n} Spiele. Mit Pro sind es {m}.",
+ "remove": "Entfernen",
+ "follow": "Preis verfolgen",
+ "following": "Du verfolgst diesen Preis",
+ "target": "Mein Preis",
+ "plan": "Wann habe ich es durch?",
+ "planLead": "Deine Spiele aus „Spiele ich“ und „Will ich spielen“ nacheinander. Die Stunden sind nach Genre geschätzt, kein Versprechen.",
+ "perWeek": "Stunden pro Woche",
+ "hours": "etwa {n} Std.",
+ "done": "fertig bis {d}",
+ "noEnd": "kein Ende: spiel, solange du willst",
+ "planEmpty": "Füge Spiele zu deiner Bibliothek hinzu, dann erscheint hier der Plan.",
+ "allHours": "Insgesamt {n} Stunden, etwa {w} Wochen",
+ "faqH": "Fragen",
+ "faq": [
+  [
+   "Wie werden die Spiele ausgewählt?",
+   "Wir vergleichen Kritikerwertungen, aktuelle Spielerzahlen, die Zahl der Rezensionen und den heutigen Rabatt und suchen das Paket, das zusammen am meisten wert ist und in dein Budget passt. Ein Spiel pro Reihe."
+  ],
+  [
+   "Woher kommen die Preise?",
+   "Von Steam, für deine Region, einmal am Tag. Es gilt der Preis auf der Shopseite."
+  ],
+  [
+   "Brauche ich ein Konto?",
+   "Nein. Alles funktioniert in diesem Browser. Mit Konto hast du deine Wunschpreise auch auf anderen Geräten."
+  ]
+ ],
+ "reached": "Spiele, die deinen Preis erreicht haben: {n}",
+ "why": "Metacritic {a} · {b} spielen gerade",
+ "proT": "Mehr mit Pro",
+ "proP": "Bis zu {m} Wunschpreise statt {n}, ohne Werbung."
+}

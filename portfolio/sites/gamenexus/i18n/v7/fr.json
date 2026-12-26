@@ -1,0 +1,62 @@
+{
+ "nav": "Achats malins",
+ "t": "Achats malins",
+ "h1": "Quoi acheter avec votre budget",
+ "lead": "Indiquez combien vous voulez dépenser et obtenez le meilleur lot de jeux pour cette somme. Suivez les prix et voyez quand vous finirez ce que vous avez déjà.",
+ "budget": "Budget",
+ "from": "Choisir parmi",
+ "fromWant": "Ma liste « Envie d’y jouer »",
+ "fromDeals": "Promos du jour",
+ "fromAll": "Tout ce qui se vend sur Steam",
+ "go": "Composer mon lot",
+ "kinds": "Genre",
+ "any": "Tous",
+ "none": "Rien ne rentre encore dans ce budget. Augmentez-le ou choisissez une autre source.",
+ "total": "Au total",
+ "was": "Sans les remises",
+ "saved": "Vous économisez {s}",
+ "left": "Il reste {s}",
+ "swap": "Pas celui-ci",
+ "want": "Envie d’y jouer",
+ "watch": "Mes prix cibles",
+ "watchLead": "Fixez le prix que vous êtes prêt à payer. Quand un jeu descend jusque-là, il passe en haut de la liste et une pastille apparaît dans le menu.",
+ "watchAdd": "Ajouter un jeu",
+ "watchNow": "actuellement {p}",
+ "watchTo": "mon prix",
+ "hit": "C’est le moment",
+ "wait": "encore {n} %",
+ "noRegion": "Non vendu dans cette région",
+ "empty": "Rien pour l’instant. Cherchez un jeu ci-dessus ou cliquez sur « Suivre le prix » sur sa page.",
+ "limit": "Gratuitement, vous suivez {n} jeux. Avec Pro, {m}.",
+ "remove": "Retirer",
+ "follow": "Suivre le prix",
+ "following": "Vous suivez ce prix",
+ "target": "Mon prix",
+ "plan": "Quand l’aurai-je fini ?",
+ "planLead": "Vos jeux « J’y joue » et « Envie d’y jouer », l’un après l’autre. Les heures sont estimées selon le genre, sans garantie.",
+ "perWeek": "Heures par semaine",
+ "hours": "environ {n} h",
+ "done": "terminé le {d}",
+ "noEnd": "sans fin : jouez autant que vous voulez",
+ "planEmpty": "Ajoutez des jeux à votre bibliothèque et le planning apparaîtra ici.",
+ "allHours": "{n} heures en tout, environ {w} semaines",
+ "faqH": "Questions",
+ "faq": [
+  [
+   "Comment les jeux sont-ils choisis ?",
+   "Nous comparons les notes de la critique, le nombre de joueurs en ce moment, le nombre d’avis et la remise du jour, puis cherchons le lot qui a le plus de valeur dans votre budget. Un seul jeu par série."
+  ],
+  [
+   "D’où viennent les prix ?",
+   "De Steam, pour votre région, une fois par jour. Le prix final est celui de la page du magasin."
+  ],
+  [
+   "Faut-il un compte ?",
+   "Non. Tout fonctionne dans ce navigateur. Avec un compte, vos prix cibles vous suivent sur vos autres appareils."
+  ]
+ ],
+ "reached": "Jeux arrivés à votre prix : {n}",
+ "why": "Metacritic {a} · {b} jouent en ce moment",
+ "proT": "Plus avec Pro",
+ "proP": "Jusqu’à {m} prix cibles au lieu de {n}, sans publicité."
+}
