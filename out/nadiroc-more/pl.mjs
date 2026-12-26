@@ -72,6 +72,21 @@ export default {
   "press": "Ciśnienie",
   "est": "szacunek"
  },
+ "photo": {
+  "by": "Zdjęcie",
+  "kola": "Zamknięty wlot odwiertu Kola. Liczba to jego głębokość w metrach.",
+  "strata": "Warstwy skalne w Wielkim Kanione. Pochylone dolne skały są znacznie starsze niż płaskie górne.",
+  "gabbro": "Gabbro, skała dolnej skorupy.",
+  "ship": "JOIDES Resolution, statek, który wiercił w dnie oceanu do celów naukowych.",
+  "peridotite": "Kawałek płaszcza w czarnej skalnej masie. Zielone ziarna to oliwin.",
+  "olivine": "Duży kryształ oliwinu.",
+  "diamond": "Diament w kimberlicie, skale, która wyniosła go na powierzchnię.",
+  "press": "Wczesna prasa diamentowa. Takie urządzenia odtwarzają ciśnienie wnętrza Ziemi.",
+  "pallasite": "Niezwykły meteoryt pallasyt: żelazo z kryształami oliwinu. Pochodzi prawdopodobnie z pobrzeża jądra małej zniszczonej planety.",
+  "aurora": "Zorza polarna widziana z orbity. Pole magnetyczne kieruje cząstki ze Słońca do biegunów.",
+  "lehmann": "Inge Lehmann, która odkryła jądro wewnętrzne.",
+  "iron": "Wnętrze meteorytu żelaznego po wypolerowaniu i wytrawieniu."
+ },
  "method": {
   "obs": "Pomiar bezpośredni",
   "wave": "Z fal sejsmicznych",
@@ -215,8 +230,8 @@ export default {
    "h": "Żelazo znów staje się stałe",
    "t": "Na głębokości około 5150 km żelazo znów jest stałe. Jest tu cieplej niż w cieczy powyżej, ale ciśnienie nie pozwala mu się roztopić.",
    "easy": "Metal staje się twardy, choć jest bardzo gorący. Jest ściskany zbyt mocno, aby się stopić.",
-   "deep": "W 1936 roku Inge Lehmann wyjaśniła słabe fale w cieniu jądra: odbiły się one od czegoś w jego wnętrzu. Żelazo topi się tutaj w temperaturze około 5960 °C, plus minus 500. W miarę stygnięcia Ziemi inner core rośnie o około milimetr rocznie.",
-   "q": "Dlaczego inner core jest stałe?",
+   "deep": "W 1936 roku Inge Lehmann wyjaśniła słabe fale w cieniu jądra: odbiły się od czegoś w jego wnętrzu. Żelazo topi się tutaj w temperaturze około 5960 °C, plus minus 500. W miarę jak Ziemia ostrzega, jądro wewnętrzne rośnie o około milimetr rocznie.",
+   "q": "Dlaczego jądro wewnętrzne jest stałe?",
    "a": [
     "Z powodu ciśnienia",
     "Ponieważ jest zimne",
@@ -226,7 +241,7 @@ export default {
   },
   {
    "h": "Wewnątrz metalowej kuli",
-   "t": "Inner core to kula z żelaza i niklu o promieniu około 1221 km. Księżyc jest około półtora raza szerszy.",
+   "t": "Jądro wewnętrzne to kula z żelaza i niklu o promieniu około 1221 km. Księżyc jest około półtora raza szerszy.",
    "easy": "W środku Ziemi znajduje się metalowa kula. Jest mniejsza od Księżyca.",
    "deep": "Fale przechodzą przez nią szybciej od bieguna do bieguna niż wzdłuż równika, co sugeruje, że jej kryształy są ułożone w jednym kierunku. Wzór na ilustracji pochodzi z meteorytu żelaznego – najbliższej jądra planety rzeczy, jaką możemy wziąć do ręki.",
    "q": "Co jest większe, jądro wewnętrzne czy Księżyc?",
@@ -392,7 +407,7 @@ export default {
     "s": [
      [
       "Skąd wiemy, że jest płynne",
-      "S-wave potrząsają materią na boki, a ciecz temu nie stawia oporu. Żadna fala S-wave nigdy nie przeszła przez jądro zewnętrzne. P-wave przechodzą przez nie, ale zwalniają i załamują się."
+      "S-fale potrząsają materią na boki, a ciecz temu nie ulega. Żadna fala S nigdy nie przeszła przez jądro zewnętrzne. P-fale przechodzą przez nie, ale zwalniają i zakrzywiają się."
      ],
      [
       "Dynamo",
@@ -519,6 +534,7 @@ export default {
     "shP": "Cień P: bezpośrednie fale P tutaj nie docierają",
     "shS": "Cień S: płynne jądro zatrzymuje fale S",
     "trace": "Zapis stacji",
+    "weak": "Dociera tu tylko słaba fala zakrzywiona przez jądro wewnętrzne, po {t}. W ten sposób odkryto jądro wewnętrzne.",
     "deg": "{n} stopni wokół Ziemi, {km}",
     "time": "{m} min {s} s po trzęsieniu",
     "n1": [
@@ -527,7 +543,7 @@ export default {
     ],
     "n2": [
      "Dlaczego powstaje cień",
-     "Powyżej około 103 stopni fale S zanikają: jądro zewnętrzne jest płynne. Fale P są uginane przez jądro, co tworzy pusty pierścień między około 103 a 143 stopniami. W ten sposób odkryto jądro."
+     "Poza około 100 stopni S-fale znikają: jądro zewnętrzne jest płynne. P-fale są zakrzywiane przez jądro i pozostawiają pusty pierścień między około 100 a 143 stopniami. W ten sposób odkryto jądro."
     ],
     "n3": [
      "Co uproszczono",
@@ -626,7 +642,7 @@ export default {
      "melt": "Niewielki stop"
     },
     "n1": [
-     "Mantle to nie lawa",
+     "Płaszcz to skała stała",
      "To skała w stanie stałym. Płynie, ponieważ ma na to miliony lat. Magma powstaje tylko w niewielu miejscach zaznaczonych na rysunku."
     ],
     "n2": [
