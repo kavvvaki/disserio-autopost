@@ -485,3 +485,5 @@ select{appearance:none;padding-inline-end:40px;background:var(--milk) url("data:
 .hero-row-cap .heart{width:12px;height:12px}
 .hero-row-cap+.hero-row{margin-top:10px}
 @media (max-width:620px){.strengths .flower{width:34%;opacity:.75}.strengths p{padding-inline-end:24%}}
+/* 320–400 px phones: everything in the header fits */
+@media (max-width:400px){.top-in{gap:10px;justify-content:space-between}.top-act{gap:6px}.lang summary svg{display:none}.logo{font-size:1.35rem}.top-in .logo svg{width:28px}.burger summary,.top-act .th{width:38px;height:38px}}
