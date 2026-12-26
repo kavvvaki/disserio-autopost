@@ -72,6 +72,21 @@ export default {
   "press": "Pressão",
   "est": "estimativa"
  },
+ "photo": {
+  "by": "Foto",
+  "kola": "A boca fechada da perfuração de Kola. O número é a sua profundidade em metros.",
+  "strata": "Camadas de rocha no Grand Canyon. As rochas inferiores inclinadas são muito mais antigas do que as planas acima.",
+  "gabbro": "Gabro, a rocha da crosta inferior.",
+  "ship": "JOIDES Resolution, um navio que perfurou o fundo do oceano para a ciência.",
+  "peridotite": "Um pedaço do manto em rocha escura. Os grãos verdes são olivina.",
+  "olivine": "Um grande cristal de olivina.",
+  "diamond": "Um diamante em kimberlito, a rocha que o trouxe para cima.",
+  "press": "Um antigo prensa de diamantes. Tais aparelhos repetem a pressão das profundezas da Terra.",
+  "pallasite": "Um meteorito pallasito: ferro com cristais de olivina. Ele pode vir da borda do núcleo de um pequeno planeta destruído.",
+  "aurora": "Uma aurora vista da órbita. O campo magnético conduz partículas do Sol para os polos.",
+  "lehmann": "Inge Lehmann, que descobriu o núcleo interno.",
+  "iron": "O interior de um meteorito de ferro após polimento e ataque químico."
+ },
  "method": {
   "obs": "Medido diretamente",
   "wave": "Por ondas de terremotos",
@@ -519,6 +534,7 @@ export default {
     "shP": "Sombra P: ondas P diretas não chegam aqui",
     "shS": "Sombra S: o núcleo líquido bloqueia as ondas S",
     "trace": "O que a estação registra",
+    "weak": "Apenas uma onda fraca desviada pelo núcleo interno chega aqui, após {t}. Foi assim que o núcleo interno foi encontrado.",
     "deg": "{n} graus ao redor da Terra, {km}",
     "time": "{m} min {s} s após o sismo",
     "n1": [
@@ -527,7 +543,7 @@ export default {
     ],
     "n2": [
      "Por que existe uma sombra",
-     "Além de cerca de 103 graus, as ondas S desaparecem: o núcleo externo é líquido. As ondas P são desviadas pelo núcleo e deixam um anel vazio entre cerca de 103 e 143 graus. Foi assim que o núcleo foi descoberto."
+     "Além de cerca de 100 graus as ondas S desaparecem: o núcleo externo é líquido. As ondas P são desviadas pelo núcleo e deixam um anel vazio entre cerca de 100 e 143 graus. Foi assim que o núcleo foi encontrado."
     ],
     "n3": [
      "O que foi simplificado",
