@@ -3238,15 +3238,55 @@
 ]
 },
 "stowaria/goods/oil": {
-"q": "commons:oil pump jack sunset",
+"q": "commons:pumpjack oil field",
 "c": [
 {
-"id": "wm38065768",
-"small": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Draytonvalley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"big": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Draytonvalley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-"by": "Nathan Schneider (Schnits at English Wikipedia)",
-"url": "https://commons.wikimedia.org/wiki/File:Draytonvalley.jpg",
-"lic": "CC BY 2.5"
+"id": "wm89906806",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Pumpjack_operating_at_an_oil_well_in_Natchez%2C_Mississippi.jpg/330px-Pumpjack_operating_at_an_oil_well_in_Natchez%2C_Mississippi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Pumpjack_operating_at_an_oil_well_in_Natchez%2C_Mississippi.jpg/1280px-Pumpjack_operating_at_an_oil_well_in_Natchez%2C_Mississippi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Calstanhope",
+"url": "https://commons.wikimedia.org/wiki/File:Pumpjack_operating_at_an_oil_well_in_Natchez,_Mississippi.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm128292287",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Sunniland_Oil_Field_preserved_pumpjack.jpg/330px-Sunniland_Oil_Field_preserved_pumpjack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Sunniland_Oil_Field_preserved_pumpjack.jpg/1280px-Sunniland_Oil_Field_preserved_pumpjack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Declan M. Martin",
+"url": "https://commons.wikimedia.org/wiki/File:Sunniland_Oil_Field_preserved_pumpjack.jpg",
+"lic": "Public domain"
+},
+{
+"id": "wm6986864",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Pumpjacks.JPG/330px-Pumpjacks.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Pumpjacks.JPG/1280px-Pumpjacks.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Arne Hückelheim",
+"url": "https://commons.wikimedia.org/wiki/File:Pumpjacks.JPG",
+"lic": "CC BY-SA 3.0"
+},
+{
+"id": "wm110025990",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Pumpjacks_Inglewood_Oil_Field_seen_from_Baldwin_Hills_Scenic_Overlook.jpg/330px-Pumpjacks_Inglewood_Oil_Field_seen_from_Baldwin_Hills_Scenic_Overlook.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Pumpjacks_Inglewood_Oil_Field_seen_from_Baldwin_Hills_Scenic_Overlook.jpg/1280px-Pumpjacks_Inglewood_Oil_Field_seen_from_Baldwin_Hills_Scenic_Overlook.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Jengod",
+"url": "https://commons.wikimedia.org/wiki/File:Pumpjacks_Inglewood_Oil_Field_seen_from_Baldwin_Hills_Scenic_Overlook.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm204779857",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Inglewood_Oil_Field_Pumpjacks_2026-12-12.jpg/330px-Inglewood_Oil_Field_Pumpjacks_2026-12-12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Inglewood_Oil_Field_Pumpjacks_2026-12-12.jpg/1280px-Inglewood_Oil_Field_Pumpjacks_2026-12-12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "Accipitre",
+"url": "https://commons.wikimedia.org/wiki/File:Inglewood_Oil_Field_Pumpjacks_2026-12-12.jpg",
+"lic": "CC BY-SA 4.0"
+},
+{
+"id": "wm11651768",
+"small": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Pumpjack%2C_Glenn_Pool_oil_field_OK.jpg/330px-Pumpjack%2C_Glenn_Pool_oil_field_OK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"big": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Pumpjack%2C_Glenn_Pool_oil_field_OK.jpg/1280px-Pumpjack%2C_Glenn_Pool_oil_field_OK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"by": "roy.luck",
+"url": "https://commons.wikimedia.org/wiki/File:Pumpjack,_Glenn_Pool_oil_field_OK.jpg",
+"lic": "CC BY 2.0"
 }
 ]
 },
