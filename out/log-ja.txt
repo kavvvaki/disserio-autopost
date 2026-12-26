@@ -14,3 +14,4 @@ gemma-4-31b-it 429
 05:33:25 gemma-4-26b-a4b-it 3/3 {"gemini-3.8-flash 429":20,"gemini-3.5-flash-lite 429":20,"gemini-flash-latest 429":20,"gemini-flash-lite-latest 429":20,"gemma-4-31b-it 503":33,"gemma-4-26b-a4b-it 503":28,"gemma-4-26b-a4b-it":6,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it":1,"gemma-4-31b-it 429":1}
 gemma-4-26b-a4b-it 429
 05:43:30 gemma-4-26b-a4b-it 1/1 {"gemini-3.8-flash 429":26,"gemini-3.5-flash-lite 429":26,"gemini-flash-latest 429":26,"gemini-flash-lite-latest 429":26,"gemma-4-31b-it 503":42,"gemma-4-26b-a4b-it 503":39,"gemma-4-26b-a4b-it":7,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it":1,"gemma-4-31b-it 429":5}
+05:47:46 gemma-4-26b-a4b-it 1/1 {"gemini-3.8-flash 429":28,"gemini-3.5-flash-lite 429":28,"gemini-flash-latest 429":28,"gemini-flash-lite-latest 429":28,"gemma-4-31b-it 503":50,"gemma-4-26b-a4b-it 503":46,"gemma-4-26b-a4b-it":8,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it":1,"gemma-4-31b-it 429":5}
