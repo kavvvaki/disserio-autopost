@@ -73,6 +73,10 @@ export async function goodPass(secret, pass, now = Date.now()) { const [id, till
 /** Signed in with Google: the address is proven, so a friend needs no link. An address with a password alone proves nothing. */
 export async function accountPass(secret, user) { const id = secret && user?.google && user.mail ? await mailKey(user.mail) : ''; return FRIENDS.has(id) ? makePass(secret, id) : null; }
 const KEY = /^(?:tool|live|lang|land|err|paid):[a-z0-9-]{1,24}$/i;
+/** The free day belongs to a browser: people behind one address (a dormitory, a family, a mobile network) do not eat each other's characters.
+ *  One address still has a ceiling of so many free days, so that a new private window is not an endless source. */
+export const SHARE = 5;
+export async function visitor(req, pre = '') { const ip = req.headers.get('cf-connecting-ip') || '', dev = req.headers.get('x-dev') || '', a = (await sha(`ip:${ip}`)).slice(0, 24); return { who: `${pre}${/^[a-f0-9]{32}$/.test(dev) ? (await sha(`dev:${dev}:${ip}`)).slice(0, 24) : a}`, net: `${pre}net:${a}` }; }
 /** Counting lives in the Durable Object, the model is asked outside of it. */
 export const TABLES = `CREATE TABLE IF NOT EXISTS live(who TEXT, day TEXT, n INT, PRIMARY KEY(who, day)); CREATE TABLE IF NOT EXISTS power(day TEXT PRIMARY KEY, free REAL, paid REAL); CREATE TABLE IF NOT EXISTS stat(day TEXT, k TEXT, n INT, PRIMARY KEY(day, k)); CREATE TABLE IF NOT EXISTS conf(k TEXT PRIMARY KEY, v TEXT); CREATE TABLE IF NOT EXISTS promo(code TEXT PRIMARY KEY, parts INT, uses INT, till INT);`;
 export class Meter {
@@ -82,16 +86,16 @@ export class Meter {
   used(who, day) { return this.q('SELECT n FROM live WHERE who = ? AND day = ?', who, day)[0]?.n || 0; }
   add(who, day, n) { this.q('INSERT INTO live(who, day, n) VALUES (?, ?, ?) ON CONFLICT(who, day) DO UPDATE SET n = max(0, n + excluded.n)', who, day, n); }
   /** kind: free (by visitor and day), order (by order, twice its size so that a place can be asked for again), pass (the owner). */
-  take({ kind, who, n, size, mode = 'live', cap: own }) {
+  take({ kind, who, n, size, mode = 'live', cap: own, net }) {
     if (kind !== 'pass' && this.off().includes(mode)) return { error: 'busy' };
     const d = this.day(), p = this.q('SELECT free, paid FROM power WHERE day = ?', d)[0] || { free: 0, paid: 0 }, est = own ? cost(n / 2.5 + 500, 700) : cost(n / 2.5 + 400, n / 2.5); if ((kind === 'free' && p.free + p.paid + est > DAY.all) || (kind === 'free' && p.free + est > this.num('power', DAY.free))) return { error: 'busy' };
-    const day = kind === 'order' ? '' : d, cap = own && kind === 'free' ? own : kind === 'free' ? this.num('day', FREE.day) : kind === 'order' ? size * PART * 2 : Infinity, was = kind === 'pass' ? 0 : this.used(who, day); if (was + n > cap) return { error: 'limit', left: Math.max(0, cap - was) };
-    if (kind !== 'pass') this.add(who, day, n); this.spend(kind, est); return { ok: true, est, day, cf: p.free + p.paid + est <= DAY.cf, left: Number.isFinite(cap) ? cap - was - n : null };
+    const day = kind === 'order' ? '' : d, cap = own && kind === 'free' ? own : kind === 'free' ? this.num('day', FREE.day) : kind === 'order' ? size * PART * 2 : Infinity, was = kind === 'pass' ? 0 : this.used(who, day); if (was + n > cap) return { error: 'limit', left: Math.max(0, cap - was) }; if (kind === 'free' && net && this.used(net, d) + n > cap * SHARE) return { error: 'limit', left: Math.max(0, cap * SHARE - this.used(net, d)) };
+    if (kind !== 'pass') this.add(who, day, n); if (kind === 'free' && net) this.add(net, d, n); this.spend(kind, est); return { ok: true, est, day, cf: p.free + p.paid + est <= DAY.cf, left: Number.isFinite(cap) ? cap - was - n : null };
   }
   spend(kind, x) { const f = kind === 'free' ? x : 0, p = kind === 'free' ? 0 : x; this.q('INSERT INTO power(day, free, paid) VALUES (?, ?, ?) ON CONFLICT(day) DO UPDATE SET free = max(0, free + excluded.free), paid = max(0, paid + excluded.paid)', this.day(), f, p); }
   /** Afterwards: characters of pieces that did not come back are returned, the real cost replaces the guess. */
-  give({ kind, who, day, back, est, used }) { if (back && kind !== 'pass') this.add(who, day, -back); this.spend(kind, used - est); return { ok: true }; }
-  left(who) { return Math.max(0, this.num('day', FREE.day) - this.used(who, this.day())); }
+  give({ kind, who, day, back, est, used, net }) { if (back && kind !== 'pass') this.add(who, day, -back); if (back && kind === 'free' && net) this.add(net, day, -back); this.spend(kind, used - est); return { ok: true }; }
+  left(who, net) { const cap = this.num('day', FREE.day), d = this.day(); return Math.max(0, Math.min(cap - this.used(who, d), net ? cap * SHARE - this.used(net, d) : Infinity)); }
   /** What is left in a paid pack: the size that was bought, not the double reserve for second tries. */
   pack(id, size) { return Math.max(0, Math.floor((size * PART * 2 - this.used(id, '')) / 2)); }
   conf(k) { return this.q('SELECT v FROM conf WHERE k = ?', k)[0]?.v ?? null; } num(k, d) { const v = this.conf(k), n = +v; return v !== null && Number.isFinite(n) && n >= 0 ? n : d; } off() { return (this.conf('off') || '').split(',').filter(Boolean); }

@@ -3,10 +3,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import CFG from './site.config.mjs';
 import { siteAds } from '../../tools/siteads.mjs';
 import { adNote } from '../../tools/adtext.mjs';
-import EN from './i18n/en.mjs';
+import EN from './i18n/en.mjs'; import { LISTS } from './data/lists.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c'), WORDS = JSON.parse(readFileSync(new URL('./data/words.json', import.meta.url), 'utf8'));
+const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c'), WORDS = JSON.parse(readFileSync(new URL('./data/words.json', import.meta.url), 'utf8')); for (const l of Object.keys(LISTS)) { WORDS[l] = { ...WORDS[l] }; for (const k of Object.keys(LISTS[l])) WORDS[l][k] = LISTS[l][k].map((x) => x[0].toLocaleUpperCase(l) + x.slice(1)); WORDS[l].music = WORDS[l].music.map((x) => ({ Bagpipe: 'Gayda', Зозуля: 'Окарина', Flauti: 'Flauto' })[x] || x); }
 export const NATIVE = { en: 'English', ru: 'Русский', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano', pt: 'Português', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', uk: 'Українська', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', kk: 'Қазақша', zh: '简体中文', ja: '日本語', ko: '한국어', ar: 'العربية', hi: 'हिन्दी', th: 'ไทย', cs: 'Čeština', sv: 'Svenska', he: 'עברית', fa: 'فارسی', ro: 'Română', hu: 'Magyar', el: 'Ελληνικά', fi: 'Suomi', da: 'Dansk', nb: 'Norsk bokmål', sk: 'Slovenčina', hr: 'Hrvatski', sr: 'Српски', bg: 'Български', ms: 'Bahasa Melayu', lt: 'Lietuvių', lv: 'Latviešu', et: 'Eesti', bn: 'বাংলা', sw: 'Kiswahili' };
 const RTL = new Set(['ar', 'he', 'fa']), CYR = new Set(['ru', 'uk', 'bg', 'sr', 'kk']), FOOT = ['about', 'privacy', 'terms', 'contact'];
 export const GAMES = ['sudoku', 'nonogram', 'wires', 'words', 'binary', 'mines'], SLUG = { sudoku: 'sudoku', nonogram: 'nonogram', wires: 'wires', words: 'word-search', binary: 'binary-puzzle', mines: 'minesweeper-no-guessing' };

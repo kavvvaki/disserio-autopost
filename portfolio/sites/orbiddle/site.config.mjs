@@ -2,7 +2,7 @@ export default {
   id: 'orbiddle',
   host: 'orbiddle.disserio.com',
   brand: { name: 'Orbiddle' },
-  locales: ['en', 'ru'], // the other 38 follow after the owner accepts the design; word lists are ready for all 40
+  locales: ['en', 'ru', 'es', 'de', 'fr', 'it', 'pt', 'tr', 'pl', 'uk', 'kk'], // word lists are ready for all 40
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',
