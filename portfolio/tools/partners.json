@@ -13,6 +13,7 @@
   "_": "Блок на английских страницах (на главной не ставится). shop: сайт → [что это, зачем, запрос для поиска Amazon]. Правила: DISSERIO/DEVELOPMENT/PARTNERS.md"
  },
  "shop": {
+    "meridoa.disserio.com": {"title": "Useful on the road", "items": [["Universal travel adapter", "One plug for the sockets of most countries", "universal travel adapter usb c"], ["Packing cubes", "Keep clothes in order and save space in a cabin bag", "packing cubes carry on"], ["Carry-on suitcase", "A light case for trips without checked baggage", "carry on suitcase lightweight"], ["Power bank for flights", "Under 100 Wh, the usual limit for a cabin bag", "power bank 20000mah travel airline approved"], ["Travel guidebooks", "Maps and routes that work without a phone", "travel guidebook"], ["Neck pillow", "For a night flight or a long bus ride", "travel neck pillow memory foam"], ["Water shoes", "For stony beaches and sea urchins", "water shoes"], ["Reef-safe sunscreen", "For places where ordinary cream is not allowed on the reef", "reef safe mineral sunscreen spf 50"], ["Luggage scale", "Know the weight before the airport does", "digital luggage scale"]]},
   "stellary.disserio.com": {
    "title": "For watching the sky",
    "items": [
