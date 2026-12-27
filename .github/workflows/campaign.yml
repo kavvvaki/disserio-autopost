@@ -27,7 +27,7 @@ jobs:
       - name: Кампания
         env:
           CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CF_AI_TOKEN: ""  # выключено: на платном тарифе Cloudflare эти картинки (до 7 000 нейронов каждая) стоят денег
         run: python campaign_test.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

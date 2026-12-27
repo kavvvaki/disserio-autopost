@@ -26,7 +26,9 @@ TG = "@soavtorpro"
 SITE = "disserio.com"
 ACC = os.getenv("CF_ACCOUNT_ID", "").strip()
 TOK = os.getenv("CF_AI_TOKEN", "").strip()
-LUCID_DAY = int(os.getenv("LUCID_DAY", "13"))
+# С 27.12.2026 тариф Cloudflare платный: всё сверх 10 000 нейронов в сутки (00:00 UTC) стоит денег, запрос больше не отклоняется.
+# Норма делится: картинки постов до 5 000, Textavera до 4 600. lucid-origin (6 972 за картинку) больше не используется.
+HERO, HERO_DAY, CHEAP_DAY = "@cf/black-forest-labs/flux-2-klein-9b", 1, 6   # 1 409 и 326 нейронов за картинку
 
 
 def enabled():
@@ -132,10 +134,13 @@ def scene(hist, name, prompt, w, h, hero):
         return None
     os.makedirs(SC, exist_ok=True)
     chain = ["@cf/black-forest-labs/flux-1-schnell"]
-    if hero and b["lucid"] < LUCID_DAY:
-        chain = ["@cf/leonardo/lucid-origin", "@cf/leonardo/phoenix-1.0"] + chain
+    if b["cheap"] >= CHEAP_DAY:
+        chain = []
+    if hero and b["lucid"] < HERO_DAY:
+        chain = [HERO] + chain
     for m in chain:
         t = time.time()
+        b["lucid" if m == HERO else "cheap"] += 1   # считаем попытку, а не удачу: платится и неудачная
         try:
             data = _cf(m, prompt + " " + NEG, w, h)
         except urllib.error.HTTPError as e:
@@ -151,7 +156,6 @@ def scene(hist, name, prompt, w, h, hero):
         if data:
             p = os.path.join(SC, f"{name}_{random.randint(1000, 9999)}.png")
             open(p, "wb").write(data)
-            b["lucid" if ("lucid" in m or "phoenix" in m) else "cheap"] += 1
             print(f"[scene] {name}: {m.split('/')[-1]} {time.time() - t:.0f} с")
             return p
     return None

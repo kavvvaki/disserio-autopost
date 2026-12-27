@@ -287,17 +287,19 @@ def _pollinations(model, prompt, kind):
     return None
 
 
+CF_RUN = {"left": 1}   # не больше одной картинки за запуск: пять запусков в день, 326 нейронов каждая (платный тариф, см. creative.py)
+
+
 def _cloudflare(model, prompt, kind):
     """Cloudflare Workers AI — 10 000 бесплатных «нейронов» в день (CF_ACCOUNT_ID + CF_AI_TOKEN)."""
     acc, tok = os.getenv("CF_ACCOUNT_ID", "").strip(), os.getenv("CF_AI_TOKEN", "").strip()
-    if not (acc and tok):
+    if not (acc and tok) or CF_RUN["left"] < 1:
         return None
-    w, h = (1024, 1792) if kind == "story" else (1024, 1280)
+    CF_RUN["left"] -= 1
+    model = "flux-1-schnell"
     url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/{model}"
-    fields = {"prompt": prompt[:2000], "width": str(w), "height": str(h)}
-    bnd = "----disserio" + str(random.randint(10**8, 10**9))
-    body = b"".join(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items()) + f"--{bnd}--\r\n".encode()
-    for data, ctype in ((body, f"multipart/form-data; boundary={bnd}"), (json.dumps({k: (int(v) if v.isdigit() else v) for k, v in fields.items()}).encode(), "application/json")):
+    fields = {"prompt": prompt[:2000], "steps": "8"}
+    for data, ctype in ((json.dumps({k: (int(v) if v.isdigit() else v) for k, v in fields.items()}).encode(), "application/json"),):
         try:
             req = urllib.request.Request(url, data=data, headers={"Authorization": f"Bearer {tok}", "Content-Type": ctype, "User-Agent": UA})
             with urllib.request.urlopen(req, timeout=240) as r:
