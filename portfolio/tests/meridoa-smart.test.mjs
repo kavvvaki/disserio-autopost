@@ -37,3 +37,8 @@ test('Booking.com turns into a partner link as soon as the program is connected'
   assert.match(links(c, w).hotel, /^https:\/\/www\.booking\.com\//); const id = tpOf('https://tp.media/r?marker=829378&trs=624541&p=2076&u=x&campaign_id=84'); assert.deepEqual(id, [2076, 84]);
   const u = new URL(links(c, { ...w, on: { hotel: id } }).hotel); assert.equal(u.searchParams.get('p'), '2076'); assert.match(u.searchParams.get('u'), /booking\.com.*checkin=2027-05-10/); assert.match(links(c, { ...w, on: { hotel: id } }).plain.hotel, /^https:\/\/www\.booking\.com\//);
 });
+
+test('a transfer, a car and luggage storage are offered only while their programs are connected', async () => {
+  const { links } = await import('../sites/meridoa/engine/book.mjs'), c = { q: 'Lisbon', y: 'Portugal', to: 'LIS' }; assert.equal(links(c).taxi, undefined);
+  const L = links(c, { on: { kiwitaxi: [647, 1] } }), u = new URL(L.taxi); assert.equal(u.searchParams.get('p'), '647'); assert.equal(u.searchParams.get('marker'), '829378'); assert.equal(L.plain.taxi, 'https://kiwitaxi.com/'); assert.equal(L.car, undefined);
+});

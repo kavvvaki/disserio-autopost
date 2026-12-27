@@ -34,7 +34,7 @@ const P = {
   async quakes() { const o = {}; await pool(places(), 4, async (c) => { o[c.id] = +(await get(`https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=1985-01-01&endtime=2024-12-31&minmagnitude=6&latitude=${c.lat}&longitude=${c.lon}&maxradiuskm=150`)); }); W('quakes.json', o); console.log('quakes', Object.keys(o).length, 'tokyo', o.tokyo, 'paris', o.paris); },
   // countries: practical facts and World Bank numbers
   /** Exchange rates for the trip estimate (open access, a link to the source stands on the page). */
-  async fx() { const d = await js('https://open.er-api.com/v6/latest/USD'), usd = Object.fromEntries(['EUR', 'GBP', 'BRL', 'RUB', 'KZT'].map((k) => [k, d.rates[k]])); if (d.result !== 'success' || Object.values(usd).some((v) => !(v > 0))) throw new Error('rates'); W('fx.json', { at: new Date(d.time_last_update_utc).toISOString().slice(0, 10), usd }); },
+  async fx() { const d = await js('https://open.er-api.com/v6/latest/USD'), usd = Object.fromEntries(['EUR', 'GBP', 'BRL', 'TRY', 'PLN', 'UAH', 'RUB', 'KZT'].map((k) => [k, d.rates[k]])); if (d.result !== 'success' || Object.values(usd).some((v) => !(v > 0))) throw new Error('rates'); W('fx.json', { at: new Date(d.time_last_update_utc).toISOString().slice(0, 10), usd }); },
   /** The lowest round-trip fares other people found on Aviasales in the last days, by home town. Needs the owner's Travelpayouts token in the environment; without it nothing changes. */
   async fares() {
     const key = process.env.TRAVELPAYOUTS_TOKEN; if (!key) { console.log('no token, no fares'); return; } const { HOME, pickFares } = await import('../../sites/meridoa/engine/book.mjs'), to = new Set(Object.values(J('air.json').to)), f = {};

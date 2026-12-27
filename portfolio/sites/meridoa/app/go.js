@@ -5,7 +5,7 @@ import { pick } from '../engine/gear.mjs';
 import { share } from '../engine/smart.mjs';
 export function go(start) {
   const box = $('#go-box'); if (!box) return null; const T = C.go, tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '', d = $('#go-d'), n = $('#go-n'), who = $('#go-w'), from = $('#go-f'), S = get('meridoa.go', {}), q = new URLSearchParams(location.search), day = (v) => /^\d{4}-\d\d-\d\d$/.test(v || '') && Date.parse(v) > Date.now() - 864e5; let c = start || T.city, home = (S.from === 'FRU' ? 'BSZ' : S.from) || HOME[tz] || '', names = new Map();
-  if (RU.test(tz)) { $('[data-row=hotel] .by').hidden = true; $$('.gear .gis').forEach((e) => { e.closest('.gear').hidden = true; }); }
+  if (RU.test(tz)) { $('[data-row=hotel] .by').hidden = true; $$('[data-row=taxi],[data-row=car],[data-row=bags]').forEach((e) => { e.hidden = true; }); $$('.gear .gis').forEach((e) => { e.closest('.gear').hidden = true; }); }
   d.min = new Date().toISOString().slice(0, 10); d.value = day(q.get('d')) ? q.get('d') : day(d.value) ? d.value : new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10); n.value = Math.min(30, Math.max(1, +q.get('n') || S.n || 7)); who.value = S.who || 2;
   const E = T.e, fx = { USD: 1, ...T.fx }, own = {}; let style = S.style || 'mid', zone = /^Asia\/(Almaty|Qyzylorda|Aqtobe|Aqtau|Atyrau|Qostanay|Oral)$/.test(tz) ? 'KZT' : T.cur, cur = fx[S.cur] ? S.cur : fx[zone] ? zone : 'USD', bare = false, fares = null, typing = ''; $('#go-cur').value = cur;
   const cash = (v) => new Intl.NumberFormat(C.loc === 'kk' ? 'ru' : C.loc, { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v * fx[cur]), IN = { ticket: $('#es-ticket'), night: $('#es-night'), day: $('#es-day') };
