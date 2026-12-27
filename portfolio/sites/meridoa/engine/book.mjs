@@ -1,20 +1,21 @@
 // Links to partners with the visitor's own dates. Used by the build (links that work without scripts) and by the page.
-// Travelpayouts: partner 829378, project 624541. Hotels are plain Booking.com links: Travelpayouts Drive turns them into partner links once the program is connected to the project.
+// Travelpayouts: partner 829378, project 624541. Hotels: `on.hotel` = [program, campaign] comes from data/brands.json, which the daily refresh fills as soon as Travelpayouts says that the project is connected to Booking.com; until then the link is a plain one.
 export const TP = (p, c, erid, u) => `https://tp.media/r?marker=829378&trs=624541&p=${p}&u=${encodeURIComponent(u)}&campaign_id=${c}&erid=${erid}`;
 /** The same pages without the tracking address: an ad blocker hides links to it, and then the visitor would see no button at all. Aviasales still counts the partner by the marker. */
 const ERID = { fly: '2VtzqwgrffW', tickets: '2VtzqwiLewr', tours: '2Vtzqx84TTN' }, bare = (u, k) => `${u}${u.includes('?') ? '&' : '?'}${k === 'fly' ? 'marker=829378&' : ''}erid=${ERID[k]}`;
 const iso = (d) => new Date(d).toISOString().slice(0, 10), dm = (s) => s.slice(8, 10) + s.slice(5, 7);
 export const plus = (day, n) => iso(Date.parse(`${day}T00:00:00Z`) + n * 864e5);
 /** q: { q: 'Paris', y: 'France', to: 'PAR' }, w: { day, n, who, from }. A flight needs a code at both ends for a ready search; without a home town Aviasales finds the nearest airport itself (dates first, then the place: a lone code would be read as the town of departure). */
-export function links({ q, y, to }, { day, n = 7, who = 2, from = '' } = {}) {
+export function links({ q, y, to }, { day, n = 7, who = 2, from = '', on = {} } = {}) {
   const city = encodeURIComponent(q), back = day && plus(day, n), dates = day ? `&checkin=${day}&checkout=${back}` : '', pax = Math.min(9, Math.max(1, who)), fly = !to || from === to ? null : from && day ? `https://www.aviasales.com/search/${from}${dm(day)}${to}${dm(back)}${pax}` : day ? `https://www.aviasales.com/?params=${from}${dm(day)}${to}${dm(back)}${pax}` : 'https://www.aviasales.com/', tq = `https://www.tiqets.com/en/search?q=${city}`, wg = `https://wegotrip.com/search/?query=${city}`;
+  const hot = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent([q, y].filter((x, i, a) => x && a.indexOf(x) === i).join(', '))}${dates}&group_adults=${pax}&no_rooms=${Math.ceil(pax / 2)}&group_children=0`;
   return {
     fly: fly && TP(4114, 100, '2VtzqwgrffW', fly),
-    hotel: `https://www.booking.com/searchresults.html?ss=${encodeURIComponent([q, y].filter((x, i, a) => x && a.indexOf(x) === i).join(', '))}${dates}&group_adults=${pax}&no_rooms=${Math.ceil(pax / 2)}&group_children=0`,
+    hotel: on.hotel ? TP(on.hotel[0], on.hotel[1], '', hot).replace(/&erid=$/, '') : hot,
     tickets: TP(2074, 89, '2VtzqwiLewr', tq),
     tours: TP(4487, 150, '2Vtzqx84TTN', wg),
     sim: 'https://airalo.tpx.lu/InpG8ibh?erid=2VtzqwvCZCc',
-    plain: { fly: fly && bare(fly, 'fly'), tickets: bare(tq, 'tickets'), tours: bare(wg, 'tours') },
+    plain: { hotel: hot, fly: fly && bare(fly, 'fly'), tickets: bare(tq, 'tickets'), tours: bare(wg, 'tours') },
   };
 }
 export const BY = { fly: ['Aviasales', 'Go Travel Un Limited. ИНН 9909520797'], hotel: ['Booking.com', ''], tickets: ['Tiqets', 'Tiqets International B.V. ИНН NL853573876B01'], tours: ['WeGoTrip', 'WeGoTrip. ИНН EE102418053'], sim: ['Airalo', 'Airgsm Pte Ltd. ИНН 201836421Z'] };
@@ -35,3 +36,5 @@ export const guess = (p, style = 'mid') => (p > 0 ? { night: five(BASE.night * p
 export function total({ n, who, night = 0, day = 0, fly = 0 }) { const rooms = Math.ceil(who / 2), hotel = night * n * rooms, food = day * (n + 1) * who, all = hotel + food + fly; return { rooms, days: n + 1, hotel, food, fly, all, each: all / who }; }
 /** The lowest fare to each place we have: { MEX: [dollars, changes] }. Rows without a price or a way back are dropped. */
 export const pickFares = (rows, to) => { const o = {}; for (const x of rows || []) { if (!to.has(x.destination) || !(x.price > 0) || !x.return_at) continue; if (!o[x.destination] || x.price < o[x.destination][0]) o[x.destination] = [Math.round(x.price), x.transfers || 0]; } return o; };
+/** The program and campaign numbers inside a long partner link made by Travelpayouts. */
+export const tpOf = (u) => { try { const q = new URL(u).searchParams, p = +q.get('p'), c = +q.get('campaign_id'); return p && c ? [p, c] : null; } catch { return null; } };
