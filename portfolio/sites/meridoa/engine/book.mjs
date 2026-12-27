@@ -1,17 +1,20 @@
 // Links to partners with the visitor's own dates. Used by the build (links that work without scripts) and by the page.
 // Travelpayouts: partner 829378, project 624541. Hotels are plain Booking.com links: Travelpayouts Drive turns them into partner links once the program is connected to the project.
 export const TP = (p, c, erid, u) => `https://tp.media/r?marker=829378&trs=624541&p=${p}&u=${encodeURIComponent(u)}&campaign_id=${c}&erid=${erid}`;
+/** The same pages without the tracking address: an ad blocker hides links to it, and then the visitor would see no button at all. Aviasales still counts the partner by the marker. */
+const ERID = { fly: '2VtzqwgrffW', tickets: '2VtzqwiLewr', tours: '2Vtzqx84TTN' }, bare = (u, k) => `${u}${u.includes('?') ? '&' : '?'}${k === 'fly' ? 'marker=829378&' : ''}erid=${ERID[k]}`;
 const iso = (d) => new Date(d).toISOString().slice(0, 10), dm = (s) => s.slice(8, 10) + s.slice(5, 7);
 export const plus = (day, n) => iso(Date.parse(`${day}T00:00:00Z`) + n * 864e5);
 /** q: { q: 'Paris', y: 'France', to: 'PAR' }, w: { day, n, who, from }. A flight needs a code at both ends for a ready search; without a home town Aviasales finds the nearest airport itself (dates first, then the place: a lone code would be read as the town of departure). */
 export function links({ q, y, to }, { day, n = 7, who = 2, from = '' } = {}) {
-  const city = encodeURIComponent(q), back = day && plus(day, n), dates = day ? `&checkin=${day}&checkout=${back}` : '', pax = Math.min(9, Math.max(1, who)), fly = !to || from === to ? null : from && day ? `https://www.aviasales.com/search/${from}${dm(day)}${to}${dm(back)}${pax}` : day ? `https://www.aviasales.com/?params=${from}${dm(day)}${to}${dm(back)}${pax}` : 'https://www.aviasales.com/';
+  const city = encodeURIComponent(q), back = day && plus(day, n), dates = day ? `&checkin=${day}&checkout=${back}` : '', pax = Math.min(9, Math.max(1, who)), fly = !to || from === to ? null : from && day ? `https://www.aviasales.com/search/${from}${dm(day)}${to}${dm(back)}${pax}` : day ? `https://www.aviasales.com/?params=${from}${dm(day)}${to}${dm(back)}${pax}` : 'https://www.aviasales.com/', tq = `https://www.tiqets.com/en/search?q=${city}`, wg = `https://wegotrip.com/search/?query=${city}`;
   return {
     fly: fly && TP(4114, 100, '2VtzqwgrffW', fly),
     hotel: `https://www.booking.com/searchresults.html?ss=${encodeURIComponent([q, y].filter((x, i, a) => x && a.indexOf(x) === i).join(', '))}${dates}&group_adults=${pax}&no_rooms=${Math.ceil(pax / 2)}&group_children=0`,
-    tickets: TP(2074, 89, '2VtzqwiLewr', `https://www.tiqets.com/en/search?q=${city}`),
-    tours: TP(4487, 150, '2Vtzqx84TTN', `https://wegotrip.com/search/?query=${city}`),
+    tickets: TP(2074, 89, '2VtzqwiLewr', tq),
+    tours: TP(4487, 150, '2Vtzqx84TTN', wg),
     sim: 'https://airalo.tpx.lu/InpG8ibh?erid=2VtzqwvCZCc',
+    plain: { fly: fly && bare(fly, 'fly'), tickets: bare(tq, 'tickets'), tours: bare(wg, 'tours') },
   };
 }
 export const BY = { fly: ['Aviasales', 'Go Travel Un Limited. ИНН 9909520797'], hotel: ['Booking.com', ''], tickets: ['Tiqets', 'Tiqets International B.V. ИНН NL853573876B01'], tours: ['WeGoTrip', 'WeGoTrip. ИНН EE102418053'], sim: ['Airalo', 'Airgsm Pte Ltd. ИНН 201836421Z'] };
@@ -19,3 +22,16 @@ export const BY = { fly: ['Aviasales', 'Go Travel Un Limited. ИНН 9909520797'
 export const HOME = { 'Asia/Almaty': 'ALA', 'Asia/Qyzylorda': 'KZO', 'Asia/Aqtobe': 'AKX', 'Asia/Aqtau': 'SCO', 'Asia/Atyrau': 'GUW', 'Asia/Qostanay': 'KSN', 'Asia/Ho_Chi_Minh': 'SGN', 'Asia/Saigon': 'SGN', 'Asia/Bangkok': 'BKK', 'Asia/Singapore': 'SIN', 'Asia/Kuala_Lumpur': 'KUL', 'Asia/Jakarta': 'JKT', 'Asia/Manila': 'MNL', 'Asia/Tokyo': 'TYO', 'Asia/Seoul': 'SEL', 'Asia/Shanghai': 'SHA', 'Asia/Hong_Kong': 'HKG', 'Asia/Taipei': 'TPE', 'Asia/Kolkata': 'DEL', 'Asia/Dubai': 'DXB', 'Asia/Tashkent': 'TAS', 'Asia/Samarkand': 'SKD', 'Asia/Bishkek': 'FRU', 'Asia/Tbilisi': 'TBS', 'Asia/Yerevan': 'EVN', 'Asia/Baku': 'BAK', 'Asia/Jerusalem': 'TLV', 'Europe/Istanbul': 'IST', 'Europe/Moscow': 'MOW', 'Asia/Yekaterinburg': 'SVX', 'Asia/Novosibirsk': 'OVB', 'Europe/Minsk': 'MSQ', 'Europe/London': 'LON', 'Europe/Dublin': 'DUB', 'Europe/Paris': 'PAR', 'Europe/Berlin': 'BER', 'Europe/Madrid': 'MAD', 'Europe/Rome': 'ROM', 'Europe/Lisbon': 'LIS', 'Europe/Amsterdam': 'AMS', 'Europe/Brussels': 'BRU', 'Europe/Vienna': 'VIE', 'Europe/Zurich': 'ZRH', 'Europe/Prague': 'PRG', 'Europe/Warsaw': 'WAW', 'Europe/Budapest': 'BUD', 'Europe/Bucharest': 'BUH', 'Europe/Sofia': 'SOF', 'Europe/Athens': 'ATH', 'Europe/Belgrade': 'BEG', 'Europe/Stockholm': 'STO', 'Europe/Oslo': 'OSL', 'Europe/Copenhagen': 'CPH', 'Europe/Helsinki': 'HEL', 'Europe/Riga': 'RIX', 'Europe/Tallinn': 'TLL', 'Europe/Vilnius': 'VNO', 'America/New_York': 'NYC', 'America/Chicago': 'CHI', 'America/Denver': 'DEN', 'America/Los_Angeles': 'LAX', 'America/Toronto': 'YTO', 'America/Vancouver': 'YVR', 'America/Mexico_City': 'MEX', 'America/Sao_Paulo': 'SAO', 'America/Argentina/Buenos_Aires': 'BUE', 'America/Santiago': 'SCL', 'America/Bogota': 'BOG', 'America/Lima': 'LIM', 'Africa/Cairo': 'CAI', 'Africa/Johannesburg': 'JNB', 'Africa/Nairobi': 'NBO', 'Australia/Sydney': 'SYD', 'Australia/Melbourne': 'MEL', 'Australia/Brisbane': 'BNE', 'Pacific/Auckland': 'AKL' };
 /** Booking.com does not work in Russia, and a hotel advertisement there would need its own mark: visitors from Russia do not see the hotel line. */
 export const RU = /^(Europe\/(Moscow|Samara|Saratov|Volgograd|Kaliningrad|Kirov|Astrakhan|Ulyanovsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Vladivostok|Khandyga|Ust-Nera|Sakhalin|Magadan|Srednekolymsk|Kamchatka|Anadyr))$/;
+
+// ---------- what the trip costs ----------
+/** Standard US government travel rates for October 2026 – September 2027 (GSA, FTR bulletin 27-01): a room for a night and a day of food and small expenses for one person, US dollars. */
+export const BASE = { night: 113, day: 68, from: 'GSA FY 2027' };
+/** Our own scale around that rate; the page says so. */
+export const STYLE = { low: 0.6, mid: 1, high: 1.6 };
+const five = (v) => Math.max(5, Math.round(v / 5) * 5);
+/** Estimate for a country with the price level `p` (World Bank, USA = 1). Null when the level is unknown. */
+export const guess = (p, style = 'mid') => (p > 0 ? { night: five(BASE.night * p * (STYLE[style] || 1)), day: five(BASE.day * p * (STYLE[style] || 1)) } : null);
+/** The whole sum, US dollars. `night`: one room, `day`: one person, `fly`: tickets of all travellers together (0 = not known yet). */
+export function total({ n, who, night = 0, day = 0, fly = 0 }) { const rooms = Math.ceil(who / 2), hotel = night * n * rooms, food = day * (n + 1) * who, all = hotel + food + fly; return { rooms, days: n + 1, hotel, food, fly, all, each: all / who }; }
+/** The lowest fare to each place we have: { MEX: [dollars, changes] }. Rows without a price or a way back are dropped. */
+export const pickFares = (rows, to) => { const o = {}; for (const x of rows || []) { if (!to.has(x.destination) || !(x.price > 0) || !x.return_at) continue; if (!o[x.destination] || x.price < o[x.destination][0]) o[x.destination] = [Math.round(x.price), x.transfers || 0]; } return o; };
