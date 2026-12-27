@@ -1,2 +1,4 @@
 gemini-3.8-flash 503
-08:03:29 gemini-3.5-flash-lite 11/11 {"gemini-3.8-flash 503":1,"gemini-3.5-flash-lite":1,"gemini-3.5-flash-lite 429":0}
+08:01:04 gemini-3.5-flash-lite 33/33 {"gemini-3.8-flash 503":1,"gemini-3.5-flash-lite":1,"gemini-3.5-flash-lite 429":0}
+gemini-3.8-flash The operation was aborted due to timeout
+08:03:38 gemini-3.5-flash-lite 75/75 {"gemini-3.8-flash 503":1,"gemini-3.5-flash-lite":2,"gemini-3.5-flash-lite 429":0}
