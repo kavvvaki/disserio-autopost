@@ -75,3 +75,8 @@ test('Russian and Kazakh pages lead to Ostrovok and Tripster, the others do not'
   assert.equal(L.plain.hotel, 'https://ostrovok.ru/hotel/thailand/bangkok/?dates=26.01.2027-02.02.2027&guests=2-1'); assert.equal(new URL(L.hotel).searchParams.get('p'), '7038'); assert.equal(hotelOf(c), 'Ostrovok'); assert.equal(new URL(L.guide).searchParams.get('u'), 'https://experience.tripster.ru/experience/Bangkok/');
   assert.equal(links({ ...c, tg: '' }, { on }).guide, null); assert.equal(links({ q: 'Bangkok', y: 'Thailand', tc: 359 }, { on }).guide, undefined);
 });
+test('buttons lead through our own page, which opens only known partners', async () => {
+  const { links, out, outMap, bargains } = await import('../sites/meridoa/engine/book.mjs'), L = links({ q: 'Rome', y: 'Italy', to: 'ROM', tc: 343 }, { day: '2027-01-26', n: 7, who: 2, from: 'BKK', on: { kiwitaxi: [647, 1] } }), M = outMap({ kiwitaxi: [647, 1] });
+  for (const [k, u] of Object.entries(L.raw)) if (u) { assert.ok(Object.hasOwn(M, new URL(u).hostname), k); assert.ok(out(u).startsWith('/out/?u=')); assert.ok(!/tp\.media/.test(out(u))); }
+  const P = [{ id: 'a', lat: 0, lon: 0 }, { id: 'near', lat: 0, lon: 1 }, { id: 'b', lat: 0, lon: 40 }, { id: 'c', lat: 0, lon: 41 }], B = bargains({ b: [300, 0], c: [200, 0], near: [10, 0] }, P, (x) => x.id, 'a'); assert.deepEqual(B.map((x) => x[0].id), ['c', 'b']);
+});
