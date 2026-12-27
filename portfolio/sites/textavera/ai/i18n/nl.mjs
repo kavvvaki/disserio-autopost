@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Waar gaat mijn tekst heen?",
-   "Tijdens de check: nergens, het model draait in de browser. Tijdens het humanizen: paragrafen worden naar een Cloudflare-server gestuurd, verwerkt door een open taalmodel en niet opgeslagen."
+   "Tijdens de check: nergens, het model draait in de browser. Tijdens het humanizen: paragrafen worden naar een Cloudflare / Groq-server gestuurd, verwerkt door een open taalmodel en niet opgeslagen."
   ],
   [
    "Hoe verschilt dit van een word spinner?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "De AI-check wordt in je browser uitgevoerd, de tekst wordt nergens naartoe gestuurd.",
-  "Tijdens het humanizen worden paragrafen naar een Cloudflare-server gestuurd en verwerkt door een open taalmodel. We slaan noch de originele tekst, noch het resultaat op en gebruiken deze niet voor training. Voor de daglimiet wordt een anonieme vingerafdruk van je internetadres bewaard tot het einde van de dag.",
+  "Tijdens het humanizen worden paragrafen naar een Cloudflare / Groq-server gestuurd en verwerkt door een open taalmodel. We slaan noch de originele tekst, noch het resultaat op en gebruiken deze niet voor training. Voor de daglimiet wordt een anonieme vingerafdruk van je internetadres bewaard tot het einde van de dag.",
   "Alles hieronder gaat over de controle van overeenkomsten en referenties."
  ],
  "terms": [

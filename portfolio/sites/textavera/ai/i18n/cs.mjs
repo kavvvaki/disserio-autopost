@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Kam se posílá můj text?",
-   "Při kontrole nikam: model běží v prohlížeči. Při humanizaci jsou odstavce odeslány na server Cloudflare, zpracovány otevřeným jazykovým modelem a neukládají se."
+   "Při kontrole nikam: model běží v prohlížeči. Při humanizaci jsou odstavce odeslány na server Cloudflare / Groq, zpracovány otevřeným jazykovým modelem a neukládají se."
   ],
   [
    "V čem je rozdíl oproti synonymizátoru?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "Kontrola AI probíhá ve vašem prohlížeči, text se nikam neposílá.",
-  "Při humanizaci jsou odstavce odesílány na server Cloudflare a zpracovávány otevřeným jazykovým modelem. Neukládáme původní text ani výsledek a nepoužíváme je k trénování. Pro denní limit si uchováváme anonymní otisk vaší internetové adresy do konce dne.",
+  "Při humanizaci jsou odstavce odesílány na server Cloudflare / Groq a zpracovávány otevřeným jazykovým modelem. Neukládáme původní text ani výsledek a nepoužíváme je k trénování. Pro denní limit si uchováváme anonymní otisk vaší internetové adresy do konce dne.",
   "Vše níže uvedené se týká kontroly shod a literatury."
  ],
  "terms": [

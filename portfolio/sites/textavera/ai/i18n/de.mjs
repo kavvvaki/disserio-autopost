@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Wohin mit meinem Text?",
-   "Bei der Prüfung nirgendwohin: Das Modell läuft im Browser. Beim Humanisieren werden Absätze an einen Cloudflare-Server gesendet, von einem offenen Sprachmodell verarbeitet und nicht gespeichert."
+   "Bei der Prüfung nirgendwohin: Das Modell läuft im Browser. Beim Humanisieren werden Absätze an einen Cloudflare / Groq-Server gesendet, von einem offenen Sprachmodell verarbeitet und nicht gespeichert."
   ],
   [
    "Was ist der Unterschied zu einem Word Spinner?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "Der KI-Check läuft in Ihrem Browser, der Text wird nirgendwohin gesendet.",
-  "Bei der Humanisierung werden Absätze an einen Cloudflare-Server gesendet und von einem offenen Sprachmodell verarbeitet. Wir speichern weder das Original noch das Ergebnis und nutzen sie nicht für das Training. Für das Tageslimit wird ein anonymer Fingerabdruck Ihrer Internetadresse bis zum Ende des Tages gespeichert.",
+  "Bei der Humanisierung werden Absätze an einen Cloudflare / Groq-Server gesendet und von einem offenen Sprachmodell verarbeitet. Wir speichern weder das Original noch das Ergebnis und nutzen sie nicht für das Training. Für das Tageslimit wird ein anonymer Fingerabdruck Ihrer Internetadresse bis zum Ende des Tages gespeichert.",
   "Alles Folgende bezieht sich auf die Prüfung von Übereinstimmungen und Quellen."
  ],
  "terms": [

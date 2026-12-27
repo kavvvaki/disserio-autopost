@@ -24,7 +24,22 @@ export class Shop extends DurableObject {
 }
 const TOOLS = new Set('sim detector live phrase short expand simple trans grammar style refs compare cites repeats thesis struct goals methods figs terms norm topdf toword gost merge cut pull editor'.split(' '));
 /** The main model; when it is gone or overloaded the next open one answers. A used up daily allowance is not a reason to try the others. */
-async function run(env, x) { let last; for (const m of [MODEL, ...SPARE]) try { return await env.AI.run(m, x); } catch (e) { last = e; if (/\b(?:4006|3036)\b|neurons|daily free/i.test(String(e?.message))) break; console.log('model', m, String(e?.message).slice(0, 120)); } throw last; }
+/** The free day of Cloudflare is shared with the pictures of the owner's posts and can end before noon. Then open models at Groq answer: its agreement forbids training on what is sent. */
+const GROQ = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
+async function groq(env, { messages, temperature, max_completion_tokens }) {
+  let last = new Error('groq off'); if (!env.GROQ_KEY) throw last;
+  for (let turn = 0; turn < 2; turn++) { let wait = 0; for (const model of GROQ) {
+    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(60000), headers: { authorization: `Bearer ${env.GROQ_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ model, messages, temperature, max_completion_tokens: Math.min(5000, max_completion_tokens + 700), ...(model.includes('gpt-oss') ? { reasoning_effort: 'low', include_reasoning: false } : { reasoning_effort: 'none' }) }) }).catch((e) => ({ ok: false, status: 0, text: async () => String(e?.message), headers: new Headers() }));
+    if (r.ok) return r.json(); last = new Error(`groq ${r.status}`); console.log('groq', model, r.status, (await r.text()).slice(0, 160)); const s = +r.headers.get('retry-after') || 0; if (r.status === 429 && s && s < 25) wait = wait ? Math.min(wait, s) : s;
+  } if (!wait || turn) break; await new Promise((ok) => setTimeout(ok, wait * 1000 + 300)); }
+  throw last;
+}
+let dry = '';
+async function run(env, x) {
+  let last; const today = new Date().toISOString().slice(0, 10);
+  if (dry !== today) for (const m of [MODEL, ...SPARE]) try { return await env.AI.run(m, x); } catch (e) { last = e; const t = String(e?.message); if (/\b(?:4006|3036)\b|neurons|daily free/i.test(t)) { dry = today; break; } console.log('model', m, t.slice(0, 120)); }
+  try { return await groq(env, x); } catch (e) { throw last && !/groq 429/.test(e.message) ? last : new Error(dry === today ? `4006 ${e.message}` : e.message); }
+}
 async function live(req, env, shop) {
   const a = ask(await req.json().catch(() => null)); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503);
   const id = req.headers.get('x-order'), key = req.headers.get('x-key'); let kind = 'free', who = (await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24), size = 0;
