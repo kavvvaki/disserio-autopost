@@ -38,7 +38,7 @@ export default {
     "Linguagem natural, fatos preservados"
    ],
    "sim": [
-    "Encontrar correspondências",
+    "Verificar plágio",
     "Fontes e porcentagem de texto próprio"
    ],
    "grammar": [
@@ -68,7 +68,7 @@ export default {
  },
  "tools": {
   "sim": [
-   "Correspondências e originalidade",
+   "Verificador de plágio",
    "Onde o texto repete fontes abertas"
   ],
   "detector": [
@@ -486,15 +486,15 @@ export default {
    "title": "Word para PDF online, grátis e sem upload",
    "description": "Abra um DOCX, visualize as páginas e salve em PDF. Tabelas, imagens e notas de rodapé permanecem no lugar; o arquivo não sai do seu dispositivo.",
    "h": "Word para PDF",
-   "lead": "O arquivo abre no navegador com as páginas como no Word. O próprio navegador então o salva.",
+   "lead": "Um PDF pronto com todas as páginas, imagens, tabelas, notas e gráficos. O arquivo é convertido no seu navegador.",
    "facts": [
     [
      "Como salvar",
-     "Clique no botão e escolha “Salvar como PDF” na janela de impressão."
+     "Escolha um arquivo e espere alguns segundos. Veja as páginas e baixe o PDF."
     ],
     [
      "Fontes",
-     "Se uma fonte não estiver no seu dispositivo, o navegador usará uma semelhante."
+     "Times New Roman, Arial, Calibri, Cambria e Courier New são trocadas por fontes da mesma largura, e as linhas ficam no lugar."
     ],
     [
      "Privacidade",
@@ -850,7 +850,7 @@ export default {
   "badRange": "Verifique os números: o arquivo tem {n} páginas.",
   "mix": "Escolha arquivos de um único tipo: apenas PDF ou apenas Word.",
   "print": "Salvar como PDF",
-  "printP": "Uma janela de impressão será aberta. Escolha “Salvar como PDF” nela.",
+  engine: "Carregando o conversor: {n}% de {mb} MB. Só acontece uma vez; depois ele abre na hora.", charts: "Os gráficos do Word não são levados no celular. Abra este arquivo no computador.", onlyDocx: "No celular só abrem arquivos DOCX. Para DOC, ODT e RTF use um computador.",
   "copy": "Copiar",
   "copied": "Copiado",
   "scan": "Este PDF contém apenas imagens, não há texto.",

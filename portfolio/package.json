@@ -42,6 +42,7 @@
   },
   "dependencies": {
     "@mapbox/mapbox-gl-rtl-text": "0.3.0",
+    "@pdf-lib/fontkit": "^1.1.1",
     "motion": "^15.0.3"
   }
 }

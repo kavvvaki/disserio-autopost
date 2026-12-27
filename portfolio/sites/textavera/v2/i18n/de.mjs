@@ -38,7 +38,7 @@ export default {
     "Natürliche Sprache, Fakten bleiben erhalten"
    ],
    "sim": [
-    "Übereinstimmungen finden",
+    "Auf Plagiate prüfen",
     "Quellen und Eigenanteil des Textes"
    ],
    "grammar": [
@@ -68,7 +68,7 @@ export default {
  },
  "tools": {
   "sim": [
-   "Übereinstimmungen und Originalität",
+   "Plagiatsprüfung",
    "Stellen, an denen der Text offene Quellen wiederholt"
   ],
   "detector": [
@@ -486,15 +486,15 @@ export default {
    "title": "Word zu PDF online, kostenlos und ohne Upload",
    "description": "DOCX öffnen, Seiten prüfen und als PDF speichern. Tabellen, Bilder und Fußnoten bleiben erhalten; die Datei verlässt Ihr Gerät nicht.",
    "h": "Word zu PDF",
-   "lead": "Die Datei wird im Browser mit der Word-Ansicht geöffnet. Der Browser speichert sie anschließend.",
+   "lead": "Ein fertiges PDF mit allen Seiten, Bildern, Tabellen, Fußnoten und Diagrammen. Umgewandelt wird direkt im Browser.",
    "facts": [
     [
      "So speichern Sie",
-     "Klicken Sie auf die Schaltfläche und wählen Sie im Druckmenü „Als PDF speichern“."
+     "Datei auswählen und einige Sekunden warten. Seiten ansehen und das PDF herunterladen."
     ],
     [
      "Schriftarten",
-     "Falls eine Schriftart auf Ihrem Gerät fehlt, nutzt der Browser eine ähnliche."
+     "Times New Roman, Arial, Calibri, Cambria und Courier New werden durch gleich breite Schriften ersetzt, so bleiben die Zeilen an ihrem Platz."
     ],
     [
      "Datenschutz",
@@ -850,7 +850,7 @@ export default {
   "badRange": "Zahlen prüfen: Die Datei hat {n} Seiten.",
   "mix": "Nur Dateien eines Typs wählen: nur PDF oder nur Word.",
   "print": "Als PDF speichern",
-  "printP": "Ein Druckfenster öffnet sich. Wählen Sie darin „Als PDF speichern“.",
+  engine: "Konverter wird geladen: {n} % von {mb} MB. Nur einmal, danach öffnet er sich sofort.", charts: "Word-Diagramme werden auf dem Telefon nicht übernommen. Öffnen Sie die Datei am Computer.", onlyDocx: "Auf dem Telefon lassen sich nur DOCX-Dateien öffnen. DOC, ODT und RTF bitte am Computer öffnen.",
   "copy": "Kopieren",
   "copied": "Kopiert",
   "scan": "Dieses PDF enthält nur Bilder der Seiten, keinen Text.",
