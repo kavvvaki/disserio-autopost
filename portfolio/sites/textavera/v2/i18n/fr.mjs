@@ -486,15 +486,15 @@ export default {
    "title": "Convertir Word en PDF en ligne, gratuit et sans téléchargement",
    "description": "Ouvrez un DOCX, visualisez les pages et enregistrez en PDF. Les tableaux, images et notes de bas de page sont conservés, le fichier ne quitte jamais votre appareil.",
    "h": "Word en PDF",
-   "lead": "Le fichier s'ouvre dans le navigateur avec la mise en page Word. Le navigateur assure ensuite l'enregistrement.",
+   "lead": "Un PDF prêt, avec toutes les pages, images, tableaux, notes et graphiques. La conversion se fait dans votre navigateur.",
    "facts": [
     [
      "Comment enregistrer",
-     "Appuyez sur le bouton et choisissez « Enregistrer au format PDF » dans la fenêtre d'impression."
+     "Choisissez un fichier et patientez quelques secondes. Parcourez les pages, puis téléchargez le PDF."
     ],
     [
      "Polices",
-     "Si une police n'est pas sur votre appareil, le navigateur en utilise une similaire."
+     "Times New Roman, Arial, Calibri, Cambria et Courier New sont remplacées par des polices de même largeur : les lignes ne bougent pas."
     ],
     [
      "Confidentialité",
@@ -850,7 +850,7 @@ export default {
   "badRange": "Vérifiez les numéros : le fichier contient {n} pages.",
   "mix": "Choisissez des fichiers du même type : soit PDF, soit Word.",
   "print": "Enregistrer en PDF",
-  "printP": "Une fenêtre d'impression s'ouvrira. Choisissez «Enregistrer au format PDF» dans celle-ci.",
+  engine: "Chargement du convertisseur : {n} % de {mb} Mo. Une seule fois, ensuite il s’ouvre aussitôt.", charts: "Les graphiques Word ne sont pas repris sur téléphone. Ouvrez ce fichier sur un ordinateur.", onlyDocx: "Sur téléphone, seuls les fichiers DOCX s’ouvrent. Pour DOC, ODT et RTF, utilisez un ordinateur.",
   "copy": "Copier",
   "copied": "Copié",
   "scan": "Ce PDF ne contient que des images de pages, il n'y a pas de texte.",

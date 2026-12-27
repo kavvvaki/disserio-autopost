@@ -486,15 +486,15 @@ export default {
    "title": "Ücretsiz online Word'den PDF'e dönüştürme",
    "description": "Bir DOCX dosyasını açın, sayfalarını inceleyin ve PDF olarak kaydedin. Tablolar, resimler ve dipnotlar yerinde kalır, dosya cihazınızdan hiç ayrılmaz.",
    "h": "Word'den PDF'e",
-   "lead": "Dosya, Word'deki gibi sayfalarla tarayıcıda açılır. Ardından tarayıcı dosyayı kaydeder.",
+   "lead": "Tüm sayfaları, resimleri, tabloları, dipnotları ve grafikleriyle hazır PDF. Dosya doğrudan tarayıcınızda dönüştürülür.",
    "facts": [
     [
      "Nasıl kaydedilir",
-     "Düğmeye basın ve yazdırma penceresinde “PDF olarak kaydet” seçeneğini belirleyin."
+     "Dosyayı seçin ve birkaç saniye bekleyin. Sayfalara bakın ve PDF’yi indirin."
     ],
     [
      "Yazı Tipleri",
-     "Eğer bir yazı tipi cihazınızda yoksa, tarayıcı benzer bir tane kullanır."
+     "Times New Roman, Arial, Calibri, Cambria ve Courier New aynı genişlikte yazı tipleriyle değiştirilir, satırlar kaymaz."
     ],
     [
      "Gizlilik",
@@ -850,7 +850,7 @@ export default {
   "badRange": "Sayıları kontrol edin: dosya {n} sayfa.",
   "mix": "Aynı türden dosyalar seçin: sadece PDF veya sadece Word.",
   "print": "PDF olarak kaydet",
-  "printP": "Yazdırma penceresi açılacak. Oradan “PDF olarak kaydet” seçeneğini belirleyin.",
+  engine: "Dönüştürücü yükleniyor: {mb} MB’nin %{n} kadarı. Bu yalnızca bir kez olur, sonra hemen açılır.", charts: "Telefonda Word grafikleri aktarılmaz. Bu dosyayı bilgisayarda açın.", onlyDocx: "Telefonda yalnızca DOCX dosyaları açılır. DOC, ODT ve RTF için bilgisayar kullanın.",
   "copy": "Kopyala",
   "copied": "Kopyalandı",
   "scan": "Bu PDF yalnızca sayfa resimleri içeriyor, içinde metin yok.",

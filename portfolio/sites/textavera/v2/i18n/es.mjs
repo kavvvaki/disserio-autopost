@@ -486,15 +486,15 @@ export default {
    "title": "Convertir Word a PDF online, gratis y sin subir archivos",
    "description": "Abre un DOCX, revisa sus páginas y guarda un PDF. Las tablas, imágenes y notas al pie se mantienen; el archivo nunca sale de tu dispositivo.",
    "h": "Word a PDF",
-   "lead": "El archivo se abre en el navegador con las páginas como en Word. El propio navegador lo guarda.",
+   "lead": "Un PDF terminado con todas las páginas, imágenes, tablas, notas y gráficos. El archivo se convierte en tu navegador.",
    "facts": [
     [
      "Cómo guardar",
-     "Pulsa el botón y elige “Guardar como PDF” en la ventana de impresión."
+     "Elige un archivo y espera unos segundos. Revisa las páginas y descarga el PDF."
     ],
     [
      "Fuentes",
-     "Si una fuente no está en tu dispositivo, el navegador usará una similar."
+     "Times New Roman, Arial, Calibri, Cambria y Courier New se sustituyen por fuentes del mismo ancho, así las líneas no se mueven."
     ],
     [
      "Privacidad",
@@ -850,7 +850,7 @@ export default {
   "badRange": "Comprueba los números: el archivo tiene {n} páginas.",
   "mix": "Elige archivos del mismo tipo: solo PDF o solo Word.",
   "print": "Guardar como PDF",
-  "printP": "Se abrirá una ventana de impresión. Elige «Guardar como PDF».",
+  engine: "Cargando el conversor: {n}% de {mb} MB. Solo ocurre una vez; después se abre al instante.", charts: "En el teléfono no se trasladan los gráficos de Word. Abre este archivo en un ordenador.", onlyDocx: "En el teléfono solo se abren archivos DOCX. Para DOC, ODT y RTF usa un ordenador.",
   "copy": "Copiar",
   "copied": "Copiado",
   "scan": "Este PDF solo contiene imágenes de las páginas, no hay texto en su interior.",
