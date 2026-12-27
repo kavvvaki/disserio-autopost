@@ -1386,6 +1386,797 @@
      []
     ]
    ]
+  },
+  "model-personazha-chastye-voprosy-i-otvety-dlya-studentov": {
+   "slug": "model-personazha-chastye-voprosy-i-otvety-dlya-studentov",
+   "svc": "3d",
+   "title": "Character Model: Frequently Asked Questions and Answers for Students",
+   "desc": "We address common questions about creating and preparing 3D characters: file formats, printing requirements, typical student mistakes, and selection criteria.",
+   "sec": [
+    [
+     "What a character model is and why it is needed in an academic project",
+     [
+      "A character model is a three‑dimensional digital object used in animation, game development, scientific simulations, and engineering calculations. In the coursework and research of technical and creative students, such an object often serves as the basis for demonstrating practical skills. A well‑crafted geometry not only visualises the concept but also enables testing of movement physics and preparation of the object for real‑world production.",
+      "However, creating a character from scratch requires time and proficiency with specialised software. Students frequently encounter a lack of rigging (skeletal animation) skills or proper mesh topology. In these cases it is important to understand when it is worthwhile to invest time in learning the tools oneself and when it is more sensible to commission a professional to avoid missing the deadline for a term paper or diploma project."
+     ],
+     [
+      "Visualization of scientific concepts and presentation of graduation projects",
+      "Testing animation and interaction within a virtual environment",
+      "Preparation of a physical prototype for demonstration to the commission"
+     ]
+    ],
+    [
+     "Choosing file formats: when to use GLB and FBX",
+     [
+      "When exporting and importing 3D graphics, selecting the correct file format is critical. The universal GLB (Binary glTF) format is ideal for web applications, browser viewers, and rapid loading because it compresses textures and geometry into a single file. It is convenient when you need to embed a character in an interactive presentation or run it in a cloud system without installing heavyweight software.",
+      "Conversely, for complex animation and transfer between editors such as Blender, Maya, or game engines, the FBX format is usually preferred. This standard preserves bone hierarchies, animation clips, and materials. An export error can cause a broken skeleton and lost textures. Always verify your instructor’s or department’s methodological requirements before the final conversion."
+     ],
+     [
+      "GLB – ideal for the web, interactive presentations, and quick demos",
+      "FBX – standard for animation, skeletal work, and transfer between editors"
+     ]
+    ],
+    [
+     "Specifics of preparing a model for 3D printing",
+     [
+      "If your task involves a physical embodiment of the project, 3D printing imposes completely different criteria than creating an on‑screen object. The main rule is that the digital mesh must be fully \"manifold\"—i.e., it must contain no holes, intersecting polygons, or inverted normals. The wall thickness of each character element must match the capabilities of the chosen printer, otherwise fragile details will break during post‑processing.",
+      "Students often try to send a typical game mesh with zero‑thickness clothing or hair to the printer. This triggers failures in slicer software—the programs that generate printer‑ready files. Before submitting, ensure the model is optimised for polygon count while retaining recognisable shape, and that support structures are planned in advance."
+     ],
+     [
+      "Checking the mesh for holes and zero wall thickness",
+      "Accounting for material shrinkage and equipment characteristics",
+      "Creating support structures for protruding parts"
+     ]
+    ],
+    [
+     "Typical mistakes when creating and integrating characters",
+     [
+      "The first and most common mistake is either excessive or insufficient detail. An overly dense mesh consumes gigabytes of memory and drags the system down, while an overly sparse mesh makes the character look blocky and unrealistic. Balancing polygon count according to project goals is essential: rendering demands one density, interactive applications another.",
+      "The second mistake concerns texturing and UV mapping. If texture coordinates are applied with severe distortion, materials appear to \"slide\" when the camera moves. Another frequent issue is an incorrect bone hierarchy: if the centre of mass or vertex weighting (skinning) is set improperly, limbs deform unnaturally during joint movement."
+     ],
+     [
+      "Overly heavy or overly sparse polygon mesh",
+      "UV‑mapping errors leading to texture distortion",
+      "Incorrect skinning and joint deformation during animation"
+     ]
+    ],
+    [
+     "Engineering aspects: can a model be purchased in Simulink or transferred to computational environments",
+     [
+      "Sometimes engineering students need not just a visual character but a mechanical mannequin or robot for motion simulation in specialised software. Finding or purchasing ready‑made computational blocks can be challenging. The question arises: can third‑party solutions be used? Integrating external graphic files into engineering analysis tools requires strict conformity with the underlying mathematical model.",
+      "Directly importing a high‑fidelity game character into a calculation program is impossible without prior simplification. Control‑system design often demands simplified geometric primitives that describe the object's inertial properties. Therefore, before buying or downloading ready‑made solutions, always verify that they fit the requirements of your mathematical framework."
+     ],
+     [
+      "Distinction between visual and computational 3D objects",
+      "Need for geometry simplification for mathematical modelling"
+     ]
+    ],
+    [
+     "Checklist for model readiness before submission",
+     [
+      "Before delivering the project to an instructor or uploading it to a verification system, run through a basic requirements list. This helps avoid frustrating technical glitches and loss of points during the defence."
+     ],
+     [
+      "File format matches the technical specification (GLB, FBX, or other)",
+      "Geometry contains no holes, intersections, or inverted normals",
+      "Textures are correctly packed and display on any device",
+      "Animation and skeleton operate without sudden jerks or mesh distortion",
+      "File size is optimised and does not exceed upload limits"
+     ]
+    ]
+   ]
+  },
+  "3d-model-detali-dlya-raznykh-spetsialnostey-na-chto-obratit-vnimanie": {
+   "slug": "3d-model-detali-dlya-raznykh-spetsialnostey-na-chto-obratit-vnimanie",
+   "svc": "chertezhi",
+   "title": "3D‑Model of a Part for Different Disciplines: What to Pay Attention To",
+   "desc": "Practical recommendations for creating a 3D‑model of a part for engineers, designers, and students. Selection criteria, typical mistakes, and a checklist.",
+   "sec": [
+    [
+     "Goals and Requirements of Different Disciplines",
+     [
+      "For design engineers the main concern is dimensional accuracy, compliance with technical drawings, and the possibility of subsequent analysis (modular loads, dynamics).",
+      "Design students are more often focused on visual appeal, compatibility with animation, and ease of editing. Visualization specialists need high‑quality textures, lighting, and the ability to quickly change materials. In each case formulate the task: “Is the model needed for calculations, presentation, or a teaching example?” – this will determine the subsequent approach. It is also important to consider the target format: CAD formats (STEP, IGES) are convenient for engineering calculations, whereas OBJ or FBX are better suited for visualization and rendering. When preparing coursework, essays, or presentations, it is often required to include screenshots or a short animation video, so plan the export already during the modeling stage."
+     ],
+     []
+    ],
+    [
+     "Software Selection (3D Model in Blender)",
+     [
+      "Blender is a free tool that supports both precise modeling and high‑quality visualization. It is convenient for students and small projects that require rapid prototyping. For more rigorous engineering tasks, specialized CAD systems are preferable, but they require more time to learn.",
+      "If you are just starting, focus on basic tools: primitive creation, modifiers (Subdivision, Boolean), and snapping to the grid. When necessary, switch to the Sculpt module, which simplifies working with complex shapes without losing topology."
+     ],
+     [
+      "Install the latest stable version of Blender.",
+      "Set the unit system appropriate for the task (millimeters, centimeters).",
+      "Create a scene template with a single camera and basic lighting – this will simplify subsequent visualization."
+     ]
+    ],
+    [
+     "Structuring the Digital Product Model",
+     [
+      "The digital product model should have a logical hierarchy: individual parts as separate objects, assemblies as groups. This simplifies export to various formats and facilitates edits. When working on parts, use layers or collections to hide irrelevant elements and avoid overloading the scene.",
+      "For engineering calculations it is essential to maintain clean topology: minimal unnecessary polygons, no duplicate vertices, and correct normals. For visualization, it is permissible to add details (threads, screws) as a separate set that can be toggled on or off."
+     ],
+     [
+      "Check the model’s scale after each major modification.",
+      "Assign names to objects according to their function (\\\"gear_outer\\\", \\\"bolt_M5\\\").",
+      "Use “Apply All Transformations” before exporting."
+     ]
+    ],
+    [
+     "Visualization and Rendering of the Product",
+     [
+      "For presentations and educational materials, high‑quality visualization is crucial. In Blender use the Cycles or Eevee engine depending on the required level of realism and rendering speed. Prepare HDRI lighting so the model looks natural, and configure materials: metals with high Metallic value, plastics with lower Specular.",
+      "If you need a quick image for coursework, essays, or presentations, a single render pass with basic settings is sufficient. For more detailed work (e.g., preparation for publication) increase the sample count and enable Denoising."
+     ],
+     [
+      "Choose a camera with a 45° field of view – the standard for most technical drawings.",
+      "Save the render as a PNG with an alpha channel for later compositing.",
+      "Create several lighting variants (daylight, studio) – useful for different purposes."
+     ]
+    ],
+    [
+     "Common Mistakes and When It Is Reasonable to Order a Professional 3D Model",
+     [
+      "The most common mistake is ignoring accuracy requirements: the model may look attractive but fail verification in engineering calculations. Another frequent shortcoming is the absence of consistent units, leading to scaling errors during export. Moreover, many students try to solve visualization and calculation tasks simultaneously, which complicates the workflow and increases the number of revisions.",
+      "If the project demands complex geometry, strict tolerances, or rapid results, it makes sense to consult specialists. Commissioning a professional model is justified when deadlines are tight and the tasks involve several stages (concept model → engineering drawing → final visualization). At the same time, it is possible to address issues related to other services, for example, “text revision after neural network urgently Krasnoyarsk” or “order SSR online Orenburg”, if they pertain to separate parts of your project."
+     ],
+     [
+      "Check the model for unclosed faces.",
+      "Compare the model dimensions with the original drawings.",
+      "Do not overload the scene with unnecessary details before the final render.",
+      "Test export to the required format in advance.",
+      "If topology conflicts arise – refer to a specialist."
+     ]
+    ],
+    [
+     "Brief Checklist Before Submitting the Work",
+     [
+      "Ensure that the model conforms to the chosen format (CAD vs. visualization). All dimensions are verified, units are consistent. Topology is clean: no duplicated vertices, normals point outward. Export all required variants (OBJ, FBX, STEP). Create renders with different lighting and save them as PNG/JPEG. Make a project backup and prepare a short report of the steps performed."
+     ],
+     [
+      "Scale check → ✅",
+      "Material assignment → ✅",
+      "Preview render → ✅",
+      "Export to required format → ✅",
+      "Final error check → ✅"
+     ]
+    ]
+   ]
+  },
+  "chek-list-pered-sdachey-matematicheskaya-model-protsessa": {
+   "slug": "chek-list-pered-sdachey-matematicheskaya-model-protsessa",
+   "svc": "chertezhi",
+   "title": "Checklist before submission: mathematical model of the process",
+   "desc": "Check the mathematical model before submitting to the instructor. Step-by-step checklist, typical mistakes, evaluation criteria and improvement tips.",
+   "sec": [
+    [
+     "Introduction to Mathematical Modeling",
+     [
+      "A mathematical model of a process is its formalized description using equations, inequalities, and logical conditions. Students of technical and economic specialties encounter the need to build such a model when completing term papers, theses, and dissertations. The accuracy of the construction affects not only the correctness of calculations but also the overall adequacy of the research conclusions.",
+      "Before delivering the work for review by a supervisor or uploading the project to a system, it is important to audit all stages: from the initial assumptions to the interpretation of results. Below is a detailed checklist that will help identify weak points before the committee finds them."
+     ],
+     [
+      "Verification of the adequacy of the initial assumptions",
+      "Correspondence of the chosen mathematical apparatus to the real object",
+      "Presence of clear applicability limits of the model"
+     ]
+    ],
+    [
+     "Step 1: Verification of Assumptions and Constraints",
+     [
+      "Any modeling starts with simplifying the real world. Physical or economic processes are described using assumptions that must be explicitly stated in the explanatory note. If you have neglected friction, nonlinearity, or random disturbances, this must be justified.",
+      "A typical mistake at this stage is implicit assumptions, when a student uses ready-made formulas from a handbook without checking whether the applicability conditions hold for his object. Check each coefficient and the dimensionality of the quantities."
+     ],
+     [
+      "Are all assumptions listed in a separate section of the introduction or methodology",
+      "Is dimensional consistency verified in each formula",
+      "Are boundary and initial conditions described"
+     ]
+    ],
+    [
+     "Step 2: Implementation in Software and Programmatic Verification",
+     [
+      "Most modern research requires not only an analytical solution but also digital implementation. This may be calculation and modeling in Matlab for a term paper, writing a script in Python, or constructing block diagrams. It is important that the code or schematic be readable and accompanied by comments.",
+      "Sometimes for illustration it is necessary to develop a custom Simulink model or assemble it yourself from blocks. If you use ready-made libraries, make sure you understand the algorithm of each block, as the defense may ask you to change parameters in real time."
+     ],
+     [
+      "The code runs without errors or warnings",
+      "Variables have meaningful names rather than random letter indices",
+      "Plots are labeled, axes have titles and units"
+     ]
+    ],
+    [
+     "Step 3: Verification and Validation of Results",
+     [
+      "Verification answers the question “Did we solve the equations correctly?” whereas validation asks “Did we solve the right problem?”. At the verification stage, convergence of the numerical method, integration step, and algorithm stability are checked. Validation consists of comparing the obtained results with known analytical solutions or real experimental data.",
+      "A common problem is obtaining a pretty picture that has no physical meaning (e.g., negative values of mass or temperature). Always check extreme cases: what happens to the model when parameters tend to zero or infinity."
+     ],
+     [
+      "Do the numerical results match the test analytical solution",
+      "Has an error estimation been performed",
+      "Are sharp peaks and anomalies on the plots explained"
+     ]
+    ],
+    [
+     "Step 4: Formatting the Textual Part and Explanations",
+     [
+      "The mathematical model must be described sequentially. One cannot simply dump a system of differential equations on the reader without explaining the physical meaning of each term. The explanatory note must strictly follow GOST or university requirements.",
+      "Sometimes students use auxiliary tools to generate text, after which the text looks artificial. If a text revision after a neural network Aktobe or manual proofreading was required, ensure that the academic style is preserved and terminology matches the specialty passport."
+     ],
+     [
+      "Each equation is numbered and includes a legend of symbols",
+      "References to literature sources are placed correctly",
+      "No logical gaps exist between the description of the object and its formulas"
+     ]
+    ],
+    [
+     "Typical Mistakes When Submitting Calculated Works",
+     [
+      "Experts and instructors most often find the same shortcomings. Knowing these traps helps avoid a reduction in the defense grade. First – mismatch between graphs and text. If the text says the parameter increases while the graph shows it decreasing, this triggers additional questions.",
+      "Second – lack of sensitivity analysis of the model. Instructors like to ask: “What will change if this parameter deviates by 10%?”. If you have no ready answer or perturbation graphs, the model looks raw. Third – ignoring plagiarism checks in systems such as StrikePlagiarism or others, when the student forgets to rework others' formulations of conclusions."
+     ],
+     [
+      "Absence of physical explanation for the obtained mathematical dependencies",
+      "Blind trust in default program settings without calibration",
+      "Use of outdated or unreliable source data"
+     ]
+    ],
+    [
+     "When to Involve Specialists and Summary",
+     [
+      "Sometimes the volume of work, complexity of three‑dimensional visualization (e.g., when a custom 3D model is needed to demonstrate a moving component) or lack of time makes independent completion impossible. In such situations it is reasonable to consult domain specialists for advice or assistance in specific blocks.",
+      "The main rule of training is to retain understanding of the project logic. Even if part of the calculations or visualizations is performed externally, you must be able to explain each stage to the committee. Use the provided checklist as a roadmap: go through each item, correct formatting errors and ensure the model operates stably."
+     ],
+     [
+      "Compare the final report with the methodological guidelines of your university",
+      "Ensure conclusions are present for each section of the work",
+      "Prepare a short presentation with key model graphs"
+     ]
+    ]
+   ]
+  },
+  "render-produkta-s-chego-nachat-i-kak-ne-poteryat-vremya": {
+   "slug": "render-produkta-s-chego-nachat-i-kak-ne-poteryat-vremya",
+   "svc": "3d",
+   "title": "Product Rendering: Where to Start and How Not to Waste Time",
+   "desc": "Step-by-step guide to creating a product rendering for students and designers: from preparing the brief to typical visualization errors.",
+   "sec": [
+    [
+     "Introduction to Subject Visualization",
+     [
+      "High-quality product rendering plays a key role in presenting industrial design, a graduation project, or a commercial portfolio. Students often encounter situations where the visualization itself consumes more time than the geometry development. To keep the process predictable, it is essential to establish a clear sequence of actions before launching the software.",
+      "Before moving on to lighting and camera setup, the goal and format of the final image must be defined. A presentation for an academic committee requires a strict technical layout emphasizing proportions and drawings, whereas a commercial portfolio prioritizes artistic appeal, textures, and environment."
+     ],
+     [
+      "Defining the intended purpose of the rendering",
+      "Analyzing resolution and file-format requirements",
+      "Assessing available resources and hardware capabilities"
+     ]
+    ],
+    [
+     "Preparation and Verification of the Source Geometry",
+     [
+      "The foundation of any high-quality rendering is correct geometry. If the project involves a 3D model for a game or a complex industrial object, mesh requirements will differ dramatically. For presentations, clean topology, the absence of inverted normals, and the absence of unnecessary polygon intersections are crucial.",
+      "Special attention should be given to optimization. Using heavyweight files without necessity leads to workstation hangs and wasted time. During preparation, it is useful to check the object's scale, reset transformation history, and merge disparate elements into logical groups."
+     ],
+     [
+      "Checking normals and ensuring the mesh has no holes",
+      "Removing hidden and invisible polygons",
+      "Proper hierarchical grouping of elements"
+     ]
+    ],
+    [
+     "Working with Materials and Texture Maps",
+     [
+      "Image realism depends on how accurately PBR materials and textures are configured. The interaction of light with roughness, metallicity, and normal maps determines whether the object looks like a real material or plastic. The scene should not be overloaded with complex procedural maps if basic settings suffice for the task.",
+      "Students often try to salvage a weak render by adding a huge amount of detail at the texturing stage. It is far more effective to use a restrained palette and spend time tuning reflections and refractions according to the physical properties of the real prototype."
+     ],
+     [
+      "Calibrating roughness and specular parameters",
+      "Verifying proper UV unwrapping for texture maps",
+      "Using physically correct reflection values"
+     ]
+    ],
+    [
+     "Scene Organization and Lighting Arrangement",
+     [
+      "Light is the principal tool of the visualizer. Incorrect lighting can hide all the virtues of even a meticulously modeled object. It is advisable to start lighting with the basic three-point method, gradually adding fill sources and rim light to accentuate the silhouette.",
+      "Do not attempt to emulate a complex environment at the early stages. Using neutral studio conditions or simple HDRI maps allows a quick assessment of the product’s shape and material response to light without the overhead of calculating intricate shadows."
+     ],
+     [
+      "Setting up key and fill lights",
+      "Controlling contrast and edge readability",
+      "Using soft shadows for volume"
+     ]
+    ],
+    [
+     "Typical Errors in Rendering Preparation",
+     [
+      "The main time loss stems from the lack of a clear plan and trying to perform all stages simultaneously. Modifying geometry during final rendering or adjusting materials after the lighting is set inevitably leads to confusion and re-rendering of frames.",
+      "Another common issue is ignoring composition and camera focal length. Using lenses that are too wide or too narrow distorts the object’s proportions, which is unacceptable in subject-design presentations."
+     ],
+     [
+      "Making geometry edits at the final stage",
+      "Ignoring composition rules and the golden ratio",
+      "Excessive post-processing to hide flaws"
+     ]
+    ],
+    [
+     "When It Is Reasonable to Delegate the Task",
+     [
+      "Sometimes academic or work deadlines are such that mastering every nuance of visualization independently becomes impractical. If a project demands a unique level of detail and the schedule is tight, students and professionals may commission a 3D model from a specialist in Актау or employ services of experts in other cities.",
+      "A similar situation arises when a presentation requires a complex low-poly model for a specific engine or a stylized product that goes beyond standard academic tasks. In these cases, specialized execution allows focus on the analytical part of the work."
+     ],
+     [
+      "Evaluating the time-cost versus benefit ratio",
+      "Analyzing the complexity of the technical assignment",
+      "Finding specialized specialists when time is scarce"
+     ]
+    ],
+    [
+     "Brief Checklist Before Launching the Final Render",
+     [
+      "Before sending the project for the final computation, run through a list of basic checks. This will save hours of waiting and prevent the need to redo frames due to minor technical oversights."
+     ],
+     [
+      "Verified image resolution and output format",
+      "Disabled unnecessary light sources and hidden objects",
+      "Configured save paths and compositing channels",
+      "Performed a low-resolution test preview"
+     ]
+    ]
+   ]
+  },
+  "arkhitekturnaya-3d-model-poshagovyy-plan-dlya-studenta": {
+   "slug": "arkhitekturnaya-3d-model-poshagovyy-plan-dlya-studenta",
+   "svc": "3d",
+   "title": "Architectural 3D Model: A Step-by-Step Guide for Students",
+   "desc": "How to create an architectural 3D model on your own: a step‑by‑step algorithm for students, analysis of frequent errors, and tips for preparing for project defense.",
+   "sec": [
+    [
+     "Where to Begin Developing an Architectural 3D Model",
+     [
+      "Creating a high‑quality volumetric visualization does not start with launching a CAD program, but with a thorough analysis of the technical assignment and the source drawings. The student must study floor plans, sections, elevations, and the site plan to clearly understand the scale and geometry of the future object.",
+      "At this stage it is crucial to define the required level of model detail according to the instructor’s specifications. For a conceptual mock‑up, generic forms are sufficient, whereas for construction documentation the model must include detailed junctions and structural components, similar to the approach used when producing a technical 3D model for a drawing or a complex mechanism model for a coursework project."
+     ],
+     [
+      "Collect all source drawings and schematics into a single folder",
+      "Analyze normative requirements and departmental methodological guidelines",
+      "Define the intended purpose of the visualization (concept, working model, rendering)"
+     ]
+    ],
+    [
+     "Selecting Software and Configuring the Interface",
+     [
+      "The modern market of CAD and visualization tools offers many options for students of architecture and construction. The choice of a specific program depends on personal habit, computer performance, and the institution’s submission format requirements.",
+      "It is necessary to set the measurement units (millimeters or meters) and layer system right away. Errors made during scaling cause the entire workflow to break when importing the model into other rendering or drafting programs."
+     ],
+     [
+      "Avoid random units and set millimeters as the default",
+      "Use layers or groups from day one to control geometry",
+      "Verify export and import format compatibility"
+     ]
+    ],
+    [
+     "Constructing the Framework and Basic Geometry of the Building",
+     [
+      "Modeling should always proceed from simple to complex. First, construct the load‑bearing walls, floors, and main columns. This creates a rigid skeleton onto which façade elements and interior partitions are later attached.",
+      "A common novice mistake is modelling fine interior details or décor at early stages, before the wall geometry is finalized. This unnecessarily inflates the file size and slows down the computer."
+     ],
+     [
+      "Model walls with real‑world thickness according to GOST standards",
+      "Create openings for windows and doors at the initial stage",
+      "Check for element intersections to avoid visual artefacts"
+     ]
+    ],
+    [
+     "Detailing the Exterior, Roof, and Site Context",
+     [
+      "Once the building ‘box’ is complete, move on to complex components: roof, window frames, balconies, staircases, and site‑improvement elements (paths, trees, small architectural forms).",
+      "The surrounding context helps convey the object’s scale on the site plan. However, an excess of heavy 3D trees can overload the system, so for a distant background it is better to use textured planes."
+     ],
+     [
+      "Observe roof slopes and structural roof features",
+      "Add basic terrain based on contour elevations",
+      "Utilise libraries and prefab components to accelerate the workflow"
+     ]
+    ],
+    [
+     "Common Student Mistakes When Creating 3D Models",
+     [
+      "Incorrect scale and proportions are the most frequent cause of low grades during defense. If a door appears taller than two metres in a rendering or if furniture does not fit the rooms, the committee will immediately notice the sloppiness.",
+      "Another problem is file chaos: thousands of unnamed objects, intersecting polygons, and a lack of grouping make the project unmanageable, especially when revisions are required after feedback from a supervisor or a client in Vologda."
+     ],
+     [
+      "Ignoring the actual thickness of construction elements",
+      "Lack of orderly hierarchy and naming of layers",
+      "Using textures with excessively high resolution that cause software crashes"
+     ]
+    ],
+    [
+     "When It Is Advisable to Consult Professionals",
+     [
+      "There are situations when the deadline is tight and other subjects must be submitted simultaneously—for example, preparing a business plan and economic calculations for Stavropol while the 3D visualization demands animation skills or complex parametric modelling.",
+      "In such cases it is reasonable to delegate the technically demanding parts to specialised experts, saving time, obtaining project‑structure advice, and defending the work independently without unnecessary stress."
+     ],
+     [
+      "Critical lack of time due to heavy workload in other courses",
+      "Need for advanced simulation or non‑standard parametric forms",
+      "Difficulties optimizing heavy geometry for printing or presentation requirements"
+     ]
+    ],
+    [
+     "Brief Checklist for Reviewing the Completed Project",
+     [
+      "Before submitting the project to the instructor or exporting final images for a portfolio, go through this list to ensure that no basic flaws remain."
+     ],
+     [
+      "Confirm that the model matches the original technical assignment and drawings",
+      "All elements are organized into layers; no floating objects remain",
+      "Scale and proportions correspond to real physical dimensions",
+      "File is cleared of unnecessary imports and junk to reduce file size",
+      "Create reference views with proper lighting to verify geometry"
+     ]
+    ]
+   ]
+  },
+  "teplovaya-skhema-chertezh-dlya-raznykh-spetsialnostey-aktsenty": {
+   "slug": "teplovaya-skhema-chertezh-dlya-raznykh-spetsialnostey-aktsenty",
+   "svc": "chertezhi",
+   "title": "Thermal Scheme Drawing for Different Specialties: Focus Areas",
+   "desc": "How to correctly prepare a thermal scheme drawing for various technical specialties. Analysis of focal points, typical errors, and a useful checklist for students.",
+   "sec": [
+    [
+     "Introduction to Thermal Scheme Design",
+     [
+      "A thermal scheme is a graphic representation of the technological flows of energy, steam, water, and other working media at an energy facility or industrial enterprise. The correctness of such a drawing directly depends on the student's specialty profile. What is critical for power engineering may be secondary for an automation specialist.",
+      "When developing drawings, it is essential to rely on current ESKD and SPDS standards, as well as the methodological guidelines of your university. A clear understanding of the purpose of nodes helps avoid gross technological violations when arranging equipment."
+     ],
+     [
+      "Compliance with conventional graphic symbols (UGO)",
+      "Correct placement of flows and connections between elements",
+      "Consideration of the specifics of disciplinary profiles when detailing"
+     ]
+    ],
+    [
+     "Focus for the Specialty “Thermal Power Engineering and Heat Technology”",
+     [
+      "For power engineers, a thermal scheme drawing is a key output of a coursework or diploma project. The main emphasis is placed on the thermodynamic parameters of the working fluid: pressure, temperature, and enthalpy at nodal points.",
+      "The diagram details regenerative preheaters, deaerators, pumping equipment, condensers, and turbo‑aggregates. Errors in mass balance or incorrect pipe connections will render the entire system non‑functional in the calculation section of the explanatory note."
+     ],
+     [
+      "Mandatory display of main and heating steam lines",
+      "Accurate indication of turbine extraction numbers",
+      "Correct correlation of water and steam flow rates across circuits"
+     ]
+    ],
+    [
+     "Features for Automation and Control Specialties",
+     [
+      "Students studying automation of technological processes use the thermal scheme as a basis for developing control and regulation systems. In this case, the focus shifts to control points for parameters and locations of actuators.",
+      "In comprehensive projects, students may encounter adjacent disciplines such as electric drive modeling or signal processing in MATLAB for analyzing the dynamics of drum‑level regulation or deaerator pressure. The drawing must contain all necessary information for sensor integration."
+     ],
+     [
+      "Highlighting regulation and signaling loops",
+      "Marking locations of primary transducers",
+      "Coordination of technological and functional schematics"
+     ]
+    ],
+    [
+     "Linking Thermal Schemes with Calculations and Related Disciplines",
+     [
+      "Any thermal scheme drawing is based on thermal and hydraulic calculations. Mismatches in pipe diameters, flow rates, or pressures between the drawing and the calculation report are the primary reason for revisions.",
+      "In many universities, the curriculum requires in‑depth development of individual elements, which may involve computer modeling of heat exchange in specialized software complexes to evaluate the efficiency of heat‑exchange equipment."
+     ],
+     [
+      "Verification of convergence between calculated and graphic data",
+      "Linking equipment specifications with room layouts or drawing positions",
+      "Proper formatting of characteristic tables"
+     ]
+    ],
+    [
+     "Typical Errors in Drawing Preparation",
+     [
+      "The most common problem is confusion among lines of different purpose. Main flows, drains, start‑up and shut‑down lines must differ in thickness and type according to GOST standards.",
+      "Another frequent error involves line crossings and incorrect placement of annotations. The drawing should be easily readable, without visual overload from secondary piping components unless required by the assignment."
+     ],
+     [
+      "Violation of line thickness standards according to ESKD",
+      "Missing positional numbers for equipment",
+      "Inconsistency between specifications and the graphic part"
+     ]
+    ],
+    [
+     "When Specialty Consultations and External Assistance Are Justified",
+     [
+      "Sometimes the volume of interdisciplinary tasks exceeds what can be mastered independently within tight deadlines. For example, when a single project combines complex hydraulic calculations, programming, and drawings, students seek additional clarification.",
+      "In such situations it is reasonable to use specialty consultations and order online support from experts, or to seek help in developing separate blocks such as drawings, 3D models, and inexpensive modeling, to save time on routine documentation and focus on project defense."
+     ],
+     [
+      "Assessment of project workload and personal capabilities",
+      "Search for experts with relevant technical education",
+      "Use of ready‑made materials as teaching aids for analysis"
+     ]
+    ],
+    [
+     "Brief Checklist for Verifying a Thermal Scheme Drawing",
+     [
+      "Before submitting the work to the instructor, check the readiness of the drawing using the following control points:"
+     ],
+     [
+      "Compliance with GOST and departmental requirements verified",
+      "All flow lines have correct conventional symbols",
+      "Numerical data on the diagram match the calculation report",
+      "Equipment specification is fully completed",
+      "Title block and frame are free of spelling and technical errors"
+     ]
+    ]
+   ]
+  },
+  "retsenziya-na-vkr-kak-proverit-rezultat-samostoyatelno": {
+   "slug": "retsenziya-na-vkr-kak-proverit-rezultat-samostoyatelno",
+   "svc": "retsenziya",
+   "title": "Review of a Graduation Work: How to Check the Result Yourself",
+   "desc": "We break down how a review of a diploma, dissertation, or scientific article is structured. A step-by-step analysis of the structure, common mistakes, and a checklist for verification.",
+   "sec": [
+    [
+     "What is a review of a graduation work and why it is needed",
+     [
+      "A review is an official assessment by an external or internal expert of your final qualification work, diploma, or dissertation. This document directly influences eligibility for defense and the final grade awarded by the State Attestation Commission.",
+      "The student’s task at the preparation stage is to study the review draft, which is usually prepared by the scientific supervisor or appointed reviewer. Checking the text independently allows you to notice weak points and inconsistencies between conclusions and research objectives early, giving you the chance to correct the remarks before they become a reason for a lower score at the defense."
+     ],
+     [
+      "Evaluation of topic relevance and practical significance",
+      "Compliance of the work structure with university requirements",
+      "Presence of constructive criticism and controversial points"
+     ]
+    ],
+    [
+     "Structure of a standard review",
+     [
+      "A classic review of a diploma or dissertation follows a clear structure consisting of several mandatory blocks. Understanding each element helps you quickly orient yourself when reading a finished document.",
+      "The first block is the subject‑topic characterization. Here the reviewer discusses the topic’s relevance, the degree of novelty, and its theoretical value. The second block focuses on the analysis of main results: the reviewer evaluates how thoroughly the stated tasks were solved and whether the conclusions are justified."
+     ],
+     [
+      "Introduction: topic, author, specialty and university",
+      "Analysis of relevance and scientific novelty",
+      "Assessment of practical significance of the results",
+      "Conclusion on the author’s independence",
+      "Conclusion and recommended grade"
+     ]
+    ],
+    [
+     "Common mistakes when preparing a review",
+     [
+      "Often a review of an article, diploma, or dissertation is written formally, yet even in templated documents critical inconsistencies can appear. For example, if the conclusion of the work states one achievement, but the reviewer praises you for an entirely different accomplishment, this will raise questions with the commission.",
+      "Another frequent error is the lack of specificity in the remarks section. A reviewer might write an abstract statement such as ‘revisions of certain sections are required’, which does not indicate what exactly needs to be changed. If you encounter such vague formulations, it is better to clarify in advance with your supervisor which paragraph or figure the reviewer is referring to."
+     ],
+     [
+      "Misalignment of reviewer remarks with the actual content of the work",
+      "Overly general statements without specific page numbers or sections",
+      "Contradiction between a high overall score and harsh critical remarks within the text"
+     ]
+    ],
+    [
+     "How to conduct a self‑check",
+     [
+      "To objectively assess the review draft or prepare an evidence‑based response to criticism, use a step‑by‑step verification algorithm. Walk through each item in the document and compare it with the text of your work.",
+      "First, match the tasks outlined in the introduction of the graduation work with the achievements the reviewer highlights as major. If the reviewer praises the development of a methodology, but your diploma contains only a single paragraph on it, this is a cue to expand the relevant section."
+     ],
+     [
+      "Compare the list of tasks from the introduction with the list of conclusions in the review",
+      "Verify that the author’s successes are supported by specific quantitative or analytical material from the chapters",
+      "Ensure that all critical remarks are actionable and can be addressed"
+     ]
+    ],
+    [
+     "Characteristics of reviews for different types of scientific works",
+     [
+      "The requirements for a review depend on the status of the work. For instance, a review of a journal article focuses on conciseness, novelty, and adherence to academic style. Here, rigorous argumentation and alignment with the journal’s profile are crucial.",
+      "Conversely, a review of a master’s thesis or a candidate’s study demands a deeper analysis of methodology, theoretical foundation, and the researcher’s personal contribution to the field. Understanding these nuances helps you correctly emphasize points when preparing a defense speech and presentation."
+     ],
+     [
+      "Focus on novelty and methodology in dissertations",
+      "Emphasis on practical application in diploma projects",
+      "Requirement for conciseness in scientific articles"
+     ]
+    ],
+    [
+     "Complex situations and solutions",
+     [
+      "Sometimes the volume of revisions and remarks is so large that a student physically cannot rewrite sections, especially when deadlines are tight. In such situations, it is important not to panic but to structure the remaining tasks clearly and set priorities.",
+      "If the review preparation drags on, and the independent review of the text stalls due to lack of time or complex interdisciplinary demands, students often seek expert support. For example, when help is needed with a diploma and an urgent VKR in Ust‑Kamenogorsk or when an online project order is required in Kazan, specialists can help properly structure the material and prepare well‑argued responses to the reviewer’s remarks."
+     ],
+     [
+      "Assessing the time deficit before the defense date",
+      "Consulting the scientific supervisor on contentious points",
+      "Engaging specialists to structure revisions"
+     ]
+    ],
+    [
+     "Quick checklist for self‑check",
+     [
+      "Use this final list before submitting documents to the academic office to ensure there are no basic errors and that you are ready for the defense."
+     ],
+     [
+      "Are the author’s full name, specialty code, and VKR topic correctly listed?",
+      "Does the final grade meet your university’s requirements?",
+      "Does the review contain detailed comments on each section?",
+      "Is the reviewer’s signature present and is the organizational seal affixed?",
+      "Have oral answers to all reviewer remarks been prepared for the defense?"
+     ]
+    ]
+   ]
+  },
+  "kak-podgotovitsya-k-konsultatsii-opublikovat-statyu-v-scopus": {
+   "slug": "kak-podgotovitsya-k-konsultatsii-opublikovat-statyu-v-scopus",
+   "svc": "podbor-zhurnala",
+   "title": "How to Prepare for Consultation: Publishing an Article in Scopus",
+   "desc": "Practical guide for researchers: how to effectively prepare for an expert consultation in order to successfully publish an article in Scopus and avoid typical mistakes.",
+   "sec": [
+    [
+     "Why a Pre-Publication Consultation is Needed",
+     [
+      "Preparing a scientific article for international databases requires not only deep subject‑matter expertise but also an understanding of the stringent standards of academic writing. A solo approach often leads to prolonged rejections at the initial editorial review stage.",
+      "Consulting a specialist in the field saves time, provides an objective assessment of the manuscript’s strengths and weaknesses, and helps formulate a clear action plan. The primary goal of such a meeting is to obtain an independent evaluation of the text and to determine whether the work meets current international publication requirements."
+     ],
+     [
+      "Determining the True Level of Scientific Novelty",
+      "Audit of the manuscript’s structure against international IMRAD standards",
+      "Preliminary analysis of potential risks of manuscript rejection"
+     ]
+    ],
+    [
+     "Step One: Text Audit and Manuscript Readiness",
+     [
+      "Before scheduling a consultation, the existing materials must be brought to a near‑final state. The expert will not rewrite the text for the author but will point out conceptual gaps in the research logic.",
+      "Special attention is paid to translation quality and academic style. Terminology must be clear to the international scientific community, and the reference list should include up‑to‑date sources from Scopus and Web of Science covering the past three to five years."
+     ],
+     [
+      "Check that the introduction clearly states the scientific novelty",
+      "Ensure that conclusions are supported by concrete empirical or calculated data",
+      "Compile a list of questions that will pose the greatest challenges"
+     ]
+    ],
+    [
+     "Selecting a Scopus Journal: Criteria and List Preparation",
+     [
+      "One of the most challenging stages is accurately selecting a Scopus journal. A common mistake is choosing a venue solely on the basis of a high percentile without considering its thematic focus and the current editorial policy.",
+      "Prepare a list of three to four potential journals for the consultation. The expert will help analyze their metrics, review turnaround time, and specific manuscript formatting requirements."
+     ],
+     [
+      "Use official indexing platforms to verify journal status",
+      "Pay attention to article processing charges (APC) and hidden fees",
+      "Avoid predatory journals excluded from the database due to ethical violations"
+     ]
+    ],
+    [
+     "Alignment with National System Requirements: VAK and KKSN",
+     [
+      "For researchers from CIS countries, it is often critical that foreign publications are simultaneously recognized by national accreditation committees. VAK or KKSN requirements may impose additional constraints on journal selection.",
+      "During the consultation, be sure to discuss whether the chosen international journal meets the criteria of your country’s profile committee to avoid issues in dissertation defense or grant reporting."
+     ],
+     [
+      "Clarify the current lists of peer‑reviewed journals approved by ministries",
+      "Verify the quartile and percentile requirements for your specialty"
+     ]
+    ],
+    [
+     "Common Mistakes When Preparing for the Discussion",
+     [
+      "Many authors arrive at the meeting without a concrete goal, expecting the expert to do all the work for them. It is essential to distinguish between learning and delegating: the consultant’s role is to point in the right direction, not to write the manuscript on behalf of the researcher.",
+      "Another extreme is ignoring recommendations on structure and bibliography formatting, citing that the journal editor will \"fix everything\". Modern editorial boards reject such manuscripts at the technical check stage before peer review."
+     ],
+     [
+      "Absence of a structured draft at the time of the meeting",
+      "Attempting to cover an overly broad topic within a single short article",
+      "Ignoring citation rules and self‑citation practices"
+     ]
+    ],
+    [
+     "When it Makes Sense to Seek Professional Help",
+     [
+      "In some cases, independent preparation of an article or navigating all selection stages can take months. If deadlines are tight, or if the level of English proficiency or methodological mastery is insufficient to bring the text to the desired standard, it is advisable to consider comprehensive support.",
+      "Professional services from external specialists may include deep scientific rewriting, academic translation, or expert guidance throughout the communication process with the editorial office."
+     ],
+     [
+      "Critical lack of time due to academic or administrative workload",
+      "Need for deep refinement of mathematical models or translation of complex technical descriptions"
+     ]
+    ],
+    [
+     "A Short Checklist Before the Meeting",
+     [
+      "Use this list to ensure readiness for a productive dialogue with the consultant and make the process as beneficial as possible for your research."
+     ],
+     [
+      "Formulate the main scientific problem and research objective",
+      "Prepare a draft manuscript or a detailed outline with key conclusions",
+      "Compile a preliminary list of several target journals",
+      "List specific questions regarding structure, translation, and bibliography formatting"
+     ]
+    ]
+   ]
+  },
+  "podgotovka-k-zaschite-dissertatsii-s-chego-nachat": {
+   "slug": "podgotovka-k-zaschite-dissertatsii-s-chego-nachat",
+   "svc": "podgotovka-k-zashchite",
+   "title": "Where to Begin Preparing for Dissertation Defense",
+   "desc": "A practical guide for graduate students: how to allocate time, draft a defense presentation, address reviewers’ comments, and deliver confidently.",
+   "sec": [
+    [
+     "Where to Begin Preparing for Dissertation Defense",
+     [
+      "The dissertation defense is the culmination of years of research, requiring not only a well-written text but also meticulous organizational preparation. Success largely depends on how wisely you allocate the remaining time and resources. First, gather a complete set of documents: the dissertation text, abstract, supervisor’s and official opponents’ feedback, and certificates of practical implementation of the results.",
+      "Many graduate students make the common mistake of postponing the technical formatting and presentation preparation until the last days. As a result, during the pre‑defense and before the dissertation council meeting, a tremendous amount of stress arises, which can even undermine a high‑quality study. Start by creating a detailed task calendar: schedule days for bibliography verification, printing the required copies, and mailing the abstract within the deadlines."
+     ],
+     [
+      "Form a list of all mandatory documents required by your dissertation council.",
+      "Check compliance with GOST standards for the bibliography, tables, and appendices.",
+      "Create a task schedule with buffer time for unforeseen delays."
+     ]
+    ],
+    [
+     "Analyzing Feedback and Refining Work on Orders from Krasnodar and Other Regions",
+     [
+      "After posting the text on the organization’s website and mailing the abstract, feedback begins to arrive from the leading organization, opponents, and unofficial reviewers. Carefully study each comment. Even if the criticism seems subjective or controversial, the dissertation council expects to see constructive responses and the author’s readiness for scientific discussion.",
+      "If the volume of revisions is too large and deadlines are tight, students often seek expert support. For example, requesting a refinement of the work according to Krasnodar orders or other city orders can be done with specialists who quickly and quality‑wise correct phrasing, eliminate stylistic roughness, or recalculate statistical data."
+     ],
+     [
+      "Classify all received comments by importance: methodological, theoretical, technical.",
+      "Prepare written responses or counterarguments for each critique point to include in the transcript or oral presentation."
+     ]
+    ],
+    [
+     "Preparing the Report and Presentation",
+     [
+      "The main tool at the dissertation council meeting is your oral report. It should last strictly between 10 and 15 minutes (depending on the council’s requirements) and contain the quintessence of the entire study. Do not attempt to recite the entire dissertation: focus on the goal, tasks, scientific novelty, key results, and conclusions.",
+      "The presentation should visually duplicate the key points of the report without being overloaded with continuous text. Use graphs, diagrams, comparative tables, and schematics. Council members will evaluate not so much the ability to read from a sheet but the capacity to structure and confidently convey the essence of your work to a scientific audience."
+     ],
+     [
+      "Limit the presentation to 10–12 slides, readable from the back rows of the audience.",
+      "Practice timing the report in front of a mirror or colleagues, eliminating filler words and hesitations.",
+      "Prepare handouts if the council’s regulations allow."
+     ]
+    ],
+    [
+     "Language Standards and Scientific Translation",
+     [
+      "Modern dissertation requirements often include publications in international databases (Scopus, Web of Science) and high‑quality English abstracts. Errors in abstracts or summaries can trigger legitimate criticisms from experts.",
+      "To bring English‑language texts in line with academic standards, scientific translation and editing are used, often at affordable rates in Astrakhan or other regions. Engaging a specialist linguist helps avoid literal translation of terms and adapt your scientific style to the Western international publication standards."
+     ],
+     [
+      "Verify the correctness of specialized terminology translation.",
+      "Ensure uniformity of style across all English‑language documentation."
+     ]
+    ],
+    [
+     "Typical Errors During Dissertation Defense",
+     [
+      "Even strong candidates sometimes fail the defense due to elementary organizational or psychological blunders. The most common mistake is exceeding the allotted presentation time. Council members lose focus if the report drags beyond the allocated minutes, negatively impacting the final vote.",
+      "Another extreme is the inability to respond appropriately to opponents’ questions. Avoid defensive stances, excuses, or excessive aggression. The best tactic is to thank the constructive question, acknowledge the critique (if warranted), or explain your position with evidence from your research."
+     ],
+     [
+      "Do not read the report monotonously from a paper: maintain visual contact with the hall.",
+      "Do not argue with council members loudly—maintain academic etiquette."
+     ]
+    ],
+    [
+     "Brief Applicant Checklist Before the Council Session",
+     [
+      "To avoid missing anything on the defense day, use a simple checklist. It will help preserve composure and verify all organizational details before the session starts."
+     ],
+     [
+      "Has the regulation and timing of your report been verified?",
+      "Are copies of the dissertation, abstracts, and opponents’ feedback printed?",
+      "Is the presentation loaded onto the council’s laptop and has the animation been tested?",
+      "Are answer sheets for reviewers’ comments prepared?",
+      "Do you have your passport and all necessary stationery?"
+     ]
+    ]
+   ]
   }
  },
  "kk": {
