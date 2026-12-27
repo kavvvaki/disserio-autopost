@@ -1,10 +1,6 @@
 gemini-3.8-flash 429
-08:10:04 gemini-3.5-flash-lite 175/175 {"gemini-3.8-flash 429":3,"gemini-3.5-flash-lite":1,"gemini-3.5-flash-lite 429":0}
-08:10:05 gemini-3.5-flash-lite 110/110 {"gemini-3.8-flash 429":3,"gemini-3.5-flash-lite":2,"gemini-3.5-flash-lite 429":0}
-08:10:06 gemini-3.5-flash-lite 181/181 {"gemini-3.8-flash 429":3,"gemini-3.5-flash-lite":3,"gemini-3.5-flash-lite 429":0}
-gemini-3.8-flash The operation was aborted due to timeout
 gemini-3.5-flash-lite 429
-gemini-flash-latest The operation was aborted due to timeout
-08:15:08 gemini-3.5-flash-lite 166/166 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite":4,"gemini-3.5-flash-lite 429":0}
-08:15:11 gemini-3.5-flash-lite 2/2 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite":5,"gemini-3.5-flash-lite 429":0}
-08:15:14 gemini-3.5-flash-lite 1/1 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite":6,"gemini-3.5-flash-lite 429":0}
+gemini-flash-latest 429
+gemini-flash-lite-latest 429
+gemma-4-31b-it 503
+gemma-4-26b-a4b-it 503
