@@ -70,6 +70,8 @@ export const FRIENDS = new Set(['b621e75d560288668d9440d71ffbb0b5c13a159551195a7
 export const mailKey = (m) => sha(`textavera:${String(m).trim().toLowerCase()}`);
 export async function makePass(secret, id, now = Date.now()) { const body = `${id.slice(0, 16)}.${Math.floor(now / 1000) + 400 * 86400}`; return `${body}.${await hmac(secret, `pass:${body}`)}`; }
 export async function goodPass(secret, pass, now = Date.now()) { const [id, till, sign] = String(pass || '').split('.'); if (!secret || !sign || +till < now / 1000) return false; return [...FRIENDS].some((x) => x.startsWith(id)) && same(sign, await hmac(secret, `pass:${id}.${till}`)); }
+/** Signed in with Google: the address is proven, so a friend needs no link. An address with a password alone proves nothing. */
+export async function accountPass(secret, user) { const id = secret && user?.google && user.mail ? await mailKey(user.mail) : ''; return FRIENDS.has(id) ? makePass(secret, id) : null; }
 const KEY = /^(?:tool|live|lang|land|err|paid):[a-z0-9-]{1,24}$/i;
 /** Counting lives in the Durable Object, the model is asked outside of it. */
 export const TABLES = `CREATE TABLE IF NOT EXISTS live(who TEXT, day TEXT, n INT, PRIMARY KEY(who, day)); CREATE TABLE IF NOT EXISTS power(day TEXT PRIMARY KEY, free REAL, paid REAL); CREATE TABLE IF NOT EXISTS stat(day TEXT, k TEXT, n INT, PRIMARY KEY(day, k)); CREATE TABLE IF NOT EXISTS conf(k TEXT PRIMARY KEY, v TEXT); CREATE TABLE IF NOT EXISTS promo(code TEXT PRIMARY KEY, parts INT, uses INT, till INT);`;
