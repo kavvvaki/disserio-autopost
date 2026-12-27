@@ -3,7 +3,7 @@
 // Secrets ADMIN_TOKEN, TG_TOKEN and TG_CHAT are set by the deploy workflow; without them payments and the owner's access stay off.
 import { DurableObject } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
-import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha } from '../../sites/textavera/api/live.mjs';
+import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { accountPass, cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha } from '../../sites/textavera/api/live.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
 const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
 export class Shop extends DurableObject {
@@ -66,7 +66,7 @@ export default {
     if (p === '/api/live' || p === '/api/pass') {
       if (post && from && from !== SITE) return J({ error: 'origin' }, 403); if (p === '/api/live' && post) return live(req, env, shop);
       if (p === '/api/live') { const free = await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')); const oi = req.headers.get('x-order'), ok = req.headers.get('x-key'); return J({ pass: free, ...(oi && ok ? { pack: await shop.pack(oi, ok) } : {}), left: free ? null : await shop.left((await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24)) }); }
-      if (post) { const b = await req.json().catch(() => ({})), id = await mailKey(b.mail || ''); if (b.code) { const pass = FRIENDS.has(id) ? await shop.code(id, b.code) : null; return pass ? J({ pass }) : J({ error: 'code' }, 403); } if (FRIENDS.has(id)) await shop.pass(id).catch(() => false); return J({ ok: true }); } // the same answer for every address
+      if (post) { const b = await req.json().catch(() => ({})); if (b.me === true) { const r = env.ID && req.headers.get('cookie') ? await env.ID.fetch('https://id.disserio.com/api/me', { headers: { cookie: req.headers.get('cookie') } }).then((x) => x.json()).catch(() => null) : null; return J({ pass: await accountPass(env.ADMIN_TOKEN, r?.user) }); } const id = await mailKey(b.mail || ''); if (b.code) { const pass = FRIENDS.has(id) ? await shop.code(id, b.code) : null; return pass ? J({ pass }) : J({ error: 'code' }, 403); } if (FRIENDS.has(id)) await shop.pass(id).catch(() => false); return J({ ok: true }); } // the same answer for every address
       const t = u.searchParams.get('t'); if (!(await goodPass(env.ADMIN_TOKEN, t))) return new Response('Ссылка не подходит или устарела', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
       return new Response(`<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Textavera</title><script>try{localStorage.setItem('tx-pass',${JSON.stringify(t)})}catch(e){}location.replace('/')</script>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
     }

@@ -8,6 +8,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shop"] }],
   // The route keeps the zone-wide *.disserio.com/* route from catching this host.
   "routes": [{ "pattern": "textavera.disserio.com", "custom_domain": true }, { "pattern": "textavera.disserio.com/*", "zone_name": "disserio.com" }],
+  // Who has signed in (id.disserio.com).
+  "services": [{ "binding": "ID", "service": "site-id" }],
   "ai": { "binding": "AI" },
   "observability": { "enabled": true },
   "workers_dev": false
