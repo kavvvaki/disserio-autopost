@@ -1,5 +1,5 @@
 // The workspace: a document, its matches, references, style and edits. Everything lives in the page and in this browser.
-import { $, $$, esc, fill, C, num, url, open, store, net, save, chip } from './lib.js';
+import { $, $$, esc, fill, C, num, url, open, store, net, save, chip, report } from './lib.js';
 import { check, overlap } from '../engine/find.mjs';
 import { language, sentences, tricks, repair, words, parts } from '../engine/text.mjs';
 import { style } from '../engine/style.mjs';
@@ -145,7 +145,7 @@ async function out(k) {
 function print() {
   /* the report speaks of the text that was checked: later edits do not lower its numbers */ const L = D.res.spans.map((m, i) => ({ ...m, i })).filter((m) => !D.off.includes(m.id) && (opt.short || m.w >= 10)), s = shares(L), was = shares(D.res.spans), list = D.res.sources.map((x) => ({ ...x, now: shareOf(x.id, L) })).filter((x) => x.now).sort((x, y) => y.now - x.now), a = (D.audit ||= audit(D.text)); D.refs ||= {};
   $('#print').innerHTML = `<header><b>Textavera</b><span>${new Date().toLocaleString(C.loc, { dateStyle: 'long', timeStyle: 'short' })}</span></header><h1>${esc(A.repH)}</h1><p><b>${esc(D.name)}</b>${D.demo ? ` (${esc(A.demoN)})` : ''}</p><table class="big"><tr><td><b>${num(s.taken)}%</b>${esc(A.taken)}</td><td><b>${num(s.cited)}%</b>${esc(A.cited)}</td><td><b>${num(s.own)}%</b>${esc(A.own)}</td></tr></table>${s.taken !== was.taken ? `<p>${esc(fill(A.first, { n: num(was.taken) }))}</p>` : ''}${D.edits.length ? `<p>${esc(fill(A.verN, { n: D.edits.length }))}. ${esc(A.repEd)}</p>` : ''}<p>${esc(fill(A.cover, { n: D.res.checked, m: D.res.total }))}. ${esc(A.repBy)}</p><p><i>${esc(A.note)}</i></p><h2>${esc(A.sources)}</h2>${list.length ? `<table>${list.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.title)}${x.year ? `, ${esc(x.year)}` : ''}<br><small>${esc(x.url)}</small></td><td>${num(x.now)}%</td></tr>`).join('')}</table>` : `<p>${esc(A.none)}</p>`}<h2>${esc(A.repList)}</h2>${L.map((m) => `<div class="pf"><small>${esc(A.kinds[typeOf(m)])}: ${esc(src(m.id).title)}</small><p>${esc(D.text.slice(m.a, m.b))}</p></div>`).join('') || `<p>${esc(A.none)}</p>`}${a.list.length ? `<h2>${esc(A.tabs.refs)}</h2><ol>${a.list.map((e, i) => `<li>${esc(e)}${D.refs[i] ? ` <b>${esc(fill(A.st[D.refs[i].state], { y: D.refs[i].year || '' }))}</b>` : ''}</li>`).join('')}</ol><p><small>${esc(A.refsNote)}</small></p>` : ''}<footer>textavera.disserio.com</footer>`;
-  D.exported = true; step(); keep(); const t = document.title; document.title = `${D.name} Textavera`; window.print(); document.title = t;
+  D.exported = true; step(); keep(); report($('#print').innerHTML, `${D.name} Textavera`);
 }
 
 /* ---------- buttons ---------- */

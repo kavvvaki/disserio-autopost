@@ -506,15 +506,15 @@ export default {
    "title": "PDF a Word online: un DOCX editable",
    "description": "Convierte un PDF con texto en DOCX: párrafos, encabezados, negrita y cursiva. El archivo se procesa en el navegador y no se envía a ningún lugar.",
    "h": "De PDF a Word",
-   "lead": "Reorganiza las líneas de un PDF en párrafos para que el texto sea editable.",
+   "lead": "Páginas, tablas, imágenes, listas y encabezados pasan a un archivo de Word normal que puedes editar.",
    "facts": [
     [
      "Qué se mantiene",
-     "Párrafos, encabezados, negrita, cursiva y saltos de página."
+     "Párrafos, listas, tablas con bordes y relleno, imágenes, fuentes, colores, encabezados y números de página."
     ],
     [
      "Qué no se mantiene",
-     "Imágenes, tablas complejas y fórmulas: su texto se incluirá como líneas normales."
+     "Fórmulas y dibujos hechos con líneas: la fórmula queda como texto y los trazos del dibujo se pierden."
     ],
     [
      "Escaneos",
@@ -734,7 +734,7 @@ export default {
   "left": "Quedan: {n}",
   "done": "Corregidos: {n}"
  },
- "sci": {
+ "sci": { rv: {"go":"Revisión profunda de todo el trabajo","p":"Un revisor de IA lee cada sección, comprueba la lógica, los métodos y las conclusiones y prepara preguntas del tribunal. Tarda unos minutos. El texto va a un modelo de lenguaje y no se guarda.","run":"Leyendo la parte {n} de {m}","whole":"Valorando el trabajo en conjunto","good":"Puntos fuertes","bad":"Principales debilidades","ask":"Preguntas posibles en la defensa","fix":"Qué hacer","lim":"El volumen gratuito de revisión profunda de hoy se ha agotado. Se renueva a las 00:00 UTC.","some":"Partes sin leer: {n}. Inicia la revisión otra vez; las partes listas se conservan.","logic":"Lógica y conclusiones","quick":"Abajo está la revisión rápida: secciones, números, referencias y abreviaturas."},
   "langs": "La revisión admite trabajos en inglés, ruso, kazajo, ucraniano, alemán, francés, español, portugués, italiano, polaco y turco.",
   "otherLang": "No reconocemos bien los encabezados en este idioma, por lo que se omitieron algunas comprobaciones.",
   "sec": {

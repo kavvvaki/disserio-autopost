@@ -3,7 +3,7 @@
 // Secrets ADMIN_TOKEN, TG_TOKEN and TG_CHAT are set by the deploy workflow; without them payments and the owner's access stay off.
 import { DurableObject } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
-import { ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha } from '../../sites/textavera/api/live.mjs';
+import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha } from '../../sites/textavera/api/live.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
 const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
 export class Shop extends DurableObject {
@@ -34,6 +34,13 @@ async function groq(env, { messages, temperature, max_completion_tokens }) {
   } if (!wait || turn) break; await new Promise((ok) => setTimeout(ok, wait * 1000 + 300)); }
   throw last;
 }
+/** A reviewer reads a paper part by part. One big paper a day is free for a visitor; the owner has no limit. */
+async function reading(req, env, shop, body) {
+  const a = askReview(body); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503); const free = await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')), kind = free ? 'pass' : 'free', who = free ? 'pass' : `rev:${(await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 20)}`;
+  const t = await shop.take({ kind, who, n: a.n, size: 0, mode: 'review', cap: REV.day }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
+  try { const { out, used } = await review((x) => run(env, x), a, cost); await shop.give({ kind, who, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count('live:review'); return out ? J({ out }) : J({ error: 'busy' }, 503); }
+  catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); const m = String(e?.message || ''), quota = /4006|3036|neurons|daily free/i.test(m); console.log('review', m.slice(0, 160)); return J({ error: quota ? 'limit' : 'busy' }, quota ? 402 : 503); }
+}
 let dry = '';
 async function run(env, x) {
   let last; const today = new Date().toISOString().slice(0, 10);
@@ -41,7 +48,7 @@ async function run(env, x) {
   try { return await groq(env, x); } catch (e) { throw last && !/groq 429/.test(e.message) ? last : new Error(dry === today ? `4006 ${e.message}` : e.message); }
 }
 async function live(req, env, shop) {
-  const a = ask(await req.json().catch(() => null)); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503);
+  const body = await req.json().catch(() => null); if (body?.mode === 'review') return reading(req, env, shop, body); const a = ask(body); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503);
   const id = req.headers.get('x-order'), key = req.headers.get('x-key'); let kind = 'free', who = (await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24), size = 0;
   if (await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass'))) { kind = 'pass'; who = 'pass'; } else if (id && key) { const o = await shop.order(id, key); if (!o) return J({ error: 'unpaid' }, 402); kind = 'order'; who = id; size = o.size; }
   const t = await shop.take({ kind, who, n: a.n, size, mode: a.mode }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
