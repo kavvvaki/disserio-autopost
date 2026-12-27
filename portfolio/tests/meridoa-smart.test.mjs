@@ -66,3 +66,7 @@ test('every place belongs to its own country or territory', async () => {
   assert.equal(a('amsterdam'), 'NL'); assert.equal(a('curacao'), 'CW'); assert.equal(a('tahiti'), 'PF'); assert.equal(a('bora-bora'), 'PF'); assert.equal(a('jamaica'), 'JM'); assert.equal(a('paris'), 'FR');
   for (const [k, n] of Object.entries(T)) { assert.ok(ALL.some((c) => c.id === k), k); assert.ok(Number.isInteger(n) && n > 0, k); }
 });
+test('the chart for other sites: one frame page, data in every language, no tracking or ads inside', async () => {
+  const { default: cfg } = await import('../sites/meridoa/site.config.mjs'), { readFileSync } = await import('node:fs'), src = readFileSync(new URL('../sites/meridoa/render.mjs', import.meta.url), 'utf8').split('const frame = ')[1].split('</html>`')[0], { staticPaths } = await import('../sites/meridoa/render.mjs'), all = staticPaths(null, cfg.locales);
+  for (const l of cfg.locales) assert.ok(all.includes(`/${l}/embed/`), l); assert.ok(!/cookie|localStorage|emrldco|tp\.media|adsterra/i.test(src)); assert.match(src, /content="noindex"/);
+});
