@@ -79,6 +79,11 @@ export default {
     if (!/\.[a-z0-9]+$/.test(path)) return Response.redirect(`${url.origin}${path}/`, 301);
     const r = await env.ASSETS.fetch(new Request(`${url.origin}/${host}${path}`, request));
     if (r.status === 404) {
+      // Русский язык лежит в корне сайта: набранный руками /ru/… ведёт туда, если такая страница там есть.
+      if (url.pathname.startsWith("/ru/")) {
+        const to = url.pathname.slice(3), there = await env.ASSETS.fetch(new Request(`${url.origin}/${host}${to.endsWith("/") ? to + "index.html" : to}`, { method: "HEAD" }));
+        if (there.status === 200) return Response.redirect(`https://${host}${to}`, 301);
+      }
       // своя страница 404 сайта, если она есть
       const nf = await env.ASSETS.fetch(new Request(`${url.origin}/${host}/404.html`, request));
       if (nf.status === 200) return new Response(nf.body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", ...SEC } });
