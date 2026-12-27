@@ -2,7 +2,7 @@ export default {
   id: 'meridoa',
   host: 'meridoa.disserio.com',
   brand: { name: 'Meridoa' },
-  locales: ['en', 'ru', 'es', 'de', 'fr', 'it', 'pt', 'tr', 'pl', 'uk', 'kk'], // the others follow in batches
+  locales: ['en', 'ru', 'es', 'de', 'fr', 'it', 'pt', 'tr', 'pl', 'uk', 'kk', 'nl'], // the others follow in batches
   defaultLocale: 'en',
   indexable: true,
   delivery: 'assets',
