@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import cfg from '../sites/atomerra/site.config.mjs';
 import { route, staticPaths, sitemapFiles, llmsTxt } from '../sites/atomerra/render.mjs';
-const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'build.js': '/b.js', 'all.js': '/l.js', 'mol.js': '/m.js', 'twins.js': '/t.js' };
+const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'top.js': '/p.js', 'compare.js': '/c.js', 'guess.js': '/g.js', 'build.js': '/b.js', 'all.js': '/l.js', 'mol.js': '/m.js', 'twins.js': '/t.js' };
 const L = Object.fromEntries(await Promise.all(cfg.locales.map(async (l) => [l, (await import(`../sites/atomerra/i18n/${l}.mjs`)).default])));
 const paths = staticPaths(null, cfg.locales), pages = new Map();
 for (const p of paths) { const loc = p.split('/')[1]; pages.set(p, (await route({ locales: cfg.locales, loc, L: L[loc], assets, origin, adsense: null, adsterra: null }, p)).html); }
