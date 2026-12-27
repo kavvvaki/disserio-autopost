@@ -81,7 +81,7 @@ export class Meter {
   /** kind: free (by visitor and day), order (by order, twice its size so that a place can be asked for again), pass (the owner). */
   take({ kind, who, n, size, mode = 'live', cap: own }) {
     if (kind !== 'pass' && this.off().includes(mode)) return { error: 'busy' };
-    const d = this.day(), p = this.q('SELECT free, paid FROM power WHERE day = ?', d)[0] || { free: 0, paid: 0 }, est = own ? cost(n / 2.5 + 500, 700) : cost(n / 2.5 + 400, n / 2.5); if (p.free + p.paid + est > DAY.all || (kind === 'free' && p.free + est > this.num('power', DAY.free))) return { error: 'busy' };
+    const d = this.day(), p = this.q('SELECT free, paid FROM power WHERE day = ?', d)[0] || { free: 0, paid: 0 }, est = own ? cost(n / 2.5 + 500, 700) : cost(n / 2.5 + 400, n / 2.5); if ((kind === 'free' && p.free + p.paid + est > DAY.all) || (kind === 'free' && p.free + est > this.num('power', DAY.free))) return { error: 'busy' };
     const day = kind === 'order' ? '' : d, cap = own && kind === 'free' ? own : kind === 'free' ? this.num('day', FREE.day) : kind === 'order' ? size * PART * 2 : Infinity, was = kind === 'pass' ? 0 : this.used(who, day); if (was + n > cap) return { error: 'limit', left: Math.max(0, cap - was) };
     if (kind !== 'pass') this.add(who, day, n); this.spend(kind, est); return { ok: true, est, day, left: Number.isFinite(cap) ? cap - was - n : null };
   }

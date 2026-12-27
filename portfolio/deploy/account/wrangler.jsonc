@@ -1,0 +1,13 @@
+// One account for all Disserio sites. GOOGLE_CLIENT_ID is a public number, not a secret; empty means that the Google button is not shown.
+{
+  "name": "site-id",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "../../dist-static/id.disserio.com", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  "vars": { "GOOGLE_CLIENT_ID": "" },
+  "routes": [{ "pattern": "id.disserio.com", "custom_domain": true }, { "pattern": "id.disserio.com/*", "zone_name": "disserio.com" }],
+  "observability": { "enabled": true },
+  "workers_dev": false
+}

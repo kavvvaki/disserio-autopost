@@ -3,7 +3,7 @@ name: deploy-textavera
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/textavera/**', 'portfolio/deploy/textavera/**', 'portfolio/tests/textavera*.test.mjs', 'portfolio/tools/textavera/**', 'portfolio/tools/lang.js', '.github/workflows/deploy-textavera.yml']
+    paths: ['portfolio/sites/textavera/**', 'portfolio/deploy/textavera/**', 'portfolio/tests/textavera*.test.mjs', 'portfolio/tools/textavera/**', 'portfolio/tools/lang.js', 'portfolio/account/words.mjs', '.github/workflows/deploy-textavera.yml']
   workflow_dispatch:
 concurrency: { group: deploy-textavera, cancel-in-progress: false }
 permissions: { contents: read }
