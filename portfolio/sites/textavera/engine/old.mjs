@@ -11,8 +11,8 @@ export function rtf(bytes) {
     else { if (c !== '\r' && c !== '\n') { if (drop) drop--; else if (!st.skip && !st.v) raw.push(s.charCodeAt(i)); } i++; } }
   flush(); return { kind: 'rtf', odd: [], text: out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim() };
 }
-/** The container of old Word files: streams by name. */
-function streams(buf) {
+/** The container of old Word and Excel files: streams by name. */
+export function streams(buf) {
   const v = new DataView(buf), u = new Uint8Array(buf); if (v.getUint32(0, true) !== 0xe011cfd0) throw new Error('old'); const S = 1 << v.getUint16(30, true), M = 1 << v.getUint16(32, true), at = (n) => (n + 1) * S, END = 0xfffffffa, cap = Math.ceil(buf.byteLength / S) + 2; const fatS = []; for (let i = 0; i < 109; i++) { const x = v.getUint32(76 + i * 4, true); if (x < END) fatS.push(x); } let d = v.getUint32(68, true); for (let g = 0; d < END && g < cap; g++) { for (let i = 0; i < S / 4 - 1; i++) { const x = v.getUint32(at(d) + i * 4, true); if (x < END) fatS.push(x); } d = v.getUint32(at(d) + S - 4, true); }
   const next = (n) => v.getUint32(at(fatS[Math.floor(n / (S / 4))]) + (n % (S / 4)) * 4, true), chain = (n) => { const p = []; for (let g = 0; n < END && g < cap; g++) { p.push(u.subarray(at(n), at(n) + S)); n = next(n); } const o = new Uint8Array(p.length * S); p.forEach((x, i) => o.set(x, i * S)); return o; };
   const dir = chain(v.getUint32(48, true)), dv = new DataView(dir.buffer), ent = []; for (let i = 0; i + 128 <= dir.length; i += 128) { const n = dv.getUint16(i + 64, true); if (n) ent.push({ name: new TextDecoder('utf-16le').decode(dir.subarray(i, i + n - 2)), type: dir[i + 66], first: dv.getUint32(i + 116, true), size: dv.getUint32(i + 120, true) }); }

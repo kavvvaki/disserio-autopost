@@ -155,18 +155,22 @@ _P = {
  "ru": ("Запятая, точка с запятой или табуляция определяются сами, русские буквы не ломаются. Числа становятся числами, а номера с нулём впереди остаются текстом: 007 не превратится в 7.", "Даты остаются такими, как записаны в CSV: мы не гадаем, где день, а где месяц."),
  "en": ("Comma, semicolon or tab is detected, letters do not break. Numbers become numbers, while codes with a leading zero stay text: 007 does not turn into 7.", "Dates stay as they are written in the CSV: we do not guess which part is the day."),
  "kk": ("Үтір, нүктелі үтір не табуляция өзі анықталады, әріптер бұзылмайды. Сандар сан болады, нөлден басталатын кодтар мәтін болып қалады: 007 саны 7 болмайды.", "Күндер CSV-дегі күйінде қалады: күн мен айды болжамаймыз.")}),
-"xlsx-to-csv": ("Excel", "CSV", "to:csv", ".xlsx,.xlsm,.ods", "tab", {
- "ru": ("Каждый лист отдельным файлом, даты в виде 2026-12-27, вместо формул их результаты. Открывается в Excel без «кракозябр».", "Цвета, объединённые ячейки и графики в CSV не существуют. Старый .xls сначала сохраните как .xlsx."),
- "en": ("Every sheet as its own file, dates as 2026-12-27, results in place of formulas. Opens in Excel with the right letters.", "Colours, merged cells and charts do not exist in CSV. Save an old .xls as .xlsx first."),
- "kk": ("Әр парақ бөлек файл, күндер 2026-12-27 түрінде, формула орнына нәтижесі. Excel-де әріптер бұзылмай ашылады.", "CSV-де түс, біріктірілген ұяшық, график жоқ. Ескі .xls файлын алдымен .xlsx етіп сақтаңыз.")}),
-"xlsx-to-json": ("Excel", "JSON", "to:json", ".xlsx,.xlsm,.ods,.csv", "tab", {
+"xlsx-to-csv": ("Excel", "CSV", "to:csv", ".xlsx,.xlsm,.xls,.ods", "tab", {
+ "ru": ("Каждый лист отдельным файлом, даты в виде 2026-12-27, вместо формул их результаты. Открывается в Excel без «кракозябр».", "Цвета, объединённые ячейки и графики в CSV не существуют. Старый .xls 1997–2003 годов читается тоже."),
+ "en": ("Every sheet as its own file, dates as 2026-12-27, results in place of formulas. Opens in Excel with the right letters.", "Colours, merged cells and charts do not exist in CSV. An old .xls of 1997–2003 is read too."),
+ "kk": ("Әр парақ бөлек файл, күндер 2026-12-27 түрінде, формула орнына нәтижесі. Excel-де әріптер бұзылмай ашылады.", "CSV-де түс, біріктірілген ұяшық, график жоқ. 1997–2003 жылдардағы ескі .xls те оқылады.")}),
+"xlsx-to-json": ("Excel", "JSON", "to:json", ".xlsx,.xlsm,.xls,.ods,.csv", "tab", {
  "ru": ("Первая строка становится именами полей, каждая следующая записью. Числа и да/нет остаются числами и true/false. Несколько листов складываются в один объект по именам.", "Пустые заголовки получают имена column1, column2, повторы номер."),
  "en": ("The first row becomes field names, every next one a record. Numbers and yes/no stay numbers and true/false. Several sheets go into one object by name.", "Empty headers are named column1, column2; repeated ones get a number."),
  "kk": ("Бірінші жол өріс атаулары болады, келесі әр жол жазба. Сандар мен иә/жоқ сол күйі қалады. Бірнеше парақ атауымен бір нысанға жиналады.", "Бос тақырыптар column1, column2 атын алады, қайталанғандары нөмір алады.")}),
-"xlsx-to-md": ("Excel", "Markdown", "to:md", ".xlsx,.xlsm,.ods,.csv", "tab", {
+"xlsx-to-md": ("Excel", "Markdown", "to:md", ".xlsx,.xlsm,.xls,.ods,.csv", "tab", {
  "ru": ("Готовая таблица Markdown для GitHub, Notion и чата с ИИ. Столбцы с числами выравниваются вправо, каждый лист под своим заголовком.", "Объединённые ячейки разъединяются: значение остаётся в первой."),
  "en": ("A ready Markdown table for GitHub, Notion and a chat with an AI. Columns of numbers align right, every sheet has its own heading.", "Merged cells come apart: the value stays in the first one."),
  "kk": ("GitHub, Notion және ЖИ чатына дайын Markdown кестесі. Сан бағандары оңға тураланады, әр парақ өз тақырыбымен.", "Біріктірілген ұяшықтар ажыратылады: мән біріншісінде қалады.")}),
+"xls-to-xlsx": ("XLS", "XLSX", "to:xlsx", ".xls", "tab", {
+ "ru": ("Все листы старого Excel 97–2003: текст, числа, даты и результаты формул. Файлы, которые программы сохраняют под именем .xls, а внутри лежит веб-страница или обычный текст, тоже открываются.", "Формулы становятся своими последними значениями. Цвета, графики, макросы и объединение ячеек не переносятся. Файл с паролем сначала откройте в Excel и снимите пароль."),
+ "en": ("All sheets of an old Excel 97–2003 file: text, numbers, dates and results of formulas. Files that a program saved as .xls although a web page or plain text is inside open too.", "Formulas become their last values. Colours, charts, macros and merged cells are not carried over. If the file has a password, remove it in Excel first."),
+ "kk": ("Excel 97–2003 файлының барлық парағы: мәтін, сандар, күндер және формула нәтижелері. Ішінде веб-бет не жай мәтін жатқан .xls файлдары да ашылады.", "Формулалар соңғы мәніне айналады. Түс, график, макрос және біріктірілген ұяшықтар көшпейді. Құпиясөзі бар файлдың құпиясөзін алдымен Excel-де алып тастаңыз.")}),
 "json-to-xlsx": ("JSON", "Excel", "to:xlsx", ".json,.jsonl,.ndjson", "tab", {
  "ru": ("Список записей становится таблицей, вложенные поля столбцами вида address.city. JSON Lines тоже читается. Несколько списков внутри одного объекта ложатся на разные листы.", "Массив внутри ячейки остаётся строкой JSON: разворачивать его наугад мы не стали."),
  "en": ("A list of records becomes a table, nested fields become columns like address.city. JSON Lines is read too. Several lists inside one object go to separate sheets.", "An array inside a cell stays a JSON string: we do not unfold it by guess."),

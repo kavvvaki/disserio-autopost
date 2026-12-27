@@ -33,7 +33,7 @@ def is_indexable(u, rel, page_indexable):
     return page_indexable(u, records(u).get(rel))
 
 
-ACCEPT = "image/*,.pdf,.docx,.docm,.doc,.odt,.rtf,.md,.markdown,.html,.htm,.txt,.epub,.fb2,.zip,.tex,.rst,.org,.ipynb,.pptx,.typ,.adoc,.xlsx,.xlsm,.ods,.csv,.tsv,.json,.jsonl,.heic,.heif,.svg,.tif,.tiff,.avif"
+ACCEPT = "image/*,.pdf,.docx,.docm,.doc,.odt,.rtf,.md,.markdown,.html,.htm,.txt,.epub,.fb2,.zip,.tex,.rst,.org,.ipynb,.pptx,.typ,.adoc,.xlsx,.xlsm,.xls,.ods,.csv,.tsv,.json,.jsonl,.heic,.heif,.svg,.tif,.tiff,.avif"
 
 
 def tray(s):
@@ -71,7 +71,7 @@ def tray(s):
 # Что во что: раздел, что принимаем, что отдаём. Первый столбец ссылок ведёт на страницы, где есть что рассказать.
 FORMATS = [("g_doc", ["DOCX", "DOC", "ODT", "RTF", "MD", "HTML", "TXT", "TeX", "RST", "ORG", "IPYNB", "PPTX", "Typst", "AsciiDoc"], ["DOCX", "PDF", "MD", "HTML", "TXT", "EPUB", "FB2", "ODT", "RTF", "TeX", "PPTX"]),
            ("g_book", ["EPUB", "FB2", "FB2.ZIP"], ["EPUB", "FB2", "PDF", "DOCX", "TXT", "MD", "HTML"]),
-           ("g_tab", ["XLSX", "ODS", "CSV", "TSV", "JSON", "JSONL"], ["XLSX", "CSV", "TSV", "JSON", "MD", "HTML"]),
+           ("g_tab", ["XLSX", "XLS", "ODS", "CSV", "TSV", "JSON", "JSONL"], ["XLSX", "CSV", "TSV", "JSON", "MD", "HTML"]),
            ("g_pdf", ["PDF"], ["DOCX", "MD", "HTML", "TXT", "EPUB", "JPG", "PNG"]),
            ("g_pic", ["JPG", "PNG", "WEBP", "HEIC", "SVG", "TIFF", "AVIF", "GIF", "BMP", "ICO"], ["JPG", "PNG", "WEBP", "ICO", "PDF"])]
 SEC = {"doc": "g_doc", "book": "g_book", "tab": "g_tab", "pdf": "g_pdf", "pic": "g_pic"}

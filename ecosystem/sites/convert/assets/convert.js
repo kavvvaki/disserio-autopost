@@ -7,7 +7,7 @@
   const size = (b) => (b >= 1048576 ? nf.format(Math.round(b / 104857.6) / 10) + " MB" : nf.format(Math.max(1, Math.round(b / 1024))) + " KB");
   const st = { files: [], action: null, results: [], busy: false, cancel: false, auto: !!window.__C.auto };
   let uid = 0;
-  const EXT = { pdf: /\.pdf$/i, img: /\.(jpe?g|jfif|png|webp|gif|bmp|avif|svg|heic|heif|tiff?|ico)$/i, tab: /\.(xlsx|xlsm|ods|csv|tsv|tab|json|jsonl|ndjson)$/i,
+  const EXT = { pdf: /\.pdf$/i, img: /\.(jpe?g|jfif|png|webp|gif|bmp|avif|svg|heic|heif|tiff?|ico)$/i, tab: /\.(xlsx|xlsm|xls|ods|csv|tsv|tab|json|jsonl|ndjson)$/i,
     doc: /\.(docx|docm|dotx|odt|ott|fodt|rtf|doc|html?|xhtml|md|markdown|mdown|mkd|txt|text|log|epub|fb2|fb2\.zip|tex|latex|rst|org|ipynb|pptx|typ|adoc|asciidoc|textile|wiki|opml)$/i };
   const kind = (f) => Object.keys(EXT).find((k) => EXT[k].test(f.name)) || (f.type === "application/pdf" ? "pdf" : f.type.startsWith("image/") ? "img" : /^text\//.test(f.type) ? "doc" : "other");
   const ext = (f) => (f.name.split(".").pop() || "").toUpperCase().slice(0, 5), low = (f) => (/\.fb2\.zip$/i.test(f.name) ? "fb2" : (f.name.split(".").pop() || "").toLowerCase());
