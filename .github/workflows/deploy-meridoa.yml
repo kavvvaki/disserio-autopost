@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "meridoa-data"; git config user.email "noreply@anthropic.com"; cp -r sites/meridoa/data "$RUNNER_TEMP/data"
           for _ in 1 2 3 4 5; do # each try starts from the newest main, so other work is never touched
-            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD && cp "$RUNNER_TEMP"/data/{safety,holidays,facts,storms,calc,fx}.json sites/meridoa/data/ && for f in fares brands; do [ ! -f "$RUNNER_TEMP/data/$f.json" ] || cp "$RUNNER_TEMP/data/$f.json" sites/meridoa/data/; done
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD && cp "$RUNNER_TEMP"/data/{safety,holidays,facts,storms,calc,fx}.json sites/meridoa/data/ && for f in fares brands trip; do [ ! -f "$RUNNER_TEMP/data/$f.json" ] || cp "$RUNNER_TEMP/data/$f.json" sites/meridoa/data/; done
             git add sites/meridoa/data; git diff --cached --quiet && exit 0
             git commit -qm "Meridoa: fresh official data" && git push -q origin HEAD:main && exit 0; sleep 7
           done; exit 1
