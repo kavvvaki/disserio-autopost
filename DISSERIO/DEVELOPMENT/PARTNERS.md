@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Amazon Associates | Товары, книги; посетители из США и страны с доставкой Amazon | `disserio-20`; товары по сайтам в `portfolio/tools/partners.json` → `shop`, блок ставит `withShop()` в `portfolio/tools/partners.mjs` | Работает. Блок на английских страницах 17 сайтов. Владельцу: налоговая анкета и способ выплаты. Срок трёх продаж: до 24.06.2027 |
 | Admitad (Mitgo) | Магазины и сервисы: СНГ, Казахстан, Европа, Азия, AliExpress | метки площадок в `portfolio/tools/partners.json` | Meridoa, GameNexus, Stellary активны. 26.12 поданы заявки для Meridoa: Airalo, Trip.com, Mytrip, DiscoverCars (ответ до 5 дней). AliExpress ждёт решения владельца: в правилах штраф |
-| Travelpayouts | Билеты, экскурсии, связь за границей | партнёр 829378, проект 624541; образец `TP()` в `portfolio/sites/meridoa/render.mjs` | Работает на Meridoa. С 27.12 блок «Билеты и отели» (`engine/book.mjs`): Aviasales, Tiqets, WeGoTrip, Airalo; Booking.com обычной ссылкой, её переводит в партнёрскую Drive после подключения программы |
+| Travelpayouts | Билеты, экскурсии, связь за границей | партнёр 829378, проект 624541; образец `TP()` в `portfolio/sites/meridoa/render.mjs` | Работает на Meridoa. С 27.12 блок «Билеты и отели» (`engine/book.mjs`): Aviasales, Tiqets, WeGoTrip, Airalo; Booking.com обычной ссылкой, сайт сам сделает её партнёрской после подключения программы; трансфер Kiwitaxi, машины EconomyBookings, багаж Radical Storage. Что подключено, видно в `portfolio/sites/meridoa/data/brands.json` |
 | Instant Gaming | Игры | `igr=gamer-bd16337` | Работает на GameNexus |
 | Kinguin Up | Ключи игр | после одобрения | На проверке |
 | Adsterra, AdSense | Реклама, не партнёрка | `WORK_SPLIT.md`, раздел 4 | Работает / ждёт одобрения |
