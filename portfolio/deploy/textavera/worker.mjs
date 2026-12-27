@@ -3,7 +3,7 @@
 // Secrets ADMIN_TOKEN, TG_TOKEN and TG_CHAT are set by the deploy workflow; without them payments and the owner's access stay off.
 import { DurableObject } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
-import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { accountPass, cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha } from '../../sites/textavera/api/live.mjs';
+import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { accountPass, cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha, visitor } from '../../sites/textavera/api/live.mjs';
 import { BIG, Jobs } from '../../sites/textavera/api/jobs.mjs'; import { A_DAY, letter } from '../../sites/textavera/api/mail.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
 const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
@@ -22,7 +22,7 @@ export class Shop extends DurableObject {
   async fetch(req) { const u = new URL(req.url); if (u.pathname === '/api/order/doc') return this.doc(req); const r = await this.api().handle(req, req.headers.get('x-ip') || ''); await this.kick(); if (u.pathname !== '/api/order' || req.method !== 'GET' || !r.ok) return r; const v = await r.json(); return J({ ...v, job: this.jobs().view(v.id), mail: !!this.api().one('SELECT 1 x FROM letters WHERE id = ? AND kind = ? AND ok = 1', v.id, 'ready') }); }
   async alarm() { const j = this.jobs(), m = this.meter, d = m.day(); let t = j.next(); try { if (t !== null && t <= Date.now()) await j.tick(); if (m.conf('tidied') !== d) { m.set('tidied', d); await this.api().tidy(); m.tidy(); j.tidy(); } } catch (e) { console.log('alarm', String(e?.message).slice(0, 160)); } t = j.next(); await this.ctx.storage.setAlarm(t === null ? Date.now() + DAY : Math.max(Date.now() + 200, t)); }
   order(id, key) { const o = this.api().mine(new URL(`${SITE}/?id=${encodeURIComponent(id)}&key=${encodeURIComponent(key)}`)); return o?.paid && o.plan === 'live' ? { size: o.pages } : null; }
-  take(x) { return this.meter.take(x); } pack(id, key) { const o = this.order(id, key); return o ? this.meter.pack(id, o.size) : null; } count(k, n) { this.meter.count(k, n); } give(x) { return this.meter.give(x); } left(who) { return this.meter.left(who); }
+  take(x) { return this.meter.take(x); } pack(id, key) { const o = this.order(id, key); return o ? this.meter.pack(id, o.size) : null; } count(k, n) { this.meter.count(k, n); } give(x) { return this.meter.give(x); } left(who, net) { return this.meter.left(who, net); }
   /** A promo code becomes a paid pack: the same order that a payment makes. */
   promo(code, who) { const m = this.meter; if (m.used(`try:${who}`, m.day()) >= 12) return null; m.add(`try:${who}`, m.day(), 1); const parts = m.usePromo(code, who); return parts ? this.api().gift(parts, code) : null; }
   desk() { return { ...this.meter.desk(), orders: this.api().list(), pay: PAY.on }; }
@@ -46,10 +46,10 @@ async function groq(env, { messages, temperature, max_completion_tokens }) {
 }
 /** A reviewer reads a paper part by part. One big paper a day is free for a visitor; the owner has no limit. */
 async function reading(req, env, shop, body) {
-  const a = askReview(body); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503); const free = await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')), kind = free ? 'pass' : 'free', who = free ? 'pass' : `rev:${(await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 20)}`;
-  const t = await shop.take({ kind, who, n: a.n, size: 0, mode: 'review', cap: REV.day }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
-  try { const { out, used } = await review((x) => run(env, x, t.cf), a, cost); await shop.give({ kind, who, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count('live:review'); return out ? J({ out }) : J({ error: 'busy' }, 503); }
-  catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); const m = String(e?.message || ''), quota = /4006|3036|neurons|daily free/i.test(m); console.log('review', m.slice(0, 160)); return J({ error: quota ? 'limit' : 'busy' }, quota ? 402 : 503); }
+  const a = askReview(body); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503); const free = await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')), kind = free ? 'pass' : 'free', { who, net } = free ? { who: 'pass' } : await visitor(req, 'rev:');
+  const t = await shop.take({ kind, who, n: a.n, size: 0, mode: 'review', cap: REV.day, net }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
+  try { const { out, used } = await review((x) => run(env, x, t.cf), a, cost); await shop.give({ kind, who, net, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count('live:review'); return out ? J({ out }) : J({ error: 'busy' }, 503); }
+  catch (e) { await shop.give({ kind, who, net, day: t.day, back: a.n, est: t.est, used: 0 }); const m = String(e?.message || ''), quota = /4006|3036|neurons|daily free/i.test(m); console.log('review', m.slice(0, 160)); return J({ error: quota ? 'limit' : 'busy' }, quota ? 402 : 503); }
 }
 let dry = '', out = 0;
 async function run(env, x, cf = true) {
@@ -59,11 +59,11 @@ async function run(env, x, cf = true) {
 }
 async function live(req, env, shop) {
   const body = await req.json().catch(() => null); if (body?.mode === 'review') return reading(req, env, shop, body); const a = ask(body); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503);
-  const id = req.headers.get('x-order'), key = req.headers.get('x-key'); let kind = 'free', who = (await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24), size = 0;
+  const id = req.headers.get('x-order'), key = req.headers.get('x-key'); let kind = 'free', { who, net } = await visitor(req), size = 0;
   if (await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass'))) { kind = 'pass'; who = 'pass'; } else if (id && key) { const o = await shop.order(id, key); if (!o) return J({ error: 'unpaid' }, 402); kind = 'order'; who = id; size = o.size; }
-  const t = await shop.take({ kind, who, n: a.n, size, mode: a.mode }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
-  try { const { out, used } = await rewrite((x) => run(env, x, t.cf), a), back = out.reduce((n, x, i) => n + (x.ok ? 0 : a.lines[i].length), 0); await shop.give({ kind, who, day: t.day, back, est: t.est, used }); await shop.count(`live:${a.mode}`); return J({ out, left: t.left === null ? null : t.left + back }); }
-  catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); await shop.count('err:model'); const m = String(e?.message || ''), code = +(m.match(/\b(\d{4})\b/)?.[1] || 0), quota = code === 4006 || code === 3036 || /neurons|daily free/i.test(m); console.log('live', m.slice(0, 160)); await shop.count(quota ? 'err:quota' : `err:code-${code}`); return J({ error: quota ? 'limit' : 'busy', code }, quota ? 402 : 503); }
+  const t = await shop.take({ kind, who, n: a.n, size, mode: a.mode, net }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
+  try { const { out, used } = await rewrite((x) => run(env, x, t.cf), a), back = out.reduce((n, x, i) => n + (x.ok ? 0 : a.lines[i].length), 0); await shop.give({ kind, who, net, day: t.day, back, est: t.est, used }); await shop.count(`live:${a.mode}`); return J({ out, left: t.left === null ? null : t.left + back }); }
+  catch (e) { await shop.give({ kind, who, net, day: t.day, back: a.n, est: t.est, used: 0 }); await shop.count('err:model'); const m = String(e?.message || ''), code = +(m.match(/\b(\d{4})\b/)?.[1] || 0), quota = code === 4006 || code === 3036 || /neurons|daily free/i.test(m); console.log('live', m.slice(0, 160)); await shop.count(quota ? 'err:quota' : `err:code-${code}`); return J({ error: quota ? 'limit' : 'busy', code }, quota ? 402 : 503); }
 }
 export default {
   async fetch(req, env) {
@@ -73,7 +73,7 @@ export default {
     if (p === '/api/desk') { if (post && from !== SITE) return J({ error: 'origin' }, 403); if (!(await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')))) return J({ error: 'pass' }, 403); if (!post) return J(await shop.desk()); const r = await shop.act(await req.json().catch(() => ({}))); return r ? J(r) : J({ error: 'ask' }, 400); }
     if (p === '/api/live' || p === '/api/pass') {
       if (post && from && from !== SITE) return J({ error: 'origin' }, 403); if (p === '/api/live' && post) return live(req, env, shop);
-      if (p === '/api/live') { const free = await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')); const oi = req.headers.get('x-order'), ok = req.headers.get('x-key'); return J({ pass: free, ...(oi && ok ? { pack: await shop.pack(oi, ok) } : {}), left: free ? null : await shop.left((await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24)) }); }
+      if (p === '/api/live') { const free = await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')); const oi = req.headers.get('x-order'), ok = req.headers.get('x-key'); return J({ pass: free, ...(oi && ok ? { pack: await shop.pack(oi, ok) } : {}), left: free ? null : await visitor(req).then((v) => shop.left(v.who, v.net)) }); }
       if (post) { const b = await req.json().catch(() => ({})); if (b.me === true) { const r = env.ID && req.headers.get('cookie') ? await env.ID.fetch('https://id.disserio.com/api/me', { headers: { cookie: req.headers.get('cookie') } }).then((x) => x.json()).catch(() => null) : null; return J({ pass: await accountPass(env.ADMIN_TOKEN, r?.user) }); } const id = await mailKey(b.mail || ''); if (b.code) { const pass = FRIENDS.has(id) ? await shop.code(id, b.code) : null; return pass ? J({ pass }) : J({ error: 'code' }, 403); } if (FRIENDS.has(id)) await shop.pass(id).catch(() => false); return J({ ok: true }); } // the same answer for every address
       const t = u.searchParams.get('t'); if (!(await goodPass(env.ADMIN_TOKEN, t))) return new Response('Ссылка не подходит или устарела', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
       return new Response(`<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Textavera</title><script>try{localStorage.setItem('tx-pass',${JSON.stringify(t)})}catch(e){}location.replace('/')</script>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });

@@ -10,7 +10,7 @@ for (const l of Object.keys(GD)) { if (!G2.LANGS.includes(l)) { delete GD[l]; co
 export const GUIDES = { cite: 'citation-generator', accuracy: 'ai-detector-accuracy', score: 'similarity-score', turnitin: 'turnitin-alternative', ...G2.SLUGS }, guided = (locales) => locales.filter((l) => GD[l]);
 const AI = { en: AE, ru: AR, ...(await loadWords(new URL('./ai/i18n/', import.meta.url))) };
 // A paid paper is processed on the server; the page, the answer about the text and the privacy page say so in every published language.
-for (const l of SRV) if (AI[l]) { const x = AI[l], s = srv(l); AI[l] = { ...x, ui: { ...x.ui, payP: s.auto }, faq: x.faq.map((q, i) => (i === 2 ? [q[0], `${q[1]} ${s.priv}`] : q)), privacy: [x.privacy[0], `${x.privacy[1]} ${s.priv}`, ...x.privacy.slice(2)] }; if (V2.V[l]) V2.V[l] = { ...V2.V[l], help: V2.V[l].help.map((q, i) => (i === 4 || i === 6 ? [q[0], `${q[1]} ${s.priv}`] : q)) }; }
+for (const l of SRV) if (AI[l]) { const x = AI[l], s = srv(l); AI[l] = { ...x, ui: { ...x.ui, payP: s.auto }, faq: x.faq.map((q, i) => (i === 2 ? [q[0], `${q[1]} ${s.priv}`] : q)), privacy: [x.privacy[0], `${x.privacy[1]} ${s.dev} ${s.priv}`, ...x.privacy.slice(2)] }; if (V2.V[l]) V2.V[l] = { ...V2.V[l], help: V2.V[l].help.map((q, i) => (i === 4 || i === 6 ? [q[0], `${q[1]} ${s.priv}`] : q)) }; }
 import { HINTS } from './engine/style.mjs';
 import * as V2 from './views.mjs';
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
