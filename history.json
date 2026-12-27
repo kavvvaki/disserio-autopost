@@ -2945,6 +2945,35 @@
    "palette": "blue",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-27T16:58+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Код не работает? Поможем",
+   "palette": "mint",
+   "service": "programmirovanie",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-27T17:06+00:00",
+   "task": "ig_story",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-20b",
+   "story_kind": "objection",
+   "style": "poster:top",
+   "service": "vkr-diplom",
+   "poster": {
+    "pal": "navy",
+    "pair": "condensed",
+    "layout": "top",
+    "render": 0
+   }
   }
  ],
  "photos": [
@@ -3204,7 +3233,8 @@
   "сайт приложение соцсети  ваш мост к клиентам",
   "маяк который привлекает клиентов",
   "запустите автопилот бренда",
-  "запусти мозг вашего бизнеса"
+  "запусти мозг вашего бизнеса",
+  "код не работает поможем"
  ],
  "cf_budget": {
   "day": "2026-12-27",
@@ -4994,6 +5024,17 @@
    "palette": "blue",
    "idea": "Цифровой маяк, который сам привлекает клиентов каждый день",
    "headline": "Запусти мозг вашего бизнеса"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "programmirovanie",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "mint",
+   "idea": "motion",
+   "headline": "Код не работает? Поможем"
   }
  ],
  "music": [
@@ -5017,6 +5058,7 @@
   "3b4580e1-1454-4b4c-a03a-e03bf4af0849",
   "76bf7404-d5bb-4acb-be4d-4df8c3d10bd0",
   "311ba94a-3222-4289-80a3-97edc841ebda",
-  "cafeace9-eb96-4459-8705-f4f246658804"
+  "cafeace9-eb96-4459-8705-f4f246658804",
+  "0ae059a5-5301-4fd6-b5af-46f003f9b20b"
  ]
 }
