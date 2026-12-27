@@ -271,3 +271,5 @@ form.contact textarea{width:100%;min-height:150px;background:var(--card);color:v
 .prose>.data{max-width:900px}
 .faq{max-width:1240px}
 .faq>*{max-width:820px}
+
+.fit-tabs2 table+p{margin-top:16px}.fit-tabs2{padding-top:28px}

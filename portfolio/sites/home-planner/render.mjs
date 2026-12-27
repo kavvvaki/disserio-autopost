@@ -295,7 +295,8 @@ function guide(ctx, g) {
 const DOORS = { metric: [60, 65, 70, 75, 80, 85, 90, 100], imperial: [24, 26, 28, 30, 32, 34, 36, 42] }, HALLS = { metric: [80, 90, 100, 110, 120, 140], imperial: [30, 36, 40, 44, 48, 54] };
 export function fitFacts(k, imp) {
   const dims = PRESETS.find((p) => p[0] === k)[1], cm = (v) => (imp ? v * 2.54 : v), un = (v) => (imp ? v / 2.54 : v), H = cm(imp ? 80 : 200);
-  const doors = DOORS[imp ? 'imperial' : 'metric'].map((w) => ({ w, r: throughDoor(dims, { w: cm(w), h: H }) })), halls = HALLS[imp ? 'imperial' : 'metric'].map((w) => ({ w, r: aroundCorner(dims, { a: cm(w), b: cm(w), h: 250 }) }));
+  const narrow = Math.min(...dims.flatMap((p, i) => dims.filter((_, j) => j !== i).filter((q) => q <= H - 1).map(() => p))); // the narrowest side that can face the door while another one fits its height
+  const doors = DOORS[imp ? 'imperial' : 'metric'].map((w) => { const r = throughDoor(dims, { w: cm(w), h: H }); return { w, r, side: r.ok ? cm(w) - 1 - narrow : 0 }; /* spare width: a table by width must not show the spare height */ }), halls = HALLS[imp ? 'imperial' : 'metric'].map((w) => ({ w, r: aroundCorner(dims, { a: cm(w), b: cm(w), h: 250 }) }));
   let min = 20; while (min < 260 && !throughDoor(dims, { w: min, h: H }).ok) min += .5; return { dims, doors, halls, min: Math.ceil(un(min) - 1e-9) };
 }
 function fitShell(ctx) { const { loc, L } = ctx, W = fitWords(loc), F = V2[loc].fit, imp = L.meta.units === 'imperial', u = imp ? 'in' : L.meta.cm, r = (cm) => Math.round(imp ? cm / 2.54 : cm); return { W, F, imp, u, size: (k) => `${PRESETS.find((p) => p[0] === k)[1].map(r).join(' × ')} ${u}`, r }; }
@@ -310,7 +311,7 @@ function fitPage(ctx, k) {
   const { loc } = ctx, { W, F, imp, u, size, r } = fitShell(ctx), x = F.presets[k], X = fitFacts(k, imp), v = { x, u, s: size(k) }, h1 = fill(W.title, v), desc = fill(W.desc, v), cr = [['Roomtrace', urls.home(loc)], [W.hub, urls.fitHub(loc)], [x]];
   const row = (w, ok, text) => `<tr class="st-${ok ? 'fits' : 'no'}"><td>${w} ${esc(u)}</td><td><span class="pill">${esc(text)}</span></td></tr>`, table = (a, b, rows) => `<table class="fit-table"><thead><tr><th>${esc(a)}</th><th>${esc(b)}</th></tr></thead><tbody>${rows}</tbody></table>`;
   const body = `<section class="page-hero wrap">${crumbs(cr)}<h1>${esc(h1)}</h1><p class="lead">${esc(fill(W.lead, v))}</p></section>
-<section class="wrap sec two-col"><div><h2>${esc(W.door)}</h2>${table(W.dw, W.res, X.doors.map(({ w, r: q }) => row(w, q.ok, fill(q.ok ? W.yes : W.no, { n: q.ok ? Math.floor(imp ? q.gap / 2.54 : q.gap) : Math.max(1, Math.ceil(imp ? q.miss / 2.54 : q.miss)), u }))).join(''))}<p><b>${esc(fill(W.min, { n: X.min, u }))}</b></p></div>
+<section class="wrap sec two-col fit-tabs2"><div><h2>${esc(W.door)}</h2>${table(W.dw, W.res, X.doors.map(({ w, r: q, side }) => row(w, q.ok, fill(q.ok ? W.yes : W.no, { n: q.ok ? Math.floor(imp ? side / 2.54 : side) : Math.max(1, Math.ceil(imp ? q.miss / 2.54 : q.miss)), u }))).join(''))}<p><b>${esc(fill(W.min, { n: X.min, u }))}</b></p></div>
 <div><h2>${esc(W.turn)}</h2>${table(W.cw, W.res, X.halls.map(({ w, r: q }) => row(w, q.ok, q.ok ? W.cy : W.cn)).join(''))}<p class="muted">${esc(F.note)}</p></div></section>
 ${fitBlock(ctx, k)}
 <section class="wrap sec"><h2>${esc(W.chk)}</h2><ul class="tips">${[W.c1, W.c2, W.c3].map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>
