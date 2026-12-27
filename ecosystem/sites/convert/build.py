@@ -10,7 +10,8 @@ from t_pairs import _P, _W  # noqa: E402
 E = kit.E
 UID = "convert"
 REVIEWED = {"ru", "en", "kk"}
-PAIR_LANGS = ["ru", "en", "kk"]   # страницы одного преобразования: язык добавляется вместе с текстами в t_pairs.py
+PAIR_LANGS = ["ru", "en", "kk", "de", "es"]   # страницы одного преобразования: язык добавляется вместе с текстами в t_pairs.py
+_PAIRS = {l: [p for p, v in _P.items() if l in v[5]] for l in PAIR_LANGS}   # на новом языке страница выходит только с готовым текстом
 LIB = ("docs", "pdfword", "pics", "worker", "light")
 FONT_DIR = os.path.join(HERE, "..", "..", "..", "portfolio", "sites", "textavera", "vendor", "fonts")
 PAGES = ["", "pdf", "image-format", "barcode"]
@@ -24,7 +25,7 @@ def records(u):
     pages = u.get("pages", {})
     out = {}
     for l in LANGS:
-        for p in PAGES + (list(_P) if l in PAIR_LANGS else []):
+        for p in PAGES + _PAIRS.get(l, []):
             out[kit.url(l, p)] = u.get("home") if (l == "ru" and not p) else pages.get("/".join(x for x in (l if l != "ru" else "", p) if x))
     return out
 
@@ -86,7 +87,7 @@ def formats(s, lang):
     chips = lambda l: "".join(f"<li>{x}</li>" for x in l)
     rows = ""
     for key, src, to in FORMATS:
-        links = "".join(f'<a href="{kit.url(lang, p)}">{E(label(p, lang))}</a>' for p, v in _P.items() if SEC[v[4]] == key) if lang in PAIR_LANGS else ""
+        links = "".join(f'<a href="{kit.url(lang, p)}">{E(label(p, lang))}</a>' for p, v in _P.items() if SEC[v[4]] == key and p in _PAIRS.get(lang, [])) if lang in PAIR_LANGS else ""
         extra = f'<p class="c-ops">+ {E(s["ops"])}</p>' if key == "g_pdf" else ""
         rows += f'<div class="c-frow"><h3>{E(s[key])}</h3><ul class="c-src">{chips(src)}</ul><span class="c-to" aria-hidden="true">→</span><div><ul class="c-dst">{chips(to)}</ul>{extra}</div>{f"<nav>{links}</nav>" if links else ""}</div>'
     return f"""<section class="c-formats" id="formats"><div class="c-sec-h"><h2>{E(s['formats_h'])}</h2><p>{E(s['formats_lead'])}</p></div><div class="c-ftab">{rows}</div></section>"""
@@ -94,7 +95,7 @@ def formats(s, lang):
 
 def pair_body(lang, slug):
     s, w = S[lang], _W[lang]; a, b, act, _, sec, tx = _P[slug]; keep, lose = tx[lang]; h1 = w[slug][0] if slug in w else w["h"].format(a=a, b=b)
-    same = [p for p, v in _P.items() if p != slug and (v[4] == sec or v[0] == a)]; same.sort(key=lambda p: (_P[p][0] != a, _P[p][1] != b, list(_P).index(p)))
+    same = [p for p in _PAIRS[lang] if p != slug and (_P[p][4] == sec or _P[p][0] == a)]; same.sort(key=lambda p: (_P[p][0] != a, _P[p][1] != b, list(_P).index(p)))
     rel = "".join(f'<a href="{kit.url(lang, p)}">{E(label(p, lang))}</a>' for p in same[:8])
     if slug in ("pdf-to-md", "pdf-to-jpg", "docx-to-md", "docx-to-html"): rel += f'<a href="https://textavera.disserio.com/{lang}/scan-to-word/">{E(s["scan"])}</a>'
     step2 = w["s2o"] if act in ("split", "merge") else w["s2"]
@@ -145,7 +146,7 @@ def build(d, u, page_indexable, tools=()):
     for lang in LANGS:
         s = S[lang]
         nav = [(kit.url(lang) + "#formats", s["nav_formats"]), (kit.url(lang, "pdf"), "PDF"), (kit.url(lang, "image-format"), s["g_pic"]), (kit.url(lang, "barcode"), s["nav_barcode"])]
-        for p in PAGES + (list(_P) if lang in PAIR_LANGS else []):
+        for p in PAGES + _PAIRS.get(lang, []):
             rel = kit.url(lang, p); pair = _P.get(p); w = _W.get(lang)
             title, desc = (w[p][1] if p in w else w["t"].format(a=pair[0], b=pair[1]), (w["d"].format(a=pair[0], b=pair[1], k=pair[5][lang][0]) if p not in w else pair[5][lang][0])[:200].rsplit(" ", 1)[0].rstrip(",:;") + "…") if pair else {"": (s["t_home"], s["d_home"]), "pdf": (s["pdf_t"], s["pdf_d"]), "image-format": (s["img_t"], s["img_d"]), "barcode": (s["bc_t"], s["bc_d"])}[p]
             ok = is_indexable(u, rel, page_indexable)
@@ -159,7 +160,7 @@ def build(d, u, page_indexable, tools=()):
                        else f'<script>window.__C={json.dumps({"s": {k: s[k] for k in ("bc_ok", "bc_bad")}}, ensure_ascii=False)}</script><script src="/assets/vendor/JsBarcode.all.min.js" defer></script><script src="/assets/barcode.js?v={ahash}" defer></script>')
             site["scripts_html"] = scripts
             html = kit.doc(site=site, lang=lang, path=p, title=title, desc=desc, body=pair_body(lang, p) if pair else page_body(s, lang, p), robots="index,follow" if ok else "noindex,nofollow",
-                           langs=[l for l in LANGS if l in PAIR_LANGS] if pair else LANGS, ahash=ahash, nav=nav, ld=ld, body_class="convert")
+                           langs=[l for l in LANGS if p in _PAIRS.get(l, [])] if pair else LANGS, ahash=ahash, nav=nav, ld=ld, body_class="convert")
             dd = os.path.join(d, rel.strip("/")); os.makedirs(dd, exist_ok=True)
             open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(html)
             out[rel] = ok
