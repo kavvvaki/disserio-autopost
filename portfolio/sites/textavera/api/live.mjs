@@ -2,6 +2,7 @@
 // Characters are counted only when a piece came back whole: with its references, quotations, numbers and chosen words in place.
 import { mask, unmask, numbers } from '../engine/keep.mjs';
 import { FREE, PART } from '../pay/plans.mjs';
+export const SPARE = ['@cf/qwen/qwen3-30b-a3b-fp8', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
 export const MODEL = '@cf/google/gemma-4-26b-a4b-it', PIECE = 2600;
 /** Neurons of a day: the account has 10 000 free ones and shares them with the translator of the sites. Beyond them the model answers with an error, not with a bill. */
 export const DAY = { all: 9000, free: 4000 };

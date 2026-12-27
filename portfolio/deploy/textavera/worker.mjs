@@ -3,7 +3,7 @@
 // Secrets ADMIN_TOKEN, TG_TOKEN and TG_CHAT are set by the deploy workflow; without them payments and the owner's access stay off.
 import { DurableObject } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
-import { ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, rewrite, sha } from '../../sites/textavera/api/live.mjs';
+import { ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha } from '../../sites/textavera/api/live.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
 const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
 export class Shop extends DurableObject {
@@ -23,13 +23,15 @@ export class Shop extends DurableObject {
   async pass(id) { const n = this.meter.used(`pass:${id.slice(0, 8)}`, this.meter.day()); const tell = this.tell(); if (n >= 5 || !tell || !this.env.ADMIN_TOKEN) return false; this.meter.add(`pass:${id.slice(0, 8)}`, this.meter.day(), 1); await tell(`Textavera: ваш бесплатный доступ без ограничений.\nОткройте на том устройстве, где будете работать:\n${SITE}/api/pass?t=${await makePass(this.env.ADMIN_TOKEN, id)}\nНе пересылайте эту ссылку.`); return true; }
 }
 const TOOLS = new Set('sim detector live phrase short expand simple trans grammar style refs compare cites repeats thesis struct goals methods figs terms norm topdf toword gost merge cut pull editor'.split(' '));
+/** The main model; when it is gone or overloaded the next open one answers. A used up daily allowance is not a reason to try the others. */
+async function run(env, x) { let last; for (const m of [MODEL, ...SPARE]) try { return await env.AI.run(m, x); } catch (e) { last = e; if (/\b(?:4006|3036)\b|neurons|daily free/i.test(String(e?.message))) break; console.log('model', m, String(e?.message).slice(0, 120)); } throw last; }
 async function live(req, env, shop) {
   const a = ask(await req.json().catch(() => null)); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503);
   const id = req.headers.get('x-order'), key = req.headers.get('x-key'); let kind = 'free', who = (await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24), size = 0;
   if (await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass'))) { kind = 'pass'; who = 'pass'; } else if (id && key) { const o = await shop.order(id, key); if (!o) return J({ error: 'unpaid' }, 402); kind = 'order'; who = id; size = o.size; }
   const t = await shop.take({ kind, who, n: a.n, size, mode: a.mode }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
-  try { const { out, used } = await rewrite((x) => env.AI.run(MODEL, x), a), back = out.reduce((n, x, i) => n + (x.ok ? 0 : a.lines[i].length), 0); await shop.give({ kind, who, day: t.day, back, est: t.est, used }); await shop.count(`live:${a.mode}`); return J({ out, left: t.left === null ? null : t.left + back }); }
-  catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); await shop.count('err:model'); console.log('live', String(e?.message).slice(0, 160)); return J({ error: 'busy' }, 503); }
+  try { const { out, used } = await rewrite((x) => run(env, x), a), back = out.reduce((n, x, i) => n + (x.ok ? 0 : a.lines[i].length), 0); await shop.give({ kind, who, day: t.day, back, est: t.est, used }); await shop.count(`live:${a.mode}`); return J({ out, left: t.left === null ? null : t.left + back }); }
+  catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); await shop.count('err:model'); const m = String(e?.message || ''), code = +(m.match(/\b(\d{4})\b/)?.[1] || 0), quota = code === 4006 || code === 3036 || /neurons|daily free/i.test(m); console.log('live', m.slice(0, 160)); await shop.count(quota ? 'err:quota' : `err:code-${code}`); return J({ error: quota ? 'limit' : 'busy', code }, quota ? 402 : 503); }
 }
 export default {
   async fetch(req, env) {
