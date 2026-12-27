@@ -2917,6 +2917,34 @@
    "palette": "coral",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-27T14:48+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Запустите автопилот бренда",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-27T14:50+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Запусти мозг вашего бизнеса",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "blue",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3174,7 +3202,9 @@
   "клиенттер жарқылдайды автоматты түрде",
   "автопилот вашего бренда",
   "сайт приложение соцсети  ваш мост к клиентам",
-  "маяк который привлекает клиентов"
+  "маяк который привлекает клиентов",
+  "запустите автопилот бренда",
+  "запусти мозг вашего бизнеса"
  ],
  "cf_budget": {
   "day": "2026-12-27",
@@ -4942,6 +4972,28 @@
    "palette": "coral",
    "idea": "Маяк, который сам привлекает клиентов к вашему бизнесу",
    "headline": "Маяк, который привлекает клиентов"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "render3d",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Цифровой маяк, который сам привлекает клиентов",
+   "headline": "Запустите автопилот бренда"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "blue",
+   "idea": "Цифровой маяк, который сам привлекает клиентов каждый день",
+   "headline": "Запусти мозг вашего бизнеса"
   }
  ],
  "music": [
