@@ -188,16 +188,16 @@
   "uid": "convert",
   "host": "convert.disserio.com",
   "title": "Документы",
-  "lead": "PDF: объединить, разделить, повернуть, в картинки и обратно; форматы изображений; штрихкоды.",
+  "lead": "Конвертер файлов: Word, PDF, Markdown, EPUB, FB2, Excel, CSV, JSON, HEIC, SVG; сжать, объединить и разделить PDF; штрихкоды.",
   "i18n": {
    "title_en": "Documents",
    "title_kk": "Құжаттар",
-   "en": "PDF merge, split, rotate, to images and back; image formats; barcodes.",
-   "kk": "PDF біріктіру, бөлу, бұру, суретке және кері; сурет пішімдері; штрихкодтар."
+   "en": "File converter: Word, PDF, Markdown, EPUB, FB2, Excel, CSV, JSON, HEIC, SVG; compress, merge and split PDF; barcodes.",
+   "kk": "Файл түрлендіргіш: Word, PDF, Markdown, EPUB, FB2, Excel, CSV, JSON, HEIC, SVG; PDF сығу, біріктіру, бөлу; штрихкодтар."
   },
   "services": 0,
-  "tools_live": 4,
-  "tools_working": 0,
+  "tools_live": 6,
+  "tools_working": 2,
   "tools_partial": 4,
   "tools_total": 10
  },

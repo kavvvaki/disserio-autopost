@@ -1,0 +1,7 @@
+{
+  "name": "disserio-convert-src",
+  "private": true,
+  "type": "module",
+  "description": "Only for bundle.mjs: npm ci here, then node bundle.mjs. The results in ../assets/lib are committed, so the site is built without npm.",
+  "dependencies": { "@bjorn3/browser_wasi_shim": "0.4.2", "fzstd": "0.1.1", "libheif-js": "1.23.7", "utif2": "4.1.0" }
+}
