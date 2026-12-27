@@ -486,3 +486,4 @@ h1{font:700 clamp(34px,4.6vw,58px)/1.08 var(--fh);letter-spacing:-.02em}
 .rupay a{flex:none;color:var(--navy);background:var(--acc);font-weight:700;border-radius:99px;padding:12px 18px;min-height:44px;text-decoration:none}.rupay a:hover{filter:brightness(1.08)}.rupay a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cta-band .rupay{grid-column:1/-1;flex-basis:100%}
 @media (max-width:700px){.rupay{flex-wrap:wrap;padding:14px}.rupay p{flex:1 1 200px}.rupay a{flex:1 1 100%;text-align:center}}
+.hero-calc .rupay{margin-top:18px;padding:18px 32px}.hero-calc .rupay p{font-size:18px}.hero-calc .rupay i{font-size:16px;padding:7px 15px}@media (max-width:700px){.hero-calc .rupay{padding:16px}}

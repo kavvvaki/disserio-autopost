@@ -428,15 +428,15 @@ def ru_pay(lang):
     """Оплата из России: карта МИР, ВТБ, криптовалюта (владелец, 27.12.2026). Реквизиты только в переписке, на сайте их нет."""
     if lang != 'ru':
         return ''
-    txt = 'Здравствуйте! Я из России. Подскажите, как оплатить: картой МИР, на ВТБ или криптовалютой?'
-    return f'<div class="rupay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M7 15h4"/></svg><p><b>Вы из России? Оплатить можно</b><span><i>картой МИР</i><i>переводом на ВТБ</i><i>криптовалютой</i></span></p><a href="{wa(txt)}" target="_blank" rel="noopener" data-ev="ru_pay_whatsapp">Узнать, как оплатить</a></div>'
+    txt = 'Здравствуйте! Я из России. Подскажите, как оплатить: криптовалютой, картой МИР или на ВТБ?'
+    return f'<div class="rupay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M7 15h4"/></svg><p><b>Для граждан России есть оплата</b><span><i>криптовалютой</i><i>картой МИР</i><i>переводом на ВТБ</i></span></p><a href="{wa(txt)}" target="_blank" rel="noopener" data-ev="ru_pay_whatsapp">Узнать, как оплатить</a></div>'
 
 
 def text_tools(lang):
     """Четыре функции Textavera в самом верху главной (владелец, 27.12.2026)."""
     h, p, items = TX[lang]
     cards = ''.join(f'<a class="txt" href="https://textavera.disserio.com/{lang}/{slug}/" data-ev="textavera_{k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TX_I[k]}</svg><b>{E(a)}</b><span>{E(b)}</span></a>' for k, slug, a, b in items)
-    return f'<div class="wrap txts"><p class="txts-h"><b>{E(h)}.</b> {E(p)}</p><div class="txts-g">{cards}</div>{ru_pay(lang)}</div>'
+    return f'<div class="wrap txts"><p class="txts-h"><b>{E(h)}.</b> {E(p)}</p><div class="txts-g">{cards}</div></div>'
 
 
 def hero_cta(lang, ctx=''):
@@ -642,7 +642,7 @@ def home(lang):
 {hero_cta(lang)}<ul class="trust">{trust}</ul></div>
 {hero_art(lang)}
 </div>
-<div class="wrap hero-calc calc-fold"><details><summary><b>{E(t['calc_h'])}</b><span>{E(t['calc_p'])}</span></summary>{form_block(lang)}</details></div></section>
+<div class="wrap hero-calc calc-fold"><details><summary><b>{E(t['calc_h'])}</b><span>{E(t['calc_p'])}</span></summary>{form_block(lang)}</details>{ru_pay(lang)}</div></section>
 {showcase(lang, r)}
 {tasks_block(lang, r)}
 <section class="wrap sec" id="uslugi"><p class="kicker">{t['svc_k']}</p><h2 class="h2">{t['svc_h']}</h2><div class="grid">{''.join(svc_card(x, r, lang) for x in SERVICES)}</div></section>
