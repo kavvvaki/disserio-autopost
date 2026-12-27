@@ -25,7 +25,7 @@ function example() {
 const live = () => D.res.spans.map((s, i) => ({ ...s, i })).filter((s) => !D.off.includes(s.id) && (opt.short || s.w >= 10) && !D.edits.some((e) => e.a < s.b && e.b > s.a));
 function shares(list = live()) { let t = 0, c = 0; for (const s of list) if (s.kind === 'cited') c += s.n; else t += s.n; const p = (n) => Math.round(n / D.res.size * 1000) / 10, x = { taken: p(t), cited: opt.cited ? p(c) : 0 }; x.own = Math.max(0, Math.round((100 - x.taken - x.cited) * 10) / 10); return x; }
 const shareOf = (id, list) => Math.round(list.filter((s) => s.id === id).reduce((a, s) => a + s.n, 0) / D.res.size * 1000) / 10;
-const typeOf = (s) => (s.kind === 'cited' ? 'cited' : !quoteOf(s) ? 'phrase' : s.w < 10 ? 'common' : 'exact'), quoteOf = (s) => (D.res.at?.[s.id] || []).find((q) => q.a < s.b && q.b > s.a);
+const typeOf = (s) => (s.kind === 'cited' ? 'cited' : s.near ? 'near' : !quoteOf(s) ? 'phrase' : s.w < 10 ? 'common' : 'exact'), quoteOf = (s) => (D.res.at?.[s.id] || []).find((q) => q.a < s.b && q.b > s.a);
 
 /* ---------- the document ---------- */
 /** Word by word while most words stay; a sentence written anew is shown whole, otherwise nobody can read it. */

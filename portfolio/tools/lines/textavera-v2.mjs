@@ -23,3 +23,6 @@ export const LINES = {
   ro: { priv: 'Numărăm de câte ori este folosit fiecare instrument, în ce limbă și din ce țară. Textele, numele fișierelor și adresele persoanelor nu ajung niciodată în aceste contoare.' },
   cs: { priv: 'Počítáme, kolikrát se každý nástroj použije, v jakém jazyce a z jaké země. Texty, názvy souborů a adresy lidí se do těchto počítadel nikdy nedostanou.' },
 };
+
+/* second pass */
+SAME.push(...["pages.merge.facts.0.0", "pages.merge.facts.1.0", "fm.apa", "file.rangePh", "ed.word", "ed.pdf", "lab.sec", "lab.min", "ed.auto", "fm.gost"]);

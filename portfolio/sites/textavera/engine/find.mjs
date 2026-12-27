@@ -25,6 +25,9 @@ export const LIBS = {
 };
 const COMMON = 40; // a phrase that stands in more works than this is a common expression, not a borrowing
 
+/** A crude root, and how many roots two sentences share: a retelling keeps the words and changes their order and endings. */
+const root = (w) => w.slice(0, w.length > 8 ? 6 : 4), roots = (l) => new Set(l.filter((x) => x.w.length > 3).map((x) => root(x.w)));
+export const LIKE = .62; export const alike = (a, b) => { if (a.size < 6 || b.size < 6) return 0; let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n); };
 /** The check. on(progress) is called as it goes; stop() may end it early. Returns matches by word, sources and the three shares. */
 export async function check(text, { fetch: f, libs = LIBS, lang = language(text), on = () => {}, stop = () => false, web = null, depth = 1, mine = [] } = {}) {
   const P = parts(text), all = words(text), ws = all.filter((x) => x.a < P.body), cjk = spaceless(text), min = cjk ? 14 : 7, freq = new Map(); for (const x of ws) freq.set(x.w, (freq.get(x.w) || 0) + 1);
@@ -34,19 +37,22 @@ export async function check(text, { fetch: f, libs = LIBS, lang = language(text)
   // the longest sentences of every stretch of the paper first, so that a short check still covers all of it
   const order = []; const step = Math.max(1, Math.round(sent.length / 24)); for (let k = 0; k < step; k++) for (let i = 0; i < sent.length; i += step) { const g = sent.slice(i, i + step).sort((a, b) => (b.to - b.from) - (a.to - a.from)); if (g[k]) order.push(g[k]); }
   const total = order.length, at = {}; let done = 0, seen = 0; const text1 = async (lib, h) => { const t = await lib.text(f, h); return both(h, t); };
-  const both = (h, t) => { const w = words(t); let n = 0; for (const [a, b] of overlap(ws, w, min)) { const m = mark(h, a, b); if (m) { const e = excerpt(ws.slice(a, b), w, t); if (e) (at[h.id] ||= []).push({ a: ws[a].a, b: ws[b - 1].b, ...e }); } n += m; } return n; };
+  const seenText = new Map(), nears = []; const both = (h, t) => { if (!seenText.has(h.id)) seenText.set(h.id, { h, t }); const w = words(t); let n = 0; for (const [a, b] of overlap(ws, w, min)) { const m = mark(h, a, b); if (m) { const e = excerpt(ws.slice(a, b), w, t); if (e) (at[h.id] ||= []).push({ a: ws[a].a, b: ws[b - 1].b, ...e }); } n += m; } return n; };
   const one = async (x) => { let was = false; const p = phrase(ws.slice(x.from, x.to), freq, cjk ? 14 : 8); if (!p) return; const q = cjk ? text.slice(p[0].a, p.at(-1).b) : p.map((y) => y.w).join(' '), a = ws.indexOf(p[0]);
     await Promise.all(use.map(async ([k, lib]) => { if (hit.slice(a, a + p.length).every((y) => y !== null)) { was = true; return; } if ((failed[k] || 0) >= 4 || (asked[k] || 0) >= lib.per * depth) return; asked[k] = (asked[k] || 0) + 1;
       try { let r = await lib.ask(f, q, lang); was = true; if (!r.n && lib.full && !cjk && x.to - x.from >= 14 && asked[k] < lib.per * depth) { const p2 = phrase([ws.slice(x.from, a), ws.slice(a + p.length, x.to)].sort((m, n) => n.length - m.length)[0], freq); if (p2) { asked[k]++; r = await lib.ask(f, p2.map((y) => y.w).join(' '), lang); } } /* half of a long sentence may be the author's own */ if (!r.n || !r.hits.length) return; if (lib.full) { for (const h of r.hits.slice(0, 2)) if (!src.has(h.id)) await text1(lib, h); } else if (r.n <= COMMON) { const { abstract, ...h } = r.hits[0]; if (abstract && !src.has(h.id)) { const t = []; for (const [w, at] of Object.entries(abstract)) for (const i of at) t[i] = w; both(h, t.join(' ')); }
           const rest = [ws.slice(x.from, a), ws.slice(a + p.length, x.to)].sort((m, n) => n.length - m.length)[0]; mark(h, a, a + p.length); if (lib.holds && rest.length >= 6 && asked[k] < lib.per * depth) { asked[k]++; const p2 = phrase(rest, freq, 7); if (await lib.holds(f, h, p2.map((y) => y.w).join(' '))) mark(h, x.from, x.to); } } } catch { failed[k] = (failed[k] || 0) + 1; } })); if (was) seen++; };
   for (const m of mine) { const { text: t, ...h } = m; both({ lib: 'mine', ...h }, t); }
   const queue = [...order]; await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length && !stop()) { await one(queue.shift()); done++; on({ done, total, found: src.size }); } }));
-  return result({ text, ws, hit, src, P, lang, asked, failed, checked: seen, total, at });
+  // close wording: sentences that the exact search left alone against the sentences of the sources already opened
+  if (!cjk) { const S = [...seenText.values()].slice(0, 60).flatMap(({ h, t }) => sentences(t.slice(0, 200000)).map((x) => ({ h, t: x.t, r: roots(words(x.t)) })).filter((x) => x.r.size >= 6)), by = new Map(); S.forEach((x, i) => { for (const r of x.r) (by.get(r) || by.set(r, []).get(r)).push(i); });
+    for (const x of sent) { if (hit.slice(x.from, x.to).filter((y) => y !== null).length > (x.to - x.from) * .4) continue; const r = roots(ws.slice(x.from, x.to)), c = new Map(); for (const k of r) for (const i of by.get(k) || []) c.set(i, (c.get(i) || 0) + 1); let best = null, top = LIKE; for (const [i, n] of c) { if (n < 5) continue; const v = alike(r, S[i].r); if (v >= top) { top = v; best = S[i]; } } if (best && mark(best.h, x.from, x.to)) { nears.push([ws[x.from].a, ws[x.to - 1].b]); (at[best.h.id] ||= []).push({ a: ws[x.from].a, b: ws[x.to - 1].b, pre: '', hit: best.t, post: '' }); } } }
+  return result({ text, ws, hit, src, P, nears, lang, asked, failed, checked: seen, total, at });
 }
 /** Shares of the checked text: borrowed without a reference, quoted or referenced, the author's own. */
-export function result({ text, ws, hit, src, P, ...rest }) {
+export function result({ text, ws, hit, src, P, nears = [], ...rest }) {
   const inside = (list, x) => list.some(([a, b]) => x.a >= a && x.b <= b); let own = 0, cite = 0, take = 0; const spans = [];
-  ws.forEach((x, i) => { const n = x.b - x.a, ok = inside(P.quotes, x) || inside(P.cited, x), id = hit[i], kind = id ? (ok ? 'cited' : 'taken') : 'own'; if (kind === 'own') own += n; else if (kind === 'cited') cite += n; else take += n; if (id) { const l = spans.at(-1); if (l && l.id === id && l.kind === kind && l.i === i - 1) { l.b = x.b; l.i = i; l.n += n; l.w++; } else spans.push({ a: x.a, b: x.b, id, kind, i, n, w: 1 }); } });
+  ws.forEach((x, i) => { const n = x.b - x.a, ok = inside(P.quotes, x) || inside(P.cited, x), id = hit[i], kind = id ? (ok ? 'cited' : 'taken') : 'own'; if (kind === 'own') own += n; else if (kind === 'cited') cite += n; else take += n; if (id) { const l = spans.at(-1), near = nears.some(([a, b]) => x.a >= a && x.b <= b); if (l && l.id === id && l.kind === kind && !!l.near === near && l.i === i - 1) { l.b = x.b; l.i = i; l.n += n; l.w++; } else spans.push({ a: x.a, b: x.b, id, kind, i, n, w: 1, ...(near ? { near } : {}) }); } });
   const sum = own + cite + take || 1, pc = (n) => Math.round(n / sum * 1000) / 10; const sources = [...src.values()].map((s) => ({ ...s, share: pc(ws.reduce((a, x, i) => a + (hit[i] === s.id ? x.b - x.a : 0), 0)) })).filter((s) => s.share > 0).sort((a, b) => b.share - a.share);
   const t = pc(take), c = pc(cite); return { ...rest, words: ws.length, size: sum, taken: t, cited: c, own: Math.round((100 - t - c) * 10) / 10, spans: spans.map(({ i, ...s }) => s), sources, refs: P.refs };
 }
