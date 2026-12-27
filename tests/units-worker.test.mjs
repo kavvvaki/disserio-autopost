@@ -116,3 +116,10 @@ test("в сборке нет файлов больше 25 МиБ (иначе Clo
   const sha = (b) => createHash("sha256").update(b).digest("hex");
   assert.equal(sha(all), sha(readFileSync(new URL("../ecosystem/sites/images/assets/cutout/isnet.onnx", import.meta.url))));
 });
+test("/ru/… ведёт на русскую страницу в корне, если она есть", async () => {
+  const has = (list) => ({ ...env, ASSETS: { fetch: async (q) => new Response("x", { status: list.includes(new URL(q.url).pathname) ? 200 : 404 }) } }), go = (u, e) => worker.fetch(new Request(u), e);
+  const e = has(["/convert.disserio.com/index.html", "/convert.disserio.com/pdf/index.html"]);
+  for (const [a, b] of [["/ru/", "/"], ["/ru/pdf/", "/pdf/"], ["/convert.disserio.com/ru/index.html", "/"], ["/convert.disserio.com/ru/pdf/index.html", "/pdf/"]]) { const r = await go(`https://convert.disserio.com${a}`, e); assert.equal(r.status, 301, a); assert.equal(r.headers.get("location"), `https://convert.disserio.com${b}`); }
+  assert.equal((await go("https://convert.disserio.com/ru/net/", e)).status, 404);
+  assert.equal((await go("https://images.disserio.com/ru/", has(["/images.disserio.com/ru/index.html"]))).status, 200);
+});
