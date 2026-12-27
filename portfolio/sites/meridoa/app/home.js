@@ -1,12 +1,15 @@
 import { C, $, $$, fill, nf, esc, get, world, combo, card, url, wx, calm } from './base.js';
 import { stage } from './stage.js';
 import { sky } from './sky.js';
+import { go } from './go.js';
 import { risks, blind } from '../engine/smart.mjs';
 import { unpack } from '../engine/plan.mjs';
 const H = C.hero, qm = +new URLSearchParams(location.search).get('m'), S = { m: qm >= 1 && qm <= 12 ? qm - 1 : new Date().getMonth(), want: 'mild' }, K = { cool: 0, mild: 1, hot: 2 };
 sky($('#sky'));
 const G = stage($('#earth'), { rad: innerWidth < 1021 ? 0.86 : Math.min(0.84, ($('#earth').clientWidth - 160) / $('#earth').clientHeight * 1.08), month: S.m, hour: 11, yaw: 0.35, pit: 0.28, onpin: () => {} });
+const GO = go(), goOf = (c) => ({ id: c.id, n: c.n, q: c.en, y: c.a ? new Intl.DisplayNames(['en'], { type: 'region' }).of(c.a) : '', to: C.air[c.id] || '', parts: c.parts });
 world().then((L) => {
+  combo($('#go-c'), L.filter((c) => !c.x).map((c) => ({ ...c, sub: c.land })), (x) => GO.set(goOf(x)));
   const top = (m, want, n) => L.filter((c) => c.parts && !c.x && !risks(c, m).length).map((c) => [c, c.parts[K[want]][m * 3 + 1]]).sort((a, b) => b[1] - a[1] || b[0].s - a[0].s).slice(0, n);
   const spread = (R, n) => { const o = []; for (const x of R) { if (o.every(([c]) => Math.hypot(c.lat - x[0].lat, (c.lon - x[0].lon) * Math.cos(c.lat / 57.3)) > 9)) o.push(x); if (o.length >= n) break; } return o; };
   const draw = (fast) => { const m = Math.floor(S.m + 0.5) % 12; if (draw.m === m && draw.w === S.want) return; draw.m = m; draw.w = S.want; $('#when').textContent = `${C.mIn[m]}?`; $$('[data-mo]').forEach((e) => { e.textContent = fill(e.dataset.mo, { m: C.mIn[m] }); }); $$('#months span').forEach((s, i) => s.classList.toggle('on', i === m)); $('#month').setAttribute('aria-valuetext', C.mo[m]);
