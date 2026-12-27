@@ -29,14 +29,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const ABOUT = {
   gamenexus: 'GameNexus, a free site that helps people pick video games and board games for tonight (charts, deals, mini-games, board-game tables with friends, a one-time Pro upgrade)',
+  meridoa: 'Meridoa, a free travel planner: when and where to go by month, weather of ten past years, sea, prices, safety, routes, flights and hotels at partners. It is not a game and not a forecast. "mIn" are twelve months as they stand after a place ("in January"), "ms" are the shortest usual names of months. {c} is the name of a place or a country in the nominative case, {m} a month from "mIn", {a} and {b} numbers or dates: build sentences so that no wrong grammatical case appears, a colon helps. Address the reader the way travel sites of this language do. Legal and payment sentences must stay exact',
   pastimo: 'Pastimo, a free site that helps people choose a hobby they will keep: a six-question match, honest start costs, starter kits and a 30-day plan for each hobby. Texts include hobby names, short descriptions, kit items and plan steps; translate hobby names with the usual name in that language',
 };
 const SYSTEM = (lang) => `You translate the interface and content of ${ABOUT[site] || site}.
 Translate every value of the JSON object from English into ${lang}. Return a JSON object with exactly the same keys.
 Rules:
-- Natural, friendly, short UI language a native gamer would write; not literal, not formal. Keep button labels short.
+- Natural, friendly, short UI language a native speaker would write; not literal, not formal. Keep button labels short.
 - Keep every {placeholder} exactly as is (same braces and name). Keep HTML tags, URLs, emoji and punctuation symbols like → as they are.
-- Do not translate brand and product names: Pastimo, GameNexus, Steam, PlayStation, Xbox, Switch, Pro, Kaspi, Paddle, Discord, Google, Wikidata, BoardGameGeek, Wikimedia Commons, Instant Gaming, CC0, CC BY-SA.
+- Do not translate brand and product names: Meridoa, Meridoa Plus, Aviasales, Trip.com, Booking.com, Tiqets, WeGoTrip, Airalo, AirHelp, Amazon, NASA POWER, NOAA, World Bank, Pastimo, GameNexus, Steam, PlayStation, Xbox, Switch, Pro, Kaspi, Paddle, Discord, Google, Wikidata, BoardGameGeek, Wikimedia Commons, Instant Gaming, CC0, CC BY-SA.
 - Use the usual gaming terms of that language (for genres such as roguelike, use the term players actually use).
 - Values that are only a symbol, number or code stay unchanged.`;
 

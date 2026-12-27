@@ -45,7 +45,7 @@ jobs:
           fi
           IFS=, read -ra A <<< "$LOCS"
           for part in "${A[@]}"; do
-            node tools/i18n/translate.mjs gamenexus "$part" || echo "failed: $part"
-            git add sites/gamenexus/i18n
-            git diff --cached --quiet || { git commit -qm "GameNexus: machine translation $part (for review)"; git push -q origin HEAD:$BR; }
+            node tools/i18n/translate.mjs "$SITE" "$part" || echo "failed: $part"
+            git add "sites/$SITE/i18n"
+            git diff --cached --quiet || { git commit -qm "$SITE: machine translation $part (for review)"; git push -q origin HEAD:$BR; }
           done
