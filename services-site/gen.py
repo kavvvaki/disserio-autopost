@@ -693,7 +693,6 @@ def service_pages(lang):
             ch = ''.join(f'<a class="chip" href="{y[0]}/">{E(y[2])}</a>' for y in specs)
             spec_links = f'<section class="wrap sec"><p class="kicker">Специальности</p><h2 class="h2">По вашему направлению</h2><div class="chips">{ch}</div></section>'
         kws = seo_kw.for_service(x['slug'], 40) if lang == 'ru' else []
-        popular = (f'<section class="wrap sec"><p class="kicker">Запросы</p><h2 class="h2">Часто ищут</h2><div class="chips">' + ''.join(f'<span class="chip">{E(k)}</span>' for k in kws[:16]) + '</div></section>') if kws else ''
         related = ''.join(f'<a class="task" href="{r}{PREFIX[lang]}uslugi/{o["slug"]}/">{E(o[lang]["name"])}</a>' for o in SERVICES if o['slug'] != x['slug'])
         body = f'''{page_hero(lang, t['service'], h1, lead, name, facts_box(lang, x['price'], x['days']))}
 {guarantees_block(lang, compact=True)}
@@ -710,7 +709,6 @@ def service_pages(lang):
 {faq}
 {seo_long.week_topics(sys.modules[__name__], lang, x, r)}
 {seo_long.long_text(sys.modules[__name__], lang, x, r)}
-{popular}
 <section class="wrap sec"><p class="kicker">{t['related']}</p><div class="tasks">{related}</div></section>
 {cta_band(lang, name)}'''
         sch = {'@context': 'https://schema.org', '@type': 'Service', 'name': name, 'description': lead[:300], 'provider': {'@type': 'ProfessionalService', 'name': BRAND, 'url': BASE},
