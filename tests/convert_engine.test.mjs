@@ -20,3 +20,12 @@ test("движок на месте, ни один файл не больше 25 
 test("новые строки есть на всех языках", () => { const J = (l) => { const s = read(`i18n/${l}.mjs`); return JSON.parse(s.slice(s.indexOf("export default") + 14).trim().replace(/;$/, "")).S; }, en = J("en"); for (const l of ["de", "es", "fr", "it", "pl", "pt", "tr", "uk"]) for (const k of Object.keys(en)) { const v = J(l)[k]; assert.ok(v, `${l}.${k}`); assert.deepEqual((v.match(/\{\w+\}/g) || []).sort(), (en[k].match(/\{\w+\}/g) || []).sort(), `${l}.${k}`); } });
 test("старый Excel .xls: текст, большие числа, даты, дроби; мусор не роняет страницу", () => { const b = readFileSync(new URL("fixtures/old-excel.xls", import.meta.url)), S = xls(b.buffer.slice(b.byteOffset, b.byteOffset + b.length));
   assert.deepEqual(S[0].rows, [["Имя", "Код", "Дата", "Доля"], ["Иван", 5, "2026-12-27", 0.5], ["Айгүл", 7000000000, "2026-01-02", -3.25]]); assert.throws(() => xls(new ArrayBuffer(600))); });
+test("ODS на выходе: числа, даты, да/нет и несколько листов читаются обратно", async () => {
+  const sheets = [{ name: "Данные", rows: [["Имя", "Сумма", "Дата", "Оплачено"], ["Иван; сын", 1500.5, "2026-12-27", true], ["Айгүл", 0, "2026-01-05 10:05", false]] },
+                  { name: "Данные", rows: [["Код"], ["007"]], text: true }];
+  const back = await T.ods(await (await T.toOds(sheets)).arrayBuffer());
+  assert.equal(back.length, 2); assert.notEqual(back[0].name, back[1].name);
+  assert.deepEqual(back[0].rows[1], ["Иван; сын", 1500.5, "2026-12-27", true]);
+  assert.deepEqual(back[0].rows[2], ["Айгүл", 0, "2026-01-05 10:05", false]);
+  assert.deepEqual(back[1].rows, [["Код"], ["007"]]);
+});

@@ -155,6 +155,18 @@ _P = {
  "ru": ("Запятая, точка с запятой или табуляция определяются сами, русские буквы не ломаются. Числа становятся числами, а номера с нулём впереди остаются текстом: 007 не превратится в 7.", "Даты остаются такими, как записаны в CSV: мы не гадаем, где день, а где месяц."),
  "en": ("Comma, semicolon or tab is detected, letters do not break. Numbers become numbers, while codes with a leading zero stay text: 007 does not turn into 7.", "Dates stay as they are written in the CSV: we do not guess which part is the day."),
  "kk": ("Үтір, нүктелі үтір не табуляция өзі анықталады, әріптер бұзылмайды. Сандар сан болады, нөлден басталатын кодтар мәтін болып қалады: 007 саны 7 болмайды.", "Күндер CSV-дегі күйінде қалады: күн мен айды болжамаймыз.")}),
+"xlsx-to-ods": ("Excel", "ODS", "to:ods", ".xlsx,.xlsm,.xls,.csv,.tsv,.json", "tab", {
+ "ru": ("Таблица для LibreOffice Calc и Google Таблиц: листы, числа, даты и да/нет сохраняются, первая строка выделяется жирным.", "Формулы заменяются их результатами, цвета и графики не переносятся."),
+ "en": ("A spreadsheet for LibreOffice Calc and Google Sheets: sheets, numbers, dates and yes/no are kept, the first row is bold.", "Formulas are replaced by their results; colours and charts are not carried over."),
+ "kk": ("LibreOffice Calc пен Google Кестелеріне арналған кесте: парақтар, сандар, күндер мен иә/жоқ сақталады, бірінші жол қалың.", "Формулалар нәтижесімен ауысады, түстер мен графиктер көшірілмейді.")}),
+"ods-to-xlsx": ("ODS", "Excel", "to:xlsx", ".ods", "tab", {
+ "ru": ("Файл LibreOffice Calc становится обычным .xlsx: все листы, числа и даты на месте, ширина столбцов подбирается.", "Формулы заменяются результатами, оформление и графики не переносятся."),
+ "en": ("A LibreOffice Calc file becomes a plain .xlsx: every sheet, number and date is there, column widths are picked for you.", "Formulas are replaced by results; styling and charts are not carried over."),
+ "kk": ("LibreOffice Calc файлы кәдімгі .xlsx болады: барлық парақ, сан мен күн орнында, баған ені таңдалады.", "Формулалар нәтижемен ауысады, безендіру мен графиктер көшірілмейді.")}),
+"csv-to-ods": ("CSV", "ODS", "to:ods", ".csv,.tsv,.json", "tab", {
+ "ru": ("Разделитель определяется сам, числа становятся числами, а коды с нулём впереди остаются текстом. Открывается в LibreOffice Calc и Google Таблицах.", "Даты остаются как в файле: мы не гадаем, где день, а где месяц."),
+ "en": ("The separator is detected, numbers become numbers and codes with a leading zero stay text. Opens in LibreOffice Calc and Google Sheets.", "Dates stay as written in the file: we do not guess which part is the day."),
+ "kk": ("Бөлгіш өзі анықталады, сандар сан болады, нөлден басталатын кодтар мәтін болып қалады. LibreOffice Calc пен Google Кестелерінде ашылады.", "Күндер файлдағы күйінде қалады: күн мен айды болжамаймыз.")}),
 "xlsx-to-csv": ("Excel", "CSV", "to:csv", ".xlsx,.xlsm,.xls,.ods", "tab", {
  "ru": ("Каждый лист отдельным файлом, даты в виде 2026-12-27, вместо формул их результаты. Открывается в Excel без «кракозябр».", "Цвета, объединённые ячейки и графики в CSV не существуют. Старый .xls 1997–2003 годов читается тоже."),
  "en": ("Every sheet as its own file, dates as 2026-12-27, results in place of formulas. Opens in Excel with the right letters.", "Colours, merged cells and charts do not exist in CSV. An old .xls of 1997–2003 is read too."),
