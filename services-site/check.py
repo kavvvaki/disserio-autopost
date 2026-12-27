@@ -115,6 +115,10 @@ if '--update-expected' in sys.argv and not errors:
     json.dump({'html': len(files), 'min_html': min_html, 'max_drop': max_drop}, open(EXPECTED, 'w', encoding='utf-8'), indent=1)
     print('expected_pages.json обновлён')
 print(f'HTML: {len(files)}; ошибок: {len(errors)}; предупреждений: {len(warns)}')
+# Бесплатный тариф Workers: до 20 000 файлов на сайт. Запас нужен, чтобы сайт работал и без платного тарифа.
+n_files = sum(len(f) for _, _, f in os.walk(SITE))
+if n_files >= 19900: errors.append(f'файлов {n_files}: предел бесплатного тарифа 20 000')
+elif n_files >= 19300: warns.append(f'файлов {n_files} из 20 000: скоро предел бесплатного тарифа')
 for e in errors[:50]:
     print('  ✗', e)
 for w in warns[:20]:

@@ -12,19 +12,14 @@ def read(*p):
 
 class Workflows(unittest.TestCase):
     def test_no_workflow_dispatches_legacy_deploy(self):
-        """P0-1: контентные workflow не должны запускать старый деплой без R2."""
+        """P0-1: старого деплоя deploy-site.yml больше нет, никто его не вызывает."""
         for f in glob.glob(os.path.join(WF, "*.yml")):
             s = open(f, encoding="utf-8").read()
             self.assertNotRegex(s, r"workflow run deploy-site\.yml", os.path.basename(f))
 
-    def test_content_workflows_use_r2_deploy(self):
+    def test_content_workflows_use_main_deploy(self):
         for name in ("daily-article.yml", "translate-blog.yml"):
             self.assertIn("gh workflow run deploy-site-r2.yml", read(".github", "workflows", name), name)
-
-    def test_legacy_deploy_is_locked(self):
-        s = read(".github", "workflows", "deploy-site.yml")
-        self.assertNotIn("schedule:", s); self.assertNotIn("push:", s)
-        self.assertIn("LEGACY-NO-R2", s, "старый деплой требует ручного подтверждения")
 
     def test_wrangler_version_pinned(self):
         """Wrangler закреплён на проверенной версии, а не на плавающем major."""
@@ -45,11 +40,11 @@ class Workflows(unittest.TestCase):
         self.assertIn("--hash=sha256:", read("requirements.lock"))
 
     def test_pr_gate_covers_everything(self):
-        """Один обязательный PR-gate без фильтра путей: сборка обоих сайтов, тесты, R2, Worker, реестры."""
+        """Один обязательный PR-gate без фильтра путей: сборка обоих сайтов, тесты, Worker, реестры."""
         s = read(".github", "workflows", "pr-gate.yml")
         self.assertIn("pull_request:", s); self.assertNotIn("paths:", s)
-        for must in ("check.py", "check_units.py", "split_site.py", "DRY_RUN=1 node upload_r2.mjs", "unittest", "node --test",
-                     "sync_registries.py --check", "wrangler-r2.jsonc", "split_workers.py", "actionlint"):
+        for must in ("check.py", "check_units.py", "unittest", "node --test",
+                     "sync_registries.py --check", "wrangler@4", "split_workers.py", "actionlint"):
             self.assertIn(must, s, must)
 
     def test_deploys_use_production_environment(self):
@@ -63,17 +58,13 @@ class Workflows(unittest.TestCase):
         self.assertLess(s.index("node --test"), s.index("wrangler"))
 
 
-class R2Config(unittest.TestCase):
-    def test_r2_prefixes_consistent(self):
-        """P0-7: Worker запускается ровно на разделах, которые лежат в R2 (единый список r2_prefixes.json)."""
-        pre = json.loads(read("services-site", "r2_prefixes.json"))
-        self.assertIn('from "../r2_prefixes.json"', read("services-site", "worker", "index.js"))
-        self.assertIn("r2_prefixes.json", read("services-site", "split_site.py"))
-        self.assertIn("r2_prefixes.json", read("services-site", "upload_r2.mjs"))
-        cfg = json.loads(re.sub(r"^\s*//.*$", "", read("services-site", "wrangler-r2.jsonc"), flags=re.M))
-        rwf = cfg["assets"]["run_worker_first"]
-        self.assertIsInstance(rwf, list, "run_worker_first должен быть списком маршрутов, а не true")
-        self.assertEqual(sorted(rwf), sorted([f"/{p}" for p in pre] + [f"/{p}/*" for p in pre]))
+class MainSite(unittest.TestCase):
+    def test_main_site_is_plain_files(self):
+        """disserio.com: обычные файлы Worker, без R2 и без кода, чтобы хостинг оставался бесплатным."""
+        cfg = json.loads(read("services-site", "wrangler.jsonc"))
+        self.assertNotIn("r2_buckets", cfg); self.assertNotIn("main", cfg)
+        self.assertEqual(cfg["assets"]["not_found_handling"], "404-page")
+        self.assertIn("предел бесплатного тарифа 20 000", read("services-site", "check.py"))
 
     def test_units_split_workers_are_static_only(self):
         """P0-7 (ecosystem): отдельные Worker сайтов — без кода, только статика, маршрут на свой host."""
@@ -84,10 +75,6 @@ class R2Config(unittest.TestCase):
         for host, c in cfgs.items():
             self.assertNotIn("main", c); self.assertNotIn("run_worker_first", c["assets"])
             self.assertEqual(c["routes"], [{"pattern": f"{host}/*", "zone_name": "disserio.com"}])
-
-    def test_retire_rules_valid_json(self):
-        r = json.loads(read("services-site", "r2_retire.json"))
-        self.assertIsInstance(r.get("redirects"), dict); self.assertIsInstance(r.get("retired"), list)
 
 
 class IndexGate(unittest.TestCase):
