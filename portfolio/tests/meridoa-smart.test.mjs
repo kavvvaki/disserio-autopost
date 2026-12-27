@@ -26,3 +26,14 @@ test('the trip estimate: rooms, days, people and flights add up; a country witho
   assert.deepEqual(pickFares([{ destination: 'MEX', price: 900.4, return_at: 'x', transfers: 1 }, { destination: 'MEX', price: 800, return_at: 'x', transfers: 2 }, { destination: 'XXX', price: 5, return_at: 'x' }, { destination: 'MEX', price: 10 }], new Set(['MEX'])), { MEX: [800, 2] });
   const p = links({ q: 'Mexico City', y: 'Mexico', to: 'MEX' }, { day: '2027-01-26', n: 7, who: 2, from: 'BKK' }).plain; assert.match(p.fly, /^https:\/\/www\.aviasales\.com\/search\/BKK2601MEX02022\?marker=829378&erid=/); assert.ok(!Object.values(p).some((u) => /tp\.media/.test(u)));
 });
+
+test('country facts after the comparison with a second source', async () => {
+  const { fixFacts } = await import('../sites/meridoa/data/fix.mjs'), { plugs } = await import('../sites/meridoa/engine/gear.mjs'), { readFileSync } = await import('node:fs'), F = fixFacts(JSON.parse(readFileSync(new URL('../sites/meridoa/data/facts.json', import.meta.url)))), by = Object.fromEntries(Object.values(F.land).map((f) => [f.a2, f])), en = (a) => a.map((q) => F.words[q].n.en);
+  assert.deepEqual(en(by.US.lang), ['English', 'Spanish']); assert.deepEqual(en(by.UY.lang), ['Spanish']); assert.deepEqual(en(by.OM.sos), ['9999']); assert.deepEqual(plugs(by.IL.plug), ['C', 'H']); assert.deepEqual(plugs(by.AE.plug), ['G']); assert.deepEqual(plugs(by.VN.plug), ['A', 'C', 'F']);
+  for (const f of Object.values(F.land)) { assert.ok(f.lang.length, `${f.a2} language`); assert.ok(f.plug.length, `${f.a2} sockets`); assert.ok(f.sos.length && en(f.sos).every((n) => /^\d{2,5}$/.test(n)), `${f.a2} emergency`); }
+});
+test('Booking.com turns into a partner link as soon as the program is connected', async () => {
+  const { links, tpOf } = await import('../sites/meridoa/engine/book.mjs'), c = { q: 'Lisbon', y: 'Portugal', to: 'LIS' }, w = { day: '2027-05-10', n: 7, who: 2 };
+  assert.match(links(c, w).hotel, /^https:\/\/www\.booking\.com\//); const id = tpOf('https://tp.media/r?marker=829378&trs=624541&p=2076&u=x&campaign_id=84'); assert.deepEqual(id, [2076, 84]);
+  const u = new URL(links(c, { ...w, on: { hotel: id } }).hotel); assert.equal(u.searchParams.get('p'), '2076'); assert.match(u.searchParams.get('u'), /booking\.com.*checkin=2027-05-10/); assert.match(links(c, { ...w, on: { hotel: id } }).plain.hotel, /^https:\/\/www\.booking\.com\//);
+});
