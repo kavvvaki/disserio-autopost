@@ -10,7 +10,7 @@
 - Временный обход без смены видимости репозитория: переменная репозитория `RUNNER` (Settings → Secrets and variables → Actions → Variables). Пусто — GitHub-раннер `ubuntu-latest`; `self-hosted` — свой компьютер (Linux, с sudo, ffmpeg, Python 3, Node). Убрать переменную — снова GitHub.
 
 ## Сделано (кратко, детали в PROGRESS.md)
-- Портал disserio.com: R2, Worker, логотип v3, страница `/servisy/` (26 сайтов + Соавтор), заголовки безопасности.
+- Портал disserio.com: файлы Worker (без R2 с 27.12.2026), логотип v3, страница `/servisy/` (26 сайтов + Соавтор), заголовки безопасности.
 - 26 поддоменов собраны на общем каркасе `ecosystem/sites/_kit` со своими темами и рабочими браузерными функциями: images, convert, write, study, dev, seo, shop, post, video, plant, cad, bots, store; 8 направлений (60 страниц описаний услуг, бриф → Supabase); продукты studio, room, passport, visibility, grow. Всё `noindex`.
 - P0 стабилизация (PR #13 влит; PR #20 ждёт согласия), PR-gate, мониторинг status.yml, index_status вместо LAUNCH.
 - Автопостинг (autopost.yml и др.) — работал до блокировки Actions.

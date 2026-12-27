@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 campaign_out/
 services-site/site/
-services-site/r2site/
 ecosystem/dist/
 ecosystem/admin/data.json
 ecosystem/dist-workers/

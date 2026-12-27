@@ -3,7 +3,7 @@
 Правила для Claude (коротко, не раздувать контекст):
 - Отвечать по-русски, просто и коротко.
 - Секреты (токены, ключи) никогда не писать в код, чат и файлы. Только GitHub Secrets.
-- Сайт: `cd services-site && python3 gen.py && python3 check.py`. Большие разделы в R2, деплой только `deploy-site-r2.yml` (старый `deploy-site.yml` заблокирован).
+- Сайт: `cd services-site && python3 gen.py && python3 check.py`. Деплой только `deploy-site-r2.yml` (обычные файлы Worker, не больше 20 000; R2 с 27.12.2026 не используется).
 - Экосистема: `python3 ecosystem/build_units.py && python3 ecosystem/check_units.py`. Индексация только через `index_status` в `ecosystem/units.json`, глобального LAUNCH нет.
 - Тесты: `python3 -m unittest discover -s tests && node --test "tests/*.test.mjs"`.
 - В начале сессии читать только `DISSERIO/DEVELOPMENT/SESSION_BRIEF.md` и `NEXT_TASK.md`. Паспорт `PROJECT_PASSPORT.md`, `PROGRESS.md`, `MASTER_PLAN.md`, `EXECUTION_BRIEF_v2.1.md` — по нужному разделу через `rg`, не целиком (индекс: `DOCS_INDEX.md`).
