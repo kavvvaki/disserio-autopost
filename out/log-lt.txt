@@ -1,5 +1,3 @@
-gemma-4-31b-it The operation was aborted due to timeout
-gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
@@ -38,3 +36,5 @@ gemma-4-26b-a4b-it The operation was aborted due to timeout
 14:22:57 gemma-4-31b-it 4/4 {"gemini-3.8-flash 429":248,"gemini-3.5-flash-lite 429":249,"gemini-flash-latest 429":250,"gemini-flash-lite-latest 429":247,"gemma-4-31b-it 503":570,"gemma-4-26b-a4b-it 429":31,"gemma-4-31b-it 429":0,"gemini-3.8-flash 503":1,"gemma-4-26b-a4b-it":65,"gemma-4-26b-a4b-it 503":490,"gemma-4-31b-it":45}
 14:23:13 gemma-4-26b-a4b-it 5/5 {"gemini-3.8-flash 429":248,"gemini-3.5-flash-lite 429":249,"gemini-flash-latest 429":250,"gemini-flash-lite-latest 429":247,"gemma-4-31b-it 503":571,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 429":0,"gemini-3.8-flash 503":1,"gemma-4-26b-a4b-it":66,"gemma-4-26b-a4b-it 503":491,"gemma-4-31b-it":45}
 14:23:38 gemma-4-26b-a4b-it 10/10 {"gemini-3.8-flash 429":249,"gemini-3.5-flash-lite 429":250,"gemini-flash-latest 429":251,"gemini-flash-lite-latest 429":248,"gemma-4-31b-it 503":574,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 429":0,"gemini-3.8-flash 503":1,"gemma-4-26b-a4b-it":67,"gemma-4-26b-a4b-it 503":492,"gemma-4-31b-it":45}
+14:24:27 gemma-4-31b-it 7/7 {"gemini-3.8-flash 429":249,"gemini-3.5-flash-lite 429":250,"gemini-flash-latest 429":251,"gemini-flash-lite-latest 429":248,"gemma-4-31b-it 503":576,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 429":0,"gemini-3.8-flash 503":1,"gemma-4-26b-a4b-it":67,"gemma-4-26b-a4b-it 503":494,"gemma-4-31b-it":46}
+14:24:47 gemma-4-26b-a4b-it 8/8 {"gemini-3.8-flash 429":249,"gemini-3.5-flash-lite 429":250,"gemini-flash-latest 429":251,"gemini-flash-lite-latest 429":248,"gemma-4-31b-it 503":578,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 429":0,"gemini-3.8-flash 503":1,"gemma-4-26b-a4b-it":68,"gemma-4-26b-a4b-it 503":494,"gemma-4-31b-it":46}
