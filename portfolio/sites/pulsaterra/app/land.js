@@ -1,0 +1,5 @@
+import { C, T, $, fill, nf, n1, esc, ago, places, where, json } from './common.js';
+import { quakes } from './data.js'; import { nearest } from '../engine/geo.mjs'; import { level, world } from './map.js';
+(async () => {
+const X = T.o.land, D = await places().catch(() => null), box = $('#now'); try { const j = await quakes('week'), a = D ? j.rows.filter((q) => { const n = nearest(D.p, q.la, q.lo); return n.km < 700 && D.p[n.i][2] === C.land; }) : []; box.innerHTML = a.length ? `<ul class="rows">${a.slice(0, 20).map((q) => `<li class="l${level(q.d)}"><b>${n1(q.m)}</b><span><a href="${C.quake}${esc(q.id)}/">${esc(where(D, q.la, q.lo))}</a></span><time>${esc(ago(q.t))}</time></li>`).join('')}</ul>` : `<p>${esc(X.nowNo)}</p>`; const [W, r] = await Promise.all([json(C.world), fetch(C.relief).then((x) => x.arrayBuffer())]), M = world($('#map'), W, new Uint8Array(r), { calm: true, onpick: (q) => { if (q?.id) location.href = `${C.quake}${q.id}/`; } }); M.set({ list: a, strong: C.top, now: Date.now() }); M.to(...C.mid, 4); } catch { box.innerHTML = `<p>${esc(fill(T.o.ui.off, { t: T.o.ui.nodata }))}</p>`; } void nf; document.body.classList.add('live');
+})();

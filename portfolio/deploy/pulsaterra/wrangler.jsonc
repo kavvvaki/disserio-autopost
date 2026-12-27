@@ -1,13 +1,11 @@
-// Pulsaterra: assets-only Worker. No script runs per request, so requests are free and unlimited.
+// Pulsaterra: static pages and a small Worker for /api/* (earthquakes of two services in one cached list) and for the page of one event.
 {
   "name": "site-pulsaterra",
+  "main": "worker.mjs",
   "compatibility_date": "2025-09-01",
-  "assets": {
-    "directory": "../../dist-static/pulsaterra.disserio.com",
-    "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  },
+  "assets": { "directory": "../../dist-static/pulsaterra.disserio.com", "binding": "ASSETS", "run_worker_first": ["/api/*", "/*/quake/*"], "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
   // The route keeps the zone-wide *.disserio.com/* route (26 services) from catching this host.
   "routes": [{ "pattern": "pulsaterra.disserio.com", "custom_domain": true }, { "pattern": "pulsaterra.disserio.com/*", "zone_name": "disserio.com" }],
+  "observability": { "enabled": true },
   "workers_dev": false
 }
