@@ -36,14 +36,14 @@ T34,Podcast to Clips and Show Notes,VID,Видео и аудио,P3,NOT STARTED
 T35,AI Avatar Video (говорящая голова),VID,Видео и аудио,P3,NOT STARTED
 T36,Video to GIF / Screen Recorder онлайн,VID,Видео и аудио,P3,PARTIAL
 T37,YouTube Thumbnail and Title Generator,VID,Видео и аудио,P3,NOT STARTED
-T38,Universal File Converter,DOC,Документы и конвертеры,P1,PARTIAL
+T38,Universal File Converter,DOC,Документы и конвертеры,P1,WORKING
 T39,"PDF Toolkit (слияние, разделение, сжатие, редактор, защита)",DOC,Документы и конвертеры,P1,PARTIAL
-T40,PDF to Word/Excel with OCR,DOC,Документы и конвертеры,P1,NOT STARTED
+T40,PDF to Word/Excel with OCR,DOC,Документы и конвертеры,P1,PARTIAL
 T41,Document Translator с сохранением вёрстки,DOC,Документы и конвертеры,P1,NOT STARTED
 T42,PDF/Scan to CAD (DXF/DWG),CAD,CAD и 3D-инструменты,P2,NOT STARTED
 T43,"CAD Converter (DWG, DXF, STEP, IGES, STL, OBJ, PDF)",CAD,CAD и 3D-инструменты,P2,PARTIAL
 T44,"3D Viewer and Converter (STL, OBJ, GLB, FBX, 3MF, STEP)",CAD,CAD и 3D-инструменты,P2,PARTIAL
-T45,"E-book Converter (FB2, EPUB, MOBI, PDF)",DOC,Документы и конвертеры,P3,NOT STARTED
+T45,"E-book Converter (FB2, EPUB, MOBI, PDF)",DOC,Документы и конвертеры,P3,WORKING
 T46,Excel and Google Sheets AI Assistant,DOC,Документы и конвертеры,P1,NOT STARTED
 T47,Table Extractor (PDF/изображение → Excel/CSV/JSON),DOC,Документы и конвертеры,P2,NOT STARTED
 T48,E-Sign: онлайн-подпись PDF (простая),DOC,Документы и конвертеры,P3,NOT STARTED
