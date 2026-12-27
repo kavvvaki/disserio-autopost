@@ -3002,6 +3002,43 @@
    "palette": "magenta",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-27T20:01+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Рефераты, эссе, доклады поможем",
+   "palette": "lime",
+   "service": "referat-esse",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-27T20:03+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Светите успехом в защите",
+   "direction": "minimal",
+   "layout": "series4",
+   "palette": "olive",
+   "service": "vkr-diplom",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-27T20:12+00:00",
+   "task": "threads",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "topic": "Тапсырмаға дайындық стратегиясы",
+   "mode": "text",
+   "style": null
   }
  ],
  "photos": [
@@ -3070,7 +3107,8 @@
   "совет",
   "ночная учеба перед дедлайном",
   "Микроперерывы повышают продуктивность",
-  "Практика есебін жазу сырлары"
+  "Практика есебін жазу сырлары",
+  "Тапсырмаға дайындық стратегиясы"
  ],
  "videos": [
   "pv131990",
@@ -3264,13 +3302,15 @@
   "запусти мозг вашего бизнеса",
   "код не работает поможем",
   "запусти мощный автопилот",
-  "станьте магнитом"
+  "станьте магнитом",
+  "рефераты эссе доклады поможем",
+  "светите успехом в защите"
  ],
  "cf_budget": {
-  "day": "2026-12-27",
-  "lucid": 2,
-  "cheap": 0,
-  "dead": true
+  "day": "2026-12-28",
+  "lucid": 1,
+  "cheap": 1,
+  "dead": false
  },
  "creative": [
   {
@@ -5087,6 +5127,28 @@
    "palette": "magenta",
    "idea": "Магнитный компас: ваш бренд сам привлекает клиентов",
    "headline": "Станьте магнитом"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-28",
+   "lang": "ru",
+   "service": "referat-esse",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "lime",
+   "idea": "motion",
+   "headline": "Рефераты, эссе, доклады поможем"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-28",
+   "lang": "ru",
+   "service": "vkr-diplom",
+   "direction": "minimal",
+   "layout": "series4",
+   "palette": "olive",
+   "idea": "Кристальный маяк собирает разрозненные части диплома в яркий луч готовой защиты.",
+   "headline": "Светите успехом в защите"
   }
  ],
  "music": [
@@ -5111,6 +5173,7 @@
   "76bf7404-d5bb-4acb-be4d-4df8c3d10bd0",
   "311ba94a-3222-4289-80a3-97edc841ebda",
   "cafeace9-eb96-4459-8705-f4f246658804",
-  "0ae059a5-5301-4fd6-b5af-46f003f9b20b"
+  "0ae059a5-5301-4fd6-b5af-46f003f9b20b",
+  "5ab0398a-0c93-4758-be4e-5e5cde9aa2e0"
  ]
 }
