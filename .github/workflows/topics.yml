@@ -1,0 +1,12 @@
+name: topics
+on: { push: { branches: ['claude/topics'], paths: ['make.mjs', 'subjects.json', 'sample.json', 'run.txt', '.github/workflows/topics.yml'] } }
+permissions: { contents: write }
+concurrency: { group: topics, cancel-in-progress: true }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', MISTRAL_API_KEY: '${{ secrets.MISTRAL_API_KEY }}' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: git config user.name topics && git config user.email noreply@github.com && node make.mjs

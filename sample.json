@@ -1,0 +1,106 @@
+{
+"ru": {
+"kurs": [
+["Распознавание рукописных цифр: сверточная сеть против случайного леса", "Набор MNIST, Python. Сравнить точность, время обучения и ошибки на похожих цифрах."],
+["Определение тональности отзывов о магазинах на русском и казахском языках", "500–1000 отзывов, размеченных вручную. TF-IDF с логистической регрессией как точка отсчёта, затем готовая многоязычная модель."],
+["Прогноз спроса на велопрокат по погоде и дню недели", "Открытый набор Bike Sharing. Линейная регрессия и градиентный бустинг, ошибка MAE."],
+["Как размер обучающей выборки влияет на точность классификатора изображений", "CIFAR-10: обучить одну и ту же сеть на 1, 10, 50 и 100 % данных и построить кривую."],
+["Чат-бот с ответами на вопросы абитуриентов", "30–50 реальных вопросов приёмной комиссии. Поиск по базе ответов, доля верных ответов на новых вопросах."],
+["Обнаружение спама в сообщениях: какие признаки важнее всего", "SMS Spam Collection. Наивный байес, разбор слов с наибольшим весом."],
+["Рекомендации фильмов: соседи пользователя или матричное разложение", "MovieLens 100K. Сравнить RMSE и качество для новых пользователей."],
+["Переобучение нейронной сети: как его увидеть и чем лечить", "Любой небольшой набор. Кривые обучения без регуляризации, с dropout и ранней остановкой."]
+],
+"diplom": [
+["Распознавание дефектов сварного шва по фотографиям", "Снимки с предприятия или открытый набор дефектов металла. Дообучение готовой сети, полнота важнее точности."],
+["Прогноз оттока клиентов оператора связи и цена ошибки модели", "Telco Customer Churn. Подбор порога по стоимости удержания, а не по доле верных ответов."],
+["Поиск по документам университета на основе языковой модели", "Положения и регламенты вуза. Поиск фрагментов плюс генерация ответа, проверка ссылок на источник на 100 вопросах."],
+["Подсчёт автомобилей на перекрёстке по видеопотоку", "Собственная запись 2–3 часов. Детектор и трекер, сравнение с ручным подсчётом днём и вечером."],
+["Автоматическая проверка коротких ответов студентов", "Ответы одной группы с оценками преподавателя. Согласие модели с преподавателем, каппа Коэна."],
+["Распознавание казахской речи: дообучение открытой модели на малом наборе", "Казахский корпус ISSAI или Common Voice. Доля ошибочных слов до и после дообучения."],
+["Прогноз нагрузки на электросеть района на сутки вперёд", "Почасовые данные энергокомпании или открытый набор. Сезонная наивная модель, бустинг, LSTM."],
+["Выявление поддельных отзывов в интернет-магазине", "Открытый размеченный набор. Признаки текста и поведения автора, анализ ложных срабатываний."]
+],
+"mag": [
+["Устойчивость многоязычных моделей к смешанной казахско-русской речи", "Собрать корпус смешанных предложений, сравнить качество на чистых и смешанных текстах, предложить дообучение."],
+["Объяснимость моделей кредитного скоринга: можно ли доверять SHAP при зависимых признаках", "Открытые кредитные данные. Опыт с искусственно связанными признаками, стабильность объяснений."],
+["Дообучение больших языковых моделей на малых данных: LoRA против подбора запросов", "Одна прикладная задача, 100, 500 и 2000 примеров. Качество, время и память."],
+["Сдвиг данных между больницами в задачах анализа снимков", "Два открытых набора рентгенограмм. Обучение на одном, проверка на другом, методы адаптации."],
+["Федеративное обучение при неравномерных данных участников", "Моделирование 10–50 участников с разным распределением классов. Сравнить FedAvg и FedProx."],
+["Оценка неопределённости нейронных сетей в прогнозе ветровой выработки", "Данные ветростанции. Ансамбли, Monte Carlo dropout, конформные интервалы, доля попаданий."],
+["Сжатие сетей для работы на микроконтроллере без потери полноты", "Квантование и прореживание, замер задержки и энергии на реальной плате."],
+["Проверка фактов в ответах языковых моделей по корпусу нормативных документов", "Размеченные вручную ответы, метрика подтверждённости источником, разбор типов ошибок."]
+],
+"ref": [
+["Как устроен перцептрон и почему им нельзя решить задачу «исключающее или»", "Рисунок двух классов на плоскости, вывод Минского и Пейперта, выход через скрытый слой."],
+["Тест Тьюринга: что он проверяет и чего не проверяет", "Статья Тьюринга 1950 года, возражение Сёрла, современные примеры."],
+["Обучение с учителем, без учителя и с подкреплением на трёх бытовых примерах", "По одному примеру данных, ответа и ошибки на каждый вид."],
+["Как нейросеть видит изображение: от пикселя до признака", "Свёртка на листе 5 на 5, карты признаков первого слоя."],
+["История «зим» искусственного интеллекта", "Причины спадов 1970-х и конца 1980-х, что изменилось к 2012 году."],
+["Механизм внимания простыми словами", "Одно предложение, таблица весов между словами, связь с переводом."],
+["Откуда берётся предвзятость алгоритмов", "Два задокументированных случая, источник смещения в данных, способы проверки."],
+["Искусственный интеллект в диагностике: что уже разрешено применять врачам", "Официальные перечни одобренных устройств, роль врача в решении."]
+],
+"esse": [
+["Должен ли человек знать, что говорит с программой", "Тезис, довод о доверии, возражение о пользе анонимной помощи, ваш вывод."],
+["Кто отвечает за ошибку беспилотного автомобиля", "Водитель, производитель или разработчик: разберите один реальный случай."],
+["Можно ли считать автором того, кто написал запрос к нейросети", "Сравните с фотографом и камерой, приведите норму закона своей страны."],
+["Почему учителя не заменит программа, которая знает все ответы", "Отделите передачу знаний от воспитания и поддержки, приведите свой опыт."],
+["Справедлив ли алгоритм, который отбирает резюме", "Что считать справедливостью: равные шансы или равный результат."],
+["Стоит ли запрещать нейросети на экзаменах", "Предложите правило, которое можно проверить, и покажите его слабое место."],
+["Чему человеку учиться, если машина пишет код", "Опирайтесь на один навык и докажите, почему он не обесценится."],
+["Может ли машина быть творческой", "Дайте своё определение творчества в первом абзаце и проверьте его на примере."]
+]
+},
+"en": {
+"kurs": [
+["Handwritten digit recognition: a convolutional network against a random forest", "MNIST, Python. Compare accuracy, training time and the digits that get confused."],
+["Sentiment of shop reviews in two languages", "500–1000 reviews labelled by hand. TF-IDF with logistic regression as the baseline, then a ready multilingual model."],
+["Forecasting bike rentals from the weather and the day of the week", "The open Bike Sharing dataset. Linear regression and gradient boosting, mean absolute error."],
+["How the size of the training set changes the accuracy of an image classifier", "CIFAR-10: train the same network on 1, 10, 50 and 100% of the data and draw the curve."],
+["A chatbot that answers questions of applicants", "30–50 real questions from an admissions office. Search in a base of answers, share of right answers to new questions."],
+["Spam in text messages: which features matter most", "SMS Spam Collection. Naive Bayes and a look at the words with the largest weight."],
+["Film recommendations: similar users or matrix factorisation", "MovieLens 100K. Compare RMSE and the quality for new users."],
+["Overfitting in a neural network: how to see it and what helps", "Any small dataset. Learning curves without regularisation, with dropout and with early stopping."]
+],
+"diplom": [
+["Detecting weld defects in photographs", "Pictures from a plant or an open set of metal defects. Fine-tune a ready network; recall matters more than accuracy."],
+["Predicting telecom customer churn and the cost of a wrong prediction", "Telco Customer Churn. Choose the threshold by the cost of keeping a customer, not by accuracy."],
+["Question answering over university regulations with a language model", "The rules of one university. Retrieval plus generation, 100 questions, check that every answer cites its source."],
+["Counting cars at a crossroads from a video stream", "Two or three hours of your own video. A detector and a tracker against a manual count, by day and in the evening."],
+["Automatic grading of short student answers", "Answers of one group with the teacher's marks. Agreement with the teacher, Cohen's kappa."],
+["Speech recognition for a low-resource language: fine-tuning an open model", "Common Voice or a national corpus. Word error rate before and after fine-tuning."],
+["Day-ahead load forecasting for a district power grid", "Hourly data of a utility or an open dataset. A seasonal naive model, boosting and an LSTM."],
+["Finding fake reviews in an online shop", "An open labelled dataset. Text and behaviour features, a study of false alarms."]
+],
+"mag": [
+["Robustness of multilingual models to code-switched text", "Collect sentences that mix two languages, compare quality with clean text, propose a fine-tuning recipe."],
+["Can SHAP be trusted in credit scoring when features are correlated?", "Open credit data. An experiment with artificially linked features and the stability of explanations."],
+["Adapting large language models to small data: LoRA against prompt design", "One applied task with 100, 500 and 2000 examples. Quality, time and memory."],
+["Dataset shift between hospitals in medical image analysis", "Two open sets of X-rays. Train on one, test on the other, compare adaptation methods."],
+["Federated learning when participants hold uneven data", "Simulate 10–50 participants with different class shares. Compare FedAvg and FedProx."],
+["Uncertainty of neural networks in wind power forecasting", "Data of a wind farm. Ensembles, Monte Carlo dropout, conformal intervals and their coverage."],
+["Compressing networks for a microcontroller without losing recall", "Quantisation and pruning, latency and energy measured on a real board."],
+["Checking facts in answers of language models against a legal corpus", "Answers labelled by hand, a metric of support by the source, a typology of errors."]
+],
+"ref": [
+["How a perceptron works and why it cannot solve XOR", "A drawing of two classes on a plane, the result of Minsky and Papert, the way out through a hidden layer."],
+["The Turing test: what it checks and what it does not", "Turing's paper of 1950, Searle's objection, recent examples."],
+["Supervised, unsupervised and reinforcement learning in three everyday examples", "One example of data, answer and error for each."],
+["How a network sees a picture: from pixel to feature", "A convolution on a 5 by 5 grid, feature maps of the first layer."],
+["The history of the AI winters", "Why funding fell in the 1970s and the late 1980s, and what had changed by 2012."],
+["The attention mechanism in plain words", "One sentence, a table of weights between its words, the link with translation."],
+["Where the bias of algorithms comes from", "Two documented cases, the source of the bias in the data, ways to test for it."],
+["Artificial intelligence in diagnosis: what doctors may already use", "Official lists of approved devices and the doctor's part in the decision."]
+],
+"esse": [
+["Should people be told that they are talking to a program?", "Thesis, the argument from trust, the objection about anonymous help, your conclusion."],
+["Who answers for the mistake of a self-driving car?", "Driver, maker or developer: work through one real case."],
+["Is the person who wrote the prompt an author?", "Compare with a photographer and a camera, and cite the law of your country."],
+["Why a program that knows every answer will not replace a teacher", "Separate passing on knowledge from support, and use your own experience."],
+["Is an algorithm that sorts CVs fair?", "Decide what fairness means: equal chances or equal results."],
+["Should neural networks be banned in exams?", "Propose a rule that can be checked and show its weak spot."],
+["What should people learn when machines write code?", "Take one skill and argue why it will keep its value."],
+["Can a machine be creative?", "Give your own definition of creativity in the first paragraph and test it on an example."]
+]
+}
+}
