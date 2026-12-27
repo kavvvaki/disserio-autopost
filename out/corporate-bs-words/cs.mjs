@@ -1,3 +1,4 @@
+// Czech. Machine translation checked by rules; made by tools/translate.mjs.
 export default {
  "cats": {
   "meetings": "Schůzky",
@@ -944,7 +945,7 @@ export default {
   "Bandwidth",
   "Low-hanging fruit",
   "Deep dive",
-  "Vidíte moji obrazovku?",
+  "Vidíte mě?",
   "Máte vypnutý mikrofon",
   "Řešme to offline",
   "Rychlý sync",
@@ -1038,7 +1039,7 @@ export default {
   "Kancelářská rostlina byla povýšena na vedoucí wellbeing.",
   "IT vynucuje změnu hesla. Nové heslo nesmí obsahovat žádná písmena.",
   "Vedení oznamuje „rok soustředění“ s 27 prioritami.",
-  "Celofiremní porada se přesouvá na 8:00, aby bylo vidět, že je důležitá.",
+  "Plenum se přesouvá na 8 ráno, aby bylo jasné, že je to důležité.",
   "Systém rezervace stůlků: 40 stůlků, 140 zaměstnanců, kdo dřív, ten lepší.",
   "Váš tým byl opět přejmenován. V pondělí se vám změní e-mailová adresa.",
   "VPN funguje jen tehdy, když zdržíte dech.",
