@@ -2876,6 +2876,47 @@
    "palette": "lime",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-27T11:46+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Автопилот вашего бренда",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-27T11:48+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "title": "Сайт, приложение, соцсети — ваш мост к клиентам",
+   "kind": "single",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "red",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-27T11:50+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "title": "Маяк, который привлекает клиентов",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3130,7 +3171,10 @@
   "свет гост в каждый документ",
   "световой реле диплома",
   "кристалл притяжения",
-  "клиенттер жарқылдайды автоматты түрде"
+  "клиенттер жарқылдайды автоматты түрде",
+  "автопилот вашего бренда",
+  "сайт приложение соцсети  ваш мост к клиентам",
+  "маяк который привлекает клиентов"
  ],
  "cf_budget": {
   "day": "2026-12-27",
@@ -4865,6 +4909,39 @@
    "palette": "lime",
    "idea": "Цифрлық мұнара – бизнесіңізді күн сайын жаңа клиенттермен жарықтандыратын автоматты жүйе",
    "headline": "Клиенттер жарқылдайды автоматты түрде"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Автопилотный маяк, излучающий контент, привлекающий клиентов без усилий",
+   "headline": "Автопилот вашего бренда"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Автопилот вашего бренда: сайт, приложение и соцсети работают сами, привлекая клиентов 24/7",
+   "headline": "Сайт, приложение, соцсети — ваш мост к клиентам"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "sport",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Маяк, который сам привлекает клиентов к вашему бизнесу",
+   "headline": "Маяк, который привлекает клиентов"
   }
  ],
  "music": [
