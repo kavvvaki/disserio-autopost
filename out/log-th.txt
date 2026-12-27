@@ -3,3 +3,4 @@ gemini-3.5-flash-lite 429
 gemini-flash-latest 429
 gemini-flash-lite-latest 429
 21:48:04 gemma-4-31b-it 5/5 {"gemini-3.8-flash 429":1,"gemini-3.5-flash-lite 429":1,"gemini-flash-latest 429":1,"gemini-flash-lite-latest 429":1,"gemma-4-31b-it":1,"gemma-4-31b-it 429":0}
+gemma-4-31b-it 503
