@@ -9,6 +9,17 @@
   },
   "devDependencies": {
     "@huggingface/tokenizers": "^0.3.0",
+    "@tesseract.js-data/deu": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/fra": "1.0.0",
+    "@tesseract.js-data/ita": "1.0.0",
+    "@tesseract.js-data/kaz": "1.0.0",
+    "@tesseract.js-data/pol": "1.0.0",
+    "@tesseract.js-data/por": "1.0.0",
+    "@tesseract.js-data/rus": "1.0.0",
+    "@tesseract.js-data/spa": "1.0.0",
+    "@tesseract.js-data/tur": "1.0.0",
+    "@tesseract.js-data/ukr": "1.0.0",
     "d3-geo": "^3.1.2",
     "d3-selection": "^3.0.1",
     "d3-transition": "^3.0.2",
@@ -38,6 +49,7 @@
     "prosemirror-state": "^1.4.4",
     "prosemirror-tables": "^1.8.5",
     "prosemirror-view": "^1.45.0",
+    "tesseract.js": "7.0.0",
     "three": "^0.188.0"
   },
   "dependencies": {
