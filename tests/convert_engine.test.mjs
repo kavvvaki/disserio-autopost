@@ -1,6 +1,6 @@
 // Конвертер: таблицы без библиотек, кодировки, полнота страниц преобразований.
 import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync, existsSync, statSync } from "node:fs";
-import * as T from "../ecosystem/sites/convert/src/table.mjs";
+import * as T from "../ecosystem/sites/convert/src/table.mjs"; import { xls } from "../ecosystem/sites/convert/src/xls.mjs";
 const D = new URL("../ecosystem/sites/convert/", import.meta.url), read = (p) => readFileSync(new URL(p, D), "utf8");
 test("CSV с точкой с запятой: коды с нулём остаются текстом, числа числами", async () => {
   const s = T.csv('Имя;Код;Сумма\r\n"Иван; сын";007;1500\r\nАйгүл;010;2,5\r\n', "t");
@@ -18,3 +18,5 @@ test("CSV и Markdown: кавычки, черта внутри ячейки, п�
 test("имена листов: запрещённые знаки, длина, повтор", async () => { const b = await T.toXlsx([{ name: "a/b".repeat(20), rows: [["1"]] }, { name: "a/b".repeat(20), rows: [["2"]] }]); const n = (await T.xlsx(await b.arrayBuffer())).map((s) => s.name); assert.equal(new Set(n).size, 2); assert.ok(n.every((x) => x.length <= 31 && !/[\\/?*[\]:]/.test(x))); });
 test("движок на месте, ни один файл не больше 25 МБ", () => { for (const f of ["docs.js", "worker.js", "pdfword.js", "pics.js", "light.js", "pandoc-3.14-1.bin", "pandoc-3.14-2.bin", "LICENSE-pandoc-wasm.txt", "LICENSE-libheif.txt"]) { const u = new URL(`assets/lib/${f}`, D); assert.ok(existsSync(u), f); assert.ok(statSync(u).size < 25 * 1048576, f); } });
 test("новые строки есть на всех языках", () => { const J = (l) => { const s = read(`i18n/${l}.mjs`); return JSON.parse(s.slice(s.indexOf("export default") + 14).trim().replace(/;$/, "")).S; }, en = J("en"); for (const l of ["de", "es", "fr", "it", "pl", "pt", "tr", "uk"]) for (const k of Object.keys(en)) { const v = J(l)[k]; assert.ok(v, `${l}.${k}`); assert.deepEqual((v.match(/\{\w+\}/g) || []).sort(), (en[k].match(/\{\w+\}/g) || []).sort(), `${l}.${k}`); } });
+test("старый Excel .xls: текст, большие числа, даты, дроби; мусор не роняет страницу", () => { const b = readFileSync(new URL("fixtures/old-excel.xls", import.meta.url)), S = xls(b.buffer.slice(b.byteOffset, b.byteOffset + b.length));
+  assert.deepEqual(S[0].rows, [["Имя", "Код", "Дата", "Доля"], ["Иван", 5, "2026-12-27", 0.5], ["Айгүл", 7000000000, "2026-01-02", -3.25]]); assert.throws(() => xls(new ArrayBuffer(600))); });
