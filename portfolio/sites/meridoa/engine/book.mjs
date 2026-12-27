@@ -3,9 +3,9 @@
 export const TP = (p, c, erid, u) => `https://tp.media/r?marker=829378&trs=624541&p=${p}&u=${encodeURIComponent(u)}&campaign_id=${c}&erid=${erid}`;
 const iso = (d) => new Date(d).toISOString().slice(0, 10), dm = (s) => s.slice(8, 10) + s.slice(5, 7);
 export const plus = (day, n) => iso(Date.parse(`${day}T00:00:00Z`) + n * 864e5);
-/** q: { q: 'Paris', y: 'France', to: 'PAR' }, w: { day, n, who, from }. A flight needs a code at both ends for a ready search; without a home town only the way there is filled in. */
+/** q: { q: 'Paris', y: 'France', to: 'PAR' }, w: { day, n, who, from }. A flight needs a code at both ends for a ready search; without a home town Aviasales finds the nearest airport itself (dates first, then the place: a lone code would be read as the town of departure). */
 export function links({ q, y, to }, { day, n = 7, who = 2, from = '' } = {}) {
-  const city = encodeURIComponent(q), back = day && plus(day, n), dates = day ? `&checkin=${day}&checkout=${back}` : '', pax = Math.min(9, Math.max(1, who)), fly = !to || from === to ? null : from && day ? `https://www.aviasales.com/search/${from}${dm(day)}${to}${dm(back)}${pax}` : `https://www.aviasales.com/?params=${from}${to}${pax}`;
+  const city = encodeURIComponent(q), back = day && plus(day, n), dates = day ? `&checkin=${day}&checkout=${back}` : '', pax = Math.min(9, Math.max(1, who)), fly = !to || from === to ? null : from && day ? `https://www.aviasales.com/search/${from}${dm(day)}${to}${dm(back)}${pax}` : day ? `https://www.aviasales.com/?params=${from}${dm(day)}${to}${dm(back)}${pax}` : 'https://www.aviasales.com/';
   return {
     fly: fly && TP(4114, 100, '2VtzqwgrffW', fly),
     hotel: `https://www.booking.com/searchresults.html?ss=${encodeURIComponent([q, y].filter((x, i, a) => x && a.indexOf(x) === i).join(', '))}${dates}&group_adults=${pax}&no_rooms=${Math.ceil(pax / 2)}&group_children=0`,
