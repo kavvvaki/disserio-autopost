@@ -6,9 +6,6 @@ import html
 
 E = html.escape
 
-TITLE = {"ru": "Часто ищут", "kk": "Жиі іздейді", "en": "People also search"}
-KICK = {"ru": "Запросы", "kk": "Сұраулар", "en": "Searches"}
-
 # Разговорные названия работ (ru)
 SYN = {
     "kursovaya-rabota": ["курсовая", "курсовик", "курсач"],
@@ -58,10 +55,8 @@ def uniq(xs, n=None):
 
 
 def block(lang, items):
-    if not items:
-        return ""
-    return (f'<section class="wrap sec"><p class="kicker">{E(KICK[lang])}</p><h2 class="h2">{E(TITLE[lang])}</h2><div class="chips">'
-            + "".join(f'<span class="chip">{E(x)}</span>' for x in items) + "</div></section>")
+    """Списков поисковых фраз на страницах больше нет (27.12.2026): читателю они не помогают, а Google считает их перечислением ключевых слов."""
+    return ""
 
 
 def ws(w, s, lang, k=0):

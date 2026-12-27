@@ -8,7 +8,7 @@
 Каждая страница собирается из данных, свойственных именно ей: предмет, его объекты, методы и программы группы,
 объём и цена вида работы с коэффициентом группы, темы со сдвигом, перелинковка."""
 from html import escape as E
-import re
+import glob, json, os, re
 SPEC_RE = re.compile(r'<select name="spec">.*?</select>', re.S)
 from big_subjects import SUBJECTS, GROUPS
 from big_works import WORKS, WMAP, TOPIC_KINDS, GUIDES, GUIDE_WORKS, LEVELS, topics, cap
@@ -284,27 +284,38 @@ def subjects_index(b, lang):
 
 
 # ---------------------------------------------------------------- темы
+REAL = {}
+for _f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "topics_real", "*.json")):
+    REAL[os.path.basename(_f)[:-5]] = json.load(open(_f, encoding="utf-8"))
+HOW = {"ru": ("Темы с данными и методом", "К каждой теме написано, на чём её делать и что измерить. Замените набор данных, город или предприятие на свои, и тема станет вашей."),
+       "kk": ("Дерегі мен әдісі көрсетілген тақырыптар", "Әр тақырыпта қандай дерекпен жұмыс істеу және нені өлшеу керегі жазылған. Деректі, қаланы немесе кәсіпорынды өзіңіздікіне ауыстырыңыз."),
+       "en": ("Topics with data and method", "Each topic says what to work with and what to measure. Swap the dataset, the city or the company for your own, and the topic becomes yours.")}
+
+
 def topic_page(b, tk, s, lang, ti):
     g, l, i = b.g, L[lang], LI[lang]
     path = f"temy/{tk[0]}/{s['slug']}/"
     r, pre = b.rel(lang, path), g.PREFIX[lang]
-    lst = topics(s, tk[1], lang, 30, shift=ti)
+    real = REAL.get(s['slug'], {}).get(lang, {}).get(tk[1])   # составлены вручную: тема, данные, метод
+    lst = [x[0] for x in real] if real else topics(s, tk[1], lang, 30, shift=ti)
     sty = {"kurs": "kursovaya-rabota", "diplom": "diplomnaya-rabota", "mag": "magisterskaya-dissertatsiya", "ref": "referat", "esse": "esse"}[tk[1]]
     w = WMAP[sty]
     if lang == "ru":
-        h1 = f"{tk[2]} {s['po']}: {len(lst)} актуальных тем"
-        lead = f"Подборка тем {s['po']} на 2026–2027 учебный год: {', '.join(o[0] for o in s['objs'])}. Поможем выбрать тему, составить план и выполнить {w['ru'].lower()}."
+        h1 = f"{tk[2]} {s['po']}: {len(lst)} {"тем с данными и методом" if real else "тем"}"
+        lead = f"Подборка тем {s['po']} на 2026–2027 учебный год: {', '.join(o[0] for o in s['objs'])}. Поможем сузить тему под вашу кафедру, составить план и подобрать источники."
     elif lang == "kk":
         h1 = f"{s['kk']}: {tk[3].lower()} — {len(lst)} өзекті тақырып"
         lead = f"2026–2027 оқу жылына «{s['kk']}» бойынша тақырыптар: {', '.join(o[1] for o in s['objs'])}. Тақырып таңдауға, жоспар құруға және жұмысты орындауға көмектесеміз."
     else:
-        h1 = f"{s['en']} {tk[4].lower()}: {len(lst)} ideas"
+        h1 = f"{s['en']} {tk[4].lower()}: {len(lst)} ideas{' with data and method' if real else ''}"
         lead = f"Topic ideas in {s['en']} for 2026–2027: {', '.join(o[2] for o in s['objs'])}. We help you choose a topic, build an outline and complete the work."
     ol = '<ol class="points">' + "".join(f"<li>{E(x)}</li>" for x in lst) + "</ol>"
+    if real:
+        ol = f'<p class="muted">{E(HOW[lang][1])}</p><ol class="points">' + "".join(f"<li><b>{E(x)}</b><br>{E(h)}</li>" for x, h in real) + "</ol>"
     TQ = seo_q.topic(tk[1], s, lang, lst)
     other = [(t[2 + i] if lang != "kk" else t[3], f"{r}{pre}temy/{t[0]}/{s['slug']}/") for t in TOPIC_KINDS if t is not tk]
     sib = [(sname(x, lang), f"{r}{pre}temy/{tk[0]}/{x['slug']}/") for x in BY_G[s["g"]] if x is not s][:12]
-    body = (f'{g.page_hero(lang, l["topics"], h1, lead, h1)}' + sec(l["topics"], sname(s, lang), ol)
+    body = (f'{g.page_hero(lang, l["topics"], h1, lead, h1)}' + sec(l["topics"], HOW[lang][0] if real else sname(s, lang), ol)
             + f'<section class="wrap sec"><div class="chips">{chips([(h1_ws(w, s, lang), f"{r}{pre}raboty/{w["slug"]}/{s["slug"]}/")] + other)}</div></section>'
             + g.form_block(lang, w["svc"]) + seo_q.block(lang, TQ)
             + f'<section class="wrap sec"><p class="kicker">{E(l["other_s"])}</p><div class="chips">{chips(sib)}</div></section>')
@@ -313,12 +324,17 @@ def topic_page(b, tk, s, lang, ti):
            alt={x: path for x in L}, ctx=h1, kw=TQ[:12])
 
 
+HUB = {"ru": ("Темы курсовых, дипломных, магистерских, рефератов и эссе", "Темы учебных и научных работ по {n} предметам: выберите вид работы, затем предмет."),
+       "kk": ("Курстық, дипломдық, магистрлік жұмыс, реферат және эссе тақырыптары", "{n} пән бойынша жұмыс тақырыптары: алдымен жұмыс түрін, содан кейін пәнді таңдаңыз."),
+       "en": ("Thesis, coursework, research paper and essay topics", "Topics for student papers in {n} subjects: choose the type of work, then the subject.")}
+
+
 def topic_hubs(b, lang):
     g, l, i = b.g, L[lang], LI[lang]
     r0 = b.rel(lang, "temy/")
     pre = g.PREFIX[lang]
-    body = f'{g.page_hero(lang, l["all_t"], l["all_t"], l["all_t"])}<section class="wrap sec"><div class="tasks">' + tasks([(t[2 + i], f"{r0}{pre}temy/{t[0]}/") for t in TOPIC_KINDS]) + f'<a class="task" href="{r0}{pre}baza-tem/">{E(BT[lang][0])}</a>' + "</div></section>" + g.form_block(lang)
-    b.page(lang, "temy/", f"{l['all_t']} | {g.BRAND}", l["all_t"], body, [(l["all_t"], "temy/")], alt={x: "temy/" for x in L}, keep_index=True)
+    body = f'{g.page_hero(lang, l["all_t"], HUB[lang][0], HUB[lang][1].format(n=len(SUBJECTS)))}<section class="wrap sec"><div class="tasks">' + tasks([(t[2 + i], f"{r0}{pre}temy/{t[0]}/") for t in TOPIC_KINDS]) + f'<a class="task" href="{r0}{pre}baza-tem/">{E(BT[lang][0])}</a>' + "</div></section>" + g.form_block(lang)
+    b.page(lang, "temy/", f"{HUB[lang][0]} | {g.BRAND}", HUB[lang][1].format(n=len(SUBJECTS)), body, [(l["all_t"], "temy/")], alt={x: "temy/" for x in L}, keep_index=True)
     for tk in TOPIC_KINDS:
         path = f"temy/{tk[0]}/"
         r = b.rel(lang, path)
