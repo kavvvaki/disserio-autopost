@@ -98,7 +98,7 @@ export class Api {
   async handle(req, ip) {
     const u = new URL(req.url); const path = u.pathname.replace(/\/+$/, ''); const m = req.method;
     if (m !== 'GET' && m !== 'HEAD' && !['/api/pay/paddle'].includes(path)) { const o = req.headers.get('origin'); if (o && o !== this.origin) fail(403, 'origin'); }
-    const body = m === 'POST' || m === 'PUT' || m === 'DELETE' ? await req.json().catch(() => ({})) : {};
+    const body = path !== '/api/pay/paddle' /* its signature covers the raw text, read once in paddleHook */ && (m === 'POST' || m === 'PUT' || m === 'DELETE') ? await req.json().catch(() => ({})) : {};
     const me = await this.session(req);
     const need = () => me || fail(401, 'login');
     let r;
@@ -332,14 +332,16 @@ export class Api {
 
   // ---------- Pro ----------
   addPro(user, days, payment, amount) { if (payment && this.one('SELECT id FROM payments WHERE id = ?', payment)) return; const u = this.one('SELECT pro_until FROM users WHERE id = ?', user); if (!u) return; this.run('UPDATE users SET pro_until = ? WHERE id = ?', Math.max(now(), u.pro_until || 0) + days * DAY, user); if (payment) this.run('INSERT INTO payments(id, user, amount, created) VALUES (?, ?, ?, ?)', payment, user, amount, now()); }
-  kaspiClaim(u, b) { this.hit(`kaspi:${u.id}`, 5, 86400); this.run('INSERT INTO claims(user, method, note, created, status) VALUES (?, ?, ?, ?, ?)', u.id, 'kaspi', clean(b.note, 200), now(), 'new'); return { json: { ok: true } }; }
+  /** The owner's chat. A payment must not depend on it. */
+  async tell(text) { try { await this.env.TELL?.(text); } catch { /* the claim stays on the owner's page */ } }
+  async kaspiClaim(u, b) { this.hit(`kaspi:${u.id}`, 5, 86400); this.run('INSERT INTO claims(user, method, note, created, status) VALUES (?, ?, ?, ?, ?)', u.id, 'kaspi', clean(b.note, 200), now(), 'new'); await this.tell(`GameNexus: ${u.nick} сообщает об оплате Pro через Kaspi, ${PLANS.pro.kzt} ₸.\nПроверьте поступление и подтвердите: ${this.origin}/admin/`); return { json: { ok: true } }; }
   async paddleHook(req) {
     if (!this.env.PADDLE_SECRET) fail(503, 'paddle_off'); const body = await req.text(); const h = Object.fromEntries((req.headers.get('paddle-signature') || '').split(';').map((x) => x.split('=')));
     const key = await crypto.subtle.importKey('raw', enc.encode(this.env.PADDLE_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
     if (!h.ts || Math.abs(now() / 1000 - h.ts) > 300 || !same(h.h1, hex(await crypto.subtle.sign('HMAC', key, enc.encode(`${h.ts}:${body}`))))) fail(401, 'signature');
     const e = JSON.parse(body); if (e.event_type !== 'transaction.completed') return { json: { ok: true } };
     const d = e.data; if (!(d.items || []).some((i) => i.price?.id === PAY.paddle?.pro)) return { json: { ok: true, other: true } };
-    const user = this.one('SELECT id FROM users WHERE nick = ?', String(d.custom_data?.nick || '')); if (user) this.addPro(user.id, PLANS.pro.days + 3, `paddle:${d.id}`, `${d.details?.totals?.total} ${d.currency_code}`);
+    const user = this.one('SELECT id FROM users WHERE nick = ?', String(d.custom_data?.nick || '')); if (!user) { await this.tell(`GameNexus: Paddle принял оплату ${String(d.id)}, но такого пользователя нет. Верните деньги или включите Pro вручную.`); fail(422, 'user'); } /* Paddle shows the failed notice and repeats it */ const fresh = !this.one('SELECT id FROM payments WHERE id = ?', `paddle:${d.id}`); this.addPro(user.id, PLANS.pro.days + 3, `paddle:${d.id}`, `${d.details?.totals?.total} ${d.currency_code}`); if (fresh) await this.tell(`GameNexus: оплачен Pro картой, ${(+d.details?.totals?.total || 0) / 100} ${d.currency_code}. Включён сам.`);
     return { json: { ok: true } };
   }
   admin(req, path, b, me) {
@@ -363,6 +365,6 @@ export async function respond(api, req, ip) {
     // a failed sign-in through Steam, Discord or Google lands back on the account page with a readable message, not raw JSON
     if (req.method === 'GET' && /^\/api\/auth\/(steam|discord|google)/.test(new URL(req.url).pathname)) return new Response(null, { status: 302, headers: { location: `/en/account/?err=${encodeURIComponent(e instanceof HttpError ? e.code : 'server')}`, 'cache-control': 'no-store' } });
     if (e instanceof HttpError) return Response.json({ error: e.code }, { status: e.status, headers: { 'cache-control': 'no-store' } });
-    return Response.json({ error: 'server' }, { status: 500 });
+    console.log('api', String(e?.stack || e).slice(0, 400)); return Response.json({ error: 'server' }, { status: 500 });
   }
 }

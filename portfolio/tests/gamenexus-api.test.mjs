@@ -163,3 +163,14 @@ test('price targets: synced, checked and kept to the limit of the plan', async (
   r = await call('W', 'PUT', '/api/watch', { items: [], removed: [1] }); assert.deepEqual(r.body.items, [it(2)]);
   r = await call('W', 'PUT', '/api/watch', { items: Array.from({ length: 30 }, (_, i) => it(i + 10)) }); assert.equal(r.body.items.length, LIMITS.free.watch); assert.equal(db.prepare('SELECT count(*) n FROM watch').get().n, LIMITS.free.watch);
 });
+
+test('Paddle: a signed notice opens Pro once, a forged or foreign one never, a lost buyer is reported', async () => {
+  const { createHmac } = await import('node:crypto'), { PAY } = await import('../sites/gamenexus/pay/plans.mjs'), said = [], { call, db } = server({ PADDLE_SECRET: 'pd', TELL: async (t) => said.push(t) });
+  await call('p', 'POST', '/api/auth/register', { nick: 'Payer', password: 'secret123' }); let r = await call('p', 'GET', '/api/config'); assert.equal(r.body.paddle, true); assert.ok(r.body.paddleClient.startsWith('live_'));
+  const hook = (id, nick, { secret = 'pd', price = PAY.paddle.pro, ts = Math.floor(Date.now() / 1000), type = 'transaction.completed' } = {}) => { const b = { event_type: type, data: { id, items: [{ price: { id: price } }], custom_data: { nick }, details: { totals: { total: '299' } }, currency_code: 'USD' } }; return call('hook', 'POST', '/api/pay/paddle', b, { 'paddle-signature': `ts=${ts};h1=${createHmac('sha256', secret).update(`${ts}:${JSON.stringify(b)}`).digest('hex')}` }); };
+  const pro = async () => (await call('p', 'GET', '/api/me')).body;
+  assert.equal((await hook('t1', 'Payer', { secret: 'no' })).status, 401); assert.equal((await hook('t1', 'Payer', { ts: 1000 })).status, 401); await hook('t1', 'Payer', { price: 'pri_other' }); await hook('t1', 'Payer', { type: 'transaction.created' }); assert.equal((await pro()).pro, false);
+  assert.equal((await hook('t1', 'Payer')).status, 200); const until = (await pro()).until; assert.equal((await pro()).pro, true); assert.equal((await hook('t1', 'Payer')).status, 200); assert.equal((await pro()).until, until, 'the same payment counts once'); assert.equal(said.length, 1); assert.match(said[0], /2\.99 USD/);
+  assert.equal((await hook('t2', 'Nobody')).status, 422); assert.equal(said.length, 2); assert.equal(db.prepare('SELECT COUNT(*) n FROM payments').get().n, 1);
+  await call('p', 'POST', '/api/pay/kaspi', { note: 'Имя, телефон' }); assert.equal(said.length, 3); assert.ok(!said[2].includes('телефон'), 'no personal data in the message');
+});
