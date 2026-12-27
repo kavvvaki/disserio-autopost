@@ -24,7 +24,7 @@ export class Shop extends DurableObject {
   /** Five tries for a code, then a new one is needed. */
   async code(id, code) { const m = this.meter, k = `code:${id.slice(0, 8)}`, [c, till, n] = String(m.conf(k) || '').split('.'); if (!c || +till < Date.now() || +n >= 5) return null; if (c !== String(code).replace(/\D/g, '')) { m.set(k, `${c}.${till}.${+n + 1}`); return null; } m.set(k, null); return makePass(this.env.ADMIN_TOKEN, id); }
 }
-const TOOLS = new Set('sim detector live phrase short expand simple trans grammar style refs compare cites repeats thesis struct goals methods figs terms norm topdf toword gost merge cut pull editor'.split(' '));
+const TOOLS = new Set('sim detector live phrase short expand simple trans grammar style refs compare cites repeats thesis struct goals methods figs terms norm topdf toword ocr count gost merge cut pull editor'.split(' '));
 /** The main model; when it is gone or overloaded the next open one answers. A used up daily allowance is not a reason to try the others. */
 /** The free day of Cloudflare is shared with the pictures of the owner's posts and can end before noon. Then open models at Groq answer: its agreement forbids training on what is sent. */
 const GROQ = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];

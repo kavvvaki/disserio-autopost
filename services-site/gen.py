@@ -418,6 +418,19 @@ def cta_band(lang, ctx=''):
 <div class="cta-actions"><a class="btn big" href="#zayavka" data-ev="lead_cta_click">{E(t['cta'])}</a><a class="btn big wa" href="{wa(wa_text(lang, ctx))}" target="_blank" rel="noopener" data-ev="click_whatsapp">{WA_ICON}{E(t['wa'])}</a></div></div></section>'''
 
 
+TX = {'ru': ('Проверить и доработать текст самому', 'Сервис Textavera: сразу, без регистрации, Word и PDF', [('sim', 'plagiarism-checker', 'Проверить на антиплагиат', 'Источники и доля своего текста'), ('ai', 'ai-detector', 'Проверить на ИИ', 'Процент, места и причины'), ('re', 'paraphrasing-tool', 'Повысить уникальность', 'Сказать своими словами, ссылки на месте'), ('hu', 'ai-humanizer', 'Очистить от машинного стиля', 'Живой язык, факты без изменений')]),
+      'kk': ('Мәтінді өзіңіз тексеріп, түзетіңіз', 'Textavera сервисі: бірден, тіркелусіз, Word және PDF', [('sim', 'plagiarism-checker', 'Антиплагиатқа тексеру', 'Дереккөздер және өз мәтініңіздің үлесі'), ('ai', 'ai-detector', 'ЖИ-ге тексеру', 'Пайызы, орындары және себептері'), ('re', 'paraphrasing-tool', 'Бірегейлігін арттыру', 'Өз сөзіңізбен айту, сілтемелер орнында'), ('hu', 'ai-humanizer', 'Машина стилінен арылту', 'Жанды тіл, деректер өзгермейді')]),
+      'en': ('Check and improve a text yourself', 'Textavera: at once, no sign-up, Word and PDF', [('sim', 'plagiarism-checker', 'Check for plagiarism', 'Sources and the share of your own text'), ('ai', 'ai-detector', 'Check for AI', 'Percentage, passages and reasons'), ('re', 'paraphrasing-tool', 'Paraphrase', 'Say it in your own words, references stay'), ('hu', 'ai-humanizer', 'Remove machine style', 'Natural language, the facts unchanged')])}
+TX_I = {'sim': '<path d="M8 4h9a2 2 0 0 1 2 2v11M5 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM6 13h6M6 16h4"/>', 'ai': '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 10h8M8 14h5"/>', 're': '<path d="M4 8h12l-3-3M20 16H8l3 3"/>', 'hu': '<path d="M4 20l4-1L19 8a2 2 0 0 0-3-3L5 16zM13 20h7"/>'}
+
+
+def text_tools(lang):
+    """Четыре функции Textavera в самом верху главной (владелец, 27.12.2026)."""
+    h, p, items = TX[lang]
+    cards = ''.join(f'<a class="txt" href="https://textavera.disserio.com/{lang}/{slug}/" data-ev="textavera_{k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TX_I[k]}</svg><b>{E(a)}</b><span>{E(b)}</span></a>' for k, slug, a, b in items)
+    return f'<div class="wrap txts"><p class="txts-h"><b>{E(h)}.</b> {E(p)}</p><div class="txts-g">{cards}</div></div>'
+
+
 def hero_cta(lang, ctx=''):
     t = T[lang]
     return (f'<div class="hero-cta"><a class="btn big" href="#zayavka" data-ev="lead_cta_click">{E(t["cta"])}</a>'
@@ -616,7 +629,7 @@ def home(lang):
         dl = ''.join(f'<a class="task" href="discipliny/{slug_ru(d["name"])}/">{E(d["name"])}</a>' for d in DISC)
         disc = f'<section class="wrap sec"><p class="kicker">Дисциплины</p><h2 class="h2">Технические дисциплины: лабораторные, курсовые, расчёты</h2><div class="tasks">{dl}</div></section>'
     body = f'''
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero">{text_tools(lang)}<div class="wrap hero-grid">
 <div class="hero-text"><p class="eyebrow">{E(t['eyebrow'])}</p><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p>
 {hero_cta(lang)}<ul class="trust">{trust}</ul></div>
 {hero_art(lang)}
