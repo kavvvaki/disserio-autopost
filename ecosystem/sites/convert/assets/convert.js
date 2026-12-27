@@ -66,13 +66,13 @@
   }
 
   // ---- действия по составу файлов ----
-  const TO = { doc: ["docx", "pdf", "md", "html", "txt", "epub", "fb2", "odt", "rtf", "tex"], tab: ["xlsx", "csv", "json", "md", "html", "tsv"], pdf: ["docx", "md", "html", "epub"] };
+  const TO = { doc: ["docx", "pdf", "md", "html", "txt", "epub", "fb2", "odt", "rtf", "tex"], tab: ["xlsx", "ods", "csv", "json", "md", "html", "tsv"], pdf: ["docx", "md", "html", "epub"] };
   const ALIAS = { htm: "html", xhtml: "html", markdown: "md", mdown: "md", mkd: "md", latex: "tex", text: "txt", log: "txt", tab: "tsv", xlsm: "xlsx", jpeg: "jpg", jfif: "jpg", ndjson: "jsonl" }, norm = (f) => ALIAS[low(f)] || low(f);
   const fits = (it, to) => TO[it.kind]?.includes(to) && norm(it.file) !== to || (to === "pptx" && it.kind === "doc" && /^(md|html|org|rst)$/.test(norm(it.file)));
   function actions() {
     const ok = st.files.filter((x) => !x.error), n = (k) => ok.filter((x) => x.kind === k).length, pdf = n("pdf"), img = n("img"), a = [];
     // Картинки рядом с Markdown или HTML — это вложения документа.
-    for (const to of ["docx", "pdf", "xlsx", "csv", "json", "md", "html", "txt", "epub", "fb2", "odt", "rtf", "tsv", "tex", "pptx"]) if (ok.some((x) => fits(x, to))) a.push({ id: "to:" + to, t: to.toUpperCase(), g: 0 });
+    for (const to of ["docx", "pdf", "xlsx", "ods", "csv", "json", "md", "html", "txt", "epub", "fb2", "odt", "rtf", "tsv", "tex", "pptx"]) if (ok.some((x) => fits(x, to))) a.push({ id: "to:" + to, t: to.toUpperCase(), g: 0 });
     if (img >= 1) a.push({ id: "jpg", t: "JPG", g: 0 }, { id: "png", t: "PNG", g: 0 }, { id: "webp", t: "WEBP", g: 0 }, { id: "ico", t: "ICO", g: 0 }, { id: "img2pdf", t: a.some((x) => x.id === "to:pdf") ? S.a_img2pdf : "PDF", g: a.some((x) => x.id === "to:pdf") ? 1 : 0 });
     if (pdf >= 1) a.push({ id: "pdf2img", t: "JPG · PNG", g: 0 }, { id: "pdf2txt", t: "TXT", g: 0 }, ...(pdf >= 2 ? [{ id: "merge", t: S.a_merge, g: 1 }] : []), { id: "compress", t: S.a_compress, g: 1 }, { id: "split", t: S.a_split, g: 1 }, { id: "rotate", t: S.a_rotate, g: 1 });
     const pref = window.__C.prefer || [], at = (x) => (pref.indexOf(x.id) < 0 ? 99 : pref.indexOf(x.id));

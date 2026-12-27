@@ -1,5 +1,5 @@
 (() => {
-  // node_modules/@bjorn3/browser_wasi_shim/dist/wasi_defs.js
+  // src/node_modules/@bjorn3/browser_wasi_shim/dist/wasi_defs.js
   var CLOCKID_REALTIME = 0;
   var CLOCKID_MONOTONIC = 1;
   var ERRNO_SUCCESS = 0;
@@ -208,7 +208,7 @@
     }
   };
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/debug.js
+  // src/node_modules/@bjorn3/browser_wasi_shim/dist/debug.js
   var Debug = class Debug2 {
     enable(enabled) {
       this.log = createLogger(enabled === void 0 ? true : enabled, this.prefix);
@@ -233,7 +233,7 @@
   }
   var debug = new Debug(false);
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/wasi.js
+  // src/node_modules/@bjorn3/browser_wasi_shim/dist/wasi.js
   var WASIProcExit = class extends Error {
     constructor(code) {
       super("exit with exit code " + code);
@@ -797,7 +797,7 @@
     }
   };
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/fd.js
+  // src/node_modules/@bjorn3/browser_wasi_shim/dist/fd.js
   var Fd = class {
     fd_allocate(offset, len) {
       return ERRNO_NOTSUP;
@@ -897,7 +897,7 @@
   };
   Inode.next_ino = 1n;
 
-  // node_modules/@bjorn3/browser_wasi_shim/dist/fs_mem.js
+  // src/node_modules/@bjorn3/browser_wasi_shim/dist/fs_mem.js
   var OpenFile = class extends Fd {
     fd_allocate(offset, len) {
       if (this.file.size > offset + len) {
@@ -1382,7 +1382,7 @@
     }
   };
 
-  // pandoc-core.js
+  // src/pandoc-core.js
   function createPandocInstance(wasmBinary) {
     const args = ["pandoc.wasm", "+RTS", "-H64m", "-RTS"];
     const env = [];
@@ -1662,7 +1662,7 @@
     });
   }
 
-  // node_modules/fzstd/esm/index.mjs
+  // src/node_modules/fzstd/esm/index.mjs
   var ab = ArrayBuffer;
   var u8 = Uint8Array;
   var u16 = Uint16Array;
@@ -2283,10 +2283,10 @@
     return cct(bufs, ol);
   }
 
-  // strip.lua
+  // src/strip.lua
   var strip_default = "-- Between two formats only the content is carried: anchors, empty spans and wrappers of books would become rubbish in the text.\nlocal names = {}\nlocal function base(s) return (s:gsub('%%20', ' '):match('([^/\\\\]+)$')) or s end\nlocal function read(t) local ok, d = pcall(pandoc.read, t, 'html'); return ok and d.blocks or nil end\nlocal function Meta(m)\n  if m['dx-images'] then for _, v in ipairs(m['dx-images']) do names[pandoc.utils.stringify(v)] = true end end\n  local t = m['dx-title']; m['dx-title'] = nil; m['dx-images'] = nil\n  if t and not m.title and (FORMAT:match('^epub') or FORMAT == 'fb2') then m.title = t end\n  if t and FORMAT:match('^html') then m.pagetitle = m.title and pandoc.utils.stringify(m.title) or t end\n  return m\nend\n-- A picture that is not here would stop the whole file: its caption stays instead.\nlocal inside = { docx = 1, odt = 1, epub3 = 1, epub = 1, pptx = 1, fb2 = 1, rtf = 1 }\nlocal function Image(i) local b = base(i.src); if names[b] then i.src = b; return i end\n  if inside[FORMAT] and not i.src:match('^data:') and not pandoc.mediabag.lookup(i.src) then return i.caption end; return i end\nlocal function RawInline(r) if r.format ~= 'html' or FORMAT:match('^html') or FORMAT:match('^epub') then return nil end\n  if r.text:match('^<br') then return pandoc.LineBreak() end\n  if r.text:match('^<img') then local b = read(r.text); if b then return pandoc.utils.blocks_to_inlines(b) end end\n  return {} end\nlocal function RawBlock(r) if r.format ~= 'html' or FORMAT:match('^html') then return nil end; return read(r.text) or {} end\nlocal function Span(s) if s.classes:includes('mark') or s.classes:includes('underline') or s.classes:includes('smallcaps') then return nil end; return s.content end\nlocal function Div(d) if d.classes:includes('notes') or d.classes:includes('columns') or d.classes:includes('column') then return nil end; return d.content end\nlocal function Header(h) if #h.content > 0 then local all = true; for _, x in ipairs(h.content) do if x.t ~= 'Strong' and x.t ~= 'Space' then all = false end end\n  if all then local o = pandoc.Inlines({}); for _, x in ipairs(h.content) do if x.t == 'Strong' then o:extend(x.content) else o:insert(x) end end; h.content = o end end\n  if FORMAT:match('^html') or FORMAT:match('^epub') then return h end; h.attr = pandoc.Attr(); return h end\n-- Word cuts one link into many: the pieces with one address are put together.\nlocal function Inlines(l)\n  local o = pandoc.Inlines({})\n  for _, x in ipairs(l) do local p = o[#o]\n    if p and x.t == 'Link' and p.t == 'Link' and p.target == x.target then p.content:extend(x.content)\n    elseif p and x.t == p.t and (x.t == 'Strong' or x.t == 'Emph' or x.t == 'Underline') then p.content:extend(x.content)\n    else o:insert(x) end end\n  return o\nend\nlocal function Table(t) if FORMAT ~= 'docx' and FORMAT ~= 'odt' then return nil end\n  for _, r in ipairs(t.head.rows) do for _, c in ipairs(r.cells) do for _, b in ipairs(c.contents) do if b.t == 'Plain' or b.t == 'Para' then if not (#b.content == 1 and b.content[1].t == 'Strong') then b.content = { pandoc.Strong(b.content) } end end end end end; return t end\nreturn { { Meta = Meta }, { Image = Image, RawInline = RawInline, RawBlock = RawBlock }, { Span = Span, Div = Div, Header = Header, Table = Table }, { Inlines = Inlines } }\n";
 
-  // worker.js
+  // src/worker.js
   var ready;
   async function load({ parts, size }) {
     let got = 0;
