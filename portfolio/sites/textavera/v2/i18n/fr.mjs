@@ -506,15 +506,15 @@ export default {
    "title": "Convertir PDF en Word en ligne : un DOCX modifiable",
    "description": "Convertit un PDF textuel en DOCX : paragraphes, titres, gras et italique. Le fichier est traité dans le navigateur et n'est envoyé nulle part.",
    "h": "PDF vers Word",
-   "lead": "Restaure les paragraphes d'un PDF pour rendre le texte modifiable.",
+   "lead": "Pages, tableaux, images, listes et en-têtes deviennent un fichier Word ordinaire, prêt à modifier.",
    "facts": [
     [
      "Éléments conservés",
-     "Paragraphes, titres, gras, italique, sauts de page."
+     "Paragraphes, listes, tableaux avec bordures et fonds, images, polices, couleurs, en-têtes et numéros de page."
     ],
     [
      "Éléments non conservés",
-     "Images, tableaux complexes et formules : leur texte apparaît sous forme de lignes simples."
+     "Formules et dessins faits de traits : la formule devient une ligne de texte, les traits du dessin disparaissent."
     ],
     [
      "Documents scannés",
@@ -734,7 +734,7 @@ export default {
   "left": "Restant : {n}",
   "done": "Corrigé : {n}"
  },
- "sci": {
+ "sci": { rv: {"go":"Examen approfondi de tout le travail","p":"Un relecteur IA lit chaque partie, vérifie la logique, les méthodes et les conclusions, puis prépare les questions du jury. Comptez quelques minutes. Le texte est envoyé à un modèle de langage et n’est pas conservé.","run":"Lecture de la partie {n} sur {m}","whole":"Évaluation de l’ensemble du travail","good":"Points forts","bad":"Principales faiblesses","ask":"Questions possibles à la soutenance","fix":"Que faire","lim":"Le volume gratuit d’examen approfondi est épuisé pour aujourd’hui. Il se renouvelle à 00:00 UTC.","some":"Parties non lues : {n}. Relancez l’examen, les parties prêtes sont conservées.","logic":"Logique et conclusions","quick":"Ci-dessous, la vérification rapide : parties, numéros, références et abréviations."},
   "langs": "La révision prend en charge l'anglais, le russe, le kazakh, l'ukrainien, l'allemand, le français, l'espagnol, le portugais, l'italien, le polonais et le turc.",
   "otherLang": "Les titres dans cette langue sont mal reconnus, certaines vérifications ont donc été ignorées.",
   "sec": {

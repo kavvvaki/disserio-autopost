@@ -506,15 +506,15 @@ export default {
    "title": "Online PDF'den Word'e: düzenlenebilir DOCX",
    "description": "Metin içeren PDF'i DOCX'e dönüştürür: paragraflar, başlıklar, kalın ve eğik yazılar. Dosya tarayıcıda işlenir ve hiçbir yere gönderilmez.",
    "h": "PDF'den Word'e",
-   "lead": "PDF satırlarını paragraflara dönüştürerek metnin düzenlenmesini sağlar.",
+   "lead": "Sayfalar, tablolar, resimler, listeler ve üst bilgiler düzenleyebileceğiniz sıradan bir Word dosyasına dönüşür.",
    "facts": [
     [
      "Neler aktarılır",
-     "Paragraflar, başlıklar, kalın, eğik yazılar, sayfa sonları."
+     "Paragraflar, listeler, kenarlıklı ve dolgulu tablolar, resimler, yazı tipleri, renkler, üst bilgiler ve sayfa numaraları."
     ],
     [
      "Neler aktarılmaz",
-     "Resimler, karmaşık tablolar ve formüller: metinleri dosyaya normal satırlar olarak aktarılır."
+     "Formüller ve çizgilerden oluşan çizimler: formül metin satırı olur, çizimin çizgileri kaybolur."
     ],
     [
      "Taramalar",
@@ -734,7 +734,7 @@ export default {
   "left": "Kalan: {n}",
   "done": "Düzeltilen: {n}"
  },
- "sci": {
+ "sci": { rv: {"go":"Tüm çalışmanın derin incelemesi","p":"Yapay zeka hakemi her bölümü okur, mantığı, yöntemleri ve sonuçları denetler, jürinin sorularını hazırlar. Birkaç dakika sürer. Metin bir dil modeline gönderilir ve saklanmaz.","run":"Bölüm okunuyor: {n} / {m}","whole":"Çalışma bütün olarak değerlendiriliyor","good":"Güçlü yönler","bad":"Başlıca zayıf yönler","ask":"Savunmada sorulabilecek sorular","fix":"Ne yapmalı","lim":"Bugünkü ücretsiz derin inceleme hacmi bitti. 00:00 UTC’de yenilenir.","some":"Okunmayan kısımlar: {n}. İncelemeyi yeniden başlatın, hazır kısımlar korunur.","logic":"Mantık ve sonuçlar","quick":"Aşağıda hızlı denetim var: bölümler, numaralar, kaynaklar ve kısaltmalar."},
   "langs": "İnceleme; İngilizce, Rusça, Kazakça, Ukraynaca, Almanca, Fransızca, İspanyolca, Portekizce, İtalyanca, Lehçe ve Türkçe dillerindeki çalışmaları anlar.",
   "otherLang": "Bu dildeki başlıklar iyi tanınmadığı için bazı kontroller atlandı.",
   "sec": {

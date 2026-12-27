@@ -1,5 +1,5 @@
 // The first screen: is it AI, and a living wording. The check runs in this browser; only paragraphs that the reader asks to rewrite go to the server.
-import { $, $$, esc, fill, C, num, open, store, save } from './lib.js'; import { hand, taken, log } from './db.js'; import * as net from './model.js';
+import { $, $$, esc, fill, C, num, open, store, save, report } from './lib.js'; import { hand, taken, log } from './db.js'; import * as net from './model.js';
 import { language, words, repair, tricks, sentences } from '../engine/text.mjs';
 import { CAN, level, MODELS } from '../engine/ai.mjs';
 import { mask, packs, units } from '../engine/keep.mjs';
@@ -110,7 +110,7 @@ async function out(k) {
   if (k === 'txt') return save(new Blob([now], { type: 'text/plain;charset=utf-8' }), `${name}.txt`); if (k === 'copy') { try { await navigator.clipboard.writeText(now); } catch { return; } const b = $('[data-a=copy]'); b.textContent = U.copied; setTimeout(() => { b.textContent = U.copy; }, 1600); return; }
   let blob; if (S.buf) blob = (await trackedDocx(S.buf, S.text, E, k === 'word' ? { ...o, after: accept } : o)).blob; else blob = await plainDocx(k === 'word' ? now : S.text, k === 'word' ? [] : E, o); save(blob, `${name}.docx`);
 }
-function pdf() { const L = (S.det.list || []).filter((m) => m.p >= .5), e = MODELS[S.lang]?.err; $('#print').innerHTML = `<header><b>Textavera</b><span>${new Date().toLocaleString(C.loc, { dateStyle: 'long', timeStyle: 'short' })}</span></header><h1>${esc(U.repH)}</h1>${S.name ? `<p><b>${esc(S.name)}</b></p>` : ''}<table class="big"><tr><td><b>${Math.round(S.det.p * 100)}%</b>${esc(U.prob)}</td><td><b style="font-size:20px">${esc(U.v[level(S.det.p)])}</b></td></tr></table><p><i>${esc(U.truth)} ${esc(e ? fill(U.err, { n: num(e) }) : U.errNo)}</i></p><p>${esc(U.print)}</p>${signs()}<h2>${esc(L.length ? fill(U.places, { n: L.length }) : U.noPlaces)}</h2>${L.map((m) => `<p><b>${Math.round(m.p * 100)}%</b> ${esc(S.text.slice(m.a, m.b))}</p>`).join('')}`; window.print(); }
+function pdf() { const L = (S.det.list || []).filter((m) => m.p >= .5), e = MODELS[S.lang]?.err; $('#print').innerHTML = `<header><b>Textavera</b><span>${new Date().toLocaleString(C.loc, { dateStyle: 'long', timeStyle: 'short' })}</span></header><h1>${esc(U.repH)}</h1>${S.name ? `<p><b>${esc(S.name)}</b></p>` : ''}<table class="big"><tr><td><b>${Math.round(S.det.p * 100)}%</b>${esc(U.prob)}</td><td><b style="font-size:20px">${esc(U.v[level(S.det.p)])}</b></td></tr></table><p><i>${esc(U.truth)} ${esc(e ? fill(U.err, { n: num(e) }) : U.errNo)}</i></p>${signs()}<h2>${esc(L.length ? fill(U.places, { n: L.length }) : U.noPlaces)}</h2>${L.map((m) => `<p><b>${Math.round(m.p * 100)}%</b> ${esc(S.text.slice(m.a, m.b))}</p>`).join('')}`; report($('#print').innerHTML, `${S.name || U.repH} Textavera`); }
 
 /* ---------- hands ---------- */
 const show = () => { if (matchMedia('(max-width:1000px)').matches) res.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };

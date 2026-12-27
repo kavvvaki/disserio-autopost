@@ -506,15 +506,15 @@ export default {
    "title": "PDF para Word online: DOCX editável",
    "description": "Converte PDF com texto para DOCX: parágrafos, títulos, negrito e itálico. O arquivo é processado no navegador e não é enviado a lugar nenhum.",
    "h": "PDF para Word",
-   "lead": "Organiza as linhas de um PDF em parágrafos para que o texto possa ser editado.",
+   "lead": "Páginas, tabelas, imagens, listas e cabeçalhos viram um arquivo Word comum que você pode editar.",
    "facts": [
     [
      "O que é mantido",
-     "Parágrafos, títulos, negrito, itálico, quebras de página."
+     "Parágrafos, listas, tabelas com bordas e preenchimento, imagens, fontes, cores, cabeçalhos e números de página."
     ],
     [
      "O que não é mantido",
-     "Imagens, tabelas complexas e fórmulas: seus textos entram no arquivo como linhas comuns."
+     "Fórmulas e desenhos feitos de linhas: a fórmula vira texto e os traços do desenho se perdem."
     ],
     [
      "Digitalizações",
@@ -734,7 +734,7 @@ export default {
   "left": "Restam: {n}",
   "done": "Corrigidos: {n}"
  },
- "sci": {
+ "sci": { rv: {"go":"Revisão profunda de todo o trabalho","p":"Um revisor de IA lê cada seção, verifica a lógica, os métodos e as conclusões e prepara perguntas da banca. Leva alguns minutos. O texto vai para um modelo de linguagem e não é guardado.","run":"Lendo a parte {n} de {m}","whole":"Avaliando o trabalho como um todo","good":"Pontos fortes","bad":"Principais fraquezas","ask":"Perguntas possíveis na defesa","fix":"O que fazer","lim":"O volume gratuito de revisão profunda de hoje acabou. Ele se renova às 00:00 UTC.","some":"Partes não lidas: {n}. Inicie a revisão de novo; as partes prontas são mantidas.","logic":"Lógica e conclusões","quick":"Abaixo está a verificação rápida: seções, números, referências e abreviações."},
   "langs": "A revisão compreende trabalhos em inglês, russo, cazaque, ucraniano, alemão, francês, espanhol, português, italiano, polonês e turco.",
   "otherLang": "Não reconhecemos bem os títulos neste idioma, por isso algumas verificações foram ignoradas.",
   "sec": {

@@ -506,15 +506,15 @@ export default {
    "title": "PDF zu Word online: editierbare DOCX",
    "description": "Wandelt ein PDF mit Text in ein DOCX um: Absätze, Überschriften, Fett- und Kursivdruck. Die Datei wird im Browser verarbeitet und nicht übertragen.",
    "h": "PDF zu Word",
-   "lead": "Setzt PDF-Zeilen wieder in Absätze um, damit der Text bearbeitet werden kann.",
+   "lead": "Seiten, Tabellen, Bilder, Listen und Kopfzeilen werden zu einer normalen Word-Datei, die Sie bearbeiten können.",
    "facts": [
     [
      "Was übernommen wird",
-     "Absätze, Überschriften, Fett- und Kursivdruck, Seitenumbrüche."
+     "Absätze, Listen, Tabellen mit Rahmen und Füllung, Bilder, Schriften, Farben, Kopfzeilen und Seitenzahlen."
     ],
     [
      "Was nicht übernommen wird",
-     "Bilder, komplexe Tabellen und Formeln: Deren Text wird als einfache Zeilen in die Datei übernommen."
+     "Formeln und Zeichnungen aus Linien: Eine Formel wird zur Textzeile, Striche einer Zeichnung gehen verloren."
     ],
     [
      "Scans",
@@ -734,7 +734,7 @@ export default {
   "left": "Noch {n}",
   "done": "Korrigiert: {n}"
  },
- "sci": {
+ "sci": { rv: {"go":"Gründliche Prüfung der ganzen Arbeit","p":"Ein KI-Gutachter liest jeden Abschnitt, prüft Logik, Methoden und Schlussfolgerungen und stellt Fragen der Kommission zusammen. Das dauert einige Minuten. Der Text geht an ein Sprachmodell und wird nicht gespeichert.","run":"Teil {n} von {m} wird gelesen","whole":"Die Arbeit wird im Ganzen beurteilt","good":"Stärken","bad":"Größte Schwächen","ask":"Mögliche Fragen bei der Verteidigung","fix":"Was zu tun ist","lim":"Das kostenlose Volumen der gründlichen Prüfung ist für heute aufgebraucht. Neu ab 00:00 UTC.","some":"Nicht gelesene Teile: {n}. Starten Sie erneut, fertige Teile bleiben erhalten.","logic":"Logik und Schlussfolgerungen","quick":"Darunter die schnelle Prüfung: Abschnitte, Nummern, Verweise und Abkürzungen."},
   "langs": "Die Prüfung erkennt Arbeiten in Englisch, Russisch, Kasachisch, Ukrainisch, Deutsch, Französisch, Spanisch, Portugiesisch, Italienisch, Polnisch und Türkisch.",
   "otherLang": "Überschriften in dieser Sprache werden nicht gut erkannt, daher wurden einige Prüfungen übersprungen.",
   "sec": {
