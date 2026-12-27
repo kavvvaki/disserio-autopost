@@ -247,7 +247,7 @@ export default {
   "chameleon": "camaleão",
   "gecko": "gecko",
   "komodo": "dragão-de-komodo",
-  "cobra": "cobra",
+  "cobra": "naja",
   "tortoise": "tartaruga terrestre",
   "alligator": "jacaré",
   "duck": "pato",

@@ -35,3 +35,4 @@ footer{background:#1f0f33;color:#d9cfe8;padding:44px 0;margin-top:0}footer .w{di
 @media print{.top,footer,.adx,.nxt,.tools,.ask .btn{display:none}}
 .ic{position:relative;overflow:hidden}.ic>.sil,.crd .ic>.sil,.tiles .ic>.sil{position:absolute;inset:17% 15%;width:70%;height:66%;max-width:none}.ic em{font:850 52px/1 var(--f)!important;color:var(--v);opacity:.4}h2+.duos{margin-top:20px}.nxt+.sec{padding-top:56px}
 @media(max-width:820px){.pane{flex-direction:column}.tools{position:static;align-self:flex-end;margin:0 16px 12px}}
+canvas,svg text{direction:ltr}

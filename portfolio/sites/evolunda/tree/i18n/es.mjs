@@ -229,7 +229,7 @@ export default {
   "ant": "hormiga",
   "mosquito": "mosquito",
   "ladybird": "mariquita",
-  "locust": "langosta",
+  "locust": "langosta migratoria",
   "cockroach": "cucaracha",
   "mantis": "mantis religiosa",
   "lancelet": "anfioxo",

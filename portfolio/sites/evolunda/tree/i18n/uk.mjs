@@ -242,7 +242,7 @@ export default {
   "sturgeon": "осетр",
   "lungfish": "двоякодишаща риба",
   "axolotl": "аксолотль",
-  "toad": "жаба",
+  "toad": "ропуха",
   "tuatara": "гатерія",
   "chameleon": "хамелеон",
   "gecko": "геккон",
