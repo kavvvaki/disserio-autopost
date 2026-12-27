@@ -1,1 +1,1 @@
-{}
+{"S.list_empty":"暂无内容。您查询或填写的文献将在此按格式规则排序。","S.sort_note":"APA 和 MLA：按姓氏字母顺序。GOST：先按西里尔字母排序，再按拉丁字母排序。","S.copy_all":"复制列表","S.dl_txt":"下载 .txt","S.dl_docx":"下载 .docx","S.docx_title":"参考文献","S.clear_list":"清空列表","S.confirm_clear":"确定要清空列表中的所有条目吗？","S.st_search":"正在检索目录...","S.st_nf":"Crossref 中未找到此 DOI。请检查 DOI 或手动填写字段。","S.st_nisbn":"Open Library 中未找到此 ISBN 的书籍。请手动填写字段，ISBN 已填入。","S.st_bisbn":"格式似 ISBN，但校验码错误。请检查号码。","S.st_url":"网站无法自动提供引用数据。请添加标题和作者，链接和访问日期将自动填充。","S.st_text":"这不是 DOI、ISBN 或链接。请手动填写字段。","S.st_net":"目录无响应。请检查网络连接或手动填写字段。"}
