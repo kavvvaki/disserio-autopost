@@ -5,7 +5,8 @@ import { FREE, PART } from '../pay/plans.mjs';
 export const SPARE = ['@cf/qwen/qwen3-30b-a3b-fp8', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
 export const MODEL = '@cf/google/gemma-4-26b-a4b-it', PIECE = 2600;
 /** Neurons of a day: the account has 10 000 free ones and shares them with the translator of the sites. Beyond them the model answers with an error, not with a bill. */
-export const DAY = { all: 9000, free: 4000 };
+/** Neurons a day. After `cf` nothing more is asked from Cloudflare, whoever asks: above 10 000 a day the paid plan charges, and the pictures of the posts take their part. Groq answers instead. */
+export const DAY = { all: 9000, free: 4000, cf: 4600 };
 export const cost = (inn, out) => inn * .0091 + out * .0273;
 const NAMES = new Intl.DisplayNames(['en'], { type: 'language' });
 export const TONES = {
@@ -83,7 +84,7 @@ export class Meter {
     if (kind !== 'pass' && this.off().includes(mode)) return { error: 'busy' };
     const d = this.day(), p = this.q('SELECT free, paid FROM power WHERE day = ?', d)[0] || { free: 0, paid: 0 }, est = own ? cost(n / 2.5 + 500, 700) : cost(n / 2.5 + 400, n / 2.5); if ((kind === 'free' && p.free + p.paid + est > DAY.all) || (kind === 'free' && p.free + est > this.num('power', DAY.free))) return { error: 'busy' };
     const day = kind === 'order' ? '' : d, cap = own && kind === 'free' ? own : kind === 'free' ? this.num('day', FREE.day) : kind === 'order' ? size * PART * 2 : Infinity, was = kind === 'pass' ? 0 : this.used(who, day); if (was + n > cap) return { error: 'limit', left: Math.max(0, cap - was) };
-    if (kind !== 'pass') this.add(who, day, n); this.spend(kind, est); return { ok: true, est, day, left: Number.isFinite(cap) ? cap - was - n : null };
+    if (kind !== 'pass') this.add(who, day, n); this.spend(kind, est); return { ok: true, est, day, cf: p.free + p.paid + est <= DAY.cf, left: Number.isFinite(cap) ? cap - was - n : null };
   }
   spend(kind, x) { const f = kind === 'free' ? x : 0, p = kind === 'free' ? 0 : x; this.q('INSERT INTO power(day, free, paid) VALUES (?, ?, ?) ON CONFLICT(day) DO UPDATE SET free = max(0, free + excluded.free), paid = max(0, paid + excluded.paid)', this.day(), f, p); }
   /** Afterwards: characters of pieces that did not come back are returned, the real cost replaces the guess. */

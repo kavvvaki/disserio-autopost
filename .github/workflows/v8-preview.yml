@@ -47,7 +47,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_AI_TOKEN: ""  # выключено: на платном тарифе Cloudflare эти картинки (до 7 000 нейронов каждая) стоят денег
           IN_TASKS: ${{ github.event.inputs.tasks }}
           IN_LANG: ${{ github.event.inputs.lang }}
         run: |

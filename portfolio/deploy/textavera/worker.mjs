@@ -40,13 +40,13 @@ async function groq(env, { messages, temperature, max_completion_tokens }) {
 async function reading(req, env, shop, body) {
   const a = askReview(body); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503); const free = await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')), kind = free ? 'pass' : 'free', who = free ? 'pass' : `rev:${(await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 20)}`;
   const t = await shop.take({ kind, who, n: a.n, size: 0, mode: 'review', cap: REV.day }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
-  try { const { out, used } = await review((x) => run(env, x), a, cost); await shop.give({ kind, who, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count('live:review'); return out ? J({ out }) : J({ error: 'busy' }, 503); }
+  try { const { out, used } = await review((x) => run(env, x, t.cf), a, cost); await shop.give({ kind, who, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count('live:review'); return out ? J({ out }) : J({ error: 'busy' }, 503); }
   catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); const m = String(e?.message || ''), quota = /4006|3036|neurons|daily free/i.test(m); console.log('review', m.slice(0, 160)); return J({ error: quota ? 'limit' : 'busy' }, quota ? 402 : 503); }
 }
 let dry = '', out = 0;
-async function run(env, x) {
+async function run(env, x, cf = true) {
   let last; const today = new Date().toISOString().slice(0, 10);
-  if (dry !== today) for (const m of [MODEL, ...SPARE]) try { return await env.AI.run(m, x); } catch (e) { last = e; const t = String(e?.message); if (/\b(?:4006|3036)\b|neurons|daily free/i.test(t)) { dry = today; break; } console.log('model', m, t.slice(0, 120)); }
+  if (cf && dry !== today) for (const m of [MODEL, ...SPARE]) try { return await env.AI.run(m, x); } catch (e) { last = e; const t = String(e?.message); if (/\b(?:4006|3036)\b|neurons|daily free/i.test(t)) { dry = today; break; } console.log('model', m, t.slice(0, 120)); }
   try { return await groq(env, x); } catch (e) { out = Date.now(); throw last && !/groq 429/.test(e.message) ? last : new Error(dry === today ? `4006 ${e.message}` : e.message); }
 }
 async function live(req, env, shop) {
@@ -54,7 +54,7 @@ async function live(req, env, shop) {
   const id = req.headers.get('x-order'), key = req.headers.get('x-key'); let kind = 'free', who = (await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24), size = 0;
   if (await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass'))) { kind = 'pass'; who = 'pass'; } else if (id && key) { const o = await shop.order(id, key); if (!o) return J({ error: 'unpaid' }, 402); kind = 'order'; who = id; size = o.size; }
   const t = await shop.take({ kind, who, n: a.n, size, mode: a.mode }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
-  try { const { out, used } = await rewrite((x) => run(env, x), a), back = out.reduce((n, x, i) => n + (x.ok ? 0 : a.lines[i].length), 0); await shop.give({ kind, who, day: t.day, back, est: t.est, used }); await shop.count(`live:${a.mode}`); return J({ out, left: t.left === null ? null : t.left + back }); }
+  try { const { out, used } = await rewrite((x) => run(env, x, t.cf), a), back = out.reduce((n, x, i) => n + (x.ok ? 0 : a.lines[i].length), 0); await shop.give({ kind, who, day: t.day, back, est: t.est, used }); await shop.count(`live:${a.mode}`); return J({ out, left: t.left === null ? null : t.left + back }); }
   catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); await shop.count('err:model'); const m = String(e?.message || ''), code = +(m.match(/\b(\d{4})\b/)?.[1] || 0), quota = code === 4006 || code === 3036 || /neurons|daily free/i.test(m); console.log('live', m.slice(0, 160)); await shop.count(quota ? 'err:quota' : `err:code-${code}`); return J({ error: quota ? 'limit' : 'busy', code }, quota ? 402 : 503); }
 }
 export default {
