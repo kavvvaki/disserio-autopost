@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Para onde vai o meu texto?",
-   "Durante a verificação, para lugar nenhum: o modelo roda no navegador. Ao humanizar IA text, os parágrafos são enviados a um servidor da Cloudflare, processados por um modelo de linguagem aberto e não ficam salvos."
+   "Durante a verificação, para lugar nenhum: o modelo roda no navegador. Ao humanizar IA text, os parágrafos são enviados a um servidor da Cloudflare / Groq, processados por um modelo de linguagem aberto e não ficam salvos."
   ],
   [
    "Qual é a diferença entre isso e um gerador de sinônimos?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "A detecção de IA ocorre no seu navegador; o texto não é enviado para lugar nenhum.",
-  "Durante a humanização, os parágrafos são enviados para um servidor da Cloudflare e processados por um modelo de linguagem aberto. Não armazenamos o texto original nem o resultado, e não os usamos para treinamento. Para o limite diário, um identificador anônimo do seu endereço de internet é mantido até o fim do dia.",
+  "Durante a humanização, os parágrafos são enviados para um servidor da Cloudflare / Groq e processados por um modelo de linguagem aberto. Não armazenamos o texto original nem o resultado, e não os usamos para treinamento. Para o limite diário, um identificador anônimo do seu endereço de internet é mantido até o fim do dia.",
   "Tudo abaixo refere-se à verificação de similaridades e referências."
  ],
  "terms": [

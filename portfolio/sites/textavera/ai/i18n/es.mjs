@@ -157,7 +157,7 @@ export default {
   ],
   [
    "¿A dónde va mi texto?",
-   "Durante la comprobación, a ninguna parte: el modelo se ejecuta en el navegador. Durante la humanización, los párrafos se envían a un servidor de Cloudflare, se procesan con un modelo de lenguaje abierto y no se almacenan."
+   "Durante la comprobación, a ninguna parte: el modelo se ejecuta en el navegador. Durante la humanización, los párrafos se envían a un servidor de Cloudflare / Groq, se procesan con un modelo de lenguaje abierto y no se almacenan."
   ],
   [
    "¿En qué se diferencia de un parafraseador?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "El detector de IA se ejecuta en tu navegador; el texto no se envía a ninguna parte.",
-  "Durante la humanización, los párrafos se envían a un servidor de Cloudflare y se procesan con un modelo de lenguaje abierto. No guardamos ni el original ni el resultado, ni los usamos para entrenamiento. Para el límite diario, se guarda una huella anónima de tu dirección de internet hasta el final del día.",
+  "Durante la humanización, los párrafos se envían a un servidor de Cloudflare / Groq y se procesan con un modelo de lenguaje abierto. No guardamos ni el original ni el resultado, ni los usamos para entrenamiento. Para el límite diario, se guarda una huella anónima de tu dirección de internet hasta el final del día.",
   "Todo lo siguiente se refiere a la comprobación de coincidencias y referencias."
  ],
  "terms": [

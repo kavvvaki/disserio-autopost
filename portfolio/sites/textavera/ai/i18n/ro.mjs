@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Unde ajunge textul meu?",
-   "În timpul verificării, nicăieri: modelul rulează în browser. În timpul humanizării, paragrafele sunt trimise pe un server Cloudflare, procesate de un model lingvistic deschis și nu sunt stocate."
+   "În timpul verificării, nicăieri: modelul rulează în browser. În timpul humanizării, paragrafele sunt trimise pe un server Cloudflare / Groq, procesate de un model lingvistic deschis și nu sunt stocate."
   ],
   [
    "Cum diferă acesta de un spinner de cuvinte?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "Verificarea AI se execută în browserul tău, textul nu este trimis nicăieri.",
-  "În timpul procesului de humanizare, paragrafele sunt trimise pe un server Cloudflare și procesate de un model de limbaj deschis. Nu stocăm nici textul original, nici rezultatul și nu le folosim pentru antrenare. Pentru limita zilnică, se păstrează o amprentă anonimă a adresei tale de internet până la sfârșitul zilei.",
+  "În timpul procesului de humanizare, paragrafele sunt trimise pe un server Cloudflare / Groq și procesate de un model de limbaj deschis. Nu stocăm nici textul original, nici rezultatul și nu le folosim pentru antrenare. Pentru limita zilnică, se păstrează o amprentă anonimă a adresei tale de internet până la sfârșitul zilei.",
   "Tot ce urmează se referă la verificarea potrivirilor și a referințelor."
  ],
  "terms": [

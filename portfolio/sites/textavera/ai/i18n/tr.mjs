@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Metnim nereye gidiyor?",
-   "Kontrol sırasında hiçbir yere: model tarayıcıda çalışır. Humanize sırasında paragraflar bir Cloudflare sunucusuna gönderilir, açık bir dil modeli tarafından işlenir ve saklanmaz."
+   "Kontrol sırasında hiçbir yere: model tarayıcıda çalışır. Humanize sırasında paragraflar bir Cloudflare / Groq sunucusuna gönderilir, açık bir dil modeli tarafından işlenir ve saklanmaz."
   ],
   [
    "Bu, bir word spinner'dan nasıl farklıdır?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "Yapay zekâ check tarayıcınızda çalışır, metin hiçbir yere gönderilmez.",
-  "Humanize işlemi sırasında paragraflar bir Cloudflare sunucusuna iletilir ve açık bir dil modeli tarafından işlenir. Ne orijinal metni ne de sonucu saklarız ve bunları eğitimi için kullanmayız. Günlük limit için internet adresinizin anonim bir parmak izi gün sonuna kadar saklanır.",
+  "Humanize işlemi sırasında paragraflar bir Cloudflare / Groq sunucusuna iletilir ve açık bir dil modeli tarafından işlenir. Ne orijinal metni ne de sonucu saklarız ve bunları eğitimi için kullanmayız. Günlük limit için internet adresinizin anonim bir parmak izi gün sonuna kadar saklanır.",
   "Aşağıdaki tüm bilgiler eşleşme ve kaynakça kontrolü hakkındadır."
  ],
  "terms": [

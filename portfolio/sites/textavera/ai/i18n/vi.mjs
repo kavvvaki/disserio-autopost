@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Văn bản của tôi đi đâu?",
-   "Trong khi kiểm tra, văn bản không đi đâu cả: mô hình chạy trong trình duyệt. Khi humanize, các đoạn văn được gửi đến máy chủ Cloudflare, được xử lý bởi một mô hình ngôn ngữ mở và không được lưu trữ."
+   "Trong khi kiểm tra, văn bản không đi đâu cả: mô hình chạy trong trình duyệt. Khi humanize, các đoạn văn được gửi đến máy chủ Cloudflare / Groq, được xử lý bởi một mô hình ngôn ngữ mở và không được lưu trữ."
   ],
   [
    "Nó khác gì với công cụ thay thế từ ngữ?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "Việc kiểm tra AI diễn ra ngay trên trình duyệt của bạn, văn bản không được gửi đi đâu cả.",
-  "Khi viết lại văn bản, các đoạn văn sẽ được gửi đến máy chủ Cloudflare và xử lý bởi một mô hình ngôn ngữ mở. Chúng tôi không lưu trữ văn bản gốc cũng như kết quả và không sử dụng chúng để huấn luyện. Để quản lý hạn mức hàng ngày, một dấu vân tay ẩn danh từ địa chỉ internet của bạn sẽ được lưu giữ cho đến cuối ngày.",
+  "Khi viết lại văn bản, các đoạn văn sẽ được gửi đến máy chủ Cloudflare / Groq và xử lý bởi một mô hình ngôn ngữ mở. Chúng tôi không lưu trữ văn bản gốc cũng như kết quả và không sử dụng chúng để huấn luyện. Để quản lý hạn mức hàng ngày, một dấu vân tay ẩn danh từ địa chỉ internet của bạn sẽ được lưu giữ cho đến cuối ngày.",
   "Tất cả thông tin dưới đây liên quan đến việc kiểm tra trùng lặp và trích dẫn."
  ],
  "terms": [

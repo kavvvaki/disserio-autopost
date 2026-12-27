@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Dove finisce il mio testo?",
-   "Durante il controllo, da nessuna parte: il modello gira nel browser. Durante l'umanizzazione, i paragrafi vengono inviati a un server Cloudflare, elaborati da un modello linguistico aperto e non vengono salvati."
+   "Durante il controllo, da nessuna parte: il modello gira nel browser. Durante l'umanizzazione, i paragrafi vengono inviati a un server Cloudflare / Groq, elaborati da un modello linguistico aperto e non vengono salvati."
   ],
   [
    "In cosa differisce da uno spinner?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "Il controllo AI avviene nel browser, il testo non viene inviato da nessuna parte.",
-  "Durante l'umanizzazione, i paragrafi vengono inviati a un server Cloudflare e elaborati da un modello linguistico aperto. Non conserviamo né il testo originale né il risultato e non li usiamo per l'addestramento. Per il limite giornaliero, viene conservata un'impronta anonima del tuo indirizzo IP fino alla fine della giornata.",
+  "Durante l'umanizzazione, i paragrafi vengono inviati a un server Cloudflare / Groq e elaborati da un modello linguistico aperto. Non conserviamo né il testo originale né il risultato e non li usiamo per l'addestramento. Per il limite giornaliero, viene conservata un'impronta anonima del tuo indirizzo IP fino alla fine della giornata.",
   "Tutto quanto segue riguarda il controllo di corrispondenze e bibliografia."
  ],
  "terms": [

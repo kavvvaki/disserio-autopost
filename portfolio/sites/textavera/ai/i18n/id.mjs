@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Ke mana teks saya dikirim?",
-   "Saat pengecekan, tidak ke mana-mana: model berjalan di browser. Saat humanisasi, paragraf dikirim ke server Cloudflare, diproses oleh model bahasa terbuka, dan tidak disimpan."
+   "Saat pengecekan, tidak ke mana-mana: model berjalan di browser. Saat humanisasi, paragraf dikirim ke server Cloudflare / Groq, diproses oleh model bahasa terbuka, dan tidak disimpan."
   ],
   [
    "Apa bedanya dengan spinner kata?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "Pengecekan AI berjalan di browser Anda, teks tidak dikirim ke mana pun.",
-  "Saat proses humanizing, paragraf dikirim ke server Cloudflare dan diproses oleh model bahasa terbuka. Kami tidak menyimpan teks asli maupun hasilnya dan tidak menggunakannya untuk pelatihan. Untuk batas harian, sidik jari anonim alamat internet Anda disimpan hingga akhir hari.",
+  "Saat proses humanizing, paragraf dikirim ke server Cloudflare / Groq dan diproses oleh model bahasa terbuka. Kami tidak menyimpan teks asli maupun hasilnya dan tidak menggunakannya untuk pelatihan. Untuk batas harian, sidik jari anonim alamat internet Anda disimpan hingga akhir hari.",
   "Semua yang tertulis di bawah ini berkaitan dengan pengecekan kecocokan dan referensi."
  ],
  "terms": [

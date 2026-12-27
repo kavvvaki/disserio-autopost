@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Vart tar min text vägen?",
-   "Under kontrollen: ingenstans, modellen körs i webbläsaren. Under humanisering skickas paragrafer till en Cloudflare-server, behandlas av en öppen språkmodell och sparas inte."
+   "Under kontrollen: ingenstans, modellen körs i webbläsaren. Under humanisering skickas paragrafer till en Cloudflare / Groq-server, behandlas av en öppen språkmodell och sparas inte."
   ],
   [
    "Hur skiljer sig detta från en synonymgenerator?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "AI-kontrollen körs i din webbläsare, texten skickas inte någonstans.",
-  "Vid humanisering skickas stycken till en Cloudflare-server och bearbetas av en öppen språkmodell. Vi sparar varken originalet eller resultatet och använder dem inte för träning. För den dagliga gränsen sparas ett anonymt fingeravtryck av din internetadress till slutet av dagen.",
+  "Vid humanisering skickas stycken till en Cloudflare / Groq-server och bearbetas av en öppen språkmodell. Vi sparar varken originalet eller resultatet och använder dem inte för träning. För den dagliga gränsen sparas ett anonymt fingeravtryck av din internetadress till slutet av dagen.",
   "Allt nedan gäller kontroll av matchningar och referenser."
  ],
  "terms": [

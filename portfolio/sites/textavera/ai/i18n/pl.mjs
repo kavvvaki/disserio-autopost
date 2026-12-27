@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Gdzie trafia mój tekst?",
-   "Podczas sprawdzania nigdzie: model działa w przeglądarce. Podczas humanizacji akapity są wysyłane na serwer Cloudflare, przetwarzane przez otwarty model językowy i nie są zapisywane."
+   "Podczas sprawdzania nigdzie: model działa w przeglądarce. Podczas humanizacji akapity są wysyłane na serwer Cloudflare / Groq, przetwarzane przez otwarty model językowy i nie są zapisywane."
   ],
   [
    "Czym różni się to od synonimizatora?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "Wykrywanie AI odbywa się w Twojej przeglądarce, tekst nie jest nigdzie wysyłany.",
-  "Podczas humanizacji akapity są przesyłane na serwer Cloudflare i przetwarzane przez otwarty model językowy. Nie przechowujemy ani tekstu oryginalnego, ani wyniku i nie wykorzystujemy ich do trenowania. W celu kontroli dziennego limitu, do końca dnia przechowywany jest anonimowy odcisk Twojego adresu internetowego.",
+  "Podczas humanizacji akapity są przesyłane na serwer Cloudflare / Groq i przetwarzane przez otwarty model językowy. Nie przechowujemy ani tekstu oryginalnego, ani wyniku i nie wykorzystujemy ich do trenowania. W celu kontroli dziennego limitu, do końca dnia przechowywany jest anonimowy odcisk Twojego adresu internetowego.",
   "Wszystko poniżej dotyczy sprawdzania zapożyczeń i literatury."
  ],
  "terms": [

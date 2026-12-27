@@ -157,7 +157,7 @@ export default {
   ],
   [
    "Où va mon texte ?",
-   "Lors de la vérification, nulle part : le modèle s'exécute dans le navigateur. Lors de l'humanisation, les paragraphes sont envoyés à un serveur Cloudflare, traités par un modèle de langage ouvert et ne sont pas stockés."
+   "Lors de la vérification, nulle part : le modèle s'exécute dans le navigateur. Lors de l'humanisation, les paragraphes sont envoyés à un serveur Cloudflare / Groq, traités par un modèle de langage ouvert et ne sont pas stockés."
   ],
   [
    "Quelle est la différence avec un reformulateur ?",
@@ -370,7 +370,7 @@ export default {
  },
  "privacy": [
   "La détection d'IA s'effectue dans votre navigateur, le texte n'est envoyé nulle part.",
-  "Lors de l'humanisation, les paragraphes sont transmis à un serveur Cloudflare et traités par un modèle de langue ouvert. Nous ne conservons ni l'original ni le résultat et ne les utilisons pas pour l'entraînement. Pour la limite quotidienne, une empreinte anonyme de votre adresse internet est conservée jusqu'à la fin de la journée.",
+  "Lors de l'humanisation, les paragraphes sont transmis à un serveur Cloudflare / Groq et traités par un modèle de langue ouvert. Nous ne conservons ni l'original ni le résultat et ne les utilisons pas pour l'entraînement. Pour la limite quotidienne, une empreinte anonyme de votre adresse internet est conservée jusqu'à la fin de la journée.",
   "Tout ce qui suit concerne la vérification des similitudes et des références."
  ],
  "terms": [
