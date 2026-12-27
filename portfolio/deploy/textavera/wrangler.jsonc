@@ -11,6 +11,8 @@
   // Who has signed in (id.disserio.com).
   "services": [{ "binding": "ID", "service": "site-id" }],
   "ai": { "binding": "AI" },
+  // Letters with the finished file. Works after the owner adds disserio.com in Cloudflare, Email Sending; 3 000 letters a month are in the plan.
+  "send_email": [{ "name": "EMAIL" }],
   "observability": { "enabled": true },
   "workers_dev": false
 }
