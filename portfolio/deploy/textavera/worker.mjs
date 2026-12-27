@@ -43,11 +43,11 @@ async function reading(req, env, shop, body) {
   try { const { out, used } = await review((x) => run(env, x), a, cost); await shop.give({ kind, who, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count('live:review'); return out ? J({ out }) : J({ error: 'busy' }, 503); }
   catch (e) { await shop.give({ kind, who, day: t.day, back: a.n, est: t.est, used: 0 }); const m = String(e?.message || ''), quota = /4006|3036|neurons|daily free/i.test(m); console.log('review', m.slice(0, 160)); return J({ error: quota ? 'limit' : 'busy' }, quota ? 402 : 503); }
 }
-let dry = '';
+let dry = '', out = 0;
 async function run(env, x) {
   let last; const today = new Date().toISOString().slice(0, 10);
   if (dry !== today) for (const m of [MODEL, ...SPARE]) try { return await env.AI.run(m, x); } catch (e) { last = e; const t = String(e?.message); if (/\b(?:4006|3036)\b|neurons|daily free/i.test(t)) { dry = today; break; } console.log('model', m, t.slice(0, 120)); }
-  try { return await groq(env, x); } catch (e) { throw last && !/groq 429/.test(e.message) ? last : new Error(dry === today ? `4006 ${e.message}` : e.message); }
+  try { return await groq(env, x); } catch (e) { out = Date.now(); throw last && !/groq 429/.test(e.message) ? last : new Error(dry === today ? `4006 ${e.message}` : e.message); }
 }
 async function live(req, env, shop) {
   const body = await req.json().catch(() => null); if (body?.mode === 'review') return reading(req, env, shop, body); const a = ask(body); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503);
@@ -71,6 +71,8 @@ export default {
       return new Response(`<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Textavera</title><script>try{localStorage.setItem('tx-pass',${JSON.stringify(t)})}catch(e){}location.replace('/')</script>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
     }
     if (p === '/api/order' && post) { const id = await mailKey((await req.clone().json().catch(() => ({}))).mail || ''); if (FRIENDS.has(id)) return J({ pass: await shop.pass(id).catch(() => false) }); }
+    // Nothing is sold while no model answers: a pack that cannot be used now would be money for nothing.
+    if (p === '/api/order' && post && Date.now() - out < 6e5) return J({ error: 'busy' }, 503);
     if (!PAY.on && p === '/api/order' && post) return J({ error: 'off' }, 503);
     const h = new Headers(req.headers); h.set('x-ip', req.headers.get('cf-connecting-ip') || ''); return shop.fetch(new Request(req, { headers: h }));
   },

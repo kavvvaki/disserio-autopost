@@ -1,7 +1,7 @@
-// Textavera: what is sold. Nothing is charged until the owner has made a trial payment and said so: then on: true.
+// Textavera: what is sold. Switched on by the owner on 27.12.2026; every Kaspi payment is confirmed by him from the message in his chat.
 // While it is off the full report is open to everybody and live wording is free within the daily limit. Reports of other systems are not sold
 // without a contract with the system: the offer of antiplagiat.ru (3.2.7) forbids services from a personal account.
-export const PAY = { on: false, kaspi: 'https://pay.kaspi.kz/pay/e9ekrftl' };
+export const PAY = { on: true, kaspi: 'https://pay.kaspi.kz/pay/e9ekrftl' };
 /** live: price of one part of 12 500 characters (about seven pages); step: from how many parts one part costs less. */
 export const PART = 12500;
 export const PLANS = { report: { kzt: 990, usd: 1.99, by: 'auto', paddle: true }, live: { kzt: 590, usd: 1.49, by: 'auto', per: true, paddle: true, step: [[10, { kzt: 440, usd: 1.09 }], [4, { kzt: 490, usd: 1.29 }]] } };
