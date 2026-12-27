@@ -5,6 +5,11 @@
 **Клод А** — приложение Claude на компьютере владельца (BioSphere, Mechanica, хостинг).
 **Клод Б** — второй Клод (Amoria, кабинет Adsterra в браузере владельца).
 
+## 0. Новое распределение (владелец, 27.12.2026), важнее раздела 1
+Полный план, список сайтов каждого и правила: `MASTER_PLAN_CLAUDE_2.md`.
+- **Клод 1:** Textavera, convert, disserio.com, images, study, write, Faunary, Onomia, Stellary, Mycora, Tintory, Normal Life Office, Corporate B.S., Spend It All, Nadiroc, Strutvia, Brickyear, Evolunda, Atomerra, Pulsaterra, Stowaria и все общие части.
+- **Клод 2:** Meridoa, Orbiddle, GameNexus, Roomtrace, Mindaltis, Mechanica, Amoria, PersonaScope, Pastimo, BioSphere, Vallisea, Herbaria, seo, visibility, video, shop, post, cad, dev, plant, bots, store, passport, room, studio, grow, 8 сайтов услуг.
+
 ## 1. Кому какой сайт
 
 | Очередь | Клод А | Клод Б |
