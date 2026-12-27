@@ -2974,6 +2974,34 @@
     "layout": "top",
     "render": 0
    }
+  },
+  {
+   "at": "2026-12-27T18:30+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Запусти мощный автопилот",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "amber",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-27T18:32+00:00",
+   "task": "threads",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Станьте магнитом",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3234,7 +3262,9 @@
   "маяк который привлекает клиентов",
   "запустите автопилот бренда",
   "запусти мозг вашего бизнеса",
-  "код не работает поможем"
+  "код не работает поможем",
+  "запусти мощный автопилот",
+  "станьте магнитом"
  ],
  "cf_budget": {
   "day": "2026-12-27",
@@ -5035,6 +5065,28 @@
    "palette": "mint",
    "idea": "motion",
    "headline": "Код не работает? Поможем"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "lifestyle",
+   "layout": "typo",
+   "palette": "amber",
+   "idea": "Автопилот бренда: ваш сайт, приложение и соцсети работают сами, притягивая клиентов каждый день.",
+   "headline": "Запусти мощный автопилот"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Магнитный компас: ваш бренд сам привлекает клиентов",
+   "headline": "Станьте магнитом"
   }
  ],
  "music": [
