@@ -1,6 +1,6 @@
 {
   "_rules": "Кабинет владельца admin.disserio.com (закрыт Cloudflare Access: две почты владельца). Оба Клода дописывают сюда каждую новую оплату, рекламу, партнёрку, секрет и задачу владельца. Паролей, кодов и значений секретов здесь не бывает никогда: репозиторий публичный.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "links": [
     [
       "Деньги: таблица (события, начисления)",
@@ -37,10 +37,6 @@
       "Kinguin"
     ],
     [
-      "Paddle: дождаться одобрения домена gamenexus.disserio.com (оплата картой включится сама)",
-      "Paddle"
-    ],
-    [
       "Robokassa: завершить активацию магазина Mechanica",
       "Robokassa"
     ],
@@ -53,7 +49,7 @@
     {
       "name": "Paddle",
       "what": "Карты, PayPal, Apple Pay по всему миру (продавец за вас, налоги на нём)",
-      "status": "Работает",
+      "status": "Работает; 27.12.2026 одобрены домены mechanica, gamenexus, mindaltis, meridoa",
       "sites": "mechanica, gamenexus, mindaltis, meridoa",
       "login": "уточнить",
       "url": "https://vendors.paddle.com/",
