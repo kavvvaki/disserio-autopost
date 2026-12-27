@@ -3,12 +3,14 @@ import { readFileSync } from 'node:fs';
 import EN from './i18n/en.mjs';
 import { NATIVE, isRtl, ogLocale } from '../../tools/words.mjs';
 import { FREE, PART, PAY, PLANS } from './pay/plans.mjs';
-import { loadWords } from '../../tools/words.mjs'; import AE from './ai/i18n/en.mjs'; import AR from './ai/i18n/ru.mjs';
+import { loadWords } from '../../tools/words.mjs'; import { LANGS as SRV, srv } from './srv.mjs'; import AE from './ai/i18n/en.mjs'; import AR from './ai/i18n/ru.mjs';
 import GE from './guide/i18n/en.mjs'; import GR from './guide/i18n/ru.mjs';
 const keys = (o, k = '') => Object.entries(o).flatMap(([a, b]) => (b && typeof b === 'object' ? keys(b, `${k}.${a}`) : [`${k}.${a}`])), GK = keys(GE), GD = { en: GE, ru: GR, ...(await loadWords(new URL('./guide/i18n/', import.meta.url))) }; // guides: a page exists only in the languages where the text is complete
 for (const l of Object.keys(GD)) { const k = new Set(keys(GD[l])); if (GK.some((x) => !k.has(x))) delete GD[l]; }
 export const GUIDES = { cite: 'citation-generator', accuracy: 'ai-detector-accuracy', score: 'similarity-score', turnitin: 'turnitin-alternative' }, guided = (locales) => locales.filter((l) => GD[l]);
 const AI = { en: AE, ru: AR, ...(await loadWords(new URL('./ai/i18n/', import.meta.url))) };
+// A paid paper is processed on the server; the page, the answer about the text and the privacy page say so in every published language.
+for (const l of SRV) if (AI[l]) { const x = AI[l], s = srv(l); AI[l] = { ...x, ui: { ...x.ui, payP: s.auto }, faq: x.faq.map((q, i) => (i === 2 ? [q[0], `${q[1]} ${s.priv}`] : q)), privacy: [x.privacy[0], `${x.privacy[1]} ${s.priv}`, ...x.privacy.slice(2)] }; }
 import { HINTS } from './engine/style.mjs';
 import * as V2 from './views.mjs';
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -63,7 +65,7 @@ function lab(ctx, mode = 'live') {
 <textarea id="tx" placeholder="${esc(U.ph)}" aria-label="${esc(U.ph)}" spellcheck="false"></textarea><article id="doc" hidden></article><div class="lab-f"><span id="cnt"></span><button type="button" class="lk" id="ed" data-a="edit" hidden>${esc(U.edit)}</button></div><div class="go2" id="go">${both}</div></div>
 <aside id="res" aria-live="polite"></aside></section><dialog id="dlg"></dialog><div id="print"></div>`;
 }
-const labCfg = (ctx, mode = 'live') => { const { L, loc } = ctx, A = L.app; return { loc, mode, pk: { h: V2.V[loc].price.packH, p: V2.V[loc].price.packP, left: V2.V[loc].bar.pack }, lab: V2.V[loc].lab, kinds: { ...V2.V[loc].tools }, langs: LG.map((l) => [l, NATIVE[l]]), editor: urls.page(loc, 'editor'), ui: AI[loc].ui, err: A.err, close: L.ui.close, del: A.del, sim: urls.page(loc, 'sim'), detect: ctx.assets['detect.js'], x: ico('x'), order: Object.fromEntries(['mail', 'payGo', 'payP', 'kaspi', 'paidB', 'wait', 'payErr', 'badMail'].map((k) => [k, A[k]])), pay: { on: PAY.on, kaspi: PAY.kaspi, part: PART, free: FREE.day, live: PLANS.live } }; };
+const labCfg = (ctx, mode = 'live') => { const { L, loc } = ctx, A = L.app; return { loc, mode, pk: { h: V2.V[loc].price.packH, p: V2.V[loc].price.packP, left: V2.V[loc].bar.pack }, lab: V2.V[loc].lab, kinds: { ...V2.V[loc].tools }, langs: LG.map((l) => [l, NATIVE[l]]), editor: urls.page(loc, 'editor'), ui: AI[loc].ui, srv: srv(loc), err: A.err, close: L.ui.close, del: A.del, sim: urls.page(loc, 'sim'), detect: ctx.assets['detect.js'], x: ico('x'), order: Object.fromEntries(['mail', 'payGo', 'payP', 'kaspi', 'paidB', 'wait', 'payErr', 'badMail'].map((k) => [k, A[k]])), pay: { on: PAY.on, kaspi: PAY.kaspi, part: PART, free: FREE.day, live: PLANS.live } }; };
 const qa = (list) => list.map(([q, t]) => `<details class="q"><summary>${esc(q)}</summary><p>${esc(t)}</p></details>`).join('');
 function home(ctx) {
   const { loc } = ctx, T = AI[loc], H = T.home, path = urls.home(loc), body = V2.home(ctx, X);
