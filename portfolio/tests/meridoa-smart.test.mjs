@@ -70,3 +70,8 @@ test('the chart for other sites: one frame page, data in every language, no trac
   const { default: cfg } = await import('../sites/meridoa/site.config.mjs'), { readFileSync } = await import('node:fs'), src = readFileSync(new URL('../sites/meridoa/render.mjs', import.meta.url), 'utf8').split('const frame = ')[1].split('</html>`')[0], { staticPaths } = await import('../sites/meridoa/render.mjs'), all = staticPaths(null, cfg.locales);
   for (const l of cfg.locales) assert.ok(all.includes(`/${l}/embed/`), l); assert.ok(!/cookie|localStorage|emrldco|tp\.media|adsterra/i.test(src)); assert.match(src, /content="noindex"/);
 });
+test('Russian and Kazakh pages lead to Ostrovok and Tripster, the others do not', async () => {
+  const { links, hotelOf } = await import('../sites/meridoa/engine/book.mjs'), on = { ostrovok: [7038, 459], tripster: [652, 11] }, c = { q: 'Bangkok', y: 'Thailand', to: 'BKK', tc: 359, os: 'thailand/bangkok', tg: 'Bangkok' }, L = links(c, { day: '2027-01-26', n: 7, who: 3, on });
+  assert.equal(L.plain.hotel, 'https://ostrovok.ru/hotel/thailand/bangkok/?dates=26.01.2027-02.02.2027&guests=2-1'); assert.equal(new URL(L.hotel).searchParams.get('p'), '7038'); assert.equal(hotelOf(c), 'Ostrovok'); assert.equal(new URL(L.guide).searchParams.get('u'), 'https://experience.tripster.ru/experience/Bangkok/');
+  assert.equal(links({ ...c, tg: '' }, { on }).guide, null); assert.equal(links({ q: 'Bangkok', y: 'Thailand', tc: 359 }, { on }).guide, undefined);
+});
