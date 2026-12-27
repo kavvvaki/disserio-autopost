@@ -6,7 +6,7 @@
   "assets": { "directory": "../../dist-static/id.disserio.com", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
-  "vars": { "GOOGLE_CLIENT_ID": "" },
+  "vars": { "GOOGLE_CLIENT_ID": "382340173531-e2qvu42a5js6hr28riuok3fnvps9rnq8.apps.googleusercontent.com" },
   "routes": [{ "pattern": "id.disserio.com", "custom_domain": true }, { "pattern": "id.disserio.com/*", "zone_name": "disserio.com" }],
   "observability": { "enabled": true },
   "workers_dev": false
