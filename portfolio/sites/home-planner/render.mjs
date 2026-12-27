@@ -12,7 +12,7 @@ import { unpack } from './app/variants.js';
 import { layoutCardHTML } from './app/layhtml.js';
 import { fitText } from './app/fittext.js';
 import { throughDoor, aroundCorner, standUp, PRESETS } from './app/fitcheck.js';
-import V2 from './v2/index.mjs';
+import V2 from './v2/index.mjs'; import { FIT_SLUG, words as fitWords } from './v2/fitpages.mjs';
 import cfg from './site.config.mjs';
 import { NATIVE, ogLocale, isRtl, fitTitle } from '../../tools/words.mjs';
 import { TYPES, TYPE_SLUGS, metricSizes, imperialSizes, sizeSlug, parseSizeSlug, key, toCm, unitsFor, typeFromSlug, FT } from './rooms.mjs';
@@ -44,6 +44,8 @@ const urls = {
   room: (loc, t, u, w, l) => `/${loc}/${TYPE_SLUGS[loc][t]}/${sizeSlug(u, w, l)}/`,
   guide: (loc, g) => `/${loc}/guides/${GUIDE_SLUGS[g]}/`,
   page: (loc, p) => `/${loc}/${p}/`,
+  fitHub: (loc) => `/${loc}/will-it-fit/`,
+  fit: (loc, k) => `/${loc}/will-it-fit/${FIT_SLUG[k]}/`,
 };
 
 // ---------- data access ----------
@@ -86,7 +88,7 @@ ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagea
 <a class="skip" href="#main">${esc(S.skip)}</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="${urls.home(loc)}" aria-label="Roomtrace">${LOGO}<span>Roomtrace</span></a>
-<nav class="nav" aria-label="main"><a href="${urls.home(loc)}#layouts">${esc(N.layouts)}</a><a href="${urls.home(loc)}#fit">${esc(N.fit)}</a><a href="${urls.home(loc)}#planner">${esc(N.planner)}</a><a href="${urls.rooms(loc)}">${esc(N.rooms)}</a><a href="${urls.guide(loc, 'clearances')}">${esc(N.guides)}</a></nav>
+<nav class="nav" aria-label="main"><a href="${urls.home(loc)}#layouts">${esc(N.layouts)}</a><a href="${urls.fitHub(loc)}">${esc(N.fit)}</a><a href="${urls.home(loc)}#planner">${esc(N.planner)}</a><a href="${urls.rooms(loc)}">${esc(N.rooms)}</a><a href="${urls.guide(loc, 'clearances')}">${esc(N.guides)}</a></nav>
 <div class="tools">
 ${themeButton(loc, 'th')}
 <details class="lang"><summary aria-label="${esc(S.lang)}">${GLOBE}<span>${loc.toUpperCase()}</span></summary><div class="lang-menu">${langMenu}</div></details>
@@ -158,24 +160,24 @@ function layoutsBlock(ctx, { type, units, w, l, heading, lead, hTag = 'h1' }) {
 const layoutCard = (ctx, plan, lay, i, path, type) => layoutCardHTML(plan, lay, i, { Y: V2[ctx.loc].lay, names: ctx.L.items, path, type });
 
 // "Will it fit?" — three checks, inputs rendered with defaults and a computed first answer.
-function fitBlock(ctx) {
+function fitBlock(ctx, one) { // one: the piece of this page, chosen in every check
   const { loc, L } = ctx; const F = V2[loc].fit; const imp = L.meta.units === 'imperial';
   const u = imp ? 'in' : L.meta.cm; const cv = (cm) => (imp ? Math.round(cm / 2.54) : Math.round(cm));
   const field = (name, label, v) => `<label><span>${esc(label)}</span><span class="in-u"><input name="${name}" inputmode="decimal" value="${v === '' ? '' : cv(v)}" autocomplete="off"${v === '' ? ' placeholder="—"' : ''}><i>${esc(u)}</i></span></label>`;
   const dimsOf = (k) => PRESETS.find((p) => p[0] === k)[1];
   const item = (sel) => { const [w, d, h] = dimsOf(sel); return `<label class="f-item"><span>${esc(F.item)}</span><select name="preset">${PRESETS.map(([k]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${esc(F.presets[k])}</option>`).join('')}<option value="custom">${esc(F.custom)}</option></select></label><div class="f-dims">${field('w', F.w, w)}${field('d', F.d, d)}${field('h', F.h, h)}</div>`; };
-  const sofa = dimsOf('sofa3'), wr = dimsOf('wardrobe');
+  const s1 = one || 'sofa3', s3 = one || 'wardrobe', sofa = dimsOf(s1), wr = dimsOf(s3);
   const r1 = fitText.door(F, throughDoor(sofa, { w: 80, h: 200 }), u, cv);
   const r2 = fitText.corner(F, aroundCorner(sofa, { a: 110, b: 100, h: 250 }), u, cv);
   const r3 = fitText.stand(F, standUp({ w: wr[0], d: wr[1], h: wr[2] }, { ceiling: 250, niche: 0 }), u, cv, 250);
   const tab = (id, on) => `<button type="button" role="tab" id="fit-t-${id}" aria-controls="fit-p-${id}" aria-selected="${on}"${on ? '' : ' tabindex="-1"'}>${FIT_ICON[id]}<span>${esc(F.tabs[id])}</span></button>`;
   const panel = (id, on, body, res) => `<form class="fit-panel" id="fit-p-${id}" role="tabpanel" aria-labelledby="fit-t-${id}" data-fit="${id}"${on ? '' : ' hidden'}>${body}<button class="btn primary" type="submit">${esc(F.check)}</button><div class="fit-res ${res.cls}" aria-live="polite">${res.html}</div></form>`;
   return `<section id="fit" class="fit-sec"><div class="wrap fit-in">
-<div class="fit-head"><h2>${esc(F.title)}</h2><p class="lead">${esc(F.lead)}</p><p class="fit-note">${esc(F.note)}</p></div>
+<div class="fit-head"><h2>${esc(F.title)}</h2><p class="lead">${esc(F.lead)}</p><p class="fit-note">${esc(F.note)}</p>${one ? '' : `<p><a href="${urls.fitHub(loc)}">${esc(fitWords(loc).hub)}</a></p>`}</div>
 <div class="fit-box" data-units="${imp ? 'imperial' : 'metric'}"><div class="fit-tabs" role="tablist">${tab('door', true)}${tab('corner', false)}${tab('stand', false)}</div>
-${panel('door', true, `${item('sofa3')}<div class="f-dims two">${field('dw', F.doorW, 80)}${field('dh', F.doorH, 200)}</div>`, r1)}
-${panel('corner', false, `${item('sofa3')}<div class="f-dims">${field('a', F.a, 110)}${field('b', F.b, 100)}${field('ch', F.clear, 250)}</div>`, r2)}
-${panel('stand', false, `${item('wardrobe')}<div class="f-dims two">${field('ceil', F.ceiling, 250)}${field('niche', F.niche, '')}</div>`, r3)}
+${panel('door', true, `${item(s1)}<div class="f-dims two">${field('dw', F.doorW, 80)}${field('dh', F.doorH, 200)}</div>`, r1)}
+${panel('corner', false, `${item(s1)}<div class="f-dims">${field('a', F.a, 110)}${field('b', F.b, 100)}${field('ch', F.clear, 250)}</div>`, r2)}
+${panel('stand', false, `${item(s3)}<div class="f-dims two">${field('ceil', F.ceiling, 250)}${field('niche', F.niche, '')}</div>`, r3)}
 </div></div></section>`;
 }
 const FIT_ICON = {
@@ -289,6 +291,33 @@ function guide(ctx, g) {
     ld: [crumbLd(ctx, cr), { '@context': 'https://schema.org', '@type': 'Article', headline: G.h1, description: G.description, inLanguage: loc, dateModified: ctx.built, publisher: { '@type': 'Organization', name: 'Roomtrace' }, mainEntityOfPage: `${ctx.origin}${urls.guide(loc, g)}` }] });
 }
 
+// «Will it go through the door»: a page for each piece, with tables computed by the same formulas as the check itself.
+const DOORS = { metric: [60, 65, 70, 75, 80, 85, 90, 100], imperial: [24, 26, 28, 30, 32, 34, 36, 42] }, HALLS = { metric: [80, 90, 100, 110, 120, 140], imperial: [30, 36, 40, 44, 48, 54] };
+export function fitFacts(k, imp) {
+  const dims = PRESETS.find((p) => p[0] === k)[1], cm = (v) => (imp ? v * 2.54 : v), un = (v) => (imp ? v / 2.54 : v), H = cm(imp ? 80 : 200);
+  const doors = DOORS[imp ? 'imperial' : 'metric'].map((w) => ({ w, r: throughDoor(dims, { w: cm(w), h: H }) })), halls = HALLS[imp ? 'imperial' : 'metric'].map((w) => ({ w, r: aroundCorner(dims, { a: cm(w), b: cm(w), h: 250 }) }));
+  let min = 20; while (min < 260 && !throughDoor(dims, { w: min, h: H }).ok) min += .5; return { dims, doors, halls, min: Math.ceil(un(min) - 1e-9) };
+}
+function fitShell(ctx) { const { loc, L } = ctx, W = fitWords(loc), F = V2[loc].fit, imp = L.meta.units === 'imperial', u = imp ? 'in' : L.meta.cm, r = (cm) => Math.round(imp ? cm / 2.54 : cm); return { W, F, imp, u, size: (k) => `${PRESETS.find((p) => p[0] === k)[1].map(r).join(' × ')} ${u}`, r }; }
+const fitCards = (ctx, not) => { const { F, size } = fitShell(ctx); return `<div class="grid-4">${PRESETS.filter(([k]) => k !== not).map(([k]) => `<a class="guide-card" href="${urls.fit(ctx.loc, k)}"><b>${esc(F.presets[k])}</b><span>${esc(size(k))}</span></a>`).join('')}</div>`; };
+const fitPlanner = (ctx) => `<section class="plan-sec"><div class="wrap"><div class="sec-head"><h2>${esc(V2[ctx.loc].home.plannerTitle)}</h2><p>${esc(V2[ctx.loc].home.plannerLead)}</p></div></div>${plannerSection()}</section>`;
+function fitHub(ctx) {
+  const { loc } = ctx, { W } = fitShell(ctx), cr = [['Roomtrace', urls.home(loc)], [W.hub]];
+  const body = `<section class="page-hero wrap">${crumbs(cr)}<h1>${esc(W.hub)}</h1><p class="lead">${esc(W.hubD)}</p></section><section class="guides wrap">${fitCards(ctx)}</section>${fitBlock(ctx, 'sofa3')}${fitPlanner(ctx)}`;
+  return shell(ctx, { title: `${W.hub} | Roomtrace`, description: W.hubD, path: urls.fitHub(loc), alts: ctx.locales.map((l) => [l, urls.fitHub(l)]), body, ld: [crumbLd(ctx, cr), appLd(ctx, W.hub, urls.fitHub(loc), W.hubD)], config: appConfig(ctx, { mode: 'home' }) });
+}
+function fitPage(ctx, k) {
+  const { loc } = ctx, { W, F, imp, u, size, r } = fitShell(ctx), x = F.presets[k], X = fitFacts(k, imp), v = { x, u, s: size(k) }, h1 = fill(W.title, v), desc = fill(W.desc, v), cr = [['Roomtrace', urls.home(loc)], [W.hub, urls.fitHub(loc)], [x]];
+  const row = (w, ok, text) => `<tr class="st-${ok ? 'fits' : 'no'}"><td>${w} ${esc(u)}</td><td><span class="pill">${esc(text)}</span></td></tr>`, table = (a, b, rows) => `<table class="fit-table"><thead><tr><th>${esc(a)}</th><th>${esc(b)}</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const body = `<section class="page-hero wrap">${crumbs(cr)}<h1>${esc(h1)}</h1><p class="lead">${esc(fill(W.lead, v))}</p></section>
+<section class="wrap sec two-col"><div><h2>${esc(W.door)}</h2>${table(W.dw, W.res, X.doors.map(({ w, r: q }) => row(w, q.ok, fill(q.ok ? W.yes : W.no, { n: q.ok ? Math.floor(imp ? q.gap / 2.54 : q.gap) : Math.max(1, Math.ceil(imp ? q.miss / 2.54 : q.miss)), u }))).join(''))}<p><b>${esc(fill(W.min, { n: X.min, u }))}</b></p></div>
+<div><h2>${esc(W.turn)}</h2>${table(W.cw, W.res, X.halls.map(({ w, r: q }) => row(w, q.ok, q.ok ? W.cy : W.cn)).join(''))}<p class="muted">${esc(F.note)}</p></div></section>
+${fitBlock(ctx, k)}
+<section class="wrap sec"><h2>${esc(W.chk)}</h2><ul class="tips">${[W.c1, W.c2, W.c3].map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>
+<section class="guides wrap"><h2>${esc(W.more)}</h2>${fitCards(ctx, k)}</section>${fitPlanner(ctx)}`;
+  return shell(ctx, { title: `${h1} | Roomtrace`, description: desc, path: urls.fit(loc, k), alts: ctx.locales.map((l) => [l, urls.fit(l, k)]), body, ld: [crumbLd(ctx, cr), appLd(ctx, h1, urls.fit(loc, k), desc)], config: appConfig(ctx, { mode: 'home' }) });
+}
+
 function simplePage(ctx, p) {
   const { loc, L } = ctx; const P = L.pages[p];
   const form = P.form ? `<p class="contact-mail"><a href="mailto:info@soavtor.org">info@soavtor.org</a></p><form class="contact" data-ok="${esc(P.form.ok)}" data-err="${esc(P.form.err)}"><input type="hidden" name="site" value="home-planner"><input type="hidden" name="locale" value="${loc}"><label>${esc(P.form.name)}<input name="name" maxlength="80" autocomplete="name"></label><label>${esc(P.form.email)}<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label>${esc(P.form.topic)}<select name="topic">${P.form.topics.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label><label>${esc(P.form.message)}<textarea name="message" required rows="6" maxlength="4000"></textarea></label><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn primary" type="submit">${esc(P.form.send)}</button><p class="form-status" role="status"></p></form>` : '';
@@ -309,6 +338,8 @@ export function route(ctx, path) {
   if (seg.length === 1) return { html: home(ctx) };
   if (a === 'rooms' && seg.length === 2) return { html: roomsHub(ctx) };
   if (a === 'guides' && b && seg.length === 3) { const g = Object.keys(GUIDE_SLUGS).find((k) => GUIDE_SLUGS[k] === b); if (g) return { html: guide(ctx, g) }; }
+  if (a === 'will-it-fit' && seg.length === 2) return { html: fitHub(ctx) };
+  if (a === 'will-it-fit' && seg.length === 3) { const k = Object.keys(FIT_SLUG).find((x) => FIT_SLUG[x] === b); if (k) return { html: fitPage(ctx, k) }; }
   if (PAGE_SLUGS.includes(a) && seg.length === 2) return { html: simplePage(ctx, a) };
   const type = typeFromSlug(ctx.loc, a);
   if (type && seg.length === 2) return { html: typeHub(ctx, type) };
@@ -324,7 +355,7 @@ export function sitemapIndex(origin, locales) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locales.map((l) => `<sitemap><loc>${origin}/sitemaps/${l}.xml</loc></sitemap>`).join('')}</sitemapindex>`;
 }
 export function localeUrls(loc) {
-  const out = [urls.home(loc), urls.rooms(loc), ...Object.keys(GUIDE_SLUGS).map((g) => urls.guide(loc, g)), ...PAGE_SLUGS.map((p) => urls.page(loc, p))];
+  const out = [urls.home(loc), urls.rooms(loc), urls.fitHub(loc), ...Object.keys(FIT_SLUG).map((k) => urls.fit(loc, k)), ...Object.keys(GUIDE_SLUGS).map((g) => urls.guide(loc, g)), ...PAGE_SLUGS.map((p) => urls.page(loc, p))];
   for (const t of TYPES) {
     out.push(urls.type(loc, t));
     for (const u of unitsFor(loc)) for (const [w, l] of (u === 'imperial' ? imperialSizes() : metricSizes())) out.push(urls.room(loc, t, u, w, l));
