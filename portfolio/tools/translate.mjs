@@ -33,6 +33,7 @@ const ABOUT = {
   'color-lab-hero': 'the first screen of a colour laboratory for designers. h1 is a headline in two parts: the start and the accent word at the end; both parts together must read as one natural sentence',
   'home-planner-v2': 'a free room planner: ready furniture layouts and a "will it fit" calculator (doors, corners, stairs). Names of furniture as shops use them; short labels',
   'color-lab-extra': 'a colour laboratory for designers: how to use a palette generator, contrast checker, colour converter, image colour picker and gradient maker. Use the usual terms of web designers',
+  'disserio-pairs': 'pages of a free online file converter, one page for one conversion (Markdown to Word, HEIC to JPG). "w.h", "w.t", "w.d" are templates of the heading, the page title in Google and its description: {a} is the source format, {b} the result, {k} a sentence that follows. Use the words people of this country type into a search engine for such a converter ("convert {a} to {b}", "online", "free"). "p.*.0" says what stays after the conversion, "p.*.1" what changes or is lost: keep every limit exact, promise nothing more',
   // free tools of the family, ecosystem/sites/<name>/i18n
   'u-_kit': "the common frame of a family of free online tools: menu, theme, order form, messages about sending a request, names of the sites in the family (keep them short, one or two words)",
   'u-bots': "a builder of Telegram bot scenarios: a scheme of steps, a live chat preview, export of code",
