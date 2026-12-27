@@ -1,1 +1,4 @@
-08:06:17 gemini-3.8-flash 44/44 {"gemini-3.8-flash":1,"gemini-3.8-flash 429":0}
+gemini-3.8-flash 429
+08:10:03 gemini-3.5-flash-lite 1/1 {"gemini-3.8-flash 429":1,"gemini-3.5-flash-lite":1,"gemini-3.5-flash-lite 429":0}
+08:10:04 gemini-3.5-flash-lite 1/1 {"gemini-3.8-flash 429":1,"gemini-3.5-flash-lite":2,"gemini-3.5-flash-lite 429":0}
+08:10:05 gemini-3.5-flash-lite 1/1 {"gemini-3.8-flash 429":1,"gemini-3.5-flash-lite":3,"gemini-3.5-flash-lite 429":0}
