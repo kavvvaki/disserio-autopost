@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import cfg from '../sites/orbiddle/site.config.mjs';
 import { route, staticPaths, sitemapFiles, llmsTxt, GAMES } from '../sites/orbiddle/render.mjs';
-const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'play.js': '/p.js' };
+const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'play.js': '/p.js', 'print.js': '/r.js' };
 const L = Object.fromEntries(await Promise.all(cfg.locales.map(async (l) => [l, (await import(`../sites/orbiddle/i18n/${l}.mjs`)).default])));
 const paths = staticPaths(null, cfg.locales), pages = new Map();
 for (const p of paths) { const loc = p.split('/')[1]; pages.set(p, (await route({ locales: cfg.locales, loc, L: L[loc], assets, origin, adsense: null, adsterra: null }, p)).html); }
@@ -18,3 +18,5 @@ test('picture for social networks exists', () => assert.ok(existsSync(new URL('.
 test('words: at least two themes in every one of the 40 languages, each game has its texts', () => { const w = JSON.parse(readFileSync(new URL('../sites/orbiddle/data/words.json', import.meta.url), 'utf8')); assert.equal(Object.keys(w).length, 40); for (const [l, t] of Object.entries(w)) assert.ok(Object.values(t).filter((a) => a.length >= 25).length >= 2, l); for (const l of cfg.locales) for (const g of GAMES) assert.ok(L[l].g[g] && L[l].games[g] && L[l].short[g]); });
 
 test('animals and food are everyday words, not scientific Latin', async () => { const { LISTS } = await import('../sites/orbiddle/data/lists.mjs'), cfg = (await import('../sites/orbiddle/site.config.mjs')).default; for (const l of cfg.locales.filter((x) => !['en', 'ru'].includes(x))) { for (const k of ['animals', 'food']) { const a = LISTS[l][k]; assert.ok(a.length >= 38, `${l} ${k}: ${a.length}`); assert.equal(new Set(a).size, a.length, `${l} ${k} repeats`); assert.ok(a.every((x) => x.length >= 3), `${l} ${k}: ${a.filter((x) => x.length < 3)}`); assert.ok(!a.some((x) => /camelus|pyrus|inae\b/i.test(x))); } } });
+
+test('puzzles to print: four pages in every language, linked from the game', async () => { const { PRINT, PSLUG } = await import('../sites/orbiddle/data/print.mjs'); for (const l of cfg.locales) { assert.deepEqual(flat(PRINT[l]).map((x) => x[0]), flat(PRINT.en).map((x) => x[0]), l); for (const [g, s] of Object.entries(PSLUG)) { const h = pages.get(`/${l}/${s}/`); assert.ok(h.includes('id="sheets"'), `${l} ${s}`); assert.ok(PRINT[l].g[g][0].length <= 60 && PRINT[l].d.length <= 175, `${l} ${g} ${PRINT[l].g[g][0].length} ${PRINT[l].d.length}`); } assert.ok(pages.get(`/${l}/sudoku/`).includes(`/${l}/printable-sudoku/`)); } });
