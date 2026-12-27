@@ -96,14 +96,14 @@ T34,инструмент,Podcast to Clips and Show Notes,video,S11+,НЕ НАЧ�
 T35,инструмент,AI Avatar Video (говорящая голова),video,S11+,НЕ НАЧАТО,,,
 T36,инструмент,Video to GIF / Screen Recorder онлайн,video,S11+,ЧАСТИЧНО,"https://video.disserio.com/screen-recorder/,только запись экрана",без GIF; запись проверена только на запуск страницы,
 T37,инструмент,YouTube Thumbnail and Title Generator,video,S11+,НЕ НАЧАТО,,,
-T38,инструмент,Universal File Converter,convert,S5,ЧАСТИЧНО,https://convert.disserio.com/image-format/,только картинки PNG/JPG/WebP,
+T38,инструмент,Universal File Converter,convert,S5,РАБОТАЕТ,https://convert.disserio.com/,40 форматов 27.12.2026,tests/convert_engine.test.mjs
 T39,инструмент,"PDF Toolkit (слияние, разделение, сжатие, редактор, защита)",convert,S5,"ЧАСТИЧНО: объединение, извлечение страниц, поворот (проверено pypdf); без разделения по размеру и водяных знаков",convert.disserio.com/pdf/,2026-12-19,
-T40,инструмент,PDF to Word/Excel with OCR,convert,S5,НЕ НАЧАТО,,,
+T40,инструмент,PDF to Word/Excel with OCR,convert,S5,ЧАСТИЧНО,https://convert.disserio.com/pdf/,PDF в Word есть; сканы в Textavera; Excel нет,tests/convert_engine.test.mjs
 T41,инструмент,Document Translator с сохранением вёрстки,convert,S5,НЕ НАЧАТО,,,
 T42,инструмент,PDF/Scan to CAD (DXF/DWG),cad,S11,НЕ НАЧАТО,,,
 T43,инструмент,"CAD Converter (DWG, DXF, STEP, IGES, STL, OBJ, PDF)",cad,S11,"ЧАСТИЧНО: STEP/IGES/BREP/STL/OBJ/GLB/PLY/3MF/DXF → STL/OBJ/GLB; без DWG (noindex, браузерный). Аудит v4 20.12.2026",cad.disserio.com/,2026-12-20,tests/e2e/cad_tools.py
 T44,инструмент,"3D Viewer and Converter (STL, OBJ, GLB, FBX, 3MF, STEP)",cad,S11,"ЧАСТИЧНО: просмотр, разрез, замер, объём, экспорт; без FBX (noindex, браузерный). Аудит v4 20.12.2026",cad.disserio.com/,2026-12-20,tests/e2e/cad_tools.py
-T45,инструмент,"E-book Converter (FB2, EPUB, MOBI, PDF)",convert,S11+,НЕ НАЧАТО,,,
+T45,инструмент,"E-book Converter (FB2, EPUB, MOBI, PDF)",convert,S11+,РАБОТАЕТ,https://convert.disserio.com/fb2-to-epub/,EPUB и FB2 без MOBI 27.12.2026,tests/convert_engine.test.mjs
 T46,инструмент,Excel and Google Sheets AI Assistant,convert,S5,НЕ НАЧАТО,,,
 T47,инструмент,Table Extractor (PDF/изображение → Excel/CSV/JSON),convert,S11,НЕ НАЧАТО,,,
 T48,инструмент,E-Sign: онлайн-подпись PDF (простая),convert,S11+,НЕ НАЧАТО,,,
