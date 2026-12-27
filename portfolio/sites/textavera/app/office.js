@@ -9,7 +9,7 @@ async function bring(o, type, on) {
 async function start(on) {
   B = new URL('/office/', location.origin).href; const L = await (await fetch(`${B}office.json`)).json(), all = L.wasm.size + L.data.size; let got = 0; const step = (n) => { got += n; on(Math.min(99, Math.floor(got / all * 100)), Math.round(all / 1048576)); };
   const [wasm, data] = await Promise.all([bring(L.wasm, 'application/wasm', step), bring(L.data, 'application/octet-stream', step)]), { WorkerBrowserConverter } = await import(`${B}browser.js`);
-  const c = new WorkerBrowserConverter({ sofficeJs: `${B}soffice.js`, sofficeWasm: wasm, sofficeData: data, sofficeWorkerJs: `${B}soffice.worker.js`, browserWorkerJs: `${B}worker.js` }); await c.initialize(); URL.revokeObjectURL(data); return c;
+  const c = new WorkerBrowserConverter({ sofficeJs: `${B}soffice.js`, sofficeWasm: wasm, sofficeData: data, sofficeWorkerJs: `${B}soffice.worker.js`, browserWorkerJs: `${B}worker.js` }); let t; try { await Promise.race([c.initialize(), new Promise((_, no) => { t = setTimeout(() => no(new Error('office start')), 45000); })]); } catch (e) { try { c.destroy?.(); } catch { /* gone */ } throw e; } finally { clearTimeout(t); } URL.revokeObjectURL(data); return c;
 }
 /** A file into another format. on(percent, megabytes) while the engine is coming. A document that hangs is given up after three minutes. */
 export async function convert(buf, name, to, on = () => {}) {
