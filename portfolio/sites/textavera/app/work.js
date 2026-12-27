@@ -6,7 +6,7 @@ import { style } from '../engine/style.mjs';
 import { audit } from '../engine/cites.mjs';
 import { verify } from '../engine/refs.mjs';
 import { apply, plainDocx, trackedDocx } from '../engine/write.mjs';
-import { inline } from '../engine/diff.mjs';
+import { inline } from '../engine/diff.mjs'; import { taken, log } from './db.js';
 const A = C.app, sheet = $('#sheet'), pane = $('#pane'), acts = $('#acts'), studio = $('#studio'), dlg = $('#dlg'), RTL = document.documentElement.dir === 'rtl';
 let D = null, tab = 'match', sel = null, busy = null, zoom = 1, opt = { cited: true, short: true, lang: '' }; try { opt = { ...opt, ...JSON.parse(localStorage.getItem('tx-opt') || '{}') }; } catch { /* no storage */ }
 const keepOpt = () => { try { localStorage.setItem('tx-opt', JSON.stringify(opt)); } catch { /* no storage */ } };
@@ -114,7 +114,7 @@ async function run(name, d, old) {
     const mine = (await store.all('mine')).map(({ id, name: title, text }) => ({ id: `m:${id}`, title, text })), res = await check(d.text, { fetch: net, lang: opt.lang || language(d.text), mine, stop: () => me.stop, on: (p) => { if (busy !== me) return; const g = $('#pg'); if (g) { g.value = Math.max(1, p.done / p.total * 100); $('#pt').textContent = `${fill(A.cover, { n: p.done, m: p.total })}. ${fill(A.found, { n: p.found })}`; } } });
     if (!res.checked && !res.spans.length && Object.keys(res.failed).length) throw new Error('net'); D = { id: old?.id || crypto.randomUUID(), name, kind: d.kind, buf: d.buf, odd: d.odd, text: d.text, res, edits: [], off: [], t: Date.now(), order: old?.order, paid: old?.paid };
   } catch { return fail(A.err.net); }
-  busy = null; tab = 'match'; sel = null; show(); keep();
+  busy = null; tab = 'match'; sel = null; show(); keep(); log({ tool: 'sim', name, id: D.id, res: { k: 'sim', n: shares().taken }, words: words(D.text).length, lang: D.res.lang });
 }
 async function load(file) { if (!file) return; if (dlg.open) dlg.close(); mob('res'); pane.innerHTML = `<div class="prog"><b>${esc(A.read)}</b><progress></progress></div>`; try { const buf = await file.arrayBuffer(), d = await open(new File([buf], file.name, { type: file.type })); await run(file.name.replace(/\.\w+$/, ''), { ...d, buf: d.kind === 'docx' ? buf : null }); } catch (e) { fail(e.message); } }
 const keep = (d = D) => { if (!d || d.demo) return; const { asking, ...x } = d; store.put('docs', x); };
@@ -163,3 +163,4 @@ document.addEventListener('click', async (ev) => {
 });
 document.addEventListener('change', (ev) => { const k = ev.target.dataset?.opt; if (k) { opt[k] = ev.target.checked; keepOpt(); sel = null; show(); $('.flt').open = true; } });
 D = example(); mob('doc'); show();
+(async () => { const id = new URLSearchParams(location.search).get('doc'), old = id && await store.get('docs', id); if (old) { D = old; sel = null; tab = 'match'; show(); if (D.order && !D.paid) poll(D); return; } let d = id ? await store.get('files', id) : await taken(); if (!d) try { const t = sessionStorage.getItem('tx-hand'); if (t) { sessionStorage.removeItem('tx-hand'); d = { text: t, kind: 'txt' }; } } catch { /* no storage */ } if (d?.text) run(d.name || A.name, { text: d.text, kind: d.kind, odd: d.odd || [], buf: d.kind === 'docx' ? d.buf : null }); })();
