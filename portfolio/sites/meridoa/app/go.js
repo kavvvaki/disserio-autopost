@@ -1,6 +1,6 @@
 // "Tickets and hotels": one set of dates, and every partner link opens with these dates and this city.
 import { C, $, $$, esc, fill, get, set, nf, dayT, combo, J } from './base.js';
-import { links, plus, HOME, RU, guess, total } from '../engine/book.mjs';
+import { links, hotelOf, plus, HOME, RU, guess, total } from '../engine/book.mjs';
 import { pick } from '../engine/gear.mjs';
 import { share } from '../engine/smart.mjs';
 export function go(start) {
@@ -15,7 +15,7 @@ export function go(start) {
   const heal = () => { if (!bare && $$('#go-box [data-go]').some((e) => !e.hidden && getComputedStyle(e).display === 'none')) { bare = true; draw(); } };
   const draw = () => { if (!c || !day(d.value)) return; const k = Math.min(30, Math.max(1, Math.round(+n.value) || 7)), p = Math.min(9, Math.max(1, Math.round(+who.value) || 2)), L = links(c, { day: d.value, n: k, who: p, from: home, on: T.on }), a = new Date(`${d.value}T00:00:00Z`), z = new Date(`${plus(d.value, k)}T00:00:00Z`), o = { day: 'numeric', month: 'short' }, span = `${dayT(a, o)} – ${dayT(z, o)}`, town = names.get(home) || home;
     if (bare) Object.assign(L, L.plain); for (const [key, u] of Object.entries(L)) { const e = $(`[data-go=${key}]`); if (!e) continue; if (key === 'fly') e.closest('li').hidden = !u; if (u) { e.href = u; e.hidden = false; } }
-    const { r, f } = sum(k, p); $('#es-fly').textContent = `${fill(E.trip, { a: `${town ? `${town} → ` : ''}${c.n}`, d: span, w: nf(p) })}${f && own.ticket === undefined ? `. ${fill(E.fare, { p: cash(f[0]) })}` : ''}`; $('#es-hotel').textContent = fill(E.room, { d: span, n: nf(k), r: nf(r.rooms) }); $('#es-food').textContent = fill(E.eat, { n: nf(r.days), w: nf(p) }); $('#go-h').textContent = fill(T.h, { c: c.n });
+    $('[data-go=hotel] em').textContent = `${hotelOf(c)} ↗`; const { r, f } = sum(k, p); $('#es-fly').textContent = `${fill(E.trip, { a: `${town ? `${town} → ` : ''}${c.n}`, d: span, w: nf(p) })}${f && own.ticket === undefined ? `. ${fill(E.fare, { p: cash(f[0]) })}` : ''}`; $('#es-hotel').textContent = fill(E.room, { d: span, n: nf(k), r: nf(r.rooms) }); $('#es-food').textContent = fill(E.eat, { n: nf(r.days), w: nf(p) }); $('#go-h').textContent = fill(T.h, { c: c.n });
     if (c.g && $('[data-gears]')) { const on = new Set(pick(c.g, a.getUTCMonth())); $$('[data-gears] [data-gear]').forEach((e) => { e.hidden = !on.has(e.dataset.gear); }); }
     const say = $('#go-s'); if (c.parts && C.tool !== 'check') { const g = C.go.want.map((w, i) => [w, share(c.parts[i], a.getUTCMonth(), a.getUTCDate(), k)]).sort((x, y) => y[1] - x[1])[0]; say.innerHTML = `${esc(fill(T.say, { w: g[0], n: nf(g[1]) }))} <a href="${C.base}check/#c=${c.id}&d=${d.value}&n=${Math.min(21, k)}">${esc(T.check)}</a>`; say.hidden = false; } else say.hidden = true; };
   const keep = () => { set('meridoa.go', { from: home, n: +n.value, who: +who.value, style, cur }); draw(); };

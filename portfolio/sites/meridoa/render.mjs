@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { best } from './engine/fit.mjs';
 import { plan, minutes, TIME, km } from './engine/plan.mjs';
 import { risks, blind, open as openDays, windows, good as goodDay, sun, N as DAYS, Y0 } from './engine/smart.mjs';
-import { links, BY as SELLS } from './engine/book.mjs';
+import { links, hotelOf, BY as SELLS } from './engine/book.mjs';
 import { fixFacts, OWNLAND } from './data/fix.mjs';
 import { holName } from './data/holnames.mjs';
 import { ITEMS, SETS, pick, plugs, amazon, AMAZON_SAYS } from './engine/gear.mjs';
@@ -31,7 +31,7 @@ fixFacts(FACTS);
 const HN = {}, holOf = (l) => (HN[l] ||= Object.fromEntries(Object.entries(HOL).map(([a, Y]) => [a, Object.fromEntries(Object.entries(Y).map(([y, L]) => [y, L.map((x) => [x[0], holName(a, x, l)])]))])));
 for (const c of CITIES) if (OWNLAND[c.a]) c.cq = OWNLAND[c.a]; // Hong Kong is not China for sockets, money and the side of the road
 const LANDQ = FACTS.land, regionOf = Object.fromEntries(CITIES.map((c) => [c.a, c.g])), more = (c) => Object.assign(c, CALC[c.id], { sea: SEA[c.id] || null });
-CITIES.forEach(more); export const ISLANDS = ISLE.map((c) => { const f = LANDQ[c.cq]; return more({ ...c, a: f?.a2 || c.a, p: f?.price?.[0] ?? null, py: f?.price?.[1], g: regionOf[f?.a2] || (c.lon < -30 ? 'am' : c.lon < 40 && c.lat > 30 ? 'eu' : c.lon < 60 ? 'af' : c.lat < -10 || c.lon > 150 ? 'oc' : 'as'), s: 400 }); });
+CITIES.forEach(more); export const ISLANDS = ISLE.map((c) => { const f = LANDQ[c.cq]; return more({ ...c, a: f?.a2 || c.a, p: f?.price?.[0] ?? null, py: f?.price?.[1], g: c.g || regionOf[f?.a2] || (c.lon < -30 ? 'am' : c.lon < 40 && c.lat > 30 ? 'eu' : c.lon < 60 ? 'af' : c.lat < -10 || c.lon > 150 ? 'oc' : 'as'), s: 400 }); });
 export const ALL = [...CITIES, ...ISLANDS];
 for (const c of ALL) if (SAFE.land[c.a]?.us === 4) c.x = 1; // both governments may still differ: the page stays, the recommendation goes
 const BY = new Map(ALL.map((c) => [c.id, c])), MON = EN.mo.map((m) => m.toLowerCase()), nm = (n, l, d = '') => n?.[l] || (l === 'nb' && n?.no) || n?.mul || n?.en || d || Object.values(n || {})[0] || '';
@@ -123,14 +123,15 @@ const up1 = (s, l) => (s && !/^\p{Ll}\p{Lu}/u.test(s) ? s[0].toLocaleUpperCase(l
 const PL = (id, loc) => { const c = BY.get(id); return PLACES[id].map(([q, lat, lon, k, s]) => ({ q, lat, lon, k, s, n: up1(nm(NAMES[q], loc), loc), d: km(c, { lat, lon }) })).filter((p) => p.n); };
 const near = new Map(ALL.map((c) => [c.id, ALL.filter((x) => x !== c).map((x) => [x, km(c, x)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map((x) => x[0])]));
 const CUR = { eu: 'EUR', as: 'USD', me: 'USD', af: 'USD', am: 'USD', oc: 'USD' }, MONEY = ['USD', 'EUR', 'RUB', 'KZT', 'GBP', 'CNY', 'JPY', 'KRW', 'INR', 'TRY', 'UAH', 'PLN', 'BRL', 'VND', 'IDR', 'THB', 'AED', 'CHF', 'SEK', 'CZK', 'HUF', 'RON', 'ILS', 'SAR'];
-const AIR = rd('air.json').to, airOf = (c) => AIR[c.id] || '', goCity = (ctx, c) => ({ id: c.id, n: cityName(c, ctx.loc), q: cityName(c, 'en'), y: landOf(c, 'en'), to: airOf(c), p: c.p || undefined, parts: c.parts, x: c.x, g: { t: c.t, b: c.b, w: c.w, sea: c.sea } });
+const AIR = rd('air.json').to, airOf = (c) => AIR[c.id] || '', goCity = (ctx, c) => ({ id: c.id, n: cityName(c, ctx.loc), q: cityName(c, 'en'), y: landOf(c, 'en'), to: airOf(c), tc: TC[c.id], p: c.p || undefined, parts: c.parts, x: c.x, g: { t: c.t, b: c.b, w: c.w, sea: c.sea } });
 const GIC = { taxi: 'M4 17v-5l2-6h12l2 6v5zM4 12h16M7 17v2M17 17v2M10 3h4v3h-4zM7 14.500h1M16 14.500h1', car: 'M3 17v-4l3-1 3-5h7l3 5 2 1v4zM7 17a2 2 0 104 0M14 17a2 2 0 104 0M6 12h13', bags: 'M6 8h12v12H6zM9 8V5a1 1 0 011-1h4a1 1 0 011 1v3M9 12h6', fly: 'M2 13l20-8-6 17-4-7zM12 15l4-5', hotel: 'M3 20V6M3 15h18v5M21 15v-2a3 3 0 00-3-3h-8v5M6.500 12a1.500 1.500 0 100-3 1.500 1.500 0 000 3', tickets: 'M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10', tours: 'M4 14v-2a8 8 0 0116 0v2M4 14h3v5H5a1 1 0 01-1-1zM20 14h-3v5h2a1 1 0 001-1z', sim: 'M7 3h7l4 4v14H7zM10 12h5v5h-5z', food: 'M7 3v7a2.500 2.500 0 005 0V3M9.500 3v18M17 21V3c-2.500 1-3.500 4-3.500 8H17' };
 /** The estimate of a trip: every line says what it is, what it costs and has one button to buy it. The buttons work without scripts too; the page puts the dates and the sums in. */
+const TC = rd('trip.json').id; // Trip.com opens a city only by its number
 const BRANDS = existsSync(new URL('./data/brands.json', import.meta.url)) ? rd('brands.json').on : {}, FX = existsSync(new URL('./data/fx.json', import.meta.url)) ? rd('fx.json') : { at: '', usd: {} }, FARES = existsSync(new URL('./data/fares.json', import.meta.url)) ? rd('fares.json') : { at: '', f: {} };
 const goBox = (ctx, c, choose = false, day = '') => {
-  const { loc, L } = ctx, G = L.go, E = L.est, U = L.u, H = links({ q: cityName(c, 'en'), y: landOf(c, 'en'), to: airOf(c) }, { on: BRANDS });
+  const { loc, L } = ctx, G = L.go, E = L.est, U = L.u, H = links({ q: cityName(c, 'en'), y: landOf(c, 'en'), to: airOf(c), tc: TC[c.id] }, { on: BRANDS });
   const ic = (k) => `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="${GIC[k]}" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const buy = (k) => { const [name, by] = SELLS[k]; return `<div class="by"><a class="btn${k === 'fly' || k === 'hotel' ? ' or' : ' ln'}" data-go="${k}" href="${esc(H[k] || '#')}"${H[k] ? '' : ' hidden'} target="_blank" rel="sponsored nofollow noopener"><span>${esc(E.buy[k])}</span><em>${name} ↗</em></a>${loc === 'ru' && by ? `<small>Реклама. ${esc(by)}</small>` : ''}</div>`; };
+  const buy = (k) => { const [name, by] = k === 'hotel' ? [hotelOf({ tc: TC[c.id] }), ''] : SELLS[k]; return `<div class="by"><a class="btn${k === 'fly' || k === 'hotel' ? ' or' : ' ln'}" data-go="${k}" href="${esc(H[k] || '#')}"${H[k] ? '' : ' hidden'} target="_blank" rel="sponsored nofollow noopener"><span>${esc(E.buy[k])}</span><em>${name} ↗</em></a>${loc === 'ru' && by ? `<small>Реклама. ${esc(by)}</small>` : ''}</div>`; };
   const money = (id, label) => `<label class="mon"><span>${esc(label)}</span><input id="${id}" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="0"></label>`;
   const row = (k, text, mid, sum, b) => `<li data-row="${k}">${ic(k)}<div class="wh"><b>${esc(text[0])}</b><small${k === 'fly' || k === 'hotel' || k === 'food' ? ` id="es-${k}"` : ''}>${esc(text[1])}</small></div>${mid || '<span class="mon"></span>'}<output class="su" id="su-${k}">${esc(sum)}</output>${b || '<div class="by"></div>'}</li>`;
   const plus = (k) => (H[k] ? row(k, E.more[k], '', E.wish, buy(k)) : '');
@@ -284,7 +285,7 @@ export function extraFiles() {
   for (const f of readdirSync(D, { recursive: true }).map((x) => x.replace(/\\/g, '/')).filter((x) => /\.\w+$/.test(x))) o[f === 'og.png' ? 'og.png' : `img/${f}`] = readFileSync(new URL(f, D)); o['img/kaspi-qr.svg'] = readFileSync(at('../mechanica/brand/img/kaspi-qr.svg'));
   for (const f of ['maplibre-gl.js', 'maplibre-gl.css']) o[`vendor/${f}`] = readFileSync(V + f, 'utf8').replace(/\n?\/\/# sourceMappingURL=.*$/m, '');
   for (const c of ALL) o[`data/daily/${c.id}.bin`] = readFileSync(at(`./data/daily/${c.id}.bin`));
-  o['data/world.json'] = JSON.stringify(ALL.map((c) => ({ id: c.id, en: cityName(c, 'en'), a: c.id === 'jerusalem' ? undefined : c.a, isl: c.isl, x: c.x, g: c.g, lat: +c.lat.toFixed(2), lon: +c.lon.toFixed(2), p: c.p, s: c.s, t: c.t, b: c.b, w: c.w, parts: c.parts, sea: c.sea || undefined, storm: c.storm?.some(Boolean) ? c.storm : undefined, hot: c.hot?.some(Boolean) ? c.hot : undefined, pour: c.pour?.some(Boolean) ? c.pour : undefined, tz: c.tz })));
+  o['data/world.json'] = JSON.stringify(ALL.map((c) => ({ id: c.id, en: cityName(c, 'en'), a: c.id === 'jerusalem' ? undefined : c.a, isl: c.isl, x: c.x, g: c.g, lat: +c.lat.toFixed(2), lon: +c.lon.toFixed(2), p: c.p, tc: TC[c.id], s: c.s, t: c.t, b: c.b, w: c.w, parts: c.parts, sea: c.sea || undefined, storm: c.storm?.some(Boolean) ? c.storm : undefined, hot: c.hot?.some(Boolean) ? c.hot : undefined, pour: c.pour?.some(Boolean) ? c.pour : undefined, tz: c.tz })));
   for (const [l, L] of Object.entries(FROM)) o[`data/from-${l}.json`] = JSON.stringify(L);
   for (const [k, v] of Object.entries(FARES.f)) o[`data/fare/${k}.json`] = JSON.stringify(v);
   for (const l of CFG.locales) o[`data/holidays-${l}.json`] = JSON.stringify(holOf(l)); o['data/lands.json'] = JSON.stringify(Object.fromEntries(LANDS.map((f) => [f.a2, { slug: f.slug, us: SAFE.land[f.a2]?.us, hom: f.hom, road: f.road, lang: f.lang, cur: f.cur, plug: f.plug, left: f.left, sos: f.sos, price: f.price }])));

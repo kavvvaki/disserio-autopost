@@ -56,3 +56,13 @@ test('the account joins two devices: nothing is lost and a removed place does no
   const { merge } = await import('../sites/meridoa/app/acct.js'), a = { been: [['rome', 5], ['paris', 9]], gone: { oslo: 7 }, trips: [{ id: 'rome', t: 'new', d: 9 }] }, b = { been: [['oslo', 3], ['lisbon', 4]], gone: { paris: 2 }, trips: [{ id: 'rome', t: 'old', d: 2 }, { id: 'lisbon', t: 'x' }] };
   const m = merge(a, b); assert.deepEqual(m.been.map((x) => x[0]), ['paris', 'rome', 'lisbon']); assert.deepEqual(m.trips.map((x) => x.t), ['new', 'x']); assert.deepEqual(merge(b, a).been, m.been); assert.deepEqual(merge(m, m), m);
 });
+test('hotels open at Trip.com by the number of the city and become a partner link when the program is connected', async () => {
+  const { links, hotelOf } = await import('../sites/meridoa/engine/book.mjs'), c = { q: 'Bangkok', y: 'Thailand', to: 'BKK', tc: 359 }, w = { day: '2027-01-26', n: 7, who: 3 }, plain = 'https://www.trip.com/hotels/list?city=359&checkin=2027-01-26&checkout=2027-02-02&adult=3&crn=2';
+  assert.equal(links(c, w).hotel, plain); assert.equal(hotelOf(c), 'Trip.com'); assert.equal(hotelOf({}), 'Booking.com'); assert.equal(links(c, { ...w, on: { hotel: [1, 2] } }).hotel, plain);
+  const L = links(c, { ...w, on: { trip: [8626, 121] } }), u = new URL(L.hotel); assert.equal(u.searchParams.get('p'), '8626'); assert.equal(u.searchParams.get('marker'), '829378'); assert.equal(u.searchParams.get('u'), plain); assert.equal(L.plain.hotel, plain);
+});
+test('every place belongs to its own country or territory', async () => {
+  const { ALL } = await import('../sites/meridoa/render.mjs'), { readFileSync } = await import('node:fs'), a = (id) => ALL.find((c) => c.id === id).a, T = JSON.parse(readFileSync(new URL('../sites/meridoa/data/trip.json', import.meta.url))).id;
+  assert.equal(a('amsterdam'), 'NL'); assert.equal(a('curacao'), 'CW'); assert.equal(a('tahiti'), 'PF'); assert.equal(a('bora-bora'), 'PF'); assert.equal(a('jamaica'), 'JM'); assert.equal(a('paris'), 'FR');
+  for (const [k, n] of Object.entries(T)) { assert.ok(ALL.some((c) => c.id === k), k); assert.ok(Number.isInteger(n) && n > 0, k); }
+});
