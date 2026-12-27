@@ -1,0 +1,3 @@
+// The header on every page: the theme and the menus.
+const R = document.documentElement; document.getElementById('theme')?.addEventListener('click', () => { const dark = R.dataset.theme ? R.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches, t = dark ? 'light' : 'dark'; R.dataset.theme = t; try { localStorage.setItem('ev-theme', t); } catch { /* private window */ } });
+addEventListener('click', (e) => { for (const d of document.querySelectorAll('details.drop[open]')) if (!d.contains(e.target)) d.open = false; }); addEventListener('keydown', (e) => { if (e.key === 'Escape') for (const d of document.querySelectorAll('details.drop[open]')) { d.open = false; d.querySelector('summary').focus(); } });
