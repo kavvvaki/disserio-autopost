@@ -55,6 +55,8 @@ for (const p of R.staticPaths(null, RL).filter((x) => !ONLY || ONLY.test(x))) {
 const missing = [...refs].filter(([u]) => !existsSync(join(OUT, decodeURIComponent(u.slice(1)))));
 if (missing.length) { console.error(`missing assets (${missing.length}):\n${missing.slice(0, 30).map(([u, p]) => `  ${u}  (first used on ${p})`).join('\n')}`); process.exit(1); }
 write('404.html', withIcons(noAds(R.notFound(ctxFor(cfg.defaultLocale)))));
+// A missing page under /<locale>/ answers in that language: assets serve the nearest 404.html up the path.
+for (const l of cfg.locales) if (existsSync(join(OUT, l))) write(`${l}/404.html`, withIcons(noAds(R.notFound(ctxFor(l)))));
 // Root: saved choice, then browser languages, then country (tools/locale.mjs); search engines follow x-default.
 const homes = cfg.locales.map((l) => `<a href="/${l}/" hreflang="${l}">${l.toUpperCase()}</a>`).join(' ');
 write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cfg.brand.name}</title><meta name="viewport" content="width=device-width,initial-scale=1">${ICONS}${cfg.yandexVerification ? `<meta name="yandex-verification" content="${cfg.yandexVerification}">` : ''}${mitgoTag(cfg.host)}<link rel="canonical" href="${origin}/en/">${cfg.locales.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/"><script>${rootScript(cfg.locales, cfg.defaultLocale || 'en')}</script><style>body{background:${cfg.rootBg || '#17181d'};color:#eee;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#f2c14e;margin:0 .3em}</style></head><body><p>${homes}</p></body></html>`);
