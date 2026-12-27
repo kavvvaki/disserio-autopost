@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import cfg from '../sites/evolunda/site.config.mjs';
 import { route, staticPaths, sitemapFiles, llmsTxt } from '../sites/evolunda/render.mjs';
-const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'line.js': '/b.js', 'closer.js': '/l.js', 'hunt.js': '/m.js', 'life.js': '/t.js' };
+const origin = `https://${cfg.host}`, assets = { 'site.css': '/a.css', 'home.js': '/h.js', 'top.js': '/p.js', 'line.js': '/b.js', 'closer.js': '/l.js', 'hunt.js': '/m.js', 'life.js': '/t.js' };
 const L = Object.fromEntries(await Promise.all(cfg.locales.map(async (l) => [l, (await import(`../sites/evolunda/i18n/${l}.mjs`)).default])));
 const paths = staticPaths(null, cfg.locales), pages = new Map();
 for (const p of paths) { const loc = p.split('/')[1]; pages.set(p, (await route({ locales: cfg.locales, loc, L: L[loc], assets, origin, adsense: null, adsterra: null }, p)).html); }

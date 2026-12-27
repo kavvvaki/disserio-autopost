@@ -1,0 +1,9 @@
+// data/pubchem.json (raw answer) -> data/atlas.json (identifiers, flat drawing), data/molecules.json (3D of all), data/graphs.json (for the laboratory). Checks formula and mass.
+import { readFileSync, writeFileSync } from 'node:fs'; import { EL, formula, weight } from '../../sites/atomerra/engine/atoms.mjs'; import { strip } from '../../sites/atomerra/engine/flat.mjs';
+const D = new URL('../../sites/atomerra/data/', import.meta.url), J = (f) => JSON.parse(readFileSync(new URL(f, D))), P = J('pubchem.json'), M = J('molecules.json'), A = { got: P.got, m: {} }, G = {}, bad = [], WHY = JSON.parse(JSON.stringify(P.m));
+for (const [k, o] of Object.entries(WHY)) { if (k === 'limonene-s') continue;
+  if (o.el) M[k] = { cid: o.cid, f: o.f, w: o.w, iupac: o.iupac, el: o.el, p: o.p, b: o.b }; const m = M[k]; if (formula(m.el) !== o.f.replace(/[+-]\d*$/, '')) bad.push(`${k} formula ${formula(m.el)} ${o.f}`); if (Math.abs(weight(m.el) - o.w) > .2) bad.push(`${k} mass`); const s = strip(m); if (s.el.length !== o.d2.el.length) bad.push(`${k} atoms ${s.el.length} ${o.d2.el.length}`); for (const e of m.el) if (!EL[e]) bad.push(`${k} ${e}`);
+  const syn = [...new Set(o.syn.map((x) => x.replace(/^[A-Z\s-]+$/, (t) => t[0] + t.slice(1).toLowerCase())))].filter((x) => x.toLowerCase() !== (o.title || '').toLowerCase()).slice(0, 5);
+  A.m[k] = { cid: o.cid, f: m.f, w: o.w, iupac: o.iupac, smi: o.smi, key: o.key, cas: o.cas, logp: o.logp, syn, d2: { ...o.d2, b: o.d2.b.map(([a, b, c, s]) => [a, b, c, s === 5 || s === 6 ? s : 0]) } }; G[k] = [s.el.map((e, i) => e + s.h[i]).join(), s.b.map((b) => b.slice(0, 3).join('-')).join()];
+}
+writeFileSync(new URL('atlas.json', D), JSON.stringify(A)); writeFileSync(new URL('molecules.json', D), JSON.stringify(M)); writeFileSync(new URL('graphs.json', D), JSON.stringify(G)); console.log(Object.keys(M).length, 'molecules', bad);

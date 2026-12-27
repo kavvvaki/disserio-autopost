@@ -29,6 +29,16 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Raw_steak.jpg"
 },
+"goods/beer": {
+"by": "Nenad Stojkovic",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Beer_and_pizza_on_display_in_a_restaurant_on_a_rustic_table_with_focus_on_the_glass_of_beer.jpg"
+},
+"goods/bike": {
+"by": "iMahesh",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Bicycle_parked_at_the_Lower_Agoda_Fort.jpg"
+},
 "goods/book": {
 "by": "Ch. Maderthoner",
 "lic": "CC0",
@@ -43,6 +53,11 @@
 "by": "Petar Milošević",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%9C%D0%BE%D1%88%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0-%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D0%B0_%D0%B7%D0%B0_%D0%BF%D0%B0%D1%99%D0%B5%D1%9A%D0%B5_%D1%81%D0%B2%D0%B5%D1%9B%D0%B0_(Mo%C5%A1tanica_Monastery,_chapel_for_lighting_candles).jpg"
+},
+"goods/car": {
+"by": "Federal Waterways Engineering and Research Institute",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Containerterminal_Bremerhaven_Weser_(49592444761).jpg"
 },
 "goods/cheese": {
 "by": "Marek Ślusarczyk (Tupungato) Photo portfolio",
@@ -84,10 +99,20 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Cotton_plant_1.jpg"
 },
+"goods/diamond": {
+"by": "Roman Köhler",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Diamond_Hoax_P4212651.jpg"
+},
 "goods/ev": {
 "by": "Syced",
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Electric_charging_of_Tokyo_Gas_car_2.jpg"
+},
+"goods/flower": {
+"by": "aussiegall from sydney, Australia",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Tulips_(6829883402).jpg"
 },
 "goods/fridge": {
 "by": "Infrogmation of New Orleans",
@@ -129,10 +154,15 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Pills_and_medicines_02.jpg"
 },
+"goods/noodles": {
+"by": "Corn cheese",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Chilli_ramen_noodles.jpg"
+},
 "goods/oil": {
-"by": "Nathan Schneider (Schnits at English Wikipedia)",
-"lic": "CC BY 2.5",
-"url": "https://commons.wikimedia.org/wiki/File:Draytonvalley.jpg"
+"by": "Calstanhope",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pumpjack_operating_at_an_oil_well_in_Natchez,_Mississippi.jpg"
 },
 "goods/olive": {
 "by": "Dina Said",
@@ -143,6 +173,11 @@
 "by": "",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg"
+},
+"goods/palm": {
+"by": "Cayambe",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Elaeis_guineensis_oil_palm_fruit_Portoviejo_Ecuador.jpg"
 },
 "goods/paper": {
 "by": "Cmann999",
@@ -229,10 +264,20 @@
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Wooden_toys_with_wheels.jpg"
 },
+"goods/tshirt": {
+"by": "Peachyeung316",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:White_t-shirt_and_deep_green_shorts_and_sneakers_with_mint_bag.jpg"
+},
 "goods/tv": {
 "by": "Infrogmation",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:TV_set_in_living_room,_New_Orleans_20_July_2009.jpg"
+},
+"goods/tyre": {
+"by": "ProjectManhattan",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Tyres_2.jpg"
 },
 "goods/umbrella": {
 "by": "Martin Falbisoner",
@@ -274,6 +319,11 @@
 "lic": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:002_Production_line_-_car_assembly_line_in_General_Motors_Manufacturing_Poland_-_Gliwice,_Poland.jpg"
 },
+"way/farm": {
+"by": "Aart Rietveld",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_Rietveld_Collection_-_East_Africa_1975_-_05_-_026_-_Female_farm_workers_in_the_field_harvesting_coffee_-_Zambia_or_Zimbabwe.jpg"
+},
 "way/fishing": {
 "by": "JLPC",
 "lic": "CC BY-SA 3.0",
@@ -308,6 +358,11 @@
 "by": "Wilfredo Rodríguez (Wilfredor)",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Supermarket_in_recife,_pernambuco,_Brazil.jpg"
+},
+"way/truck": {
+"by": "Bernard Gagnon",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Truck_on_Phuentsholing-Thimphu_highway,_Bhutan.jpg"
 },
 "way/warehouse": {
 "by": "Shixart1985",
