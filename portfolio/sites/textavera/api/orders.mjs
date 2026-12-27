@@ -16,6 +16,10 @@ export class Orders {
   okKey(o) { return hmac(this.env.ADMIN_TOKEN, `paid:${o.id}`); }
   async letter(o, kind) { if (this.one('SELECT 1 x FROM letters WHERE id = ? AND kind = ? AND ok = 1', o.id, kind)) return true; let ok = 0; try { await this.send?.({ to: o.mail, kind, lang: o.lang, order: this.view(o), link: `${this.origin}/${o.lang}/order/?id=${o.id}&key=${o.key}` }); ok = this.send ? 1 : 0; } catch { ok = 0; } this.q('INSERT OR REPLACE INTO letters(id, kind, t, ok) VALUES (?, ?, ?, ?)', o.id, kind, this.now(), ok); return !!ok; }
   async pay(o, via, notice) { if (notice) { if (this.one('SELECT 1 x FROM seen WHERE id = ?', notice)) return; this.q('INSERT INTO seen(id, t) VALUES (?, ?)', notice, this.now()); } if (o.paid) return; this.q('UPDATE orders SET paid = ?, via = ?, state = ? WHERE id = ?', this.now(), via, this.plans[o.plan]?.by === 'auto' ? 'open' : 'paid', o.id); await this.letter(this.one('SELECT * FROM orders WHERE id = ?', o.id), 'paid'); }
+  /** A pack given for a promo code. */
+  gift(parts, code) { const o = { id: `T${rnd(4).toUpperCase()}`, key: rnd(16) }, t = this.now(); this.q('INSERT INTO orders(id, key, plan, cur, sum, mail, lang, note, pages, state, t, paid, via, inv) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', o.id, o.key, 'live', 'kzt', 0, '', 'en', '', parts, 'open', t, t, `promo ${code}`, 0); return o; }
+  list() { return this.q('SELECT id, plan, cur, sum, pages, state, t, paid, via, lang FROM orders ORDER BY t DESC LIMIT 100'); }
+  async confirm(id) { const o = this.one('SELECT * FROM orders WHERE id = ?', id); if (!o) return false; await this.pay(o, 'by hand'); return true; }
   mine(u) { const o = this.one('SELECT * FROM orders WHERE id = ?', String(u.searchParams.get('id') || '')); return o && same(o.key, u.searchParams.get('key')) ? o : null; }
   async handle(req, ip = '') {
     const u = new URL(req.url), p = u.pathname, m = req.method; const hook = p.startsWith('/api/pay/'); if (m !== 'GET' && !hook) { const o = req.headers.get('origin'); if (o && o !== this.origin) return J({ error: 'origin' }, 403); }

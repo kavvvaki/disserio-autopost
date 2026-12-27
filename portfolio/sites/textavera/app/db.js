@@ -1,0 +1,15 @@
+// What the reader has done stays in this browser: files, results, versions of the editor and the row of operations.
+let base; const NAMES = ['docs', 'mine', 'ai', 'files', 'vers', 'log', 'hand'];
+const db = () => (base ||= new Promise((ok, no) => { const r = indexedDB.open('textavera', 3); r.onupgradeneeded = () => { for (const n of NAMES) if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n, { keyPath: 'id' }); }; r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); base = null; }; ok(r.result); }; r.onerror = () => { base = null; no(r.error); }; }));
+const act = async (s, mode, f) => { const d = await db(); return new Promise((ok, no) => { const r = f(d.transaction(s, mode).objectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); };
+/** A browser that forbids storage simply forgets: reading gives nothing, writing gives false. */
+export const store = { all: (s) => act(s, 'readonly', (o) => o.getAll()).catch(() => []), get: (s, id) => act(s, 'readonly', (o) => o.get(id)).catch(() => null), put: (s, v) => act(s, 'readwrite', (o) => o.put(v)).then(() => true).catch(() => false), del: (s, id) => act(s, 'readwrite', (o) => o.delete(id)).catch(() => null), clear: (s) => act(s, 'readwrite', (o) => o.clear()).catch(() => null) };
+export { NAMES };
+const uid = () => crypto.randomUUID();
+/** One copy of a document for all tools: the same name and text do not make a second one. */
+export async function library({ name = '', kind = 'txt', buf = null, text = '', json }) { const same = (await store.all('files')).find((x) => x.name === name && x.text === text && x.kind === kind); const d = same ? { ...same, buf: buf || same.buf, t: Date.now() } : { id: uid(), name, kind, buf, text, ...(json ? { json } : {}), t: Date.now() }; d.ok = await store.put('files', d); return d; }
+/** A line of the history. res: { k: sim, detector, edits, notes or file, n }. The server hears only the name of the tool. */
+export async function log({ tool, name = '', id = '', res, ms = 0, words = 0, lang = '', open = false }) { const L = await store.all('log'); if (L.length > 400) for (const x of L.sort((a, b) => a.t - b.t).slice(0, 60)) await store.del('log', x.id); await store.put('log', { id: id ? `${tool}:${id}` : uid(), ...(id ? { id0: id } : {}), tool, name, res, ms, words, lang, open, t: Date.now() }); dispatchEvent(new Event('tx-log')); if (!open) used(tool); }
+export function used(tool, err) { try { fetch('/api/ev', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tool, lang: document.documentElement.lang, ...(err ? { err: true } : {}) }) }).catch(() => {}); } catch { /* counting is not worth a fault */ } }
+/** From the home page or another tool: the document goes along, the address does not carry it. */
+export const hand = (d) => store.put('hand', { id: 'now', ...d }); export async function taken() { const d = await store.get('hand', 'now'); if (d) await store.del('hand', 'now'); return d; }

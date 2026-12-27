@@ -6,7 +6,7 @@ import { style } from '../engine/style.mjs';
 import { audit } from '../engine/cites.mjs';
 import { verify } from '../engine/refs.mjs';
 import { apply, plainDocx, trackedDocx } from '../engine/write.mjs';
-import { inline } from '../engine/diff.mjs';
+import { inline } from '../engine/diff.mjs'; import { taken, log } from './db.js';
 const A = C.app, sheet = $('#sheet'), pane = $('#pane'), acts = $('#acts'), studio = $('#studio'), dlg = $('#dlg'), RTL = document.documentElement.dir === 'rtl';
 let D = null, tab = 'match', sel = null, busy = null, zoom = 1, opt = { cited: true, short: true, lang: '' }; try { opt = { ...opt, ...JSON.parse(localStorage.getItem('tx-opt') || '{}') }; } catch { /* no storage */ }
 const keepOpt = () => { try { localStorage.setItem('tx-opt', JSON.stringify(opt)); } catch { /* no storage */ } };
@@ -25,7 +25,7 @@ function example() {
 const live = () => D.res.spans.map((s, i) => ({ ...s, i })).filter((s) => !D.off.includes(s.id) && (opt.short || s.w >= 10) && !D.edits.some((e) => e.a < s.b && e.b > s.a));
 function shares(list = live()) { let t = 0, c = 0; for (const s of list) if (s.kind === 'cited') c += s.n; else t += s.n; const p = (n) => Math.round(n / D.res.size * 1000) / 10, x = { taken: p(t), cited: opt.cited ? p(c) : 0 }; x.own = Math.max(0, Math.round((100 - x.taken - x.cited) * 10) / 10); return x; }
 const shareOf = (id, list) => Math.round(list.filter((s) => s.id === id).reduce((a, s) => a + s.n, 0) / D.res.size * 1000) / 10;
-const typeOf = (s) => (s.kind === 'cited' ? 'cited' : !quoteOf(s) ? 'phrase' : s.w < 10 ? 'common' : 'exact'), quoteOf = (s) => (D.res.at?.[s.id] || []).find((q) => q.a < s.b && q.b > s.a);
+const typeOf = (s) => (s.kind === 'cited' ? 'cited' : s.near ? 'near' : !quoteOf(s) ? 'phrase' : s.w < 10 ? 'common' : 'exact'), quoteOf = (s) => (D.res.at?.[s.id] || []).find((q) => q.a < s.b && q.b > s.a);
 
 /* ---------- the document ---------- */
 /** Word by word while most words stay; a sentence written anew is shown whole, otherwise nobody can read it. */
@@ -114,7 +114,7 @@ async function run(name, d, old) {
     const mine = (await store.all('mine')).map(({ id, name: title, text }) => ({ id: `m:${id}`, title, text })), res = await check(d.text, { fetch: net, lang: opt.lang || language(d.text), mine, stop: () => me.stop, on: (p) => { if (busy !== me) return; const g = $('#pg'); if (g) { g.value = Math.max(1, p.done / p.total * 100); $('#pt').textContent = `${fill(A.cover, { n: p.done, m: p.total })}. ${fill(A.found, { n: p.found })}`; } } });
     if (!res.checked && !res.spans.length && Object.keys(res.failed).length) throw new Error('net'); D = { id: old?.id || crypto.randomUUID(), name, kind: d.kind, buf: d.buf, odd: d.odd, text: d.text, res, edits: [], off: [], t: Date.now(), order: old?.order, paid: old?.paid };
   } catch { return fail(A.err.net); }
-  busy = null; tab = 'match'; sel = null; show(); keep();
+  busy = null; tab = 'match'; sel = null; show(); keep(); log({ tool: 'sim', name, id: D.id, res: { k: 'sim', n: shares().taken }, words: words(D.text).length, lang: D.res.lang });
 }
 async function load(file) { if (!file) return; if (dlg.open) dlg.close(); mob('res'); pane.innerHTML = `<div class="prog"><b>${esc(A.read)}</b><progress></progress></div>`; try { const buf = await file.arrayBuffer(), d = await open(new File([buf], file.name, { type: file.type })); await run(file.name.replace(/\.\w+$/, ''), { ...d, buf: d.kind === 'docx' ? buf : null }); } catch (e) { fail(e.message); } }
 const keep = (d = D) => { if (!d || d.demo) return; const { asking, ...x } = d; store.put('docs', x); };
@@ -163,3 +163,4 @@ document.addEventListener('click', async (ev) => {
 });
 document.addEventListener('change', (ev) => { const k = ev.target.dataset?.opt; if (k) { opt[k] = ev.target.checked; keepOpt(); sel = null; show(); $('.flt').open = true; } });
 D = example(); mob('doc'); show();
+(async () => { const id = new URLSearchParams(location.search).get('doc'), old = id && await store.get('docs', id); if (old) { D = old; sel = null; tab = 'match'; show(); if (D.order && !D.paid) poll(D); return; } let d = id ? await store.get('files', id) : await taken(); if (!d) try { const t = sessionStorage.getItem('tx-hand'); if (t) { sessionStorage.removeItem('tx-hand'); d = { text: t, kind: 'txt' }; } } catch { /* no storage */ } if (d?.text) run(d.name || A.name, { text: d.text, kind: d.kind, odd: d.odd || [], buf: d.kind === 'docx' ? d.buf : null }); })();
