@@ -1,5 +1,4 @@
 gemma-4-26b-a4b-it The operation was aborted due to timeout
-gemma-4-26b-a4b-it The operation was aborted due to timeout
 12:57:22 gemma-4-31b-it 11/11 {"gemini-3.8-flash 429":271,"gemini-3.5-flash-lite 429":277,"gemini-flash-latest 429":280,"gemini-flash-lite-latest 429":284,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 429":21,"gemma-4-31b-it 503":511,"gemma-4-26b-a4b-it":103,"gemma-4-26b-a4b-it 503":444,"gemma-4-31b-it":36}
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 13:01:02 gemma-4-31b-it 10/10 {"gemini-3.8-flash 429":273,"gemini-3.5-flash-lite 429":279,"gemini-flash-latest 429":282,"gemini-flash-lite-latest 429":286,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 429":22,"gemma-4-31b-it 503":521,"gemma-4-26b-a4b-it":103,"gemma-4-26b-a4b-it 503":449,"gemma-4-31b-it":37}
@@ -38,3 +37,4 @@ gemma-4-26b-a4b-it The operation was aborted due to timeout
 13:34:13 gemma-4-26b-a4b-it 5/5 {"gemini-3.8-flash 429":303,"gemini-3.5-flash-lite 429":313,"gemini-flash-latest 429":316,"gemini-flash-lite-latest 429":319,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 503":618,"gemma-4-26b-a4b-it":122,"gemma-4-26b-a4b-it 503":519,"gemma-4-31b-it":44}
 13:34:47 gemma-4-26b-a4b-it 12/12 {"gemini-3.8-flash 429":303,"gemini-3.5-flash-lite 429":313,"gemini-flash-latest 429":316,"gemini-flash-lite-latest 429":319,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 503":618,"gemma-4-26b-a4b-it":123,"gemma-4-26b-a4b-it 503":519,"gemma-4-31b-it":44}
 13:35:03 gemma-4-31b-it 7/7 {"gemini-3.8-flash 429":303,"gemini-3.5-flash-lite 429":313,"gemini-flash-latest 429":316,"gemini-flash-lite-latest 429":319,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 503":618,"gemma-4-26b-a4b-it":123,"gemma-4-26b-a4b-it 503":519,"gemma-4-31b-it":45}
+13:35:44 gemma-4-31b-it 3/3 {"gemini-3.8-flash 429":303,"gemini-3.5-flash-lite 429":313,"gemini-flash-latest 429":316,"gemini-flash-lite-latest 429":319,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 429":0,"gemma-4-31b-it 503":618,"gemma-4-26b-a4b-it":123,"gemma-4-26b-a4b-it 503":519,"gemma-4-31b-it":46}
