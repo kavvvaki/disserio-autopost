@@ -2834,6 +2834,48 @@
    "palette": "olive",
    "service": "vkr-diplom",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-26T19:40+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "script",
+   "engine": "v8",
+   "title": "SMM без SMM-щика",
+   "palette": "blue",
+   "service": "biz",
+   "theme": "biz",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-26T19:43+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Кристалл притяжения",
+   "direction": "collage",
+   "layout": "series4",
+   "palette": "mint",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-26T19:45+00:00",
+   "task": "threads",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "mode": "image",
+   "title": "Клиенттер жарқылдайды автоматты түрде",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3086,11 +3128,13 @@
   "отчёт по практике помощь",
   "светящийся перевод за 2 дня",
   "свет гост в каждый документ",
-  "световой реле диплома"
+  "световой реле диплома",
+  "кристалл притяжения",
+  "клиенттер жарқылдайды автоматты түрде"
  ],
  "cf_budget": {
-  "day": "2026-12-26",
-  "lucid": 0,
+  "day": "2026-12-27",
+  "lucid": 2,
   "cheap": 0,
   "dead": true
  },
@@ -4788,6 +4832,39 @@
    "palette": "olive",
    "idea": "Идеальный реактор собирает ваши наработки в готовый диплом за 14 дней",
    "headline": "Световой реле диплома"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "blue",
+   "idea": "motion",
+   "headline": "SMM без SMM-щика"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-27",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "collage",
+   "layout": "series4",
+   "palette": "mint",
+   "idea": "Кристалл притяжения: ваш бренд, работающий как магнит, притягивает клиентов без усилий",
+   "headline": "Кристалл притяжения"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-27",
+   "lang": "kk",
+   "service": "biz",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Цифрлық мұнара – бизнесіңізді күн сайын жаңа клиенттермен жарықтандыратын автоматты жүйе",
+   "headline": "Клиенттер жарқылдайды автоматты түрде"
   }
  ],
  "music": [
@@ -4810,6 +4887,7 @@
   "f3acf2f1-965e-4d50-99a4-43436f1c94fb",
   "3b4580e1-1454-4b4c-a03a-e03bf4af0849",
   "76bf7404-d5bb-4acb-be4d-4df8c3d10bd0",
-  "311ba94a-3222-4289-80a3-97edc841ebda"
+  "311ba94a-3222-4289-80a3-97edc841ebda",
+  "cafeace9-eb96-4459-8705-f4f246658804"
  ]
 }
