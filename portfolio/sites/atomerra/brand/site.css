@@ -38,3 +38,4 @@ footer{background:#1d1b18;color:#cfc4b1;padding:44px 0}footer .w{display:grid;gr
 @media(max-width:820px){.mhd h1,.shd h1{font-size:clamp(29px,8.600vw,42px)}.pg{overflow-x:clip}}
 #mymols span{flex-wrap:wrap;gap:0 12px}#mymols li>*{min-width:0}
 @media(max-width:820px){.cmpt{font-size:15px}.cmpt th:first-child{width:27%;font-size:13.500px;hyphens:auto}.cmpt a{font-size:18px}}
+canvas,svg text{direction:ltr}
