@@ -2,3 +2,5 @@ gemini-3.8-flash 429
 08:10:04 gemini-3.5-flash-lite 175/175 {"gemini-3.8-flash 429":3,"gemini-3.5-flash-lite":1,"gemini-3.5-flash-lite 429":0}
 08:10:05 gemini-3.5-flash-lite 110/110 {"gemini-3.8-flash 429":3,"gemini-3.5-flash-lite":2,"gemini-3.5-flash-lite 429":0}
 08:10:06 gemini-3.5-flash-lite 181/181 {"gemini-3.8-flash 429":3,"gemini-3.5-flash-lite":3,"gemini-3.5-flash-lite 429":0}
+gemini-3.8-flash The operation was aborted due to timeout
+gemini-3.5-flash-lite 429
