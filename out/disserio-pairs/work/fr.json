@@ -1,1 +1,1 @@
-{}
+{"p.xlsx-to-csv.1":"Les couleurs, les cellules fusionnées et les graphiques n'existent pas en CSV. Enregistrez d'abord un ancien .xls en .xlsx.","p.xlsx-to-json.0":"La première ligne devient les noms de champs, chaque ligne suivante un enregistrement. Les nombres et les oui/non restent des nombres et true/false. Plusieurs feuilles sont regroupées dans un seul objet par nom.","p.xlsx-to-json.1":"Les en-têtes vides sont nommés column1, column2 ; les doublons reçoivent un numéro."}
