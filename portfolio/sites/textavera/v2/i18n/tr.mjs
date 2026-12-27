@@ -38,7 +38,7 @@ export default {
     "Doğal dil, korunan gerçekler"
    ],
    "sim": [
-    "Eşleşmeleri bul",
+    "İntihal kontrolü yap",
     "Kaynaklar ve özgün metin oranı"
    ],
    "grammar": [
@@ -68,7 +68,7 @@ export default {
  },
  "tools": {
   "sim": [
-   "Eşleşmeler ve özgünlük",
+   "İntihal kontrolü",
    "Metnin açık kaynaklarla eşleştiği yerler"
   ],
   "detector": [

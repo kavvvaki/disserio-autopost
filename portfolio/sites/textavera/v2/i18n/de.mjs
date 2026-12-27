@@ -38,7 +38,7 @@ export default {
     "Natürliche Sprache, Fakten bleiben erhalten"
    ],
    "sim": [
-    "Übereinstimmungen finden",
+    "Auf Plagiate prüfen",
     "Quellen und Eigenanteil des Textes"
    ],
    "grammar": [
@@ -68,7 +68,7 @@ export default {
  },
  "tools": {
   "sim": [
-   "Übereinstimmungen und Originalität",
+   "Plagiatsprüfung",
    "Stellen, an denen der Text offene Quellen wiederholt"
   ],
   "detector": [

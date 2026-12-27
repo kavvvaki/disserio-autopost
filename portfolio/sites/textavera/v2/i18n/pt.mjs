@@ -38,7 +38,7 @@ export default {
     "Linguagem natural, fatos preservados"
    ],
    "sim": [
-    "Encontrar correspondências",
+    "Verificar plágio",
     "Fontes e porcentagem de texto próprio"
    ],
    "grammar": [
@@ -68,7 +68,7 @@ export default {
  },
  "tools": {
   "sim": [
-   "Correspondências e originalidade",
+   "Verificador de plágio",
    "Onde o texto repete fontes abertas"
   ],
   "detector": [

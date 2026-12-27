@@ -25,7 +25,7 @@ jobs:
       # LibreOffice for the browser (MPL-2.0), for Word to PDF. The package is taken by its number and checked by its sum, never installed.
       - name: LibreOffice
         run: |
-          mkdir -p "$RUNNER_TEMP/office" && cd "$RUNNER_TEMP/office" && npm pack @matbee/libreoffice-converter@2.7.2 --silent && echo "14d670936fe220ee49becbfd40bf233ceabb94981fa9987fccde345449ee2c3a  matbee-libreoffice-converter-2.7.2.tgz" | sha256sum -c && tar xzf *.tgz
+          mkdir -p "$RUNNER_TEMP/office" && cd "$RUNNER_TEMP/office" && npm pack @matbee/libreoffice-converter@2.7.2 --silent && echo "14d670936fe220ee49becbfd40bf233ceabb94981fa9987fccde345449ee2c3a  matbee-libreoffice-converter-2.7.2.tgz" | sha256sum -c && tar xzf matbee-libreoffice-converter-2.7.2.tgz
           cd "$GITHUB_WORKSPACE/portfolio" && node tools/textavera/office.mjs "$RUNNER_TEMP/office/package"
       - name: Deploy
         env:

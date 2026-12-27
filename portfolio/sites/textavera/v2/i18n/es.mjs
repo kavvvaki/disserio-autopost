@@ -38,7 +38,7 @@ export default {
     "Lenguaje natural, datos precisos"
    ],
    "sim": [
-    "Buscar coincidencias",
+    "Comprobar plagio",
     "Fuentes y porcentaje de texto propio"
    ],
    "grammar": [
@@ -68,7 +68,7 @@ export default {
  },
  "tools": {
   "sim": [
-   "Coincidencias y originalidad",
+   "Detector de plagio",
    "Dónde el texto coincide con fuentes abiertas"
   ],
   "detector": [
