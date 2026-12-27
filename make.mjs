@@ -21,7 +21,7 @@ function bad(t, l) {
   if (l === 'kk' && (JSON.stringify(o).match(/[әғқңөұүһі]/gi) || []).length < 300) return 'not kazakh'; return '';
 }
 const save = (m) => { try { execSync(`git add out && git commit -qm "${m}" && git pull -q --rebase && git push -q`, { stdio: 'pipe' }); } catch (e) { console.log('save', String(e.stderr || e.message).slice(0, 120)); } };
-for (const l of ['ru', 'en', 'kk']) for (const s of S) {
+for (const s of S) for (const l of ['ru', 'en', 'kk']) {
   const f = `out/${s.slug}.${l}.json`; if (fs.existsSync(f)) continue; const two = Object.fromEntries(Object.entries(X[l] || X.ru).map(([k, v]) => [k, v.slice(0, 2)]));
   const user = `Subject: ${s[l]} (${s.en}). Its usual objects: ${s.objs.join('; ')}. Go beyond this list.\nThe level of quality, shown for another subject (AI), two of eight pairs per key${l === 'kk' ? ', in Russian' : ''}: ${JSON.stringify(two)}`;
   for (let n = 0, miss = 0; miss < 4 && Date.now() < END;) { const now = Date.now(), i = cool.findIndex((c) => c <= now); if (i < 0) { await sleep(Math.min(60000, Math.min(...cool) - now + 300)); continue; }
