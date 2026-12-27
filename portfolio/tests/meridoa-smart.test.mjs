@@ -42,3 +42,27 @@ test('a transfer, a car and luggage storage are offered only while their program
   const { links } = await import('../sites/meridoa/engine/book.mjs'), c = { q: 'Lisbon', y: 'Portugal', to: 'LIS' }; assert.equal(links(c).taxi, undefined);
   const L = links(c, { on: { kiwitaxi: [647, 1] } }), u = new URL(L.taxi); assert.equal(u.searchParams.get('p'), '647'); assert.equal(u.searchParams.get('marker'), '829378'); assert.equal(L.plain.taxi, 'https://kiwitaxi.com/'); assert.equal(L.car, undefined);
 });
+
+test('holiday names: the language of the page, the local name at home, never a wrong length', async () => {
+  const { holName } = await import('../sites/meridoa/data/holnames.mjs'), x = ['05-01', 'Festa del Lavoro', "International Workers' Day"];
+  assert.equal(holName('IT', x, 'ru'), 'День труда'); assert.equal(holName('IT', x, 'it'), 'Festa del Lavoro'); assert.equal(holName('IT', x, 'en'), "International Workers' Day"); assert.equal(holName('JP', ['11-23', '勤労感謝の日', 'Labour Thanksgiving Day'], 'ru'), 'Labour Thanksgiving Day');
+});
+test('Hong Kong and Macau have their own sockets, money and side of the road', async () => {
+  const { fixFacts, OWNLAND } = await import('../sites/meridoa/data/fix.mjs'), { plugs } = await import('../sites/meridoa/engine/gear.mjs'), { readFileSync } = await import('node:fs'), F = fixFacts(JSON.parse(readFileSync(new URL('../sites/meridoa/data/facts.json', import.meta.url))));
+  for (const a of ['HK', 'MO']) { const f = F.land[OWNLAND[a]]; assert.deepEqual(plugs(f.plug), ['G']); assert.equal(f.left, true); assert.ok(f.price[0] > 0); } assert.equal(F.words['M:HKD'].n.ru, 'гонконгский доллар');
+});
+test('the account joins two devices: nothing is lost and a removed place does not come back', async () => {
+  globalThis.document ||= { querySelector: () => ({ textContent: '{"loc":"en","acct":{}}' }) }; globalThis.matchMedia ||= () => ({ matches: false }); globalThis.location ||= { hostname: 'x' };
+  const { merge } = await import('../sites/meridoa/app/acct.js'), a = { been: [['rome', 5], ['paris', 9]], gone: { oslo: 7 }, trips: [{ id: 'rome', t: 'new', d: 9 }] }, b = { been: [['oslo', 3], ['lisbon', 4]], gone: { paris: 2 }, trips: [{ id: 'rome', t: 'old', d: 2 }, { id: 'lisbon', t: 'x' }] };
+  const m = merge(a, b); assert.deepEqual(m.been.map((x) => x[0]), ['paris', 'rome', 'lisbon']); assert.deepEqual(m.trips.map((x) => x.t), ['new', 'x']); assert.deepEqual(merge(b, a).been, m.been); assert.deepEqual(merge(m, m), m);
+});
+test('hotels open at Trip.com by the number of the city and become a partner link when the program is connected', async () => {
+  const { links, hotelOf } = await import('../sites/meridoa/engine/book.mjs'), c = { q: 'Bangkok', y: 'Thailand', to: 'BKK', tc: 359 }, w = { day: '2027-01-26', n: 7, who: 3 }, plain = 'https://www.trip.com/hotels/list?city=359&checkin=2027-01-26&checkout=2027-02-02&adult=3&crn=2';
+  assert.equal(links(c, w).hotel, plain); assert.equal(hotelOf(c), 'Trip.com'); assert.equal(hotelOf({}), 'Booking.com'); assert.equal(links(c, { ...w, on: { hotel: [1, 2] } }).hotel, plain);
+  const L = links(c, { ...w, on: { trip: [8626, 121] } }), u = new URL(L.hotel); assert.equal(u.searchParams.get('p'), '8626'); assert.equal(u.searchParams.get('marker'), '829378'); assert.equal(u.searchParams.get('u'), plain); assert.equal(L.plain.hotel, plain);
+});
+test('every place belongs to its own country or territory', async () => {
+  const { ALL } = await import('../sites/meridoa/render.mjs'), { readFileSync } = await import('node:fs'), a = (id) => ALL.find((c) => c.id === id).a, T = JSON.parse(readFileSync(new URL('../sites/meridoa/data/trip.json', import.meta.url))).id;
+  assert.equal(a('amsterdam'), 'NL'); assert.equal(a('curacao'), 'CW'); assert.equal(a('tahiti'), 'PF'); assert.equal(a('bora-bora'), 'PF'); assert.equal(a('jamaica'), 'JM'); assert.equal(a('paris'), 'FR');
+  for (const [k, n] of Object.entries(T)) { assert.ok(ALL.some((c) => c.id === k), k); assert.ok(Number.isInteger(n) && n > 0, k); }
+});

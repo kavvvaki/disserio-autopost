@@ -2,12 +2,13 @@ import { C, $, $$, fill, nf, esc, get, world, combo, card, url, wx, calm } from 
 import { stage } from './stage.js';
 import { sky } from './sky.js';
 import { go } from './go.js';
+import { sync } from './acct.js';
 import { risks, blind } from '../engine/smart.mjs';
 import { unpack } from '../engine/plan.mjs';
 const H = C.hero, qm = +new URLSearchParams(location.search).get('m'), S = { m: qm >= 1 && qm <= 12 ? qm - 1 : new Date().getMonth(), want: 'mild' }, K = { cool: 0, mild: 1, hot: 2 };
 sky($('#sky'));
 const G = stage($('#earth'), { rad: innerWidth < 1021 ? 0.86 : Math.min(0.84, ($('#earth').clientWidth - 160) / $('#earth').clientHeight * 1.08), month: S.m, hour: 11, yaw: 0.35, pit: 0.28, onpin: () => {} });
-const GO = go(), goOf = (c) => ({ id: c.id, n: c.n, q: c.en, y: c.a ? new Intl.DisplayNames(['en'], { type: 'region' }).of(c.a) : '', to: C.air[c.id] || '', p: c.p, parts: c.parts });
+const GO = go(), goOf = (c) => ({ id: c.id, n: c.n, q: c.en, y: c.a ? new Intl.DisplayNames(['en'], { type: 'region' }).of(c.a) : '', to: C.air[c.id] || '', tc: c.tc, p: c.p, parts: c.parts });
 world().then((L) => {
   combo($('#go-c'), L.filter((c) => !c.x).map((c) => ({ ...c, sub: c.land })), (x) => GO.set(goOf(x)));
   const top = (m, want, n) => L.filter((c) => c.parts && !c.x && !risks(c, m).length).map((c) => [c, c.parts[K[want]][m * 3 + 1]]).sort((a, b) => b[1] - a[1] || b[0].s - a[0].s).slice(0, n);
@@ -25,5 +26,5 @@ world().then((L) => {
   $('#lucky').onclick = () => { const c = blind(L, { m: Math.round(S.m) % 12, want: S.want, seed: Math.floor(Math.random() * 1e9) }); if (!c) return; if (!G || calm) { location.href = `${url(c)}?m=${Math.round(S.m) % 12 + 1}`; return; } G.go(c.lat, c.lon, 1500); G.pins([{ ...c, v: c.t[Math.round(S.m) % 12] }]); setTimeout(() => G.zoom(3.2, 1100), 1400); setTimeout(() => { $('#hero').classList.add('dive'); }, 1900); setTimeout(() => { location.href = `${url(c)}?m=${Math.round(S.m) % 12 + 1}`; }, 2500); };
   if (G) { const A = L.find((c) => c.id === 'istanbul') || L[0], B = L.find((c) => c.id === 'tokyo') || L[9]; G.route([L.find((c) => c.id === 'new-york') || L[1], A, B]); }
   put(); draw(); addEventListener('pageshow', () => $('#hero').classList.remove('dive'));
-  const by = new Map(L.map((c) => [c.id, c])), T = get('meridoa.trips', []).filter((x) => by.has(x.id) && unpack(x.t || '')); if (T.length) { $('#mine').hidden = false; $('#mine div').innerHTML = T.map((x) => `<a href="${url(by.get(x.id))}#t=${esc(x.t)}">${esc(by.get(x.id).n)}</a>`).join(''); }
+  const by = new Map(L.map((c) => [c.id, c])), trips = () => { const T = get('meridoa.trips', []).filter((x) => by.has(x.id) && unpack(x.t || '')); if (T.length) { $('#mine').hidden = false; $('#mine div').innerHTML = T.map((x) => `<a href="${url(by.get(x.id))}#t=${esc(x.t)}">${esc(by.get(x.id).n)}</a>`).join(''); } }; trips(); addEventListener('mc-synced', trips); sync();
 }).catch(() => { $('#picks').innerHTML = `<p>${esc(C.u.err)}</p>`; });
