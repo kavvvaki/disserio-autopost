@@ -1,6 +1,6 @@
 gemini-3.8-flash 429
-gemini-3.5-flash-lite 429
-gemini-flash-latest 429
-gemini-flash-lite-latest 429
-gemma-4-31b-it 429
-gemma-4-26b-a4b-it 429
+08:09:41 gemini-3.5-flash-lite 138/138 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite":1,"gemini-3.5-flash-lite 429":0}
+08:09:42 gemini-3.5-flash-lite 188/188 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite":2,"gemini-3.5-flash-lite 429":0}
+08:09:43 gemini-3.5-flash-lite 139/139 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite":3,"gemini-3.5-flash-lite 429":0}
+08:09:43 gemini-3.5-flash-lite 120/120 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite":4,"gemini-3.5-flash-lite 429":0}
+08:09:44 gemini-3.5-flash-lite 1/1 {"gemini-3.8-flash 429":4,"gemini-3.5-flash-lite":5,"gemini-3.5-flash-lite 429":0}
