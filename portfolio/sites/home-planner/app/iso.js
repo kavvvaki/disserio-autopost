@@ -5,7 +5,7 @@ export const HEIGHT = {
   bed: 52, nightstand: 55, dresser: 85, wardrobe: 215, bookshelf: 190, 'shoe-cabinet': 100, sofa: 80, armchair: 78, 'coffee-table': 42,
   ottoman: 42, 'tv-stand': 50, 'side-table': 55, piano: 125, dining: 75, 'dining-chair': 46, 'bar-stool': 75, desk: 75, 'office-chair': 50,
   'filing-cabinet': 70, counter: 90, fridge: 185, stove: 90, island: 92, bathtub: 58, shower: 200, toilet: 42, sink: 85, washer: 85, crib: 95,
-  'bunk-bed': 165, 'changing-table': 95, 'toy-storage': 60, rug: 1.5, plant: 115, 'floor-lamp': 160, radiator: 60, box: 80,
+  'bunk-bed': 165, 'changing-table': 95, 'toy-storage': 60, rug: 1.5, plant: 115, 'floor-lamp': 160, radiator: 60, box: 80, 'wall-part': 130,
 };
 export function heightOf(t) {
   if (HEIGHT[t] != null) return HEIGHT[t];

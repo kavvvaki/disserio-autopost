@@ -105,3 +105,5 @@
 .hp-search{background:var(--card)}
 .hp-pills button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .hp-issues li button{background:var(--surface-2)}
+.hp-canvas .wallpart .body{fill:var(--ink)!important;stroke:none}.hp-canvas .wallpart .label{display:none}.hp-canvas .wallpart.sel .body{stroke:var(--sage,#7e9b84);stroke-width:4}
+.hp-dlg{border:1px solid var(--line-2);border-radius:16px;padding:20px;background:var(--raise);color:var(--text);width:min(520px,calc(100vw - 28px));max-height:80vh;overflow:auto;font:15px/1.5 var(--font)}.hp-dlg::backdrop{background:rgba(10,16,12,.55)}.hp-dlg table{width:100%;border-collapse:collapse;margin:12px 0}.hp-dlg th,.hp-dlg td{text-align:start;padding:9px 6px 9px 0;border-top:1px solid var(--line-2);font-weight:400}.hp-dlg td{white-space:nowrap}.hp-dlg th{width:60%}.hp-dlg .hp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hp-dlg .hp-actions button{flex:1 1 auto;min-height:44px;font:600 15px var(--font);border:1px solid var(--line-2);border-radius:10px;background:none;color:inherit;padding:8px 14px;cursor:pointer}
