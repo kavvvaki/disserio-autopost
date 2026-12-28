@@ -1,6 +1,6 @@
 // Комната (room.disserio.com): понять ситуацию человека, спросить по сказанному, поставить заслуженные баллы. Живёт здесь, потому что дневной лимит моделей у аккаунта общий.
 // Слова выступающего нигде не сохраняются. Балл без опоры на сказанное не проходит: цитата сверяется с речью, а слишком короткая речь ограничивает оценку независимо от модели.
-import { parse } from './review.mjs';
+import { parse } from './review.mjs'; import { VOICE } from '../../../../ecosystem/sites/room/voice/lines.mjs';
 export const ROOM = 'https://room.disserio.com', LANGS = ['ru', 'en', 'kk', 'de', 'es', 'fr', 'pt', 'it', 'tr'];
 export const CAP = { day: 60000, hear: 1500, all: 24000 }; // знаков и секунд речи на человека в день, секунд на всех
 const NAMES = new Intl.DisplayNames(['en'], { type: 'language' }), S = (x, n) => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, n), arr = (x) => (Array.isArray(x) ? x : []);
@@ -57,3 +57,13 @@ export async function hear(env, req, shop, v, f = fetch) {
   const r = await f('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { authorization: `Bearer ${env.GROQ_KEY}` }, body: d, signal: AbortSignal.timeout(25000) }).catch(() => null); if (!r?.ok) { console.log('hear', r?.status, r ? (await r.text()).slice(0, 140) : ''); return [{ error: 'busy' }, 503]; }
   const j = await r.json(), text = arr(j.segments).length ? j.segments.filter((x) => !(x.no_speech_prob > .6 && x.avg_logprob < -.6)).map((x) => x.text).join('') : j.text; const s = S(text, 3000); return [{ text: EMPTY.test(s) ? '' : s }, 200];
 }
+
+/** Живой голос вопроса. Озвучивается только то, что жюри само спросило: вопрос приходит с подписью, чужой текст не читается.
+ *  Бесплатный голос Google нельзя давать посетителям из ЕС, Британии и Швейцарии (условия Gemini API): там вопрос остаётся текстом. */
+export const EU = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH GF GP MQ RE YT MF'.split(' '));
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+export const seal = async (key, q) => hex(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', new TextEncoder().encode(`say:${key}`), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), new TextEncoder().encode(q))).slice(0, 32);
+export async function askSay(b, key) { const q = S(b?.q, 320), who = String(b?.who || ''); return key && q.length > 5 && Object.hasOwn(VOICE, who) && String(b?.v || '') === await seal(key, q) ? { q, who } : null; }
+/** Куски звука из потока событий: сырой PCM 24 кГц. */
+export function sounds() { let rest = ''; const dec = new TextDecoder(), out = (o) => { const L = []; JSON.stringify(o, (k, v) => { if (k === 'data' && typeof v === 'string' && v.length > 64) L.push(v); return v; }); return L; }; const eat = (line, c) => { const t = line.replace(/^data:\s*/, '').trim(); if (!t.startsWith('{')) return; let j; try { j = JSON.parse(t); } catch { return; } for (const b of out(j)) { const s2 = atob(b), u = new Uint8Array(s2.length); for (let i = 0; i < u.length; i++) u[i] = s2.charCodeAt(i); c.enqueue(u[0] === 82 && u[1] === 73 && u[2] === 70 && u[3] === 70 ? u.slice(44) : u); } }; return new TransformStream({ transform(x, c) { rest += dec.decode(x, { stream: true }); const L = rest.split('\n'); rest = L.pop(); L.forEach((l) => eat(l, c)); }, flush(c) { eat(rest, c); } }); }
+export async function voice(env, a, f = fetch) { const r = await f('https://generativelanguage.googleapis.com/v1beta/interactions', { method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'x-goog-api-key': env.GEMINI_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ model: 'gemini-3.8-flash-lite-tts', stream: true, input: [{ type: 'user_input', content: [{ type: 'text', text: a.q, annotations: [{ type: 'speech_metadata', style: VOICE[a.who][1] }] }] }], response_format: { type: 'audio' }, generation_config: { speech_config: [{ voice: VOICE[a.who][0] }] } }) }); if (!r.ok) { const t = (await r.text()).replace(/\s+/g, ' '); console.log('say', r.status, t.slice(0, 200)); return { status: r.status, day: r.status === 429 && /day|daily/i.test(t) }; } return { body: r.body.pipeThrough(sounds()) }; }

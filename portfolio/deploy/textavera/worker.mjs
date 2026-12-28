@@ -5,7 +5,7 @@ import { DurableObject, WorkerEntrypoint } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
 import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { accountPass, cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha, visitor } from '../../sites/textavera/api/live.mjs';
 import { BIG, Jobs } from '../../sites/textavera/api/jobs.mjs'; import { A_DAY, letter, pdfLetter } from '../../sites/textavera/api/mail.mjs';
-import { askRoom, CAP, hear, ROOM, room } from '../../sites/textavera/api/room.mjs';
+import { askRoom, askSay, CAP, EU, hear, ROOM, room, seal, voice } from '../../sites/textavera/api/room.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
 const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
 export class Shop extends DurableObject {
@@ -29,6 +29,7 @@ export class Shop extends DurableObject {
   promo(code, who) { const m = this.meter; if (m.used(`try:${who}`, m.day()) >= 12) return null; m.add(`try:${who}`, m.day(), 1); const parts = m.usePromo(code, who); return parts ? this.api().gift(parts, code) : null; }
   /** Seconds of speech for the rehearsal room: of a person, of an address, of everybody. */
   hear(who, net, n) { const m = this.meter, d = m.day(); if (m.used('hear', d) + n > CAP.all) return 'busy'; if (m.used(who, d) + n > CAP.hear || (net && m.used(net, d) + n > CAP.hear * 5)) return 'limit'; for (const k of ['hear', who, net]) if (k) m.add(k, d, n); return ''; }
+  say(who, net) { const m = this.meter, d = m.day(); if (m.used(who, d) >= 40 || (net && m.used(net, d) >= 160)) return false; for (const k of [who, net]) if (k) m.add(k, d, 1); return true; }
   desk() { return { ...this.meter.desk(), orders: this.api().list(), pay: PAY.on }; }
   async act(b) { const m = this.meter; if (b.a === 'conf') { m.set('day', b.day); m.set('power', Math.min(9000, +b.power || 0)); m.set('off', (b.off || []).join(',')); } else if (b.a === 'promo') { if (!m.addPromo(String(b.code || '').toUpperCase(), +b.parts, +b.uses, +b.till)) return null; } else if (b.a === 'drop') m.dropPromo(String(b.code)); else if (b.a === 'paid') { if (!(await this.api().confirm(String(b.id)))) return null; await this.kick(); } else return null; return this.desk(); }
   /** The link with free access and a short code go to the owner's chat, at most five a day. The code is for a browser where the link cannot be opened, such as the window inside another program. */
@@ -38,14 +39,16 @@ export class Shop extends DurableObject {
 }
 /** Called only by the payment Worker of the same account (site-mechanica-pay): it has checked the signature of Paddle. Not reachable from outside. */
 export class Till extends WorkerEntrypoint { async paid(d) { return this.env.ORDERS.get(this.env.ORDERS.idFromName('textavera')).card(d); } }
+/** Голос вопросов запрашивается из Северной Америки: из Гонконга, через который идёт Азия, Google не отвечает. */
+export class Mouth extends DurableObject { async fetch(req) { if (Date.now() < (this.off || 0)) return J({ error: 'busy' }, 503); const r = await voice(this.env, await req.json()).catch((e) => { console.log('say', String(e?.message).slice(0, 120)); return { status: 0 }; }); if (!r.body) { if (r.status === 429) this.off = Date.now() + (r.day ? 36e5 : 3e4); return J({ error: 'busy' }, 503); } return new Response(r.body, { headers: { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' } }); } }
 const TOOLS = new Set('sim detector live phrase short expand simple trans grammar style refs compare cites repeats thesis struct goals methods figs terms norm topdf toword ocr count gost merge cut pull editor'.split(' '));
 /** The main model; when it is gone or overloaded the next open one answers. A used up daily allowance is not a reason to try the others. */
 /** The free day of Cloudflare is shared with the pictures of the owner's posts and can end before noon. Then open models at Groq answer: its agreement forbids training on what is sent. */
 const GROQ = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
-async function groq(env, { messages, temperature, max_completion_tokens }) {
+async function groq(env, { messages, temperature, max_completion_tokens }, quick = false) {
   let last = new Error('groq off'); if (!env.GROQ_KEY) throw last;
-  for (let turn = 0; turn < 2; turn++) { let wait = 0; for (const model of GROQ) {
-    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(60000), headers: { authorization: `Bearer ${env.GROQ_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ model, messages, temperature, max_completion_tokens: Math.min(5000, max_completion_tokens + 700), ...(model.includes('gpt-oss') ? { reasoning_effort: 'low', include_reasoning: false } : { reasoning_effort: 'none' }) }) }).catch((e) => ({ ok: false, status: 0, text: async () => String(e?.message), headers: new Headers() }));
+  for (let turn = 0; turn < (quick ? 1 : 2); turn++) { let wait = 0; for (const model of GROQ) {
+    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(quick ? 9000 : 60000), headers: { authorization: `Bearer ${env.GROQ_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ model, messages, temperature, max_completion_tokens: Math.min(5000, max_completion_tokens + 700), ...(model.includes('gpt-oss') ? { reasoning_effort: 'low', include_reasoning: false } : { reasoning_effort: 'none' }) }) }).catch((e) => ({ ok: false, status: 0, text: async () => String(e?.message), headers: new Headers() }));
     if (r.ok) return r.json(); last = new Error(`groq ${r.status}`); console.log('groq', model, r.status, (await r.text()).slice(0, 160)); const s = +r.headers.get('retry-after') || 0; if (r.status === 429 && s && s < 25) wait = wait ? Math.min(wait, s) : s;
   } if (!wait || turn) break; await new Promise((ok) => setTimeout(ok, wait * 1000 + 300)); }
   throw last;
@@ -60,9 +63,10 @@ async function reading(req, env, shop, body) {
 /** room.disserio.com/api/*: a rehearsal before animals. The room has no model and no counter of its own. */
 async function rehearsal(req, env, shop, p) {
   if (req.method !== 'POST') return J({ error: 'none' }, 404); if (req.headers.get('origin') !== ROOM) return J({ error: 'origin' }, 403);
-  if (p === '/api/hear') { const [o, st] = await hear(env, req, shop, await visitor(req, 'hear:')); if (st !== 200) await shop.count(`err:hear-${o.error}`); return J(o, st); } if (p !== '/api/room') return J({ error: 'none' }, 404);
+  if (p === '/api/hear') { const [o, st] = await hear(env, req, shop, await visitor(req, 'hear:')); if (st !== 200) await shop.count(`err:hear-${o.error}`); return J(o, st); } if (p === '/api/say') { if (!env.GEMINI_KEY || EU.has(req.cf?.country)) return J({ error: 'off' }, 503); const a = await askSay(await req.json().catch(() => null), env.ADMIN_TOKEN); if (!a) return J({ error: 'ask' }, 400); const v = await visitor(req, 'say:'); if (!(await shop.say(v.who, v.net))) return J({ error: 'limit' }, 402); return env.MOUTH.get(env.MOUTH.idFromName('us'), { locationHint: 'wnam' }).fetch('https://mouth/', { method: 'POST', body: JSON.stringify(a) }); }
+  if (p !== '/api/room') return J({ error: 'none' }, 404);
   const a = askRoom(await req.json().catch(() => null)); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503); const { who, net } = await visitor(req, 'room:'), t = await shop.take({ kind: 'free', who, n: a.n, size: 0, mode: 'room', cap: CAP.day, net }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
-  try { const { out, used } = await room((x) => run(env, x, t.cf), a, cost); await shop.give({ kind: 'free', who, net, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count(`live:room-${a.a}`); return out ? J(out) : J({ error: 'busy' }, 503); }
+  try { const { out, used } = await room((x) => (a.a === 'plan' ? groq(env, x, true).catch(() => run(env, x, t.cf)) : run(env, x, t.cf)), a, cost); await shop.give({ kind: 'free', who, net, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count(`live:room-${a.a}`); if (out?.q && a.a === 'ask' && env.ADMIN_TOKEN) out.v = await seal(env.ADMIN_TOKEN, out.q); return out ? J(out) : J({ error: 'busy' }, 503); }
   catch (e) { await shop.give({ kind: 'free', who, net, day: t.day, back: a.n, est: t.est, used: 0 }); console.log('room', String(e?.message).slice(0, 160)); return J({ error: 'busy' }, 503); }
 }
 let dry = '', out = 0;
