@@ -3039,6 +3039,51 @@
    "topic": "Тапсырмаға дайындық стратегиясы",
    "mode": "text",
    "style": null
+  },
+  {
+   "at": "2026-12-28T14:40+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Сияй данными в зимней сессии",
+   "direction": "surreal",
+   "layout": "bottom",
+   "palette": "red",
+   "service": "statistika",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-28T14:53+00:00",
+   "task": "ig_post",
+   "lang": "kk",
+   "ai": "шаблон",
+   "format": "pain_offer",
+   "hook": "if_you",
+   "service": "kursovaya",
+   "style": "poster:bottom",
+   "title": "Курстық жұмысты қалай оңай тапсыруға болады",
+   "kind": "carousel",
+   "poster": {
+    "pal": "black",
+    "pair": "mont-mix",
+    "layout": "bottom",
+    "render": 1
+   }
+  },
+  {
+   "at": "2026-12-28T14:55+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "title": "Создай Двойник за 14 дней",
+   "direction": "neon",
+   "layout": "cinema",
+   "palette": "coral",
+   "service": "10d-modeli",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -3304,12 +3349,15 @@
   "запусти мощный автопилот",
   "станьте магнитом",
   "рефераты эссе доклады поможем",
-  "светите успехом в защите"
+  "светите успехом в защите",
+  "сияй данными в зимней сессии",
+  "курстық жұмысты қалай оңай тапсыруға болады",
+  "создай двойник за 14 дней"
  ],
  "cf_budget": {
   "day": "2026-12-28",
   "lucid": 1,
-  "cheap": 1,
+  "cheap": 3,
   "dead": false
  },
  "creative": [
@@ -5149,6 +5197,28 @@
    "palette": "olive",
    "idea": "Кристальный маяк собирает разрозненные части диплома в яркий луч готовой защиты.",
    "headline": "Светите успехом в защите"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-28",
+   "lang": "ru",
+   "service": "statistika",
+   "direction": "surreal",
+   "layout": "bottom",
+   "palette": "red",
+   "idea": "Призма данных собирает разрозненные цифры в яркий луч аналитики",
+   "headline": "Сияй данными в зимней сессии"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-28",
+   "lang": "ru",
+   "service": "10d-modeli",
+   "direction": "neon",
+   "layout": "cinema",
+   "palette": "coral",
+   "idea": "Ночной маяк знаний: цифровой двойник, освещающий ваш путь к идеальному проекту за 14 дней",
+   "headline": "Создай Двойник за 14 дней"
   }
  ],
  "music": [
