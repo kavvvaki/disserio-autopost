@@ -1,7 +1,7 @@
 import os, subprocess, sys, time, zlib
 from PIL import Image
-from jobs import chains as base, SWAP, W
-chains = lambda: [[(f'm/{k}', SWAP.format(w=W[k]), 768, 1344, 'm/warm')] for k in ('cool', 'cold', 'frost')]
+from jobs import chains as base, RESTREET, S
+chains = lambda: [[(f's/{k}', RESTREET.format(s=S[k]), 1344, 896, 's/warm')] for k in ('cool', 'cold', 'frost')]
 part, M = int(sys.argv[1]), sys.argv[2]; H = os.path.dirname(os.path.abspath(__file__)); C = chains(); T0 = time.time()
 if part >= len(C): sys.exit()
 for k, p, w, h, ref in C[part]:
