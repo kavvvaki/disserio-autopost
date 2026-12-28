@@ -258,7 +258,7 @@ export default {
   "contact": [
    "تماس",
    [
-    "به زبان انگلیسی یا روسی به support@disserio.com پیام دهید."
+    "به زبان انگلیسی یا روسی به info@soavtor.org پیام دهید."
    ]
   ]
  },

@@ -288,14 +288,14 @@ export default {
    "Về Pulsaterra",
    "Pulsaterra cho thấy hành tinh đang vận động như thế nào ngay lúc này: “pulsa” nghĩa là nhịp đập, “terra” nghĩa là Trái Đất.",
    "Trang web hiển thị dữ liệu mở của USGS, NASA và NOAA và không liên kết với các cơ quan này.",
-   "Đây là một phần của Disserio, một nhóm các trang web độc lập. Nếu tìm thấy lỗi, hãy viết thư cho support@disserio.com."
+   "Đây là một phần của Disserio, một nhóm các trang web độc lập. Nếu tìm thấy lỗi, hãy viết thư cho info@soavtor.org."
   ],
   "privacy": [
    "Quyền riêng tư",
    "Không cần tài khoản. Thành phố bạn chọn và vị trí của bạn được lưu trong trình duyệt.",
    "Để hiển thị các trận động đất gần bạn, trình duyệt sẽ gửi tọa độ của địa điểm đã chọn, làm tròn khoảng 10 km, đến USGS.",
    "Trình duyệt truy vấn trực tiếp USGS và NASA, vì vậy họ sẽ thấy địa chỉ IP của bạn, giống như bất kỳ trang web nào khác. Nhà cung cấp dịch vụ lưu trữ, Cloudflare, xử lý các dữ liệu kỹ thuật tương tự để hiển thị trang web.",
-   "Bạn có thể xóa mọi thứ bằng cách xóa dữ liệu của trang web này trong trình duyệt. Câu hỏi: support@disserio.com."
+   "Bạn có thể xóa mọi thứ bằng cách xóa dữ liệu của trang web này trong trình duyệt. Câu hỏi: info@soavtor.org."
   ],
   "terms": [
    "Điều khoản",
@@ -305,7 +305,7 @@ export default {
   ],
   "contact": [
    "Liên hệ",
-   "Hãy viết thư cho support@disserio.com. Chúng tôi chấp nhận tiếng Anh và tiếng Nga.",
+   "Hãy viết thư cho info@soavtor.org. Chúng tôi chấp nhận tiếng Anh và tiếng Nga.",
    "Nếu một con số có vẻ sai, hãy gửi liên kết đến sự kiện tại nguồn và thời điểm bạn nhìn thấy nó."
   ]
  }

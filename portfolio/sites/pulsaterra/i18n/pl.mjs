@@ -289,14 +289,14 @@ export default {
    "O Pulsaterra",
    "Pulsaterra pokazuje, jak planeta żyje w tej chwili: „pulsa” odnosi się do jej tętna, „terra” to Ziemia.",
    "Strona korzysta z otwartych danych USGS, NASA i NOAA i nie jest powiązana z tymi agencjami.",
-   "To część Disserio, rodziny niezależnych stron. Znaleziono błąd? Napisz na support@disserio.com."
+   "To część Disserio, rodziny niezależnych stron. Znaleziono błąd? Napisz na info@soavtor.org."
   ],
   "privacy": [
    "Prywatność",
    "Nie ma konta. Wybrane miasto i Twoja lokalizacja pozostają w Twojej przeglądarce.",
    "Aby pokazać trzęsienia ziemi w pobliżu, przeglądarka wysyła współrzędne wybranego miejsca, zaokrąglone do około 10 km, do USGS.",
    "Przeglądarka łączy się bezpośrednio z USGS i NASA, więc widzą oni Twój adres IP, tak jak każdy inny serwis. Dostawca hostingu, Cloudflare, przetwarza te same dane techniczne, aby dostarczyć stronę.",
-   "Możesz wszystko usunąć, czyszcząc dane tej strony w przeglądarce. Pytania: support@disserio.com."
+   "Możesz wszystko usunąć, czyszcząc dane tej strony w przeglądarce. Pytania: info@soavtor.org."
   ],
   "terms": [
    "Regulamin",
@@ -306,7 +306,7 @@ export default {
   ],
   "contact": [
    "Kontakt",
-   "Napisz na support@disserio.com. Możesz pisać po angielsku lub rosyjsku.",
+   "Napisz na info@soavtor.org. Możesz pisać po angielsku lub rosyjsku.",
    "Jeśli liczba wydaje się błędna, wyślij link do zdarzenia w źródle oraz czas, w którym je widziałeś."
   ]
  }

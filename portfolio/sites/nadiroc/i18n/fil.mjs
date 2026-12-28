@@ -319,7 +319,7 @@ export default {
   "contact": [
    "Kontak",
    [
-    "Sumulat sa support@disserio.com. Maaaring Ingles o Russian."
+    "Sumulat sa info@soavtor.org. Maaaring Ingles o Russian."
    ]
   ]
  },

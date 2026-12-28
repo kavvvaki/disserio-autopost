@@ -318,7 +318,7 @@ export default {
   "contact": [
    "联系我们",
    [
-    "请致信 support@disserio.com。支持英文和俄文。"
+    "请致信 info@soavtor.org。支持英文和俄文。"
    ]
   ]
  },

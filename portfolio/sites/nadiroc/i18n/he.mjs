@@ -318,7 +318,7 @@ export default {
   "contact": [
    "צור קשר",
    [
-    "כתבו אל support@disserio.com. אפשר באנגלית וברוסית."
+    "כתבו אל info@soavtor.org. אפשר באנגלית וברוסית."
    ]
   ]
  },

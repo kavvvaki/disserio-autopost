@@ -278,7 +278,7 @@ export default {
   "contact": [
    "联系方式",
    [
-    "请发送邮件至 support@disserio.com。支持英文和俄文。"
+    "请发送邮件至 info@soavtor.org。支持英文和俄文。"
    ]
   ]
  },

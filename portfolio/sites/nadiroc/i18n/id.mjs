@@ -319,7 +319,7 @@ export default {
   "contact": [
    "Kontak",
    [
-    "Kirim pesan ke support@disserio.com. Bahasa Inggris dan Rusia dapat digunakan."
+    "Kirim pesan ke info@soavtor.org. Bahasa Inggris dan Rusia dapat digunakan."
    ]
   ]
  },

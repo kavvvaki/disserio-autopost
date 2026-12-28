@@ -278,7 +278,7 @@ export default {
   "contact": [
    "Contacto",
    [
-    "Escribe a support@disserio.com. Inglés y ruso son bienvenidos."
+    "Escribe a info@soavtor.org. Inglés y ruso son bienvenidos."
    ]
   ]
  },

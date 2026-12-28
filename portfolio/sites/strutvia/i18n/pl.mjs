@@ -278,7 +278,7 @@ export default {
   "contact": [
    "Kontakt",
    [
-    "Napisz na support@disserio.com. Można po angielsku lub rosyjsku."
+    "Napisz na info@soavtor.org. Można po angielsku lub rosyjsku."
    ]
   ]
  },

@@ -278,7 +278,7 @@ export default {
   "contact": [
    "Kontakt",
    [
-    "Skriv till support@disserio.com. Engelska och ryska fungerar bra."
+    "Skriv till info@soavtor.org. Engelska och ryska fungerar bra."
    ]
   ]
  },

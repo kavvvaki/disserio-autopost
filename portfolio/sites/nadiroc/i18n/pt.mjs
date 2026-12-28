@@ -319,7 +319,7 @@ export default {
   "contact": [
    "Contacto",
    [
-    "Escreva para support@disserio.com. Inglês e russo são aceitáveis."
+    "Escreva para info@soavtor.org. Inglês e russo são aceitáveis."
    ]
   ]
  },

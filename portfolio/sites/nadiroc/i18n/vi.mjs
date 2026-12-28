@@ -319,7 +319,7 @@ export default {
   "contact": [
    "Liên hệ",
    [
-    "Viết thư tới support@disserio.com. Có thể dùng tiếng Anh và tiếng Nga."
+    "Viết thư tới info@soavtor.org. Có thể dùng tiếng Anh và tiếng Nga."
    ]
   ]
  },

@@ -288,14 +288,14 @@ export default {
    "关于 Pulsaterra",
    "Pulsaterra 展示地球目前的实时状态：“pulsa”意为脉搏，“terra”意为地球。",
    "它调用 USGS、NASA 和 NOAA 的开放数据，与这些机构没有隶属关系。",
-   "它是 Disserio 独立网站家族的一部分。发现错误？请发送邮件至 support@disserio.com。"
+   "它是 Disserio 独立网站家族的一部分。发现错误？请发送邮件至 info@soavtor.org。"
   ],
   "privacy": [
    "隐私",
    "无需账户。您选择的城市和您的位置保存在您的浏览器中。",
    "为了显示您附近的地震，浏览器会将所选地点的坐标（四舍五入至约 10 公里）发送给 USGS。",
    "浏览器直接请求 USGS 和 NASA，因此它们会看到您的 IP 地址，就像任何网站一样。托管提供商 Cloudflare 处理相同的技术数据以交付页面。",
-   "您可以通过清除浏览器中本网站的数据来删除所有信息。有问题请联系：support@disserio.com。"
+   "您可以通过清除浏览器中本网站的数据来删除所有信息。有问题请联系：info@soavtor.org。"
   ],
   "terms": [
    "条款",
@@ -305,7 +305,7 @@ export default {
   ],
   "contact": [
    "联系方式",
-   "请发送邮件至 support@disserio.com。支持英文和俄文。",
+   "请发送邮件至 info@soavtor.org。支持英文和俄文。",
    "如果您发现数值有误，请发送来源页面的事件链接以及您看到该数值的时间。"
   ]
  }

@@ -319,7 +319,7 @@ export default {
   "contact": [
    "Kapcsolat",
    [
-    "Írjon a support@disserio.com címre. Angol és orosz nyelvű üzeneteket is fogadunk."
+    "Írjon a info@soavtor.org címre. Angol és orosz nyelvű üzeneteket is fogadunk."
    ]
   ]
  },

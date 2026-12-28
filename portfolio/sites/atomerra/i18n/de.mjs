@@ -259,7 +259,7 @@ export default {
   "contact": [
    "Kontakt",
    [
-    "Schreiben Sie auf Englisch oder Russisch an support@disserio.com."
+    "Schreiben Sie auf Englisch oder Russisch an info@soavtor.org."
    ]
   ]
  },

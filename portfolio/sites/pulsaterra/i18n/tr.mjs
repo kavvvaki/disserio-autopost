@@ -289,14 +289,14 @@ export default {
    "Pulsaterra Hakkında",
    "Pulsaterra gezegenin şu an nasıl yaşadığını gösterir: \"pulsa\" nabızla, \"terra\" ise Dünya ile ilgilidir.",
    "USGS, NASA ve NOAA'nın açık verilerini çizer ve bu kurumlarla bağlantılı değildir.",
-   "Bağımsız sitelerden oluşan Disserio ailesinin bir parçasıdır. Bir hata mı buldunuz? support@disserio.com adresine yazın."
+   "Bağımsız sitelerden oluşan Disserio ailesinin bir parçasıdır. Bir hata mı buldunuz? info@soavtor.org adresine yazın."
   ],
   "privacy": [
    "Gizlilik",
    "Hesap yoktur. Seçtiğiniz şehir ve konumunuz tarayıcınızda kalır.",
    "Yakınınızdaki depremleri göstermek için tarayıcı, seçilen yerin yaklaşık 10 km yuvarlanmış koordinatlarını USGS'ye gönderir.",
    "Tarayıcı doğrudan USGS ve NASA'ya bağlanır, bu nedenle her web sitesinde olduğu gibi IP adresinizi görürler. Barındırma sağlayıcısı Cloudflare, sayfayı sunmak için aynı teknik verileri işler.",
-   "Tarayıcıdaki bu sitenin verilerini temizleyerek her şeyi silebilirsiniz. Sorularınız için: support@disserio.com."
+   "Tarayıcıdaki bu sitenin verilerini temizleyerek her şeyi silebilirsiniz. Sorularınız için: info@soavtor.org."
   ],
   "terms": [
    "Şartlar",
@@ -306,7 +306,7 @@ export default {
   ],
   "contact": [
    "İletişim",
-   "support@disserio.com adresine yazın. İngilizce veya Rusça yazabilirsiniz.",
+   "info@soavtor.org adresine yazın. İngilizce veya Rusça yazabilirsiniz.",
    "Bir sayı yanlış görünüyorsa, kaynağındaki olayın bağlantısını ve onu gördüğünüz zamanı gönderin."
   ]
  }

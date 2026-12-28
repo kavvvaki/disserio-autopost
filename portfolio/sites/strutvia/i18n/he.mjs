@@ -277,7 +277,7 @@ export default {
   "contact": [
    "צור קשר",
    [
-    "כתבו לנו אל support@disserio.com. אפשר באנגלית או ברוסית."
+    "כתבו לנו אל info@soavtor.org. אפשר באנגלית או ברוסית."
    ]
   ]
  },

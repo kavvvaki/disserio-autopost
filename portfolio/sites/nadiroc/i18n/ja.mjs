@@ -318,7 +318,7 @@ export default {
   "contact": [
    "お問い合わせ",
    [
-    "support@disserio.com までご連絡ください。英語とロシア語に対応しています。"
+    "info@soavtor.org までご連絡ください。英語とロシア語に対応しています。"
    ]
   ]
  },
