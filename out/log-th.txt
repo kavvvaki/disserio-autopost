@@ -1,5 +1,4 @@
 gemma-4-26b-a4b-it The operation was aborted due to timeout
-gemma-4-26b-a4b-it The operation was aborted due to timeout
 01:32:05 gemma-4-31b-it 21/21 {"gemini-3.8-flash 429":165,"gemini-3.5-flash-lite 429":167,"gemini-flash-latest 429":167,"gemini-flash-lite-latest 429":167,"gemma-4-31b-it":54,"gemma-4-31b-it 429":0,"gemma-4-31b-it 503":354,"gemma-4-26b-a4b-it 503":324,"gemma-4-26b-a4b-it 429":5,"gemma-4-26b-a4b-it":56}
 01:32:56 gemma-4-26b-a4b-it 33/33 {"gemini-3.8-flash 429":166,"gemini-3.5-flash-lite 429":168,"gemini-flash-latest 429":168,"gemini-flash-lite-latest 429":168,"gemma-4-31b-it":54,"gemma-4-31b-it 429":0,"gemma-4-31b-it 503":357,"gemma-4-26b-a4b-it 503":327,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it":57}
 01:33:29 gemma-4-26b-a4b-it 13/13 {"gemini-3.8-flash 429":166,"gemini-3.5-flash-lite 429":168,"gemini-flash-latest 429":168,"gemini-flash-lite-latest 429":168,"gemma-4-31b-it":54,"gemma-4-31b-it 429":0,"gemma-4-31b-it 503":357,"gemma-4-26b-a4b-it 503":327,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it":58}
@@ -37,4 +36,5 @@ gemma-4-26b-a4b-it The operation was aborted due to timeout
 02:20:37 gemma-4-31b-it 14/14 {"gemini-3.8-flash 429":199,"gemini-3.5-flash-lite 429":203,"gemini-flash-latest 429":203,"gemini-flash-lite-latest 429":202,"gemma-4-31b-it":69,"gemma-4-31b-it 429":0,"gemma-4-31b-it 503":430,"gemma-4-26b-a4b-it 503":395,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it":70}
 gemma-4-31b-it The operation was aborted due to timeout
 02:23:29 gemma-4-31b-it 22/22 {"gemini-3.8-flash 429":200,"gemini-3.5-flash-lite 429":204,"gemini-flash-latest 429":204,"gemini-flash-lite-latest 429":203,"gemma-4-31b-it":70,"gemma-4-31b-it 429":0,"gemma-4-31b-it 503":431,"gemma-4-26b-a4b-it 503":397,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it":70}
+gemma-4-31b-it The operation was aborted due to timeout
 gemma-4-31b-it The operation was aborted due to timeout
