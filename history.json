@@ -3098,6 +3098,34 @@
    "palette": "blue",
    "service": "otchet-po-praktike",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-28T20:47+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "script",
+   "engine": "v8",
+   "title": "Реклама, которая выходит сама",
+   "palette": "amber",
+   "service": "biz",
+   "theme": "biz",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-28T20:52+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-flash-latest",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Контент выходит сам ежедневно",
+   "direction": "lifestyle",
+   "layout": "series4",
+   "palette": "lime",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3369,12 +3397,13 @@
   "курстық жұмысты қалай оңай тапсыруға болады",
   "создай двойник за 14 дней",
   "соберём практику в мгновение",
-  "сделаем работу зажигательной"
+  "сделаем работу зажигательной",
+  "контент выходит сам ежедневно"
  ],
  "cf_budget": {
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "lucid": 1,
-  "cheap": 5,
+  "cheap": 1,
   "dead": false
  },
  "creative": [
@@ -5258,6 +5287,28 @@
    "palette": "magenta",
    "idea": "Тепловой ускоритель идей: превращаем замечания в готовый документ за один день",
    "headline": "Сделаем работу зажигательной"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "amber",
+   "idea": "motion",
+   "headline": "Реклама, которая выходит сама"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "lifestyle",
+   "layout": "series4",
+   "palette": "lime",
+   "idea": "Изящный кинетический маятник гармонии: вся цифровая экосистема бизнеса непрерывно работает и приносит заявки сама по себ",
+   "headline": "Контент выходит сам ежедневно"
   }
  ],
  "music": [
@@ -5283,6 +5334,7 @@
   "311ba94a-3222-4289-80a3-97edc841ebda",
   "cafeace9-eb96-4459-8705-f4f246658804",
   "0ae059a5-5301-4fd6-b5af-46f003f9b20b",
-  "5ab0398a-0c93-4758-be4e-5e5cde9aa2e0"
+  "5ab0398a-0c93-4758-be4e-5e5cde9aa2e0",
+  "745ea2ac-be6c-4317-b0d6-c27f97bdc7f2"
  ]
 }
