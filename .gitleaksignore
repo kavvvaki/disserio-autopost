@@ -14,3 +14,6 @@ bb82066435f17e5743350026143dab9725c9b913:portfolio/wrangler.jsonc:generic-api-ke
 385825108cccc19829cec18dd3d557e78e9acecd:ecosystem/build_units.py:generic-api-key:31
 # Публичный токен Paddle для страницы (client-side token, виден в коде сайта), не секрет. Ветка claude/card-pay, в main этой строки нет.
 4829347e84e153d3166c934267c0727ce4133741:portfolio/sites/textavera/pay/plans.mjs:generic-api-key:10
+# MediaPipe Pose (вендор, Google, байт в байт как в npm-пакете 0.5.1675469404): имена полей в сгенерированном коде, не секреты.
+7aa3ff857f1b951e133f30902979932e8c8208e1:ecosystem/sites/room/assets/pose/pose_solution_simd_wasm_bin.js:generic-api-key:9
+7aa3ff857f1b951e133f30902979932e8c8208e1:ecosystem/sites/room/assets/pose/pose_solution_wasm_bin.js:generic-api-key:9
