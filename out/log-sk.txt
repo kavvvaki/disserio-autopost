@@ -1,4 +1,3 @@
-11:40:31 gemma-4-26b-a4b-it 6/6 {"gemini-3.5-flash-lite":5,"gemini-3.5-flash-lite 429":178,"gemini-flash-latest 429":214,"gemini-flash-lite-latest 429":200,"gemma-4-31b-it":32,"gemma-4-31b-it 429":0,"gemini-3.8-flash 429":226,"gemma-4-31b-it 503":541,"gemma-4-26b-a4b-it":95,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it 503":480,"gemini-flash-lite-latest":4}
 11:41:41 gemma-4-26b-a4b-it 32/32 {"gemini-3.5-flash-lite":5,"gemini-3.5-flash-lite 429":179,"gemini-flash-latest 429":215,"gemini-flash-lite-latest 429":201,"gemma-4-31b-it":32,"gemma-4-31b-it 429":0,"gemini-3.8-flash 429":227,"gemma-4-31b-it 503":542,"gemma-4-26b-a4b-it":96,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it 503":480,"gemini-flash-lite-latest":4}
 11:43:45 gemma-4-31b-it 21/21 {"gemini-3.5-flash-lite":5,"gemini-3.5-flash-lite 429":180,"gemini-flash-latest 429":216,"gemini-flash-lite-latest 429":202,"gemma-4-31b-it":33,"gemma-4-31b-it 429":0,"gemini-3.8-flash 429":228,"gemma-4-31b-it 503":544,"gemma-4-26b-a4b-it":96,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it 503":482,"gemini-flash-lite-latest":4}
 11:46:17 gemma-4-26b-a4b-it 141/141 {"gemini-3.5-flash-lite":5,"gemini-3.5-flash-lite 429":181,"gemini-flash-latest 429":217,"gemini-flash-lite-latest 429":203,"gemma-4-31b-it":33,"gemma-4-31b-it 429":2,"gemini-3.8-flash 429":229,"gemma-4-31b-it 503":548,"gemma-4-26b-a4b-it":97,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it 503":484,"gemini-flash-lite-latest":4}
@@ -37,4 +36,5 @@ gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 12:41:34 gemma-4-26b-a4b-it 39/39 {"gemini-3.5-flash-lite":5,"gemini-3.5-flash-lite 429":227,"gemini-flash-latest 429":262,"gemini-flash-lite-latest 429":251,"gemma-4-31b-it":40,"gemma-4-31b-it 429":15,"gemini-3.8-flash 429":276,"gemma-4-31b-it 503":653,"gemma-4-26b-a4b-it":113,"gemma-4-26b-a4b-it 429":0,"gemma-4-26b-a4b-it 503":573,"gemini-flash-lite-latest":4}
+gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
