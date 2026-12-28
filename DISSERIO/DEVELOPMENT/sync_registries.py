@@ -4,7 +4,7 @@ TOOLS_REGISTRY.csv и SERVICES_REGISTRY.csv не правятся вручную
   python3 DISSERIO/DEVELOPMENT/sync_registries.py          — переписать status в реестрах
   python3 DISSERIO/DEVELOPMENT/sync_registries.py --check  — только проверить (CI), код 1 при расхождении
 
-Статусы: NOT STARTED | PARTIAL | WORKING (работает, но без e2e-теста) | READY (только с тестом в колонке «тест») | BLOCKED | EXTERNAL.
+Статусы: NOT STARTED | PARTIAL | WORKING (работает, но без e2e-теста) | READY (только с тестом в колонке «тест») | BLOCKED | EXTERNAL | CLOSED (сайт убран владельцем).
 Строки: 60 услуг (SVC), 107 инструментов (T), 29 логических единиц (U01–U29; единица ≠ адрес: ядро — одна единица на 4 адресах).
 Для всего, что не NOT STARTED, в «проверено где» должен быть адрес host/путь/, и если ecosystem/dist собран — такая страница должна существовать."""
 import csv, os, re, sys
@@ -12,7 +12,7 @@ import csv, os, re, sys
 DEV = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(DEV))
 DIST = os.path.join(REPO, "ecosystem", "dist")
-MAP = {"НЕ НАЧАТО": "NOT STARTED", "ЧАСТИЧНО": "PARTIAL", "РАБОТАЕТ": "WORKING", "ГОТОВО": "READY", "БЛОК": "BLOCKED", "ВНЕШНИЙ": "EXTERNAL"}
+MAP = {"НЕ НАЧАТО": "NOT STARTED", "ЧАСТИЧНО": "PARTIAL", "РАБОТАЕТ": "WORKING", "ГОТОВО": "READY", "БЛОК": "BLOCKED", "ВНЕШНИЙ": "EXTERNAL", "ЗАКРЫТО": "CLOSED"}
 
 
 def status_of(row):
@@ -42,9 +42,9 @@ def main(check):
         if s == "READY" and not row.get("тест", "").strip():
             errs.append(f"{row['id']}: READY без ссылки на тест (колонка «тест»)")
         if row["тип"] == "единица":
-            if s not in ("NOT STARTED", "EXTERNAL") and not where: errs.append(f"{row['id']}: статус {s} без адреса")
+            if s not in ("NOT STARTED", "EXTERNAL", "CLOSED") and not where: errs.append(f"{row['id']}: статус {s} без адреса")
             continue
-        if s != "NOT STARTED":
+        if s not in ("NOT STARTED", "CLOSED"):
             if not re.match(r"^[a-z0-9-]+\.disserio\.com/", where):
                 errs.append(f"{row['id']}: статус {s}, но нет адреса в «проверено где»")
             elif os.path.isdir(DIST):

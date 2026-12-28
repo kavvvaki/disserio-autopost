@@ -71,7 +71,7 @@ class MainSite(unittest.TestCase):
         sys.path.insert(0, os.path.join(REPO, "ecosystem"))
         import split_workers
         cfgs = dict(split_workers.configs())
-        self.assertEqual(len(cfgs), 26)
+        self.assertEqual(len(cfgs), 14)
         for host, c in cfgs.items():
             self.assertNotIn("main", c); self.assertNotIn("run_worker_first", c["assets"])
             self.assertEqual(c["routes"], [{"pattern": f"{host}/*", "zone_name": "disserio.com"}])
@@ -90,10 +90,10 @@ class IndexGate(unittest.TestCase):
         with self.assertRaises(SystemExit): b.unit_indexable({"host": "x", "index_status": "yes"})
 
     def test_index_matches_state(self):
-        """Для поиска открыты только запущенные сайты (26 сайтов открыты по решению владельца 24.12.2026)."""
+        """Для поиска открыты только запущенные сайты (26 сайтов открыты 24.12.2026, 12 из них владелец закрыл 28.12.2026)."""
         units = json.loads(read("ecosystem", "units.json"))
         self.assertFalse([u["host"] for u in units if u.get("index_status") == "indexable" and u["state"] != "live"])
-        self.assertEqual(len([u for u in units if u.get("index_status") == "indexable"]), 26)
+        self.assertEqual(len([u for u in units if u.get("index_status") == "indexable"]), 14)
 
 
 class StudyWords(unittest.TestCase):
@@ -119,7 +119,7 @@ class Status(unittest.TestCase):
         import status_check as sc
         units = json.loads(read("ecosystem", "units.json"))
         hosts = {u["host"] for u, _ in sc.targets(units)}
-        self.assertEqual(len([u for u in units if u["state"] in ("staging", "live") and u["id"] != "portal"]), 26)
+        self.assertEqual(len([u for u in units if u["state"] in ("staging", "live") and u["id"] != "portal"]), 14)
         for u in units:
             if u["state"] in ("staging", "live", "external"): self.assertIn(u["host"], hosts)
 

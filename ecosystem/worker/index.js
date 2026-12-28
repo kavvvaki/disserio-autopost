@@ -16,51 +16,9 @@ export function secHeaders(host) {
   return { ...BASE_SEC, ...(HOST_POLICY[host] || {}) };
 }
 
-// seo.disserio.com: загрузка одной публичной страницы по запросу посетителя (проверка SEO по адресу).
-// Только GET http(s) на обычные домены, порты 80/443, без IP-адресов и внутренних имён; до 5 переходов с проверкой каждого;
-// 10 с на ответ, тело до 3 МБ и только текстовых типов. Куки и заголовки посетителя не передаются.
-const BAD_HOST = /^(localhost|.*\.(local|localhost|internal|intranet|lan|home|corp|test|invalid|example)|.*\.?arpa)$/i;
-export function safeTarget(raw) {
-  let u; try { u = new URL(raw); } catch { return null; }
-  if (!/^https?:$/.test(u.protocol) || u.username || u.password) return null;
-  if (u.port && !["80", "443"].includes(u.port)) return null;
-  const h = u.hostname.toLowerCase();
-  if (!h.includes(".") || BAD_HOST.test(h) || /^[\d.]+$/.test(h) || h.includes(":") || h.startsWith("[")) return null;
-  u.hash = ""; return u;
-}
-const TEXTY = /^(text\/|application\/(xhtml\+xml|xml|json|ld\+json|rss\+xml|atom\+xml))/i;
-const KEEP_H = ["content-type", "content-length", "content-language", "cache-control", "x-robots-tag", "link", "server", "last-modified", "etag", "strict-transport-security", "content-encoding", "location", "vary"];
-async function seoFetch(url, SEC) {
-  const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...SEC } });
-  let target = safeTarget(url.searchParams.get("url") || "");
-  if (!target) return j({ error: "bad_url" }, 400);
-  const hops = []; const t0 = Date.now();
-  for (let i = 0; i < 6; i++) {
-    const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 10000);
-    let r;
-    try { r = await fetch(target.toString(), { method: "GET", redirect: "manual", signal: ac.signal, headers: { "user-agent": "Mozilla/5.0 (compatible; DisserioSEOCheck/1.0; +https://seo.disserio.com/)", accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "accept-language": "ru,en;q=0.8" } }); }
-    catch (e) { clearTimeout(tm); return j({ error: ac.signal.aborted ? "timeout" : "unreachable", hops }, 502); }
-    clearTimeout(tm);
-    const headers = {}; for (const k of KEEP_H) { const v = r.headers.get(k); if (v) headers[k] = v.slice(0, 2000); }
-    if (r.status >= 300 && r.status < 400 && r.headers.get("location")) {
-      hops.push({ url: target.toString(), status: r.status });
-      const next = safeTarget(new URL(r.headers.get("location"), target).toString());
-      if (!next) return j({ error: "bad_redirect", hops }, 502);
-      if (i === 5) return j({ error: "too_many_redirects", hops }, 502);
-      target = next; continue;
-    }
-    const ct = r.headers.get("content-type") || "";
-    let body = "", size = 0, truncated = false;
-    if (TEXTY.test(ct) || !ct) {
-      const rd = r.body.getReader(); const chunks = []; const LIM = 3 * 1024 * 1024;
-      for (;;) { const { done, value } = await rd.read(); if (done) break; size += value.length; if (size > LIM) { truncated = true; rd.cancel(); break; } chunks.push(value); }
-      const all = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0)); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
-      const cs = (/charset=([\w-]+)/i.exec(ct) || [])[1] || "utf-8";
-      try { body = new TextDecoder(cs).decode(all); } catch { body = new TextDecoder().decode(all); }
-    } else { await r.body?.cancel(); }
-    return j({ url: target.toString(), status: r.status, hops, headers, ms: Date.now() - t0, size, truncated, body });
-  }
-}
+// Сайты, которые владелец закрыл 28.12.2026. 410 говорит поиску, что страниц больше нет; посетителю даём дорогу к остальным сервисам.
+export const RETIRED = new Set("seo visibility shop post cad dev plant bots store passport studio grow herbaria".split(" ").map((x) => `${x}.disserio.com`));
+const GONE = `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Сайт закрыт | Disserio</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px/1.6 system-ui,sans-serif;background:#f6f4ef;color:#1b1d22}main{padding:32px;max-width:520px}h1{font-size:28px;margin:0 0 8px}a{color:#1f45c4;font-weight:600}</style><main><h1>Этот сайт закрыт</h1><p>Мы его больше не ведём. Остальные сервисы работают.</p><p><a href="https://disserio.com/servisy/">Все сервисы Disserio</a></p><p lang="en">This site is closed. <a href="https://disserio.com/en/">Disserio in English</a></p></main></html>`;
 
 export default {
   async fetch(request, env) {
@@ -70,7 +28,7 @@ export default {
     const host = url.hostname;
     if (!/^[a-z0-9-]+\.disserio\.com$/.test(host)) return new Response("Not found", { status: 404 });
     const SEC = secHeaders(host);
-    if (host === "seo.disserio.com" && url.pathname === "/api/fetch") return request.method === "GET" ? seoFetch(url, SEC) : new Response("Method not allowed", { status: 405, headers: SEC });
+    if (RETIRED.has(host)) return new Response(GONE, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", ...SEC } });
     // Правило Cloudflare (URL Rewrite) превращает /x/ в /<host>/x/index.html, и файл отдаётся бесплатно, без запуска Worker.
     // Сюда такой адрес попадает, только если файла нет: убираем приставку и отвечаем как обычно.
     const pre = `/${host}/`; if (url.pathname.startsWith(pre)) url.pathname = url.pathname.slice(pre.length - 1).replace(/\/index\.html$/, "/");

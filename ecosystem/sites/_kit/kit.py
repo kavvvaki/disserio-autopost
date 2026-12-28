@@ -108,7 +108,7 @@ def family_footer(uid, lang):
 
 
 # Working areas that scripts fill on start: they stay invisible (and keep their place) until the scripts have run, so nothing jumps.
-GATE = {"bots": ".b-app", "dev": "#bench", "grow": ".g-app", "passport": ".pp-app", "plant": ".pl-stage,.pl-work", "post": ".p-plan", "store": ".s-cat", "video": ".v-studio", "visibility": ".v-app", "write": "#check"}
+GATE = {"video": ".v-studio", "write": "#check"}
 USED = []
 
 

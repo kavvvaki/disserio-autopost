@@ -87,7 +87,7 @@ def tail(s, lang):
 
 def related(s, lang, p):
     L = [(kit.url(lang, x), t) for x, t in (("", s["nav_sub"]), ("screen-recorder", s["nav_rec"]), ("audio", s["nav_audio"])) if x != p]
-    L += [("https://social.disserio.com/" + ("" if lang == "ru" else lang + "/"), s["rel_social"]), ("https://post.disserio.com/" + ("" if lang == "ru" else lang + "/"), s["rel_post"])]
+    L += [("https://social.disserio.com/" + ("" if lang == "ru" else lang + "/"), s["rel_social"])]
     return f'<section class="v-rel"><h2>{E(s["related"])}</h2><div>' + "".join(f'<a href="{h}">{E(t)}</a>' for h, t in L) + "</div></section>"
 
 

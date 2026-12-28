@@ -1,5 +1,5 @@
 // Local preview of a static (R2) site: renders pages on request with the site's renderer, serves dist files.
-// Usage: node tools/static/serve.mjs herbaria.disserio.com [port]
+// Usage: node tools/static/serve.mjs mycora.disserio.com [port]
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, extname } from 'node:path';
