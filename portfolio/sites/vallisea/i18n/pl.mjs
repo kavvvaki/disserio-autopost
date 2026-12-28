@@ -303,14 +303,14 @@ export default {
    "O Vallisea",
    "Vallisea pomaga zaplanować akwarium słodkowodne, zanim wydasz pieniądze i zanim jakiejkolwiek rybie stanie się krzywda.",
    "Nazwa pochodzi od Vallisneria, rośliny rosnącej w akwariach na całym świecie, oraz od angielskiego słowa sea – morze.",
-   "Strona jest częścią Disserio, rodziny niezależnych serwisów. Znaleźłeś błąd? Napisz na support@disserio.com i podaj źródło."
+   "Strona jest częścią Disserio, rodziny niezależnych serwisów. Znaleźłeś błąd? Napisz na info@soavtor.org i podaj źródło."
   ],
   "privacy": [
    "Prywatność",
    "Nie ma konta użytkownika. Twoje akwarium i dziennik zostają w Twojej przeglądarce i nigdy nie trafiają do nas.",
    "Jeśli skopiujesz link, będzie on zawierał dane Twojego akwarium. Każdy, kto go otrzyma, zobaczy to samo akwarium.",
    "Hosting Cloudflare przetwarza techniczne dane zapytania, takie jak adres IP, aby dostarczyć stronę i ją chronić.",
-   "Możesz usunąć wszystko, czyszcząc dane tego serwisu w przeglądarce. Pytania: support@disserio.com."
+   "Możesz usunąć wszystko, czyszcząc dane tego serwisu w przeglądarce. Pytania: info@soavtor.org."
   ],
   "terms": [
    "Regulamin",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Kontakt",
-   "Napisz na support@disserio.com. Możesz pisać po angielsku lub po rosyjsku.",
+   "Napisz na info@soavtor.org. Możesz pisać po angielsku lub po rosyjsku.",
    "Jeśli zgłosisz błędną wartość, prześlij link do źródła: szybciej ją poprawimy."
   ]
  }

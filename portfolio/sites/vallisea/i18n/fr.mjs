@@ -303,14 +303,14 @@ export default {
    "À propos de Vallisea",
    "Vallisea vous aide à planifier un aquarium d'eau douce avant de dépenser de l'argent et avant que les poissons ne soient blessés.",
    "Le nom est composé de Vallisneria, une plante qui pousse dans les aquariums du monde entier, et de 'sea', la mer.",
-   "Ce site fait partie de Disserio, une famille de sites indépendants. Vous avez trouvé une erreur ? Écrivez à support@disserio.com en citant votre source."
+   "Ce site fait partie de Disserio, une famille de sites indépendants. Vous avez trouvé une erreur ? Écrivez à info@soavtor.org en citant votre source."
   ],
   "privacy": [
    "Confidentialité",
    "Il n'y a pas de compte. Votre aquarium et votre journal restent dans votre navigateur et ne nous sont jamais envoyés.",
    "L'adresse de la page peut contenir votre aquarium si vous copiez le lien. Toute personne recevant le lien verra le même aquarium.",
    "L'hébergeur, Cloudflare, traite les données techniques d'une requête, comme l'adresse IP, pour afficher la page et la protéger.",
-   "Vous pouvez tout effacer en vidant les données de ce site dans votre navigateur. Questions : support@disserio.com."
+   "Vous pouvez tout effacer en vidant les données de ce site dans votre navigateur. Questions : info@soavtor.org."
   ],
   "terms": [
    "Conditions",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Contact",
-   "Écrivez à support@disserio.com. L'anglais et le russe sont acceptés.",
+   "Écrivez à info@soavtor.org. L'anglais et le russe sont acceptés.",
    "Si vous signalez une erreur de donnée, merci d'envoyer un lien vers la source : nous la corrigerons plus rapidement."
   ]
  }

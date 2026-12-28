@@ -303,14 +303,14 @@ export default {
    "Vallisea kohta",
    "Vallisea aitab teil planeerida magelavea akvaarium enne kulutuste tegemist ja enne, et ükski kala kannataks.",
    "Nimi koosneb sõnadest Vallisneria (taim, mis kasvab akvaariumides üle maailma) ja inglise keeles 'sea' (meri).",
-   "Sait kuulub Disserio saidite perre. Ledisite vead? Kirjutage support@disserio.com ja märkige allikas."
+   "Sait kuulub Disserio saidite perre. Ledisite vead? Kirjutage info@soavtor.org ja märkige allikas."
   ],
   "privacy": [
    "Privaatsus",
    "Kasutajatunnust ei ole. Teie akvaarium ja päevik jäävad teie brauserisse ega lähe kunagi meile.",
    "Kui kopeerite lingi, on sellel aadressil teie akvariumi seadistused. Lingi saanud näeb sama akvariumi.",
    "Hostingiproveener Cloudflare töötleb tehnilisi andmeid, nagu IP-aadress, et lehe kuvata ja seda kaitsta.",
-   "Selle veebisaidi andmete kustutamine brauseris eemaldab kõik andmed. Küsimused: support@disserio.com."
+   "Selle veebisaidi andmete kustutamine brauseris eemaldab kõik andmed. Küsimused: info@soavtor.org."
   ],
   "terms": [
    "Tingimused",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Kontakt",
-   "Kirjutage aadressile support@disserio.com. Võite kirjutada inglise või vene keeles.",
+   "Kirjutage aadressile info@soavtor.org. Võite kirjutada inglise või vene keeles.",
    "Kui leiate vead andmetes, palume saata allika link: nii parandame vea kiiremini."
   ]
  }

@@ -611,7 +611,7 @@ export default {
    "title": "Aide : comment utiliser Textavera",
    "description": "Réponses sur les vérifications, les fichiers, les limites, le paiement et la conservation des documents. Adresse de l’assistance.",
    "h": "Aide",
-   "lead": "Pas de réponse ici ? Écrivez à support@disserio.com."
+   "lead": "Pas de réponse ici ? Écrivez à info@soavtor.org."
   },
   "cab": {
    "title": "Espace de travail Textavera",

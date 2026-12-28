@@ -303,14 +303,14 @@ export default {
    "Despre Vallisea",
    "Vallisea te ajută să planifici un acvariu de apă dulce înainte de a cheltui bani și înainte ca orice pește să fie rănit.",
    "Numele provine de la Vallisneria, o plantă care crește în acvarii din toată lumea, și de la sea, „mare”.",
-   "Face parte din Disserio, o familie de site-uri independente. Ai găsit o eroare? Scrie la support@disserio.com și menționează sursa."
+   "Face parte din Disserio, o familie de site-uri independente. Ai găsit o eroare? Scrie la info@soavtor.org și menționează sursa."
   ],
   "privacy": [
    "Confidențialitate",
    "Nu există cont. Acvariul și jurnalul tău rămân în browserul tău și nu ne sunt trimise niciodată.",
    "Dacă copiați linkul, acesta va conține configurația acvariului tău. Orice persoană primește linkul va vedea același acvariu.",
    "Cloudflare, furnizorul de hosting, procesează datele tehnice ale unei cereri, cum ar fi adresa IP, pentru a livra pagina și pentru a o proteja.",
-   "Poți șterge totul prin curățarea datelor acestui site din browser. Întrebări: support@disserio.com."
+   "Poți șterge totul prin curățarea datelor acestui site din browser. Întrebări: info@soavtor.org."
   ],
   "terms": [
    "Termeni",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Contact",
-   "Scrie la support@disserio.com. Limba engleză și rusă sunt acceptate.",
+   "Scrie la info@soavtor.org. Limba engleză și rusă sunt acceptate.",
    "Dacă semnalezi o valoare incorectă, te rugăm să trimiți un link către sursă: o vom corecta mai rapid."
   ]
  }

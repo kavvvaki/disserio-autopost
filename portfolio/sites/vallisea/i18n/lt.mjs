@@ -303,14 +303,14 @@ export default {
    "Apie Vallisea",
    "Vallisea padeda suplanuoti prėsvažį akvariumą prieš pirkdami daiktus ir prieš tai, kaip bet kokia menkė gali nukentėti.",
    "Pavadinimas suformuotas iš Vallisneria – žolės, augančios akvariumuose visame pasaulyi, ir žodžio sea (jūra).",
-   "Svetainė yra Disserio, nepriklausomų svetainių šeimos, dalis. Radote klaidą? Rašykite support@disserio.com ir nurodykite šaltinį."
+   "Svetainė yra Disserio, nepriklausomų svetainių šeimos, dalis. Radote klaidą? Rašykite info@soavtor.org ir nurodykite šaltinį."
   ],
   "privacy": [
    "Privatumas",
    "Registracijos nėra. Jūsų akvariumas ir dienorašis lieka jūsų naršyklėje ir mums niekada nebus išsiųsti.",
    "Jei nukopijosite nuorodą, joje bus jūsų akvariumas. Jią matys kiekvienas, kam ją atsiųsite.",
    "Hostingas „Cloudflare“ apdoroja techninę užklausos datį (pvz., IP adresą), kad pateiktų puslapį ir apsaugotų jį.",
-   "Viską galima ištrinti išvalius šios svetainės duomenis naršyklėje. Klausimai: support@disserio.com."
+   "Viską galima ištrinti išvalius šios svetainės duomenis naršyklėje. Klausimai: info@soavtor.org."
   ],
   "terms": [
    "Taisyklės",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Kontaktai",
-   "Rašykite į support@disserio.com. Galima rašyti angliškai arba rusiška.",
+   "Rašykite į info@soavtor.org. Galima rašyti angliškai arba rusiška.",
    "Jei pastebėte neteisingą skairiuvą, atsiųskite nuorodą į šaltinį – taip mes ją pataisysime greičiau."
   ]
  }
