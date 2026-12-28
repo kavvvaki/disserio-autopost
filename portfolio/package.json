@@ -8,6 +8,7 @@
     "e2e": "node tests/e2e.mjs"
   },
   "devDependencies": {
+    "@embedpdf/pdfium": "2.15.1",
     "@huggingface/tokenizers": "^0.3.0",
     "@tesseract.js-data/deu": "1.0.0",
     "@tesseract.js-data/eng": "1.0.0",
