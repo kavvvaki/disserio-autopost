@@ -1,0 +1,23 @@
+// Вещи: t — при какой погоде носят; h — высота вещи в метрах вместе с вешалкой
+export const G = [
+  { id: "dress", cat: "dress", t: [23, 40], h: 1.42, price: 290, sz: ["XS", "S", "M", "L"], ru: ['Шёлковое платье', 'Мягкая драпировка у выреза, крой по косой: ткань сама находит фигуру.', 'Шёлк 100 %'], en: ['Silk dress', 'Soft drape at the neckline, cut on the bias so it finds the figure by itself.', '100% silk'], mac: "satin" },
+  { id: "tank", cat: "top", t: [20, 40], h: .84, price: 95, sz: ["XS", "S", "M", "L"], ru: ['Топ в полоску', 'Тонкая вязка с высокой горловиной. Держит форму, не просвечивает.', 'Шёлк 70 %, хлопок 30 %'], en: ['Striped knit top', 'Fine knit with a high neck. Keeps its shape, never see-through.', '70% silk, 30% cotton'], mac: "knit" },
+  { id: "linenshirt", cat: "top", t: [17, 32], h: 1.0, price: 150, sz: ["S", "M", "L"], ru: ['Рубашка в полоску', 'Свободная, с острым воротником и глубокими манжетами.', 'Хлопковый поплин 100 %'], en: ['Striped shirt', 'Loose, with a sharp collar and deep cuffs.', '100% cotton poplin'], mac: "linen" },
+  { id: "linentrousers", cat: "bottom", t: [17, 34], h: 1.28, price: 180, sz: ["S", "M", "L"], ru: ['Льняные брюки', 'Высокая посадка, двойные защипы, широкая штанина до пола.', 'Лён 100 %'], en: ['Linen trousers', 'High rise, double pleats, wide leg to the floor.', '100% linen'], mac: "linen" },
+  { id: "skirt", cat: "bottom", t: [10, 27], h: 1.32, price: 210, sz: ["XS", "S", "M", "L"], ru: ['Вишнёвая юбка', 'Атлас в пол с запахом. Днём с кардиганом, вечером с топом.', 'Шёлк 100 %'], en: ['Cherry skirt', 'Floor-length satin with a wrap. A cardigan by day, a top by night.', '100% silk'], mac: "satin" },
+  { id: "suede", cat: "outer", t: [9, 19], h: .84, price: 560, sz: ["S", "M", "L"], ru: ['Замшевый бомбер', 'Короткий, прямой, на потайной молнии. С годами становится красивее.', 'Замша, подкладка из хлопка'], en: ['Suede bomber', 'Cropped and boxy with a hidden zip. Gets better every year.', 'Suede, cotton lining'], mac: "wool" },
+  { id: "trench", cat: "outer", t: [7, 18], h: 1.42, price: 520, sz: ["S", "M", "L"], ru: ['Шерстяной тренч', 'Погоны, широкие лацканы, длинный пояс. Носите нараспашку.', 'Шерсть 100 %'], en: ['Wool trench', 'Epaulettes, wide lapels, a long belt. Wear it open.', '100% wool'], mac: "linen" },
+  { id: "cashmere", cat: "top", t: [1, 17], h: .86, price: 320, sz: ["XS", "S", "M", "L"], ru: ['Кашемировый кардиган', 'Чуть укорочен, золотистые пуговицы. Застегните и носите как свитер.', 'Кашемир 100 %'], en: ['Cashmere cardigan', 'Slightly cropped, gold-tone buttons. Fasten it and wear it as a sweater.', '100% cashmere'], mac: "knit" },
+  { id: "trousers", cat: "bottom", t: [-6, 17], h: 1.28, price: 260, sz: ["S", "M", "L"], ru: ['Чёрные брюки', 'Высокая посадка, острая стрелка, широкая штанина.', 'Шерсть 98 %, эластан 2 %'], en: ['Black trousers', 'High rise, sharp crease, wide leg.', '98% wool, 2% elastane'], mac: "wool" },
+  { id: "turtleneck", cat: "top", t: [-20, 8], h: .9, price: 340, sz: ["S", "M", "L"], ru: ['Объёмный свитер', 'Крупная резинка и высокий ворот. Мягкий, не колется.', 'Альпака 70 %, меринос 30 %'], en: ['Chunky turtleneck', 'Thick rib and a tall collar. Soft, never itches.', '70% alpaca, 30% merino'], mac: "knit" },
+  { id: "coat", cat: "outer", t: [-4, 9], h: 1.45, price: 780, sz: ["S", "M", "L"], ru: ['Пальто с запахом', 'Двойная шерсть без подкладки: тёплое, но лёгкое. Пояс собирает силуэт.', 'Шерсть 90 %, кашемир 10 %'], en: ['Wrap coat', 'Double-faced wool with no lining: warm yet light. The belt shapes it.', '90% wool, 10% cashmere'], mac: "wool" },
+  { id: "puffer", cat: "outer", t: [-30, 1], h: 1.42, price: 690, sz: ["S", "M", "L"], ru: ['Пуховик-скульптура', 'Гладкие широкие секции и высокий ворот. Тёплый до −25°.', 'Пух 90 %, перо 10 %'], en: ['Sculpted down coat', 'Wide smooth panels and a tall collar. Warm to −25°.', '90% down, 10% feather'], mac: "satin" },
+];
+/** Погода: пять сцен. fx: 0 солнце, 1 листья, 2 дождь, 3 снег. */
+export const S = [
+  { id: "frost", at: -8, fx: 3, tint: [.86, .93, 1.06], look: ["puffer", "turtleneck", "trousers"], ru: "Снег", en: "Snow" },
+  { id: "cold", at: 4, fx: 2, tint: [.88, .93, .98], look: ["coat", "turtleneck", "trousers"], ru: "Дождь", en: "Rain" },
+  { id: "cool", at: 13, fx: 1, tint: [1, .98, .93], look: ["trench", "cashmere", "skirt"], ru: "Ветер", en: "Wind" },
+  { id: "warm", at: 21, fx: 0, tint: [1.05, 1.01, .94], look: ["linenshirt", "linentrousers"], ru: "Тепло", en: "Mild" },
+  { id: "hot", at: 29, fx: 0, tint: [1.1, 1.02, .9], look: ["dress"], ru: "Жара", en: "Heat" },
+];
