@@ -180,3 +180,8 @@ M5: около 70 частых праздников названы на язык
 - **Закрыты и убраны из кода:** seo, visibility, shop, post, cad, dev, plant, bots, store, passport, studio, grow, Herbaria. Адреса отвечают 410 со ссылкой на «Все сервисы» (`RETIRED` в `ecosystem/worker/index.js`). Код можно достать из истории git до этой даты.
 - **Доделывать (вместо прежней очереди):** Textavera, Meridoa, Mindaltis, Mechanica, GameNexus; disserio.com, Roomtrace, Faunary, Onomia, Mycora, Stellary, Tintory, Orbiddle, Pastimo, convert, BioSphere, Vallisea, Normal Life, Corporate B.S., Atomerra, Evolunda, Stowaria, Brickyear, Pulsaterra, Nadiroc, Strutvia; video и room. На каждом проверить рекламу, оплату, регистрацию и вход, индексацию.
 - Планы сайта фильмов и сайта аниме владелец обсуждал с другим Клодом; в репозитории их нет, ждём текст от владельца.
+
+### 28.12.2026, общая проверка и вход на всех сайтах
+- Проверка 20 сборок (`title`, описание, canonical, hreflang, карта сайта, реклама, мёртвые ссылки) и страниц в браузере на 360 и 1366 px. Мёртвых ссылок и закрытых от поиска нужных страниц нет. Исправлено: неработающая почта `support@disserio.com` на Atomerra, Nadiroc, Pulsaterra, Strutvia и Faunary; прокрутка вбок на Brickyear, Mechanica, Spend It All (арабский), Vallisea.
+- Вход и регистрация: строка над подвалом на 21 сайте, 11 языков (`portfolio/tools/acct.mjs`, обмен `portfolio/account/sync.js`). Ничего не загружается, пока человек не нажал кнопку. Синхронизируется только то, что он сам сохранил на сайте. На страницах конфиденциальности это описано.
+- Осталось: слова окна входа для остальных языков; вход Google (нужны ключи от владельца); живые пробные покупки.

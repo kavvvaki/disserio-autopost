@@ -319,7 +319,7 @@ export default {
   "contact": [
    "İletişim",
    [
-    "support@disserio.com adresine yazın. İngilizce veya Rusça yazabilirsiniz."
+    "info@soavtor.org adresine yazın. İngilizce veya Rusça yazabilirsiniz."
    ]
   ]
  },

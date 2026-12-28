@@ -289,14 +289,14 @@ export default {
    "Informazioni su Pulsaterra",
    "Pulsaterra mostra come vive il pianeta in questo momento: \"pulsa\" si riferisce al suo battito, \"terra\" è la Terra.",
    "Utilizza dati aperti di USGS, NASA e NOAA e non è collegato a queste agenzie.",
-   "Fa parte di Disserio, una famiglia di siti indipendenti. Hai trovato un errore? Scrivi a support@disserio.com."
+   "Fa parte di Disserio, una famiglia di siti indipendenti. Hai trovato un errore? Scrivi a info@soavtor.org."
   ],
   "privacy": [
    "Privacy",
    "Non esiste un account. La città che scegli e la tua posizione rimangono nel tuo browser.",
    "Per mostrare i terremoti vicino a te, il browser invia le coordinate del luogo scelto, arrotondate a circa 10 km, all'USGS.",
    "Il browser interroga direttamente USGS e NASA, quindi vedono il tuo indirizzo IP, come qualsiasi sito web. Il provider di hosting, Cloudflare, elabora gli stessi dati tecnici per fornire la pagina.",
-   "Puoi cancellare tutto svuotando i dati di questo sito nel browser. Domande: support@disserio.com."
+   "Puoi cancellare tutto svuotando i dati di questo sito nel browser. Domande: info@soavtor.org."
   ],
   "terms": [
    "Termini",
@@ -306,7 +306,7 @@ export default {
   ],
   "contact": [
    "Contatti",
-   "Scrivi a support@disserio.com. L'inglese e il russo vanno bene.",
+   "Scrivi a info@soavtor.org. L'inglese e il russo vanno bene.",
    "Se un numero sembra errato, invia il link all'evento alla fonte e l'ora in cui l'hai visto."
   ]
  }

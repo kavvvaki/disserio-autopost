@@ -289,14 +289,14 @@ export default {
    "Über Pulsaterra",
    "Pulsaterra zeigt, wie der Planet gerade lebt: „pulsa“ steht für den Puls, „terra“ für die Erde.",
    "Es nutzt offene Daten von USGS, NASA und NOAA und steht nicht mit diesen Behörden in Verbindung.",
-   "Es ist Teil von Disserio, einer Familie unabhängiger Websites. Fehler gefunden? Schreiben Sie an support@disserio.com."
+   "Es ist Teil von Disserio, einer Familie unabhängiger Websites. Fehler gefunden? Schreiben Sie an info@soavtor.org."
   ],
   "privacy": [
    "Datenschutz",
    "Es gibt kein Konto. Die gewählte Stadt und Ihr Standort bleiben in Ihrem Browser.",
    "Um Erdbeben in Ihrer Nähe anzuzeigen, sendet der Browser die Koordinaten des gewählten Ortes, gerundet auf etwa 10 km, an den USGS.",
    "Der Browser fragt USGS und NASA direkt ab, daher sehen diese Ihre IP-Adresse, wie jede Website auch. Der Hosting-Anbieter Cloudflare verarbeitet dieselben technischen Daten, um die Seite bereitzustellen.",
-   "Sie können alles löschen, indem Sie die Daten dieser Website im Browser leeren. Fragen: support@disserio.com."
+   "Sie können alles löschen, indem Sie die Daten dieser Website im Browser leeren. Fragen: info@soavtor.org."
   ],
   "terms": [
    "Nutzungsbedingungen",
@@ -306,7 +306,7 @@ export default {
   ],
   "contact": [
    "Kontakt",
-   "Schreiben Sie an support@disserio.com. Englisch und Russisch sind in Ordnung.",
+   "Schreiben Sie an info@soavtor.org. Englisch und Russisch sind in Ordnung.",
    "Wenn eine Zahl falsch aussieht, senden Sie den Link zum Ereignis an der Quelle und die Zeit, zu der Sie es gesehen haben."
   ]
  }

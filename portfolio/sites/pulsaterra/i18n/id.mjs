@@ -288,14 +288,14 @@ export default {
    "Tentang Pulsaterra",
    "Pulsaterra menunjukkan bagaimana planet ini hidup saat ini: “pulsa” berarti denyutnya, “terra” berarti Bumi.",
    "Situs ini menggunakan data terbuka dari USGS, NASA, dan NOAA dan tidak terhubung dengan lembaga-lembaga tersebut.",
-   "Situs ini adalah bagian dari Disserio, keluarga situs independen. Menemukan kesalahan? Tulis ke support@disserio.com."
+   "Situs ini adalah bagian dari Disserio, keluarga situs independen. Menemukan kesalahan? Tulis ke info@soavtor.org."
   ],
   "privacy": [
    "Privasi",
    "Tidak ada akun. Kota yang Anda pilih dan lokasi Anda tetap tersimpan di browser Anda.",
    "Untuk menampilkan gempa bumi di sekitar Anda, browser mengirimkan koordinat tempat yang dipilih, dibulatkan menjadi sekitar 10 km, ke USGS.",
    "Browser meminta data langsung dari USGS dan NASA, sehingga mereka melihat alamat IP Anda, seperti halnya situs web lainnya. Penyedia hosting, Cloudflare, memproses data teknis yang sama untuk menampilkan halaman ini.",
-   "Anda dapat menghapus semuanya dengan membersihkan data situs ini di browser. Pertanyaan: support@disserio.com."
+   "Anda dapat menghapus semuanya dengan membersihkan data situs ini di browser. Pertanyaan: info@soavtor.org."
   ],
   "terms": [
    "Ketentuan",
@@ -305,7 +305,7 @@ export default {
   ],
   "contact": [
    "Kontak",
-   "Kirim pesan ke support@disserio.com. Bahasa Inggris dan Rusia bisa digunakan.",
+   "Kirim pesan ke info@soavtor.org. Bahasa Inggris dan Rusia bisa digunakan.",
    "Jika angka terlihat salah, kirimkan tautan peristiwa di sumbernya dan waktu saat Anda melihatnya."
   ]
  }

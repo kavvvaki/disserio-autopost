@@ -259,7 +259,7 @@ export default {
   "contact": [
    "Liên hệ",
    [
-    "Hãy viết thư tới support@disserio.com bằng tiếng Anh hoặc tiếng Nga."
+    "Hãy viết thư tới info@soavtor.org bằng tiếng Anh hoặc tiếng Nga."
    ]
   ]
  },

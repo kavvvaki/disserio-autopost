@@ -258,7 +258,7 @@ export default {
   "contact": [
    "اتصل بنا",
    [
-    "راسل support@disserio.com بالإنجليزية أو الروسية."
+    "راسل info@soavtor.org بالإنجليزية أو الروسية."
    ]
   ]
  },

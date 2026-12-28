@@ -278,7 +278,7 @@ export default {
   "contact": [
    "संपर्क",
    [
-    "support@disserio.com पर लिखें। अंग्रेजी और रूसी दोनों ठीक हैं।"
+    "info@soavtor.org पर लिखें। अंग्रेजी और रूसी दोनों ठीक हैं।"
    ]
   ]
  },

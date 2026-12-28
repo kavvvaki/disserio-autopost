@@ -2,7 +2,7 @@
 // Stages: ids → props → labels → taxa. Resumable: each stage skips work already on disk.
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 const OUT = new URL('./raw/', import.meta.url); mkdirSync(OUT, { recursive: true });
-const UA = 'FaunaryBot/1.0 (https://disserio.com; data@disserio.com)';
+const UA = 'FaunaryBot/1.0 (https://disserio.com; info@soavtor.org)';
 const LANGS = ['en', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'pl', 'tr', 'ru', 'uk', 'kk', 'vi', 'id'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const save = (f, d) => writeFileSync(new URL(f, OUT), JSON.stringify(d));

@@ -277,7 +277,7 @@ export default {
   "contact": [
    "Kontakt",
    [
-    "Napište na support@disserio.com. Angličtina i ruština jsou v pořádku."
+    "Napište na info@soavtor.org. Angličtina i ruština jsou v pořádku."
    ]
   ]
  },

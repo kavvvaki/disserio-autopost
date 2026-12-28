@@ -319,7 +319,7 @@ export default {
   "contact": [
    "اتصل",
    [
-    "اكتب إلى support@disserio.com. الإنجليزية والروسية مقبولتان."
+    "اكتب إلى info@soavtor.org. الإنجليزية والروسية مقبولتان."
    ]
   ]
  },

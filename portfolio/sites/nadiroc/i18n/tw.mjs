@@ -319,7 +319,7 @@ export default {
   "contact": [
    "聯絡我們",
    [
-    "請致信 support@disserio.com。支援英文和俄文。"
+    "請致信 info@soavtor.org。支援英文和俄文。"
    ]
   ]
  },

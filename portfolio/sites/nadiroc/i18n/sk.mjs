@@ -318,7 +318,7 @@ export default {
   "contact": [
    "Kontakt",
    [
-    "Napíšte na support@disserio.com. Môžete písať v angličtine alebo v ruštine."
+    "Napíšte na info@soavtor.org. Môžete písať v angličtine alebo v ruštine."
    ]
   ]
  },

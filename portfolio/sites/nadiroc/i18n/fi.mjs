@@ -319,7 +319,7 @@ export default {
   "contact": [
    "Ota yhteyttä",
    [
-    "Kirjoita osoitteeseen support@disserio.com. Voit kirjoittaa englanniksi tai venäjäksi."
+    "Kirjoita osoitteeseen info@soavtor.org. Voit kirjoittaa englanniksi tai venäjäksi."
    ]
   ]
  },
