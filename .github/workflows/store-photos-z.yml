@@ -1,0 +1,24 @@
+name: store-photos-z
+# Z-Image-Turbo (Apache 2.0) на бесплатном сервере; только на своей ветке
+on: { push: { branches: ['claude/store-photos-z'], paths: ['studio/photo/*.py', '.github/workflows/store-photos-z.yml'] } }
+permissions: { contents: write }
+concurrency: { group: store-photos-z, cancel-in-progress: true }
+jobs:
+  gen:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 200
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { sparse-checkout: studio }
+      - run: pip install -q pillow; git config --global user.name "images-bot"; git config --global user.email "actions@users.noreply.github.com"; git checkout -q -B "$GITHUB_REF_NAME"
+      - name: Model
+        run: |
+          mkdir -p ~/m; cd ~/m
+          curl -fsSL --retry 5 -o sd.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-913-b167b94/sd-master-b167b94-bin-Linux-Ubuntu-24.04-x86_64.zip && unzip -qjo sd.zip && chmod +x sd-cli
+          H=https://huggingface.co
+          curl -fsSL --retry 5 -o z.gguf $H/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q8_0.gguf || curl -fsSL --retry 5 -o z.gguf $H/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q6_K.gguf
+          curl -fsSL --retry 5 -o ae.safetensors $H/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors
+          curl -fsSL --retry 5 -o qwen.gguf $H/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf
+          ls -la; free -g | head -2
+      - run: python studio/photo/run.py ${{ matrix.part }}
