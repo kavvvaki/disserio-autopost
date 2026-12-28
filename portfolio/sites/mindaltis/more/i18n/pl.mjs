@@ -75,7 +75,7 @@ export default {
    "Pełny test logiczny, 40 zadań, tyle razy, ile chcesz",
    "Wyjaśnienie każdego błędu w teście logicznym",
    "Raport do druku lub PDF",
-   "Brak reklam w całym serwisie"
+   "Brak reklam w całym serwisie", "Wykres postępów z 90 dni i z roku (30 dni za darmo)"
   ],
   "plans": {
    "plus30": "30 dni",

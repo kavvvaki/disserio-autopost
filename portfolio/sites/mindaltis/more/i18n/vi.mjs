@@ -75,7 +75,7 @@ export default {
    "Kiểm tra logic đầy đủ, 40 bài, không giới hạn số lần",
    "Giải thích từng lỗi sai trong bài kiểm tra logic",
    "Báo cáo để in hoặc PDF",
-   "Không quảng cáo trên toàn bộ trang web"
+   "Không quảng cáo trên toàn bộ trang web", "Biểu đồ tiến bộ 90 ngày và một năm (30 ngày miễn phí)"
   ],
   "plans": {
    "plus30": "30 ngày",

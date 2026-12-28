@@ -75,7 +75,7 @@ export default {
    "Test de logique complet, 40 tâches, autant de fois que vous voulez",
    "Explication de chaque erreur dans le test de logique",
    "Rapport pour impression ou PDF",
-   "Pas de publicité sur tout le site"
+   "Pas de publicité sur tout le site", "Graphique des progrès sur 90 jours et sur un an (30 jours gratuits)"
   ],
   "plans": {
    "plus30": "30 jours",
