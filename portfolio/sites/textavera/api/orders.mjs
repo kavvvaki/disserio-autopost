@@ -1,6 +1,6 @@
 // Textavera orders: create → paid → at work → report ready → letter with a private link. One SQLite Durable Object, files in R2 for 30 days.
 // Card numbers never come here. Payment is believed only from a signed notice of the payment system or from the owner's own confirmation.
-import { PLANS, sum } from '../pay/plans.mjs';
+import { cardItem, PLANS, sum } from '../pay/plans.mjs';
 const enc = new TextEncoder(), hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''), sha = async (s) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s))), rnd = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
 const same = (a, b) => { a = String(a || '').toLowerCase(); b = String(b || '').toLowerCase(); if (!a || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return !d; };
 const hmac = async (key, s) => hex(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), enc.encode(s)));
@@ -16,6 +16,10 @@ export class Orders {
   okKey(o) { return hmac(this.env.ADMIN_TOKEN, `paid:${o.id}`); }
   async letter(o, kind) { if (this.one('SELECT 1 x FROM letters WHERE id = ? AND kind = ? AND ok = 1', o.id, kind)) return true; let ok = 0; try { await this.send?.({ to: o.mail, kind, lang: o.lang, order: this.view(o), link: `${this.origin}/${o.lang}/order/?id=${o.id}&key=${o.key}` }); ok = this.send ? 1 : 0; } catch { ok = 0; } this.q('INSERT OR REPLACE INTO letters(id, kind, t, ok) VALUES (?, ?, ?, ?)', o.id, kind, this.now(), ok); return !!ok; }
   async pay(o, via, notice) { if (notice) { if (this.one('SELECT 1 x FROM seen WHERE id = ?', notice)) return; this.q('INSERT INTO seen(id, t) VALUES (?, ?)', notice, this.now()); } if (o.paid) return; this.q('UPDATE orders SET paid = ?, via = ?, state = ? WHERE id = ?', this.now(), via, this.plans[o.plan]?.by === 'auto' ? 'open' : 'paid', o.id); await this.letter(this.one('SELECT * FROM orders WHERE id = ?', o.id), 'paid'); }
+  /** A finished card payment, handed over by the payment Worker that has checked the signature of Paddle. */
+  async card(d) { const id = String(d?.custom_data?.order || ''), o = this.one('SELECT * FROM orders WHERE id = ?', id), want = o && cardItem(o.plan, o.pages), n = (d?.items || []).filter((i) => i.price?.id === want?.id).reduce((s, i) => s + (i.quantity | 0), 0);
+    if (!o || !want || n < want.n) { await this.tell?.(`Textavera: оплата картой ${d?.id}, но заказ ${id || 'без номера'} не найден или оплачен не полностью. Проверьте в Paddle.`); return false; } if (this.one('SELECT 1 x FROM seen WHERE id = ?', `p${d.id}`)) return true;
+    await this.pay(o, 'paddle', `p${d.id}`); try { await this.tell?.(`Textavera: оплачено картой, заказ ${o.id}. Делать ничего не нужно, сервер всё открыл сам.`); } catch { /* the order is open anyway */ } return true; }
   /** A pack given for a promo code. */
   gift(parts, code) { const o = { id: `T${rnd(4).toUpperCase()}`, key: rnd(16) }, t = this.now(); this.q('INSERT INTO orders(id, key, plan, cur, sum, mail, lang, note, pages, state, t, paid, via, inv) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', o.id, o.key, 'live', 'kzt', 0, '', 'en', '', parts, 'open', t, t, `promo ${code}`, 0); return o; }
   list() { return this.q('SELECT id, plan, cur, sum, pages, state, t, paid, via, lang FROM orders ORDER BY t DESC LIMIT 100'); }
