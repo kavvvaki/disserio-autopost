@@ -1,4 +1,5 @@
 // Roomtrace server-side renderer (runs in the Worker; also importable in Node for tests).
+import { extra as extraWords } from './v2/extra.mjs';
 import { themeHead, themeButton } from '../../tools/theme.mjs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { QUIET } from '../../tools/siteads.mjs';
@@ -112,7 +113,7 @@ const GLOBE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" strok
 const MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 const SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 
-const appConfig = (ctx, extra) => ({ path: ctx.L.meta.units === 'imperial' ? '24″' : `60 ${ctx.L.meta.cm}`, loc: ctx.loc, ui: ctx.L.ui, items: ctx.L.items, slots: ctx.L.slots, units: ctx.L.meta.units, v2: { lay: V2[ctx.loc].lay, fit: V2[ctx.loc].fit, home: V2[ctx.loc].home, types: ctx.L.ui.types, meta: ctx.L.meta }, ...extra });
+const appConfig = (ctx, extra) => ({ path: ctx.L.meta.units === 'imperial' ? '24″' : `60 ${ctx.L.meta.cm}`, loc: ctx.loc, ui: ctx.L.ui, items: { ...ctx.L.items, 'wall-part': extraWords(ctx.loc).wall }, x: extraWords(ctx.loc), slots: ctx.L.slots, units: ctx.L.meta.units, v2: { lay: V2[ctx.loc].lay, fit: V2[ctx.loc].fit, home: V2[ctx.loc].home, types: ctx.L.ui.types, meta: ctx.L.meta }, ...extra });
 const crumbsBar = (items) => `<div class="wrap crumbs-bar">${crumbs(items)}</div>`;
 const crumbs = (items) => `<nav class="crumbs" aria-label="breadcrumb">${items.map(([n, u]) => (u ? `<a href="${u}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`)).join('<i>/</i>')}</nav>`;
 const crumbLd = (ctx, items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, ...(u ? { item: `${ctx.origin}${u}` } : {}) })) });

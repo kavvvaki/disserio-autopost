@@ -80,6 +80,7 @@ export const CATALOG = [
   { id: 'plant', cat: 'decor', w: 40, d: 40, shape: 'round', n: { en: 'Floor plant', ru: 'Напольное растение' }, zones: [] },
   { id: 'floor-lamp', cat: 'decor', w: 35, d: 35, shape: 'round', n: { en: 'Floor lamp', ru: 'Торшер' }, zones: [] },
   { id: 'radiator', cat: 'decor', w: 100, d: 10, n: { en: 'Radiator', ru: 'Радиатор' }, zones: [Z('front', 10, 'info')] },
+  { id: 'wall-part', cat: 'decor', w: 100, d: 60, fixed: true, n: { en: 'Wall part, column', ru: 'Выступ стены, колонна' }, zones: [] },
   { id: 'box', cat: 'decor', w: 100, d: 50, n: { en: 'Custom box', ru: 'Свой предмет' }, zones: [] },
 ];
 
