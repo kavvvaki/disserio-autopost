@@ -196,118 +196,10 @@
    "kk": "Файл түрлендіргіш: Word, PDF, Markdown, EPUB, FB2, Excel, CSV, JSON, HEIC, SVG; PDF сығу, біріктіру, бөлу; штрихкодтар."
   },
   "services": 0,
-  "tools_live": 6,
+  "tools_live": 5,
   "tools_working": 2,
-  "tools_partial": 4,
-  "tools_total": 10
- },
- {
-  "group": "tools",
-  "uid": "cad",
-  "host": "cad.disserio.com",
-  "title": "CAD и 3D",
-  "lead": "Просмотр STEP, STL, OBJ, DXF в браузере: разрез, замеры, объём и масса, экспорт.",
-  "i18n": {
-   "title_en": "CAD & 3D",
-   "title_kk": "CAD және 3D",
-   "en": "View STEP, STL, OBJ, DXF in the browser: section, measure, volume and mass, export.",
-   "kk": "STEP, STL, OBJ, DXF браузерде қарау: қима, өлшеу, көлем мен масса, экспорт."
-  },
-  "services": 0,
-  "tools_live": 3,
-  "tools_working": 0,
   "tools_partial": 3,
-  "tools_total": 7
- },
- {
-  "group": "tools",
-  "uid": "seo",
-  "host": "seo.disserio.com",
-  "title": "SEO",
-  "lead": "Проверка страницы для поиска и ИИ-ответов, метатеги с предпросмотром, robots и llms.txt.",
-  "i18n": {
-   "title_en": "SEO",
-   "title_kk": "SEO",
-   "en": "Page check for search and AI answers, meta tags with preview, robots and llms.txt.",
-   "kk": "Іздеу және ЖИ жауаптары үшін бетті тексеру, алдын ала қарауы бар метатегтер, robots және llms.txt."
-  },
-  "services": 0,
-  "tools_live": 4,
-  "tools_working": 2,
-  "tools_partial": 2,
   "tools_total": 10
- },
- {
-  "group": "tools",
-  "uid": "post",
-  "host": "post.disserio.com",
-  "title": "Соцсети",
-  "lead": "Планер публикаций на неделю и месяц, хештеги, страница ссылок, UTM-метки.",
-  "i18n": {
-   "title_en": "Social posts",
-   "title_kk": "Әлеуметтік желілер",
-   "en": "Weekly and monthly post planner, hashtags, link-in-bio page, UTM tags.",
-   "kk": "Апталық және айлық жарияланым жоспарлағышы, хэштегтер, сілтемелер беті, UTM-белгілер."
-  },
-  "services": 0,
-  "tools_live": 6,
-  "tools_working": 1,
-  "tools_partial": 5,
-  "tools_total": 12
- },
- {
-  "group": "tools",
-  "uid": "shop",
-  "host": "shop.disserio.com",
-  "title": "E-commerce",
-  "lead": "Юнит-экономика продажи на маркетплейсах, наценка, карточка товара, фиды, счёт и КП.",
-  "i18n": {
-   "title_en": "E-commerce",
-   "title_kk": "E-commerce",
-   "en": "Marketplace unit economics, markup, product card, feeds, invoice and quote.",
-   "kk": "Маркетплейстегі сатудың юнит-экономикасы, үстеме баға, тауар карточкасы, фидтер, шот."
-  },
-  "services": 0,
-  "tools_live": 3,
-  "tools_working": 0,
-  "tools_partial": 3,
-  "tools_total": 7
- },
- {
-  "group": "tools",
-  "uid": "dev",
-  "host": "dev.disserio.com",
-  "title": "Разработчики",
-  "lead": "JSON, JWT, регулярные выражения, cron и другие преобразования прямо в браузере.",
-  "i18n": {
-   "title_en": "Developers",
-   "title_kk": "Әзірлеушілер",
-   "en": "JSON, JWT, regex, cron and other transforms right in the browser.",
-   "kk": "JSON, JWT, тұрақты өрнектер, cron және басқа түрлендірулер браузерде."
-  },
-  "services": 0,
-  "tools_live": 1,
-  "tools_working": 0,
-  "tools_partial": 1,
-  "tools_total": 6
- },
- {
-  "group": "tools",
-  "uid": "plant",
-  "host": "plant.disserio.com",
-  "title": "Производство",
-  "lead": "Бирки и шильдики с QR для оборудования, инженерные калькуляторы.",
-  "i18n": {
-   "title_en": "Plant",
-   "title_kk": "Өндіріс",
-   "en": "QR tags and nameplates for equipment, engineering calculators.",
-   "kk": "Жабдыққа арналған QR бирколар мен тақтайшалар, инженерлік калькуляторлар."
-  },
-  "services": 0,
-  "tools_live": 1,
-  "tools_working": 0,
-  "tools_partial": 1,
-  "tools_total": 6
  },
  {
   "group": "tools",
@@ -328,58 +220,6 @@
   "tools_total": 8
  },
  {
-  "group": "tools",
-  "uid": "bots",
-  "host": "bots.disserio.com",
-  "title": "Боты",
-  "lead": "Конструктор сценария Telegram-бота с живым чатом и выгрузкой кода.",
-  "i18n": {
-   "title_en": "Bots",
-   "title_kk": "Боттар",
-   "en": "Telegram bot flow builder with a live chat preview and code export.",
-   "kk": "Тікелей чат пен код экспорты бар Telegram-бот сценарийінің конструкторы."
-  },
-  "services": 0,
-  "tools_live": 1,
-  "tools_working": 0,
-  "tools_partial": 1,
-  "tools_total": 3
- },
- {
-  "group": "tools",
-  "uid": "store",
-  "host": "store.disserio.com",
-  "title": "Цифровые продукты",
-  "lead": "Бесплатные шаблоны таблиц и чертёжных рамок, собираются в браузере.",
-  "i18n": {
-   "title_en": "Templates",
-   "title_kk": "Цифрлық өнімдер",
-   "en": "Free spreadsheet and drawing-frame templates, built in the browser.",
-   "kk": "Браузерде жиналатын тегін кесте және сызба жақтау үлгілері."
-  },
-  "services": 0,
-  "tools_live": 1,
-  "tools_working": 0,
-  "tools_partial": 1,
-  "tools_total": 1
- },
- {
-  "group": "products",
-  "uid": "studio",
-  "host": "studio.disserio.com",
-  "title": "Social Studio",
-  "lead": "Один пост — превью и пакет для всех соцсетей, кадрирование, доска согласования. Публикует сам пользователь.",
-  "i18n": {
-   "en": "One post — previews and a package for every network, cropping, approval board. You publish it yourself.",
-   "kk": "Бір пост — барлық желілерге алдын ала қарау мен пакет, кадрлау, келісу тақтасы. Жариялауды пайдаланушы өзі жасайды."
-  },
-  "services": 0,
-  "tools_live": 0,
-  "tools_working": 0,
-  "tools_partial": 0,
-  "tools_total": 0
- },
- {
   "group": "products",
   "uid": "room",
   "host": "room.disserio.com",
@@ -388,54 +228,6 @@
   "i18n": {
    "en": "Practice for talks and defences: questions, timer, answer review.",
    "kk": "Сөз сөйлеу мен қорғауға жаттығу: сұрақтар, таймер, жауаптарды талдау."
-  },
-  "services": 0,
-  "tools_live": 0,
-  "tools_working": 0,
-  "tools_partial": 0,
-  "tools_total": 0
- },
- {
-  "group": "products",
-  "uid": "passport",
-  "host": "passport.disserio.com",
-  "title": "Passport",
-  "lead": "Паспорта оборудования с QR-кодами и журналом ремонтов (CMMS Lite).",
-  "i18n": {
-   "en": "Equipment passports with QR codes and a repair log (CMMS Lite).",
-   "kk": "QR-кодтары мен жөндеу журналы бар жабдық паспорттары (CMMS Lite)."
-  },
-  "services": 0,
-  "tools_live": 1,
-  "tools_working": 0,
-  "tools_partial": 1,
-  "tools_total": 1
- },
- {
-  "group": "products",
-  "uid": "visibility",
-  "host": "visibility.disserio.com",
-  "title": "Visibility",
-  "lead": "Проверка того, как бренд виден в ответах ИИ-поиска.",
-  "i18n": {
-   "en": "Check how your brand appears in AI search answers.",
-   "kk": "Брендіңіз ЖИ-іздеу жауаптарында қалай көрінетінін тексеру."
-  },
-  "services": 0,
-  "tools_live": 0,
-  "tools_working": 0,
-  "tools_partial": 0,
-  "tools_total": 0
- },
- {
-  "group": "products",
-  "uid": "grow",
-  "host": "grow.disserio.com",
-  "title": "Growth",
-  "lead": "Дневник роста по выгрузке статистики: лучшее время, форматы, решения до и после, A/B заголовков.",
-  "i18n": {
-   "en": "Growth diary from your stats export: best time, formats, before/after decisions, title A/B.",
-   "kk": "Статистика экспорты бойынша өсу күнделігі: ең жақсы уақыт, форматтар, A/B тақырыптар."
   },
   "services": 0,
   "tools_live": 0,

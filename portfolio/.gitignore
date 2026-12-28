@@ -4,7 +4,6 @@ tools/scratch/
 .wrangler/
 sites/animal-atlas/data/raw/
 sites/name-atlas/data/raw/
-sites/plant-atlas/data/raw/
 dist-static/
 sites/space-atlas/data/raw/
 sites/fungi-atlas/data/raw/

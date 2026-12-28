@@ -123,60 +123,6 @@
   "pages_status": "indexable"
  },
  {
-  "id": "tools-cad",
-  "host": "cad.disserio.com",
-  "name": "Инструменты: cad",
-  "style": "см. раздел 6 плана",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "tools-seo",
-  "host": "seo.disserio.com",
-  "name": "Инструменты: seo",
-  "style": "см. раздел 6 плана",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "tools-post",
-  "host": "post.disserio.com",
-  "name": "Инструменты: post",
-  "style": "см. раздел 6 плана",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "tools-shop",
-  "host": "shop.disserio.com",
-  "name": "Инструменты: shop",
-  "style": "см. раздел 6 плана",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "tools-dev",
-  "host": "dev.disserio.com",
-  "name": "Инструменты: dev",
-  "style": "см. раздел 6 плана",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "tools-plant",
-  "host": "plant.disserio.com",
-  "name": "Инструменты: plant",
-  "style": "см. раздел 6 плана",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
   "id": "tools-study",
   "host": "study.disserio.com",
   "name": "Инструменты: study",
@@ -190,64 +136,10 @@
   "pages_status": "indexable"
  },
  {
-  "id": "tools-bots",
-  "host": "bots.disserio.com",
-  "name": "Инструменты: bots",
-  "style": "см. раздел 6 плана",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "tools-store",
-  "host": "store.disserio.com",
-  "name": "Инструменты: store",
-  "style": "см. раздел 6 плана",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "studio",
-  "host": "studio.disserio.com",
-  "name": "Social Studio",
-  "style": "Блоки и лента публикаций",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
   "id": "room",
   "host": "room.disserio.com",
   "name": "AI Studio «Комната»",
   "style": "Сцена с прожектором",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "passport",
-  "host": "passport.disserio.com",
-  "name": "Passport (CMMS Lite)",
-  "style": "Паспорт с QR",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "visibility",
-  "host": "visibility.disserio.com",
-  "name": "Visibility (AI-поиск)",
-  "style": "Обсерватория",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
-  "id": "grow",
-  "host": "grow.disserio.com",
-  "name": "Growth",
-  "style": "Радар роста",
   "state": "live",
   "index_status": "indexable",
   "pages_status": "indexable"

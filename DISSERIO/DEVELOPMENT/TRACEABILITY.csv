@@ -100,59 +100,59 @@ T38,инструмент,Universal File Converter,convert,S5,РАБОТАЕТ,ht
 T39,инструмент,"PDF Toolkit (слияние, разделение, сжатие, редактор, защита)",convert,S5,"ЧАСТИЧНО: объединение, извлечение страниц, поворот (проверено pypdf); без разделения по размеру и водяных знаков",convert.disserio.com/pdf/,2026-12-19,
 T40,инструмент,PDF to Word/Excel with OCR,convert,S5,ЧАСТИЧНО,https://convert.disserio.com/pdf/,PDF в Word есть; сканы в Textavera; Excel нет,tests/convert_engine.test.mjs
 T41,инструмент,Document Translator с сохранением вёрстки,convert,S5,НЕ НАЧАТО,,,
-T42,инструмент,PDF/Scan to CAD (DXF/DWG),cad,S11,НЕ НАЧАТО,,,
-T43,инструмент,"CAD Converter (DWG, DXF, STEP, IGES, STL, OBJ, PDF)",cad,S11,"ЧАСТИЧНО: STEP/IGES/BREP/STL/OBJ/GLB/PLY/3MF/DXF → STL/OBJ/GLB; без DWG (noindex, браузерный). Аудит v4 20.12.2026",cad.disserio.com/,2026-12-20,tests/e2e/cad_tools.py
-T44,инструмент,"3D Viewer and Converter (STL, OBJ, GLB, FBX, 3MF, STEP)",cad,S11,"ЧАСТИЧНО: просмотр, разрез, замер, объём, экспорт; без FBX (noindex, браузерный). Аудит v4 20.12.2026",cad.disserio.com/,2026-12-20,tests/e2e/cad_tools.py
+T42,инструмент,PDF/Scan to CAD (DXF/DWG),cad,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T43,инструмент,"CAD Converter (DWG, DXF, STEP, IGES, STL, OBJ, PDF)",cad,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T44,инструмент,"3D Viewer and Converter (STL, OBJ, GLB, FBX, 3MF, STEP)",cad,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
 T45,инструмент,"E-book Converter (FB2, EPUB, MOBI, PDF)",convert,S11+,РАБОТАЕТ,https://convert.disserio.com/fb2-to-epub/,EPUB и FB2 без MOBI 27.12.2026,tests/convert_engine.test.mjs
 T46,инструмент,Excel and Google Sheets AI Assistant,convert,S5,НЕ НАЧАТО,,,
 T47,инструмент,Table Extractor (PDF/изображение → Excel/CSV/JSON),convert,S11,НЕ НАЧАТО,,,
 T48,инструмент,E-Sign: онлайн-подпись PDF (простая),convert,S11+,НЕ НАЧАТО,,,
-T49,инструмент,Invoice and Quote Generator,convert,S11+,"ЧАСТИЧНО: расчёт позиций, скидки, НДС и печатная форма (PDF через печать браузера). Не заменяет первичные документы, нет хранения, нет шаблонов по странам. Проверено: итог 70 560,50 совпал с ручным расчётом",shop.disserio.com/invoice/,2026-12-19,
+T49,инструмент,Invoice and Quote Generator,convert,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
 T50,инструмент,Barcode and Label Generator,convert,S11,"ЧАСТИЧНО: штрихкоды Code128, EAN-13, EAN-8, Code39, ITF в PNG (JsBarcode, MIT). Нет листов этикеток и каталога. Проверено: валидный и неверный EAN, размер PNG",convert.disserio.com/barcode/,2026-12-19,
-T51,инструмент,Social Scheduler Lite,post,S11,"ЧАСТИЧНО: планер недели/месяца, .ics/.csv; публикации нет (noindex, браузерный). Аудит v4 20.12.2026",post.disserio.com/,2026-12-20,tests/e2e/post_tools.py
-T52,инструмент,Link-in-bio Builder,post,S5,"ЧАСТИЧНО: генератор HTML-файла со ссылками (без хостинга, без статистики кликов). Проверено: экранирование, отсев javascript:",post.disserio.com/link-in-bio/,2026-12-19,
-T53,инструмент,Public Profile Analytics,post,S11,"ЧАСТИЧНО: анализ выгрузки статистики; без API (noindex, браузерный). Аудит v4 20.12.2026",grow.disserio.com/,2026-12-20,tests/e2e/grow_app.py
-T54,инструмент,"Hashtag, Caption and Bio Generator",post,S5,ЧАСТИЧНО,https://post.disserio.com/hashtags/,шаблон без ИИ,
-T55,инструмент,Telegram Channel Analytics and Growth Toolkit,post,S11,НЕ НАЧАТО,,,
-T56,инструмент,Comment and DM Auto-reply Builder,post,S11,НЕ НАЧАТО,,,
-T57,инструмент,Brand Monitoring and Social Listening,post,S11+,НЕ НАЧАТО,,,
-T58,инструмент,"UTM Builder, Short Links and Click Analytics",post,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок) ЧАСТИЧНО",post.disserio.com/utm/ (только UTM; короткие ссылки и клики позже),2026-12-19,
-T59,инструмент,Ad Library Explorer (публичные библиотеки рекламы),post,S11+,НЕ НАЧАТО,,,
-T60,инструмент,Google Maps Reviews Reply Assistant,post,S11+,НЕ НАЧАТО,,,
-T61,инструмент,Newsletter and Content Calendar Planner,post,S11+,"ЧАСТИЧНО: план публикаций, экспорт CSV и .ics, защита CSV от формул. Нет рассылок и автопубликации. Проверено: неверная дата отсеивается, .ics корректен",post.disserio.com/calendar/,2026-12-19,
-T62,инструмент,AI Search Visibility Tracker,seo,S5,"ЧАСТИЧНО: ручные замеры; без автозапросов к ассистентам (noindex, браузерный). Аудит v4 20.12.2026",visibility.disserio.com/,2026-12-20,tests/e2e/vis_app.py
-T63,инструмент,Keyword Research (многоязычный),seo,S11,НЕ НАЧАТО,,,
-T64,инструмент,"Rank Tracker (Google, Yandex, Bing)",seo,S11+,НЕ НАЧАТО,,,
-T65,инструмент,Site SEO Auditor and Crawler,seo,S5,ЧАСТИЧНО,https://seo.disserio.com/audit/,только проверка вставленного HTML,
-T66,инструмент,"llms.txt, robots.txt, Schema and Sitemap Generator",seo,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",seo.disserio.com/robots-llms/,2026-12-19,
-T67,инструмент,Content Optimizer,seo,S11+,НЕ НАЧАТО,,,
-T68,инструмент,Meta Tags and Open Graph Previewer,seo,S5,"РАБОТАЕТ (noindex, браузерный тест Playwright без ошибок)",seo.disserio.com/meta-og/,2026-12-19,
-T69,инструмент,Accessibility (WCAG 2.2) Scanner,seo,S11,НЕ НАЧАТО,,,
-T70,инструмент,Uptime and Performance Monitor,seo,S11,НЕ НАЧАТО,,,
-T71,инструмент,Marketplace Profit and Fee Calculator,shop,S5,"ЧАСТИЧНО: универсальный калькулятор, тарифы площадок вводит пользователь",shop.disserio.com/profit/,2026-12-19,
-T72,инструмент,Product Card Generator,shop,S5,ЧАСТИЧНО,https://shop.disserio.com/product-card/,шаблонная сборка без ИИ,
-T73,инструмент,Marketplace Analytics,shop,S11+,НЕ НАЧАТО,,,
-T74,инструмент,Competitor Price Monitor,shop,S11+,НЕ НАЧАТО,,,
-T75,инструмент,"Product Feed Converter (YML, Google Merchant, Meta, Excel)",shop,S11,"ЧАСТИЧНО: CSV → Google Merchant / YML / Meta (noindex, браузерный). Аудит v4 20.12.2026",shop.disserio.com/feed/,2026-12-20,tests/e2e/shop_tools.py
-T76,инструмент,Product Video from Images,shop,S11+,НЕ НАЧАТО,,,
-T77,инструмент,Review and Q&A Reply Assistant для маркетплейсов,shop,S11+,НЕ НАЧАТО,,,
-T78,инструмент,Screenshot and HTML to PDF API,dev,S11,НЕ НАЧАТО,,,
-T79,инструмент,Background Removal / OCR / Convert API,dev,S11,НЕ НАЧАТО,,,
-T80,инструмент,"JSON, XML, YAML, SQL, Regex and Cron Tools",dev,S11,"ЧАСТИЧНО: JSON, Base64, URL, SHA-1/256/512, regex, время Unix. Нет XML, YAML, SQL, cron. Проверено: SHA-256 совпал с эталоном, ошибки JSON показываются",dev.disserio.com/toolkit/,2026-12-19,
-T81,инструмент,Webhook Tester and API Mock,dev,S11+,НЕ НАЧАТО,,,
-T82,инструмент,AI Website Builder для малого бизнеса,dev,S11+,НЕ НАЧАТО,,,
-T83,инструмент,Status Page and Changelog Hosting,dev,S11+,НЕ НАЧАТО,,,
-T84,инструмент,Equipment Digital Passport + CMMS Lite (SaaS),passport,S5,"ЧАСТИЧНО: CMMS Lite на устройстве; без облака (сайт passport, не plant) (noindex, браузерный). Аудит v4 20.12.2026",passport.disserio.com/,2026-12-20,tests/e2e/passport_app.py
-T85,инструмент,Spare Parts Catalog and Analog Finder,plant,S11,НЕ НАЧАТО,,,
-T86,инструмент,Engineering Calculators Hub,plant,S5,"ЧАСТИЧНО: 4 калькулятора (Ом, 3ф мощность, поток в трубе, единицы), сверено с ручным расчётом",plant.disserio.com/eng-calc/,2026-12-19,
-T87,инструмент,Drawing Checker (оформление чертежа по ГОСТ/ЕСКД),cad,S11+,НЕ НАЧАТО,,,
-T88,инструмент,CAD Configurator Builder,cad,S11+,НЕ НАЧАТО,,,
-T89,инструмент,Digital Product Passport (DPP) Creator,plant,S11,НЕ НАЧАТО,,,
-T90,инструмент,Digital Manual and SOP Builder,plant,S11,НЕ НАЧАТО,,,
-T91,инструмент,Tender Finder and Alerts,plant,S11,НЕ НАЧАТО,,,
-T92,инструмент,Tender Document Checker and Bid Estimator,plant,S11+,НЕ НАЧАТО,,,
-T93,инструмент,3D Print Quote and Mesh Repair,cad,S11+,НЕ НАЧАТО,,,
-T94,инструмент,Online STEP/DWG Viewer with Measurements,cad,S11,"ЧАСТИЧНО: STEP с замерами; DWG нет (noindex, браузерный). Аудит v4 20.12.2026",cad.disserio.com/,2026-12-20,tests/e2e/cad_tools.py
+T51,инструмент,Social Scheduler Lite,post,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T52,инструмент,Link-in-bio Builder,post,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T53,инструмент,Public Profile Analytics,post,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T54,инструмент,"Hashtag, Caption and Bio Generator",post,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T55,инструмент,Telegram Channel Analytics and Growth Toolkit,post,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T56,инструмент,Comment and DM Auto-reply Builder,post,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T57,инструмент,Brand Monitoring and Social Listening,post,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T58,инструмент,"UTM Builder, Short Links and Click Analytics",post,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T59,инструмент,Ad Library Explorer (публичные библиотеки рекламы),post,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T60,инструмент,Google Maps Reviews Reply Assistant,post,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T61,инструмент,Newsletter and Content Calendar Planner,post,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T62,инструмент,AI Search Visibility Tracker,seo,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T63,инструмент,Keyword Research (многоязычный),seo,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T64,инструмент,"Rank Tracker (Google, Yandex, Bing)",seo,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T65,инструмент,Site SEO Auditor and Crawler,seo,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T66,инструмент,"llms.txt, robots.txt, Schema and Sitemap Generator",seo,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T67,инструмент,Content Optimizer,seo,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T68,инструмент,Meta Tags and Open Graph Previewer,seo,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T69,инструмент,Accessibility (WCAG 2.2) Scanner,seo,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T70,инструмент,Uptime and Performance Monitor,seo,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T71,инструмент,Marketplace Profit and Fee Calculator,shop,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T72,инструмент,Product Card Generator,shop,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T73,инструмент,Marketplace Analytics,shop,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T74,инструмент,Competitor Price Monitor,shop,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T75,инструмент,"Product Feed Converter (YML, Google Merchant, Meta, Excel)",shop,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T76,инструмент,Product Video from Images,shop,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T77,инструмент,Review and Q&A Reply Assistant для маркетплейсов,shop,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T78,инструмент,Screenshot and HTML to PDF API,dev,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T79,инструмент,Background Removal / OCR / Convert API,dev,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T80,инструмент,"JSON, XML, YAML, SQL, Regex and Cron Tools",dev,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T81,инструмент,Webhook Tester and API Mock,dev,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T82,инструмент,AI Website Builder для малого бизнеса,dev,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T83,инструмент,Status Page and Changelog Hosting,dev,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T84,инструмент,Equipment Digital Passport + CMMS Lite (SaaS),passport,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T85,инструмент,Spare Parts Catalog and Analog Finder,plant,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T86,инструмент,Engineering Calculators Hub,plant,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T87,инструмент,Drawing Checker (оформление чертежа по ГОСТ/ЕСКД),cad,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T88,инструмент,CAD Configurator Builder,cad,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T89,инструмент,Digital Product Passport (DPP) Creator,plant,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T90,инструмент,Digital Manual and SOP Builder,plant,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T91,инструмент,Tender Finder and Alerts,plant,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T92,инструмент,Tender Document Checker and Bid Estimator,plant,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T93,инструмент,3D Print Quote and Mesh Repair,cad,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T94,инструмент,Online STEP/DWG Viewer with Measurements,cad,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
 T95,инструмент,"Online Statistics (t-тест, ANOVA, регрессия) на русском",study,S11,"ЧАСТИЧНО: описательная статистика, t-критерий Уэлча, парный t, корреляция Пирсона и регрессия. Нет ANOVA, непараметрических критериев, проверки допущений. Проверено: t, df, p, r, наклон и сдвиг совпали со scipy на тестовых данных",study.disserio.com/stats/,2026-12-19,
 T96,инструмент,"Journal Finder (Scopus, WoS, ВАК, РИНЦ, ККСОН)",study,S11,НЕ НАЧАТО,,,
 T97,инструмент,"Thesis Formatting Checker (ГОСТ 7.32, 7.0.11, требования вузов)",study,S5,"ЧАСТИЧНО: проверка .docx (поля, шрифт, размер, интервал, отступ, выравнивание) по настраиваемым требованиям; без структуры работы, нумерации, оглавления, литературы. Проверено на двух эталонных docx",study.disserio.com/thesis-check/,2026-12-19,
@@ -160,12 +160,12 @@ T98,инструмент,Abstract and Annotation Translator RU/EN/KK,study,S11,�
 T99,инструмент,Flashcards and Quiz Maker,study,S11+,"ЧАСТИЧНО: ручные карточки «вопрос ; ответ», повтор по кругу. Нет автосоздания из текста, нет викторины с вариантами. Проверено в браузере",study.disserio.com/flashcards/,2026-12-19,
 T100,инструмент,Math and Formula Solver с пошаговым решением,study,S11+,НЕ НАЧАТО,,,
 T101,инструмент,LaTeX / Formula Editor and OCR,study,S11+,НЕ НАЧАТО,,,
-T102,инструмент,Telegram Bot and Mini App Builder,bots,S11,"ЧАСТИЧНО: конструктор и экспорт bot.py/worker.js; без хостинга и Mini App (noindex, браузерный). Аудит v4 20.12.2026",bots.disserio.com/,2026-12-20,tests/e2e/bots_tools.py
-T103,инструмент,WhatsApp / Zalo Commerce Assistant,bots,S11+,НЕ НАЧАТО,,,
-T104,инструмент,AI Voice Agent для записи клиентов,bots,S11+,НЕ НАЧАТО,,,
-T105,инструмент,Content Credentials and AI-label Tool (C2PA),post,S11+,НЕ НАЧАТО,,,
-T106,инструмент,"Templates Store (Excel, Notion, n8n/Make, Telegram-боты, промпты, CAD-блоки)",store,S5,"ЧАСТИЧНО: 4 бесплатных шаблона; платных позиций нет (noindex, браузерный). Аудит v4 20.12.2026",store.disserio.com/,2026-12-20,tests/e2e/store_tools.py
-T107,инструмент,Agent-ready Website Kit,seo,S11+,НЕ НАЧАТО,,,
+T102,инструмент,Telegram Bot and Mini App Builder,bots,S11,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T103,инструмент,WhatsApp / Zalo Commerce Assistant,bots,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T104,инструмент,AI Voice Agent для записи клиентов,bots,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T105,инструмент,Content Credentials and AI-label Tool (C2PA),post,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T106,инструмент,"Templates Store (Excel, Notion, n8n/Make, Telegram-боты, промпты, CAD-блоки)",store,S5,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+T107,инструмент,Agent-ready Website Kit,seo,S11+,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
 U01,единица,Портал,disserio.com,S3,"РАБОТАЕТ: основной сайт disserio.com (services-site), RU/KK/EN; P0 исправлены 19.12.2026",disserio.com/,2026-12-19,services-site/check.py
 U02,единица,SCIENCE,science.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",science.disserio.com/,2026-12-19,ecosystem/check_units.py
 U03,единица,ENGINEERING,engineering.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",engineering.disserio.com/,2026-12-19,ecosystem/check_units.py
@@ -179,19 +179,19 @@ U10,единица,Инструменты: write,write.disserio.com,S3,"ЧАСТ
 U11,единица,Инструменты: images,images.disserio.com,S3,"ЧАСТИЧНО: эталонная главная со своим дизайном — рабочий стол проверки и подготовки фото под Kaspi/WB/Ozon/лимит веса (пачкой, ZIP, до/после, в браузере), e2e-тест; staging, noindex; страницы отдельных инструментов пока на общем шаблоне",images.disserio.com/,2026-12-19,tests/e2e/images_studio.py
 U12,единица,Инструменты: video,video.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",video.disserio.com/,2026-12-19,ecosystem/check_units.py
 U13,единица,Инструменты: convert,convert.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",convert.disserio.com/,2026-12-19,ecosystem/check_units.py
-U14,единица,Инструменты: cad,cad.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",cad.disserio.com/,2026-12-19,ecosystem/check_units.py
-U15,единица,Инструменты: seo,seo.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",seo.disserio.com/,2026-12-19,ecosystem/check_units.py
-U16,единица,Инструменты: post,post.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",post.disserio.com/,2026-12-19,ecosystem/check_units.py
-U17,единица,Инструменты: shop,shop.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",shop.disserio.com/,2026-12-19,ecosystem/check_units.py
-U18,единица,Инструменты: dev,dev.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",dev.disserio.com/,2026-12-19,ecosystem/check_units.py
-U19,единица,Инструменты: plant,plant.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",plant.disserio.com/,2026-12-19,ecosystem/check_units.py
+U14,единица,Инструменты: cad,cad.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U15,единица,Инструменты: seo,seo.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U16,единица,Инструменты: post,post.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U17,единица,Инструменты: shop,shop.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U18,единица,Инструменты: dev,dev.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U19,единица,Инструменты: plant,plant.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
 U20,единица,Инструменты: study,study.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",study.disserio.com/,2026-12-19,ecosystem/check_units.py
-U21,единица,Инструменты: bots,bots.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",bots.disserio.com/,2026-12-19,ecosystem/check_units.py
-U22,единица,Инструменты: store,store.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",store.disserio.com/,2026-12-19,ecosystem/check_units.py
-U23,единица,Social Studio,studio.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",studio.disserio.com/,2026-12-19,ecosystem/check_units.py
+U21,единица,Инструменты: bots,bots.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U22,единица,Инструменты: store,store.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U23,единица,Social Studio,studio.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
 U24,единица,AI Studio «Комната»,room.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",room.disserio.com/,2026-12-19,ecosystem/check_units.py
-U25,единица,Passport (CMMS Lite),passport.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",passport.disserio.com/,2026-12-19,ecosystem/check_units.py
-U26,единица,Visibility (AI-поиск),visibility.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",visibility.disserio.com/,2026-12-19,ecosystem/check_units.py
-U27,единица,Growth,grow.disserio.com,S3,"ЧАСТИЧНО: витрина-заготовка на общем шаблоне, staging, noindex; нет своего дизайна и основной функции",grow.disserio.com/,2026-12-19,ecosystem/check_units.py
+U25,единица,Passport (CMMS Lite),passport.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U26,единица,Visibility (AI-поиск),visibility.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
+U27,единица,Growth,grow.disserio.com,S3,ЗАКРЫТО: сайт убран по решению владельца 28.12.2026,,2026-12-28,
 U28,единица,"Соавтор (уже работает, не трогаем)",soavtor.app,S12,"ВНЕШНИЙ: отдельный продукт, не разрабатываем, на Disserio только реклама",,2026-12-19,
 U29,единица,"Ядро (id., pay., admin., status.)",id.disserio.com pay.disserio.com admin.disserio.com status.disserio.com,S2,"НЕ НАЧАТО: нет сервиса входа, платежей и админки; status_check.py проверяет только доступность",,2026-12-19,
