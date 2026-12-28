@@ -4,7 +4,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
 import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { accountPass, cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha, visitor } from '../../sites/textavera/api/live.mjs';
-import { BIG, Jobs } from '../../sites/textavera/api/jobs.mjs'; import { A_DAY, letter } from '../../sites/textavera/api/mail.mjs';
+import { BIG, Jobs } from '../../sites/textavera/api/jobs.mjs'; import { A_DAY, letter, pdfLetter } from '../../sites/textavera/api/mail.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
 const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
 export class Shop extends DurableObject {
@@ -13,7 +13,7 @@ export class Shop extends DurableObject {
   tell() { const { TG_TOKEN, TG_CHAT } = this.env; return TG_TOKEN && TG_CHAT ? async (text) => { const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: TG_CHAT, text, disable_web_page_preview: true }) }); if (!r.ok) throw new Error('telegram'); } : null; }
   api() { return new Orders(this.ctx.storage.sql, this.env, { origin: SITE, tell: this.tell(), send: this.env.EMAIL ? (x) => this.send(x) : null }); }
   /** Letters go through the mail service of the same account. Whether the domain is ready for it shows the first letter that left. */
-  async send({ to, kind, lang, order }) { if (!this.jobs().view(order.id)) return; /* packs and reports open in the page, they need no letter */ const m = this.meter, d = m.day(); if (!to || m.used('mail', d) >= A_DAY) throw new Error('mail'); const o = this.api().one('SELECT key FROM orders WHERE id = ?', order.id); await this.env.EMAIL.send(letter({ to, lang, kind, id: order.id, doc: kind === 'ready' ? this.jobs().file(order.id, 'word') : null, link: (k) => `${SITE}/api/order/doc?id=${order.id}&key=${o.key}&k=${k}` })); m.add('mail', d, 1); m.set('mail', '1'); }
+  async send({ to, kind, lang, order }) { const pdf = order.plan === 'pdf'; if (!pdf && !this.jobs().view(order.id)) return; /* packs and reports open in the page, they need no letter */ const m = this.meter, d = m.day(); if (!to || m.used('mail', d) >= A_DAY) throw new Error('mail'); const o = this.api().one('SELECT key FROM orders WHERE id = ?', order.id); await this.env.EMAIL.send(pdf ? pdfLetter({ to, lang, id: order.id, url: `${SITE}/${lang}/pdf-editor/?order=${order.id}.${o.key}` }) : letter({ to, lang, kind, id: order.id, doc: kind === 'ready' ? this.jobs().file(order.id, 'word') : null, link: (k) => `${SITE}/api/order/doc?id=${order.id}&key=${o.key}&k=${k}` })); m.add('mail', d, 1); m.set('mail', '1'); }
   jobs() { return new Jobs(this.ctx.storage.sql, { run: (x, cf) => run(this.env, x, cf), meter: this.meter, done: async (id) => { const a = this.api(); await a.letter(a.one('SELECT * FROM orders WHERE id = ?', id), 'ready'); this.meter.count('live:order'); }, alarm: this.tell() }); }
   /** A paid paper wakes the shop at once. */
   async kick() { const t = this.jobs().next(); if (t === null) return; const a = await this.ctx.storage.getAlarm(), at = Math.max(Date.now() + 200, t); if (a === null || a > at + 1000) await this.ctx.storage.setAlarm(at); }
