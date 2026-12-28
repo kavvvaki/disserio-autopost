@@ -5,7 +5,7 @@ import { DurableObject, WorkerEntrypoint } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
 import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { accountPass, cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha, visitor } from '../../sites/textavera/api/live.mjs';
 import { BIG, Jobs } from '../../sites/textavera/api/jobs.mjs'; import { A_DAY, letter, pdfLetter } from '../../sites/textavera/api/mail.mjs';
-import { askRoom, askSay, CAP, EU, hear, ROOM, room, seal, voice } from '../../sites/textavera/api/room.mjs';
+import { askRoom, askSay, CAP, hear, ROOM, room, seal, voice } from '../../sites/textavera/api/room.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
 const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
 export class Shop extends DurableObject {
@@ -63,10 +63,10 @@ async function reading(req, env, shop, body) {
 /** room.disserio.com/api/*: a rehearsal before animals. The room has no model and no counter of its own. */
 async function rehearsal(req, env, shop, p) {
   if (req.method !== 'POST') return J({ error: 'none' }, 404); if (req.headers.get('origin') !== ROOM) return J({ error: 'origin' }, 403);
-  if (p === '/api/hear') { const [o, st] = await hear(env, req, shop, await visitor(req, 'hear:')); if (st !== 200) await shop.count(`err:hear-${o.error}`); return J(o, st); } if (p === '/api/say') { if (!env.GEMINI_KEY || EU.has(req.cf?.country)) return J({ error: 'off' }, 503); const a = await askSay(await req.json().catch(() => null), env.ADMIN_TOKEN); if (!a) return J({ error: 'ask' }, 400); const v = await visitor(req, 'say:'); if (!(await shop.say(v.who, v.net))) return J({ error: 'limit' }, 402); return env.MOUTH.get(env.MOUTH.idFromName('us'), { locationHint: 'wnam' }).fetch('https://mouth/', { method: 'POST', body: JSON.stringify(a) }); }
+  if (p === '/api/hear') { const [o, st] = await hear(env, req, shop, await visitor(req, 'hear:')); if (st !== 200) await shop.count(`err:hear-${o.error}`); return J(o, st); } if (p === '/api/say') { if (!env.VOICE_KEY) return J({ error: 'off' }, 503); const a = await askSay(await req.json().catch(() => null), env.ADMIN_TOKEN); if (!a) return J({ error: 'ask' }, 400); const v = await visitor(req, 'say:'); if (!(await shop.say(v.who, v.net))) return J({ error: 'limit' }, 402); return env.MOUTH.get(env.MOUTH.idFromName('us'), { locationHint: 'wnam' }).fetch('https://mouth/', { method: 'POST', body: JSON.stringify(a) }); }
   if (p !== '/api/room') return J({ error: 'none' }, 404);
   const a = askRoom(await req.json().catch(() => null)); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503); const { who, net } = await visitor(req, 'room:'), t = await shop.take({ kind: 'free', who, n: a.n, size: 0, mode: 'room', cap: CAP.day, net }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
-  try { const { out, used } = await room((x) => (a.a === 'plan' ? groq(env, x, true).catch(() => run(env, x, t.cf)) : run(env, x, t.cf)), a, cost); await shop.give({ kind: 'free', who, net, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count(`live:room-${a.a}`); if (out?.q && a.a === 'ask' && env.ADMIN_TOKEN) out.v = await seal(env.ADMIN_TOKEN, out.q); return out ? J(out) : J({ error: 'busy' }, 503); }
+  try { const { out, used } = await room((x) => (a.a === 'plan' ? groq(env, x, true).catch(() => run(env, x, t.cf)) : run(env, x, t.cf)), a, cost); await shop.give({ kind: 'free', who, net, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count(`live:room-${a.a}`); if (out?.q && a.a === 'ask' && env.VOICE_KEY && env.ADMIN_TOKEN) out.v = await seal(env.ADMIN_TOKEN, out.q); return out ? J(out) : J({ error: 'busy' }, 503); }
   catch (e) { await shop.give({ kind: 'free', who, net, day: t.day, back: a.n, est: t.est, used: 0 }); console.log('room', String(e?.message).slice(0, 160)); return J({ error: 'busy' }, 503); }
 }
 let dry = '', out = 0;
