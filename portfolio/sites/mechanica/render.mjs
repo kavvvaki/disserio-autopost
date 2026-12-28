@@ -9,7 +9,7 @@ import { adxBlock } from '../../tools/adx.mjs';
 import { popOnly } from '../../tools/siteads.mjs';
 import { adPrivacy } from '../../tools/adtext.mjs';
 import { MECH } from './sim/index.mjs';
-import { SECTIONS, TOP, FOOT } from './sections.mjs';
+import { SECTIONS, TOP, FOOT, SOURCES, offer } from './sections.mjs';
 import { PAY } from './pay/plans.mjs';
 import { paidCheck, gated, adsenseTag } from './pay/noads.mjs';
 
@@ -90,7 +90,7 @@ const anatomy = (L, M, l) => { const E = words(L, M); return `<section class="se
 const learnLd = (ctx, E, path) => [crumbLd(ctx, [[ctx.L.site.home, urls.home(ctx.loc)], [E.name, path]]), { '@context': 'https://schema.org', '@type': 'LearningResource', name: E.title, description: E.description, inLanguage: ctx.loc, learningResourceType: 'Simulation', isAccessibleForFree: true, url: `${ctx.origin}${path}` }];
 function home(ctx) {
   const { loc, L } = ctx, H = L.home, M = MECHS[0];
-  const body = `${lab(L, M, true)}<div class="w"><section class="sec">${tries(L, M, loc)}</section>${marksTable(L)}<a class="bt" href="${urls.mech(M, loc)}">${esc(H.open)}</a></section>${other(ctx, M)}</div>`;
+  const body = `${lab(L, M, true)}<div class="w"><section class="sec">${tries(L, M, loc)}</section>${marksTable(L)}<a class="bt" href="${urls.mech(M, loc)}">${esc(H.open)}</a></section>${offer(ctx)}${other(ctx, M)}</div>`;
   return shell(ctx, { title: H.title, description: H.description, path: urls.home(loc), f: urls.home, body, page: 'home', mech: M, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mechanica', url: `${ctx.origin}/${loc}/`, inLanguage: loc }] });
 }
 function engineArticle(ctx, M) {

@@ -9,7 +9,13 @@ import { NO_ADS } from './pay/noads.mjs';
 import { esc, img, MECHS, urls, labUrl, words, shell, marksTable, crumbLd, json } from './render.mjs';
 
 export const SECTIONS = { mechanisms: ['mechs', catalogue], practice: ['practice', practice], 'gear-generator': ['workshop', workshop], worksheets: ['sheets', sheets], experiments: ['experiments', experiments], saved: ['saved', saved], glossary: ['glossary', glossary], 'how-we-calculate': ['method', method], pricing: ['pricing', pricing] };
-export const TOP = ['mechanisms', 'practice', 'gear-generator', 'worksheets'], FOOT = ['experiments', 'saved', 'glossary', 'how-we-calculate', 'pricing'];
+export const TOP = ['mechanisms', 'practice', 'gear-generator', 'worksheets', 'pricing'], FOOT = ['experiments', 'saved', 'glossary', 'how-we-calculate'];
+// What the paid plan adds, on the first page: until now it could be found only through the footer.
+export function offer(ctx) {
+  const { loc, L } = ctx, T = L.pr, P = pay(ctx); if (!P.on) return '';
+  const usd = new Intl.NumberFormat(numLoc(loc), { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }), rows = [...T.rows.filter(([, a, b]) => !a && b).map(([t]) => t), NO_ADS[loc]];
+  return `<section class="sec offer"><div><h2>${esc(T.pro)}</h2><ul>${rows.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div><p class="m">${usd.format(PLANS.year.usd)}<small>${esc(T.plans.year)}</small></p><p class="m">${usd.format(PLANS.month.usd)}<small>${esc(T.plans.month)}</small></p><a class="bt o" href="${urls.page(loc, 'pricing')}">${esc(L.nav.pricing)}</a><p class="mu">${esc(T.once)}</p></div></section>`;
+}
 const pay = (ctx) => ctx.pay || PAY, data = (o) => `<script type="application/json" id="mc-page">${json(o)}</script>`, uiOf = ({ L }) => ({ copied: L.ui.copied, copy: L.ui.copy, del: L.ui.del, base: L.ui.base });
 const page = (ctx, p, T, body, o = {}) => shell(ctx, { title: `${T.title} | Mechanica`, description: T.description, path: urls.page(ctx.loc, p), f: (l) => urls.page(l, p), body: `<div class="w">${body}</div>`, page: `sec-${p}`, ld: [crumbLd(ctx, [[ctx.L.site.home, urls.home(ctx.loc)], [T.title, urls.page(ctx.loc, p)]]), ...(o.ld || [])], script: o.script, tail: o.data ? data(o.data) : '', ads: o.ads, robots: o.robots });
 const head = (h, lead) => `<h1>${esc(h)}</h1><p class="lead">${esc(lead)}</p>`;
@@ -27,7 +33,17 @@ function practice(ctx, p) {
 }
 function saved(ctx, p) { const { loc, L } = ctx, T = L.saved, mechs = MECHS.map((M) => { const E = L[M.tx]; return { id: M.id, name: E.name, url: labUrl(M, loc), k: { ...E.k, ...(M.phase ? { [M.phase]: E.strokesH } : {}) }, u: E.u, strokes: E.strokes }; }); return page(ctx, p, T, `${head(T.title, T.lead)}<div data-saved><p class="none" hidden>${esc(T.empty)}</p><ul class="sv"></ul></div>`, { script: 'sections.js', data: { L: T, loc, mechs, ui: uiOf(ctx) }, robots: 'noindex,follow' }); }
 function glossary(ctx, p) { const { loc, L } = ctx, T = L.gl, rows = [...T.terms].sort((a, b) => a[0].localeCompare(b[0], loc)); return page(ctx, p, T, `${head(L.nav.glossary, T.lead)}<dl class="gl">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`, { ads: true, ld: [{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: T.title, inLanguage: loc, hasDefinedTerm: rows.map(([name, description]) => ({ '@type': 'DefinedTerm', name, description })) }] }); }
-function method(ctx, p) { const { L } = ctx, T = L.meth; return page(ctx, p, T, `${head(L.nav.method, T.lead)}${marksTable(L)}</section>${MECHS.map((M) => `<section class="sec txt"><h2>${esc(L[M.tx].name)}</h2>${L[M.tx].modelText.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`).join('')}`, { ads: true }); }
+// The published work behind the engine model. The titles stay in the language they were printed in.
+export const SOURCES = [
+  ['Woschni. A Universally Applicable Equation for the Instantaneous Heat Transfer Coefficient in the Internal Combustion Engine. SAE 670931 (1967)', '10.4271/670931'],
+  ['Chen, Flynn. Development of a Single Cylinder Compression Ignition Research Engine. SAE 650733 (1965)', '10.4271/650733'],
+  ['Douaud, Eyzat. Four-Octane-Number Method for Predicting the Anti-Knock Behavior of Fuels and Engines. SAE 780080 (1978)', '10.4271/780080'],
+  ['Ghojel. Review of the development and applications of the Wiebe function. International Journal of Engine Research 11 (2010), 297–312', '10.1243/14680874JER06510'],
+  ['Livengood, Wu. Correlation of Autoignition Phenomena in Internal Combustion Engines and Rapid Compression Machines. Fifth Symposium (International) on Combustion (1955), 347', ''],
+];
+export const SRC_H = { en: 'Sources', ru: 'Источники', kk: 'Дереккөздер', de: 'Quellen', es: 'Fuentes', fr: 'Sources', pt: 'Fontes', tr: 'Kaynaklar', it: 'Fonti', uk: 'Джерела', pl: 'Źródła', nl: 'Bronnen', hi: 'स्रोत', ar: 'المصادر', zh: '资料来源', ko: '출처', ja: '参考文献', sw: 'Vyanzo', ms: 'Sumber', bg: 'Източници', id: 'Sumber' };
+export const sources = (loc) => `<h3>${esc(SRC_H[loc] || SRC_H.en)}</h3><ol class="srcs" lang="en" dir="ltr">${SOURCES.map(([t, d]) => `<li>${d ? `<a href="https://doi.org/${d}" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ol>`;
+function method(ctx, p) { const { L } = ctx, T = L.meth; return page(ctx, p, T, `${head(L.nav.method, T.lead)}${marksTable(L)}</section>${MECHS.map((M) => `<section class="sec txt"><h2>${esc(L[M.tx].name)}</h2>${L[M.tx].modelText.map((x) => `<p>${esc(x)}</p>`).join('')}${M === MECHS[0] ? sources(ctx.loc) : ''}</section>`).join('')}`, { ads: true }); }
 const needPlan = (ctx) => `<p class="need warn" role="status" hidden>${esc(ctx.L.pr.need)} <a href="${urls.page(ctx.loc, 'pricing')}">${esc(ctx.L.nav.pricing)}</a></p>`;
 function workshop(ctx, p) {
   const { loc, L } = ctx, T = L.ws, STEP = { m: 0.25, width: 0.5, hole: 0.5, play: 0.05 };
