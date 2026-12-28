@@ -10,7 +10,9 @@ def cut(src, name, H, pad=.02, q=84, person=False):
     if not person: top = a.copy(); ys = np.where(a.max(1) > .5)[0][0]; zone = np.zeros_like(a); cx = I.shape[1] // 2; zone[: ys + 90, cx - 90: cx + 90] = 1; a = np.maximum(a, zone * np.clip((d - 70) / 40, 0, 1))
     if name in ('coat', 'coat-back'):
         m = np.zeros(a.shape, np.uint8); hx = 415; a[:86] = 0; cv2.ellipse(m, (hx, 46), (19, 19), 0, -200, 62, 255, 5, cv2.LINE_AA); cv2.line(m, (hx + 9, 62), (hx, 74), 255, 5, cv2.LINE_AA); cv2.line(m, (hx, 74), (hx, 118), 255, 5, cv2.LINE_AA); k = m.astype(np.float32) / 255; a = np.maximum(a, k); I = np.where((k > 0)[..., None], np.float32([22, 22, 24]), I)
-    if name.split('-')[0] in ('tank', 'dress'): a *= np.clip((d - 12) / 18, 0, 1)
+    if name.startswith('tank'):
+        r0 = np.where((a > .5).sum(1) > 14)[0]; y1 = r0[0] + int((r0[-1] - r0[0]) * .2); s = (a > .5).astype(np.uint8); s[:y1] = 0; s = cv2.morphologyEx(cv2.copyMakeBorder(s, 60, 60, 60, 60, cv2.BORDER_CONSTANT), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 61)))[60:-60, 60:-60]; a = np.maximum(a, cv2.GaussianBlur(s.astype(np.float32), (0, 0), .8))
+    if name.split('-')[0] in ('dress',): a *= np.clip((d - 12) / 18, 0, 1)
     a = np.clip((a - .12) / .76, 0, 1); q2, lab, st, _ = cv2.connectedComponentsWithStats((a > .3).astype(np.uint8)); keep = np.isin(lab, [i for i in range(1, q2) if st[i, 4] > 250]); a *= cv2.dilate(keep.astype(np.uint8), np.ones((3, 3)))
     rows = np.where((a > .35).sum(1) >= (1 if person else 14))[0]; a[: max(0, rows[0] - 3)] = 0; ys, xs = np.where(a > .2); y0, y1, x0, x1 = max(0, ys.min() - 6), min(a.shape[0], ys.max() + 7), max(0, xs.min() - 6), min(a.shape[1], xs.max() + 7); a = a[y0:y1, x0:x1]; C = I[y0:y1, x0:x1]
     solid = cv2.erode((a > .96).astype(np.uint8), np.ones((3, 3))); _, lb = cv2.distanceTransformWithLabels(1 - solid, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); lut = np.zeros((lb.max() + 1, 3), np.float32); lut[lb[solid > 0]] = C[solid > 0]; C = np.where((a > .96)[..., None], C, lut[lb])
