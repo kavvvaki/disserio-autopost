@@ -1,3 +1,4 @@
+// Hebrew. Machine translation checked by rules; made by tools/translate.mjs.
 export default {
  "cats": {
   "meetings": "פגישות",
@@ -966,7 +967,7 @@ export default {
   "בואו לא ננסה להרתיח את האוקיינוס",
   "Parking lot",
   "KPI",
-  "לקחת אחריות",
+  "לקיחת אחריות",
   "פרדיגמה",
   "הוליסטי",
   "ערך מוסף",
