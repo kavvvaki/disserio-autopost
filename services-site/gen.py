@@ -518,6 +518,38 @@ def showcase(lang, r):
 
 # Бесплатные атласы и инструменты Disserio (отдельные сайты на поддоменах). Показываются на главной и на /servisy/.
 PORTFOLIO = [
+    ('textavera.disserio.com', 'Textavera', '#ffd84a',
+     {'ru': 'Проверка текста на ИИ и совпадения, умный редактор PDF, грамматика, источники и оформление', 'kk': 'Мәтінді ЖИ мен сәйкестікке тексеру, ақылды PDF редакторы, грамматика, дереккөздер', 'en': 'AI and similarity check, a smart PDF editor, grammar, references and formatting'}),
+    ('meridoa.disserio.com', 'Meridoa', '#5cc8ff',
+     {'ru': 'Куда поехать в ваши даты: погода, цены, безопасность, маршрут на каждый день', 'kk': 'Таңдаған күндеріңізде қайда барған жақсы: ауа райы, баға, қауіпсіздік, күнделікті бағыт', 'en': 'Where to go on your dates: weather, prices, safety and a route for every day'}),
+    ('mindaltis.disserio.com', 'Mindaltis', '#b7a2ff',
+     {'ru': '77 тестов: логика, память, внимание, реакция, устный счёт и флаги мира', 'kk': 'Логика, жады, зейін, реакция және ойша есеп тесттері', 'en': '77 tests: logic, memory, attention, reaction, mental maths and flags'}),
+    ('mechanica.disserio.com', 'Mechanica', '#ff8a5c',
+     {'ru': 'Двигатели и механизмы изнутри в 3D: меняйте параметры и смотрите, что будет', 'kk': 'Қозғалтқыштар мен механизмдердің іші 3D форматында: параметрлерді өзгертіп көріңіз', 'en': 'Engines and mechanisms from inside in 3D: change the settings and see what happens'}),
+    ('gamenexus.disserio.com', 'GameNexus', '#8be36b',
+     {'ru': 'Во что поиграть сегодня: видеоигры и настольные игры под ваше время и компанию', 'kk': 'Бүгін не ойнауға болады: уақытыңыз бен серіктеріңізге сай ойындар', 'en': 'What to play tonight: video and board games for your time and company'}),
+    ('orbiddle.disserio.com', 'Orbiddle', '#7fe0d0',
+     {'ru': 'Шесть головоломок каждый день: судоку, японские кроссворды, поиск слов и другие', 'kk': 'Күн сайын алты жұмбақ: судоку, жапон сөзжұмбағы, сөз іздеу және басқалары', 'en': 'Six puzzles every day: sudoku, picture cross, word search and more'}),
+    ('pastimo.disserio.com', 'Pastimo', '#f7a8c4',
+     {'ru': 'Подбор хобби по бюджету, месту и времени, с ценой старта и планом на 30 дней', 'kk': 'Бюджет, орын және уақытқа сай хобби таңдау, 30 күндік жоспармен', 'en': 'Find a hobby for your budget, home and time, with the cost to start and a 30-day plan'}),
+    ('biosphere.disserio.com', 'BioSphere', '#4fd6b0',
+     {'ru': 'Модель подводного леса: уберите каланов и смотрите, что станет с природой', 'kk': 'Су асты орманының моделі: теңіз құндыздарын алып тастап, не болатынын көріңіз', 'en': 'A kelp forest model: remove the sea otters and see what happens'}),
+    ('vallisea.disserio.com', 'Vallisea', '#ff6b4a',
+     {'ru': 'Калькулятор аквариума: кто с кем уживётся, объём, вес, нагреватель, дневник воды', 'kk': 'Аквариум калькуляторы: қай балықтар бірге тұрады, көлемі, салмағы, су күнделігі', 'en': 'Aquarium calculator: which fish get along, volume, weight, heater, water diary'}),
+    ('atomerra.disserio.com', 'Atomerra', '#ffb86b',
+     {'ru': 'Атлас запахов: какие молекулы пахнут дождём, кофе и ванилью, 124 модели в 3D', 'kk': 'Иістер атласы: жаңбыр, кофе және ваниль иісін беретін молекулалар, 124 модель 3D', 'en': 'An atlas of smells: which molecules make rain, coffee and vanilla, 124 models in 3D'}),
+    ('evolunda.disserio.com', 'Evolunda', '#9be08a',
+     {'ru': 'Древо жизни: общий предок любых двух видов и когда они разошлись', 'kk': 'Тіршілік ағашы: кез келген екі түрдің ортақ арғы тегі және олардың қашан бөлінгені', 'en': 'The tree of life: the common ancestor of any two species and when they split'}),
+    ('stowaria.disserio.com', 'Stowaria', '#e6c07b',
+     {'ru': 'Атлас мировой торговли: откуда приходят 63 обычных товара и по каким путям', 'kk': 'Әлемдік сауда атласы: 63 тауар қайдан және қандай жолмен келеді', 'en': 'An atlas of world trade: where 63 everyday goods come from and by which routes'}),
+    ('brickyear.disserio.com', 'Brickyear', '#ff9e80',
+     {'ru': '3D-карта возраста зданий: нажмите на дом и узнайте год постройки', 'kk': 'Ғимараттар жасының 3D картасы: үйді басып, салынған жылын біліңіз', 'en': 'A 3D map of building ages: press a house and see when it was built'}),
+    ('pulsaterra.disserio.com', 'Pulsaterra', '#ff7373',
+     {'ru': 'Живая карта землетрясений: сила, глубина и время каждого толчка', 'kk': 'Жер сілкіністерінің тірі картасы: күші, тереңдігі және уақыты', 'en': 'A live earthquake map: magnitude, depth and time of every event'}),
+    ('nadiroc.disserio.com', 'Nadiroc', '#d9a066',
+     {'ru': 'Путешествие к центру Земли в настоящем масштабе: слои, жар и давление', 'kk': 'Жердің ортасына нақты масштабтағы саяхат: қабаттар, қызу және қысым', 'en': 'A journey to the centre of the Earth at true scale: layers, heat and pressure'}),
+    ('strutvia.disserio.com', 'Strutvia', '#8ab4ff',
+     {'ru': 'Стройте мосты и башни, пускайте по ним поезд и смотрите силы в каждой детали', 'kk': 'Көпірлер мен мұнаралар салып, поезд өткізіп, әр бөлшектегі күшті көріңіз', 'en': 'Build bridges and towers, send a train over them and see the force in every part'}),
     ('planner.disserio.com', 'Roomtrace', '#6fd0c0',
      {'ru': 'Планировщик комнат: расставьте мебель и проверьте проходы', 'kk': 'Бөлме жоспарлағышы: жиһазды орналастырып, өтетін жолдарды тексеріңіз', 'en': 'Room planner: place furniture and check walkways'}),
     ('faunary.disserio.com', 'Faunary', '#e2a45a',
@@ -539,14 +571,19 @@ PORTFOLIO = [
     ('amoria.disserio.com', 'Amoria', '#ff6b8b',
      {'ru': 'Плюсы отношений, брака и развода, игра-симулятор брака и совместимость знаков', 'kk': 'Қарым-қатынас, неке және ажырасудың артықшылықтары, неке симуляторы ойыны', 'en': 'Pros of relationships, marriage and divorce, a marriage simulator game and zodiac compatibility'}),
 ]
-PF_T = {'ru': ('Бесплатные атласы и инструменты', 'Наши отдельные сайты на 14–40 языках: без регистрации, работают на телефоне и компьютере.', 'Открыть'),
-        'kk': ('Тегін атластар мен құралдар', 'Біздің 14–40 тілдегі жеке сайттарымыз: тіркелусіз, телефонда да, компьютерде де жұмыс істейді.', 'Ашу'),
-        'en': ('Free atlases and tools', 'Our standalone sites in 14 to 40 languages: no sign-up, work on phone and desktop.', 'Open')}
+PF_T = {'ru': ('Бесплатные атласы и инструменты', 'Наши отдельные сайты на 7–40 языках. Работают на телефоне и компьютере.', 'Открыть'),
+        'kk': ('Тегін атластар мен құралдар', 'Біздің 7–40 тілдегі жеке сайттарымыз: телефонда да, компьютерде де жұмыс істейді.', 'Ашу'),
+        'en': ('Free atlases and tools', 'Our standalone sites in 7 to 40 languages. They work on phone and desktop.', 'Open')}
+
+
+# Языки, на которых сайт открывается прямо на нужном языке (kk нет у части сайтов).
+PF_NOKK = {'atomerra', 'evolunda', 'stowaria', 'pulsaterra'}
 
 
 def portfolio_block(lang, h='h2'):
     t = PF_T[lang]
-    cards = ''.join(f'<a class="card pf" href="https://{host}/" style="--pf:{col}"><span class="pf-dot" aria-hidden="true"></span><h3>{E(name)}</h3><p>{E(d[lang])}</p><span class="sgo">{E(t[2])} &rarr; <span class="muted">{E(host)}</span></span></a>'
+    at = lambda host: f'https://{host}/' + ('en' if lang == 'kk' and host.split('.')[0] in PF_NOKK else lang) + '/'
+    cards = ''.join(f'<a class="card pf" href="{at(host)}" style="--pf:{col}"><span class="pf-dot" aria-hidden="true"></span><h3>{E(name)}</h3><p>{E(d[lang])}</p><span class="sgo">{E(t[2])} &rarr; <span class="muted">{E(host)}</span></span></a>'
                     for host, name, col, d in PORTFOLIO)
     return f'<section class="wrap sec" id="atlasy"><{h} class="h2">{E(t[0])}</{h}><p class="lead">{E(t[1])}</p><div class="grid pf-grid">{cards}</div></section>'
 
