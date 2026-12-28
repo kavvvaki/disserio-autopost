@@ -611,7 +611,7 @@ export default {
    "title": "Yardım: Textavera nasıl kullanılır?",
    "description": "Kontroller, dosyalar, limitler, ödeme ve belge saklama hakkında yanıtlar. Destek adresi.",
    "h": "Yardım",
-   "lead": "Burada cevap bulamadınız mı? support@disserio.com adresine yazın."
+   "lead": "Burada cevap bulamadınız mı? info@soavtor.org adresine yazın."
   },
   "cab": {
    "title": "Textavera çalışma alanı",

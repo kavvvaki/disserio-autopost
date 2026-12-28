@@ -611,7 +611,7 @@ export default {
    "title": "Pomoc: jak korzystać z Textavera",
    "description": "Odpowiedzi na pytania o weryfikacje, pliki, limity, płatności i przechowywanie dokumentów. Adres wsparcia.",
    "h": "Pomoc",
-   "lead": "Nie ma tu odpowiedzi? Napisz na support@disserio.com."
+   "lead": "Nie ma tu odpowiedzi? Napisz na info@soavtor.org."
   },
   "cab": {
    "title": "Panel Textavera",

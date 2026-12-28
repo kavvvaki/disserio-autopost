@@ -303,14 +303,14 @@ export default {
    "O Vallisei",
    "Vallisea vam pomaže planirati slatkovodni akvarij prije nego što potrošite novac i prije nego što bilo kojoj ribi postane loše.",
    "Naziv je nastao od Vallisneria, trave koja raste u akvarijima diljem svijeta, i riječi sea (more).",
-   "Stranica je dio Disserio obitelji neovisnih stranica. Našli ste pogrešku? Pišite na support@disserio.com i navedite izvor."
+   "Stranica je dio Disserio obitelji neovisnih stranica. Našli ste pogrešku? Pišite na info@soavtor.org i navedite izvor."
   ],
   "privacy": [
    "Privatnost",
    "Nema korisničkog računa. Vaš akvarij i dnevnik ostaju u vašem pregledniku i nikada nam ne stižu.",
    "Ako kopirate poveznicu, ona može sadržavati vaš akvarij. Svatko tko dobije poveznicu vidjet će isti akvarij.",
    "Hosting pružatelj usluga, Cloudflare, obrađuje tehničke podatke zahtjeva, kao što je IP adresa, kako bi prikazao stranicu i zaštitio je.",
-   "Sve možete obrisati brisanjem podataka ove stranice u pregledniku. Pitanja: support@disserio.com."
+   "Sve možete obrisati brisanjem podataka ove stranice u pregledniku. Pitanja: info@soavtor.org."
   ],
   "terms": [
    "Uvjeti",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Kontakt",
-   "Pišite na support@disserio.com. Engleski i ruski su u redu.",
+   "Pišite na info@soavtor.org. Engleski i ruski su u redu.",
    "Ako prijavite pogrešan broj, pošaljite poveznicu na izvor: tako ćemo brže ispraviti grešku."
   ]
  }

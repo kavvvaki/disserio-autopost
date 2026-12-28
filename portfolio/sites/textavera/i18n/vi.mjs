@@ -501,7 +501,7 @@ export default {
   "contact": [
    "Liên hệ",
    [
-    "Hãy viết cho support@disserio.com bằng tiếng Anh hoặc tiếng Nga."
+    "Hãy viết cho info@soavtor.org bằng tiếng Anh hoặc tiếng Nga."
    ]
   ]
  }

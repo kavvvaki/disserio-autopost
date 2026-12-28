@@ -303,14 +303,14 @@ export default {
    "O Vallisea",
    "Vallisea vám pomůže naplánovat sladkovodní akvárium dříve, než utratíte peníze a než jakákoli ryba utrpí.",
    "Název vznikl ze slova Vallisneria, trávy, která roste v akváriích po celém světě, a slova sea, což znamená moře.",
-   "Web je součástí Disserio, rodiny nezávislých webů. Nalezli jste chybu? Napište na support@disserio.com a uveďte svůj zdroj."
+   "Web je součástí Disserio, rodiny nezávislých webů. Nalezli jste chybu? Napište na info@soavtor.org a uveďte svůj zdroj."
   ],
   "privacy": [
    "Ochrana soukromí",
    "Účet neexistuje. Vaše akvárium i deník zůstávají ve vašem prohlížeči a k nám nikdy nedorazí.",
    "Pokud zkopírujete odkaz, bude v něm uložen váš akvárium. Uvidí ho každý, komu ho pošlete.",
    "Hostingový poskytovatel Cloudflare zpracovává technická data požadavku, jako je IP adresa, za účelem doručení stránky a její ochrany.",
-   "Vše můžete smazat vyčištěním dat tohoto webu v prohlížeči. Dotazy: support@disserio.com."
+   "Vše můžete smazat vyčištěním dat tohoto webu v prohlížeči. Dotazy: info@soavtor.org."
   ],
   "terms": [
    "Podmínky",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Kontakt",
-   "Napište na support@disserio.com. Angličtina i ruština jsou v pořádku.",
+   "Napište na info@soavtor.org. Angličtina i ruština jsou v pořádku.",
    "Pokud nahlásíte nesprávné číslo, pošlete prosím odkaz na zdroj: opravíme to rychleji."
   ]
  }

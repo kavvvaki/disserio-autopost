@@ -303,14 +303,14 @@ export default {
    "Vallisea Hakkında",
    "Vallisea, para harcamadan ve hiçbir balık zarar görmeden önce tatlı su akvaryumunuzu planlamanıza yardımcı olur.",
    "İsim, dünya çapındaki akvaryumlarda yetişen Vallisneria bitkisinden ve İngilizce 'sea' (deniz) kelimesinden türetilmiştir.",
-   "Disserio bağımsız siteler ailesinin bir parçasıdır. Bir hata mı buldunuz? Hata bildirmek ve kaynağınızı belirtmek için support@disserio.com adresine yazın."
+   "Disserio bağımsız siteler ailesinin bir parçasıdır. Bir hata mı buldunuz? Hata bildirmek ve kaynağınızı belirtmek için info@soavtor.org adresine yazın."
   ],
   "privacy": [
    "Gizlilik",
    "Hesap oluşturma yoktur. Akvaryumunuz ve günlüğünüz sadece tarayıcınızda kalır, bize asla gönderilmez.",
    "Bağlantıyı kopyalarsanız sayfa adresinde akvaryumunuzun bilgileri yer alabilir. Bağlantıyı alan herkes aynı akvaryumu görür.",
    "Barındırma sağlayıcısı Cloudflare, sayfayı sunmak ve korumak için IP adresi gibi teknik istek verilerini işler.",
-   "Tarayıcıdaki site verilerini temizleyerek her şeyi silebilirsiniz. Sorularınız için: support@disserio.com."
+   "Tarayıcıdaki site verilerini temizleyerek her şeyi silebilirsiniz. Sorularınız için: info@soavtor.org."
   ],
   "terms": [
    "Şartlar",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "İletişim",
-   "support@disserio.com adresine yazın. İngilizce veya Rusça yazabilirsiniz.",
+   "info@soavtor.org adresine yazın. İngilizce veya Rusça yazabilirsiniz.",
    "Yanlış bir veri bildirirseniz lütfen kaynağın bağlantısını gönderin: böylece daha hızlı düzeltebiliriz."
   ]
  }

@@ -611,7 +611,7 @@ export default {
    "title": "Hilfe: Textavera Anleitung",
    "description": "Infos zu Prüfungen, Dateien, Limits, Zahlung und Speicherung. Support-Adresse.",
    "h": "Hilfe",
-   "lead": "Keine Antwort gefunden? Schreiben Sie an support@disserio.com."
+   "lead": "Keine Antwort gefunden? Schreiben Sie an info@soavtor.org."
   },
   "cab": {
    "title": "Textavera Workspace",

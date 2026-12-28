@@ -303,14 +303,14 @@ export default {
    "Tentang Vallisea",
    "Vallisea membantu Anda merencanakan akuarium air tawar sebelum Anda mengeluarkan uang dan sebelum ada ikan yang terluka.",
    "Nama ini berasal dari Vallisneria, tanaman air yang tumbuh di akuarium di seluruh dunia, dan kata 'sea' (laut).",
-   "Situs ini adalah bagian dari Disserio, sebuah keluarga situs independen. Menemukan kesalahan? Tulis ke support@disserio.com dan sebutkan sumbernya."
+   "Situs ini adalah bagian dari Disserio, sebuah keluarga situs independen. Menemukan kesalahan? Tulis ke info@soavtor.org dan sebutkan sumbernya."
   ],
   "privacy": [
    "Privasi",
    "Tidak ada akun. Akuarium dan buku harian Anda tetap di browser Anda dan tidak pernah dikirimkan kepada kami.",
    "Alamat halaman ini mungkin berisi data akuarium Anda jika Anda menyalin tautan. Siapa pun yang menerima tautan tersebut akan melihat akuarium yang sama.",
    "Penyedia hosting, Cloudflare, memproses data teknis permintaan, seperti alamat IP, untuk menyajikan halaman dan melindunginya.",
-   "Anda dapat menghapus semuanya dengan menghapus data situs ini di browser. Pertanyaan: support@disserio.com."
+   "Anda dapat menghapus semuanya dengan menghapus data situs ini di browser. Pertanyaan: info@soavtor.org."
   ],
   "terms": [
    "Ketentuan",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Kontak",
-   "Tulis ke support@disserio.com. Bahasa Inggris dan Rusia diperbolehkan.",
+   "Tulis ke info@soavtor.org. Bahasa Inggris dan Rusia diperbolehkan.",
    "Jika Anda melaporkan angka yang salah, harap kirimkan tautan ke sumbernya: kami akan memperbaikinya lebih cepat."
   ]
  }

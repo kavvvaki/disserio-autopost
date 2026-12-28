@@ -303,14 +303,14 @@ export default {
    "Kuhusu Vallisea",
    "Vallisea inakusaidia kupanga aquarium ya maji baridi kabla ya kutumia pesa na kabla ya samaki yeyote kuumia.",
    "Jina linatokana na Vallisneria, nyasi inayoota kwenye aquarium kote ulimwenguni, na neno 'sea' (bahari).",
-   "Ni sehemu ya Disserio, familia ya tovuti huru. Umepata kosa? Andika kwenda support@disserio.com na utaje chanzo chako."
+   "Ni sehemu ya Disserio, familia ya tovuti huru. Umepata kosa? Andika kwenda info@soavtor.org na utaje chanzo chako."
   ],
   "privacy": [
    "Faragha",
    "Hakuna akaunti. Aquarium na diary yako zinabaki kwenye kivinjari chako na hazitatumwa kwetu kamwe.",
    "Ukichukua kiungo, anuani ya ukurasa inaweza kuwa na aquarium yako. Yeyote atakayepata kiungo ataona aquarium ile ile.",
    "Mtoa huduma wa Cloudflare huchakata data za kiufundi za ombi, kama vile anwani ya IP, ili kuonyesha ukurasa na kuulinda.",
-   "Unaweza kufuta kila kitu kwa kusafisha data za tovuti hii kwenye kivinjari. Maswali: support@disserio.com."
+   "Unaweza kufuta kila kitu kwa kusafisha data za tovuti hii kwenye kivinjari. Maswali: info@soavtor.org."
   ],
   "terms": [
    "Vigezo",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Mawasiliano",
-   "Andika kwenda support@disserio.com. Kiingereza na Kirusi ni sawa.",
+   "Andika kwenda info@soavtor.org. Kiingereza na Kirusi ni sawa.",
    "Ukiripoti namba isiyo sahihi, tafadhali tuma kiungo cha chanzo: tutarekebisha haraka zaidi."
   ]
  }

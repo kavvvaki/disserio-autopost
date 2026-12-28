@@ -303,14 +303,14 @@ export default {
    "Om Vallisea",
    "Vallisea hjælper dig med at planlægge et ferskvandsakvarium, før du bruger penge, og før nogen fisk kommer til skade.",
    "Navnet er sammensat af Vallisneria, en plante der vokser i akvarier over hele verden, og det engelske ord 'sea' (hav).",
-   "Siden er en del af Disserio, en familie af uafhængige sider. Har du fundet en fejl? Skriv til support@disserio.com og angiv din kilde."
+   "Siden er en del af Disserio, en familie af uafhængige sider. Har du fundet en fejl? Skriv til info@soavtor.org og angiv din kilde."
   ],
   "privacy": [
    "Privatliv",
    "Der er ingen brugerkonto. Dit akvarium og din dagbog bliver i din browser og bliver aldrig sendt til os.",
    "Hvis du kopierer linket, kan URL'en indeholde dit akvarium. Alle, der får linket, kan se det samme akvarium.",
    "Hosting-udbyderen Cloudflare behandler tekniske data fra en anmodning, såsom IP-adressen, for at levere siden og beskytte den.",
-   "Du kan slette alt ved at rydde browserens data for dette websted. Spørgsmål: support@disserio.com."
+   "Du kan slette alt ved at rydde browserens data for dette websted. Spørgsmål: info@soavtor.org."
   ],
   "terms": [
    "Vilkår",
@@ -320,7 +320,7 @@ export default {
   ],
   "contact": [
    "Kontakt",
-   "Skriv til support@disserio.com. Engelsk og russisk er fint.",
+   "Skriv til info@soavtor.org. Engelsk og russisk er fint.",
    "Hvis du indberetter et forkert tal, bedes du sende et link til kilden: så retter vi det hurtigere."
   ]
  }
