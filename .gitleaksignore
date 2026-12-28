@@ -12,3 +12,5 @@ bb82066435f17e5743350026143dab9725c9b913:portfolio/wrangler.jsonc:generic-api-ke
 4dfca9deac1f33cbb9d100b00bbcd0cadd3e5cf9:portfolio/sites/mechanica/pay/plans.mjs:generic-api-key:7
 # IndexNow-ключ публичный по протоколу (лежит на сайтах как /<ключ>.txt), это не секрет.
 385825108cccc19829cec18dd3d557e78e9acecd:ecosystem/build_units.py:generic-api-key:31
+# Публичный токен Paddle для страницы (client-side token, виден в коде сайта), не секрет. Ветка claude/card-pay, в main этой строки нет.
+4829347e84e153d3166c934267c0727ce4133741:portfolio/sites/textavera/pay/plans.mjs:generic-api-key:10
