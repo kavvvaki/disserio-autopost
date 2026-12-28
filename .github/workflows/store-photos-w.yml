@@ -1,8 +1,8 @@
-name: store-photos-f
+name: store-photos-w
 # Снимки для демо-магазина открытой моделью FLUX.2 klein 4B (Apache 2.0) на бесплатном сервере; только на своей ветке
-on: { push: { branches: ['claude/store-photos-f'], paths: ['studio/photo/*.py', '.github/workflows/store-photos-f.yml'] } }
+on: { push: { branches: ['claude/store-photos-w'], paths: ['studio/photo/*.py', '.github/workflows/store-photos-w.yml'] } }
 permissions: { contents: write }
-concurrency: { group: store-photos-f, cancel-in-progress: true }
+concurrency: { group: store-photos-w, cancel-in-progress: true }
 jobs:
   gen:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
