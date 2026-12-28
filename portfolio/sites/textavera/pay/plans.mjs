@@ -4,8 +4,8 @@
 export const PAY = { on: true, kaspi: 'https://pay.kaspi.kz/pay/e9ekrftl' };
 /** live: price of one part of 12 500 characters (about seven pages); step: from how many parts one part costs less. */
 export const PART = 12500;
-/** pdf: whole files from the PDF editor for so many days; one page a day is free (the owner, 28.12.2026). */
-export const PLANS = { pdf: { kzt: 990, usd: 1.99, by: 'auto', paddle: true, days: 30 }, report: { kzt: 990, usd: 1.99, by: 'auto', paddle: true }, live: { kzt: 590, usd: 1.49, by: 'auto', per: true, paddle: true, step: [[10, { kzt: 440, usd: 1.09 }], [4, { kzt: 490, usd: 1.29 }]] } };
+/** pdf: one whole file from the PDF editor, downloaded again as often as needed; one page a day is free (the owner, 28.12.2026: 900 for a file, not for a month). */
+export const PLANS = { pdf: { kzt: 900, usd: 1.99, by: 'auto', paddle: true }, report: { kzt: 990, usd: 1.99, by: 'auto', paddle: true }, live: { kzt: 590, usd: 1.49, by: 'auto', per: true, paddle: true, step: [[10, { kzt: 440, usd: 1.09 }], [4, { kzt: 490, usd: 1.29 }]] } };
 /** Free wording: characters in one go and in a day for one visitor. */
 export const FREE = { run: 3000, day: 3000 };
 export const partsOf = (chars) => Math.max(1, Math.ceil(chars / PART));
