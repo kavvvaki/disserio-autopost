@@ -1,5 +1,5 @@
 // Paying by card: words of the window, and what the terms and the privacy page say about money. Eleven languages.
-import { CARD } from '../pay/plans.mjs'; import { PAY_DATA, KASPI_DATA } from '../../mechanica/pay/privacy.mjs'; import { SELLER, SELLER_KZ } from '../../mechanica/pay/plans.mjs';
+import { CARD, ROBO } from '../pay/plans.mjs'; import { PAY_DATA, KASPI_DATA } from '../../mechanica/pay/privacy.mjs'; import { SELLER, SELLER_KZ } from '../../mechanica/pay/plans.mjs';
 // go, by, or, wait, not from, refunds: heading, text, seller
 const W = {
   en: ['Pay by card', 'Visa, Mastercard, Apple Pay, Google Pay or PayPal. Paddle takes the payment; tax may be added in some countries.', 'Pay with Kaspi', 'Payment received. Opening…', '', 'Payments and refunds', 'Every price is for one purchase, nothing renews by itself. If a tool did not work for you, write to us within 14 days and we will return the money.', 'Seller'],
@@ -16,5 +16,11 @@ const W = {
 };
 export const LANGS = Object.keys(W), kaspiFor = (l) => ['ru', 'kk'].includes(l);
 /** For the page: the public token of Paddle, its price numbers and the words. */
-export const cardCfg = (l) => ({ on: CARD.on, token: CARD.token, prices: CARD.prices, kaspi: kaspiFor(l), go: W[l][0], by: W[l][1], or: W[l][2], wait: W[l][3], no: W[l][4] });
+export const cardCfg = (l) => ({ on: CARD.on, robo: ROBO.on, token: CARD.token, prices: CARD.prices, kaspi: kaspiFor(l), go: W[l][0], by: W[l][1], or: W[l][2], wait: W[l][3], no: W[l][4] });
+/** The rules of a sale, for buyers in Kazakhstan: the payment system asks for the offer, the delivery and the return of money to be on the site before the purchase. */
+const OFFER = {
+  ru: ['Оферта: как проходит покупка', ['Этот текст является публичной офертой. Продавец предлагает платные функции сайта Textavera: готовый файл из редактора PDF, полный отчёт о совпадениях и пакет знаков для правки текста языковой моделью. Договор заключён, когда заказ оплачен.', 'Цены указаны в тенге на странице цен. Итоговую сумму вы видите до оплаты.', 'Покупка цифровая, доставки по адресу нет. Доступ открывается на сайте после подтверждения оплаты: при оплате картой обычно сразу, при оплате через Kaspi после проверки продавцом. Ссылка на заказ остаётся в этом браузере.', 'Деньги возвращаем тем же способом, которым вы заплатили. Напишите на info@soavtor.org номер заказа и что не подошло. Обмен цифровых покупок не нужен: файл можно скачать заново.', 'При оплате картой вы вводите данные карты на защищённой странице платёжной системы. Мы номер карты не видим и не храним.']],
+  kk: ['Оферта: сатып алу қалай өтеді', ['Бұл мәтін жария оферта болып табылады. Сатушы Textavera сайтының ақылы мүмкіндіктерін ұсынады: PDF редакторынан дайын файл, сәйкестіктер туралы толық есеп және мәтінді тіл моделімен өңдеуге арналған таңбалар пакеті. Тапсырыс төленген кезде шарт жасалды деп саналады.', 'Бағалар баға бетінде теңгемен көрсетілген. Жалпы соманы төлемге дейін көресіз.', 'Сатып алу цифрлық, мекенжайға жеткізу жоқ. Төлем расталғаннан кейін қолжетімділік сайтта ашылады: картамен төлегенде әдетте бірден, Kaspi арқылы төлегенде сатушы тексергеннен кейін. Тапсырыс сілтемесі осы браузерде сақталады.', 'Ақшаны сіз төлеген тәсілмен қайтарамыз. info@soavtor.org поштасына тапсырыс нөмірін және не сай келмегенін жазыңыз. Цифрлық сатып алуды айырбастау қажет емес: файлды қайта жүктеуге болады.', 'Картамен төлегенде карта деректерін төлем жүйесінің қорғалған бетінде енгізесіз. Біз карта нөмірін көрмейміз және сақтамаймыз.']],
+};
+export const offer = (l) => OFFER[l] || null;
 export const moneyTerms = (l) => ({ h: W[l][5], p: W[l][6], seller: `${W[l][7]}: ${SELLER_KZ[l] || SELLER}, info@soavtor.org` }), moneyPriv = (l) => [PAY_DATA[l], ...(KASPI_DATA[l] ? [KASPI_DATA[l]] : [])];

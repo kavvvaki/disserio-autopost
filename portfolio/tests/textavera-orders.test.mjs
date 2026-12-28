@@ -30,3 +30,10 @@ test('the payment Worker hands a signed payment of Textavera over and nothing el
   const send = (data, key = 's') => { const b = JSON.stringify({ event_type: 'transaction.completed', data }), ts = Math.floor(now / 1000); return w.fetch(new Request('https://mechanica.disserio.com/pay/hook/paddle', { method: 'POST', body: b, headers: { 'paddle-signature': `ts=${ts};h1=${createHmac('sha256', key).update(`${ts}:${b}`).digest('hex')}` } }), env, null, now); };
   const d = { id: 't', custom_data: { site: 'textavera', order: 'T1' }, items: [{ price: { id: 'p' }, quantity: 2 }], customer_id: 'ctm' }; assert.equal((await send(d, 'x')).status, 401); assert.equal(got.length, 0); assert.equal((await send(d)).status, 200); assert.deepEqual(got[0], { id: 't', custom_data: d.custom_data, items: d.items }); assert.equal((await send({ ...d, custom_data: { nick: 'a' } })).status, 200); assert.equal(got.length, 1);
 });
+test('Robokassa: the way to its page is signed by us, and its answer to that very order opens it', async () => {
+  const { PLANS } = await import('../sites/textavera/pay/plans.mjs'), off = shop(), a = (await buy(off.go)).b; assert.equal((await off.go('GET', `/api/pay/start?id=${a.id}&key=${a.key}`)).s, 503);
+  const { go, api } = shop({ ROBO_LOGIN: 'tx', ROBO_PASS1: 'p1', ROBO_PASS2: 'p2' }); api.plans = PLANS; const o = (await buy(go, { plan: 'pdf', note: 'n' })).b;
+  assert.equal((await go('GET', `/api/pay/start?id=${o.id}&key=${'0'.repeat(32)}`)).s, 404);
+  const r = await api.handle(new Request(`${O}/api/pay/start?id=${o.id}&key=${o.key}`)), q = new URL(r.headers.get('location')).searchParams; assert.equal(r.status, 303); assert.equal(q.get('OutSum'), '900.00'); assert.equal(q.get('SignatureValue'), sha(`tx:900.00:${q.get('InvId')}:p1:Shp_order=${o.id}`));
+  const b = new URLSearchParams({ OutSum: '900.00', InvId: q.get('InvId'), Shp_order: o.id, SignatureValue: sha(`900.00:${q.get('InvId')}:p2:Shp_order=${o.id}`) }).toString(); assert.equal((await go('POST', '/api/pay/robokassa', b)).b, `OK${q.get('InvId')}`); assert.equal((await go('GET', `/api/order?id=${o.id}&key=${o.key}`)).b.paid, true);
+});
