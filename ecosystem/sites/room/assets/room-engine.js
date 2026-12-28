@@ -73,6 +73,23 @@
   }
   function compare(prev, cur) { if (!prev) return null; const d = (k) => +(cur[k] - prev[k]).toFixed(1); return { wpm: d("wpm"), fillersPer100: d("fillersPer100"), words: d("words"), coveredPct: (cur.points ? cur.covered / cur.points : 0) - (prev.points ? prev.covered / prev.points : 0) }; }
 
-  const api = { words, terms, pick, fillerCount, coverage, metrics, vad, advice, summary, compare };
+  // время выступления: слова ÷ темп, по абзацам; extra > 0 — сколько слов лишние
+  const clock = (sec) => { const t = Math.round(sec), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s2 = String(t % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${s2}` : `${m}:${s2}`; };
+  const lines = (t) => [...new Set(String(t).split(/\r?\n/).map((x) => x.trim()).filter((x) => /[\p{L}\p{N}]/u.test(x)))];
+  function plan(text, wpm, limit) {
+    const parts = String(text).split(/\r?\n+/).map((x) => x.trim()).map((x) => ({ text: x, words: words(x).length })).filter((x) => x.words).map((x) => ({ ...x, seconds: x.words / wpm * 60 }));
+    const n = parts.reduce((a, x) => a + x.words, 0), seconds = n / wpm * 60, room = Math.floor(limit / 60 * wpm);
+    return { words: n, seconds, parts, extra: n - room, left: Math.max(0, limit - seconds) };
+  }
+  function excerpt(text, n) { const w = String(text).trim().split(/\s+/); return w.slice(0, n).join(" "); }
+  // билеты: выученные не попадаются, трудные идут первыми, прошлый билет сразу не повторяется
+  const mix = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function draw(all, { n = 2, known = [], weak = [], last = [], rand = Math.random } = {}) {
+    const open = mix(all.filter((q) => !known.includes(q)), rand), fresh = open.filter((q) => !last.includes(q)), hard = fresh.filter((q) => weak.includes(q)).slice(0, Math.ceil(n / 2));
+    return mix([...hard, ...fresh.filter((q) => !hard.includes(q)), ...open.filter((q) => last.includes(q))].slice(0, n), rand);
+  }
+  function deal(all, n, rand = Math.random) { const a = mix(all, rand), out = []; for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); return out; }
+
+  const api = { clock, lines, plan, excerpt, draw, deal, words, terms, pick, fillerCount, coverage, metrics, vad, advice, summary, compare };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.RoomEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

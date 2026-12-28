@@ -27,3 +27,14 @@ test("итог и сравнение попыток", () => {
   const s1 = R.summary([a, b]); assert.equal(s1.words, 8); assert.equal(s1.wpm, 44);
   const c = R.compare(s1, { ...s1, wpm: 50 }); assert.equal(c.wpm, 6); assert.equal(R.compare(null, s1), null);
 });
+test("время выступления: темп, лишние слова, абзацы", () => {
+  const t = Array(200).fill("слово").join(" ") + "\n\n" + Array(100).fill("слово").join(" "), p = R.plan(t, 100, 120);
+  assert.equal(p.words, 300); assert.equal(p.seconds, 180); assert.equal(p.extra, 100); assert.equal(p.parts.length, 2); assert.equal(R.clock(p.seconds), "3:00"); assert.equal(R.clock(3661), "1:01:01");
+  assert.equal(R.plan(t, 150, 180).extra, -150);
+});
+test("билеты: выученное не попадается, прошлый билет не повторяется, раздача без повторов", () => {
+  const all = R.lines("а1\n\nб2\nв3\nг4\nг4\n---"); assert.deepEqual(all, ["а1", "б2", "в3", "г4"]);
+  for (let i = 0; i < 50; i++) { const g = R.draw(all, { n: 1, known: ["а1"], last: ["б2"] }); assert.ok(["в3", "г4"].includes(g[0])); }
+  assert.deepEqual(R.draw(all, { n: 2, known: all }), []); assert.equal(R.draw(all, { n: 3, last: all }).length, 3);
+  assert.deepEqual(R.deal(all, 3).flat().sort(), all.slice().sort());
+});
