@@ -1,5 +1,4 @@
 gemma-4-26b-a4b-it The operation was aborted due to timeout
-gemma-4-26b-a4b-it The operation was aborted due to timeout
 gemma-4-31b-it The operation was aborted due to timeout
 gemma-4-26b-a4b-it The operation was aborted due to timeout
 11:48:01 gemma-4-31b-it 12/12 {"gemini-3.8-flash 429":176,"gemini-3.5-flash-lite 429":170,"gemini-flash-latest 429":176,"gemini-flash-lite-latest":10,"gemini-flash-lite-latest 429":174,"gemma-4-31b-it 503":469,"gemma-4-26b-a4b-it 503":393,"gemini-3.5-flash-lite":5,"gemma-4-31b-it 429":0,"gemma-4-26b-a4b-it 429":27,"gemini-flash-lite-latest 503":1,"gemini-3.5-flash-lite 503":1,"gemma-4-26b-a4b-it":64,"gemma-4-31b-it":30}
@@ -38,3 +37,4 @@ gemma-4-26b-a4b-it The operation was aborted due to timeout
 12:36:58 gemma-4-26b-a4b-it 4/4 {"gemini-3.8-flash 429":213,"gemini-3.5-flash-lite 429":210,"gemini-flash-latest 429":219,"gemini-flash-lite-latest":10,"gemini-flash-lite-latest 429":216,"gemma-4-31b-it 503":553,"gemma-4-26b-a4b-it 503":481,"gemini-3.5-flash-lite":5,"gemma-4-31b-it 429":9,"gemma-4-26b-a4b-it 429":0,"gemini-flash-lite-latest 503":1,"gemini-3.5-flash-lite 503":1,"gemma-4-26b-a4b-it":83,"gemma-4-31b-it":37}
 12:37:52 gemma-4-26b-a4b-it 4/4 {"gemini-3.8-flash 429":215,"gemini-3.5-flash-lite 429":212,"gemini-flash-latest 429":221,"gemini-flash-lite-latest":10,"gemini-flash-lite-latest 429":218,"gemma-4-31b-it 503":554,"gemma-4-26b-a4b-it 503":481,"gemini-3.5-flash-lite":5,"gemma-4-31b-it 429":11,"gemma-4-26b-a4b-it 429":0,"gemini-flash-lite-latest 503":1,"gemini-3.5-flash-lite 503":1,"gemma-4-26b-a4b-it":84,"gemma-4-31b-it":37}
 12:38:18 gemma-4-26b-a4b-it 3/3 {"gemini-3.8-flash 429":215,"gemini-3.5-flash-lite 429":212,"gemini-flash-latest 429":221,"gemini-flash-lite-latest":10,"gemini-flash-lite-latest 429":218,"gemma-4-31b-it 503":554,"gemma-4-26b-a4b-it 503":481,"gemini-3.5-flash-lite":5,"gemma-4-31b-it 429":11,"gemma-4-26b-a4b-it 429":0,"gemini-flash-lite-latest 503":1,"gemini-3.5-flash-lite 503":1,"gemma-4-26b-a4b-it":85,"gemma-4-31b-it":37}
+gemma-4-26b-a4b-it The operation was aborted due to timeout
