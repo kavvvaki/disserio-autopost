@@ -442,14 +442,14 @@ function catalogPage(ctx) {
 }
 
 function proPage(ctx) {
-  const { loc, L } = ctx; const P4 = L.v4.pro; const kz = PAY.kaspi;
+  const { loc, L } = ctx; const P4 = L.v4.pro; const kz = ['ru', 'kk'].includes(loc) && PAY.kaspi; // cards first; Kaspi exists only in Kazakhstan
   const body = `<header class="phead img"><img src="${IMG('pro')}" alt="" width="1376" height="768"><h1>${esc(P4.h1)}</h1><p class="lead">${esc(P4.lead)}</p></header>
 <div class="pro-grid" data-pro>
 <section class="rbox pro-box"><ul class="ticks">${(v7(loc) ? [`<li><a href="${urls.buy(loc)}#prices">${esc(v7(loc).proT)}</a><br><small>${esc(fill(v7(loc).proP, { m: WATCH_MAX.pro, n: WATCH_MAX.free }))}</small></li>`] : []).join('')}${P4.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="rprice"><b>${esc(fill(P4.price, { p: price(loc) }))}</b><p class="hint" data-pro-state></p></div></section>
 <section class="pay-box"><p class="pay-need hint" data-pay-need hidden>${esc(P4.needLogin)} <a href="${urls.account(loc)}">${esc(L.v4.nav.login)}</a></p>
+<div class="pay card"><h2>${esc(P4.card)} · $${PLANS.pro.usd}</h2>${PAY.on && PAY.paddle?.pro ? `<button type="button" class="btn violet lg" data-paddle>${esc(P4.cardBtn)}${ARROW}</button>` : `<p class="hint">${esc(P4.cardSoon)}</p>`}</div>
 ${kz ? `<div class="pay kaspi"><h2>${esc(P4.kaspi)} · ${esc(PLANS.pro.kzt.toLocaleString('ru-RU'))} ₸</h2><p>${esc(P4.kaspiNote)}</p><a class="btn kaspi-btn lg" href="${esc(kz)}" target="_blank" rel="noopener">${esc(P4.kaspi)}${ARROW}</a>
 <form class="kaspi-form" data-kaspi><input name="note" maxlength="200" required placeholder="${esc(P4.kaspiAsk)}" aria-label="${esc(P4.kaspiAsk)}"><button class="btn soft">${esc(P4.kaspiSend)}</button></form><p class="hint" data-kaspi-ok hidden>${esc(P4.kaspiSent)}</p></div>` : ''}
-<div class="pay card"><h2>${esc(P4.card)} · $${PLANS.pro.usd}</h2>${PAY.on && PAY.paddle?.pro ? `<button type="button" class="btn violet lg" data-paddle>${esc(P4.cardBtn)}${ARROW}</button>` : `<p class="hint">${esc(P4.cardSoon)}</p>`}</div>
 <p class="hint">${esc(P4.refund)}</p></section></div>`;
   return shell(ctx, { title: `${P4.title} | GameNexus`, description: `${P4.lead} ${P4.items.join('. ')}.`.slice(0, 300), path: urls.pro(loc), body, page: 'pro' });
 }

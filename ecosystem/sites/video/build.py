@@ -5,10 +5,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "_kit")); sys.path.insert(0, HERE)
 import kit  # noqa: E402
 from t_video import S, LANGS_STT  # noqa: E402
+import t_tools as TT  # noqa: E402
 
 E = kit.E
 UID = "video"
-PAGES = ["", "screen-recorder", "audio"]
+PAGES = ["", "screen-recorder", "audio"] + TT.TOOLS   # готовые инструменты для видео: t_tools.py + assets/tools.js
 OWN_PAGES = True
 FONTS = [("Inter Tight", "inter-tight"), ("JetBrains Mono", "jetbrains-mono")]
 LIGHT = {"bg": "#f4f4f5", "fg": "#141518", "accent": "#d9381e", "link": "#b42d16", "onacc": "#ffffff"}
@@ -26,6 +27,7 @@ def is_indexable(u, rel, page_indexable):
 
 def tabs(s, lang, cur):
     items = [("", s["nav_sub"]), ("screen-recorder", s["nav_rec"]), ("audio", s["nav_audio"])]
+    items += [(x, p[0]) for x, p in zip(TT.TOOLS, TT.P[lang])]
     return '<nav class="v-tabs" aria-label="' + E(s["name"]) + '">' + "".join(f'<a href="{kit.url(lang, p)}"{" aria-current=page" if p == cur else ""}>{E(t)}</a>' for p, t in items) + "</nav>"
 
 
@@ -81,13 +83,53 @@ def audio(s, lang):
 <p class="v-msg" id="a-msg" role="status"></p><p class="v-note">{E(s['local'])}</p></section>"""
 
 
+def seg(idv, items, sel): return f'<select id="o-{idv}">' + "".join(f'<option value="{E(str(v))}"{" selected" if str(v) == str(sel) else ""}>{E(str(t))}</option>' for v, t in items) + "</select>"
+
+
+def options(u, k):
+    f = lambda label, ctl: f'<label class="v-f"><span>{E(label)}</span>{ctl}</label>'
+    chk = lambda i, label, on=False: f'<label class="v-chk"><input type="checkbox" id="o-{i}"{" checked" if on else ""}> {E(label)}</label>'
+    res = f(u["res_l"], seg("res", [(0, u["asis"]), (1080, "1080p"), (720, "720p"), (480, "480p"), (360, "360p")], 0))
+    return {
+        "trim-video": chk("exact", u["exact"]) + chk("mute", u["mute"]),
+        "compress-video": f(u["mb"], '<input type="number" id="o-mb" class="v-num" min="0.2" step="0.1" value="10">') + '<div class="v-row v-chips">' + "".join(f'<button type="button" class="v-btn" data-mb="{n}">{n} MB</button>' for n in (8, 16, 25, 50)) + "</div>" + res + chk("mute", u["mute"]),
+        "video-to-gif": f(u["gw"], seg("gw", [(n, f"{n} px") for n in (240, 320, 480, 640, 720)], 480)) + f(u["gf"], seg("gf", [(n, n) for n in (8, 10, 12, 15, 20)], 12)),
+        "video-to-mp4": f(u["fmt"], seg("cfmt", [("mp4", "MP4"), ("webm", "WebM")], "mp4")) + res + chk("mute", u["mute"]),
+        "add-subtitles-to-video": f'<div class="v-row"><label class="v-btn v-file2">{E(u["sub"])}<input type="file" id="t-sub" accept=".srt,.vtt,text/vtt" hidden></label><a class="v-btn" href="{{SUB}}">{E(u["sub_ed"])}</a></div>' + f(u["fs"], '<input type="range" id="o-fs" min="3" max="10" step="0.5" value="5.5">') + f(u["look"], seg("look", [("box", u["box"]), ("line", u["line"])], "box")) + f(u["place"], seg("place", [("bottom", u["bottom"]), ("middle", u["middle"]), ("top", u["top"])], "bottom")) + f(u["color"], '<input type="color" id="o-color" value="#ffffff">'),
+        "extract-audio": f(u["fmt"], seg("fmt", [("mp3", "MP3"), ("m4a", "M4A"), ("wav", "WAV")], "mp3")) + f(u["rate"], seg("rate", [(n, n) for n in (96, 128, 192, 256, 320)], 192)),
+        "vertical-video": f(u["ratio"], seg("ratio", [(x, x) for x in ("9:16", "4:5", "1:1", "16:9")], "9:16")) + f(u["fill"], seg("fill", [("crop", u["crop"]), ("blur", u["blur"])], "crop")) + f(u["pos"], '<input type="range" id="o-pos" min="0" max="100" value="50">'),
+    }[k]
+
+
+def tool(s, lang, k):
+    u, p = TT.U[lang], dict(zip(TT.TOOLS, TT.P[lang]))[k]
+    media = "video/*,audio/*,.mkv,.mov" if k == "extract-audio" else "video/*,.mkv,.mov"
+    nxt = "".join(f'<a class="v-btn" data-to="{x}" href="{kit.url(lang, x)}">{E(q[0])}</a>' for x, q in zip(TT.TOOLS, TT.P[lang]) if x != k and x != "extract-audio") if k not in ("extract-audio", "video-to-gif") else ""
+    faq = [(p[5], p[6]), (u["q1"], u["a1"]), (u["q2"], u["a2"]), (u["q3"], u["a3"])]
+    return hero(p[3], p[4]) + f"""<section class="v-aud v-tool" data-page="tool" data-kind="{k}">{drop({**s, "drop": "MP4, MOV, WebM, MKV" + (", MP3, WAV, M4A, OGG" if k == "extract-audio" else "")}, "t-file", media)}
+<p class="v-msg" id="t-old" hidden>{E(u['old'])}</p>
+<div class="t-work" id="t-work" hidden><div class="t-main"><p class="v-note" id="t-name"></p>
+ <div class="t-stage" id="t-stage"><canvas id="t-canvas"></canvas><video id="t-video" playsinline></video></div>
+ <div class="v-ctrl"><button type="button" class="v-ic" id="t-play" aria-label="{E(s['play'])}" title="{E(s['play'])}">▶</button><span class="v-tc" id="t-tc"></span><span class="v-tc" id="t-len"></span></div>
+ <div class="v-track t-track" id="t-track"><canvas id="t-strip"></canvas><div class="v-sel" id="t-sel"><i data-h="l" tabindex="0" role="slider" aria-label="{E(u['start'])}"></i><i data-h="r" tabindex="0" role="slider" aria-label="{E(u['end'])}"></i></div><div class="v-head" id="t-head"></div></div>
+ <div class="v-row t-marks"><label class="v-f"><span>{E(u['start'])}</span><input id="t-from" class="v-num" inputmode="decimal"></label><button type="button" class="v-ic" id="t-here-l" title="{E(u['here'])}" aria-label="{E(u['start'])}: {E(u['here'])}">⤓</button><label class="v-f"><span>{E(u['end'])}</span><input id="t-to" class="v-num" inputmode="decimal"></label><button type="button" class="v-ic" id="t-here-r" title="{E(u['here'])}" aria-label="{E(u['end'])}: {E(u['here'])}">⤓</button></div></div>
+ <div class="t-side">{options(u, k).replace("{SUB}", kit.url(lang, ""))}<p class="v-tc" id="t-info" aria-live="polite"></p>
+ <button type="button" class="v-btn v-primary t-go" id="t-go" disabled>{E(u['make'])}</button><button type="button" class="v-btn t-go" id="t-stop" hidden>{E(u['stop'])}</button></div></div>
+<div class="v-prog" id="t-prog" hidden><i></i></div><p class="v-msg" id="t-msg" role="status"></p>
+<div class="t-out" id="t-out" hidden><div id="t-prev"></div><div><p id="t-res"></p><a class="v-btn v-primary t-go" id="t-dl">{E(u['dl'])}</a><div id="t-next">{f'<p class="v-note">{E(u["next"])}</p><div class="v-row">{nxt}</div>' if nxt else ''}</div></div></div></section>
+<section class="v-text"><div><h2>{E(u['how'])}</h2><ol><li>{E(u['h1'])}</li><li>{E(u['h2'])}</li><li>{E(u['h3'])}</li></ol></div><div><h2>{E(u['faq'])}</h2>""" + "".join(f"<details{' open' if i == 0 else ''}><summary>{E(q)}</summary><p>{E(a)}</p></details>" for i, (q, a) in enumerate(faq)) + "</div></section>", faq
+
+
+def tool_grid(lang, cur=""):
+    return f'<section class="v-grid"><h2>{E(TT.U[lang]["all"])}</h2><div>' + "".join(f'<a href="{kit.url(lang, k)}"><b>{E(p[3])}</b><span>{E(p[4])}</span></a>' for k, p in zip(TT.TOOLS, TT.P[lang]) if k != cur) + "</div></section>"
+
+
 def tail(s, lang):
     return f"""<section class="v-help" id="help"><div><h2>{E(s['help_h'])}</h2><p>{E(s['help_p'])}</p></div><div>{kit.lead_form(lang, "video-help", fields=("name", "contact", "message"), placeholder=s['help_ph'])}</div></section>"""
 
 
 def related(s, lang, p):
     L = [(kit.url(lang, x), t) for x, t in (("", s["nav_sub"]), ("screen-recorder", s["nav_rec"]), ("audio", s["nav_audio"])) if x != p]
-    L += [("https://social.disserio.com/" + ("" if lang == "ru" else lang + "/"), s["rel_social"])]
     return f'<section class="v-rel"><h2>{E(s["related"])}</h2><div>' + "".join(f'<a href="{h}">{E(t)}</a>' for h, t in L) + "</div></section>"
 
 
@@ -102,13 +144,17 @@ def build(d, u, page_indexable, tools=()):
         keep = {k: v for k, v in s.items() if not k.endswith(("_t", "_d")) and k not in ("t_home", "d_home")}
         for p in PAGES:
             rel = kit.url(lang, p)
-            title, desc = {"": (s["t_home"], s["d_home"]), "screen-recorder": (s["r_t"], s["r_d"]), "audio": (s["a_t"], s["a_d"])}[p]
-            body = tabs(s, lang, p) + {"": editor, "screen-recorder": recorder, "audio": audio}[p](s, lang) + (tail(s, lang) if p == "" else "") + related(s, lang, p)
+            made = p in TT.TOOLS; tp = dict(zip(TT.TOOLS, TT.P[lang])).get(p)
+            title, desc = (tp[1], tp[2]) if made else {"": (s["t_home"], s["d_home"]), "screen-recorder": (s["r_t"], s["r_d"]), "audio": (s["a_t"], s["a_d"])}[p]
+            main, faq = tool(s, lang, p) if made else ({"": editor, "screen-recorder": recorder, "audio": audio}[p](s, lang), [])
+            body = tabs(s, lang, p) + main + tool_grid(lang, p) + (tail(s, lang) if p == "" else "") + related(s, lang, p)
             ok = is_indexable(u, rel, page_indexable)
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": title.split(" | ")[0], "url": f"https://{kit.host(UID)}{rel}", "inLanguage": lang,
                    "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "description": desc}]
-            site["scripts_html"] = (f'<script>window.__V={json.dumps({"s": keep, "lang": lang}, ensure_ascii=False)}</script>'
-                                    f'<script src="/assets/video-engine.js?v={ahash}" defer></script><script src="/assets/video.js?v={ahash}" defer></script>')
+            if faq: ld.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+            words = {**TT.U[lang], "play": s["play"]} if made else keep
+            site["scripts_html"] = (f'<script>window.__V={json.dumps({"s": words, "lang": lang, **({"tool": p} if made else {})}, ensure_ascii=False)}</script>'
+                                    f'<script src="/assets/video-engine.js?v={ahash}" defer></script>' + (f'<script type="module" src="/assets/tools.js?v={ahash}"></script>' if made else f'<script src="/assets/video.js?v={ahash}" defer></script>'))
             html = kit.doc(site=site, lang=lang, path=p, title=title, desc=desc, body=body, robots="index,follow" if ok else "noindex,nofollow",
                            langs=LANGS, ahash=ahash, nav=nav, ld=ld, body_class="video")
             dd = os.path.join(d, rel.strip("/")); os.makedirs(dd, exist_ok=True)

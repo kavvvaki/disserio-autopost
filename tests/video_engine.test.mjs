@@ -36,3 +36,10 @@ test("звук: обрезка, нормализация, WAV", () => {
   const w = new DataView(V.wav(out, 100)); assert.equal(w.byteLength, 44 + 1000); assert.equal(w.getUint16(22, true), 1);
   assert.equal(V.resample(new Float32Array(48000), 48000).length, 16000); assert.equal(V.peaks(ch, 10).length, 20);
 });
+
+test('every tool page of the video site has its own words in every language', async () => {
+  const { execFileSync } = await import('node:child_process'), dir = new URL('../ecosystem/sites/video/', import.meta.url).pathname;
+  const d = JSON.parse(execFileSync('python3', ['-c', 'import json,t_tools as t;print(json.dumps([t.TOOLS,t.P,t.U]))'], { cwd: dir, encoding: 'utf8' })), [T, P, U] = d;
+  assert.equal(T.length, 7); assert.deepEqual(Object.keys(P).sort(), Object.keys(U).sort()); const seen = new Set();
+  for (const [l, L] of Object.entries(P)) for (const p of L) { assert.equal(p.length, 7, l); for (const x of p) assert.ok(x, l); assert.ok(p[1].length <= 70 && p[2].length <= 200, `${l} ${p[1]}`); assert.ok(!seen.has(p[1]), p[1]); seen.add(p[1]); }
+});
