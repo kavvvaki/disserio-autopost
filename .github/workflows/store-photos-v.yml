@@ -1,13 +1,13 @@
-name: store-photos-x
+name: store-photos-v
 # Z-Image-Turbo (Apache 2.0) на бесплатном сервере; только на своей ветке
-on: { push: { branches: ['claude/store-photos-x'], paths: ['studio/photo/*.py', '.github/workflows/store-photos-x.yml'] } }
+on: { push: { branches: ['claude/store-photos-v'], paths: ['studio/photo/*.py', '.github/workflows/store-photos-v.yml'] } }
 permissions: { contents: write }
-concurrency: { group: store-photos-x, cancel-in-progress: true }
+concurrency: { group: store-photos-v, cancel-in-progress: true }
 jobs:
   gen:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 200
-    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8] } }
+    strategy: { fail-fast: false, matrix: { part: [0, 1] } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { sparse-checkout: studio }
