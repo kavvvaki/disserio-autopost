@@ -75,7 +75,7 @@ export default {
    "Volledige logische test, 40 taken, hoe vaak je wilt",
    "Uitleg van elke fout in de logische test",
    "Rapport voor printen of PDF",
-   "Geen advertenties op de hele site"
+   "Geen advertenties op de hele site", "Voortgangsgrafiek over 90 dagen en een jaar (30 dagen gratis)"
   ],
   "plans": {
    "plus30": "30 dagen",

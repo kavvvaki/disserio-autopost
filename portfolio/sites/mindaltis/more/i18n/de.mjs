@@ -75,7 +75,7 @@ export default {
    "Vollständiger Logiktest, 40 Aufgaben, so oft Sie wollen",
    "Erklärung jedes Fehlers im Logiktest",
    "Bericht zum Drucken oder als PDF",
-   "Keine Werbung auf der gesamten Website"
+   "Keine Werbung auf der gesamten Website", "Fortschrittskurve für 90 Tage und ein Jahr (30 Tage sind kostenlos)"
   ],
   "plans": {
    "plus30": "30 Tage",

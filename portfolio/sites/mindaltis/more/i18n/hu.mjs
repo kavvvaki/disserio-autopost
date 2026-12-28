@@ -75,7 +75,7 @@ export default {
    "Teljes logikai teszt, 40 feladat, bármikor újra",
    "Minden hiba magyarázata a logikai tesztben",
    "Nyomtatásra vagy PDF-nek készített jelentés",
-   "Reklámmentes weboldal"
+   "Reklámmentes weboldal", "Fejlődési grafikon 90 napra és egy évre (30 nap ingyenes)"
   ],
   "plans": {
    "plus30": "30 nap",

@@ -1,4 +1,5 @@
 import { GAMES as ALL_G, SKILLS as ALL_S, UNIT, better, dayKey, skillOf } from '../engine/games.mjs';
+import { KEEP } from '../engine/history.mjs';
 const K = 'mindaltis.v2'; let mem = {};
 export const cfg = () => JSON.parse(document.getElementById('mx-config').textContent);
 const HAS = cfg().names, GAMES = ALL_G.filter((g) => HAS[g]), SKILLS = Object.fromEntries(Object.entries(ALL_S).map(([s, a]) => [s, a.filter((g) => HAS[g])]).filter(([, a]) => a.length)); // a language may not have every test yet
@@ -7,7 +8,7 @@ export const keep = (all) => { mem = all; try { localStorage.setItem(K, JSON.str
 export const wipe = () => { mem = {}; try { localStorage.removeItem(K); } catch { /* private mode */ } };
 export const set = (k, v) => keep({ ...load(), [k]: v });
 // Short runs come from the check-up and the daily set; records count full runs only.
-export function add(g, r, short) { const all = load(), old = all.runs[g] || [], full = old.filter((x) => !x.s), best = full.reduce((b, x) => (b === null || better(g, x.v, b) ? x.v : b), null); all.runs[g] = [...old, { t: Date.now(), v: r.v, h: r.h, ...(short ? { s: 1 } : {}) }].slice(-60); return { kept: keep(all), best, record: !short && best !== null && better(g, r.v, best), first: !short && best === null }; }
+export function add(g, r, short) { const all = load(), old = all.runs[g] || [], full = old.filter((x) => !x.s), best = full.reduce((b, x) => (b === null || better(g, x.v, b) ? x.v : b), null); all.runs[g] = [...old, { t: Date.now(), v: r.v, h: r.h, ...(short ? { s: 1 } : {}) }].slice(-KEEP); return { kept: keep(all), best, record: !short && best !== null && better(g, r.v, best), first: !short && best === null }; }
 export const bestOf = (runs, g) => (runs[g] || []).filter((x) => !x.s).reduce((b, x) => (b === null || better(g, x.v, b) ? x.v : b), null);
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 export const level = (runs, g) => (runs[g]?.length ? mean(runs[g].slice(-3).map((x) => x.h)) : null);

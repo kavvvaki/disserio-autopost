@@ -75,7 +75,7 @@ export default {
    "Test complet de logică, 40 de sarcini, de oricâte ori dorești",
    "Explicația fiecărei greșeli din testul de logică",
    "Raport pentru imprimare sau PDF",
-   "Fără reclame pe tot site-ul"
+   "Fără reclame pe tot site-ul", "Grafic al progresului pe 90 de zile și pe un an (30 de zile gratuit)"
   ],
   "plans": {
    "plus30": "30 de zile",

@@ -75,7 +75,7 @@ export default {
    "Tes logika lengkap, 40 tugas, sebanyak yang Anda mau",
    "Penjelasan setiap kesalahan dalam tes logika",
    "Laporan untuk cetak atau PDF",
-   "Tanpa iklan di seluruh situs"
+   "Tanpa iklan di seluruh situs", "Grafik kemajuan 90 hari dan satu tahun (30 hari gratis)"
   ],
   "plans": {
    "plus30": "30 hari",
