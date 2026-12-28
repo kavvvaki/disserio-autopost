@@ -5,6 +5,7 @@ import { DurableObject, WorkerEntrypoint } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
 import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { accountPass, cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha, visitor } from '../../sites/textavera/api/live.mjs';
 import { BIG, Jobs } from '../../sites/textavera/api/jobs.mjs'; import { A_DAY, letter, pdfLetter } from '../../sites/textavera/api/mail.mjs';
+import { askRoom, CAP, hear, ROOM, room } from '../../sites/textavera/api/room.mjs';
 import { PAY } from '../../sites/textavera/pay/plans.mjs';
 const DAY = 864e5, SITE = 'https://textavera.disserio.com', J = (o, status = 200) => Response.json(o, { status, headers: { 'cache-control': 'no-store' } });
 export class Shop extends DurableObject {
@@ -26,6 +27,8 @@ export class Shop extends DurableObject {
   /** A promo code becomes a paid pack: the same order that a payment makes. */
   async card(d) { const ok = await this.api().card(d); await this.kick(); return ok; }
   promo(code, who) { const m = this.meter; if (m.used(`try:${who}`, m.day()) >= 12) return null; m.add(`try:${who}`, m.day(), 1); const parts = m.usePromo(code, who); return parts ? this.api().gift(parts, code) : null; }
+  /** Seconds of speech for the rehearsal room: of a person, of an address, of everybody. */
+  hear(who, net, n) { const m = this.meter, d = m.day(); if (m.used('hear', d) + n > CAP.all) return 'busy'; if (m.used(who, d) + n > CAP.hear || (net && m.used(net, d) + n > CAP.hear * 5)) return 'limit'; for (const k of ['hear', who, net]) if (k) m.add(k, d, n); return ''; }
   desk() { return { ...this.meter.desk(), orders: this.api().list(), pay: PAY.on }; }
   async act(b) { const m = this.meter; if (b.a === 'conf') { m.set('day', b.day); m.set('power', Math.min(9000, +b.power || 0)); m.set('off', (b.off || []).join(',')); } else if (b.a === 'promo') { if (!m.addPromo(String(b.code || '').toUpperCase(), +b.parts, +b.uses, +b.till)) return null; } else if (b.a === 'drop') m.dropPromo(String(b.code)); else if (b.a === 'paid') { if (!(await this.api().confirm(String(b.id)))) return null; await this.kick(); } else return null; return this.desk(); }
   /** The link with free access and a short code go to the owner's chat, at most five a day. The code is for a browser where the link cannot be opened, such as the window inside another program. */
@@ -54,6 +57,14 @@ async function reading(req, env, shop, body) {
   try { const { out, used } = await review((x) => run(env, x, t.cf), a, cost); await shop.give({ kind, who, net, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count('live:review'); return out ? J({ out }) : J({ error: 'busy' }, 503); }
   catch (e) { await shop.give({ kind, who, net, day: t.day, back: a.n, est: t.est, used: 0 }); const m = String(e?.message || ''), quota = /4006|3036|neurons|daily free/i.test(m); console.log('review', m.slice(0, 160)); return J({ error: quota ? 'limit' : 'busy' }, quota ? 402 : 503); }
 }
+/** room.disserio.com/api/*: a rehearsal before animals. The room has no model and no counter of its own. */
+async function rehearsal(req, env, shop, p) {
+  if (req.method !== 'POST') return J({ error: 'none' }, 404); if (req.headers.get('origin') !== ROOM) return J({ error: 'origin' }, 403);
+  if (p === '/api/hear') { const [o, st] = await hear(env, req, shop, await visitor(req, 'hear:')); if (st !== 200) await shop.count(`err:hear-${o.error}`); return J(o, st); } if (p !== '/api/room') return J({ error: 'none' }, 404);
+  const a = askRoom(await req.json().catch(() => null)); if (!a) return J({ error: 'ask' }, 400); if (!env.AI) return J({ error: 'off' }, 503); const { who, net } = await visitor(req, 'room:'), t = await shop.take({ kind: 'free', who, n: a.n, size: 0, mode: 'room', cap: CAP.day, net }); if (t.error) return J(t, t.error === 'busy' ? 503 : 402);
+  try { const { out, used } = await room((x) => run(env, x, t.cf), a, cost); await shop.give({ kind: 'free', who, net, day: t.day, back: out ? 0 : a.n, est: t.est, used }); await shop.count(`live:room-${a.a}`); return out ? J(out) : J({ error: 'busy' }, 503); }
+  catch (e) { await shop.give({ kind: 'free', who, net, day: t.day, back: a.n, est: t.est, used: 0 }); console.log('room', String(e?.message).slice(0, 160)); return J({ error: 'busy' }, 503); }
+}
 let dry = '', out = 0;
 async function run(env, x, cf = true) {
   let last; const today = new Date().toISOString().slice(0, 10);
@@ -70,7 +81,7 @@ async function live(req, env, shop) {
 }
 export default {
   async fetch(req, env) {
-    const u = new URL(req.url), p = u.pathname; if (!p.startsWith('/api/')) return env.ASSETS.fetch(req); const shop = env.ORDERS.get(env.ORDERS.idFromName('textavera')), post = req.method === 'POST', from = req.headers.get('origin');
+    const u = new URL(req.url), p = u.pathname; if (!p.startsWith('/api/')) return env.ASSETS.fetch(req); const shop = env.ORDERS.get(env.ORDERS.idFromName('textavera')); if (u.origin === ROOM) return rehearsal(req, env, shop, p); const post = req.method === 'POST', from = req.headers.get('origin');
     if (p === '/api/ev' && post) { if (from && from !== SITE) return J({ error: 'origin' }, 403); const b = await req.json().catch(() => ({})), t = String(b.tool || ''), l = String(b.lang || ''); if (!TOOLS.has(t) || !/^[a-z]{2,3}$/.test(l)) return J({ error: 'ask' }, 400); if (!/bot|crawl|spider/i.test(req.headers.get('user-agent') || '')) { await shop.count(`tool:${t}`); await shop.count(`lang:${l}`); const c = req.cf?.country; if (/^[A-Z]{2}$/.test(c || '')) await shop.count(`land:${c}`); if (b.err === true) await shop.count(`err:${t}`); } return new Response(null, { status: 204 }); }
     if (p === '/api/promo' && post) { if (from && from !== SITE) return J({ error: 'origin' }, 403); const b = await req.json().catch(() => ({})), o = await shop.promo(String(b.code || '').trim().toUpperCase().slice(0, 24), (await sha(`ip:${req.headers.get('cf-connecting-ip') || ''}`)).slice(0, 24)); return o ? J(o) : J({ error: 'code' }, 404); }
     if (p === '/api/desk') { if (post && from !== SITE) return J({ error: 'origin' }, 403); if (!(await goodPass(env.ADMIN_TOKEN, req.headers.get('x-pass')))) return J({ error: 'pass' }, 403); if (!post) return J(await shop.desk()); const r = await shop.act(await req.json().catch(() => ({}))); return r ? J(r) : J({ error: 'ask' }, 400); }
