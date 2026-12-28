@@ -21,3 +21,8 @@ def chains():
     C += [[(f"m/warm{i}", MODEL.format(w=W["warm"]), 704, 1280, None, i * 31 + 5)] for i in (1, 2, 3)]
     C[-1].append(("o/satin", "Extreme macro photograph of cherry-red silk satin with a soft fold, fills the whole frame, raking light", 768, 768, None, 3))
     return C
+
+SWAP = "The same young woman, same face with freckles, same hair bun, same pose, same framing and same light, now wearing {w}. Whole body from the top of the head to the shoes, plain light grey background, 35mm film photograph, natural unretouched skin"
+W = {"hot": "a butter-yellow silk satin midi dress with thin straps and a softly draped cowl neckline, and flat black leather sandals", "cool": "a long grey wool trench coat worn open over a cropped butter-cream cashmere cardigan with gold buttons, a long cherry-red silk satin skirt and black leather ankle boots", "cold": "a long camel wool wrap coat with a wide shawl collar tied with a belt, a chunky ecru turtleneck sweater under it, black wide-leg trousers and black leather boots", "frost": "a long ivory quilted down puffer coat with a tall collar worn over a chunky ecru turtleneck, an ecru ribbed knitted beanie, black trousers and black winter boots"}
+def chains():
+    return [[(f"m/{k}", SWAP.format(w=v), 704, 1280, "m/warm", 5)] for k, v in W.items()] + [[("g/coatz-back", BACK.format(g="a long camel double-faced wool wrap coat with a wide collar and a tie belt"), 768, 1152, "g/coatz", 7)]]
