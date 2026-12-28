@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
       - run: npm ci
-      - run: node --test --no-warnings tests/textavera.test.mjs tests/textavera-work.test.mjs tests/textavera-orders.test.mjs tests/textavera-jobs.test.mjs tests/textavera-site.test.mjs tests/textavera-live.test.mjs tests/textavera-tools.test.mjs
+      - run: node --test --no-warnings tests/textavera.test.mjs tests/textavera-work.test.mjs tests/textavera-orders.test.mjs tests/textavera-jobs.test.mjs tests/textavera-site.test.mjs tests/textavera-live.test.mjs tests/textavera-tools.test.mjs tests/textavera-pdfed.test.mjs
       - run: node tools/static/export.mjs textavera
       # Open detectors of AI text for the browser, repacked once by the branch claude/textavera-models.
       - name: Detectors
