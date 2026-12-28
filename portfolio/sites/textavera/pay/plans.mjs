@@ -9,6 +9,8 @@ export const PART = 12500;
 export const PLANS = { pdf: { kzt: 900, usd: 1.99, by: 'auto', paddle: true }, report: { kzt: 990, usd: 1.99, by: 'auto', paddle: true }, live: { kzt: 590, usd: 1.49, by: 'auto', per: true, paddle: true, step: [[10, { kzt: 440, usd: 1.09 }], [4, { kzt: 490, usd: 1.29 }]] } };
 /** Cards of the whole world, through Paddle (the seller of record). Public numbers from its dashboard; live: from how many parts which price. The window opens only on a domain that Paddle has approved. */
 export const CARD = { on: false, token: SHOP.paddle.token, prices: { pdf: 'pri_01maxgj60tjvwd6hswr17fahw3', report: 'pri_01maxgjtsvkjxx504jqbzht8h1', live: [[10, 'pri_01maxgk7v76r8nqdgegazb8bz3'], [4, 'pri_01maxgk2cztyk4ad0g0c02h94p'], [1, 'pri_01maxgjyc6x0a9172bhrmx8pdy']] } };
+/** Cards through Robokassa Kazakhstan, in tenge. on: after the shop is activated; the login and both passwords are secrets of the Worker. */
+export const ROBO = { on: false };
 /** What an order must hold to be paid by card. The money itself is counted by Paddle in the buyer's own currency, so the number of the price is checked, not the sum. */
 export const cardItem = (plan, pages = 1) => { const n = plan === 'live' ? Math.max(1, Math.min(400, pages | 0)) : 1, p = plan === 'live' ? CARD.prices.live.find(([from]) => n >= from)[1] : Object.hasOwn(CARD.prices, String(plan)) ? CARD.prices[plan] : null; return p ? { id: p, n } : null; };
 /** Free wording: characters in one go and in a day for one visitor. */
