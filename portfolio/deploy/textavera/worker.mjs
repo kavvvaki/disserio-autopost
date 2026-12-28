@@ -1,7 +1,7 @@
 // Only /api/* runs code. The similarity check never sends a paper here. Live wording does: the text goes to an open model on this account,
 // comes back and is not written anywhere, neither to the storage nor to the logs.
 // Secrets ADMIN_TOKEN, TG_TOKEN and TG_CHAT are set by the deploy workflow; without them payments and the owner's access stay off.
-import { DurableObject } from 'cloudflare:workers';
+import { DurableObject, WorkerEntrypoint } from 'cloudflare:workers';
 import { Orders } from '../../sites/textavera/api/orders.mjs';
 import { askReview, REV, review } from '../../sites/textavera/api/review.mjs'; import { accountPass, cost, ask, FRIENDS, goodPass, mailKey, makePass, Meter, MODEL, SPARE, rewrite, sha, visitor } from '../../sites/textavera/api/live.mjs';
 import { BIG, Jobs } from '../../sites/textavera/api/jobs.mjs'; import { A_DAY, letter, pdfLetter } from '../../sites/textavera/api/mail.mjs';
@@ -24,6 +24,7 @@ export class Shop extends DurableObject {
   order(id, key) { const o = this.api().mine(new URL(`${SITE}/?id=${encodeURIComponent(id)}&key=${encodeURIComponent(key)}`)); return o?.paid && o.plan === 'live' ? { size: o.pages } : null; }
   take(x) { return this.meter.take(x); } pack(id, key) { const o = this.order(id, key); return o ? this.meter.pack(id, o.size) : null; } count(k, n) { this.meter.count(k, n); } give(x) { return this.meter.give(x); } left(who, net) { return this.meter.left(who, net); }
   /** A promo code becomes a paid pack: the same order that a payment makes. */
+  async card(d) { const ok = await this.api().card(d); await this.kick(); return ok; }
   promo(code, who) { const m = this.meter; if (m.used(`try:${who}`, m.day()) >= 12) return null; m.add(`try:${who}`, m.day(), 1); const parts = m.usePromo(code, who); return parts ? this.api().gift(parts, code) : null; }
   desk() { return { ...this.meter.desk(), orders: this.api().list(), pay: PAY.on }; }
   async act(b) { const m = this.meter; if (b.a === 'conf') { m.set('day', b.day); m.set('power', Math.min(9000, +b.power || 0)); m.set('off', (b.off || []).join(',')); } else if (b.a === 'promo') { if (!m.addPromo(String(b.code || '').toUpperCase(), +b.parts, +b.uses, +b.till)) return null; } else if (b.a === 'drop') m.dropPromo(String(b.code)); else if (b.a === 'paid') { if (!(await this.api().confirm(String(b.id)))) return null; await this.kick(); } else return null; return this.desk(); }
@@ -32,6 +33,8 @@ export class Shop extends DurableObject {
   /** Five tries for a code, then a new one is needed. */
   async code(id, code) { const m = this.meter, k = `code:${id.slice(0, 8)}`, [c, till, n] = String(m.conf(k) || '').split('.'); if (!c || +till < Date.now() || +n >= 5) return null; if (c !== String(code).replace(/\D/g, '')) { m.set(k, `${c}.${till}.${+n + 1}`); return null; } m.set(k, null); return makePass(this.env.ADMIN_TOKEN, id); }
 }
+/** Called only by the payment Worker of the same account (site-mechanica-pay): it has checked the signature of Paddle. Not reachable from outside. */
+export class Till extends WorkerEntrypoint { async paid(d) { return this.env.ORDERS.get(this.env.ORDERS.idFromName('textavera')).card(d); } }
 const TOOLS = new Set('sim detector live phrase short expand simple trans grammar style refs compare cites repeats thesis struct goals methods figs terms norm topdf toword ocr count gost merge cut pull editor'.split(' '));
 /** The main model; when it is gone or overloaded the next open one answers. A used up daily allowance is not a reason to try the others. */
 /** The free day of Cloudflare is shared with the pictures of the owner's posts and can end before noon. Then open models at Groq answer: its agreement forbids training on what is sent. */
