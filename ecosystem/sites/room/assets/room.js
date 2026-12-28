@@ -12,6 +12,7 @@
   const cfg = () => ({ sc: (document.querySelector("[name=sc]:checked") || {}).value || "defense", count: +$("#r-count").value, limit: +$("#r-limit").value, mat: $("#r-mat").value, points: $("#r-points").value.split("\n").map((x) => x.trim()).filter(Boolean), voice: (document.querySelector("[name=mode]:checked") || {}).value === "voice" });
   try { const saved = JSON.parse(localStorage.getItem(KEY)) || {}; if (saved.cfg) { const c = saved.cfg; const r = document.querySelector(`[name=sc][value="${c.sc}"]`); if (r) r.checked = true; $("#r-count").value = c.count; $("#r-limit").value = c.limit; $("#r-mat").value = c.mat || ""; $("#r-points").value = (c.points || []).join("\n"); } } catch { /* */ }
   document.querySelectorAll("[name=mode]").forEach((r) => r.addEventListener("change", () => ($("#r-vnote").hidden = !cfg().voice)));
+  { const q = new URLSearchParams(location.search).get("sc"), r = q && document.querySelector(`[name=sc][value="${CSS.escape(q)}"]`); if (r) r.checked = true; }
   const show = (id) => ["#r-setup", "#r-session", "#r-report"].forEach((q) => ($(q).hidden = q !== id));
 
   async function micOn() {
@@ -69,7 +70,7 @@
     let prev = null; try { prev = (JSON.parse(localStorage.getItem(KEY)) || {})["last_" + st.sc]; } catch { /* */ }
     const pauses = st.answers.reduce((x, a) => x + (a.vad ? a.vad.pauses : 0), 0), speech = st.answers.reduce((x, a) => x + (a.vad ? a.vad.speech : 0), 0);
     const tiles = [[s.r_answers, `${sum.answers} / ${st.answers.length}`], [s.r_wpm, sum.wpm || "—"], [s.r_fill, sum.answers ? sum.fillersPer100 : "—"], [s.r_points, sum.points ? `${sum.covered} / ${sum.points}` : "—"]];
-    if (voice) tiles.push([s.r_pauses, pauses], [s.r_speech, `${Math.round(speech)} ${!/^(ru|kk)$/.test(lang) ? "s" : "с"}`]);
+    if (voice) tiles.push([s.r_pauses, pauses], [s.r_speech, `${Math.round(speech)} ${s.sec}`]);
     $("#r-kpi").innerHTML = tiles.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
     const cmp = sum.answers ? R.compare(prev, sum) : null;
     $("#r-vs").textContent = cmp ? `${s.r_vs}: ${s.r_wpm} ${cmp.wpm >= 0 ? "+" : ""}${cmp.wpm}; ${s.r_fill} ${cmp.fillersPer100 >= 0 ? "+" : ""}${cmp.fillersPer100.toLocaleString(loc)}` : "";
@@ -78,9 +79,9 @@
     $("#r-items").innerHTML = st.answers.map((a) => {
       const adv = a.m ? R.advice(a.m, st.limit) : [];
       return `<li><h3>${esc(a.q)}</h3>${a.skipped ? `<p class="r-mute">${esc(s.skip)}</p>` : a.text ? `<blockquote>${esc(a.text)}</blockquote>` : ""}
-<div class="r-meta">${a.m ? `<span>${a.m.words} ${!/^(ru|kk)$/.test(lang) ? "words" : "сл."}</span><span>${a.m.wpm} ${!/^(ru|kk)$/.test(lang) ? "wpm" : "сл./мин"}</span>` : ""}<span>${a.sec} ${!/^(ru|kk)$/.test(lang) ? "s" : "с"}</span>${a.vad ? `<span>${esc(s.r_pauses)}: ${a.vad.pauses}</span>` : ""}${a.m && a.m.fillersTotal ? `<span class="r-warn">${Object.entries(a.m.fillers).map(([k, v]) => `«${esc(k)}» ×${v}`).join(", ")}</span>` : ""}</div>
+<div class="r-meta">${a.m ? `<span>${esc(D.u.words)}: ${a.m.words}</span><span>${esc(s.r_wpm)}: ${a.m.wpm}</span>` : ""}<span>${a.sec} ${s.sec}</span>${a.vad ? `<span>${esc(s.r_pauses)}: ${a.vad.pauses}</span>` : ""}${a.m && a.m.fillersTotal ? `<span class="r-warn">${Object.entries(a.m.fillers).map(([k, v]) => `«${esc(k)}» ×${v}`).join(", ")}</span>` : ""}</div>
 ${a.m && a.m.coverage.length ? `<ul class="r-cov">${a.m.coverage.map((c) => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "—"} ${esc(c.p)} <small>${esc(c.ok ? s.heard : s.missed)}</small></li>`).join("")}</ul>` : ""}
-${a.m ? `<p class="r-adv">${(adv.length ? adv : ["good"]).map((k) => esc(s["a_" + k])).join(" ")}</p>` : ""}</li>`;
+${a.m ? `<p class="r-adv">${(adv.length ? adv : ["good"]).map((k) => esc(s["a_" + k])).join(" ")}</p>` : ""}${D.tips[a.q] ? `<p class="r-tip"><b>${esc(D.u.tip)}.</b> ${esc(D.tips[a.q])}</p>` : ""}</li>`;
     }).join("");
   }
   // распознавание голосовых ответов — Whisper в отдельном потоке, по кнопке
