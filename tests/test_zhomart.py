@@ -36,6 +36,11 @@ class ZhomartYear(unittest.TestCase):
         v = [str({k: q for k, q in plan.item("story", n)["cards"][0].items() if k not in ("seed", "pal")}) for n in range(365 * 3)]
         self.assertEqual(len(v), len(set(v)))
 
+    def test_every_item_has_a_price(self):
+        import re
+        js = open(os.path.join(plan.H, "stage", "cine.js"), encoding="utf-8").read(); n = len(re.search(r"const PR=\[([^\]]+)", js).group(1).split(","))
+        self.assertGreater(n, max(max(x[0] + x[3] + x[11]) for x in plan.CUT))
+
     def test_no_end(self):
         for s in plan.OFF:
             self.assertTrue(plan.item(s, 20000)["lang"])
