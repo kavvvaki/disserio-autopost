@@ -1,4 +1,4 @@
-// ecosystem/worker/index.js: маршрутизация по Host и заголовки безопасности (камера/микрофон только у room.).
+// ecosystem/worker/index.js: маршрутизация по Host и заголовки безопасности (камера и микрофон закрыты везде).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../ecosystem/worker/index.js";
@@ -12,12 +12,10 @@ const env = {
 };
 const get = (u) => worker.fetch(new Request(u), env);
 
-test("room: камера и микрофон разрешены только self", async () => {
-  const r = await get("https://room.disserio.com/");
+test("камера, микрофон и геолокация запрещены", async () => {
+  const r = await get("https://video.disserio.com/");
   assert.equal(r.status, 200);
-  assert.match(r.headers.get("permissions-policy"), /camera=\(self\)/);
-  assert.match(r.headers.get("permissions-policy"), /microphone=\(self\)/);
-  assert.match(r.headers.get("permissions-policy"), /geolocation=\(\)/);
+  assert.equal(r.headers.get("permissions-policy"), "camera=(), microphone=(), geolocation=()");
 });
 test("остальные сайты: камера и микрофон запрещены", async () => {
   for (const h of ["write", "video", "science"]) {
@@ -57,10 +55,10 @@ test("файлы _headers отдельных сайтов совпадают с 
 });
 
 test("закрытые сайты отвечают 410 и ведут к остальным сервисам, даже если файл ещё лежит в раздаче", async () => {
-  for (const h of ["seo", "shop", "studio", "herbaria"]) for (const p of ["/", "/en/audit/", `/${h}.disserio.com/index.html`]) {
+  for (const h of ["seo", "shop", "studio", "herbaria", "room"]) for (const p of ["/", "/en/audit/", `/${h}.disserio.com/index.html`]) {
     const r = await get(`https://${h}.disserio.com${p}`); assert.equal(r.status, 410, h + p); assert.match(await r.text(), /disserio\.com\/servisy\//); assert.equal(r.headers.get("x-content-type-options"), "nosniff");
   }
-  for (const h of ["room", "video"]) assert.equal((await get(`https://${h}.disserio.com/`)).status, 200);
+  for (const h of ["write", "video"]) assert.equal((await get(`https://${h}.disserio.com/`)).status, 200);
 });
 
 // Раздача без запуска кода: правило Cloudflare приписывает к пути имя сайта, а Worker остаётся запасным путём.
@@ -78,10 +76,7 @@ test("общий Worker не запускается на каждый файл; 
   const f = new URL("../ecosystem/dist/_headers", import.meta.url);
   if (!existsSync(f)) return;
   const pick = (t) => Object.fromEntries([...t.matchAll(/^\s+([\w-]+): (.+)$/gm)].map((m) => [m[1].toLowerCase(), m[2]]));
-  const [all, room] = readFileSync(f, "utf8").split("/room.disserio.com/*");
-  assert.deepEqual(pick(all), secHeaders("write.disserio.com"));
-  assert.deepEqual({ ...pick(all), ...pick(room) }, secHeaders("room.disserio.com"));
-  assert.match(room, /! Permissions-Policy/);
+  assert.deepEqual(pick(readFileSync(f, "utf8")), secHeaders("write.disserio.com"));
 });
 
 test("в сборке нет файлов больше 25 МиБ (иначе Cloudflare отклоняет выкладку), модель images собирается из частей", async () => {

@@ -1,7 +1,5 @@
 // Один Worker для всех сайтов-единиц: по заголовку Host выбирает папку в статике (dist/<host>/...).
-// Заголовки безопасности общие, кроме Permissions-Policy: камера и микрофон разрешены только room.disserio.com
-// (AI Studio «Комната»), и только для самого сайта (self). Браузер всё равно спросит разрешение у посетителя;
-// включение — только по явному действию пользователя в интерфейсе (решение D-P0-4). Геолокация запрещена везде.
+// Заголовки безопасности общие; камера, микрофон и геолокация запрещены везде.
 export const BASE_SEC = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -9,15 +7,12 @@ export const BASE_SEC = {
   "strict-transport-security": "max-age=31536000",
   "content-security-policy": "frame-ancestors 'none'",
 };
-const HOST_POLICY = {
-  "room.disserio.com": { "permissions-policy": "camera=(self), microphone=(self), geolocation=(), display-capture=()" },
-};
-export function secHeaders(host) {
-  return { ...BASE_SEC, ...(HOST_POLICY[host] || {}) };
+export function secHeaders() {
+  return { ...BASE_SEC };
 }
 
 // Сайты, которые владелец закрыл 28.12.2026. 410 говорит поиску, что страниц больше нет; посетителю даём дорогу к остальным сервисам.
-export const RETIRED = new Set("seo visibility shop post cad dev plant bots store passport studio grow herbaria".split(" ").map((x) => `${x}.disserio.com`));
+export const RETIRED = new Set("seo visibility shop post cad dev plant bots store passport studio grow herbaria room".split(" ").map((x) => `${x}.disserio.com`));
 const GONE = `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Сайт закрыт | Disserio</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px/1.6 system-ui,sans-serif;background:#f6f4ef;color:#1b1d22}main{padding:32px;max-width:520px}h1{font-size:28px;margin:0 0 8px}a{color:#1f45c4;font-weight:600}</style><main><h1>Этот сайт закрыт</h1><p>Мы его больше не ведём. Остальные сервисы работают.</p><p><a href="https://disserio.com/servisy/">Все сервисы Disserio</a></p><p lang="en">This site is closed. <a href="https://disserio.com/en/">Disserio in English</a></p></main></html>`;
 
 export default {

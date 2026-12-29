@@ -136,15 +136,6 @@
   "pages_status": "indexable"
  },
  {
-  "id": "room",
-  "host": "room.disserio.com",
-  "name": "AI Studio «Комната»",
-  "style": "Сцена с прожектором",
-  "state": "live",
-  "index_status": "indexable",
-  "pages_status": "indexable"
- },
- {
   "id": "soavtor",
   "host": "soavtor.app",
   "name": "Соавтор (уже работает, не трогаем)",

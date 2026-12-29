@@ -2,7 +2,7 @@
 
 Падает (код 1), если:
 - набор папок в dist не совпадает с ожидаемым списком из units.json (state=staging|live, кроме портала/Соавтора/ядра);
-- сайтов не ровно EXPECTED_SITES (14) или страниц меньше минимума;
+- сайтов не ровно EXPECTED_SITES (13) или страниц меньше минимума;
 - у страницы нет h1, favicon, есть шаблонные скобки, плохой контраст;
 - страница открыта для поиска (index,follow), хотя сайт или страница не помечены indexable — и наоборот;
 - в sitemap.xml есть адрес, который не indexable, или robots.txt ссылается на пустой sitemap.
@@ -11,7 +11,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_units import cr, OUT, ROOT, unit_indexable, page_indexable, PAGES, SVC, uid_of, site_builder
 
-EXPECTED_SITES = 14
+EXPECTED_SITES = 13
 MIN_PAGES = int(os.getenv("MIN_UNIT_PAGES", "100"))   # сейчас ~113; резкое падение — признак сломанной сборки
 SKIP = {"portal", "soavtor", "id", "pay", "admin", "status"}
 
