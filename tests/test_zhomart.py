@@ -6,7 +6,7 @@ import plan, publish
 class ZhomartYear(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.Y = {s: [plan.item(s, n) for n in range(365)] for s in plan.OFF}
+        cls.Y = {s: [plan.item(s, n) for n in range(365 * plan.DAILY[s])] for s in plan.OFF}
 
     def test_captions_unique(self):
         cap = [x["caption"] for s in ("reel", "post") for x in self.Y[s]]
@@ -20,10 +20,25 @@ class ZhomartYear(unittest.TestCase):
             v = [str({k: q for k, q in (x.get("spec") or {"c": x["cards"]}).items() if k not in ("seed", "pal")}) for x in self.Y[s]]
             self.assertEqual(len(v), len(set(v)), s)
 
-    def test_languages_equal(self):
+    def test_language_changes_by_week(self):
         for s in plan.OFF:
+            d = plan.DAILY[s]
             c = collections.Counter(x["lang"] for x in self.Y[s])
-            self.assertLessEqual(max(c.values()) - min(c.values()), 1)
+            self.assertLessEqual(max(c.values()) - min(c.values()), 7 * d, s)
+        for day in range(1, 365):  # в один день всё на одном языке
+            self.assertEqual(len({plan.lang("reel", day), plan.lang("post", day - 1), plan.lang("story", (day - 1) * 3), plan.lang("story", (day - 1) * 3 + 2)}), 1)
+        self.assertEqual([plan.lang("reel", n) for n in (0, 6, 7, 14, 21)], ["ru", "ru", "kk", "en", "ru"])
+
+    def test_two_years_without_repeats(self):
+        for s, days in (("reel", 730), ("post", 730)):
+            c = [plan.item(s, n)["caption"] for n in range(days)]
+            self.assertEqual(len(c), len(set(c)), s)
+        v = [str({k: q for k, q in plan.item("story", n)["cards"][0].items() if k not in ("seed", "pal")}) for n in range(365 * 3)]
+        self.assertEqual(len(v), len(set(v)))
+
+    def test_no_end(self):
+        for s in plan.OFF:
+            self.assertTrue(plan.item(s, 20000)["lang"])
 
     def test_every_function_in_every_language(self):
         for s in ("reel", "post"):
@@ -52,8 +67,11 @@ class ZhomartPublish(unittest.TestCase):
         self.assertEqual(publish.due(s, self.at(3)), [])
         self.assertEqual(publish.due(s, self.at(5)), ["story"])
         self.assertEqual(publish.due(s, self.at(20)), ["story", "post", "reel"])
-        s["reel"] = {"n": 365, "day": "2027-01-01"}
-        self.assertNotIn("reel", publish.due(s, self.at(20)))
+        s["story"] = {"n": 1, "day": "2027-01-02", "today": 1}
+        self.assertEqual(publish.due(s, self.at(5)), [])
+        self.assertEqual(publish.due(s, self.at(10)), ["story", "post"])
+        s["story"]["today"] = 3
+        self.assertNotIn("story", publish.due(s, self.at(20)))
         s["pause"] = True
         self.assertEqual(publish.due(s, self.at(20)), [])
 

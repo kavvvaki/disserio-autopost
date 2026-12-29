@@ -1,8 +1,9 @@
-"""План на год: по номеру дня n отдаёт рилс, карусель и историю. Ничего случайного: один и тот же n всегда даёт одно и то же.
+"""Бесконечный план: по номеру n отдаёт рилс, карусель или историю. Один и тот же n всегда даёт одно и то же, конца у списка нет.
 
-Чередование: чётный день — рилс про сайты будущего и карусель про Textavera, нечётный — наоборот.
-Язык дня: рилс ru→kk→en, карусель на шаг вперёд, история ещё на шаг. Каждый язык идёт по своему списку,
-поэтому каждая функция Textavera, тема и ниша выходит на всех трёх языках.
+Язык меняется по неделям: неделя русская, неделя казахская, неделя английская. Внутри недели рилс, карусель и истории на одном языке.
+Рилс и карусель каждый день на разные темы: если рилс про сайты будущего, карусель про Textavera, и наоборот.
+У каждого языка своя очередь, поэтому каждая функция Textavera, тема и ниша выходит на всех трёх языках.
+Когда список пройден, он идёт по новому кругу с другим крючком, призывом, цветом и порядком кадров.
 """
 import json, os, random
 H = os.path.dirname(os.path.abspath(__file__)); J = lambda f: json.load(open(f"{H}/{f}", encoding="utf-8")); LG = ["ru", "kk", "en"]
@@ -25,15 +26,24 @@ for _z in ("phones", "construction", "appliances", "flowers", "coffee"):  # с �
     if _z in NN: NN.remove(_z); NN.insert(0, _z)
 MIX = ["topic", "niche", "topic", "niche", "niche"]
 SVC = {"realty", "dental", "fitness", "travel", "yacht", "cars", "restaurant", "construction", "barber", "beauty", "wedding", "hotel", "school", "logistics"}  # здесь выбирают и записываются, пакет не нужен
-OFF = {"reel": 0, "post": 1, "story": 2}
+OFF = {"reel": 0, "post": 1, "story": 2}; DAILY = {"reel": 1, "post": 1, "story": 3}  # историй три в день
 
 def kind(slot, n):
     store = n % 2 == (0 if slot == "reel" else 1)
     if not store: return "tx"
     j = n // 2
-    return ("niche", "topic")[j % 2] if slot == "story" else MIX[(j + (2 if slot == "post" else 0)) % 5]
-lang = lambda slot, n: LG[(n + OFF[slot]) % 3]
-def count(slot, n): k, g = kind(slot, n), lang(slot, n); return sum(kind(slot, m) == k and lang(slot, m) == g for m in range(n))
+    return ("niche", "topic", "niche")[j % 3] if slot == "story" else MIX[(j + (2 if slot == "post" else 0)) % 5]
+# первый рилс выходит один, карусель и истории начинаются на следующий день, отсюда +1
+lang = lambda slot, n: LG[(n // DAILY[slot] + (slot != "reel")) // 7 % 3]
+_run = {}
+def count(slot, n):
+    """Сколько раз до n уже выходил этот вид на этом языке, и какой вид у n на самом деле."""
+    st = _run.setdefault(slot, ([], {}))
+    while len(st[0]) <= n:
+        m = len(st[0]); k, g = kind(slot, m), lang(slot, m)
+        if slot == "reel" and k == "topic" and st[1].get((k, g), 0) >= len(CN[g]): k = "niche"
+        st[0].append((k, st[1].get((k, g), 0))); st[1][(k, g)] = st[0][-1][1] + 1
+    return st[0][n]
 def pick(lst, c, g, shift): m = len(lst); return (c + shift + LG.index(g) * (m // 3)) % m
 low = lambda s: s[:1].lower() + s[1:]
 dot = lambda s: s if s[-1] in ".?!…" else s + "."
@@ -43,7 +53,7 @@ def tags(k, g, n, extra=None):
     return " ".join("#" + x.replace(" ", "").replace("-", "").lower() for x in r)
 
 def item(slot, n, force=None):
-    k, g, c = force or kind(slot, n), lang(slot, n), count(slot, n) + (20 if force else 0); L = LG.index(g); sd = n * 3 + OFF[slot]; out = dict(slot=slot, n=n, kind=k, lang=g)
+    (k, c), g = count(slot, n), lang(slot, n); k, c = (force, c + 24) if force else (k, c); L = LG.index(g); sd = n * 3 + OFF[slot]; out = dict(slot=slot, n=n, kind=k, lang=g)
     if k == "tx":
         i = pick(FN, c, g, {"reel": 0, "post": 21, "story": 10}[slot]); f = FN[i]; t = TX[f][g]; rep = c // len(FN); v = {"reel": rep % 2, "post": (rep + 1) % 2, "story": 0}[slot]; hook = HK[f][L * 2 + v]
         out.update(id=f); base = dict(src="tx", id=f, lang=g, seed=sd, pal=sd * 7 % 10, doc=DOC.get(f, {}).get(g))
@@ -56,8 +66,10 @@ def item(slot, n, force=None):
             fc = t["p"][:4] or [["", t["lead"]]]; S.append(dict(t="facts", text=t["t"], facts=fc)); S.append(dict(t="end", text=t["t"], sub=W["save"][g]))
             out["cards"] = [dict(base, kind="card", h=1350, i=i, n=len(S), **s) for i, s in enumerate(S)]
         else:
-            p = t["p"]; r = c // len(FN); fc = [p[(r + q) % len(p)] for q in range(min(2, len(p)))] if p else [["", t["lead"]]]
-            out["cards"] = [dict(base, kind="card", h=1920, i=0, n=1, t="facts", text=t["t"] if p else hook, facts=fc)]
+            # каждый новый круг по функциям показывает её иначе: факты по два, оба крючка, работа на листе
+            p = t["p"]; hk = [HK[f][L * 2], HK[f][L * 2 + 1]]; forms = [dict(t="facts", text=t["t"], facts=p[q:q + 2] or [["", t["lead"]]]) for q in range(0, max(1, len(p)), 2)]
+            forms[1:1] = [dict(t="hook", text=hk[0]), dict(t="hook", text=hk[1])]; forms.append(dict(t="mark", k=0, text=t["t"])); forms.append(dict(t="facts", text=hk[0], facts=[["", t["lead"]]])); forms.append(dict(t="facts", text=hk[1], facts=p[:1] or [["", t["lead"]]]))
+            out["cards"] = [dict(base, kind="card", h=1920, i=0, n=1, **forms[c // len(FN) % len(forms)])]
         fl = t["p"][(c // len(FN)) % max(1, len(t["p"])):][:3] if t["p"] else []
         out["caption"] = "\n\n".join(x for x in [dot(hook), t["lead"], "\n".join(f"{a}: {low(b) if b[0].isalpha() and not b[:2].isupper() else b}" for a, b in fl), W["tx_cta"][g][(sd + c) % 6], W["tx_soft"][g] if sd % 3 == 0 else "", tags("tx", g, sd)] if x)
         return out
