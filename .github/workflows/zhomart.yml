@@ -1,16 +1,18 @@
 name: zhomart-instagram
-# Личный Instagram владельца: рилс, карусель и история каждый день, план на год в zhomart/plan.py.
+# Личный Instagram владельца: рилс, карусель и три истории каждый день, без конечной даты в zhomart/plan.py.
 # Расписание одобрено владельцем 29.12.2026. Пауза: "pause": true в state.json ветки zhomart-media.
 on:
   schedule:
-    - cron: "43 4 * * *"    # 09:43 Астана: история
+    - cron: "43 4 * * *"    # 09:43 Астана: первая история
     - cron: "13 7 * * *"    # 12:13: карусель
+    - cron: "43 9 * * *"    # 14:43: вторая история
     - cron: "11 14 * * *"   # 19:11: рилс
-    - cron: "26 1,9,11,16,18,20 * * *"   # добор, если запуск сорвался, и проверка подключения
+    - cron: "33 15 * * *"   # 20:33: третья история
+    - cron: "26 1,11,17,19,21 * * *"   # добор, если запуск сорвался, и проверка подключения
   workflow_dispatch:
     inputs:
       dry: { description: "Номер дня для пробной сборки без публикации", default: "" }
-  push: { branches: ['claude/zhomart-style'], paths: ['.github/workflows/zhomart.yml', 'zhomart/render.mjs'] }
+  push: { branches: ['claude/zhomart-weeks'], paths: ['.github/workflows/zhomart.yml', 'zhomart/render.mjs'] }
 permissions: { contents: write }
 concurrency: zhomart-instagram
 jobs:

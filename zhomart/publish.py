@@ -1,6 +1,6 @@
-"""Личный Instagram владельца (zhomartakh): каждый день рилс, карусель и история по плану plan.py.
+"""Личный Instagram владельца (zhomartakh): каждый день рилс, карусель и три истории по плану plan.py.
 
-Разрешение владельца: 29.12.2026, год вперёд. Ключ один на всех, META_TOKEN; нужная страница ищется по имени аккаунта.
+Разрешение владельца: 29.12.2026, бессрочно. Ключ один на всех, META_TOKEN; нужная страница ищется по имени аккаунта.
 Пока аккаунт не подключён к странице Facebook, скрипт тихо выходит. Когда появится, первый рилс уходит сразу.
 Повторов нет: счётчик в state.json плюс сверка с последними публикациями аккаунта.
 
@@ -12,8 +12,7 @@ import datetime, json, os, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.dirname(H)]
 import meta, plan
 NAME = "zhomartakh"; STATE = os.getenv("ZH_STATE", H + "/media/state.json"); OUT = os.getenv("ZH_OUT", "/tmp/zhout")
-AT = {"story": (4, 40), "post": (7, 10), "reel": (14, 7)}  # время UTC, раньше которого не публикуем; Астана = +5
-YEAR = 365
+AT = {"story": [(4, 40), (9, 40), (15, 30)], "post": [(7, 10)], "reel": [(14, 7)]}  # время UTC, раньше которого не публикуем; Астана = +5
 
 def load():
     try: return json.load(open(STATE, encoding="utf-8"))
@@ -33,9 +32,9 @@ def due(s, t):
     if s.get("pause"): return []
     day = t.date().isoformat(); r = []
     if not s.get("reel"): return ["reel"]
-    for k, (h, m) in AT.items():
-        x = s.get(k, {"n": 0, "day": ""})
-        if x["n"] < YEAR and x["day"] < day and (t.hour, t.minute) >= (h, m) and day > s["start"]: r.append(k)
+    for k, T in AT.items():
+        x = s.get(k, {}); done = x.get("today", 1) if x.get("day") == day else 0
+        if day > s["start"] and done < sum((t.hour, t.minute) >= q for q in T): r.append(k)
     return r
 
 def already(ig, tok, cap):
@@ -73,7 +72,7 @@ def run():
             files, cap, cover, x = make(slot, n, OUT)
             mid = "было" if slot != "story" and already(acc[2], acc[1], cap) else send(slot, files, cap, cover, x, acc)
         except Exception as e: bad += 1; print("ОШИБКА", slot, n, str(e)[:500]); continue
-        day = now().date().isoformat(); s.setdefault("start", day); s[slot] = {"n": n + 1, "day": day, "id": mid, "what": f"{x['kind']}/{x['id']}/{x['lang']}"}; save(s); print("опубликовано", slot, n, s[slot]); time.sleep(5)
+        day = now().date().isoformat(); s.setdefault("start", day); s[slot] = {"n": n + 1, "day": day, "today": (s.get(slot, {}).get("today", 0) if s.get(slot, {}).get("day") == day else 0) + 1, "id": mid, "what": f"{x['kind']}/{x['id']}/{x['lang']}"}; save(s); print("опубликовано", slot, n, s[slot]); time.sleep(5)
     if bad: sys.exit(1)
 
 def out(**k):
