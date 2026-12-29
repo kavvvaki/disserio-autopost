@@ -1,0 +1,12 @@
+name: zhomart-check
+on: { push: { branches: ['claude/zhomart-ig'], paths: ['zhomart/check.py', '.github/workflows/zhomart-check.yml'] } }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { sparse-checkout: zhomart }
+      - run: python3 zhomart/check.py
+        env: { META_TOKEN: '${{ secrets.META_TOKEN }}' }

@@ -1,0 +1,61 @@
+name: zhomart-instagram
+# Личный Instagram владельца: рилс, карусель и история каждый день, план на год в zhomart/plan.py.
+# Расписание одобрено владельцем 29.12.2026. Пауза: "pause": true в state.json ветки zhomart-media.
+on:
+  schedule:
+    - cron: "43 4 * * *"    # 09:43 Астана: история
+    - cron: "13 7 * * *"    # 12:13: карусель
+    - cron: "11 14 * * *"   # 19:11: рилс
+    - cron: "26 1,9,11,16,18,20 * * *"   # добор, если запуск сорвался, и проверка подключения
+  workflow_dispatch:
+    inputs:
+      dry: { description: "Номер дня для пробной сборки без публикации", default: "" }
+  push: { branches: ['claude/zhomart-ig'], paths: ['.github/workflows/zhomart.yml'] }
+permissions: { contents: write }
+concurrency: zhomart-instagram
+jobs:
+  go:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Счётчик
+        run: |
+          mkdir -p zhomart/media
+          git fetch -q --depth 1 --filter=blob:none origin zhomart-media
+          git show FETCH_HEAD:state.json > zhomart/media/state.json
+      - name: Подключён ли аккаунт и что пора публиковать
+        id: c
+        run: python3 zhomart/publish.py check
+        env: { META_TOKEN: '${{ secrets.META_TOKEN }}' }
+      - name: Инструменты и съёмка
+        if: steps.c.outputs.due != '' || github.event_name == 'push' || github.event.inputs.dry != ''
+        run: |
+          pip install -q --break-system-packages numpy pillow || pip install -q numpy pillow
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --silent playwright
+          if C=$(command -v google-chrome); then echo "CHROME=$C" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
+          cd "$GITHUB_WORKSPACE" && git archive FETCH_HEAD clips reels | tar -x -C zhomart/media
+      - name: Пробная сборка
+        if: github.event_name == 'push' || github.event.inputs.dry != ''
+        run: python3 zhomart/publish.py dry "${DRY:-0}"
+        env: { PW: /tmp/pw/, CLIPS: '${{ github.workspace }}/zhomart/media/clips', DRY: '${{ github.event.inputs.dry }}' }
+      - if: github.event_name == 'push' || github.event.inputs.dry != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: zhomart-dry, path: "/tmp/zhout/*.[mj]p[4g]", retention-days: 3 }
+      - name: Публикация
+        if: steps.c.outputs.due != '' && github.event_name != 'push' && github.event.inputs.dry == ''
+        run: python3 zhomart/publish.py run
+        env: { META_TOKEN: '${{ secrets.META_TOKEN }}', PW: /tmp/pw/, CLIPS: '${{ github.workspace }}/zhomart/media/clips' }
+      - name: Сохранить счётчик
+        if: always() && steps.c.outputs.due != '' && github.event_name != 'push' && github.event.inputs.dry == ''
+        run: |
+          cp zhomart/media/state.json /tmp/state.json; rm -rf /tmp/m
+          git config --global user.name zhomart-bot; git config --global user.email actions@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin zhomart-media && git worktree add -f --no-checkout --detach /tmp/m FETCH_HEAD && cd /tmp/m && git reset -q && cp /tmp/state.json state.json && git add state.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "счётчик" && git push -q origin HEAD:zhomart-media && exit 0
+            cd "$GITHUB_WORKSPACE"; git worktree remove -f /tmp/m; sleep $((i * 5))
+          done
+          exit 1
