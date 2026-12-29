@@ -37,7 +37,7 @@ jobs:
           cd "$GITHUB_WORKSPACE" && git archive FETCH_HEAD clips | tar -x -C zhomart/media
       - name: Пробная сборка
         if: github.event_name == 'push' || github.event.inputs.dry != ''
-        run: python3 zhomart/publish.py dry "${DRY:-1}"
+        run: python3 zhomart/publish.py dry "${DRY:-0}"
         env: { PW: /tmp/pw/, CLIPS: '${{ github.workspace }}/zhomart/media/clips', DRY: '${{ github.event.inputs.dry }}' }
       - if: github.event_name == 'push' || github.event.inputs.dry != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
