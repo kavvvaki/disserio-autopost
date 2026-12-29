@@ -3140,6 +3140,34 @@
    "palette": "olive",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-29T00:20+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Презентация к защите взлетит",
+   "palette": "magenta",
+   "service": "prezentatsiya",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-29T00:22+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Маяк авто привлекает",
+   "direction": "surreal",
+   "layout": "bottom",
+   "palette": "coral",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3211,7 +3239,8 @@
   "Практика есебін жазу сырлары",
   "Тапсырмаға дайындық стратегиясы",
   "Прокрастинация перед защитой",
-  "Техника Pomodoro для студентов"
+  "Техника Pomodoro для студентов",
+  "Дедлайн в разрезе"
  ],
  "videos": [
   "pv131990",
@@ -3415,12 +3444,15 @@
   "сделаем работу зажигательной",
   "контент выходит сам ежедневно",
   "сияйте как маяк",
-  "пульс бизнеса автопривлечение"
+  "пульс бизнеса автопривлечение",
+  "презентация к защите взлетит",
+  "маяк авто привлекает",
+  "магнитный маяк для бизнеса"
  ],
  "cf_budget": {
   "day": "2026-12-29",
   "lucid": 1,
-  "cheap": 3,
+  "cheap": 5,
   "dead": false
  },
  "creative": [
@@ -5348,6 +5380,39 @@
    "palette": "red",
    "idea": "Диджитал‑пульс: ваш бизнес живёт и привлекает клиентов без усилий",
    "headline": "Пульс бизнеса: авто‑привлечение"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "prezentatsiya",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "magenta",
+   "idea": "motion",
+   "headline": "Презентация к защите взлетит"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "surreal",
+   "layout": "bottom",
+   "palette": "coral",
+   "idea": "Автопилотный маяк: ваш бренд светит и привлекает клиентов",
+   "headline": "Маяк авто привлекает"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "flatlay",
+   "layout": "editorial",
+   "palette": "blue",
+   "idea": "Магнитный маяк: ваш бренд сам привлекает клиентов",
+   "headline": "Магнитный маяк для бизнеса"
   }
  ],
  "music": [
@@ -5374,6 +5439,7 @@
   "cafeace9-eb96-4459-8705-f4f246658804",
   "0ae059a5-5301-4fd6-b5af-46f003f9b20b",
   "5ab0398a-0c93-4758-be4e-5e5cde9aa2e0",
-  "745ea2ac-be6c-4317-b0d6-c27f97bdc7f2"
+  "745ea2ac-be6c-4317-b0d6-c27f97bdc7f2",
+  "126f246c-84d0-4ee5-85ab-a284f7475d3c"
  ]
 }
