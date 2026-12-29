@@ -1,4 +1,12 @@
-B = "Photorealistic wide photograph taken in Japan with a 35mm lens from chest height, the horizon exactly in the middle of the frame, {s}. A clear empty stretch of ground in the foreground centre, nobody in the frame, no people, no text, everything sharp, natural true-to-life colour, fine detail"
-S = {"hot": "a stone-paved path leading away through a long row of red wooden torii gates in a shady green forest shrine, bright summer sunlight", "warm": "a paved riverside promenade beside a wide city canal with cherry blossom trees in full bloom on both banks, a dark metal railing, Tokyo buildings in the distance, soft spring morning", "cool": "a wide old wooden bridge deck with timber railings in a Kyoto garden surrounded by blazing red and orange maple trees, low autumn sun and long shadows", "cold": "a wet asphalt side street in Tokyo between modern shops with warm lit windows, rain, glossy reflections on the ground, grey daylight", "frost": "a quiet residential street in a snowy Japanese town, fresh snow with tyre tracks on the road, small houses with snow on the roofs, overhead wires, a bright vending machine at the side, light snowfall"}
-def chains():
-    return [[(f"w/{k}", B.format(s=v), 1408, 832, None, 9)] for k, v in S.items()]
+B = "Luxury fashion campaign location photograph, empty set with nobody in it, shot on a medium format camera with a 50mm lens from waist height, the horizon a little below the middle of the frame, {s}. Wide clear empty stretch of ground in the foreground centre, foreground ground in focus, the background softly out of focus, light coming from the left, refined muted natural colours, realistic, no people, no text, no signs"
+S = {
+ "sea": "a pale limestone seaside promenade on the Italian Riviera, low stone balustrade, calm turquoise sea and hazy headland behind, two umbrella pines at the right edge, bright summer morning",
+ "villa": "the courtyard of an old Mediterranean villa with cream plaster walls, olive trees in terracotta pots, tall green shutters, pale gravel and stone slabs, warm summer light with leaf shadows on the wall",
+ "blossom": "an elegant Paris avenue in spring with rows of pink cherry trees in blossom, pale stone buildings, a few petals on pale stone paving, soft morning light",
+ "night": "a grand European avenue at blue hour after rain, warm shop windows and rows of street lamps turning into large soft bokeh circles, dark wet paving with golden reflections",
+ "hotel": "the entrance of a grand hotel in the evening, dark polished stone facade, brass revolving door glowing warm, clipped box trees in black planters, dark wet stone steps and pavement",
+ "plaza": "a quiet modern plaza with pale travertine columns and a long shallow stair, sharp clean morning shadows, soft blue sky",
+ "park": "a wide alley of a Paris park in late autumn morning mist, tall plane trees with golden leaves, pale gravel path covered with a few leaves, green iron benches far away",
+ "snowpark": "a wide alley of a city park in winter, fresh clean snow, tall bare trees with snow on the branches, black iron street lamps, pale soft daylight, light mist in the distance",
+}
+def chains(): return [[(f"x/{k}", B.format(s=v), 1536, 1024, None, 21)] for k, v in S.items()]

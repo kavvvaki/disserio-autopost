@@ -1,13 +1,13 @@
-name: store-photos-w
+name: store-scenes
 # Снимки для демо-магазина открытой моделью FLUX.2 klein 4B (Apache 2.0) на бесплатном сервере; только на своей ветке
-on: { push: { branches: ['claude/store-photos-w'], paths: ['studio/photo/*.py', '.github/workflows/store-photos-w.yml'] } }
+on: { push: { branches: ['claude/store-scenes'], paths: ['studio/photo/*.py', '.github/workflows/store-scenes.yml'] } }
 permissions: { contents: write }
-concurrency: { group: store-photos-w, cancel-in-progress: true }
+concurrency: { group: store-scenes, cancel-in-progress: true }
 jobs:
   gen:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 240
-    strategy: { fail-fast: false, max-parallel: 15, matrix: { part: [0, 1, 2, 3, 4] } }
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { sparse-checkout: studio }
