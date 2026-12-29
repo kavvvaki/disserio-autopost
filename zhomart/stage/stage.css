@@ -1,0 +1,30 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;overflow:hidden;background:#000}
+#s{position:relative;width:1080px;height:var(--H);overflow:hidden;background:var(--bg);color:var(--ink);font-family:Golos;perspective:2200px}
+#s>*,.ab{position:absolute}
+.hk{left:72px;right:72px;font:850 120px/1.02 var(--hf);letter-spacing:-.035em;text-wrap:balance;transform-origin:0 0}
+.hk span{display:inline-block;white-space:pre}
+.cp{left:72px;right:72px;font:750 66px/1.1 var(--hf);letter-spacing:-.025em;text-wrap:balance}
+.sm{font:560 40px/1.3 Golos;letter-spacing:-.005em}
+/* лист */
+.pg{width:900px;background:#fff;color:#15171f;border-radius:10px;padding:74px 78px 90px;box-shadow:0 60px 120px -30px #0007,0 8px 30px #0003;font:400 58px/1.4 PT;transform-style:preserve-3d;hyphens:manual}
+.pg h3{font:700 70px/1.12 PT;margin:0 0 26px;letter-spacing:-.01em}.pg p{margin:0 0 20px}.pg p+h3{margin-top:44px}
+.mk{position:relative;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:6px;padding:.04em .08em;margin:0 -.08em;background-repeat:no-repeat}
+.nw{color:#0b2fc4}.old{text-decoration-thickness:.09em}
+.crt{display:inline-block;width:5px;height:1.05em;background:#2446d8;vertical-align:-.18em;margin:0 2px}
+.nt{position:absolute;z-index:5;font:650 46px/1.18 Golos;letter-spacing:-.01em;color:#fff;padding:22px 30px 25px;border-radius:20px 20px 20px 4px;box-shadow:0 22px 50px -10px #0008;max-width:700px;transform-origin:0 0}
+.bm{position:absolute;left:-40px;right:-40px;height:190px;background:linear-gradient(#2446d800,#2446d82e 82%,#2446d8 98%,#2446d800);pointer-events:none}
+.ph{position:absolute;inset:0;border-radius:10px;background:#6b5b44;mix-blend-mode:multiply;pointer-events:none}
+.sh{position:absolute;border-radius:9px;background:#fff;box-shadow:0 34px 70px -18px #0007,0 4px 16px #0002;color:#15171f;overflow:hidden}
+.sh i{position:absolute;height:12px;border-radius:6px;background:#c9cfdc;display:block}
+.sh b{position:absolute;font:800 46px/1 Golos;letter-spacing:-.02em}
+.tab{position:absolute;right:0;top:0;padding:13px 22px 15px;font:750 34px/1 Golos;color:#fff;border-radius:0 9px 0 14px}
+.fg{width:84px;height:84px;margin:-42px;border-radius:50%;background:#15171f66;border:5px solid #fff;box-shadow:0 8px 26px #0006;z-index:30}
+.url{left:72px;right:72px;background:#fff;color:#15171f;border-radius:32px;padding:34px 42px 38px;font:650 53px/1 Golos;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 40px 80px -30px #0006}
+/* телефон */
+.phn{width:648px;height:1152px;margin-left:-324px;margin-top:-576px;left:540px;top:0;transform-style:preserve-3d}
+.phn .bd{position:absolute;inset:-20px;border-radius:92px;background:#0c0d10;box-shadow:0 0 0 3px #3a3d45,0 90px 140px -40px #0009,0 20px 50px #0004}
+.phn .sc{position:absolute;inset:0;border-radius:74px;overflow:hidden;background:#ddd}
+.vid{left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.big{left:72px;right:72px;font:880 150px/.95 var(--hf);letter-spacing:-.045em}
+.tel{left:72px;right:72px;font:800 88px/1 var(--hf);letter-spacing:-.035em;white-space:nowrap}
