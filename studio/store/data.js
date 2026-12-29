@@ -106,8 +106,10 @@ const LIA = [
   { id: "w31", at: 26, fx: 0, col: "d9604a", hd: 1, tint: [1, 1, 1], look: ["btee", "dark", "sneakers"], ru: "Лето", en: "Summer", n: { ru: "Чёрная футболка", en: "Black tee" } },
   { id: "w32", at: 27, fx: 0, col: "3f86a8", hd: 1, tint: [1, 1, 1], look: ["tee", "chino", "sneakers", "cap"], ru: "Лето", en: "Summer", n: { ru: "Белая футболка", en: "White tee" } },
   { id: "w33", at: 28, fx: 0, col: "e08a3c", hd: 1, tint: [1, 1, 1], look: ["shirt", "shorts", "sneakers", "tote"], ru: "Жара", en: "Heat", n: { ru: "Рубашка и шорты", en: "Shirt and shorts" } },
+  { id: "w41", at: 29, fx: 0, col: "4a9a9a", hd: 1, tint: [1, 1, 1], look: ["sundress", "denim", "sneakers"], ru: "Жара", en: "Heat", n: { ru: "Сарафан и джинсовка", en: "Sundress and denim" } },
   { id: "w34", at: 30, fx: 0, col: "e6ad38", hd: 1, tint: [1, 1, 1], look: ["sundress", "sneakers"], ru: "Жара", en: "Heat", n: { ru: "Белый сарафан", en: "White sundress" } },
   { id: "w35", at: 32, fx: 0, col: "5e9a6b", hd: 1, tint: [1, 1, 1], look: ["yellow", "sneakers", "tote"], ru: "Жара", en: "Heat", n: { ru: "Жёлтое платье", en: "Yellow dress" } },
+  { id: "w42", at: 33, fx: 0, col: "d98a2b", hd: 1, tint: [1, 1, 1], look: ["tee", "shorts", "sneakers", "cap"], ru: "Зной", en: "Scorching", n: { ru: "Футболка и шорты", en: "Tee and shorts" } },
   { id: "w36", at: 34, fx: 0, col: "c2476a", hd: 1, tint: [1, 1, 1], look: ["slip", "loafers", "redbag"], ru: "Зной", en: "Scorching", n: { ru: "Чёрная комбинация", en: "Black slip dress" } },
 ];
 /** Две модели: у каждой свои наряды на свою погоду. */
