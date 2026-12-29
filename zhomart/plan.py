@@ -49,6 +49,7 @@ low = lambda s: s[:1].lower() + s[1:]
 dot = lambda s: s if s[-1] in ".?!…" else s + "."
 def tags(k, g, n, extra=None):
     t = W["tags"][k][g]; r = [t[(n + i * 3) % len(t)] for i in range(4)]; r = list(dict.fromkeys(r))
+    if k == "shop": r[2:] = [W["app_tag"][g][n % 2]] + r[2:3]  # сайты и приложения всегда вместе
     if extra: r = [extra] + r[:4]
     return " ".join("#" + x.replace(" ", "").replace("-", "").lower() for x in r)
 
@@ -78,7 +79,7 @@ def item(slot, n, force=None):
         i = pick(TP[g], c if slot != "story" else c, g, {"reel": 0, "post": 12, "story": 6}[slot]); T = TP[g][i]; cl = [f"{g}-{x}" for x in TC[i]]; w = W["word"][g][sd % 3]; out.update(id=f"t{i}")
         if slot == "reel" and c < len(CN[g]):  # ролик собран заранее: исходные фото магазина в открытый репозиторий не кладём
             C = CN[g][c]; out.update(id=f"cine{c}", spec=cine(g, c), file=f"reels/cine-{g}-{c}.mp4")
-            out["caption"] = "\n\n".join([dot(C[0]), " ".join(dot(x) for x in C[2:5]), dot(C[5]), W["wa2"][g], W["demo"][g], tags("shop", g, sd)]); return out
+            out["caption"] = "\n\n".join([dot(C[0]) + " " + W["cine_cap"][g][c], W["wa2"][g], W["demo"][g], tags("shop", g, sd)]); return out
         if slot == "reel": out["spec"] = dict(kind="clip", lang=g, seed=sd, pal=sd * 3 % 10, style=c % 3, hook=T[0], points=T[1:], clips=cl, end=e, word=w)
         elif slot == "post":
             S = [dict(t="full" if (q + c) % 2 == 0 else "phone", text=x, img=f"/fr/{cl[q]}/{[60, 120, 40, 150, 90][q]:03d}.jpg") for q, x in enumerate(T)] + [dict(t="end", end=e, img=f"/fr/{cl[4]}/160.jpg")]
