@@ -1,0 +1,247 @@
+{
+"coffee": [
+"a ceramic cup of cappuccino with latte art",
+"a glass of iced latte with layers of milk and coffee",
+"a kraft bag of roasted coffee beans"
+],
+"flowers": [
+"a lush bouquet of pink peonies wrapped in paper",
+"a bouquet of red tulips in a glass vase",
+"a bouquet of wild field flowers tied with ribbon"
+],
+"restaurant": [
+"a gourmet steak with rosemary on a dark plate",
+"a bowl of ramen with egg and greens",
+"a plate of fresh pasta with basil"
+],
+"bakery": [
+"a tall chocolate cake with berries",
+"a golden croissant",
+"a fruit tart with glossy strawberries"
+],
+"furniture": [
+"a curved beige boucle armchair",
+"a walnut wood dining chair",
+"a dark green velvet sofa"
+],
+"jewelry": [
+"a gold ring with a large diamond",
+"a pearl necklace",
+"a pair of emerald gold earrings"
+],
+"watches": [
+"a luxury steel wristwatch with blue dial",
+"a gold wristwatch with leather strap",
+"a black diver wristwatch"
+],
+"cosmetics": [
+"a frosted glass serum bottle with dropper",
+"a red lipstick with gold case, open",
+"a round jar of face cream with swirl texture"
+],
+"perfume": [
+"an amber glass perfume bottle",
+"a round black perfume bottle with gold cap",
+"a faceted clear perfume bottle with pink liquid"
+],
+"cars": [
+"a silver modern sports coupe car, three quarter view",
+"a futuristic black electric crossover concept car with smooth closed front and no badge, three quarter view",
+"a red classic convertible car, three quarter view"
+],
+"realty": [
+"a modern white villa with pool, architectural scale model",
+"a glass apartment tower, architectural scale model",
+"a cozy wooden cabin house, architectural scale model"
+],
+"travel": [
+"a miniature tropical island with palm trees and turquoise water, diorama",
+"a miniature snowy mountain with a cable car, diorama",
+"a miniature old european town, diorama"
+],
+"fitness": [
+"a black kettlebell",
+"a pair of chrome dumbbells",
+"a pair of running shoes, no logo"
+],
+"dental": [
+"a translucent model of a tooth",
+"a clear dental aligner",
+"a modern electric toothbrush, no logo"
+],
+"kids": [
+"a wooden toy train",
+"a plush teddy bear",
+"a yellow rubber duck"
+],
+"pets": [
+"a fluffy corgi puppy sitting",
+"a grey british cat sitting",
+"a leather dog collar with a gold tag"
+],
+"bikes": [
+"a matte black road bicycle, side view",
+"an orange mountain bicycle, side view",
+"a mint green city bicycle, side view"
+],
+"music": [
+"an acoustic guitar",
+"a black grand piano",
+"a red electric guitar"
+],
+"books": [
+"an open thick hardcover book lying flat with blank cream pages, seen from a low angle",
+"a stack of three linen bound books",
+"a leather bound book with gold edges"
+],
+"wine": [
+"a bottle of red wine, blank label",
+"a glass of white wine",
+"a bottle of champagne in an ice bucket, blank label"
+],
+"tea": [
+"a glass teapot with blooming flower tea",
+"a clay chinese teapot",
+"a ceramic matcha bowl with bright green matcha and a bamboo whisk"
+],
+"honey": [
+"a jar of golden honey with dipper",
+"a honeycomb dripping honey",
+"a jar of dark honey with walnuts"
+],
+"glasses": [
+"round gold eyeglasses",
+"black cat eye sunglasses",
+"transparent frame sunglasses"
+],
+"shoes": [
+"a white leather sneaker, no logo",
+"a brown leather chelsea boot",
+"a red high heel shoe"
+],
+"bags": [
+"a black leather handbag",
+"a tan leather backpack",
+"a green crocodile leather clutch"
+],
+"lighting": [
+"a brass designer floor lamp glowing",
+"a paper sphere pendant lamp glowing",
+"a red mushroom table lamp, switched on, warm glow"
+],
+"ceramics": [
+"a handmade speckled ceramic vase",
+"a stack of handmade ceramic plates",
+"a glazed blue ceramic mug"
+],
+"plants": [
+"a monstera plant in a white pot",
+"a small bonsai tree in a tray",
+"a tall cactus in a terracotta pot"
+],
+"sport": [
+"a boxing glove pair, red",
+"a tennis racket with ball",
+"a leather football, no logo"
+],
+"yacht": [
+"a white modern yacht, side view",
+"a classic wooden sailing boat, side view",
+"a small speed boat, side view"
+],
+"tools": [
+"a cordless power drill, no logo",
+"a chrome steel adjustable wrench",
+"an open metal toolbox with tools"
+],
+"kitchen": [
+"a copper cooking pot",
+"a red retro stand mixer, no logo",
+"a cast iron skillet"
+],
+"sushi": [
+"a wooden board with assorted sushi",
+"a salmon nigiri close view",
+"a bowl of poke with salmon and avocado"
+],
+"pizza": [
+"a pizza margherita, seen at an angle",
+"a slice of pizza with stretching cheese",
+"a pizza with prosciutto and arugula, seen at an angle"
+],
+"candles": [
+"a scented candle in amber glass, burning",
+"a sculptural twisted beeswax candle, burning",
+"three pillar candles, burning"
+],
+"gadgets": [
+"a retro mechanical keyboard, no logo",
+"a small bluetooth speaker in fabric, no logo",
+"a silver compact camera, no logo"
+],
+"construction": [
+"a yellow construction excavator, three quarter view",
+"a neat stack of red bricks with a trowel on top",
+"a yellow safety hard hat"
+],
+"appliances": [
+"a modern white front loading washing machine",
+"a retro mint green refrigerator",
+"a round black robot vacuum cleaner"
+],
+"phones": [
+"a modern smartphone with a colourful abstract wallpaper, three quarter view, no logo",
+"a thin silver laptop, open, abstract wallpaper, no logo",
+"a pair of black over ear wireless headphones"
+],
+"autoparts": [
+"a car tire on a shiny alloy wheel",
+"a chrome car engine block",
+"a red car shock absorber with coil spring"
+],
+"barber": [
+"a classic leather barber chair with chrome details",
+"a gold and black hair clipper",
+"a striped barber shop pole"
+],
+"beauty": [
+"three bottles of glossy nail polish in pink and red",
+"a rose gold hair dryer",
+"a set of makeup brushes in a glass cup"
+],
+"wedding": [
+"a white lace wedding dress on a mannequin",
+"a three tier white wedding cake with flowers",
+"a floral wedding arch with white roses"
+],
+"hotel": [
+"a plush blue velvet hotel lounge chair",
+"a tan leather travel suitcase",
+"a shiny brass hotel reception bell"
+],
+"doors": [
+"a closed solid oak front door with a round window and brass handle, complete door leaf, front view",
+"a white window with open shutters and a flower box",
+"a brass door handle"
+],
+"school": [
+"a colourful desk globe",
+"a white laboratory microscope",
+"a yellow school backpack with pencils in the pocket"
+],
+"grocery": [
+"a wooden crate full of fresh colourful vegetables",
+"a wheel of yellow cheese with a cut wedge",
+"a wicker basket of ripe fruit"
+],
+"logistics": [
+"a plain white cargo van without any badge or emblem, side view",
+"a stack of cardboard boxes",
+"an orange warehouse forklift"
+],
+"textile": [
+"a stack of folded knitted blankets in warm colours",
+"a velvet mustard cushion",
+"a rolled oriental carpet"
+]
+}

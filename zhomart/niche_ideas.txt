@@ -1,0 +1,49 @@
+coffee|Кофейня|Листаешь меню, и чашка наполняется прямо на экране|Кофехана|Мәзірді парақтасаң, кесе экранда толады|Coffee shop|Scroll the menu and the cup fills up on screen
+flowers|Цветы|Букет собирается из ваших касаний и заворачивается в бумагу|Гүл дүкені|Букет сіз басқан гүлден құралып, қағазға оралады|Florist|The bouquet builds itself from your taps and wraps in paper
+restaurant|Ресторан|Блюдо поворачивается, а пар идёт, пока выбираешь стол|Мейрамхана|Үстел таңдағанша тағам айналып, буы шығып тұрады|Restaurant|The dish turns and steams while you pick a table
+bakery|Кондитерская|Торт собирают слоями и сразу видят цену|Кондитер дүкені|Тортты қабаттап жинап, бағасын бірден көреді|Bakery|Customers stack the cake in layers and see the price at once
+furniture|Мебель|Кресло меняет ткань под пальцем и встаёт в вашу комнату|Жиһаз|Кресло саусақтың астында матасын ауыстырып, бөлмеңізге тұрады|Furniture|The armchair changes fabric under your finger and stands in your room
+jewelry|Украшения|Камень ловит свет, когда поворачиваешь телефон|Зергерлік бұйым|Телефонды бұрсаң, тас жарық шашады|Jewellery|The stone catches the light when you tilt the phone
+watches|Часы|Механизм раскладывается на детали и собирается обратно|Сағат|Механизм бөлшектерге жіктеліп, қайта жиналады|Watches|The movement comes apart and goes back together
+cosmetics|Косметика|Помада открывается, а оттенок сразу виден на коже|Косметика|Далап ашылып, реңкі теріде бірден көрінеді|Cosmetics|The lipstick opens and the shade shows on skin
+perfume|Парфюм|Аромат показан погодой: туман, дождь, жаркий вечер|Иіссу|Иіс ауа райымен көрсетіледі: тұман, жаңбыр, ыстық кеш|Perfume|The scent becomes weather: fog, rain, a hot night
+cars|Автосалон|Машина объезжает экран, а цвет меняется на ходу|Автосалон|Көлік экранды айналып өтіп, түсін жүріп бара жатып ауыстырады|Car dealer|The car drives around the screen and changes colour on the move
+realty|Недвижимость|Дом раскрывается по этажам, в окнах зажигается вечер|Жылжымайтын мүлік|Үй қабаттап ашылып, терезелеріне кеш түседі|Real estate|The house opens floor by floor and evening lights up the windows
+travel|Туры|Крутишь глобус, и страна поднимается объёмной картой|Саяхат|Глобусты айналдырсаң, ел көлемді карта болып көтеріледі|Travel|Spin the globe and a country rises as a 3D map
+fitness|Фитнес-клуб|Клиент выбирает цель, и зал перестраивается под неё|Фитнес-клуб|Клиент мақсатын таңдаса, зал соған қарай өзгереді|Fitness club|The client picks a goal and the gym rearranges for it
+dental|Стоматология|Улыбка до и после двигается под пальцем|Стоматология|Күлкінің дейінгі және кейінгі түрі саусаққа ілеседі|Dental clinic|The smile before and after moves under your finger
+kids|Детские товары|Игрушка оживает, пока ребёнок листает|Балалар тауары|Бала парақтағанда ойыншық тіріледі|Toys|The toy comes alive while the child scrolls
+pets|Зоомагазин|Щенок бежит за пальцем прямо к корзине|Зоодүкен|Күшік саусақтың соңынан себетке жүгіреді|Pet shop|A puppy chases your finger all the way to the cart
+bikes|Велосипеды|Велосипед собирают по деталям и слышат, как щёлкает передача|Велосипед|Велосипедті бөлшектеп жинап, берілістің сыртылын естиді|Bikes|Build the bike part by part and hear the gears click
+music|Музыкальный магазин|Струна звучит, если провести по ней пальцем|Музыка дүкені|Саусақпен жүргізсең, ішек үн шығарады|Music shop|Swipe a string and it plays
+books|Книги|Книга открывается и листается, а бумага гнётся|Кітап|Кітап ашылып, парақтары иіліп аударылады|Books|The book opens and its pages bend as they turn
+wine|Винотека|Бутылка наклоняется, и вино льётся в бокал|Шарап дүкені|Бөтелке еңкейіп, шарап бокалға құйылады|Wine shop|The bottle tilts and wine pours into the glass
+tea|Чай|Цветок раскрывается в чайнике, пока читаешь описание|Шай|Сипаттамасын оқығанша, шәйнекте гүл ашылады|Tea|A flower opens in the teapot while you read
+honey|Мёд и ферма|Мёд тянется за пальцем, как настоящий|Бал және ферма|Бал саусақтың соңынан шынайы созылады|Honey and farm|The honey stretches after your finger like the real thing
+glasses|Очки|Оправу примеряют камерой, не выходя из дома|Көзілдірік|Жақтауды үйден шықпай камерамен киіп көреді|Eyewear|Try the frame on with your camera at home
+shoes|Обувь|Кроссовок разлетается на слои и собирается в вашем цвете|Аяқ киім|Кроссовка қабаттарға ажырап, сіздің түсіңізбен жиналады|Shoes|The sneaker splits into layers and rebuilds in your colour
+bags|Сумки|Сумка открывается, и видно, что в неё помещается|Сөмке|Сөмке ашылып, ішіне не сиятыны көрінеді|Bags|The bag opens and shows what fits inside
+lighting|Светильники|Свайп выключает день, и лампа освещает комнату|Шамдар|Сырғытсаң, күн сөніп, шам бөлмені жарықтандырады|Lighting|One swipe turns off the day and the lamp lights the room
+ceramics|Керамика|Ваза рождается на гончарном круге под пальцем|Керамика|Құмыра саусақтың астында шарықта туады|Ceramics|The vase is thrown on the wheel under your finger
+plants|Растения|Росток вырастает, пока прокручиваешь уход|Өсімдік|Күтімін парақтағанша, өскін бой көтереді|Plants|The sprout grows while you scroll the care guide
+sport|Спорттовары|Мяч отскакивает от края экрана в корзину|Спорт тауары|Доп экран шетінен серпіліп, себетке түседі|Sports goods|The ball bounces off the edge of the screen into the cart
+yacht|Аренда яхт|Яхта идёт по карте, и меняется закат|Яхта жалдау|Яхта картамен жүзіп, күн батуы өзгереді|Yacht charter|The yacht sails the map and the sunset changes
+tools|Инструменты|Инструмент показывает работу, а не только фото|Құрал-сайман|Құрал суретін емес, жұмысын көрсетеді|Tools|The tool shows its work, not just its photo
+kitchen|Посуда|На сковороде жарится, пока выбираешь диаметр|Ыдыс-аяқ|Диаметрін таңдағанша, табада тамақ қуырылады|Cookware|Something sizzles in the pan while you choose the size
+sushi|Доставка еды|Сет собирают палочками, и он прыгает в пакет|Тамақ жеткізу|Сетті таяқшамен жинайды, ол пакетке секіреді|Food delivery|Pick the set with chopsticks and it jumps into the bag
+pizza|Пиццерия|Начинка падает на пиццу, и цена считается сама|Пиццерия|Салмасы пиццаға түсіп, бағасы өзі есептеледі|Pizzeria|Toppings drop onto the pizza and the price adds up
+candles|Свечи и декор|Свеча горит на экране и гаснет, если подуть|Шам және декор|Шам экранда жанып, үрлесең сөнеді|Candles and decor|The candle burns on screen and goes out when you blow
+gadgets|Электроника|Устройство разбирается на детали прямо в каталоге|Электроника|Құрылғы каталогтың ішінде бөлшектерге жіктеледі|Electronics|The device takes itself apart right in the catalogue
+construction|Стройка|Дом растёт по этажам, пока листаешь смету|Құрылыс|Сметаны парақтағанша, үй қабаттап өседі|Construction|The house rises floor by floor as you scroll the estimate
+appliances|Бытовая техника|Дверца открывается, барабан крутится, всё как вживую|Тұрмыстық техника|Есігі ашылып, барабаны айналады, шынайыдай|Home appliances|The door opens and the drum spins, just like in real life
+phones|Телефоны и ноутбуки|Гаджет разлетается на слои и собирается обратно|Телефон мен ноутбук|Гаджет қабаттарға бөлініп, қайта жиналады|Phones and laptops|The gadget flies apart into layers and comes back together
+autoparts|Автозапчасти|Выбираешь машину, и нужная деталь подсвечивается|Автобөлшектер|Көлікті таңдасаң, керек бөлшегі жарқырайды|Auto parts|Pick your car and the right part lights up
+barber|Барбершоп|Стрижка примеряется на фото до записи|Барбершоп|Жазылмай тұрып, шаш үлгісін фотода приміріп көреді|Barbershop|Try the haircut on a photo before you book
+beauty|Салон красоты|Лак меняет цвет под пальцем, а запись рядом|Сұлулық салоны|Лак саусақ астында түсін ауыстырады, жазылу да сол жерде|Beauty salon|The polish changes colour under your finger, booking is right there
+wedding|Свадьбы и праздники|Зал украшается у вас на глазах|Той және мерекелер|Зал көз алдыңызда безендіріледі|Weddings and events|The hall is decorated before your eyes
+hotel|Отель|Дверь номера открывается, и видно вид из окна|Қонақүй|Бөлме есігі ашылып, терезеден көрініс көрінеді|Hotel|The room door opens and you see the view from the window
+doors|Окна и двери|Дверь открывается и сразу встаёт в ваш проём|Терезе мен есік|Есік ашылып, бірден сіздің ойығыңызға тұрады|Windows and doors|The door swings open and fits into your doorway
+school|Курсы и школы|Урок начинается прямо на первом экране|Курстар мен мектептер|Сабақ бірінші экранның өзінде басталады|Courses and schools|The lesson starts right on the first screen
+grocery|Продукты|Корзина наполняется, и цена растёт честно, на глазах|Азық-түлік|Себет толған сайын бағасы көз алдыңызда өседі|Grocery|The basket fills up and the total grows before your eyes
+logistics|Доставка и грузы|Посылка едет по карте, и видно, где она сейчас|Жеткізу және жүк|Сәлемдеме картамен жүріп, қазір қайда екені көрінеді|Delivery and cargo|The parcel moves across the map and you see where it is
+textile|Текстиль для дома|Ткань ложится складками, когда ведёшь пальцем|Үй тоқымасы|Саусақпен жүргізсең, мата бүктеліп жатады|Home textiles|The fabric falls into folds as you move your finger

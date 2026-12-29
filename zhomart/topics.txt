@@ -1,0 +1,75 @@
+ru|Это не видео. Это магазин|Девушка на экране ждёт свайпа|Меняется наряд, а с ним погода|Понравилось, и вещь летит в пакет|Дальше обычная покупка: размер, доставка, оплата
+kk|Бұл видео емес. Бұл дүкен|Экрандағы қыз саусағыңызды күтіп тұр|Киімі ауысса, ауа райы да ауысады|Ұнаса, зат бірден пакетке ұшады|Ары қарай кәдімгі сауда: өлшем, жеткізу, төлем
+en|This is not a video. It is a shop|The girl on screen waits for your swipe|The outfit changes and so does the weather|Like it, and it flies into the bag|Then a normal checkout: size, delivery, payment
+ru|Ваш каталог листают или закрывают?|Обычный каталог: сто одинаковых карточек|Живой: вещь крутится, падает, меняет цвет|Человек играет и рассматривает дольше|А кнопка «купить» всегда под пальцем
+kk|Каталогыңызды қарай ма, әлде жаба сала ма?|Кәдімгі каталог: жүз бірдей карточка|Тірі каталог: зат айналады, түседі, түсін ауыстырады|Адам ойнап отырып, ұзағырақ қарайды|Ал «сатып алу» батырмасы әрдайым саусақ астында
+en|Do people browse your catalogue or close it?|A usual catalogue is a hundred identical cards|A living one spins, drops and changes colour|People play with it and look longer|And the buy button stays under the thumb
+ru|У конкурента такой же сайт, как у вас|Один шаблон, другая картинка|Клиент не помнит, где он был вчера|Мы рисуем сцену под ваш товар|Её узнают без логотипа
+kk|Бәсекелесіңіздің сайты сіздікімен бірдей|Шаблон біреу, суреті ғана басқа|Клиент кеше қайда кіргенін есіне түсірмейді|Біз тауарыңызға арнап көрініс жасаймыз|Оны логотипсіз-ақ таниды
+en|Your competitor has the same website as you|One template, another picture|Clients forget where they were yesterday|We design a scene around your product|People recognise it without the logo
+ru|Снег идёт, пока вы выбираете пальто|Каждый образ стоит в своей погоде|Дождь, листья, снег, вечерние огни|Так одежду понимают быстрее, чем по фото на белом|Для вашего товара придумаем свою погоду
+kk|Пальто таңдап жатқанда қар жауып тұрады|Әр образ өз ауа райында тұр|Жаңбыр, жапырақ, қар, кешкі шамдар|Ақ фондағы суреттен гөрі киім тез түсінікті болады|Сіздің тауарыңызға өз ауа райын ойлап табамыз
+en|It snows while you choose a coat|Every look stands in its own weather|Rain, leaves, snow, evening lights|You understand clothes faster than on a white background|We will invent a weather for your product
+ru|Сайт, который хочется потрогать|Свайпните, и наряд сменится вихрем|Крутите вешалку, как в бутике|Бросьте вещь в пакет пальцем|Всё это в обычном браузере, без установки
+kk|Қолмен ұстап көргің келетін сайт|Сырғытсаңыз, киім құйындай ауысады|Ілгішті бутиктегідей айналдырыңыз|Затты саусақпен пакетке тастаңыз|Бәрі кәдімгі браузерде, орнатусыз
+en|A website you want to touch|Swipe and the outfit changes in a whirl|Spin the rail like in a boutique|Drop a piece into the bag with your finger|All in a normal browser, nothing to install
+ru|Станьте первым в своей нише, у кого такое есть|Кофейня, цветы, часы, мебель, туры|У каждой ниши своя сцена и своё движение|Вы показываете товар, мы придумываем, как он оживёт|Сначала делаем первый экран, вы смотрите и решаете
+kk|Нишаңызда мұндайы бар алғашқы адам болыңыз|Кофехана, гүл, сағат, жиһаз, саяхат|Әр саланың өз көрінісі, өз қозғалысы бар|Сіз тауарды көрсетесіз, қалай тірілетінін біз ойлаймыз|Алдымен бірінші экранды жасаймыз, көріп шешесіз
+en|Be the first in your niche to have this|Coffee, flowers, watches, furniture, travel|Every niche gets its own scene and motion|You show the product, we work out how it comes alive|We build the first screen, you look and decide
+ru|Реклама привела клиента. А дальше?|Он открывает сайт и решает за пару секунд|Скучно, и рекламные деньги ушли зря|Первый экран должен сразу показать товар в деле|С него мы и начинаем
+kk|Жарнама клиентті әкелді. Ары қарай ше?|Ол сайтты ашып, бірер секундта шешеді|Қызықсыз болса, жарнама ақшасы босқа кетті|Бірінші экран тауарды бірден іс үстінде көрсетуі керек|Біз жұмысты содан бастаймыз
+en|The ad brought a client. Now what?|They open the site and decide in seconds|If it is dull, the ad money is gone|The first screen must show the product in action|That is where we start
+ru|Сайт или приложение? Можно и то и другое|Сайт открывается по ссылке сразу|Приложение остаётся на экране телефона|Общий каталог, общие заказы|Начать можно с одного и добавить второе
+kk|Сайт па, қосымша ма? Екеуі де болады|Сайт сілтемемен бірден ашылады|Қосымша телефон экранында қалады|Каталогы да, тапсырыстары да ортақ|Біреуінен бастап, екіншісін кейін қосуға болады
+en|A website or an app? You can have both|A website opens from a link at once|An app stays on the phone screen|One catalogue, one list of orders|Start with one and add the other later
+ru|Вешалка, которую можно крутить|Вещи висят по кругу, как в бутике|Крутите пальцем, ближняя выходит вперёд|Одно касание, и она в пакете|Так же можно крутить часы, букеты, вина
+kk|Айналдыруға болатын ілгіш|Заттар бутиктегідей шеңберде ілулі тұр|Саусақпен айналдырсаңыз, жақыны алға шығады|Бір бассаңыз, пакетте|Дәл солай сағатты, букетті, шарапты да айналдыруға болады
+en|A clothes rail you can spin|Pieces hang in a circle like in a boutique|Spin with a finger and the nearest comes forward|One tap and it is in the bag|Watches, bouquets and wine can spin the same way
+ru|Три языка и четыре валюты в одном магазине|Русский, казахский, английский|Тенге, рубли, евро, доллары|Переключаются одной кнопкой|Клиент платит в том, к чему привык
+kk|Бір дүкенде үш тіл, төрт валюта|Қазақша, орысша, ағылшынша|Теңге, рубль, еуро, доллар|Бәрі бір батырмамен ауысады|Клиент үйренген валютасын көреді
+en|Three languages, four currencies, one shop|English, Kazakh, Russian|Dollars, euros, tenge, roubles|One button switches it all|Clients see the money they are used to
+ru|Инстаграм продаёт. А где покупать?|В переписке клиент ждёт ответа|В магазине он выбирает сам, даже ночью|Ссылка в профиле ведёт прямо к товару|Переписка остаётся для вопросов
+kk|Инстаграм сатады. Ал қайдан сатып алады?|Хат жазысса, клиент жауап күтеді|Дүкенде ол түнде де өзі таңдайды|Профильдегі сілтеме бірден тауарға апарады|Хат тек сұрақтар үшін қалады
+en|Instagram sells. But where do people buy?|In chat the client waits for a reply|In a shop they choose alone, even at night|The link in your bio leads to the product|Chat is left for questions
+ru|Сделано для большого пальца|Главные кнопки внизу, под рукой|Смена товара свайпом, без мелких стрелок|Пакет с покупками всегда на виду|На компьютере работает мышью так же удобно
+kk|Бас бармаққа арнап жасалған|Негізгі батырмалар төменде, қол астында|Тауар сырғытумен ауысады, ұсақ көрсеткі жоқ|Сатып алған затыңыз салынған пакет көз алдында|Компьютерде тінтуірмен де ыңғайлы
+en|Made for the thumb|Main buttons at the bottom, within reach|Swipe to change the product, no tiny arrows|The bag is always in view|On a computer it works just as well with a mouse
+ru|Как заказать магазин будущего|Напишите, что продаёте, и пришлите фото|Мы предложим идею и покажем первый экран|Нравится, и собираем весь магазин|Проверяем на телефонах и отдаём вам
+kk|Болашақ дүкенге қалай тапсырыс береді|Не сататыныңызды жазып, фото жіберіңіз|Біз идея ұсынып, бірінші экранды көрсетеміз|Ұнаса, дүкенді толық жинаймыз|Телефондарда тексеріп, сізге береміз
+en|How to order a shop of the future|Tell us what you sell and send photos|We suggest an idea and show the first screen|If you like it, we build the whole shop|We test it on phones and hand it over
+ru|Нет хороших фото товара? Не страшно|Хватит снимков с телефона|Вырежем товар, поправим свет и цвет|Поставим его в красивое место|Товар останется тем же, что получит клиент
+kk|Тауардың жақсы суреті жоқ па? Оқасы жоқ|Телефонға түсірген сурет жетеді|Тауарды қиып алып, жарығы мен түсін түзетеміз|Әдемі орынға қоямыз|Клиент алатын зат дәл сол күйінде қалады
+en|No good product photos? Not a problem|Pictures from a phone will do|We cut the product out and fix light and colour|Then place it somewhere beautiful|It stays exactly what the client will receive
+ru|Пять признаков, что сайт пора менять|С телефона приходится увеличивать пальцами|Товар виден только после прокрутки|Клиенты спрашивают то, что написано на сайте|Вам самим неловко отправлять ссылку
+kk|Сайтты ауыстыру керегін білдіретін белгілер|Телефонда саусақпен үлкейтуге тура келеді|Тауар төмен түскенде ғана көрінеді|Клиент сайтта жазылғанды қайта сұрайды|Сілтемені жіберуге өзіңіз ұяласыз
+en|Signs your website is out of date|On a phone you have to pinch to read|The product shows up only after scrolling|Clients ask what the site already says|You feel awkward sending the link
+ru|Осень одним свайпом|Плащ, шарф, листья под ногами|Каждый кадр собран из живых слоёв|Листья летят перед девушкой и за ней|Поэтому картинка кажется глубокой
+kk|Бір сырғытсаң, күз келеді|Плащ, шарф, аяқ астында жапырақ|Әр кадр тірі қабаттардан жиналған|Жапырақ қыздың алдынан да, артынан да ұшады|Сондықтан сурет терең көрінеді
+en|Autumn in one swipe|A trench coat, a scarf, leaves underfoot|Every frame is built from living layers|Leaves fly in front of her and behind|That is why the picture feels deep
+ru|Весь образ одной кнопкой|Пальто, платье, сумка, обувь|Нажали, и всё по очереди летит в пакет|Не надо искать каждую вещь отдельно|Для ресторана так же собирается целый ужин
+kk|Бүкіл образ бір батырмамен|Пальто, көйлек, сөмке, аяқ киім|Бассаңыз, бәрі кезекпен пакетке ұшады|Әр затты бөлек іздеудің керегі жоқ|Мейрамханада бүкіл кешкі ас дәл осылай жиналады
+en|The whole look with one button|Coat, dress, bag, shoes|Tap, and they fly into the bag one by one|No hunting for each piece|A restaurant can serve a full dinner the same way
+ru|Красиво, но быстро ли? Да|Лёгкий движок вместо тяжёлого 3D|Картинки грузятся по одной и заранее|Слабому телефону сайт сам упрощает эффекты|Поэтому покупать удобно, а не только смотреть
+kk|Әдемі екен, жылдам ба? Иә|Ауыр 3D орнына жеңіл қозғалтқыш|Суреттер бір-бірлеп, алдын ала жүктеледі|Әлсіз телефонда сайт эффектіні өзі жеңілдетеді|Сондықтан қарап қана қоймай, сатып алу да ыңғайлы
+en|It is pretty, but is it fast? Yes|A light engine instead of heavy 3D|Pictures load one by one, ahead of time|On a weak phone the site simplifies its effects|So it is good for buying, not only for looking
+ru|Покупатель запоминает движение|Фото забывается, стоит пролистнуть|А пойманное платье или дождь в кадре остаются|Одна яркая сцена сильнее десяти баннеров|Какой будет ваша?
+kk|Сатып алушы қозғалысты есте сақтайды|Сурет парақтаған сәтте ұмытылады|Ал ұшқан көйлек пен кадрдағы жаңбыр есте қалады|Бір жарқын көрініс он баннерден күшті|Сіздікі қандай болады?
+en|People remember movement|A photo is gone with the next scroll|A flying dress or rain on the screen stays|One strong scene beats ten banners|What will yours be?
+ru|Витрина, которая работает ночью|Улица уже спит, а люди листают телефон|Магазин показывает, считает, принимает заказ|Утром вы видите готовый список|Без продавца в ночную смену
+kk|Түнде де жұмыс істейтін витрина|Көше ұйықтап жатыр, ал адамдар телефон парақтап отыр|Дүкен көрсетеді, есептейді, тапсырыс алады|Таңертең дайын тізімді көресіз|Түнгі ауысымға сатушы керек емес
+en|A shop window that works at night|The street is asleep, people scroll their phones|The shop shows, counts and takes the order|In the morning you see a ready list|No night shift needed
+ru|Любой товар может быть героем|Гайка, торт, квартира, курс|Главное найти его движение|Торт режется, квартира раскрывается, гайка крутится|Напишите нишу, и мы предложим идею
+kk|Кез келген тауар бас кейіпкер бола алады|Гайка, торт, пәтер, курс|Ең бастысы, оның қозғалысын табу|Торт кесіледі, пәтер ашылады, гайка айналады|Салаңызды жазыңыз, біз идея ұсынамыз
+en|Any product can be the hero|A bolt, a cake, a flat, a course|The trick is to find its movement|The cake is cut, the flat opens, the bolt turns|Tell us your niche and we will suggest an idea
+ru|Вечер, огни, красное платье|Фон двигается отдельно от девушки|Огни горят, волосы шевелит ветер|Человек задерживается, чтобы рассмотреть|И тут же видит цену и размер
+kk|Кеш, шамдар, қызыл көйлек|Фон қыздан бөлек қозғалады|Шамдар жанып, шашын жел тербейді|Адам қарап алу үшін кідіреді|Сол сәтте бағасы мен өлшемін көреді
+en|Evening, lights, a red dress|The background moves apart from the girl|Lights glow and the wind moves her hair|People stay to look closer|And see the price and size right there
+ru|Меню, прайс, каталог в PDF? Оживим|PDF на телефоне приходится растягивать|Живое меню показывает блюдо крупно|Цена меняется сразу для всех|Заказ приходит туда, где вам удобно
+kk|Мәзір, прайс, каталог PDF пе? Тірілтеміз|Телефонда PDF-ті созып қарауға тура келеді|Тірі мәзір тағамды ірі көрсетеді|Бағаны өзгертсеңіз, бәріне бірден өзгереді|Тапсырыс өзіңізге ыңғайлы жерге түседі
+en|Menu, price list, catalogue in PDF? Bring it to life|On a phone a PDF has to be stretched|A living menu shows the dish up close|Change a price once and everyone sees it|Orders arrive wherever suits you
+ru|Клиент сказал «вау» и нажал «купить»|Вау без кнопки это просто ролик|Кнопка без вау это просто шаблон|Мы соединяем оба|Сначала удивить, потом не мешать покупать
+kk|Клиент «мәссаған» деді де, «сатып алу» батырмасын басты|Батырмасыз әсер жай ролик|Әсерсіз батырма жай шаблон|Біз екеуін қосамыз|Алдымен таңғалдырамыз, сосын сатып алуға кедергі жасамаймыз
+en|The client said wow and tapped buy|Wow without a button is just a clip|A button without wow is just a template|We put the two together|Surprise first, then get out of the way
+ru|Что будет на вашем первом экране?|У Avelin это девушка и погода|У кофейни чашка, которая наполняется|У тура глобус, который крутится под пальцем|Напишите, чем занимаетесь, придумаем ваш
+kk|Сіздің бірінші экраныңызда не болады?|Avelin дүкенінде қыз бен ауа райы|Кофеханада толып жатқан кесе|Саяхат агенттігінде саусақпен айналатын глобус|Немен айналысатыныңызды жазыңыз, сіздікін ойлап табамыз
+en|What would your first screen show?|For Avelin it is a girl and the weather|For a coffee shop, a cup filling up|For travel, a globe turning under your finger|Tell us what you do and we will imagine yours

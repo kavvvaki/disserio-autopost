@@ -1,0 +1,541 @@
+{
+"coffee": {
+"cols": [
+"#88bbf2",
+"#b59af4",
+"#88f2c3"
+],
+"ink": "#14110d",
+"dot": "#1964b3",
+"ac": "#ec8313",
+"eink": "#14110d"
+},
+"flowers": {
+"cols": [
+"#104642",
+"#132653",
+"#124610"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec1323",
+"eink": "#ffffff"
+},
+"restaurant": {
+"cols": [
+"#88c8f2",
+"#a99af4",
+"#88f2b5"
+],
+"ink": "#14110d",
+"dot": "#1977b3",
+"ac": "#ec6813",
+"eink": "#14110d"
+},
+"bakery": {
+"cols": [
+"#88f0f2",
+"#91a4f3",
+"#88f28e"
+],
+"ink": "#14110d",
+"dot": "#19afb3",
+"ac": "#ec1813",
+"eink": "#ffffff"
+},
+"furniture": {
+"cols": [
+"#133053",
+"#281353",
+"#104630"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec8913",
+"eink": "#14110d"
+},
+"jewelry": {
+"cols": [
+"#75a6f0",
+"#b691f3",
+"#88f2cc"
+],
+"ink": "#14110d",
+"dot": "#1956b3",
+"ac": "#ec9613",
+"eink": "#14110d"
+},
+"watches": {
+"cols": [
+"#f2d388",
+"#bef288",
+"#88f2a4"
+],
+"ink": "#14110d",
+"dot": "#b38519",
+"ac": "#1353ec",
+"eink": "#ffffff"
+},
+"cosmetics": {
+"cols": [
+"#3c1353",
+"#1a4610",
+"#531913"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#9e13ec",
+"eink": "#ffffff"
+},
+"perfume": {
+"cols": [
+"#88b8f2",
+"#b191f3",
+"#51ecac"
+],
+"ink": "#14110d",
+"dot": "#195fb3",
+"ac": "#ec8a13",
+"eink": "#14110d"
+},
+"cars": {
+"cols": [
+"#88daf2",
+"#f288dc",
+"#ce88f2"
+],
+"ink": "#14110d",
+"dot": "#b31953",
+"ac": "#13bbec",
+"eink": "#14110d"
+},
+"realty": {
+"cols": [
+"#531332",
+"#104636",
+"#424010"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec137c",
+"eink": "#ffffff"
+},
+"travel": {
+"cols": [
+"#f288c0",
+"#f075ea",
+"#c291f3"
+],
+"ink": "#14110d",
+"dot": "#b3196b",
+"ac": "#13ec78",
+"eink": "#14110d"
+},
+"fitness": {
+"cols": [
+"#a39af4",
+"#d4f288",
+"#f288b8"
+],
+"ink": "#14110d",
+"dot": "#b36619",
+"ac": "#2913ec",
+"eink": "#ffffff"
+},
+"dental": {
+"cols": [
+"#532c13",
+"#104625",
+"#194610"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec6813",
+"eink": "#14110d"
+},
+"kids": {
+"cols": [
+"#88c7f2",
+"#aa9af4",
+"#88f2b6"
+],
+"ink": "#14110d",
+"dot": "#1975b3",
+"ac": "#ec6a13",
+"eink": "#14110d"
+},
+"pets": {
+"cols": [
+"#63a6ee",
+"#b59af4",
+"#88f2c3"
+],
+"ink": "#14110d",
+"dot": "#1964b3",
+"ac": "#ec8313",
+"eink": "#14110d"
+},
+"bikes": {
+"cols": [
+"#d5f288",
+"#bd91f3",
+"#f288d9"
+],
+"ink": "#14110d",
+"dot": "#194cb3",
+"ac": "#b2ec13",
+"eink": "#14110d"
+},
+"music": {
+"cols": [
+"#88b8f2",
+"#88e5f2",
+"#88f2c5"
+],
+"ink": "#14110d",
+"dot": "#1960b3",
+"ac": "#ec8813",
+"eink": "#14110d"
+},
+"books": {
+"cols": [
+"#75a7f0",
+"#b691f3",
+"#88f2cb"
+],
+"ink": "#14110d",
+"dot": "#1957b3",
+"ac": "#ec9513",
+"eink": "#14110d"
+},
+"wine": {
+"cols": [
+"#104643",
+"#132553",
+"#331353"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec1320",
+"eink": "#ffffff"
+},
+"tea": {
+"cols": [
+"#88c4f2",
+"#ad9af4",
+"#88f2ba"
+],
+"ink": "#14110d",
+"dot": "#1971b3",
+"ac": "#ec7013",
+"eink": "#14110d"
+},
+"honey": {
+"cols": [
+"#88c4f2",
+"#ad9af4",
+"#88f2ba"
+],
+"ink": "#14110d",
+"dot": "#1971b3",
+"ac": "#ec7013",
+"eink": "#14110d"
+},
+"glasses": {
+"cols": [
+"#75a7f0",
+"#88dff2",
+"#88f2cb"
+],
+"ink": "#14110d",
+"dot": "#1957b3",
+"ac": "#ec9513",
+"eink": "#14110d"
+},
+"shoes": {
+"cols": [
+"#f17ecd",
+"#88f2bc",
+"#f2d788"
+],
+"ink": "#14110d",
+"dot": "#46b319",
+"ac": "#ec13a8",
+"eink": "#ffffff"
+},
+"bags": {
+"cols": [
+"#b2f288",
+"#db88f2",
+"#88edf2"
+],
+"ink": "#14110d",
+"dot": "#1a19b3",
+"ac": "#69ec13",
+"eink": "#14110d"
+},
+"lighting": {
+"cols": [
+"#132f53",
+"#2a1353",
+"#104631"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec8f13",
+"eink": "#14110d"
+},
+"ceramics": {
+"cols": [
+"#f08c75",
+"#51b3ec",
+"#aff288"
+],
+"ink": "#14110d",
+"dot": "#19b373",
+"ac": "#ec3c13",
+"eink": "#ffffff"
+},
+"plants": {
+"cols": [
+"#d588f2",
+"#f288bc",
+"#88a0f2"
+],
+"ink": "#14110d",
+"dot": "#8919b3",
+"ac": "#4eec13",
+"eink": "#14110d"
+},
+"sport": {
+"cols": [
+"#104643",
+"#132553",
+"#124610"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec1321",
+"eink": "#ffffff"
+},
+"yacht": {
+"cols": [
+"#e2ec51",
+"#b09af4",
+"#f075ed"
+],
+"ink": "#14110d",
+"dot": "#196cb3",
+"ac": "#deec13",
+"eink": "#14110d"
+},
+"tools": {
+"cols": [
+"#88caf2",
+"#51ece4",
+"#88f2b3"
+],
+"ink": "#14110d",
+"dot": "#197ab3",
+"ac": "#ec6413",
+"eink": "#ffffff"
+},
+"kitchen": {
+"cols": [
+"#133953",
+"#1f1353",
+"#501353"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec6b13",
+"eink": "#14110d"
+},
+"sushi": {
+"cols": [
+"#88c3f2",
+"#ae9af4",
+"#88f2ba"
+],
+"ink": "#14110d",
+"dot": "#1970b3",
+"ac": "#ec7213",
+"eink": "#14110d"
+},
+"pizza": {
+"cols": [
+"#88c5f2",
+"#ac9af4",
+"#88f2b9"
+],
+"ink": "#14110d",
+"dot": "#1972b3",
+"ac": "#ec6f13",
+"eink": "#14110d"
+},
+"candles": {
+"cols": [
+"#133153",
+"#271353",
+"#104630"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec8813",
+"eink": "#14110d"
+},
+"gadgets": {
+"cols": [
+"#88f2de",
+"#dc88f2",
+"#ecc851"
+],
+"ink": "#14110d",
+"dot": "#b31992",
+"ac": "#13ecc3",
+"eink": "#14110d"
+},
+"construction": {
+"cols": [
+"#88acf2",
+"#bc91f3",
+"#88f2d2"
+],
+"ink": "#14110d",
+"dot": "#194eb3",
+"ac": "#eca213",
+"eink": "#14110d"
+},
+"appliances": {
+"cols": [
+"#2e4210",
+"#381353",
+"#53133c"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#96ec13",
+"eink": "#14110d"
+},
+"phones": {
+"cols": [
+"#88f2d5",
+"#88f2a8",
+"#b49af4"
+],
+"ink": "#14110d",
+"dot": "#19b389",
+"ac": "#ec134e",
+"eink": "#ffffff"
+},
+"autoparts": {
+"cols": [
+"#f2888a",
+"#8cf288",
+"#c5f288"
+],
+"ink": "#14110d",
+"dot": "#19b354",
+"ac": "#ec1317",
+"eink": "#ffffff"
+},
+"barber": {
+"cols": [
+"#134453",
+"#141353",
+"#10461f"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec4413",
+"eink": "#ffffff"
+},
+"beauty": {
+"cols": [
+"#51ecd4",
+"#75a3f0",
+"#94f288"
+],
+"ink": "#14110d",
+"dot": "#19b39b",
+"ac": "#ec1335",
+"eink": "#ffffff"
+},
+"wedding": {
+"cols": [
+"#ecd551",
+"#9d9af4",
+"#88f2a7"
+],
+"ink": "#14110d",
+"dot": "#198bb3",
+"ac": "#eccd13",
+"eink": "#14110d"
+},
+"hotel": {
+"cols": [
+"#533113",
+"#354210",
+"#531332"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#1385ec",
+"eink": "#ffffff"
+},
+"doors": {
+"cols": [
+"#88c0f2",
+"#51e5ec",
+"#88f2bd"
+],
+"ink": "#14110d",
+"dot": "#196bb3",
+"ac": "#ec7813",
+"eink": "#14110d"
+},
+"school": {
+"cols": [
+"#f288a5",
+"#f288d2",
+"#d988f2"
+],
+"ink": "#14110d",
+"dot": "#b31944",
+"ac": "#13ecb0",
+"eink": "#14110d"
+},
+"grocery": {
+"cols": [
+"#133253",
+"#261353",
+"#10462f"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec8413",
+"eink": "#14110d"
+},
+"logistics": {
+"cols": [
+"#ed885a",
+"#63a9ee",
+"#a2f288"
+],
+"ink": "#14110d",
+"dot": "#19b387",
+"ac": "#ec5713",
+"eink": "#ffffff"
+},
+"textile": {
+"cols": [
+"#88c1f2",
+"#b09af4",
+"#88f2bd"
+],
+"ink": "#14110d",
+"dot": "#196cb3",
+"ac": "#ec7713",
+"eink": "#14110d"
+}
+}
