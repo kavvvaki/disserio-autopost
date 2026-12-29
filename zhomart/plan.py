@@ -10,6 +10,16 @@ W, TX, DOC, PAL = J("words.json"), J("tx.json"), J("docs.json"), J("palettes.jso
 rd = lambda f: [l.rstrip("\n") for l in open(f"{H}/{f}", encoding="utf-8") if l.strip()]
 HK = {l.split("|")[0]: l.split("|")[1:] for l in rd("tx_hooks.txt")}; NI = {l.split("|")[0]: l.split("|")[1:] for l in rd("niche_ideas.txt")}
 TP = {g: [l.split("|")[1:] for l in rd("topics.txt") if l.startswith(g + "|")] for g in LG}; TC = [l.split(",") for l in rd("topic_clips.txt")]
+CN = {g: [l.split("|")[1:] for l in rd("cine.txt") if l.startswith(g + "|")] for g in LG}
+# рекламный монтаж: образ, место, погода на каждый удар; слово занимает 1, 1, 2, 1 и 3 доли
+CUT = [([20, 36, 2, 24, 3, 18, 41, 21, 12, 17], "hot frost cool blossom cold sea frost plaza cool plaza", "- snow leaf petal rain - snow - leaf -", [7, 8, 41], "blossom hot frost", "petal - snow", "#ff3d16", "#e4ff3a", [11, 5, 4, 10, 25, 26, 6, 9, 14, 16, 28, 1]),
+       ([41, 3, 27, 24, 7, 18, 10, 21, 15, 22], "frost cold cool cool blossom sea sea sea villa villa", "snow rain leaf leaf petal - - - - -", [36, 12, 20], "snowpark park hot", "snow leaf -", "#1b2cff", "#ffd400", [4, 26, 5, 7, 11, 31, 34, 14, 1, 10, 6, 28]),
+       ([5, 20, 8, 28, 17, 19, 31, 43, 24, 25], "night villa hotel night plaza cool park hot blossom night", "- - - - - leaf leaf - petal -", [24, 5, 39], "blossom night snowpark", "petal - snow", "#7a3cff", "#c8ff3d", [36, 18, 28, 19, 11, 40, 25, 7, 4, 10, 16, 5]),
+       ([21, 36, 23, 13, 26, 41, 15, 12, 38, 20], "sea snowpark sea plaza night frost villa park frost hot", "- snow - - - snow - leaf snow -", [21, 2, 37], "sea park snowpark", "- leaf snow", "#e0115f", "#7dfcff", [14, 26, 16, 6, 5, 38, 11, 9, 4, 1, 25, 10]),
+       ([11, 27, 6, 22, 40, 24, 3, 18, 35, 28], "plaza park blossom villa plaza blossom cold sea snowpark hotel", "- leaf petal - - petal rain - snow -", [16, 41, 8], "villa frost hot", "- snow -", "#00875a", "#ffb3ec", [3, 24, 10, 7, 26, 5, 22, 9, 11, 4, 1, 40])]
+def cine(g, k):
+    h, mo, l1, l2, l3, l4, l5, key = CN[g][k]; G, sc, fx, sg, ss, sf, c1, c2, it = CUT[k]; sc, fx, ss, sf = sc.split(), fx.split(), ss.split(), sf.split(); w = mo.split(); at = [0, 1, 2, 3, 4, 5, 5.5, 6, 6.5, 7]; wd = [w[0], w[1], w[2], w[2], w[3]] + [w[4]] * 5; f = lambda x: None if x == "-" else x
+    return dict(kind="cine", lang=g, seed=k * 3 + LG.index(g) + 5, music=k, hook=h, cuts=[[G[i], sc[i], f(fx[i]), at[i], wd[i]] for i in range(10)], swipes=[[sg[i], ss[i], f(sf[i])] for i in range(3)], night=[[3, "cold", "rain"], [5, "night", None], [28, "hotel", None], [3, "cold", "rain"], [25, "night", None]][k], items=it, l1=l1, l2=l2, l3=l3, l4=l4, l5=l5, orders=[126000, 73000, 199000, 150500, 87000], key=key, c1=c1, c2=c2)
 _o = random.Random(11); FN = sorted(TX); _o.shuffle(FN); FN.remove("merge-pdf"); FN.insert(0, "merge-pdf"); NN = sorted(NI); _o.shuffle(NN); NN.remove("coffee"); NN.insert(0, "coffee")
 MIX = ["topic", "niche", "topic", "niche", "niche"]
 SVC = {"realty", "dental", "fitness", "travel", "yacht", "cars", "restaurant"}  # здесь выбирают и записываются, пакет не нужен
@@ -30,8 +40,8 @@ def tags(k, g, n, extra=None):
     if extra: r = [extra] + r[:4]
     return " ".join("#" + x.replace(" ", "").replace("-", "").lower() for x in r)
 
-def item(slot, n):
-    k, g, c = kind(slot, n), lang(slot, n), count(slot, n); L = LG.index(g); sd = n * 3 + OFF[slot]; out = dict(slot=slot, n=n, kind=k, lang=g)
+def item(slot, n, force=None):
+    k, g, c = force or kind(slot, n), lang(slot, n), count(slot, n) + (20 if force else 0); L = LG.index(g); sd = n * 3 + OFF[slot]; out = dict(slot=slot, n=n, kind=k, lang=g)
     if k == "tx":
         i = pick(FN, c, g, {"reel": 0, "post": 21, "story": 10}[slot]); f = FN[i]; t = TX[f][g]; rep = c // len(FN); v = {"reel": rep % 2, "post": (rep + 1) % 2, "story": 0}[slot]; hook = HK[f][L * 2 + v]
         out.update(id=f); base = dict(src="tx", id=f, lang=g, seed=sd, pal=sd * 7 % 10, doc=DOC.get(f, {}).get(g))
@@ -52,6 +62,9 @@ def item(slot, n):
     e = W["end"][g][(c + n) % 5]; cta = W["cta"][g][(c * 3 + sd) % 10]
     if k == "topic":
         i = pick(TP[g], c if slot != "story" else c, g, {"reel": 0, "post": 12, "story": 6}[slot]); T = TP[g][i]; cl = [f"{g}-{x}" for x in TC[i]]; w = W["word"][g][sd % 3]; out.update(id=f"t{i}")
+        if slot == "reel" and c < len(CN[g]):  # ролик собран заранее: исходные фото магазина в открытый репозиторий не кладём
+            C = CN[g][c]; out.update(id=f"cine{c}", spec=cine(g, c), file=f"reels/cine-{g}-{c}.mp4")
+            out["caption"] = "\n\n".join([dot(C[0]), " ".join(dot(x) for x in C[2:5]), dot(C[5]), W["wa2"][g], W["demo"][g], tags("shop", g, sd)]); return out
         if slot == "reel": out["spec"] = dict(kind="clip", lang=g, seed=sd, pal=sd * 3 % 10, style=c % 3, hook=T[0], points=T[1:], clips=cl, end=e, word=w)
         elif slot == "post":
             S = [dict(t="full" if (q + c) % 2 == 0 else "phone", text=x, img=f"/fr/{cl[q]}/{[60, 120, 40, 150, 90][q]:03d}.jpg") for q, x in enumerate(T)] + [dict(t="end", end=e, img=f"/fr/{cl[4]}/160.jpg")]

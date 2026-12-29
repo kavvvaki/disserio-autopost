@@ -35,7 +35,7 @@ jobs:
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --silent playwright
           if C=$(command -v google-chrome); then echo "CHROME=$C" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
-          cd "$GITHUB_WORKSPACE" && git archive FETCH_HEAD clips | tar -x -C zhomart/media
+          cd "$GITHUB_WORKSPACE" && git archive FETCH_HEAD clips reels | tar -x -C zhomart/media
       - name: Пробная сборка
         if: github.event_name == 'push' || github.event.inputs.dry != ''
         run: python3 zhomart/publish.py dry "${DRY:-0}"

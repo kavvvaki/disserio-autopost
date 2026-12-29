@@ -6,6 +6,10 @@ H = os.path.dirname(os.path.abspath(__file__))
 def make(slot, n, out):
     os.makedirs(out, exist_ok=True); x = plan.item(slot, n); run = lambda spec, dst: subprocess.run(["node", H + "/render.mjs", spec, dst], check=True)
     def sp(d, name): f = f"{out}/{name}.json"; json.dump(d, open(f, "w"), ensure_ascii=False); return f
+    if x.get("file"):
+        f = f"{os.getenv('ZH_MEDIA', H + '/media')}/{x['file']}"
+        if os.path.exists(f): return [f], x["caption"], 2.7, x
+        print("нет готового ролика", x["file"], "беру нишу"); x = plan.item(slot, n, "niche")
     if slot == "reel":
         dst = f"{out}/reel-{n:03d}.mp4"; run(sp(x["spec"], f"reel-{n:03d}"), dst); m = json.load(open(dst + ".json")); return [dst], x["caption"], m["cover"], x
     fs = []
