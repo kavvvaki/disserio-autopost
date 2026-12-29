@@ -8228,5 +8228,303 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "kursovoy-proekt-s-chertezhami-trebovaniya-vuza-tipichnye-oshibki-i-che",
+  "svc": "kursovaya",
+  "topic": "курсовой проект с чертежами и требования вуза: на что обратить внимание",
+  "ai": "groq/openai/gpt-oss-120b",
+  "ru": {
+   "slug": "kursovoy-proekt-s-chertezhami-trebovaniya-vuza-tipichnye-oshibki-i-che",
+   "svc": "kursovaya",
+   "title": "Курсовой проект с чертежами: требования вуза, типичные ошибки и чек‑лист",
+   "desc": "Практические рекомендации по подготовке курсового проекта с чертежами: планирование, требования вуза, типичные ошибки, чек‑лист для сдачи.",
+   "sec": [
+    [
+     "Планирование курсового проекта с чертежами",
+     [
+      "Первый шаг – чётко сформулировать цель и объект исследования. Определите, какие чертежи нужны для визуализации решений: схемы, планы, графики. Согласуйте тему с научным руководителем, уточните объём и уровень детализации.",
+      "Составьте календарный план: подбор программного обеспечения (AutoCAD, SolidWorks, Visio), сбор исходных данных, этапы разработки чертежей и написания текста. Включите буферные дни для исправлений после консультаций.",
+      "Не откладывайте работу над чертежами до последнего месяца. Их подготовка требует времени на проверку масштабов, согласование условных обозначений и подготовку файлов к печати."
+     ],
+     [
+      "Определить набор чертежей, необходимых для проекта.",
+      "Утвердить масштаб и условные обозначения с руководителем.",
+      "Составить расписание с контрольными точками.",
+      "Выбрать программное обеспечение и подготовить шаблоны.",
+      "Запланировать время на проверку и правки."
+     ]
+    ],
+    [
+     "Требования вуза к оформлению чертежей",
+     [
+      "Большинство вузов предъявляют одинаковые требования к графическим материалам: единый масштаб, чёткие линии разного типа (сплошные, пунктирные), подписи шрифтом не менее 10 пт, номера чертежей в виде «Рис. 1», «Рис. 2».",
+      "Обязательно указывайте источник данных, если чертёж построен на основе сторонних исследований. При необходимости добавьте легенду, поясняющую условные знаки.",
+      "Для печати используйте формат PDF/A, сохраняющий векторные элементы. При сдаче в электронном виде проверьте, что файлы открываются без установки дополнительного ПО."
+     ],
+     [
+      "Единый масштаб (обычно 1:50, 1:100).",
+      "Линии разных типов согласно ГОСТ 2.105.",
+      "Подписи шрифтом не менее 10 пт, без жирного начертания.",
+      "Нумерация рисунков и наличие листа с перечнем чертежей.",
+      "Экспорт в PDF/A без растровых изображений."
+     ]
+    ],
+    [
+     "Типичные ошибки при подготовке чертежей",
+     [
+      "Самая распространённая ошибка – отсутствие масштаба или его несоответствие в разных чертежах. Это делает проект непроверяемым и часто приводит к отклонению.",
+      "Низкое разрешение сканированных схем приводит к размытым линиям, что усложняет чтение. Лучше использовать векторные файлы.",
+      "Пропуск подписи осей, легенд и источников информации часто вызывает вопросы на защите."
+     ],
+     [
+      "Отсутствие масштаба или его изменение в середине чертежа.",
+      "Использование растровых изображений вместо векторных.",
+      "Недостаточная детализация подписи и отсутствующая легенда.",
+      "Несоответствие шрифтов и размеров в разных чертежах.",
+      "Отсутствие списка использованных источников."
+     ]
+    ],
+    [
+     "Как правильно оформить текстовую часть",
+     [
+      "Текстовая часть должна включать введение, постановку задачи, методы, результаты, выводы и список использованных источников. При работе над экономическим проектом часто требуется «курсовая по экономике помощь» – в этом случае особое внимание уделяется корректности расчётов и ссылок на нормативные документы.",
+      "Если возникают затруднения, обратитесь за «курсовая работа консультация» к преподавателю или к проверенному источнику. Не копируйте готовый текст – адаптируйте материал под ваш проект.",
+      "Оформляйте библиографию согласно требованиям вуза (ГОСТ 7.0‑5) и проверяйте цитаты на оригинальность."
+     ],
+     [
+      "Структурировать работу по стандартному плану.",
+      "Проверить корректность расчётов и формул.",
+      "Оформить список литературы в соответствии с ГОСТ.",
+      "Использовать единый стиль заголовков и нумерацию.",
+      "Проверить текст на плагиат перед сдачей."
+     ]
+    ],
+    [
+     "Этапы проверки и сдачи проекта",
+     [
+      "Перед сдачей выполните три уровня проверки: собственный просмотр, проверка коллегой или старшим студентом, и финальная проверка научным руководителем. На этапе «консультации по заданиям и ргр срочно Томск» студенты часто используют быстрые онлайн‑консультации, но важно убедиться, что полученные правки соответствуют требованиям вуза.",
+      "После получения замечаний исправьте чертежи и текст, обновите список литературы и подготовьте финальный пакет файлов. При необходимости оформите сопроводительное письмо с указанием всех изменений."
+     ],
+     [
+      "Самостоятельный просмотр всех разделов проекта.",
+      "Проверка чертежей на соответствие требованиям вуза.",
+      "Получение обратной связи от научного руководителя.",
+      "Внесение исправлений и подготовка финального PDF‑пакета.",
+      "Сдача проекта через электронную систему университета."
+     ]
+    ],
+    [
+     "Краткий чек‑лист перед защитой",
+     [
+      "Последний шаг – быстро проверить, что всё готово к защите. Чек‑лист поможет убедиться, что ни один обязательный элемент не был упущен."
+     ],
+     [
+      "Все чертежи имеют указанный масштаб и подписи.",
+      "Файлы чертежей сохранены в PDF/A без растровых компонентов.",
+      "Текстовая часть содержит все разделы и список литературы.",
+      "Номера рисунков и таблиц последовательны и указаны в перечне.",
+      "Проверка на плагиат завершена, процент оригинальности соответствует требованиям.",
+      "Подготовлен презентационный материал (если требуется).",
+      "Собран пакет файлов согласно инструкции вуза."
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "slug": "kursovoy-proekt-s-chertezhami-trebovaniya-vuza-tipichnye-oshibki-i-che",
+   "svc": "kursovaya",
+   "title": "Course Project with Technical Drawings: University Requirements, Common Pitfalls, and a Checklist",
+   "desc": "Practical guidelines for preparing a course project with technical drawings: planning, university requirements, common mistakes, and a submission checklist.",
+   "sec": [
+    [
+     "Planning a Course Project with Technical Drawings",
+     [
+      "The first step is to clearly define the goal and the object of study. Determine which drawings are needed to visualize the solutions: schematics, blueprints, or graphs. Agree on the topic with your academic supervisor and clarify the scope and level of detail.",
+      "Create a schedule: software selection (AutoCAD, SolidWorks, Visio), gathering initial data, stages of drafting, and writing the text. Include buffer days for revisions following consultations.",
+      "Do not postpone working on the drawings until the last month. Their preparation takes time to check scales, harmonize conventional symbols, and prepare files for printing."
+     ],
+     [
+      "Determine the set of drawings required for the project.",
+      "Approve the scale and conventional symbols with the supervisor.",
+      "Create a schedule with key milestones.",
+      "Select software and prepare templates.",
+      "Allocate time for review and revisions."
+     ]
+    ],
+    [
+     "University Requirements for Drawing Formatting",
+     [
+      "Most universities impose uniform requirements for graphic materials: a consistent scale, clear lines of various types (solid, dashed), labels in fonts of at least 10 pt, and drawing numbers designated as 'Fig. 1', 'Fig. 2'.",
+      "Be sure to indicate the data source if the drawing is based on external research. If necessary, add a legend explaining the conventional symbols.",
+      "For printing, use the PDF/A format, which preserves vector elements. When submitting electronically, verify that the files open without requiring additional software installation."
+     ],
+     [
+      "Consistent scale (typically 1:50, 1:100).",
+      "Various line types in accordance with GOST 2.105.",
+      "Labels in fonts of at least 10 pt, non-bold.",
+      "Figure numbering and the presence of a drawing list sheet.",
+      "Export to PDF/A without raster images."
+     ]
+    ],
+    [
+     "Common Mistakes in Drawing Preparation",
+     [
+      "The most common mistake is the absence of a scale or inconsistency of scale across different drawings. This makes the project unverifiable and often leads to rejection.",
+      "Low-resolution scanned schematics result in blurred lines, making them difficult to read. It is preferable to use vector files.",
+      "Omitting axis labels, legends, and information sources frequently raises questions during the defense."
+     ],
+     [
+      "Absence of scale or its alteration midway through the drawing.",
+      "Using raster images instead of vector ones.",
+      "Insufficient detail in labels and missing legends.",
+      "Inconsistency in fonts and sizes across different drawings.",
+      "Absence of a list of references."
+     ]
+    ],
+    [
+     "Proper Formatting of the Text Section",
+     [
+      "The text section must include an introduction, problem statement, methodology, results, conclusions, and a list of references. When working on an economics project, assistance is often required—in this case, special attention is paid to the accuracy of calculations and references to regulatory documents.",
+      "If difficulties arise, consult an instructor or a trusted source. Do not copy ready-made text; adapt the material to your project.",
+      "Format the bibliography according to university requirements (GOST 7.0-5) and check citations for originality."
+     ],
+     [
+      "Structure the work according to a standard plan.",
+      "Verify the correctness of calculations and formulas.",
+      "Format the reference list in accordance with GOST.",
+      "Use a consistent heading style and numbering system.",
+      "Check the text for plagiarism before submission."
+     ]
+    ],
+    [
+     "Project Verification and Submission Stages",
+     [
+      "Prior to submission, perform a three-tier review: self-review, review by a peer or senior student, and final review by the academic supervisor. During urgent assignment consultations, students often rely on quick online advice, but it is essential to ensure that the received edits meet university standards.",
+      "Upon receiving feedback, revise the drawings and text, update the reference list, and prepare the final package of files. If necessary, draft a cover letter detailing all modifications."
+     ],
+     [
+      "Independent review of all project sections.",
+      "Verification of drawings for compliance with university requirements.",
+      "Obtaining feedback from the academic supervisor.",
+      "Implementing corrections and preparing the final PDF package.",
+      "Submitting the project via the university's electronic system."
+     ]
+    ],
+    [
+     "Pre-Defense Quick Checklist",
+     [
+      "The final step is to quickly verify that everything is ready for the defense. This checklist helps ensure that no mandatory element has been overlooked."
+     ],
+     [
+      "All drawings feature the specified scale and labels.",
+      "Drawing files are saved in PDF/A format without raster components.",
+      "The text section contains all sections and the reference list.",
+      "Figure and table numbers are sequential and listed in the table of contents.",
+      "Plagiarism check is completed, and the originality percentage meets requirements.",
+      "Presentation materials are prepared (if required).",
+      "The file package is assembled according to university guidelines."
+     ]
+    ]
+   ]
+  },
+  "kk": {
+   "slug": "kursovoy-proekt-s-chertezhami-trebovaniya-vuza-tipichnye-oshibki-i-che",
+   "svc": "kursovaya",
+   "title": "Сызбалары бар курстық жоба: жоғары оқу орнының талаптары, жиі кездесетін қателер және чек-парақ",
+   "desc": "Сызбалары бар курстық жобаны дайындау бойынша практикалық ұсыныстар: жоспарлау, жоғары оқу орнының талаптары, жиі кездесетін қателер, тапсыруға арналған чек-парақ.",
+   "sec": [
+    [
+     "Сызбалары бар курстық жобаны жоспарлау",
+     [
+      "Бірінші қадам – мақсат пен зерттеу обьектісін нақты тұжырымдау. Шешімдерді визуализациялау үшін қандай сызбалар қажет екенін анықтаңыз: сызбалар, жоспарлар, графиктер. Тақырыпты ғылыми жетекшімен келісіп, көлемі мен детальдану деңгейін нақтылаңыз.",
+      "Күнтізбелік жоспар жасаңыз: бағдарламалық қамтамасыз етуді таңдау (AutoCAD, SolidWorks, Visio), бастапқы деректерді жинау, сызбаларды әзірлеу және мәтінді жазу кезеңдері. Кеңес алғаннан кейін түзетулер енгізуге арналған резервтік күндерді қосыңыз.",
+      "Сызбалармен жұмысты соңғы айға қалдырмаңыз. Оларды дайындау масштабтарды тексеруге, шартты белгілерді келісуге және файлдарды басып шығаруға дайындауға уақытты талап етеді."
+     ],
+     [
+      "Жобаға қажетті сызбалар жиынтығын анықтау.",
+      "Жетекшімен масштаб пен шартты белгілерді бекіту.",
+      "Бақылау нүктелері бар кесте құру.",
+      "Бағдарламалық қамтамасыз етілімді таңдау және үлгілерді дайындау.",
+      "Тексеруге және түзетулерге уақыт жоспарлау."
+     ]
+    ],
+    [
+     "Жоғары оқу орнының сызбаларды рәсімдеуге қойылатын талаптары",
+     [
+      "ЖОО көпшілігі графикалық материалдарға бірдей талаптар қояды: бірыңғай масштаб, әртүрлі типтегі анық сызықтар (тұтас, үзілісті), 10 пт-тан кем емес қаріппен жазылған жазулар, «1-сур.», «2-сур.» түріндегі сызба нөмірлері.",
+      "Егер сызба басқа зерттеулер негізінде салынған болса, деректер көзін міндетті түрде көрсетіңіз. Қажет болған жағдайда шартты белгілерді түсіндіретін аңызды қосыңыз.",
+      "Басып шығару үшін векторлық элементтерді сақтайтын PDF/A форматын пайдаланыңыз. Электронды түрде тапсырған кезде файлдардың қосымша БҚ орнатпай ашылатынын тексеріңіз."
+     ],
+     [
+      "Бірыңғай масштаб (әдетте 1:50, 1:100).",
+      "МСТ (ГОСТ) 2.105 сәйкес әртүрлі типтегі сызықтар.",
+      "Қалың жазусыз, 10 пт-тан кем емес қаріппен жазылған атаулар.",
+      "Суреттерді нөмірлеу және сызбалар тізімі бар парақтың болуы.",
+      "Растрлық кескіндерсіз PDF/A форматына экспорттау."
+     ]
+    ],
+    [
+     "Сызбаларды дайындау кезіндегі жиі кездесетін қателер",
+     [
+      "Ең көп тараған қате – масштаждың болмауы немесе оның әртүрлі сызбаларда сәйкес келмеуі. Бұл жобаны тексеруді қиындатады және көбінесе қабылданбауына әкеледі.",
+      "Сканерленген сызбалардың төмен ажыратымдылығы сызықтардың бұлдыр болуына әкеледі, бұл оқылуын қиындатады. Векторлық файлдарды пайдаланған дұрыс.",
+      "Осьтердің, аңыздардың және ақпарат көздерінің атауын көрсетпеу қорғау кезінде көбінесе сұрақтар туындатады."
+     ],
+     [
+      "Масштабтың болмауы немесе оның сызба ортасында өзгеруі.",
+      "Векторлық кескіндердің орнына растрлық кескіндерді пайдалану.",
+      "Атаудың жеткіліксіз детальдануы және аңыздың болмауы.",
+      "Әртүрлі сызбалардағы қаріптер мен өлшемдердің сәйкес келмеуі.",
+      "Пайдаланылған дереккөздер тізімінің болмауы."
+     ]
+    ],
+    [
+     "Мәтіндік бөлікті қалай дұрыс рәсімдеу керек",
+     [
+      "Мәтіндік бөлік кіріспеден, тапсырманы қоюдан, әдістерден, нәтижелерден, қорытындылардан және пайдаланылған дереккөздер тізімінен тұруы тиіс. Экономикалық жобамен жұмыс істеген кезде көбінесе «экономика бойынша курстық көмек» қажет болады – бұл жағдайда есептеулердің дұрыстығына және нормативтік құжаттарға сілтемелерге ерекше назар аударылады.",
+      "Егер қиындықтар туындаса, оқытушыға немесе тексерілген дереккөзге «курстық жұмыс бойынша кеңес» алу үшін хабарласыңыз. Дайын мәтінді көшірмеңіз – материалды өз жобаңызға бейімдеңіз.",
+      "Библиографияны ЖОО талаптарына сәйкес рәсімдеңіз (ГОСТ 7.0-5) және дәйөздерді түпнұсқалыққа тексеріңіз."
+     ],
+     [
+      "Жұмысты стандартты жоспар бойынша құрылымдау.",
+      "Есептеулер мен формулалардың дұрыстығын тексеру.",
+      "Әдебиеттер тізімін МСТ сәйкес рәсімдеу.",
+      "Тақырыптардың бірыңғай стилі мен нөмірленуін пайдалану.",
+      "Тапсырмас бұрын мәтінді плагиатқа тексеру."
+     ]
+    ],
+    [
+     "Жобаны тексеру және тапсыру кезеңдері",
+     [
+      "Тапсырмас бұрын тексерудің үш деңгейін орындаңыз: өзіндік қарап шығу, әріптестің немесе жоғары курс студентінің тексеруі және ғылыми жетекшінің соңғы тексеруі. «Тапсырмалар мен есептеу-графикалық жұмыстар бойынша шұғыл кеңес Томск» кезеңінде студенттер жиі жылдам онлайн-кеңестерді пайдаланады, бірақ алынған түзетулердің ЖОО талаптарына сәйкес келетініне көз жеткізу маңызды.",
+      "Ескертулерді алғаннан кейін сызбалар мен мәтінді түзетіңіз, әдебиеттер тізімін жаңартыңыз және файлдардың соңғы жиынтығын дайындаңыз. Қажет болған жағдайда барлық өзгерістерді көрсете отырып, ілеспе хат рәсімдеңіз."
+     ],
+     [
+      "Жобаның барлық бөлімдерін өз бетінше қарап шығу.",
+      "Сызбаларды ЖОО талаптарына сәйкестігіне тексеру.",
+      "Ғылыми жетекшіден кері байланыс алу.",
+      "Түзетулер енгізу және соңғы PDF пакетін дайындау.",
+      "Жобаны университеттің электрондық жүйесі арқылы тапсыру."
+     ]
+    ],
+    [
+     "Қорғау алдындағы қысқаша чек-парақ",
+     [
+      "Соңғы қадам – бәрінің қорғауға дайын екенін жылдам тексеру. Чек-парақ ешбір міндетті элементтің назардан тыс қалмағанына көз жеткізуге көмектеседі."
+     ],
+     [
+      "Барлық сызбаларда көрсетілген масштаб пен атаулар бар.",
+      "Сызба файлдары растрлық компоненттерсіз PDF/A форматында сақталған.",
+      "Мәтіндік бөлік барлық бөлімдер мен әдебиеттер тізімін қамтиды.",
+      "Суреттер мен кестелердің нөмірлері бірізді және тізімде көрсетілген.",
+      "Плагиатқа тексеру аяқталды, түпнұсқалық пайызы талаптарға сай.",
+      "Презентация материалы дайындалды (егер қажет болса).",
+      "Файлдар пакеті ЖОО нұсқауына сәйкес жиналды."
+     ]
+    ]
+   ]
+  }
  }
 ]
