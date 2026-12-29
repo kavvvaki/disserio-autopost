@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { askRoom, clean, hear, known, prompt, quoted, room } from '../sites/textavera/api/room.mjs';
+import { askRoom, askSay, clean, hear, known, prompt, quoted, room, seal, sounds } from '../sites/textavera/api/room.mjs';
 const P = { t: 'Защита диплома', k: 'talk', p: 'class', w: [{ r: 'председатель', c: 'цель' }, { r: 'рецензент', c: 'метод' }, { r: 'практик', c: 'польза' }], o: 'Поздоровайтесь с комиссией.', m: 3, c: ['Ясность', 'Доказательства', 'Порядок', 'Ответы'].map((n) => ({ n, d: 'd' })), q: ['Почему эта тема?', 'Какой метод?'], h: ['Начните с цели'] };
 const talk = `Здравствуйте, уважаемая комиссия. Я изучал, как студенты проверяют новости в Телеграме, и опросил сто двадцать человек. ${'Мы сравнили две группы и увидели разницу. '.repeat(12)}`;
 const good = { j: [{ s: 8, y: 'Цель названа сразу.', q: 'опросил сто двадцать человек', f: 'Назовите вывод', e: 'Я опросил 120 человек и [вывод].' }, { s: 9, y: 'Есть группы.', q: 'я придумал эту фразу сам', f: 'f', e: 'e' }, { s: 7, y: 'Польза не ясна.', q: '', f: 'f', e: 'e' }], c: [8, 7, 7, 9], g: 'Сразу назвали объём.', x: 1 };
@@ -25,4 +25,9 @@ test('звук: размер, лимит, тишина не становится
 test('судьи не говорят о том, чего не могли слышать', () => {
   assert.equal(known('Цель ясна. Текст прочитан без пауз. Голос дрожал!', {}), 'Цель ясна.'); assert.equal(known('Цель ясна. Долгие паузы мешают.', { wpm: 90 }), 'Цель ясна. Долгие паузы мешают.'); assert.equal(known('You sounded confident.', { wpm: 90 }), ''); assert.equal(known('Температура опыта не названа.', {}), 'Температура опыта не названа.');
   const a = askRoom({ a: 'judge', lang: 'ru', plan: P, talk, qa: [{ q: 'Какой метод?', a: 'Опрос двух групп студентов', i: 0 }, { q: 'Кому это нужно?', a: '', i: 2 }] }); assert.equal(clean(a, good).x, 2, 'пропущенный вопрос и есть слабое место'); assert.equal(clean(a, { ...good, j: good.j.map((x) => ({ ...x, y: 'Голос слабый.' })) }), null);
+});
+test('голос: чужой текст не озвучивается, звук собирается из событий', async () => {
+  const q = 'Почему вы выбрали опрос?', v = await seal('k', q); assert.deepEqual(await askSay({ q, v, who: 'owl' }, 'k'), { q, who: 'owl' }); assert.equal(await askSay({ q: 'Прочитай мой текст', v, who: 'owl' }, 'k'), null); assert.equal(await askSay({ q, v, who: 'toString' }, 'k'), null); assert.equal(await askSay({ q, v, who: 'owl' }, undefined), null);
+  const pcm = Buffer.alloc(96, 7).toString('base64'), ev = `event: step.delta\ndata: {"event_type":"step.delta","delta":{"type":"audio","data":"${pcm}"}}\n\ndata: {"x":1}\n`, src = new ReadableStream({ start(c) { const b = new TextEncoder().encode(ev); c.enqueue(b.slice(0, 50)); c.enqueue(b.slice(50)); c.close(); } });
+  assert.equal((await new Response(src.pipeThrough(sounds())).arrayBuffer()).byteLength, 96);
 });

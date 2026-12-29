@@ -15,7 +15,7 @@ PAGES = [""] + TT.TOOLS   # готовые инструменты подгото
 OWN_PAGES = True
 FONTS = [("Nunito", "nunito")]
 LIGHT = {"bg": "#ffffff", "fg": "#1d2433", "accent": "#b23a1e", "link": "#a33318", "onacc": "#ffffff"}
-DARK = {"bg": "#17201c", "fg": "#eef3ec", "accent": "#ffb454", "link": "#ffc67d", "onacc": "#1b1408"}
+DARK = {"bg": "#17142b", "fg": "#f1eefb", "accent": "#ffb454", "link": "#ffc67d", "onacc": "#1b1408"}
 def records(u):
     pages = u.get("pages", {})
     return {kit.url(l, p): (u.get("home") if (l == "ru" and not p) else pages.get("/".join(x for x in (l if l != "ru" else "", p) if x))) for l in LANGS for p in PAGES}
@@ -28,7 +28,7 @@ def is_indexable(u, rel, page_indexable):
 def app(lang):
     """Зал: сцена на весь экран, панель и нижняя строка. Всё остальное рисует assets/hall.js (исходник src/hall.js)."""
     h = TH.HALL[lang]
-    return f"""<section class="h-app" id="h-app" data-view="lobby"><div class="h-stage" id="h-stage"><canvas id="h-canvas" aria-hidden="true"></canvas><div class="h-plates" id="h-plates"></div></div><canvas class="h-pal" id="h-pal" aria-hidden="true"></canvas>
+    return f"""<section class="h-app" id="h-app" data-view="lobby"><video class="h-main-cam" id="h-big" muted playsinline autoplay aria-hidden="true"></video><div class="h-veil"></div><div class="h-stage" id="h-stage"><canvas id="h-canvas" aria-hidden="true"></canvas><div class="h-plates" id="h-plates"></div></div><canvas class="h-mini" id="h-mini" aria-hidden="true"></canvas><canvas class="h-pal" id="h-pal" aria-hidden="true"></canvas>
 <div class="h-panel" id="h-panel"><h1>{E(h['h1'])}</h1><p class="h-lead">{E(h['lead'])}</p></div>
 <button type="button" class="h-cam" id="h-cam" hidden aria-label="{E(h['you'])}"><video id="h-me" muted playsinline autoplay></video></button><p class="h-pet" id="h-pet" role="status" hidden></p>
 <div class="h-bar" id="h-bar" hidden><div class="h-cap"><b id="h-who"></b><p id="h-line" aria-live="polite"></p><p id="h-heard"></p></div><div class="h-ctl"><time id="h-time"></time><div class="h-act" id="h-act"></div><button type="button" class="h-leave" id="h-leave">{E(h['leave'])}</button></div></div></section>"""
@@ -113,7 +113,7 @@ def build(d, u, page_indexable, tools=()):
             faq = (list(tp[5]) if p else [])
             ld = ([] if p in TT.TOOLS[:2] else [app_ld]) + ([{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}] if p else [])
             if p in VIEW: data = {"u": TT.U[lang], "tool": p, "demo": [q for q, _ in TT.Q[lang]["defense"]]}
-            else: data = {"s": TH.HALL[lang], "lang": lang, "presets": TH.PRESETS[lang], "fillers": s["fillers"], "assets": "/assets/"}
+            else: data = {"s": TH.HALL[lang], "lang": lang, "presets": TH.PRESETS[lang], "fillers": s["fillers"], "assets": "/assets/", "voice": {k: json.load(open(f"{HERE}/assets/voice/{lang}/{k}.json")) for k in ("cat", "dog", "redpanda", "owl", "panda", "goose", "hog") if os.path.exists(f"{HERE}/assets/voice/{lang}/{k}.json")}, "v": ahash}
             js = "" if p in TT.TOOLS[:2] else (f'<script type="application/json" id="r-data">{json.dumps(data, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>'
                  f'<script src="/assets/room-engine.js?v={ahash}" defer></script><script src="/assets/{"tools" if p else "hall"}.js?v={ahash}" defer></script>')
             site["scripts_html"] = js

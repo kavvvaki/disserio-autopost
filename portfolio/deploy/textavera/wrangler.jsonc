@@ -4,8 +4,8 @@
   "main": "worker.mjs",
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "../../dist-static/textavera.disserio.com", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
-  "durable_objects": { "bindings": [{ "name": "ORDERS", "class_name": "Shop" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shop"] }],
+  "durable_objects": { "bindings": [{ "name": "ORDERS", "class_name": "Shop" }, { "name": "MOUTH", "class_name": "Mouth" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shop"] }, { "tag": "v2", "new_sqlite_classes": ["Mouth"] }],
   // The route keeps the zone-wide *.disserio.com/* route from catching this host.
   "routes": [{ "pattern": "textavera.disserio.com", "custom_domain": true }, { "pattern": "textavera.disserio.com/*", "zone_name": "disserio.com" }, { "pattern": "room.disserio.com/api/*", "zone_name": "disserio.com" }],
   // Who has signed in (id.disserio.com).

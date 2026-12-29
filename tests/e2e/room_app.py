@@ -35,6 +35,7 @@ async def main():
                 st["judge"] = a
                 await (r.fulfill(status=503, json={"error": "busy"}) if st["dead"] else r.fulfill(json=JUDGE))
             await ctx.route("**/api/room", api); await ctx.route("**/api/hear*", lambda r: r.fulfill(json={"text": "Я опросил сто человек."}))
+            await ctx.route("**/api/say", lambda r: r.fulfill(status=503, json={"error": "off"}))
             ext = []; ctx.on("request", lambda r: ext.append(r.url) if not r.url.startswith(base) and not r.url.startswith(("data:", "blob:", "about:")) else None)
             page = await ctx.new_page(); errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
 
