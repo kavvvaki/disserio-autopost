@@ -3223,6 +3223,35 @@
    "palette": "red",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-29T17:57+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Цифры не сходятся?",
+   "palette": "blue",
+   "service": "biznes-plan",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-29T18:08+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "story_kind": "myth",
+   "style": "poster:bottom",
+   "service": "kursovaya",
+   "poster": {
+    "pal": "orange",
+    "pair": "mont-mix",
+    "layout": "bottom",
+    "render": 0
+   }
   }
  ],
  "photos": [
@@ -3508,7 +3537,8 @@
   "включите автономный двигатель бизнеса",
   "маяк ваш бизнес",
   "включите автопилот для своего бизнеса",
-  "взлетаем сегодня"
+  "взлетаем сегодня",
+  "цифры не сходятся"
  ],
  "cf_budget": {
   "day": "2026-12-29",
@@ -5529,6 +5559,17 @@
    "palette": "mint",
    "idea": "Диджитал-ракета: ваш бренд взлетает без усилий",
    "headline": "Взлетаем сегодня"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "biznes-plan",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "blue",
+   "idea": "motion",
+   "headline": "Цифры не сходятся?"
   }
  ],
  "music": [
@@ -5556,6 +5597,7 @@
   "0ae059a5-5301-4fd6-b5af-46f003f9b20b",
   "5ab0398a-0c93-4758-be4e-5e5cde9aa2e0",
   "745ea2ac-be6c-4317-b0d6-c27f97bdc7f2",
-  "126f246c-84d0-4ee5-85ab-a284f7475d3c"
+  "126f246c-84d0-4ee5-85ab-a284f7475d3c",
+  "fa4bbd19-822b-4d76-9a84-880dcb318310"
  ]
 }
