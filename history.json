@@ -3266,6 +3266,34 @@
    "palette": "coral",
    "service": "perevod-redaktura",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-29T21:57+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Научрук вернул диплом?",
+   "palette": "lime",
+   "service": "dorabotka",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-29T21:58+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "series",
+   "title": "Сдайте курсовую вовремя",
+   "direction": "render3d",
+   "layout": "series4",
+   "palette": "olive",
+   "service": "kursovaya",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -3340,7 +3368,8 @@
   "Техника Pomodoro для студентов",
   "Дедлайн в разрезе",
   "как пережить сессию спокойно",
-  "Оформление списка литературы по ГОСТу"
+  "Оформление списка литературы по ГОСТу",
+  "План защиты без стресса"
  ],
  "videos": [
   "pv131990",
@@ -3555,12 +3584,14 @@
   "взлетаем сегодня",
   "цифры не сходятся",
   "сдайте статью без языковых барьеров",
-  "создадим цифровой двойник вовремя"
+  "создадим цифровой двойник вовремя",
+  "научрук вернул диплом",
+  "сдайте отчёт по практике вовремя"
  ],
  "cf_budget": {
   "day": "2026-12-30",
-  "lucid": 0,
-  "cheap": 2,
+  "lucid": 1,
+  "cheap": 3,
   "dead": false
  },
  "creative": [
@@ -5609,6 +5640,39 @@
    "palette": "amber",
    "idea": "Кристальная призма данных собирает сложные цифровые модели и 10D-чертежи в единый яркий проект для успешной сессии.",
    "headline": "Создадим цифровой двойник вовремя"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-30",
+   "lang": "ru",
+   "service": "dorabotka",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "lime",
+   "idea": "motion",
+   "headline": "Научрук вернул диплом?"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-30",
+   "lang": "ru",
+   "service": "kursovaya",
+   "direction": "render3d",
+   "layout": "series4",
+   "palette": "olive",
+   "idea": "Кристальная призма знаний преобразует сложные расчеты и чертежи в готовую курсовую работу.",
+   "headline": "Сдайте курсовую вовремя"
+  },
+  {
+   "task": "threads",
+   "day": "2026-12-30",
+   "lang": "ru",
+   "service": "otchet-po-praktike",
+   "direction": "flatlay",
+   "layout": "typo",
+   "palette": "red",
+   "idea": "Магнитный маяк практики аккуратно собирает дневник, структуру и все разрозненные материалы в единый и готовый отчёт за 3",
+   "headline": "Сдайте отчёт по практике вовремя"
   }
  ],
  "music": [
@@ -5637,6 +5701,7 @@
   "5ab0398a-0c93-4758-be4e-5e5cde9aa2e0",
   "745ea2ac-be6c-4317-b0d6-c27f97bdc7f2",
   "126f246c-84d0-4ee5-85ab-a284f7475d3c",
-  "fa4bbd19-822b-4d76-9a84-880dcb318310"
+  "fa4bbd19-822b-4d76-9a84-880dcb318310",
+  "10fa71f5-a269-44e2-a93e-93eb075e218d"
  ]
 }
