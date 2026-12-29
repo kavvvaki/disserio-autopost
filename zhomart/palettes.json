@@ -394,5 +394,148 @@
 "dot": "#b31992",
 "ac": "#13ecc3",
 "eink": "#14110d"
+},
+"construction": {
+"cols": [
+"#88acf2",
+"#bc91f3",
+"#88f2d2"
+],
+"ink": "#14110d",
+"dot": "#194eb3",
+"ac": "#eca213",
+"eink": "#14110d"
+},
+"appliances": {
+"cols": [
+"#2e4210",
+"#381353",
+"#53133c"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#96ec13",
+"eink": "#14110d"
+},
+"phones": {
+"cols": [
+"#88f2d5",
+"#88f2a8",
+"#b49af4"
+],
+"ink": "#14110d",
+"dot": "#19b389",
+"ac": "#ec134e",
+"eink": "#ffffff"
+},
+"autoparts": {
+"cols": [
+"#f2888a",
+"#8cf288",
+"#c5f288"
+],
+"ink": "#14110d",
+"dot": "#19b354",
+"ac": "#ec1317",
+"eink": "#ffffff"
+},
+"barber": {
+"cols": [
+"#134453",
+"#141353",
+"#10461f"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec4413",
+"eink": "#ffffff"
+},
+"beauty": {
+"cols": [
+"#51ecd4",
+"#75a3f0",
+"#94f288"
+],
+"ink": "#14110d",
+"dot": "#19b39b",
+"ac": "#ec1335",
+"eink": "#ffffff"
+},
+"wedding": {
+"cols": [
+"#ecd551",
+"#9d9af4",
+"#88f2a7"
+],
+"ink": "#14110d",
+"dot": "#198bb3",
+"ac": "#eccd13",
+"eink": "#14110d"
+},
+"hotel": {
+"cols": [
+"#533113",
+"#354210",
+"#531332"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#1385ec",
+"eink": "#ffffff"
+},
+"doors": {
+"cols": [
+"#88c0f2",
+"#51e5ec",
+"#88f2bd"
+],
+"ink": "#14110d",
+"dot": "#196bb3",
+"ac": "#ec7813",
+"eink": "#14110d"
+},
+"school": {
+"cols": [
+"#f288a5",
+"#f288d2",
+"#d988f2"
+],
+"ink": "#14110d",
+"dot": "#b31944",
+"ac": "#13ecb0",
+"eink": "#14110d"
+},
+"grocery": {
+"cols": [
+"#133253",
+"#261353",
+"#10462f"
+],
+"ink": "#fff8ee",
+"dot": "#ffffff",
+"ac": "#ec8413",
+"eink": "#14110d"
+},
+"logistics": {
+"cols": [
+"#ed885a",
+"#63a9ee",
+"#a2f288"
+],
+"ink": "#14110d",
+"dot": "#19b387",
+"ac": "#ec5713",
+"eink": "#ffffff"
+},
+"textile": {
+"cols": [
+"#88c1f2",
+"#b09af4",
+"#88f2bd"
+],
+"ink": "#14110d",
+"dot": "#196cb3",
+"ac": "#ec7713",
+"eink": "#14110d"
 }
 }
