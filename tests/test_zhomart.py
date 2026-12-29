@@ -39,7 +39,7 @@ class ZhomartYear(unittest.TestCase):
     def test_every_item_has_a_price(self):
         import re
         js = open(os.path.join(plan.H, "stage", "cine.js"), encoding="utf-8").read(); n = len(re.search(r"const PR=\[([^\]]+)", js).group(1).split(","))
-        self.assertGreater(n, max(max(x[0] + x[3] + x[11]) for x in plan.CUT))
+        self.assertGreater(n, max(max(x[0] + x[3] + x[8]) for x in plan.CUT))
 
     def test_no_end(self):
         for s in plan.OFF:
