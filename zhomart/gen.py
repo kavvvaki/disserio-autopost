@@ -3,7 +3,7 @@ A, T = os.environ["CF_ACCOUNT_ID"], os.environ["CF_AI_TOKEN"]; H = os.path.dirna
 for k, L in json.load(open(H + "/niches.json")).items():
     for i, x in enumerate(L):
         f = f"{H}/raw/{k}{i}.jpg"
-        if os.path.exists(f): continue
+        if os.path.exists(f) or os.path.exists(f"{H}/cut/{k}{i}.webp"): continue
         p = f"Premium studio product photograph of {x}, single subject centred with wide empty space around it, the whole subject in frame, plain seamless light grey background, soft window light from the left, soft contact shadow, extremely detailed, true to life colour, no text, no logo, no people"
         for t in range(3):
             try:
