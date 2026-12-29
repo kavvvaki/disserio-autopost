@@ -13,8 +13,7 @@
   "images.disserio.com",
   "video.disserio.com",
   "convert.disserio.com",
-  "study.disserio.com",
-  "room.disserio.com"
+  "study.disserio.com"
  ],
  "note": "Создавать только после подтверждения владельца. Каждый домен = запись DNS + маршрут Worker. Существующие записи disserio.com и www не трогать."
 }

@@ -3,7 +3,7 @@ name: deploy-textavera
 on:
   push:
     branches: [main]
-    paths: ['portfolio/sites/textavera/**', 'portfolio/deploy/textavera/**', 'portfolio/tests/textavera*.test.mjs', 'portfolio/tools/textavera/**', 'portfolio/tools/lang.js', 'portfolio/account/words.mjs', 'ecosystem/sites/room/voice/lines.mjs', '.github/workflows/deploy-textavera.yml']
+    paths: ['portfolio/sites/textavera/**', 'portfolio/deploy/textavera/**', 'portfolio/tests/textavera*.test.mjs', 'portfolio/tools/textavera/**', 'portfolio/tools/lang.js', 'portfolio/account/words.mjs', '.github/workflows/deploy-textavera.yml']
   workflow_dispatch:
 concurrency: { group: deploy-textavera, cancel-in-progress: false }
 permissions: { contents: read }
@@ -39,7 +39,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GEMINI_VOICE_KEY: ${{ secrets.GEMINI_VOICE_KEY }}
           TX_ROBO_LOGIN: ${{ secrets.TX_ROBO_LOGIN }}
           TX_ROBO_PASS1: ${{ secrets.TX_ROBO_PASS1 }}
           TX_ROBO_PASS2: ${{ secrets.TX_ROBO_PASS2 }}
@@ -47,7 +46,6 @@ jobs:
           put() { if [ -n "$2" ]; then printf '%s' "$2" | npx wrangler secret put "$1" --config deploy/textavera/wrangler.jsonc; else echo "$1 not set"; fi; }
           put ADMIN_TOKEN "$(printf 'textavera-admin:%s' "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)"
           put GROQ_KEY "$GROQ_API_KEY"
-          put VOICE_KEY "$GEMINI_VOICE_KEY"
           put ROBO_LOGIN "$TX_ROBO_LOGIN"
           put ROBO_PASS1 "$TX_ROBO_PASS1"
           put ROBO_PASS2 "$TX_ROBO_PASS2"

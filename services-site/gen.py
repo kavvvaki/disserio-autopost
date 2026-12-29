@@ -651,7 +651,7 @@ def servisy_page(lang='ru'):
             bits.append(v['dev'])
         return (f'<a class="card svc" href="https://{E(x["host"])}/"><h3>{E(txt(x, "title"))}</h3><p>{E(txt(x, "lead"))}</p>'
                 f'<p class="muted">{E(x["host"])} · {E("; ".join(bits))}</p></a>')
-    sec = portfolio_block(lang) + ''.join(f'<section class="wrap sec"><h2 class="h2">{E(h)}</h2><p class="muted">{E(d)}</p><div class="grid">{"".join(card(x) for x in cat if x["group"] == g)}</div></section>' for g, h, d in v['g'])
+    sec = portfolio_block(lang) + ''.join(f'<section class="wrap sec"><h2 class="h2">{E(h)}</h2><p class="muted">{E(d)}</p><div class="grid">{"".join(card(x) for x in cat if x["group"] == g)}</div></section>' for g, h, d in v["g"] if any(x["group"] == g for x in cat))
     sec += (f'<section class="wrap sec"><h2 class="h2">{E(v["ph"])}</h2><p class="muted">{E(v["pd"])}</p>'
             f'<div class="grid"><a class="card svc" href="{SOAVTOR_URL}" target="_blank" rel="noopener"><h3>{E(v["sv"])}</h3><p>{E(v["sd"])}</p></a></div></section>')
     body = f'<section class="page-hero"><div class="wrap"><h1>{E(v["h1"])}</h1><p class="lead">{E(v["lead"])}</p></div></section>' + sec

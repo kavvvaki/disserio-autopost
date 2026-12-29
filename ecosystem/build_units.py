@@ -19,12 +19,11 @@ SEC_HEADERS = {
     "Strict-Transport-Security": "max-age=31536000",
     "Content-Security-Policy": "frame-ancestors 'none'",
 }
-HOST_POLICY = {"room.disserio.com": {"Permissions-Policy": "camera=(self), microphone=(self), geolocation=(), display-capture=()"}}
 
 
 def headers_file(host):
     """Файл _headers сайта: те же заголовки, что ставит общий Worker (ecosystem/worker/index.js)."""
-    h = {**SEC_HEADERS, **HOST_POLICY.get(host, {})}
+    h = SEC_HEADERS
     return "/*\n" + "".join(f"  {k}: {v}\n" for k, v in h.items())
 
 
@@ -44,9 +43,6 @@ def shared_files(hosts):
     """Корень dist для общего Worker: файлы отдаются напрямую (без кода), поэтому заголовки задаёт _headers.
     Адреса уже переписаны правилом Cloudflare: /<host>/<путь> (см. DISSERIO/DEVELOPMENT/HOSTING_SCALE.md)."""
     out = headers_file("")
-    for h in hosts:
-        own = HOST_POLICY.get(h, {})
-        if own: out += f"/{h}/*\n" + "".join(f"  ! {k}\n  {k}: {v}\n" for k, v in own.items())
     open(os.path.join(OUT, "_headers"), "w", encoding="utf-8", newline="\n").write(out)
     open(os.path.join(OUT, ".assetsignore"), "w", encoding="utf-8", newline="\n").write("*/_headers\n")   # служебные файлы отдельных сайтов наружу не отдаём
 
@@ -112,7 +108,7 @@ THEME = {}
 KEY = {"портал": "portal", "science": "science", "engineering": "engineering", "software": "software", "automation": "automation",
        "social media": "social", "business": "business", "3d и чертежи": "3d", "technical": "technical", "write.": "write", "images.": "images",
        "video.": "video", "convert.": "convert", "cad.": "cad", "seo.": "seo", "post.": "post", "shop.": "shop", "dev.": "dev", "plant.": "plant",
-       "study.": "study", "bots.": "bots", "store.": "store", "social studio": "studio", "ai studio": "room", "passport": "passport",
+       "study.": "study", "bots.": "bots", "store.": "store", "social studio": "studio", "passport": "passport",
        "visibility": "visibility", "growth": "grow", "соавтор": None}
 for line in plan.splitlines():
     if not line.startswith("|") or "#" not in line: continue
@@ -133,7 +129,7 @@ HUB = {"TXT": "write", "IMG": "images", "VID": "video", "DOC": "convert", "CAD":
 ITEMS = {}
 for r in S: ITEMS.setdefault(DIR[r["site"]], []).append(("service", r["service"]))
 for r in T: ITEMS.setdefault(HUB[r["hub"]], []).append(("tool", r["tool"], r["phase"]))
-PROD = {"room": ("AI Studio «Комната»", "Тренажёр выступлений и защиты: вопросы, таймер, разбор ответов.")}
+PROD = {}
 NAMES = {"portal": "Disserio", "science": "Science", "engineering": "Engineering", "software": "Software", "automation": "Automation", "social": "Social Media",
          "business": "Business", "3d": "3D и чертежи", "technical": "Technical"}
 HOST = {"portal": "disserio.com"}
@@ -166,7 +162,6 @@ CATALOG_TEXT = {
  "video": {"title": "Видео", "title_en": "Video", "title_kk": "Бейне", "ru": "Субтитры на таймлайне, распознавание речи в браузере, запись экрана, обрезка звука.", "en": "Subtitles on a timeline, in-browser speech recognition, screen recording, audio trimming.", "kk": "Уақыт жолындағы субтитрлер, браузерде сөйлеуді тану, экранды жазу, дыбысты қию."},
  "convert": {"title": "Документы", "title_en": "Documents", "title_kk": "Құжаттар", "ru": "Конвертер файлов: Word, PDF, Markdown, EPUB, FB2, Excel, CSV, JSON, HEIC, SVG; сжать, объединить и разделить PDF; штрихкоды.", "en": "File converter: Word, PDF, Markdown, EPUB, FB2, Excel, CSV, JSON, HEIC, SVG; compress, merge and split PDF; barcodes.", "kk": "Файл түрлендіргіш: Word, PDF, Markdown, EPUB, FB2, Excel, CSV, JSON, HEIC, SVG; PDF сығу, біріктіру, бөлу; штрихкодтар."},
  "study": {"title": "Наука и учёба", "title_en": "Study", "title_kk": "Ғылым және оқу", "ru": "Список литературы по ГОСТ и APA по DOI, карточки, статистика, проверка оформления .docx.", "en": "Reference lists in GOST and APA from DOI, flashcards, statistics, .docx formatting check.", "kk": "DOI бойынша ГОСТ және APA әдебиеттер тізімі, карточкалар, статистика, .docx рәсімдеуін тексеру."},
- "room": {"en": "Practice for talks and defences: questions, timer, answer review.", "kk": "Сөз сөйлеу мен қорғауға жаттығу: сұрақтар, таймер, жауаптарды талдау."},
  "science": {"en": "Scientific articles, formatting, journal selection.", "kk": "Ғылыми мақалалар, рәсімдеу, журнал таңдау."},
  "engineering": {"en": "Engineering calculations and design documentation.", "kk": "Инженерлік есептеулер және жобалық құжаттама."},
  "software": {"en": "Websites, apps, integrations and bots to order.", "kk": "Тапсырыс бойынша сайттар, қосымшалар, интеграциялар және боттар."},

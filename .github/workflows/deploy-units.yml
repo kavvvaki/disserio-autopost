@@ -1,5 +1,5 @@
 name: deploy-units
-# Публикация общего Worker disserio-units: 14 сайтов-единиц по заголовку Host. Основной Worker disserio не затрагивает.
+# Публикация общего Worker disserio-units: 13 сайтов-единиц по заголовку Host. Основной Worker disserio не затрагивает.
 # Запуск: push в main по путям ниже или вручную. После публикации — проверка всех staging/live адресов.
 on:
   workflow_dispatch:

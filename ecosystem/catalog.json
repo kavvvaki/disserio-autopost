@@ -218,21 +218,5 @@
   "tools_working": 1,
   "tools_partial": 3,
   "tools_total": 8
- },
- {
-  "group": "products",
-  "uid": "room",
-  "host": "room.disserio.com",
-  "title": "AI Studio «Комната»",
-  "lead": "Тренажёр выступлений и защиты: вопросы, таймер, разбор ответов.",
-  "i18n": {
-   "en": "Practice for talks and defences: questions, timer, answer review.",
-   "kk": "Сөз сөйлеу мен қорғауға жаттығу: сұрақтар, таймер, жауаптарды талдау."
-  },
-  "services": 0,
-  "tools_live": 0,
-  "tools_working": 0,
-  "tools_partial": 0,
-  "tools_total": 0
  }
 ]
