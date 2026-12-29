@@ -178,5 +178,70 @@
 "a retro mechanical keyboard, no logo",
 "a small bluetooth speaker in fabric, no logo",
 "a silver compact camera, no logo"
+],
+"construction": [
+"a yellow construction excavator, three quarter view",
+"a neat stack of red bricks with a trowel on top",
+"a yellow safety hard hat"
+],
+"appliances": [
+"a modern white front loading washing machine",
+"a retro mint green refrigerator",
+"a round black robot vacuum cleaner"
+],
+"phones": [
+"a modern smartphone with a colourful abstract wallpaper, three quarter view, no logo",
+"a thin silver laptop, open, abstract wallpaper, no logo",
+"a pair of black over ear wireless headphones"
+],
+"autoparts": [
+"a car tire on a shiny alloy wheel",
+"a chrome car engine block",
+"a red car shock absorber with coil spring"
+],
+"barber": [
+"a classic leather barber chair with chrome details",
+"a gold and black hair clipper",
+"a striped barber shop pole"
+],
+"beauty": [
+"three bottles of glossy nail polish in pink and red",
+"a rose gold hair dryer",
+"a set of makeup brushes in a glass cup"
+],
+"wedding": [
+"a white lace wedding dress on a mannequin",
+"a three tier white wedding cake with flowers",
+"a floral wedding arch with white roses"
+],
+"hotel": [
+"a cosy hotel bed with white linen and pillows",
+"a tan leather travel suitcase",
+"a shiny brass hotel reception bell"
+],
+"doors": [
+"a dark green wooden entrance door with brass handle, in its frame",
+"a white window with open shutters and a flower box",
+"a brass door handle"
+],
+"school": [
+"a colourful desk globe",
+"a white laboratory microscope",
+"a yellow school backpack with pencils in the pocket"
+],
+"grocery": [
+"a wooden crate full of fresh colourful vegetables",
+"a wheel of yellow cheese with a cut wedge",
+"a wicker basket of ripe fruit"
+],
+"logistics": [
+"a white delivery truck, three quarter view, no logo",
+"a stack of cardboard boxes",
+"an orange warehouse forklift"
+],
+"textile": [
+"a stack of folded knitted blankets in warm colours",
+"a velvet mustard cushion",
+"a rolled oriental carpet"
 ]
 }

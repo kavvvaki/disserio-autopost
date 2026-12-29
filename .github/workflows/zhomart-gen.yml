@@ -1,5 +1,5 @@
 name: zhomart-gen
-on: { push: { branches: ['claude/zhomart-ig'], paths: ['zhomart/gen.py', 'zhomart/niches.json'] } }
+on: { push: { branches: ['claude/zhomart-style'], paths: ['zhomart/gen.py', 'zhomart/niches.json'] } }
 permissions: { contents: write }
 jobs:
   gen:
@@ -21,4 +21,4 @@ jobs:
               if os.path.exists(o): continue
               i = remove(Image.open(f).convert("RGB"), session=s); b = i.getchannel("A").point(lambda v: 255 * (v > 30)).getbbox(); i.crop(b).save(o, "WEBP", quality=90)
           P
-          rm -rf zhomart/raw; git config user.name "images-bot"; git config user.email "actions@users.noreply.github.com"; git add -A zhomart; git commit -qm "Снимки для ниш"; git pull -q --rebase origin claude/zhomart-ig; git push -q origin HEAD:claude/zhomart-ig
+          rm -rf zhomart/raw; git config user.name "images-bot"; git config user.email "actions@users.noreply.github.com"; git add -A zhomart; git commit -qm "Снимки для ниш"; git pull -q --rebase origin claude/zhomart-style; git push -q origin HEAD:claude/zhomart-style

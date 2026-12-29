@@ -11,7 +11,7 @@ await p.goto(`http://localhost:${sv.address().port}/`); const m = await p.evalua
 if (fl === "--at") { fs.mkdirSync(out, { recursive: true }); console.log(JSON.stringify(m)); for (const t of at.split(",")) await shot(t === "end" ? m.D - .3 : +t, { path: `${out}/${t}.jpg` }); }
 else if (out.endsWith(".jpg")) await shot(m.D || 0, { path: out });
 else { // смаз движения: на каждый кадр снимаем MB промежуточных и складываем
-  const cine = d.kind === "cine", MB = +(process.env.MB || (cine ? 6 : 2)), F = 30, N = Math.round(m.D * F) * MB, JOBS = +(process.env.JOBS || Math.max(1, os.cpus().length)), wav = out + ".wav", raw = out + ".v.mp4", T0 = Date.now();
+  const cine = d.kind !== "clip", MB = +(process.env.MB || 4), F = 30, N = Math.round(m.D * F) * MB, JOBS = +(process.env.JOBS || Math.max(1, os.cpus().length)), wav = out + ".wav", raw = out + ".v.mp4", T0 = Date.now();
   execFileSync("python3", [H + (cine ? "/cinemusic.py" : "/music.py"), String(d.music ?? d.seed), String(m.D), JSON.stringify(m.cues), wav]);
   const w = Array.from({ length: MB }, (_, i) => (MB < 3 || i < MB - 1 ? 1 : 0)).join(" "), hits = (m.shift || []).map((t) => `between(t,${t.toFixed(3)},${(t + .07).toFixed(3)})`).join("+");
   const vf = (MB > 1 ? `tmix=frames=${MB}:weights='${w}',select='eq(mod(n,${MB}),${MB - 1})',setpts=N/${F}/TB` : "null") + (cine ? `,format=gbrp${hits ? `,rgbashift=rh=-9:bh=9:rv=3:bv=-3:enable='${hits}'` : ""},eq=contrast=1.04:saturation=1.06,noise=c0s=5:c0f=t` : "") + ",format=yuv420p";

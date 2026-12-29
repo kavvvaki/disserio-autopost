@@ -72,6 +72,11 @@ for i, (t, k) in enumerate(cues):
     if k == "riser": put(fx, noise(1.1, 300, 8000, lambda u: u ** 2.5), t, .55)
     if k == "crack":
         for j in range(7): put(fx, smp("glitch_perc2", 1.2 + rng.rand()) if j % 2 else smp("elec_tick", .8 + rng.rand()), t + [0, .03, .07, .13, .2, .29, .36][j], .6 * (1 - j * .08), (-1) ** j * .5)
+    if k == "mark":
+        for j, f in enumerate((1318, 1760)): q = tt(.3); put(fx, np.sin(2 * np.pi * f * q) * np.exp(-q * 16) * np.minimum(1, q / .002), t + j * .07, .22, p)
+    if k == "scan": q = tt(.9); put(fx, np.sin(2 * np.pi * (400 * q + 500 * q * q)) * np.sin(np.pi * q / .9) ** 2, t, .09); put(fx, noise(.9, 900, 6000, lambda u: np.sin(np.pi * u) ** 2), t, .25)
+    if k == "type":
+        for j in range(8): put(fx, smp("elec_tick", 1 + rng.rand() * .3), t + j * .06, .45, p)
     if k == "glass":  # стекло: звон десятков осколков
         for j in range(70): f = 2200 + rng.rand() * 7500; d = .08 + rng.rand() * .5; q = tt(d); a = rng.rand() ** 2 * .7; put(fx, np.sin(2 * np.pi * f * q) * np.exp(-q * (9 / d)) * (.6 + .4 * np.sin(2 * np.pi * f * 1.51 * q)), t + a, .10 * (1 - a), rng.rand() * 1.6 - .8)
         put(fx, noise(.7, 9000, 3000, lambda u: np.exp(-u * 7)), t, .5); put(fx, smp("drum_splash_hard"), t, .6)

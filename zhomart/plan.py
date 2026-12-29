@@ -20,9 +20,11 @@ CUT = [([20, 36, 2, 24, 3, 18, 41, 21, 12, 17], "hot frost cool blossom cold sea
 def cine(g, k):
     h, mo, l1, l2, l3, l4, l5, key = CN[g][k]; G, sc, fx, sg, ss, sf, c1, c2, it = CUT[k]; sc, fx, ss, sf = sc.split(), fx.split(), ss.split(), sf.split(); w = mo.split(); at = [0, 1, 2, 3, 4, 5, 5.5, 6, 6.5, 7]; wd = [w[0], w[1], w[2], w[2], w[3]] + [w[4]] * 5; f = lambda x: None if x == "-" else x
     return dict(kind="cine", lang=g, seed=k * 3 + LG.index(g) + 5, music=k, hook=h, cuts=[[G[i], sc[i], f(fx[i]), at[i], wd[i]] for i in range(10)], swipes=[[sg[i], ss[i], f(sf[i])] for i in range(3)], night=[[3, "cold", "rain"], [5, "night", None], [28, "hotel", None], [3, "cold", "rain"], [25, "night", None]][k], items=it, l1=l1, l2=l2, l3=l3, l4=l4, l5=l5, orders=[126000, 73000, 199000, 150500, 87000], key=key, c1=c1, c2=c2)
-_o = random.Random(11); FN = sorted(TX); _o.shuffle(FN); FN.remove("merge-pdf"); FN.insert(0, "merge-pdf"); NN = sorted(NI); _o.shuffle(NN); NN.remove("coffee"); NN.insert(0, "coffee")
+_o = random.Random(11); FN = sorted(TX); _o.shuffle(FN); FN.remove("merge-pdf"); FN.insert(0, "merge-pdf"); NN = sorted(z for z in NI if z in PAL); _o.shuffle(NN)
+for _z in ("phones", "construction", "appliances", "flowers", "coffee"):  # с этого начинаем
+    if _z in NN: NN.remove(_z); NN.insert(0, _z)
 MIX = ["topic", "niche", "topic", "niche", "niche"]
-SVC = {"realty", "dental", "fitness", "travel", "yacht", "cars", "restaurant"}  # здесь выбирают и записываются, пакет не нужен
+SVC = {"realty", "dental", "fitness", "travel", "yacht", "cars", "restaurant", "construction", "barber", "beauty", "wedding", "hotel", "school", "logistics"}  # здесь выбирают и записываются, пакет не нужен
 OFF = {"reel": 0, "post": 1, "story": 2}
 
 def kind(slot, n):
@@ -75,7 +77,9 @@ def item(slot, n, force=None):
         out["caption"] = "\n\n".join([dot(T[0]), body, cta, W["wa"][g], W["demo"][g], tags("shop", g, sd)])
         return out
     i = pick(NN, c, g, {"reel": 0, "post": 18, "story": 9}[slot]); z = NN[i]; nm, idea = NI[z][L * 2], NI[z][L * 2 + 1]; hook = W["niche_hook"][g][(c * 5 + {"reel": 0, "post": 3, "story": 7}[slot]) % 12].format(n=nm); out.update(id=z); P = PAL[z]; obj = [f"/cut/{z}{q}.webp" for q in range(3)]
-    if slot == "reel": out["spec"] = dict(kind="niche", lang=g, seed=sd, name=nm, idea=idea, hook=hook, obj=obj, end=e, svc=z in SVC, **P)
+    if slot == "reel":
+        out["spec"] = dict(kind="niche", lang=g, seed=sd, name=nm, idea=idea, hook=hook, obj=obj, end=e, svc=z in SVC, **P); q = [0, 2, 3, 4][(c + n) % 4]; q = 2 + c % 2 if z in SVC else q; _, mo, _, l2, l3, l4, l5, key = CN[g][q]; w = mo.split(); at = [0, 1, 2, 3, 4, 5, 5.5, 6, 6.5, 7]; wd = [w[0], w[1], w[2], w[2], w[3]] + [w[4]] * 5; o = c % 3
+        out["spec"].update(kind="cine", music=n, cuts=[[(j + o) % 3, (j + o) % 3, ["petal", None, "leaf", None][(j + c) % 4] if P["ink"] != "#fff8ee" else ["snow", None][j % 2], at[j], wd[j]] for j in range(10)], swipes=[[(j + o) % 3, (j + o) % 3, None] for j in range(3)], night=[o, o, "snow"], items=[(j + o) % 3 for j in range(12)], l1=idea, l2=W["pick" if z in SVC else "bag2"][g][c % 3], l3=l3, l4=l4, l5=l5, orders=[1, 2, 3, 4, 5], key=key, c1=P["ac"], c2=["#e4ff3a", "#ffd400", "#7dfcff"][n % 3], concept=W["concept1"][g])
     elif slot == "post":
         S = [dict(t="hook", text=hook, img=obj[c % 3]), dict(t="phone", text=idea, img=obj[(c + 1) % 3]), dict(t="steps", text=W["steps_t"][g][c % 3], steps=W["steps"][g], img=obj[(c + 2) % 3]), dict(t="end", end=e, img=obj[c % 3])]
         out["cards"] = [dict(kind="card", src="niche", h=1350, lang=g, seed=sd, name=nm, i=q, n=len(S), **P, **s) for q, s in enumerate(S)]

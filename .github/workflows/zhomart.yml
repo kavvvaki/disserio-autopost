@@ -10,13 +10,13 @@ on:
   workflow_dispatch:
     inputs:
       dry: { description: "Номер дня для пробной сборки без публикации", default: "" }
-  push: { branches: ['claude/zhomart-ig'], paths: ['.github/workflows/zhomart.yml'] }
+  push: { branches: ['claude/zhomart-style'], paths: ['.github/workflows/zhomart.yml', 'zhomart/render.mjs'] }
 permissions: { contents: write }
 concurrency: zhomart-instagram
 jobs:
   go:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Счётчик

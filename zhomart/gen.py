@@ -1,4 +1,4 @@
-import os, json, base64, urllib.request, time, sys
+import os, json, base64, urllib.request, time, sys 
 A, T = os.environ["CF_ACCOUNT_ID"], os.environ["CF_AI_TOKEN"]; H = os.path.dirname(os.path.abspath(__file__)); os.makedirs(H + "/raw", exist_ok=True); bad = 0
 for k, L in json.load(open(H + "/niches.json")).items():
     for i, x in enumerate(L):
