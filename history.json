@@ -3168,6 +3168,47 @@
    "palette": "coral",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-29T13:32+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Светитесь своим бизнесом",
+   "direction": "render3d",
+   "layout": "swiss",
+   "palette": "amber",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-29T13:36+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "gemini/gemini-flash-latest",
+   "engine": "v8",
+   "title": "Включите автономный двигатель бизнеса",
+   "kind": "carousel7",
+   "direction": "cinema",
+   "layout": "side",
+   "palette": "lime",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-29T13:39+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-20b",
+   "engine": "v8",
+   "title": "Маяк ваш бизнес",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3447,12 +3488,15 @@
   "пульс бизнеса автопривлечение",
   "презентация к защите взлетит",
   "маяк авто привлекает",
-  "магнитный маяк для бизнеса"
+  "магнитный маяк для бизнеса",
+  "светитесь своим бизнесом",
+  "включите автономный двигатель бизнеса",
+  "маяк ваш бизнес"
  ],
  "cf_budget": {
   "day": "2026-12-29",
   "lucid": 1,
-  "cheap": 5,
+  "cheap": 6,
   "dead": false
  },
  "creative": [
@@ -5413,6 +5457,39 @@
    "palette": "blue",
    "idea": "Магнитный маяк: ваш бренд сам привлекает клиентов",
    "headline": "Магнитный маяк для бизнеса"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "render3d",
+   "layout": "swiss",
+   "palette": "amber",
+   "idea": "Автопилотный маяк, светящийся в ночи, привлекающий клиентов",
+   "headline": "Светитесь своим бизнесом"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "cinema",
+   "layout": "side",
+   "palette": "lime",
+   "idea": "Ювелирный кинетический механизм из титана и золота, который непрерывно вращается сам по себе, обеспечивая бесперебойную ",
+   "headline": "Включите автономный двигатель бизнеса"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-29",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "minimal",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Маяк, который сам привлекает клиентов каждый день.",
+   "headline": "Маяк ваш бизнес"
   }
  ],
  "music": [
