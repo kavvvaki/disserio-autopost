@@ -1,0 +1,15 @@
+ru|Ваш сайт скучный|ЭТО НЕ ВИДЕО ЭТО МАГАЗИН|Листаешь, и наряд другой|Одно касание, и всё в пакете|Вы спите. Он продаёт|Хотите такой? Напишите «САЙТ»|Или оставьте как есть|САЙТ
+kk|Сайтыңыз қызықсыз|БҰЛ ВИДЕО ЕМЕС БҰЛ ДҮКЕН|Сырғытсаңыз, киімі ауысады|Бір бассаңыз, бәрі пакетте|Сіз ұйықтайсыз. Ол сатады|Осындай керек пе? «САЙТ» деп жазыңыз|Әлде осылай қала берсін бе|САЙТ
+en|Your website is boring|THIS IS NOT A VIDEO|Swipe and the outfit changes|One tap and it is all in the bag|You sleep. It sells|Want one? Send me “SITE”|Or leave it as it is|SITE
+ru|Белый фон. Серая скука|СНЕГ ДОЖДЬ ОСЕНЬ ВЕСНА МОРЕ|Каждой вещи своя погода|Понравилось, и уже в пакете|Ночью он тоже работает|Ваш товар сможет так же. Напишите «ХОЧУ»|Или пусть скучает дальше|ХОЧУ
+kk|Ақ фон. Сұр көңіл|ҚАР ЖАҢБЫР КҮЗ КӨКТЕМ ТЕҢІЗ|Әр киімнің өз ауа райы бар|Ұнады ма, пакетке түсті|Түнде де жұмыс істейді|Тауарыңыз осылай алады. «КЕРЕК» деп жазыңыз|Әлде зерігіп тұра берсін бе|КЕРЕК
+en|White page. Grey mood|SNOW RAIN AUTUMN SPRING SEA|Every piece has its own weather|Like it, and it is in the bag|It works at night too|Your product can do this. Send me “YES”|Or let it stay bored|YES
+ru|Такой сайт есть у всех|ТАКОЙ ЕСТЬ ТОЛЬКО У ВАС|Её узнают без логотипа|Собрать весь образ? Одно касание|Пока соседи закрыты, он открыт|Стать первым в нише? Напишите «ПЕРВЫЙ»|Или будьте как все|ПЕРВЫЙ
+kk|Мұндай сайт бәрінде бар|МҰНДАЙЫ ТЕК СІЗДЕ ҒАНА БАР|Логотипсіз-ақ таниды|Бүкіл образ бір бассаңыз жиналады|Көршілер жабық, ол ашық|Салада бірінші боласыз ба? «БІРІНШІ» деп жазыңыз|Әлде бәрі сияқты қаласыз ба|БІРІНШІ
+en|Everyone has this website|ONLY YOU WILL HAVE THIS|People know it without a logo|The full look in one tap|Others are closed. It is open|Be first in your niche. Send me “FIRST”|Or stay like everyone else|FIRST
+ru|Зашли, зевнули, закрыли|СТОП А ЭТО ЧТО ТАКОЕ|Хочется листать ещё|И ещё. И всё это в пакет|Утром вас ждут заказы|Сделаем такой же вам. Напишите «САЙТ»|Или зевайте дальше|САЙТ
+kk|Кірді, есінеді, жапты|ТОҚТА АЛ МЫНАУ НЕ НӘРСЕ|Тағы парақтағың келеді|Тағы біреуін. Бәрі пакетте|Таңертең тапсырыстар күтіп тұрады|Сізге де жасаймыз. «САЙТ» деп жазыңыз|Әлде есіней бересіз бе|САЙТ
+en|Opened. Yawned. Closed|STOP WAIT WHAT IS THIS|You want to swipe again|And again. All in the bag|Orders wait for you in the morning|We will build yours. Send me “SITE”|Or keep yawning|SITE
+ru|Товар хороший. Сайт нет|ПУСТЬ ТОВАР ОЖИВЁТ И ПРОДАСТ|Покажите его в движении|Рука сама тянется к пакету|Продавец без выходных|Покажите мне свой товар. Напишите «ТОВАР»|Или прячьте его дальше|ТОВАР
+kk|Тауар жақсы. Сайт нашар|ТАУАР ӨЗІ ТІРІЛІП ӨЗІ САТАДЫ|Оны қозғалыста көрсетіңіз|Қол өзі пакетке созылады|Демалыссыз сатушы|Тауарыңызды көрсетіңіз. «ТАУАР» деп жазыңыз|Әлде жасыра бересіз бе|ТАУАР
+en|Good product. Bad website|LET YOUR PRODUCT COME ALIVE|Show it in motion|Hands reach for the bag|A seller with no days off|Show me your product. Send “PRODUCT”|Or keep hiding it|PRODUCT
