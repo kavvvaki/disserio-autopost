@@ -1,0 +1,30 @@
+name: deploy-avelin
+# avelin.disserio.com: собранный сайт лежит в этой ветке зашифрованным (seal.mjs).
+on:
+  push:
+    branches: [avelin-site]
+concurrency: { group: deploy-avelin, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  deploy:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Публичный ключ
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: node seal.mjs pub
+      - name: Распаковка
+        if: hashFiles('site.enc') != ''
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: node seal.mjs open "$RUNNER_TEMP/site.zip" && mkdir site && unzip -q "$RUNNER_TEMP/site.zip" -d site && ls site
+      - name: Публикация
+        if: hashFiles('site.enc') != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.176.0 deploy
+      - name: Проверка
+        if: hashFiles('site.enc') != ''
+        run: sleep 25 && for p in / /a/l00.webp /og.jpg; do curl -sS -o /dev/null -w "%{http_code} $p\n" --fail "https://avelin.disserio.com$p"; done

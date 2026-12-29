@@ -1,0 +1,8 @@
+// Демо-магазин avelin.disserio.com: только файлы, без кода.
+{
+  "name": "site-avelin",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "avelin.disserio.com", "custom_domain": true }, { "pattern": "avelin.disserio.com/*", "zone_name": "disserio.com" }],
+  "workers_dev": false
+}
