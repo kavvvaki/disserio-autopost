@@ -3349,6 +3349,36 @@
    "palette": "blue",
    "service": "referat-esse",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-30T17:42+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "format": "pain_offer",
+   "hook": "permission",
+   "service": "chertezhi",
+   "title": "Срочный *чертёж* горит к утру?",
+   "poster": {
+    "pal": "blue",
+    "pair": "oswald",
+    "layout": "giant",
+    "render": 1
+   }
+  },
+  {
+   "at": "2026-12-30T17:43+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Сдайте РГР и задачи вовремя",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "olive",
+   "service": "zadaniya",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -3646,7 +3676,9 @@
   "укротите сложные цифры без стресса",
   "сдайте сложный код вовремя",
   "успейте сдать реферат вовремя",
-  "получите независимую рецензию на статью"
+  "получите независимую рецензию на статью",
+  "срочный чертёж горит к утру",
+  "сдайте ргр и задачи вовремя"
  ],
  "cf_budget": {
   "day": "2026-12-30",
@@ -5788,6 +5820,28 @@
    "palette": "lime",
    "idea": "Кристальные песочные часы собирают разрозненные главы диссертации и статьи в идеальный документ, а независимая рецензия ",
    "headline": "Получите независимую рецензию на статью"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-30",
+   "lang": "ru",
+   "service": "3d-modeli",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "amber",
+   "idea": "motion",
+   "headline": "Чертеж завис? Поможем"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-30",
+   "lang": "ru",
+   "service": "zadaniya",
+   "direction": "neon",
+   "layout": "typo",
+   "palette": "olive",
+   "idea": "Кристальные песочные часы собирают разрозненные задачи и РГР в готовые решения для зимней сессии.",
+   "headline": "Сдайте РГР и задачи вовремя"
   }
  ],
  "music": [
@@ -5817,6 +5871,7 @@
   "745ea2ac-be6c-4317-b0d6-c27f97bdc7f2",
   "126f246c-84d0-4ee5-85ab-a284f7475d3c",
   "fa4bbd19-822b-4d76-9a84-880dcb318310",
-  "10fa71f5-a269-44e2-a93e-93eb075e218d"
+  "10fa71f5-a269-44e2-a93e-93eb075e218d",
+  "d9d90708-ab5f-42e3-a5a3-b561df548ecf"
  ]
 }
