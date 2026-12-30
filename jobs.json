@@ -1,289 +1,129 @@
 {
- "budget": 3700,
+ "budget": 1600,
  "style": "Original anime key frame, bold confident ink outlines, cel shading with hard shadows, rich saturated colour, dramatic rim light, dynamic action manga composition, detailed background, full bleed single picture, no panels, no text, no letters, no logo.",
  "frames": [
   {
-   "id": "01a",
-   "seed": 101,
+   "id": "06c",
+   "seed": 701,
    "size": [
     832,
     1216
    ],
-   "p": "Night, wide low shot over a snowy Central Asian city below huge moonlit mountains, Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, seen from behind on the edge of a flat roof, a square courier backpack on his shoulders, snow falling, warm windows far below.",
+   "p": "Dynamic action, night, snow: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, leaps toward the viewer between two snowy Japanese city rooftops, extreme foreshortening, one hand almost touching the camera; behind him in the sky two of the same faceless creatures as in the last image: smooth white egg-shaped porcelain masks with two thin black eye slits and nothing else, bodies made of long torn grey ribbons fly after him, ribbons streaming, motion streaks.",
+   "refs": [
+    "face",
+    "body",
+    "foe"
+   ]
+  },
+  {
+   "id": "06d",
+   "seed": 911,
+   "size": [
+    832,
+    1216
+   ],
+   "p": "Dynamic action, night, snow: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, leaps toward the viewer between two snowy Japanese city rooftops, extreme foreshortening, one hand almost touching the camera; behind him in the sky two of the same faceless creatures as in the last image: smooth white egg-shaped porcelain masks with two thin black eye slits and nothing else, bodies made of long torn grey ribbons fly after him, ribbons streaming, motion streaks.",
+   "refs": [
+    "face",
+    "body",
+    "foe"
+   ]
+  },
+  {
+   "id": "10c",
+   "seed": 718,
+   "size": [
+    832,
+    1216
+   ],
+   "p": "Dynamic action close shot, night: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, screams with all his strength, his right arm wears a heavy brown leather falconer gauntlet with glowing golden seams, open palm pushed toward the viewer, golden circular shockwave blasts outward, shattered smooth white porcelain fragments and torn grey ribbons fly apart, no skulls, no bones.",
    "refs": [
     "face",
     "body"
    ]
   },
   {
-   "id": "01b",
-   "seed": 409,
+   "id": "10d",
+   "seed": 934,
    "size": [
     832,
     1216
    ],
-   "p": "Night, wide low shot over a snowy Central Asian city below huge moonlit mountains, Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, seen from behind on the edge of a flat roof, a square courier backpack on his shoulders, snow falling, warm windows far below.",
+   "p": "Dynamic action close shot, night: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, screams with all his strength, his right arm wears a heavy brown leather falconer gauntlet with glowing golden seams, open palm pushed toward the viewer, golden circular shockwave blasts outward, shattered smooth white porcelain fragments and torn grey ribbons fly apart, no skulls, no bones.",
    "refs": [
     "face",
     "body"
    ]
   },
   {
-   "id": "02a",
-   "seed": 108,
+   "id": "11c",
+   "seed": 735,
    "size": [
     832,
     1216
    ],
-   "p": "Extreme close-up of Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, snowflakes on his hair and lashes, breath steaming, he looks down with suspicion, cold blue light, blurred city lights behind.",
+   "p": "Quiet wide shot at dawn: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, kneels alone on a flat snowy roof of a Japanese city, head bowed, smoke rises from a brown leather gauntlet on his right arm, large glowing golden feathers fall slowly around him, broken pieces of a smooth white porcelain mask lie in the snow, no skulls, no bones, long shadows.",
    "refs": [
-    "face"
+    "face",
+    "body"
    ]
   },
   {
-   "id": "02b",
-   "seed": 422,
+   "id": "11d",
+   "seed": 957,
    "size": [
     832,
     1216
    ],
-   "p": "Extreme close-up of Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, snowflakes on his hair and lashes, breath steaming, he looks down with suspicion, cold blue light, blurred city lights behind.",
+   "p": "Quiet wide shot at dawn: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, kneels alone on a flat snowy roof of a Japanese city, head bowed, smoke rises from a brown leather gauntlet on his right arm, large glowing golden feathers fall slowly around him, broken pieces of a smooth white porcelain mask lie in the snow, no skulls, no bones, long shadows.",
    "refs": [
-    "face"
+    "face",
+    "body"
    ]
   },
   {
-   "id": "03a",
-   "seed": 115,
+   "id": "13c",
+   "seed": 752,
    "size": [
     832,
     1216
    ],
-   "p": "Close-up from above: an open old wooden box lying in snow on a roof, inside on dark cloth lies one ancient brown leather falconer glove with thin seams glowing gold, a boy's bare hand reaches toward it.",
+   "p": "Rainy grey morning, view from a street of a Japanese city with overhead wires: a mysterious 17 year old girl with short silver hair and pale grey eyes stands under a transparent umbrella and looks up straight at the viewer, dark navy sailor school coat, a small old brass bell hangs from a red cord in her raised hand, raindrops around the bell hang frozen in the air.",
    "refs": []
   },
   {
-   "id": "03b",
-   "seed": 435,
+   "id": "13d",
+   "seed": 980,
    "size": [
     832,
     1216
    ],
-   "p": "Close-up from above: an open old wooden box lying in snow on a roof, inside on dark cloth lies one ancient brown leather falconer glove with thin seams glowing gold, a boy's bare hand reaches toward it.",
+   "p": "Rainy grey morning, view from a street of a Japanese city with overhead wires: a mysterious 17 year old girl with short silver hair and pale grey eyes stands under a transparent umbrella and looks up straight at the viewer, dark navy sailor school coat, a small old brass bell hangs from a red cord in her raised hand, raindrops around the bell hang frozen in the air.",
    "refs": []
   },
   {
-   "id": "04a",
-   "seed": 122,
+   "id": "14c",
+   "seed": 769,
    "size": [
     832,
     1216
    ],
-   "p": "Low angle: a Silent One: tall thin figure wrapped in torn floating grey ribbons, its whole head is a smooth white egg-shaped cracked porcelain mask with only two thin black eye slits, blank below the eyes, no mouth, no nose, standing motionless on top of a tall roof antenna in front of a gigantic pale full moon, ribbons spread like tentacles, snowflakes hang frozen in the air.",
-   "refs": []
-  },
-  {
-   "id": "04b",
-   "seed": 448,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Low angle: a Silent One: tall thin figure wrapped in torn floating grey ribbons, its whole head is a smooth white egg-shaped cracked porcelain mask with only two thin black eye slits, blank below the eyes, no mouth, no nose, standing motionless on top of a tall roof antenna in front of a gigantic pale full moon, ribbons spread like tentacles, snowflakes hang frozen in the air.",
-   "refs": []
-  },
-  {
-   "id": "05a",
-   "seed": 129,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Terrifying close-up: a Silent One: tall thin figure wrapped in torn floating grey ribbons, its whole head is a smooth white egg-shaped cracked porcelain mask with only two thin black eye slits, blank below the eyes, no mouth, no nose, leaning into the camera, extremely long thin grey fingers reaching straight at the viewer, strong perspective.",
-   "refs": []
-  },
-  {
-   "id": "05b",
-   "seed": 461,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Terrifying close-up: a Silent One: tall thin figure wrapped in torn floating grey ribbons, its whole head is a smooth white egg-shaped cracked porcelain mask with only two thin black eye slits, blank below the eyes, no mouth, no nose, leaning into the camera, extremely long thin grey fingers reaching straight at the viewer, strong perspective.",
-   "refs": []
-  },
-  {
-   "id": "06a",
-   "seed": 136,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Dynamic action: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, leaps between two snowy rooftops at night, body stretched in the air toward the viewer, extreme foreshortening, two tall pale masked figures in grey ribbons chase him behind, motion streaks.",
+   "p": "Vertical shot inside a silent night street of a Japanese city: all pedestrians stand frozen like statues, mouths open without sound, snowflakes stopped in the air, warm shop lights, in the middle distance one of the same faceless creatures as in the last image: smooth white egg-shaped porcelain masks with two thin black eye slits and nothing else, bodies made of long torn grey ribbons walks between them, eerie.",
    "refs": [
-    "face",
-    "body"
+    "foe"
    ]
   },
   {
-   "id": "06b",
-   "seed": 474,
+   "id": "14d",
+   "seed": 1003,
    "size": [
     832,
     1216
    ],
-   "p": "Dynamic action: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, leaps between two snowy rooftops at night, body stretched in the air toward the viewer, extreme foreshortening, two tall pale masked figures in grey ribbons chase him behind, motion streaks.",
+   "p": "Vertical shot inside a silent night street of a Japanese city: all pedestrians stand frozen like statues, mouths open without sound, snowflakes stopped in the air, warm shop lights, in the middle distance one of the same faceless creatures as in the last image: smooth white egg-shaped porcelain masks with two thin black eye slits and nothing else, bodies made of long torn grey ribbons walks between them, eerie.",
    "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "07a",
-   "seed": 143,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Top view: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, falling backwards from a roof into a deep glowing street far below, arms spread, eyes wide open, snow and an old leather glove falling beside him, vertigo perspective.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "07b",
-   "seed": 487,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Top view: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, falling backwards from a roof into a deep glowing street far below, arms spread, eyes wide open, snow and an old leather glove falling beside him, vertigo perspective.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "08a",
-   "seed": 150,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Extreme close-up of a clenched fist in a heavy old brown leather falconer gauntlet, golden light bursts from the seams, sparks, burning wind, dark background, power awakening.",
-   "refs": []
-  },
-  {
-   "id": "08b",
-   "seed": 500,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Extreme close-up of a clenched fist in a heavy old brown leather falconer gauntlet, golden light bursts from the seams, sparks, burning wind, dark background, power awakening.",
-   "refs": []
-  },
-  {
-   "id": "09a",
-   "seed": 157,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Epic splash: a colossal golden eagle spirit of burning wind like in image 1 spreads its wings over the whole night city, in front of it the small silhouette of a boy in a crimson jacket hovers in the air with his right fist raised, golden storm.",
-   "refs": [
-    "face",
-    "eagle"
-   ]
-  },
-  {
-   "id": "09b",
-   "seed": 513,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Epic splash: a colossal golden eagle spirit of burning wind like in image 1 spreads its wings over the whole night city, in front of it the small silhouette of a boy in a crimson jacket hovers in the air with his right fist raised, golden storm.",
-   "refs": [
-    "face",
-    "eagle"
-   ]
-  },
-  {
-   "id": "10a",
-   "seed": 164,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Dynamic action close shot: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, screams with all his strength, right arm in a glowing golden leather gauntlet thrust toward the viewer, golden shockwave rings blast outward, white porcelain mask shards fly apart.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "10b",
-   "seed": 526,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Dynamic action close shot: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, screams with all his strength, right arm in a glowing golden leather gauntlet thrust toward the viewer, golden shockwave rings blast outward, white porcelain mask shards fly apart.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "11a",
-   "seed": 171,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Quiet wide shot: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, kneels alone on a snowy roof at dawn, smoking leather gauntlet on his right arm, large golden feathers slowly fall around him and dissolve, broken white mask pieces in the snow.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "11b",
-   "seed": 539,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Quiet wide shot: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, kneels alone on a snowy roof at dawn, smoking leather gauntlet on his right arm, large golden feathers slowly fall around him and dissolve, broken white mask pieces in the snow.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "12a",
-   "seed": 178,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Close-up: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, looks up in fear and confusion as heavy rain pours over his face, one hand near his ear, grey morning light, tears mixed with rain, muted colours.",
-   "refs": [
-    "face"
-   ]
-  },
-  {
-   "id": "12b",
-   "seed": 552,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Close-up: Damir, the same boy as in image 0 and image 1: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, looks up in fear and confusion as heavy rain pours over his face, one hand near his ear, grey morning light, tears mixed with rain, muted colours.",
-   "refs": [
-    "face"
+    "foe"
    ]
   }
  ]
