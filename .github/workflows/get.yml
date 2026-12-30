@@ -1,0 +1,10 @@
+name: geo-assets
+on: { push: { branches: [geo-assets], paths: ['job.py', 'get.py'] } }
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: pip install -q rasterio pillow numpy scipy && python -u get.py 2>&1 | tee out/log.txt
+      - run: git config user.name bot && git config user.email bot@users.noreply.github.com && git add out && git commit -qm "assets" && git push
