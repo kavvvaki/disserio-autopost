@@ -1,0 +1,15 @@
+name: manga-fetch
+# Забирает готовые зашифрованные рисунки из приёмника в ветку manga-lab.
+on: { push: { branches: ['manga-lab'], paths: ['want.json'] } }
+permissions: { contents: write }
+concurrency: manga-fetch
+jobs:
+  get:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: |
+          mkdir -p in; for id in $(python3 -c "import json;print(*json.load(open('want.json'))['ids'])"); do for i in $(seq 1 ${WAITN:-150}); do curl -sf -o in/$id.enc https://manga-drop.soavtorapp.workers.dev/r/$id && break; sleep 15; done; done; ls -la in
+          git config user.name manga-bot; git config user.email actions@users.noreply.github.com
+          git add in && git commit -qm "Рисунки, зашифрованы" && git pull -q --rebase origin manga-lab && git push -q origin HEAD:manga-lab
