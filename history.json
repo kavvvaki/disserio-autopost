@@ -3294,6 +3294,47 @@
    "palette": "olive",
    "service": "kursovaya",
    "theme": "study"
+  },
+  {
+   "at": "2026-12-30T12:46+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Укротите сложные цифры без стресса",
+   "direction": "minimal",
+   "layout": "tape",
+   "palette": "magenta",
+   "service": "statistika",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-30T12:47+00:00",
+   "task": "ig_post",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Ваша диссертация под надежным контролем",
+   "kind": "single",
+   "direction": "surreal",
+   "layout": "editorial",
+   "palette": "coral",
+   "service": "dissertatsiya",
+   "theme": "study"
+  },
+  {
+   "at": "2026-12-30T12:47+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Сдайте сложный код вовремя",
+   "direction": "sport",
+   "layout": "bottom",
+   "palette": "mint",
+   "service": "programmirovanie",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -3586,12 +3627,14 @@
   "сдайте статью без языковых барьеров",
   "создадим цифровой двойник вовремя",
   "научрук вернул диплом",
-  "сдайте отчёт по практике вовремя"
+  "сдайте отчёт по практике вовремя",
+  "укротите сложные цифры без стресса",
+  "сдайте сложный код вовремя"
  ],
  "cf_budget": {
   "day": "2026-12-30",
   "lucid": 1,
-  "cheap": 3,
+  "cheap": 6,
   "dead": false
  },
  "creative": [
@@ -5673,6 +5716,39 @@
    "palette": "red",
    "idea": "Магнитный маяк практики аккуратно собирает дневник, структуру и все разрозненные материалы в единый и готовый отчёт за 3",
    "headline": "Сдайте отчёт по практике вовремя"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-30",
+   "lang": "ru",
+   "service": "statistika",
+   "direction": "minimal",
+   "layout": "tape",
+   "palette": "magenta",
+   "idea": "Кристальная призма данных аккуратно собирает разрозненные цифры и графики в четкий отчет для зимней сессии.",
+   "headline": "Укротите сложные цифры без стресса"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-30",
+   "lang": "ru",
+   "service": "dissertatsiya",
+   "direction": "surreal",
+   "layout": "editorial",
+   "palette": "coral",
+   "idea": "Кристальные песочные часы собирают разрозненные главы диссертации в идеальную научную работу к защите.",
+   "headline": "Ваша диссертация под надежным контролем"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-30",
+   "lang": "ru",
+   "service": "programmirovanie",
+   "direction": "sport",
+   "layout": "bottom",
+   "palette": "mint",
+   "idea": "Кристальный процессор собирает сложные строки кода, ПЛК и базы данных в единый работающий алгоритм для зимней сессии.",
+   "headline": "Сдайте сложный код вовремя"
   }
  ],
  "music": [
