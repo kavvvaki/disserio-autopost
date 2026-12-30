@@ -1,0 +1,26 @@
+name: manga-cpu
+on: { push: { branches: ['manga-lab'], paths: ['cpu.json'] } }
+permissions: { contents: read }
+concurrency: manga-cpu
+jobs:
+  plan:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    outputs: { parts: '${{ steps.p.outputs.parts }}', n: '${{ steps.p.outputs.n }}' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: p
+        run: python3 -c "import json;n=json.load(open('cpu.json')).get('parts',1);print('parts='+json.dumps(list(range(n))));print('n='+str(n))" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { fail-fast: false, matrix: { part: '${{ fromJSON(needs.plan.outputs.parts) }}' } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: node box.mjs pub >/dev/null; [ -f refs.enc ] && node box.mjs open refs.enc /tmp/refs.zip && mkdir -p refs && unzip -qo /tmp/refs.zip -d refs || echo "образцов нет"
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+      - run: python3 cpu.py -v
+        env: { GH: '${{ github.token }}', PART: '${{ matrix.part }}', PARTS: '${{ needs.plan.outputs.n }}' }
+      - run: pip install -q --break-system-packages onnxruntime numpy pillow || pip install -q onnxruntime numpy pillow; for f in art/*.png; do python3 -c "import sys;from PIL import Image;f=sys.argv[1];Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=94)" "$f"; done; rm -f art/*.png; python3 depth.py; cd art && zip -q0 ../art.zip * && cd .. && node box.mjs seal art.zip part.enc "$(cat owner.pub)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: 'part-${{ matrix.part }}', path: part.enc, retention-days: 3 }
