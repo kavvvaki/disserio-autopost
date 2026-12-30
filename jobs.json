@@ -1,130 +1,46 @@
 {
- "budget": 1600,
- "style": "Original anime key frame, bold confident ink outlines, cel shading with hard shadows, rich saturated colour, dramatic rim light, dynamic action manga composition, detailed background, full bleed single picture, no panels, no text, no letters, no logo.",
+ "budget": 600,
+ "style": "",
  "frames": [
   {
-   "id": "06c",
-   "seed": 701,
+   "id": "st-A1",
+   "seed": 81,
    "size": [
-    832,
-    1216
+    1024,
+    1024
    ],
-   "p": "Dynamic action, night, snow: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, leaps toward the viewer between two snowy Japanese city rooftops, extreme foreshortening, one hand almost touching the camera; behind him in the sky two of the same faceless creatures as in the last image: smooth white egg-shaped porcelain masks with two thin black eye slits and nothing else, bodies made of long torn grey ribbons fly after him, ribbons streaming, motion streaks.",
-   "refs": [
-    "face",
-    "body",
-    "foe"
-   ]
+   "raw": 1,
+   "p": "Character design sheet on plain white: Hayato, a lean 17 year old Japanese boy with a narrow face, spiky messy black hair with one white lock over the left temple, narrow amber eyes, thick short eyebrows, a plain dark crimson zip jacket with a high black collar, bare hands, black trousers, grey sneakers. Left side full body standing front view, right side large head three-quarter view with a serious look. Hand-drawn 2D television anime frame from the late 2000s, thin clean slightly uneven pencil-ink line art, flat matte cel colours with exactly two tones, simple small nose and mouth, sharp expressive eyes, muted palette, plain painted background, no gloss, no rim light, no glow, no gradients, no airbrush, no text."
   },
   {
-   "id": "06d",
-   "seed": 911,
+   "id": "st-A2",
+   "seed": 82,
    "size": [
     832,
     1216
    ],
-   "p": "Dynamic action, night, snow: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, leaps toward the viewer between two snowy Japanese city rooftops, extreme foreshortening, one hand almost touching the camera; behind him in the sky two of the same faceless creatures as in the last image: smooth white egg-shaped porcelain masks with two thin black eye slits and nothing else, bodies made of long torn grey ribbons fly after him, ribbons streaming, motion streaks.",
-   "refs": [
-    "face",
-    "body",
-    "foe"
-   ]
+   "raw": 1,
+   "p": "Action shot from below: Hayato, a lean 17 year old Japanese boy with a narrow face, spiky messy black hair with one white lock over the left temple, narrow amber eyes, thick short eyebrows, a plain dark crimson zip jacket with a high black collar, bare hands, black trousers, grey sneakers, kicks off a snowy tiled roof at night and twists in the air to dodge three long white ribbons that stab past him like spears, one ribbon smashes the roof tiles, debris and snow fly, strong perspective, clear silhouette, motion lines. Hand-drawn 2D television anime frame from the late 2000s, thin clean slightly uneven pencil-ink line art, flat matte cel colours with exactly two tones, simple small nose and mouth, sharp expressive eyes, muted palette, plain painted background, no gloss, no rim light, no glow, no gradients, no airbrush, no text."
   },
   {
-   "id": "10c",
-   "seed": 718,
+   "id": "st-B1",
+   "seed": 81,
    "size": [
-    832,
-    1216
+    1024,
+    1024
    ],
-   "p": "Dynamic action close shot, night: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, screams with all his strength, his right arm wears a heavy brown leather falconer gauntlet with glowing golden seams, open palm pushed toward the viewer, golden circular shockwave blasts outward, shattered smooth white porcelain fragments and torn grey ribbons fly apart, no skulls, no bones.",
-   "refs": [
-    "face",
-    "body"
-   ]
+   "raw": 1,
+   "p": "Character design sheet on plain white: Hayato, a lean 17 year old Japanese boy with a narrow face, spiky messy black hair with one white lock over the left temple, narrow amber eyes, thick short eyebrows, a plain dark crimson zip jacket with a high black collar, bare hands, black trousers, grey sneakers. Left side full body standing front view, right side large head three-quarter view with a serious look. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, solid black areas, white paper, light grey screentone, cross-hatching, simple small nose and mouth, sharp expressive eyes, pure monochrome, no colour, no gloss, no gradients, no airbrush, no text."
   },
   {
-   "id": "10d",
-   "seed": 934,
+   "id": "st-B2",
+   "seed": 82,
    "size": [
     832,
     1216
    ],
-   "p": "Dynamic action close shot, night: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, screams with all his strength, his right arm wears a heavy brown leather falconer gauntlet with glowing golden seams, open palm pushed toward the viewer, golden circular shockwave blasts outward, shattered smooth white porcelain fragments and torn grey ribbons fly apart, no skulls, no bones.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "11c",
-   "seed": 735,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Quiet wide shot at dawn: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, kneels alone on a flat snowy roof of a Japanese city, head bowed, smoke rises from a brown leather gauntlet on his right arm, large glowing golden feathers fall slowly around him, broken pieces of a smooth white porcelain mask lie in the snow, no skulls, no bones, long shadows.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "11d",
-   "seed": 957,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Quiet wide shot at dawn: the same boy as in image 0: messy black hair with one white streak, left eye amber and right eye dark, scar on the cheek, crimson jacket with a big grey fur collar, kneels alone on a flat snowy roof of a Japanese city, head bowed, smoke rises from a brown leather gauntlet on his right arm, large glowing golden feathers fall slowly around him, broken pieces of a smooth white porcelain mask lie in the snow, no skulls, no bones, long shadows.",
-   "refs": [
-    "face",
-    "body"
-   ]
-  },
-  {
-   "id": "13c",
-   "seed": 752,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Rainy grey morning, view from a street of a Japanese city with overhead wires: a mysterious 17 year old girl with short silver hair and pale grey eyes stands under a transparent umbrella and looks up straight at the viewer, dark navy sailor school coat, a small old brass bell hangs from a red cord in her raised hand, raindrops around the bell hang frozen in the air.",
-   "refs": []
-  },
-  {
-   "id": "13d",
-   "seed": 980,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Rainy grey morning, view from a street of a Japanese city with overhead wires: a mysterious 17 year old girl with short silver hair and pale grey eyes stands under a transparent umbrella and looks up straight at the viewer, dark navy sailor school coat, a small old brass bell hangs from a red cord in her raised hand, raindrops around the bell hang frozen in the air.",
-   "refs": []
-  },
-  {
-   "id": "14c",
-   "seed": 769,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Vertical shot inside a silent night street of a Japanese city: all pedestrians stand frozen like statues, mouths open without sound, snowflakes stopped in the air, warm shop lights, in the middle distance one of the same faceless creatures as in the last image: smooth white egg-shaped porcelain masks with two thin black eye slits and nothing else, bodies made of long torn grey ribbons walks between them, eerie.",
-   "refs": [
-    "foe"
-   ]
-  },
-  {
-   "id": "14d",
-   "seed": 1003,
-   "size": [
-    832,
-    1216
-   ],
-   "p": "Vertical shot inside a silent night street of a Japanese city: all pedestrians stand frozen like statues, mouths open without sound, snowflakes stopped in the air, warm shop lights, in the middle distance one of the same faceless creatures as in the last image: smooth white egg-shaped porcelain masks with two thin black eye slits and nothing else, bodies made of long torn grey ribbons walks between them, eerie.",
-   "refs": [
-    "foe"
-   ]
+   "raw": 1,
+   "p": "Action shot from below: Hayato, a lean 17 year old Japanese boy with a narrow face, spiky messy black hair with one white lock over the left temple, narrow amber eyes, thick short eyebrows, a plain dark crimson zip jacket with a high black collar, bare hands, black trousers, grey sneakers, kicks off a snowy tiled roof at night and twists in the air to dodge three long white ribbons that stab past him like spears, one ribbon smashes the roof tiles, debris and snow fly, strong perspective, clear silhouette, motion lines. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, solid black areas, white paper, light grey screentone, cross-hatching, simple small nose and mouth, sharp expressive eyes, pure monochrome, no colour, no gloss, no gradients, no airbrush, no text."
   }
  ]
 }
