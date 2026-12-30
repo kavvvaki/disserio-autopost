@@ -14,6 +14,7 @@ jobs:
         env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
       - run: pip install -q --break-system-packages pillow || pip install -q pillow; python3 draw.py
         env: { CF_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}', CF_AI_TOKEN: '${{ secrets.CF_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}' }
+      - run: pip install -q --break-system-packages onnxruntime numpy || pip install -q onnxruntime numpy; python3 depth.py
       - run: |
           (cd art && zip -q0 ../art.zip *) && node box.mjs seal art.zip art.enc "$(cat owner.pub)" && rm -rf art art.zip refs
           git config user.name manga-bot; git config user.email actions@users.noreply.github.com
