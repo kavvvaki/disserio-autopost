@@ -3,7 +3,7 @@ import base64, io, json, os, sys, time, urllib.request, urllib.error, uuid
 A, T = os.environ['CF_ACCOUNT_ID'], os.environ['CF_AI_TOKEN']; os.makedirs('art', exist_ok=True); J = json.load(open('jobs.json')); used = 0.0; bad = 0
 def ref(n):
     from PIL import Image
-    i = Image.open(f'refs/{n}.jpg').convert('RGB'); i.thumbnail((512, 512)); b = io.BytesIO(); i.save(b, 'JPEG', quality=92); return b.getvalue(), i.width * i.height / 1048576
+    i = Image.open(f'refs/{n}.jpg' if os.path.exists(f'refs/{n}.jpg') else f'art/{n}.jpg').convert('RGB'); i.thumbnail((512, 512)); b = io.BytesIO(); i.save(b, 'JPEG', quality=92); return b.getvalue(), i.width * i.height / 1048576
 for j in J['frames']:
     if used > J.get('budget', 3000): print('бюджет дня исчерпан'); break
     B = uuid.uuid4().hex; body = b''; w, h = j.get('size', [1024, 1024]); cost = 104.2 * max(1, w * h / 1048576)
