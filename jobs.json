@@ -1,244 +1,83 @@
 {
- "budget": 2250,
+ "budget": 1300,
  "style": "",
  "frames": [
   {
-   "id": "04x",
-   "seed": 2100,
+   "id": "jin",
+   "seed": 5200,
    "size": [
-    832,
-    1216
+    1024,
+    1024
    ],
    "raw": 1,
-   "p": "Night, narrow street of an old Japanese town seen from high above, no shop signs, plain walls and paper lanterns: two dozen people stand frozen like statues in the middle of a step, mouths wide open without a sound, long shadows; one tall ribbon creature exactly like in the last image (small smooth white oval mask with two thin slits on a thin neck, long body of torn hanging ribbons, no arms, no hands) glides through the crowd, everybody else is motionless. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "foe"
-   ]
-  },
-  {
-   "id": "04y",
-   "seed": 3500,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Night, narrow street of an old Japanese town seen from high above, no shop signs, plain walls and paper lanterns: two dozen people stand frozen like statues in the middle of a step, mouths wide open without a sound, long shadows; one tall ribbon creature exactly like in the last image (small smooth white oval mask with two thin slits on a thin neck, long body of torn hanging ribbons, no arms, no hands) glides through the crowd, everybody else is motionless. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "foe"
-   ]
-  },
-  {
-   "id": "06x",
-   "seed": 2137,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Shock close-up, the reader looks straight into a smooth white oval porcelain mask with two thin black slanted slits, one thin crack runs down from the left slit, tilted head, solid black background, torn ribbons whirl around the mask toward the reader. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "mask"
-   ]
-  },
-  {
-   "id": "06y",
-   "seed": 3537,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Shock close-up, the reader looks straight into a smooth white oval porcelain mask with two thin black slanted slits, one thin crack runs down from the left slit, tilted head, solid black background, torn ribbons whirl around the mask toward the reader. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "mask"
-   ]
-  },
-  {
-   "id": "07x",
-   "seed": 2174,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Action, low angle: Hayato, the same boy as in image 0 and image 1 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar, black trousers, grey sneakers), bare hands, dives sideways through the air over snowy roof tiles with a small cardboard box under his arm, exactly three long flat ribbons stab down like spears into the roof where he stood a moment ago, broken tiles and snow burst up, radial speed lines, clear silhouette. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB",
-    "bodyB"
-   ]
-  },
-  {
-   "id": "07y",
-   "seed": 3574,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Action, low angle: Hayato, the same boy as in image 0 and image 1 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar, black trousers, grey sneakers), bare hands, dives sideways through the air over snowy roof tiles with a small cardboard box under his arm, exactly three long flat ribbons stab down like spears into the roof where he stood a moment ago, broken tiles and snow burst up, radial speed lines, clear silhouette. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB",
-    "bodyB"
-   ]
-  },
-  {
-   "id": "08x",
-   "seed": 2211,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Action, low angle: Hayato, the same boy as in image 0 and image 1 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar, black trousers, grey sneakers), bends his whole body backwards like a bow with both arms thrown behind him, one very long flat white ribbon flies horizontally just above his chest and slices a tall chimney in the background cleanly in two, the upper half slides off, horizontal speed lines. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB",
-    "bodyB"
-   ]
-  },
-  {
-   "id": "08y",
-   "seed": 3611,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Action, low angle: Hayato, the same boy as in image 0 and image 1 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar, black trousers, grey sneakers), bends his whole body backwards like a bow with both arms thrown behind him, one very long flat white ribbon flies horizontally just above his chest and slices a tall chimney in the background cleanly in two, the upper half slides off, horizontal speed lines. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB",
-    "bodyB"
-   ]
-  },
-  {
-   "id": "10x",
-   "seed": 2248,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Action, side view: Hayato, the same boy as in image 0 and image 1 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar, black trousers, grey sneakers), lies on his stomach on a snowy roof edge and is dragged backwards by one long ribbon tied around his ankle, both his arms are stretched forward and his fingers leave ten long scratches in the snow, he shouts, black sky. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB",
-    "bodyB"
-   ]
-  },
-  {
-   "id": "10y",
-   "seed": 3648,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Action, side view: Hayato, the same boy as in image 0 and image 1 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar, black trousers, grey sneakers), lies on his stomach on a snowy roof edge and is dragged backwards by one long ribbon tied around his ankle, both his arms are stretched forward and his fingers leave ten long scratches in the snow, he shouts, black sky. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB",
-    "bodyB"
-   ]
-  },
-  {
-   "id": "12x",
-   "seed": 2285,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Close-up in the air: a boy's left forearm in a jacket sleeve, his hand slides into an old worn leather falconer's glove with a long cuff, the other hand pulls the cuff tight, bursting impact lines behind, solid black background. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders. Character sheet on plain white: large front face portrait of Jin on the left, and his full body standing figure on the right, the same person twice. A 19 year old young man, wiry, messy spiky black hair with bleached white tips, a sticking plaster across the nose, one sharp canine tooth visible in a cocky grin, thin scar in the left eyebrow, very long flat red coat with a high collar, bandaged forearms, chest wrapped in bandages, black trousers, heavy boots. Red only on the coat.",
    "refs": []
   },
   {
-   "id": "12y",
-   "seed": 3685,
+   "id": "reika",
+   "seed": 5237,
    "size": [
-    832,
-    1216
+    1024,
+    1024
    ],
    "raw": 1,
-   "p": "Close-up in the air: a boy's left forearm in a jacket sleeve, his hand slides into an old worn leather falconer's glove with a long cuff, the other hand pulls the cuff tight, bursting impact lines behind, solid black background. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders. Character sheet on plain white: large front face portrait on the left and full body figure on the right, the same woman twice. Reika, a 27 year old adult woman, tall, dangerous and elegant, long straight black hair with a sharp fringe, half-closed cold eyes, small mole under the left eye, tight black business suit with a deep neckline, pencil skirt, black stockings, high heels, long wooden soroban abacus in her hand. Red only on the lips and the soles of her shoes.",
    "refs": []
   },
   {
-   "id": "17x",
-   "seed": 2322,
+   "id": "gendo",
+   "seed": 5274,
    "size": [
-    832,
-    1216
+    1024,
+    1024
    ],
    "raw": 1,
-   "p": "Action close-up, camera low in front: Hayato, the same boy as in image 0 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar), crimson jacket, leans forward and screams with all his strength with a wide open mouth and furious open eyes, his hair blows back, big golden circles of sound spread from his mouth across the whole picture, dark blue night sky. Hand-drawn 2D television anime frame from the late 2000s, thin clean slightly uneven ink line art, flat matte cel colours with exactly two tones, simple small nose, plain painted night background, no gloss, no rim light, no gradients, no airbrush, no text, full bleed picture without borders.",
-   "refs": [
-    "faceA"
-   ]
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders. Character sheet on plain white: large front face portrait on the left and full body figure on the right, the same man twice. Gendo, a giant old boxer about 65 years old, bald head, long white moustache, broken nose, many scars, enormous muscular body, white tank top, black shorts, fists wrapped in white tape, a burning cigarette in the corner of the mouth, tired heavy eyes. Red only on the cigarette ember.",
+   "refs": []
   },
   {
-   "id": "17y",
-   "seed": 3722,
+   "id": "01",
+   "seed": 5311,
    "size": [
     832,
     1216
    ],
    "raw": 1,
-   "p": "Action close-up, camera low in front: Hayato, the same boy as in image 0 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar), crimson jacket, leans forward and screams with all his strength with a wide open mouth and furious open eyes, his hair blows back, big golden circles of sound spread from his mouth across the whole picture, dark blue night sky. Hand-drawn 2D television anime frame from the late 2000s, thin clean slightly uneven ink line art, flat matte cel colours with exactly two tones, simple small nose, plain painted night background, no gloss, no rim light, no gradients, no airbrush, no text, full bleed picture without borders.",
-   "refs": [
-    "faceA"
-   ]
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders. High view of a gigantic crowded Japanese port city at night in heavy rain, towers stacked on towers, hundreds of balconies, cables, cranes, steam, narrow canyon street far below, a huge plain red moon behind the towers. No people, no signs. Red only on the moon.",
+   "refs": []
   },
   {
-   "id": "19x",
-   "seed": 2359,
+   "id": "05",
+   "seed": 5459,
    "size": [
     832,
     1216
    ],
    "raw": 1,
-   "p": "Quiet wide shot from above: Hayato, the same boy as in image 0 and image 1 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar, black trousers, grey sneakers), sits exhausted on his knees on a snowy roof between broken tiles, head down, on his left hand on the right side of the picture he wears one old leather falconer's glove with a long cuff, his other hand is bare, thin smoke rises from the glove, large empty white space. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB",
-    "bodyB"
-   ]
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders. Surreal underworld: a gigantic dark hall like an endless railway station, thousands of tiny grey people stand in one winding queue on long staircases and escalators that go down and down, each holds a small paper ticket, giant round clock without numbers above, one thin red river far below. Red only on the river.",
+   "refs": []
   },
   {
-   "id": "19y",
-   "seed": 3759,
+   "id": "14",
+   "seed": 5792,
    "size": [
-    832,
-    1216
+    1024,
+    1024
    ],
    "raw": 1,
-   "p": "Quiet wide shot from above: Hayato, the same boy as in image 0 and image 1 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar, black trousers, grey sneakers), sits exhausted on his knees on a snowy roof between broken tiles, head down, on his left hand on the right side of the picture he wears one old leather falconer's glove with a long cuff, his other hand is bare, thin smoke rises from the glove, large empty white space. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB",
-    "bodyB"
-   ]
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders. Extreme close-up of an old man's huge scarred hand wrapped in white tape, a cigarette between two fingers has burned down completely and its red ember touches the skin of the fingers, smoke, the hand is relaxed and does not react. Black background. Red only on the ember.",
+   "refs": []
   },
   {
-   "id": "20x",
-   "seed": 2396,
+   "id": "19",
+   "seed": 5940,
    "size": [
     832,
     1216
    ],
    "raw": 1,
-   "p": "Close-up from slightly above: Hayato, the same boy as in image 0 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar), soaking wet, looks up into heavy rain with an empty frightened face and slightly open mouth, water runs down his cheeks, wet hair sticks to his forehead, dense vertical rain lines. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB"
-   ]
-  },
-  {
-   "id": "20y",
-   "seed": 3796,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Close-up from slightly above: Hayato, the same boy as in image 0 (spiky black hair with one white lock, thick short eyebrows, zip jacket with a high black collar), soaking wet, looks up into heavy rain with an empty frightened face and slightly open mouth, water runs down his cheeks, wet hair sticks to his forehead, dense vertical rain lines. Black and white Japanese shonen manga drawing, G-pen ink lines of varying width, large solid black areas, white paper, light grey screentone, cross-hatching, simple small nose, pure monochrome, no colour, no gloss, no airbrush, no text, no letters, full bleed picture without borders.",
-   "refs": [
-    "faceB"
-   ]
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders. Night, top of a skyscraper above a rainy city: Sion Mikado, an elegant adult man about 40 with long white hair, white three-piece suit and black gloves, sits in an armchair at the very edge of the roof, holds up a small photograph between two fingers and smiles softly, huge plain red moon behind him. Red only on the moon.",
+   "refs": []
   }
  ]
 }
