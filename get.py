@@ -1,4 +1,5 @@
 # Открытые снимки Sentinel-2 (Copernicus) и рельеф Copernicus DEM для макетов.
+import os; os.makedirs("out", exist_ok=True)
 import json, math, os, sys, urllib.request as U
 import numpy as np, rasterio
 from rasterio.warp import reproject, Resampling, transform_bounds
