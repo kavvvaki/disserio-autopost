@@ -13,7 +13,8 @@ if J['op'] in ('look', 'pick'):
     for id in J['ids']:
         d = O / id.split('/')[1]; d.mkdir(exist_ok=True); k('kernels', 'output', id, '-p', str(d), '-o', q=True); n = 0
         for f in sorted(d.rglob('*')):
-            if f.name.startswith('log') or f.suffix == '.log': (A / (d.name + '-' + f.name)).write_bytes(f.read_bytes())
+            if f.name.startswith('tm-'): (A / f.name).write_bytes(f.read_bytes()); n += 1
+            elif f.name.startswith('log') or f.suffix == '.log': (A / (d.name + '-' + f.name)).write_bytes(f.read_bytes())
             elif f.suffix == '.jpg' and f.parent.name == 'out':
                 if J['op'] == 'pick':
                     if f.stem.replace('-depth', '') in J['pick']: (A / f.name).write_bytes(f.read_bytes()); n += 1
