@@ -1,0 +1,4 @@
+// Оферта и политика: цены совпадают с тарифами, номера счёта и чужих шаблонных данных на странице нет.
+import test from 'node:test'; import assert from 'node:assert/strict'; import { legalPage } from '../sites/textavera/legal.mjs'; import { PLANS } from '../sites/textavera/pay/plans.mjs';
+test('the offer carries the real prices and the seller', () => { const t = legalPage('terms'); for (const n of [PLANS.pdf.kzt, PLANS.report.kzt, PLANS.live.kzt, ...PLANS.live.step.map((x) => x[1].kzt)]) assert.ok(t.includes(`${n} ₸`), String(n)); assert.ok(t.includes('id="payment"') && t.includes('id="details"') && t.includes('14 календарных дней')); });
+test('no account number and nothing left from the template', () => { for (const k of ['terms', 'privacy']) { const t = legalPage(k); assert.ok(!/KZ\d{2}722/.test(t)); assert.ok(!/ПОЛНЫЙ АДРЕС|НАИМЕНОВАНИ|shirinaraz|mail\.ru|undefined/.test(t)); } });
