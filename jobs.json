@@ -1,81 +1,56 @@
 {
- "budget": 1800,
+ "budget": 700,
  "style": "",
  "frames": [
   {
-   "id": "02",
-   "seed": 5348,
+   "id": "04",
+   "seed": 6122,
    "size": [
     1216,
     832
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Comedy action, seen from inside a dark old boxing gym: the double door bursts off its hinges, Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a cheap open black bomber jacket over a white tank top, torn jeans, stands in the bright doorway on one leg in the middle of a kick, huge boot sole toward the reader, shouting with a cocky grin, holds up a small crumpled paper. Rain behind him.",
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Brutal boxing hit seen from the side: on the left a gigantic taped fist and forearm sinks deep into the stomach of Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a cheap open black bomber jacket over a white tank top, torn jeans, on the right, whose whole body folds around the fist, feet leave the floor, eyes wide with shock, mouth open; behind him a brick wall already breaks into flying bricks. Flat red burst behind. Speed lines.",
    "refs": [
     "jin"
    ]
   },
   {
-   "id": "03",
-   "seed": 5385,
+   "id": "11",
+   "seed": 6381,
    "size": [
     832,
     1216
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Low angle: Gendo, the same giant old boxer as in the last image (bald head, long white moustache, scarred face, enormous muscular body, white tank top, fists wrapped in white tape) sits on a tiny stool in the corner of a boxing ring under one hanging lamp, his huge back and shoulders fill the picture, he slowly turns his head to the reader, a burning cigarette in his mouth, smoke rises. Deep black shadows. Red only on the cigarette ember.",
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Heroic entrance, very low angle from the floor: Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), in a very long flat red coat with a high collar flying like a flag, chest and forearms wrapped in bandages, black trousers, stands with legs apart in a big hole of a broken wall, white light and heavy rain behind him, a giant wooden mallet with a square block head lies on his shoulder, cocky grin. Red only on the coat.",
    "refs": [
+    "jin"
+   ]
+  },
+  {
+   "id": "12",
+   "seed": 6418,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Huge action scene in a boxing ring: Gendo, the same giant old boxer as in the last image (bald head, long white moustache, scarred face, enormous muscular body, white tank top, fists wrapped in white tape) fills the right half of the picture and throws a gigantic straight punch toward the left, his fist is huge in the foreground, a circular shock wave rips up the ring floor and ropes, planks fly; far on the left the small figure of Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages jumps sideways over the shock wave. Diagonal composition, speed lines.",
+   "refs": [
+    "jin",
     "gendo"
    ]
   },
   {
-   "id": "04",
-   "seed": 5422,
-   "size": [
-    1216,
-    832
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Brutal impact: a gigantic taped fist comes from the left and hits Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a cheap open black bomber jacket over a white tank top, torn jeans in the chest, his body bends around the fist, he is thrown backwards through a brick wall, bricks explode toward the reader, flat red shock burst behind him, radial speed lines, shocked face.",
-   "refs": [
-    "jin"
-   ]
-  },
-  {
-   "id": "06",
-   "seed": 5496,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Reika, the same 27 year old adult woman as in image 0 (long straight black hair, sharp fringe, red lipstick, mole under the left eye, tight black suit, pencil skirt, black stockings), sits on the edge of a huge office desk with her legs crossed, looks down at the reader with cold amusement, holds an endless paper bill that rolls down to the floor, towers of paper files behind her. Red on the lips and shoe soles only.",
-   "refs": [
-    "reika"
-   ]
-  },
-  {
-   "id": "07",
-   "seed": 5533,
-   "size": [
-    1024,
-    1024
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Comedy manga reaction: Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a cheap open black bomber jacket over a white tank top, torn jeans, screams in total shock, exaggerated huge open mouth, round white eyes, hair standing up, both hands on his head, many white emphasis lines around him on a flat red background.",
-   "refs": [
-    "jin"
-   ]
-  },
-  {
    "id": "08",
-   "seed": 5570,
+   "seed": 6270,
    "size": [
     1216,
     832
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Two people very close, side view: Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a cheap open black bomber jacket over a white tank top, torn jeans, on the left, frozen and nervous; on the right Reika, the same 27 year old adult woman as in the last image (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, tight black business suit) leans over and holds his chin up with one finger, a confident dangerous smile, her long hair falls between them. Black background.",
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Close-up of two faces in profile looking at each other from a very small distance: on the left Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), nervous, sweat drop on the cheek; on the right Reika, the same 27 year old adult woman as in the last image (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, tight black business suit), dangerous half smile, one finger under his chin lifts his head. Black background. Red only on the lips.",
    "refs": [
     "jin",
     "reika"
@@ -83,119 +58,27 @@
   },
   {
    "id": "09",
-   "seed": 5607,
+   "seed": 6307,
    "size": [
     1024,
     1024
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Comedy: a tiny round angry demon that looks like a red ceramic piggy bank with small horns, a coin slot on its back and big sharp teeth, bites the bandaged forearm of Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages, who shakes his arm and yells with tears in his eyes. White background. Red on the demon and the coat.",
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Comedy scene, one single picture: a small round red demon shaped like a piggy bank with two horns and a huge mouth full of sharp teeth hangs by its teeth from the forearm of Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages, he jumps on one leg and shakes his arm, shouting with a huge open mouth, tears fly from his eyes, motion lines, white background.",
    "refs": [
     "jin"
-   ]
-  },
-  {
-   "id": "10",
-   "seed": 5644,
-   "size": [
-    1216,
-    832
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Extreme close-up in the dark: Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), lies among broken bricks and suddenly opens one eye wide, brick dust and rain drops on his face, his bare neck is stretched and well visible in the lower half of the picture, dramatic hard light. Black background. Red only in the iris of the eye.",
-   "refs": [
-    "jin"
-   ]
-  },
-  {
-   "id": "11",
-   "seed": 5681,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Heroic low angle: Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages, stands on a heap of broken bricks in the smashed hole of a wall, heavy rain and white light behind him, he rests a gigantic wooden Japanese hanko seal stamp as big as a sledgehammer, a thick square block on a long wooden handle on his shoulder, coat flying, grin with the sharp tooth. Red only on the coat.",
-   "refs": [
-    "jin"
-   ]
-  },
-  {
-   "id": "12",
-   "seed": 5718,
-   "size": [
-    1216,
-    832
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Huge action splash: Gendo, the same giant old boxer as in the last image (bald head, long white moustache, scarred face, enormous muscular body, white tank top, fists wrapped in white tape) on the right throws a straight punch at the reader, a giant circular shock wave tears the boxing ring apart, ropes snap, floor boards fly; small Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages, on the left is dodging in the air sideways. Strong perspective, speed lines.",
-   "refs": [
-    "jin",
-    "gendo"
-   ]
-  },
-  {
-   "id": "13",
-   "seed": 5755,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Impact close-up: the big square wooden block of a giant hammer smashes into the cheek of Gendo, the same giant old boxer as in the last image (bald head, long white moustache, scarred face, enormous muscular body, white tank top, fists wrapped in white tape), his cheek is bent by the hit, but his eyes are calm and bored and look straight at the reader, the cigarette still in his mouth. Radial black ink lines.",
-   "refs": [
-    "gendo"
    ]
   },
   {
    "id": "14",
-   "seed": 5792,
+   "seed": 6492,
    "size": [
     1024,
     1024
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Extreme close-up of an old man's huge scarred fist hand wrapped in white boxing tape, held loosely; between the index finger and the middle finger is only a tiny short cigarette stub, burned down completely, its glowing red ember presses directly against the skin of the two fingers and the skin smokes, the hand stays relaxed. Black background. Red only on the ember.",
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Extreme close-up of two fingers of an old scarred man, wrapped in white boxing tape, holding a very short cigarette butt; the red glowing end touches the skin of the fingers and burns it, thin smoke rises from the skin. Black background. Red only on the glowing end.",
    "refs": []
-  },
-  {
-   "id": "15",
-   "seed": 5829,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Epic splash: Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages, hangs high in the air above the reader, body arched back like a bow, both hands swing a gigantic wooden Japanese hanko seal stamp as big as a sledgehammer, a thick square block on a long wooden handle from behind his head, screaming, the enormous red coat covers half of the picture, black broken roof with rain above him, extreme foreshortening, speed lines.",
-   "refs": [
-    "jin"
-   ]
-  },
-  {
-   "id": "17",
-   "seed": 5866,
-   "size": [
-    1024,
-    1024
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Quiet emotional close-up: Gendo, the same giant old boxer as in the last image (bald head, long white moustache, scarred face, enormous muscular body, white tank top, fists wrapped in white tape) closes his eyes and smiles gently while big tears run down his scarred cheeks, his shoulder and the side of his head dissolve into flying ash flakes, plain white background. No red.",
-   "refs": [
-    "gendo"
-   ]
-  },
-  {
-   "id": "18",
-   "seed": 5903,
-   "size": [
-    832,
-    1216
-   ],
-   "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Quiet high angle: Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages, sits alone on the wet floor of a destroyed boxing ring in the rain, head down, wet hair hides his eyes, he looks at three small coins on his open palm, the giant wooden stamp lies beside him, big empty white space. Red only on the coat.",
-   "refs": [
-    "jin"
-   ]
   }
  ]
 }
