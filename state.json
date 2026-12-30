@@ -6,5 +6,19 @@
   "today": 1,
   "id": "было",
   "what": "topic/cine0/ru"
+ },
+ "story": {
+  "n": 1,
+  "day": "2026-12-30",
+  "today": 1,
+  "id": "18136111175307699",
+  "what": "tx/extract-text/ru"
+ },
+ "post": {
+  "n": 1,
+  "day": "2026-12-30",
+  "today": 1,
+  "id": "18121837055019347",
+  "what": "tx/text-shortener/ru"
  }
 }
