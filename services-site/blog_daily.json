@@ -9598,5 +9598,258 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "oformlenie-po-gost-kak-proverit-rezultat-samostoyatelno",
+  "svc": "oformlenie-gost",
+  "topic": "оформление по ГОСТ: как проверить результат самостоятельно",
+  "ai": "gemini/gemini-flash-latest",
+  "ru": {
+   "slug": "oformlenie-po-gost-kak-proverit-rezultat-samostoyatelno",
+   "svc": "oformlenie-gost",
+   "title": "Оформление по ГОСТ: как проверить результат самостоятельно",
+   "desc": "Пошаговое руководство по самостоятельной проверке оформления научной работы по ГОСТу: поля, шрифты, таблицы, список источников и финальный чек-лист.",
+   "sec": [
+    [
+     "Оформление по ГОСТ и нормоконтроль: логика первичного аудита",
+     [
+      "Оформление по ГОСТ и нормоконтроль традиционно вызывают у авторов не меньше сложностей, чем сбор теоретического материала или расчет практической части. Проблема заключается в том, что требования межгосударственных стандартов периодически обновляются, а вузы вносят собственные коррективы во внутренние методические указания. В результате даже глубокое исследование рискует получить замечания из-за неправильно расставленных отступов или некорректных подписей к графикам.",
+      "Качественное оформление дипломной работы или научной статьи строится от общего к частному: сначала проверяется глобальная геометрия документа, затем смысловые блоки и иллюстративный материал, а в финале — библиографический аппарат. Самостоятельную вычитку нельзя проводить хаотично. Разделение контроля на этапы позволяет глазу не замыливаться и последовательно исключать технические нестыковки."
+     ],
+     [
+      "Сверьте методичку кафедры с базовыми стандартами: методические указания вуза всегда приоритетнее общих ГОСТов.",
+      "Включите отображение непечатаемых знаков в текстовом редакторе перед началом любой проверки.",
+      "Создайте резервную копию файла, чтобы случайный сдвиг стилей не нарушил структуру текста."
+     ]
+    ],
+    [
+     "Параметры страницы, гарнитура и иерархия рубрикации",
+     [
+      "Первый этап проверки — это ревизия макета страницы. Стандартное требование большинства регуляторов: левое поле — 30 мм (для последующего переплета), правое — 10 или 15 мм, верхнее и нижнее — по 20 мм. Шрифт основного текста чаще всего устанавливается как Times New Roman размером 14 пунктов с полуторным межстрочным интервалом и абзацным отступом в 1,25 см. Выравнивание должно быть строго по ширине поля.",
+      "Типичная ошибка кроется в создании абзацных отступов с помощью клавиш Tab или множественных пробелов. Это гарантированно искажает верстку при открытии файла на другом компьютере. Отступ задается исключительно в настройках абзаца. Заголовки структурных элементов (главы, введение, заключение) отделяются от текста единообразно, пишутся без точки в конце и не должны отрываться от следующего за ними текста (параметр «не отрывать от следующего» в настройках текстового процессора)."
+     ],
+     [
+      "Нумерация страниц: проверьте, чтобы титульный лист входил в общую нумерацию, но номер на нем не отображался.",
+      "Одинаковый цвет текста: случайные вставки из браузера могут нести скрытые серые или темно-синие оттенки.",
+      "Отсутствие висячих строк: одиночная строка заголовка или абзаца не должна переноситься на новую страницу."
+     ]
+    ],
+    [
+     "Иллюстрации, таблицы и формулы: правила сквозной связки",
+     [
+      "Любой графический объект в академическом труде существует исключительно в контексте текста. Главное правило нормоконтроля: сначала дается ссылка на элемент (например: «как показано на рисунке 1.2» или «данные сведены в таблице 3»), и только затем размещается сам объект. Появление таблицы или схемы до прямого упоминания считается грубой ошибкой компоновки.",
+      "Подрисуночные надписи и названия таблиц оформляются по строгим стандартам. Подпись к иллюстрации обычно располагается под ней по центру (Рисунок 1 — Название), а заголовок таблицы — над ней слева или по центру с указанием номера (Таблица 1 — Название). Формулы выравниваются по центру, а их порядковый номер указывается в круглых скобках у правого края листа. Если в формуле используются буквенные обозначения, сразу под ней приводится расшифровка каждого символа со словом «где» без двоеточия."
+     ],
+     [
+      "Сквозная или поглавная нумерация: проверьте, чтобы выбранный принцип нумерации не сбивался по всему тексту.",
+      "Разрыв таблиц: при переносе большой таблицы на следующую страницу необходима строка с заголовком «Продолжение таблицы...» и дублированием шапки либо номеров граф.",
+      "Качество графики: диаграммы и схемы должны оставаться читаемыми без масштабирования."
+     ]
+    ],
+    [
+     "Библиография и ссылки: частые дефекты цитирования",
+     [
+      "Грамотно выстроенный список литературы по ГОСТ отражает научную добросовестность исследователя. Чаще всего применяется ГОСТ 7.1-2003 или ГОСТ Р 7.0.100-2018 (для РФ) либо эквивалентные национальные стандарты стран СНГ. Самое распространенное нарушение — смешение стилей описания источников. Если для одной статьи указан объем страниц через тире («С. 12–15»), а для другой через дефис без пробелов, нормоконтролер вернет рукопись на доработку.",
+      "Каждая позиция в библиографическом списке обязана иметь реальное отражение в тексте через квадратные скобки. Если в списке заявлено 40 источников, в теле работы должны встретиться отсылки на все 40 позиций. Порядок расположения источников также регламентирован: сначала нормативно-правовые акты (по юридической силе), затем литература на кириллице в алфавитном порядке, следом иностранные источники и электронные ресурсы."
+     ],
+     [
+      "Электронные публикации: обязательное наличие пометки режима доступа, URL-адреса и даты обращения.",
+      "Соответствие дат: год издания монографии или статьи должен быть указан корректно без лишних сокращений города.",
+      "Прямые цитаты: обязательное указание конкретной страницы источника внутри квадратных скобок."
+     ]
+    ],
+    [
+     "Самостоятельная вычитка или внешняя помощь: критерии выбора",
+     [
+      "Самостоятельный аудит отнимает от двух до пяти дней плотной технической работы. Автор, погруженный в расчеты и выводы, часто теряет критичность восприятия: мозг воспринимает текст целиком и пропускает двойные пробелы, дефисы вместо тире и сбившиеся номера сносок. В таких условиях обращение к профессионалам становится способом разгрузить внимание перед защитой.",
+      "Если для студенческой статьи достаточно базового чек-листа, то комплексное сопровождение монографии и учебного пособия (помощь специалистов востребована независимо от географии — будь то Йошкар-Ола, Минск или Алматы) требует глубокой издательской верстки. Другая крайность — попытка механически обойти регламенты. Нередко учащиеся тратят ресурсы на то, чтобы купить проверку на заимствования (например, обращаясь к посредникам по запросам вроде купить проверка на заимствования Актобе), вместо того чтобы методично устранить технические дефекты цитирования и структуры. Обращаться к редакторам имеет смысл тогда, когда исследование готово по существу, но не хватает времени на педантичное сведение многостраничного аппарата под узкие методические предписания."
+     ],
+     [
+      "Делегируйте верстку, если объем труда превышает 100 страниц, а до сдачи осталось менее 48 часов.",
+      "Проверяйте работу сами, если объем невелик, а методические требования кафедры полностью понятны.",
+      "Выбирайте редакторов по наличию профильного опыта работы с научными текстами, а не по обещаниям переписать труд с нуля."
+     ]
+    ],
+    [
+     "Экспресс-чек-лист для финального контроля работы",
+     [
+      "Перед тем как конвертировать документ в формат PDF и отправлять его на кафедру или в издательство, выполните финальный экспресс-контроль. Пройдитесь по контрольным точкам, не вчитываясь в смысл предложений, а глядя исключительно на структуру макета."
+     ],
+     [
+      "Поля: 30 мм слева, 10–15 мм справа, 20 мм сверху и снизу.",
+      "Шрифт и кегль: единая гарнитура (обычно Times New Roman 14 пт), полуторный интервал.",
+      "Непечатаемые символы: отсутствуют двойные пробелы, пустые строки-абзацы и ручные переносы слов.",
+      "Иллюстрации и таблицы: везде присутствуют прямые ссылки из предшествующего текста.",
+      "Сноски и список литературы: сквозная нумерация источников в квадратных скобках совпадает с номерами библиографии.",
+      "Титульный лист: перепроверены ФИО научного руководителя, название кафедры и текущий год выпуска."
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "slug": "oformlenie-po-gost-kak-proverit-rezultat-samostoyatelno",
+   "svc": "oformlenie-gost",
+   "title": "Formatting According to State Standards: How to Check the Results Independently",
+   "desc": "A step-by-step guide on how to independently check the formatting of a research paper according to standard requirements: margins, fonts, tables, bibliography, and a final checklist.",
+   "sec": [
+    [
+     "Formatting Standards and Normative Control: The Logic of Initial Audit",
+     [
+      "Compliance with formatting standards and normative control traditionally causes authors no less difficulty than gathering theoretical material or calculating the practical part. The problem lies in the fact that the requirements of interstate standards are periodically updated, and universities introduce their own adjustments into internal methodological guidelines. As a result, even a deep study risks receiving comments due to incorrectly set indents or improper captions for charts.",
+      "High-quality formatting of a thesis or research paper is built from the general to the specific: first, the global geometry of the document is checked, then the semantic blocks and illustrative material, and finally, the bibliographic apparatus. Independent proofreading should not be carried out chaotically. Dividing control into stages prevents eye fatigue and allows for the consistent elimination of technical inconsistencies."
+     ],
+     [
+      "Compare the department's methodical manual with basic standards: university guidelines always take priority over general standards.",
+      "Enable the display of non-printing characters in your text editor before starting any check.",
+      "Create a backup copy of the file so that an accidental style shift does not disrupt the text structure."
+     ]
+    ],
+    [
+     "Page Parameters, Typeface, and Heading Hierarchy",
+     [
+      "The first stage of verification is reviewing the page layout. The standard requirement of most regulators: left margin — 30 mm (for subsequent binding), right margin — 10 or 15 mm, top and bottom — 20 mm each. The main text font is most often set as Times New Roman, size 14 pt, with 1.5 line spacing and a paragraph indent of 1.25 cm. Alignment must be strictly justified.",
+      "A typical mistake lies in creating paragraph indents using the Tab key or multiple spaces. This is guaranteed to distort the layout when opening the file on another computer. The indent is set exclusively in the paragraph settings. Headings of structural elements (chapters, introduction, conclusion) are separated from the text uniformly, written without a period at the end, and must not be separated from the text following them (the 'keep with next' parameter in the word processor settings)."
+     ],
+     [
+      "Page numbering: ensure that the title page is included in the general numbering, but the number is not displayed on it.",
+      "Consistent text color: accidental insertions from a browser may carry hidden gray or dark blue shades.",
+      "Absence of orphan lines: a single heading or paragraph line must not be carried over to a new page."
+     ]
+    ],
+    [
+     "Illustrations, Tables, and Formulas: Rules of Cross-Linking",
+     [
+      "Any graphic object in an academic work exists exclusively within the context of the text. The main rule of normative control: first, a reference to the element is given (for example, 'as shown in Figure 1.2' or 'the data are summarized in Table 3'), and only then is the object itself placed. The appearance of a table or scheme before direct mention is considered a gross layout error.",
+      "Captions for illustrations and table titles are formatted according to strict standards. The illustration caption is usually placed below it, centered (Figure 1 — Title), while the table title is placed above it, left-aligned or centered, indicating the number (Table 1 — Title). Formulas are centered, and their ordinal number is indicated in parentheses at the right margin. If letter designations are used in a formula, a decryption of each symbol with the word 'where' without a colon is given immediately below it."
+     ],
+     [
+      "Continuous or chapter-by-chapter numbering: ensure that the chosen numbering principle is consistent throughout the text.",
+      "Table breaks: when moving a large table to the next page, a row with the title 'Table continued...' and duplication of the header or column numbers is required.",
+      "Graphics quality: diagrams and schemes must remain readable without scaling."
+     ]
+    ],
+    [
+     "Bibliography and References: Common Citation Defects",
+     [
+      "A properly constructed list of references reflects the researcher's academic integrity. Most often, GOST 7.1-2003 or GOST R 7.0.100-2018 (for the Russian Federation) or equivalent national standards of CIS countries are applied. The most common violation is mixing source description styles. If for one article the page range is indicated via an en dash ('P. 12–15') and for another via a hyphen without spaces, the normative controller will return the manuscript for revision.",
+      "Every entry in the bibliographic list must be truly reflected in the text using square brackets. If 40 sources are stated in the list, references to all 40 items must appear in the body of the work. The order of the sources is also regulated: first, regulatory legal acts (by legal force), then Cyrillic literature in alphabetical order, followed by foreign sources and electronic resources."
+     ],
+     [
+      "Electronic publications: mandatory presence of the access mode mark, URL, and access date.",
+      "Date compliance: the year of publication of the monograph or article must be indicated correctly without unnecessary city abbreviations.",
+      "Direct quotes: mandatory indication of the specific page of the source inside square brackets."
+     ]
+    ],
+    [
+     "Independent Proofreading or External Assistance: Selection Criteria",
+     [
+      "An independent audit takes from two to five days of intensive technical work. An author immersed in calculations and conclusions often loses critical perception: the brain perceives the text as a whole and misses double spaces, hyphens instead of dashes, and mismatched footnote numbers. In such conditions, turning to professionals becomes a way to unload attention before the defense.",
+      "While a basic checklist is sufficient for a student article, the comprehensive support of a monograph and a study guide (specialist assistance is in demand regardless of geography — whether Yoshkar-Ola, Minsk, or Almaty) requires deep publishing layout. Another extreme is the attempt to mechanically bypass regulations. Students often spend resources trying to buy plagiarism checks (for example, contacting intermediaries for requests like buy plagiarism check Aktobe) instead of methodically eliminating technical defects in citations and structure. It makes sense to turn to editors when the research is substantively ready, but there is no time for the meticulous reduction of a multi-page apparatus to narrow methodological prescriptions."
+     ],
+     [
+      "Delegate the layout if the volume of work exceeds 100 pages and less than 48 hours remain before submission.",
+      "Check the work yourself if the volume is small and the department's methodical requirements are fully understood.",
+      "Choose editors based on specialized experience with academic texts, rather than promises to rewrite the work from scratch."
+     ]
+    ],
+    [
+     "Express Checklist for Final Work Control",
+     [
+      "Before converting the document to PDF format and sending it to the department or publishing house, perform a final express check. Go through the control points without reading the meaning of the sentences, looking exclusively at the layout structure."
+     ],
+     [
+      "Margins: 30 mm on the left, 10–15 mm on the right, 20 mm on the top and bottom.",
+      "Font and size: single typeface (usually Times New Roman 14 pt), 1.5 spacing.",
+      "Non-printing characters: no double spaces, empty paragraph lines, or manual hyphenations.",
+      "Illustrations and tables: direct references from the preceding text are present everywhere.",
+      "Footnotes and bibliography: continuous numbering of sources in square brackets matches the bibliography numbers.",
+      "Title page: rechecked the supervisor's full name, department name, and current graduation year."
+     ]
+    ]
+   ]
+  },
+  "kk": {
+   "slug": "oformlenie-po-gost-kak-proverit-rezultat-samostoyatelno",
+   "svc": "oformlenie-gost",
+   "title": "Мемлекеттік стандарт бойынша рәсімдеу: нәтижені өз бетінше қалай тексеруге болады",
+   "desc": "Ғылыми жұмыстың рәсімделуін мемлекеттік стандартқа сай өз бетінше тексеруге арналған қадамдық басшылық: өрістер, қаріптер, кестелер, әдебиеттер тізімі және соңғы чек-лист.",
+   "sec": [
+    [
+     "Мемлекеттік стандарт бойынша рәсімдеу және нормоконтроль: бастапқы аудит логикасы",
+     [
+      "Мемлекеттік стандарт бойынша рәсімдеу мен нормоконтроль авторлар үшін әдетте теориялық материалды жинақтау немесе тәжірибелік бөлікті есептеу сияқты аз қиындық тудырмайды. Мәселе мынада: мемлекетаралық стандарттардың талаптары мезгіл-мезгіл жаңартылып отырады, ал жоғары оқу орындары ішкі әдістемелік нұсқауларға өзгерістер енгізеді. Соның салдарынан тіпті терең зерттеудің өзі шегіністердің (отступ) дұрыс қосылмауынан немесе графиктер астындағы атаулардың қате көрсетілуінен ескертулер алуы мүмкін.",
+      "Дипломдық жұмысты немесе ғылыми мақаланы сапалы рәсімдеу жалпыдан жекеге қағидасы бойынша құрылады: алдымен құжаттың жаһандық геометриясы, содан кейін мағыналық блоктар мен иллюстрациялық материал, ал соңында библиографиялық аппарат тексеріледі. Өз бетінше оқуды беталды жүргізуге болмайды. Бақылауды кезеңдерге бөлу көздің үйреніп кетуіне жол бермей, техникалық сәйкессіздіктерді бірінен соң бірін жоюға мүмкіндік береді."
+     ],
+     [
+      "Кафедраның әдістемелігін базалық стандарттармен салыстырыңыз: ЖОО-ның әдістемелік нұсқаулары әрқашан жалпы стандарттардан басым болады.",
+      "Кез келген тексеруді бастамас бұрын мәтіндік редакторда басылмайтын таңбалардың көрсетілуін қосыңыз.",
+      "Стильдердің кездейсоқ ығысуы мәтін құрылымын бұзпас үшін файлдың сақтық көшірмесін жасаңыз."
+     ]
+    ],
+    [
+     "Бет параметрлері, қаріп және айдарлар иерархиясы",
+     [
+      "Тексерудің бірінші кезеңі — бет макетін ревизиядан өткізу. Регуляторлардың көпшілігінің стандартты талабы: сол жақ өріс — 30 мм (кейіннен түптеу үшін), оң жақ — 10 немесе 15 мм, үстіңгі және астыңғы — 20 мм-ден. Негізгі мәтіннің қаріпі көбінесе 14 кегль өлшеміндегі Times New Roman болып, бір жарым жоларалық интервалмен және 1,25 см абзацтық шегініспен белгіленеді. Түзету қатаң түрде бет ені бойынша орындалуы тиіс.",
+      "Типтік қате Tab пернесі немесе бірнеше бос орын көмегімен абзацтық шегіністерді жасауда жасырынған. Бұл файлды басқа компьютерде ашқан кезде беттеудің бұзылуына кепілдік береді. Шегініс тек абзац параметрлерінде беріледі. Құрылымдық элементтердің тақырыптары (тараулар, кіріспе, қорытынды) мәтіннен бірдей қашықтықта бөлінеді, соңына нүкте қойылмайды және олардан кейінгі мәтіннен бөлініп кетпеуі тиіс (мәтіндік процессордың параметрлеріндегі «келесі жолмен байланыстыру» параметрі)."
+     ],
+     [
+      "Беттерді нөмірлеу: титулдық парақ жалпы нөмірлеуге кіретінін, бірақ оған нөмір басылмайтынын тексеріңіз.",
+      "Мәтіннің біркелкі түсі: браузерден кездейсоқ көшірілген тұстар жасырын сұр немесе қою көк реңктерді алып жүруі мүмкін.",
+      "Ілініп қалған жолдардың болмауы: тақырыптың немесе абзацтың жалғыз жолы жаңа бетке ауыспауы тиіс."
+     ]
+    ],
+    [
+     "Иллюстрациялар, кестелер және формулалар: тізбекті байланыс ережелері",
+     [
+      "Академиялық еңбектегі кез келген графикалық объект тек мәтін контекстінде ғана өмір сүреді. Нормоконтрольдің басты ережесі: алдымен элементке сілтеме жасалады (мысалы: «1.2-суретте көрсетілгендей» немесе «деректер 3-кестеге жинақталған»), содан кейін ғана объектінің өзі орналастырылады. Кестені немесе сызбаны тікелей атап өтпей тұрып орналастыру өрескел компоновкалық қате болып саналады.",
+      "Сурет астындағы жазулар мен кесте атаулары қатаң стандарттарға сай рәсімделеді. Иллюстрацияға арналған жазу әдетте оның астында ортасына қарай орналасады (1-сурет — Атауы), ал кестенің тақырыбы оның үстінде сол жағында немесе ортасында нөмірі көрсетіліп жазылады (1-кесте — Атауы). Формулалар ортасы бойынша түзеледі, ал олардың реттік нөмірі парақтың оң жақ шетінде жақша ішінде көрсетіледі. Егер формулада әріптік белгілер қолданылса, әрбір символдың мағынасы қос нүктесіз «мұндағы» деген сөзбен бірден астында түсіндіріледі."
+     ],
+     [
+      "Тұтас немесе тараулар бойынша нөмірлеу: таңдалған нөмірлеу қағидаты бүкіл мәтін бойына бұзылмайтынын тексеріңіз.",
+      "Кестелердің үзілуі: үлкен кестені келесі бетке ауыстырған кезде «Кестенің жалғасы...» деген тақырып жолы және тақырыпшаларды немесе баған нөмірлерін қайталау қажет.",
+      "Графика сапасы: диаграммалар мен сызбалар масштабын өзгертпей оқылатындай болуы тиіс."
+     ]
+    ],
+    [
+     "Библиография және сілтемелер: дәйексөз келтірудегі жиі кездесетін ақаулар",
+     [
+      "Мемлекеттік стандартқа сай дұрыс құрылған әдебиеттер тізімі зерттеушінің ғылыми адалдығын көрсетеді. Көбінесе ГОСТ 7.1-2003 немесе ГОСТ Р 7.0.100-2018 (РФ үшін), болмаса ТМД елдерінің ұлттық стандарттары қолданылады. Ең көп тараған бұзушылық — дереккөздерді сипаттау стильдерін араластыру. Егер бір мақала үшін беттер көлемі сызықша арқылы («12–15 б.»), ал басқасы үшін бос орынсыз дефис арқылы көрсетілсе, нормоконтролер қолжазбаны қайта өңдеуге қайтарады.",
+      "Библиографиялық тізімдегі әрбір позиция мәтін ішінде тіктөртбұрышты жақша арқылы нақты көрініс табуы тиіс. Егер тізімде 40 дереккөз көрсетілсе, жұмыс мәтінінде осы 40 позицияның барлығына сілтемелер кездесуі қажет. Дереккөздерді орналастыру тәртібі де реттелген: алдымен нормативтік-құқықтық актілер (заңды күшіне қарай), содан кейін кириллицадағы әдебиеттер әліпбилік тәртіппен, артынша шетелдік дереккөздер мен электрондық ресурстар."
+     ],
+     [
+      "Электрондық басылымдар: қолжетімділік режимі белгісінің, URL-адрестің және жүгінген күннің болуы міндетті.",
+      "Күндердің сәйкестігі: монографияның немесе мақаланың шыққан жылы қаланың артық қысқартуларынсыз дұрыс көрсетілуі тиіс.",
+      "Тікелей дәйексөздер: тіктөртбұрышты жақша ішінде дереккөздің нақты бетін көрсету міндетті."
+     ]
+    ],
+    [
+     "Өз бетінше оқу немесе сырттай көмек: таңдау критерийлері",
+     [
+      "Өз бетінше аудит жүргізу екі күннен бес күнге дейінгі тығыз техникалық жұмысты талап етеді. Есептеулер мен қорытындыларға бойлаған автор қабылдау сынилығын жиі жоғалтады: ми мәтінді тұтас қабылдап, қос бос орындарды, сызықша орнына кеткен дефистерді және адасқан сілтеме нөмірлерін өткізіп жібереді. Мұндай жағдайда мамандарға жүгіну қорғау алдында зейінді босаңсытудың тәсіліне айналады.",
+      "Егер студенттік мақала үшін базалық чек-лист жеткілікті болса, монография мен оқу құралын кешенді сүйемелдеу (мамандардың көмегі географияға — Йошкар-Ола, Минск немесе Алматы болсын — қарамастан сұранысқа ие) терең баспалық беттеуді талап етеді. Басқа шектен шығу — регламенттерді механикалық түрде айналып өтуге тырысу. Жиі оқушылар дәйексөз келтіру мен құрылымның техникалық ақауларын жүйелі түрде жоюдың орнына, плагиатқа тексеруді сатып алуға ресурс жұмсайды. Зерттеу мәні бойынша дайын болған кезде, бірақ көп бетті аппаратты тар әдістемелік нұсқауларға педантикалық түрде келтіруге уақыт жетпеген жағдайда ғана редакторларға жүгінудің мәні бар."
+     ],
+     [
+      "Егер еңбек көлемі 100 беттен асып, ал тапсыруға 48 сағаттан аз уақыт қалса, беттеуді басқа біреуге тапсырыңыз.",
+      "Егер көлем аз болса және кафедраның әдістемелік талаптары толығымен түсінікті болса, жұмысты өзіңіз тексеріңіз.",
+      "Еңбекті нөлден бастап қайта жазып шығамыз деген уәделер бойынша емес, ғылыми мәтіндермен жұмыс істеудің салалық тәжірибесінің болуы бойынша редакторларды таңдаңыз."
+     ]
+    ],
+    [
+     "Жұмысты соңғы бақылауға арналған экспресс-чек-лист",
+     [
+      "Құжатты PDF форматына түрлендіріп, кафедраға немесе баспаға жібермес бұрын соңғы экспресс-бақылауды орындаңыз. Сөйлемдердің мағынасына үңілмей, тек макет құрылымына қарап бақылау нүктелерінен өтіңіз."
+     ],
+     [
+      "Өрістер: сол жақтан 30 мм, оң жақтан 10–15 мм, үстінен және астынан 20 мм.",
+      "Қаріп және кегль: бірыңғай қаріп (әдетте Times New Roman 14 пт), бір жарым интервал.",
+      "Басылмайтын таңбалар: қос бос орындар, бос жол-абзацтар және қолдан тасымалдар жоқ.",
+      "Иллюстрациялар мен кестелер: барлық жерде алдыңғы мәтіннен тікелей сілтемелер бар.",
+      "Сілтемелер мен әдебиеттер тізімі: тіктөртбұрышты жақшадағы дереккөздердің бірізді нөмірлері библиография нөмірлерімен сәйкеседі.",
+      "Титулдық парақ: ғылыми жетекшінің АЖТ, кафедра атауы және ағымдағы шығарылым жылы қайта тексерілді."
+     ]
+    ]
+   ]
+  }
  }
 ]
