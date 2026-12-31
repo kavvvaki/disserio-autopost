@@ -1,0 +1,41 @@
+name: manga-tr
+# Перевод глав на бесплатном процессоре: Gemma 4 (Apache 2.0) через llama.cpp. Вход и выход зашифрованы.
+on: { push: { branches: ['manga-lab'], paths: ['tr.enc', 'tr.py'] } }
+permissions: { contents: read }
+concurrency: manga-tr
+jobs:
+  plan:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    outputs: { m: '${{ steps.a.outputs.m }}' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - id: a
+        run: echo "m=$(python3 -c "import json;print(json.dumps(json.load(open('tr.cfg.json'))['jobs']))")" >> "$GITHUB_OUTPUT"
+  tr:
+    needs: plan
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 350
+    strategy: { fail-fast: false, max-parallel: 14, matrix: { j: '${{ fromJson(needs.plan.outputs.m) }}' } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: node box.mjs open tr.enc /tmp/tr.json
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+      - name: Модель и программа
+        env: { GH_TOKEN: '${{ github.token }}', M: '${{ matrix.j.m }}' }
+        run: |
+          nproc; free -g | head -2; df -h . | tail -1; mkdir -p /tmp/m; H=https://huggingface.co; R=${M%%:*}; P=${M##*:}
+          curl -fsSL "$H/api/models/$R/tree/main" > /tmp/t.json; python3 -c "import json;print([(x['path'],round(x.get('size',0)/1e9,1)) for x in json.load(open('/tmp/t.json')) if x['path'].endswith('gguf')])"
+          f=$(P="$P" python3 -c "import json,os,re;print([x['path'] for x in json.load(open('/tmp/t.json')) if re.search(os.environ['P'],x['path']) and x['path'].endswith('gguf') and 'mmproj' not in x['path']][0])"); echo "$f"; curl -fsSL --retry 3 -o /tmp/m/m.gguf "$H/$R/resolve/main/$f"
+          gh release list -R ggml-org/llama.cpp -L 3; A=$(gh release view -R ggml-org/llama.cpp --json assets --jq '.assets[].name' | grep -E 'bin-ubuntu-x64\.(zip|tar\.gz)$' | head -1); echo "$A"; gh release download -R ggml-org/llama.cpp -p "$A" -D /tmp/z; cd /tmp/z; case "$A" in *.zip) unzip -qo "$A";; *) tar xzf "$A";; esac; find . -name llama-server
+      - name: Перевод
+        env: { LG: '${{ matrix.j.l }}', MIN: '${{ matrix.j.min || 320 }}' }
+        run: |
+          S=$(find /tmp/z -name llama-server -type f | head -1); export LD_LIBRARY_PATH=$(dirname $S); nohup $S -m /tmp/m/m.gguf -c 8192 -np 1 -t $(nproc) --jinja --reasoning-budget 0 --port 8080 > /tmp/s.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:8080/health && break; sleep 4; done; tail -3 /tmp/s.log; python3 tr.py; free -g | head -2
+      - if: always()
+        run: node box.mjs seal /tmp/o.json "o-${{ matrix.j.l }}-${{ matrix.j.k || 0 }}.enc" "$(cat owner.pub)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'o-${{ matrix.j.l }}-${{ matrix.j.k || 0 }}', path: '*-*.enc', retention-days: 5 }

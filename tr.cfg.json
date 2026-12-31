@@ -1,0 +1,1 @@
+{"jobs":[{"l":"de","k":"12","m":"unsloth/gemma-4-12b-it-GGUF:(?i)UD-Q4_K_XL|Q4_K_M"},{"l":"de","k":"26","m":"unsloth/gemma-4-26B-A4B-it-GGUF:(?i)UD-Q3_K_M|Q3_K_M|UD-Q3|IQ4_XS"},{"l":"uk","k":"26","m":"unsloth/gemma-4-26B-A4B-it-GGUF:(?i)UD-Q3_K_M|Q3_K_M|UD-Q3|IQ4_XS"},{"l":"zh","k":"12","m":"unsloth/gemma-4-12b-it-GGUF:(?i)UD-Q4_K_XL|Q4_K_M"}]}
