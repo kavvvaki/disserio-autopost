@@ -8,6 +8,7 @@ import { popOnly } from '../../tools/siteads.mjs';
 // Paid site (owner's rule): one native block at the bottom, never a pop-up or banner, and none where people take a test,
 // play, see a result or pay.
 const NO_ADS = new Set(['compat', 'secret', 'test', 'game', 'report']);
+import { DEEP } from './i18n/deep.mjs';
 import { SIGN_SLUGS, ANIMALS, signElement, zodiacPair, chinesePair, person, quick } from './engine/compat.mjs';
 import { TESTS, TEST_KEYS, WISHES, FREE_WISHES } from './engine/tests.mjs';
 import { SCENES, SCENE_KEYS } from './engine/game.mjs';
@@ -246,14 +247,25 @@ function signsHub(ctx) {
 <section class="wrap"><p class="more-links"><a href="${urls.chinese(loc)}">${esc(Z.chineseTitle)}${ARROW}</a></p></section>`;
   return shell(ctx, { title: Z.title, description: Z.description, path: urls.signs(loc), body, page: 'signs', ld: [crumbLd(ctx, items)], cfg: { pairs: SIGN_SLUGS, base: `/${loc}/zodiac/` } });
 }
+const FRIEND = { fire: 'air', air: 'fire', earth: 'water', water: 'earth' }; // the element with the highest base in CHEM
+/** Texts and answers of one sign; the numbers come from zodiacPair. */
+export function signDeep(ctx, i) {
+  const { loc, L } = ctx, D = DEEP[loc]; if (!D) return { html: '', faq: [] };
+  const all = L.sign.map((b, j) => ({ j, n: b[0], p: zodiacPair(i, j).score })), by = all.filter((x) => x.j !== i).sort((x, y) => y.p - x.p), three = (a) => `${a[0].n}, ${a[1].n} ${D.and} ${a[2].n}`, low = [...by].reverse(), e = signElement(i), v = { a: L.sign[i][0], d: L.sign[i][1], e: D.group[e], f: D.group[FRIEND[e]] };
+  const faq = [['best', { ...v, x: three(by), n: by[0].p }], ['hard', { ...v, x: three(low), n: low[0].p }], ['same', { ...v, n: all[i].p }], ['edge', v]].map(([k, o]) => D.q[k].map((t) => fill(t, o)));
+  return { faq, html: `<section class="wrap sg4">${D.sign[i].map((t, k) => `<div><h2>${esc(D.h[k])}</h2><p>${esc(t)}</p></div>`).join('')}</section>`, tail: `<section class="wrap note-x"><h2>${esc(D.whyH)}</h2><div><p>${esc(D.why)}</p></div></section><section class="wrap faq sgq"><h2>${esc(D.faqH)}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` };
+}
 function signPage(ctx, i) {
+  const X = signDeep(ctx, i);
   const { loc, L } = ctx; const Z = L.signs; const s = L.sign[i];
   const items = [['Amoria', urls.home(loc)], [Z.h1, urls.signs(loc)], [s[0], urls.sign(loc, i)]];
   const list = L.sign.map((b, j) => ({ j, b, p: zodiacPair(i, j).score })).sort((x, y) => y.p - x.p);
   const body = `<section class="page-head wrap sign-head el-${signElement(i)}">${crumbs(items)}<div class="sg"><span class="gl huge" aria-hidden="true">${GLYPH[i]}</span><div><h1>${esc(s[0])}</h1><p class="lead">${esc(fill(Z.brings, { a: s[0], x: s[2] }))}</p><p class="meta">${esc(Z.signDates)}: ${esc(s[1])} · ${esc(Z.element)}: ${esc(L.element[signElement(i)])}</p></div></div></section>
+${X.html}
 <section class="wrap"><h2 class="h2s">${esc(fill(Z.all, { a: s[0] }))}</h2><ul class="pair-list">${list.map(({ j, b, p }) => `<li><a href="${urls.pair(loc, i, j)}"><span class="gl" aria-hidden="true">${GLYPH[j]}</span><b>${esc(b[0])}</b><span class="bar"><i style="width:${p}%"></i></span><strong>${p}%</strong></a></li>`).join('')}</ul></section>
+${X.tail || ''}
 ${checkBlock(ctx)}`;
-  return shell(ctx, { title: `${fill(Z.all, { a: s[0] })} — Amoria`, description: `${fill(Z.brings, { a: s[0], x: s[2] })} ${Z.description}`.slice(0, 300), path: urls.sign(loc, i), body, page: 'signs', ld: [crumbLd(ctx, items)], cfg: { t: compatStrings(L) } });
+  return shell(ctx, { title: `${fill(Z.all, { a: s[0] })} — Amoria`, description: `${fill(Z.brings, { a: s[0], x: s[2] })} ${Z.description}`.slice(0, 300), path: urls.sign(loc, i), body, page: 'signs', ld: [crumbLd(ctx, items), ...(X.faq.length ? [faqLd(X.faq)] : [])], cfg: { t: compatStrings(L) } });
 }
 function pairPage(ctx, a, b) {
   const { loc, L } = ctx; const Z = L.signs; const A = L.sign[a], B = L.sign[b]; const r = zodiacPair(a, b);

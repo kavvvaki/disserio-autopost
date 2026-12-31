@@ -80,3 +80,17 @@ test('every page renders in every locale: no leftovers, right order on the home 
     if (p === `/${loc}/`) { assert.ok(r.html.indexOf('hero-result') < r.html.indexOf('id="check"')); assert.ok(!r.html.includes('class="adx-top"'), 'paid site: no top banner'); const cfg = JSON.parse((r.html.match(/data-adx='([^']+)'/) || [])[1] || '{}'); assert.ok(cfg.n && !cfg.b && !cfg.m && !cfg.s && !cfg.sb, 'paid site: native block only'); assert.ok(r.html.includes(L[loc].home.h1)); }
   }
 });
+
+test('sign pages: own texts, numbers from the engine, the same answers in FAQPage; other languages stay as they were', async () => {
+  const { DEEP } = await import('../sites/amoria/i18n/deep.mjs'), ctx = (loc) => ({ locales: cfg.locales, loc, L: L[loc], assets: { 'site.css': '/a.css', 'app.js': '/a.js' }, origin: 'https://amoria.disserio.com' });
+  for (const [l, D] of Object.entries(DEEP)) {
+    assert.equal(D.sign.length, 12); assert.equal(new Set(D.sign.flat()).size, 48, l); assert.doesNotMatch(JSON.stringify(D), /[$€₸₽]/);
+    for (let i = 0; i < 12; i++) {
+      const p = R.urls.sign(l, i), h = (await R.route(ctx(l), p)).html, { faq } = R.signDeep(ctx(l), i), ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])).filter((x) => x['@type'] === 'FAQPage');
+      assert.equal(ld.length, 1, p); assert.deepEqual(ld[0].mainEntity.map((x) => [x.name, x.acceptedAnswer.text]), faq); assert.doesNotMatch(faq.flat().join(), /\{|undefined/);
+      const s = [...Array(12).keys()].filter((j) => j !== i).map((j) => zodiacPair(i, j).score); assert.ok(faq[0][1].includes(`${Math.max(...s)}%`)); assert.ok(faq[1][1].includes(`${Math.min(...s)}%`)); assert.ok(faq[2][1].includes(`${zodiacPair(i, i).score}%`));
+      const best = [...Array(12).keys()].filter((j) => j !== i).sort((a, b) => zodiacPair(i, b).score - zodiacPair(i, a).score).slice(0, 3), F = { 0: 2, 1: 3, 2: 0, 3: 1 }; for (const j of best) assert.ok([i % 4, F[i % 4]].includes(j % 4), `${p} ${j}`);
+    }
+  }
+  const de = (await R.route(ctx('de'), R.urls.sign('de', 0))).html; assert.ok(!de.includes('FAQPage') && !de.includes('sg4'));
+});
