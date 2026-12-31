@@ -19,8 +19,8 @@ code, pre { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monosp
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 .narrow { max-width: 760px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--text); color: var(--bg); padding: 8px 12px; z-index: 50; }
-.skip:focus { left: 8px; }
+.skip { position: absolute; inset-inline-start: 8px; top: 8px; transform: translateY(-300%); background: var(--text); color: var(--bg); padding: 8px 12px; z-index: 50; }
+.skip:focus { transform: none; }
 .lead { font-size: 1.15rem; color: var(--mute); max-width: 60ch; }
 .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--text); color: var(--bg); border: 0; border-radius: 999px; padding: 10px 18px; font: 600 .95rem var(--body); cursor: pointer; text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
