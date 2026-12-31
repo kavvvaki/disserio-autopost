@@ -1,8 +1,8 @@
 # Рисует свою долю кадров из cpu.json на процессоре; останавливается сам до предела времени.
 import json, os, subprocess, sys, time, glob
-from PIL import Image
 J = json.load(open('cpu.json')); N = int(os.environ['N']); M = min(3, J.get('machines', 3), len(J['frames'])); T0 = time.time(); END = T0 + J.get('minutes', 300) * 60; os.makedirs('art', exist_ok=True); long = 0
 if sys.argv[1:] == ['need']: print(int(any(j.get('model') == 'z' and j.get('v', '8step') == os.environ['K'] for j in J['frames'][N::M]))); sys.exit()
+from PIL import Image
 b = [p for p in glob.glob('m/sd/**/sd*', recursive=True) if os.path.basename(p) in ('sd-cli', 'sd')][0]; os.chmod(b, 0o755); env = {**os.environ, 'LD_LIBRARY_PATH': os.path.dirname(os.path.abspath(b))}
 for j in J['frames'][N::M]:
     if time.time() + long * 1.15 > END: print('время вышло, остальное в следующий раз'); break

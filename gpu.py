@@ -8,11 +8,18 @@ class Klein:
     def up(self):
         import torch; from diffusers import Flux2KleinPipeline
         self.p = Flux2KleinPipeline.from_pretrained('black-forest-labs/FLUX.2-klein-4B', torch_dtype=torch.bfloat16).to('cuda'); vol.commit()
+        self.z = None
+    def anime(self):
+        if self.z is None:
+            import torch; from diffusers import ZImagePipeline; from huggingface_hub import snapshot_download
+            d = snapshot_download('SeeSee21/Z-Anime', allow_patterns=['diffusers/*']); self.p.to('cpu'); torch.cuda.empty_cache(); self.z = ZImagePipeline.from_pretrained(d + '/diffusers', torch_dtype=torch.bfloat16).to('cuda'); vol.commit()
+        return self.z
     @modal.method()
     def draw(self, j, refs):
         import torch, time; from PIL import Image
         t = time.time(); w, h = j.get('size', [1024, 1024]); a = {'image': [Image.open(io.BytesIO(r)).convert('RGB') for r in refs]} if refs else {}
-        o = self.p(prompt=j['p'], width=w, height=h, guidance_scale=1.0, num_inference_steps=4, generator=torch.Generator('cuda').manual_seed(j.get('seed', 7)), **a).images[0]
+        if j.get('model') == 'z': o = self.anime()(prompt=j['p'], negative_prompt=j.get('neg', 'extra arms, extra fingers, extra legs, deformed hands, text, watermark, bland pose'), width=w, height=h, guidance_scale=4.0, num_inference_steps=j.get('steps', 30), generator=torch.Generator('cuda').manual_seed(j.get('seed', 7))).images[0]
+        else: o = self.p(prompt=j['p'], width=w, height=h, guidance_scale=1.0, num_inference_steps=4, generator=torch.Generator('cuda').manual_seed(j.get('seed', 7)), **a).images[0]
         b = io.BytesIO(); o.save(b, 'JPEG', quality=94); return j['id'], b.getvalue(), round(time.time() - t, 1)
 @app.local_entrypoint()
 def main():
