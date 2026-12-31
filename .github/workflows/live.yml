@@ -21,11 +21,11 @@ jobs:
           echo "файлов: $(find /tmp/site/public -type f | wc -l)"
       - name: Выложить
         working-directory: /tmp/site
-        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}', GOOGLE_ID: '${{ secrets.IKIKOMA_GOOGLE_ID }}', GOOGLE_SECRET: '${{ secrets.IKIKOMA_GOOGLE_SECRET }}', OWNER_EMAILS: '${{ secrets.IKIKOMA_OWNER }}', CONTACT_MAIL: '${{ secrets.IKIKOMA_MAIL }}', CONTACT_WA: '${{ secrets.IKIKOMA_WHATSAPP }}', WRANGLER_HIDE_BANNER: 'true' }
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}', OWNER_EMAILS: '${{ secrets.IKIKOMA_OWNER }}', CONTACT_MAIL: '${{ secrets.IKIKOMA_MAIL }}', CONTACT_WA: '${{ secrets.IKIKOMA_WHATSAPP }}', WRANGLER_HIDE_BANNER: 'true' }
         run: |
           npm i --no-audit --no-fund --silent --prefix /tmp/wr wrangler@4.177.0; W=/tmp/wr/node_modules/.bin/wrangler
           $W deploy -c wrangler.live.jsonc
-          python3 -c "import json,os,hashlib;v={k:os.environ[k] for k in ('GOOGLE_ID','GOOGLE_SECRET','OWNER_EMAILS','CONTACT_MAIL','CONTACT_WA') if os.environ.get(k)};v['LAB_KEY']=hashlib.sha256(('lab:'+os.environ['CLOUDFLARE_API_TOKEN']).encode()).hexdigest();json.dump(v,open('/tmp/s.json','w'))"
+          python3 -c "import json,os,hashlib;v={k:os.environ[k] for k in ('OWNER_EMAILS','CONTACT_MAIL','CONTACT_WA') if os.environ.get(k)};v['LAB_KEY']=hashlib.sha256(('lab:'+os.environ['CLOUDFLARE_API_TOKEN']).encode()).hexdigest();json.dump(v,open('/tmp/s.json','w'))"
           $W secret bulk /tmp/s.json -c wrangler.live.jsonc | tail -2; rm -f /tmp/s.json
       - name: Живая проверка
         run: |
