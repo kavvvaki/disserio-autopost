@@ -1,84 +1,927 @@
 {
- "budget": 700,
+ "budget": 7700,
  "style": "",
  "frames": [
   {
-   "id": "04",
-   "seed": 6122,
+   "id": "a36_0",
+   "seed": 272,
    "size": [
     1216,
     832
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Brutal boxing hit seen from the side: on the left a gigantic taped fist and forearm sinks deep into the stomach of Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a cheap open black bomber jacket over a white tank top, torn jeans, on the right, whose whole body folds around the fist, feet leave the floor, eyes wide with shock, mouth open; behind him a brick wall already breaks into flying bricks. Flat red burst behind. Speed lines.",
    "refs": [
+    "gendo",
     "jin"
-   ]
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Wide action shot. Gendo, the same giant old boxer as in the reference picture (bald head, long white moustache, scarred face, enormous muscular body, white tank top, black shorts, bare fists wrapped in white tape, no boxing gloves) stands calmly in the right half like a wall, both arms hanging straight down, a huge flat red circular shock wave behind his chest. Far on the left Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, is thrown back through the air, small, seen from the side, both arms trailing. Boxing ring ropes bend. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
   },
   {
-   "id": "11",
-   "seed": 6381,
+   "id": "a39_0",
+   "seed": 275,
    "size": [
     832,
     1216
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Heroic entrance, very low angle from the floor: Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), in a very long flat red coat with a high collar flying like a flag, chest and forearms wrapped in bandages, black trousers, stands with legs apart in a big hole of a broken wall, white light and heavy rain behind him, a giant wooden mallet with a square block head lies on his shoulder, cocky grin. Red only on the coat.",
    "refs": [
     "jin"
-   ]
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, slides low on his knees leaning far back, both arms trailing behind him, looking up. Above him one gigantic taped fist without a body smashes the concrete wall, cracks and splinters. Clear gap between the fist and his head. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
   },
   {
-   "id": "12",
-   "seed": 6418,
+   "id": "a41_0",
+   "seed": 268,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Extreme close-up of two thick taped fingers of an old boxer holding a very short smoking cigarette stub, the glowing red ember touches the skin, thin smoke rises, black background. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "c24_0",
+   "seed": 271,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up from above: sharp pieces of broken glass on a white folded handkerchief on a dark wooden table, one small red drop, soft light. Still life, no people, no hands."
+  },
+  {
+   "id": "d10_0",
+   "seed": 267,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Half body portrait on an office roof under a grey sky: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, looks up to the side with doubt, one eyebrow raised, both hands deep in his coat pockets. a gigantic wooden Japanese seal stamp as big as a sledgehammer, a square wooden block on a long handle stands on the floor behind him. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "d30_0",
+   "seed": 269,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Head and shoulders portrait: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, smiles with tears in his eyes, looking up. Behind him high in the sky a small paper kite, light flakes of ash fly around. No hands in the picture. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "e04_0",
+   "seed": 271,
    "size": [
     1216,
     832
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Huge action scene in a boxing ring: Gendo, the same giant old boxer as in the last image (bald head, long white moustache, scarred face, enormous muscular body, white tank top, fists wrapped in white tape) fills the right half of the picture and throws a gigantic straight punch toward the left, his fist is huge in the foreground, a circular shock wave rips up the ring floor and ropes, planks fly; far on the left the small figure of Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages jumps sideways over the shock wave. Diagonal composition, speed lines.",
    "refs": [
-    "jin",
-    "gendo"
-   ]
+    "reika",
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Comedy, side view: on the left Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit) looks away calmly and holds a long thin wooden pointer in one hand, the tip of the pointer hits the top of the head of Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, who stands on the right with a painful grimace, his arms hanging down, a small star on his head. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
   },
   {
-   "id": "08",
-   "seed": 6270,
+   "id": "e15_0",
+   "seed": 273,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "procent",
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Comedy: Procent, the same tiny round red demon shaped like a piggy bank as in the reference picture (two small horns, coin slot on the back, big grin of sharp teeth) sits on the chest of Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, who lies on his back on the floor with a tired face, arms on the floor along the body. A wooden abacus stands in front of the pig. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "g08_0",
+   "seed": 277,
    "size": [
     1216,
     832
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Close-up of two faces in profile looking at each other from a very small distance: on the left Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), nervous, sweat drop on the cheek; on the right Reika, the same 27 year old adult woman as in the last image (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, tight black business suit), dangerous half smile, one finger under his chin lifts his head. Black background. Red only on the lips.",
    "refs": [
-    "jin",
+    "yuri"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Dressing room table with a mirror and light bulbs: a framed photograph stands on the table, in the photograph two smiling sisters with short black hair, the older one stands behind a wheelchair, the younger one sits in it. Flowers beside the frame. No hands. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "i12_0",
+   "seed": 274,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
     "reika"
-   ]
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Memory of a night of fire, thin lines, view from above: Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit), younger, lies on her side on the ground covered with soot, eyes half open, under falling ash. A sheet of contract paper lies on the ground in front of her face, a long black shadow of a man in a hat falls on the ground. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
   },
   {
-   "id": "09",
-   "seed": 6307,
+   "id": "n08_0",
+   "seed": 284,
    "size": [
     1024,
     1024
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Comedy scene, one single picture: a small round red demon shaped like a piggy bank with two horns and a huge mouth full of sharp teeth hangs by its teeth from the forearm of Jin, the same 19 year old young man as in image 0 (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar that flies like a flag, bandaged forearms, black trousers, bare chest wrapped in bandages, he jumps on one leg and shakes his arm, shouting with a huge open mouth, tears fly from his eyes, motion lines, white background.",
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up: an open round tin box on a wooden table, inside a reel of old film shines, the round lid leans against the box, a pair of empty white cotton gloves lies beside. Still life, no people."
+  },
+  {
+   "id": "aa12_0",
+   "seed": 376,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin",
+    "utsuro"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, side view inside a train carriage: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, flies forward in a jump kick, one leg straight, the sole of his black boot hits the face of a tall thin man with neat short black hair in a long buttoned black conductor coat, who bends backwards, his arms hanging. Impact stars, speed lines. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "ad03_0",
+   "seed": 379,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Two bare forearms of two different young men side by side on a white background, seen from above, each forearm has the same short thin cut in the same place, one red drop on each. Symmetrical, simple. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bb04_0",
+   "seed": 379,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "jin",
+    "seimei"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: a huge square hammer head smashes a steel operating table, the table breaks in two, big flat red shock wave, splinters. Behind it Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, roars, leaning over the hammer, both hands on the long handle. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bb06_0",
+   "seed": 381,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "reika"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. A door is flung open, backlight and rain behind: Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit) walks in straight at the viewer, a black open umbrella resting on her shoulder held in one hand, the other arm hangs down, cold angry look. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bc01_0",
+   "seed": 377,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "tetsu",
+    "seimei"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: Tetsu Onizuka, the same broad jolly cook about 50 years old as in the reference picture (round face, thick sideburns, small moustache, towel round his head, striped apron, scars on both forearms) seen from the front spreads both arms wide and shields a young man in a red coat who stands behind his back. Thin straight lines of light fly at him from the foreground like a net. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bc10_0",
+   "seed": 377,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
    "refs": [
     "jin"
-   ]
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Low angle, front view: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, in a high jump, swings a big square hammer above his head, both hands together on one long handle, coat flying like wings, tears fly from his eyes, roaring. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
   },
   {
-   "id": "14",
-   "seed": 6492,
+   "id": "ta32_0",
+   "seed": 397,
    "size": [
     1024,
     1024
    ],
    "raw": 1,
-   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, full bleed picture without borders and without page frame. Extreme close-up of two fingers of an old scarred man, wrapped in white boxing tape, holding a very short cigarette butt; the red glowing end touches the skin of the fingers and burns it, thin smoke rises from the skin. Black background. Red only on the glowing end.",
-   "refs": []
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid cobalt blue. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up of an earth wall of a grave from inside, thin blue glowing roots of light seep through the dark soil and cracks, small stones. No people, no hands."
+  },
+  {
+   "id": "tg17_0",
+   "seed": 406,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "sou"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid cobalt blue. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up portrait: Sou, the same 23 year old man as in the reference picture (fluffy messy white hair with a short undercut, open grey eyes, small earring, cobalt blue hooded windbreaker over a black t-shirt, black cargo trousers, white sneakers, black headphones round his neck), gentle smile, looks straight at the viewer, blue light from below slowly fades. Only the head and shoulders, no hands. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "ga18_0",
+   "seed": 388,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "gai"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, dynamic diagonal, side view: Gai, the same thin wiry 20 year old fighter as in the reference picture (short straight black hair with a cowlick, big calm polite eyes, plaster on the bridge of the nose, chest and arms completely wrapped in old white bandages), black loose trousers with an orange sash, bare feet bends his upper body far backwards like a dancer, both arms trailing down, a huge steel fist of a machine flies horizontally above his chest and misses him, bandage shreds fly, speed lines. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "gb06_0",
+   "seed": 386,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "natsume",
+    "gai"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Doctor Natsume, the same adult woman about 29 years old as in the reference picture (ash blonde hair in a messy bun, white doctor coat over an elegant black evening dress, cigarette, small round sunglasses on the forehead, mocking smile) stands on the left with both hands in the pockets of the white coat, leans close and looks strictly over the glasses at Gai, the same thin wiry 20 year old fighter as in the reference picture (short straight black hair with a cowlick, big calm polite eyes, plaster on the bridge of the nose, chest and arms completely wrapped in old white bandages), black loose trousers with an orange sash, bare feet, who stands on the right with his arms hanging down and looks away guiltily. Cigarette smoke curls. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "gd05_0",
+   "seed": 387,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "akane"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action seen from slightly above: Akane, the same tall slim adult woman about 24 years old as in the reference picture (two very long black braids, bangs, narrow shiny glasses, white sleeveless fighting top and white shorts, bare muscular arms without a single scar) spins around a confused bandaged fighter who stands in the middle, her very long braid draws a big circle, two transparent motion blur echoes of her figure, speed lines in a circle. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "sa05_0",
+   "seed": 396,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid emerald green. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up of an old brick wall, behind the bricks a faint green light glows through the cracks like a pulse, one brick is slightly pushed out. No people, no hands."
+  },
+  {
+   "id": "sb08_0",
+   "seed": 400,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "ren"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid emerald green. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, side view: Ren, the same 20 year old garbage man as in the reference picture (black hair over the eyes, silent calm face, scarred hands, grey work overalls with rolled sleeves, a small old metal number tag on a cord round the neck) jumps through a breaking window, body curled, both forearms crossed in front of his face, knees bent, splinters of glass fly around, black room behind him. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "a36_1",
+   "seed": 1249,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "gendo",
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Wide action shot. Gendo, the same giant old boxer as in the reference picture (bald head, long white moustache, scarred face, enormous muscular body, white tank top, black shorts, bare fists wrapped in white tape, no boxing gloves) stands calmly in the right half like a wall, both arms hanging straight down, a huge flat red circular shock wave behind his chest. Far on the left Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, is thrown back through the air, small, seen from the side, both arms trailing. Boxing ring ropes bend. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "a39_1",
+   "seed": 1252,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, slides low on his knees leaning far back, both arms trailing behind him, looking up. Above him one gigantic taped fist without a body smashes the concrete wall, cracks and splinters. Clear gap between the fist and his head. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "a41_1",
+   "seed": 1245,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Extreme close-up of two thick taped fingers of an old boxer holding a very short smoking cigarette stub, the glowing red ember touches the skin, thin smoke rises, black background. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "c24_1",
+   "seed": 1248,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up from above: sharp pieces of broken glass on a white folded handkerchief on a dark wooden table, one small red drop, soft light. Still life, no people, no hands."
+  },
+  {
+   "id": "d10_1",
+   "seed": 1244,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Half body portrait on an office roof under a grey sky: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, looks up to the side with doubt, one eyebrow raised, both hands deep in his coat pockets. a gigantic wooden Japanese seal stamp as big as a sledgehammer, a square wooden block on a long handle stands on the floor behind him. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "d30_1",
+   "seed": 1246,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Head and shoulders portrait: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, smiles with tears in his eyes, looking up. Behind him high in the sky a small paper kite, light flakes of ash fly around. No hands in the picture. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "e04_1",
+   "seed": 1248,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "reika",
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Comedy, side view: on the left Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit) looks away calmly and holds a long thin wooden pointer in one hand, the tip of the pointer hits the top of the head of Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, who stands on the right with a painful grimace, his arms hanging down, a small star on his head. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "e15_1",
+   "seed": 1250,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "procent",
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Comedy: Procent, the same tiny round red demon shaped like a piggy bank as in the reference picture (two small horns, coin slot on the back, big grin of sharp teeth) sits on the chest of Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, who lies on his back on the floor with a tired face, arms on the floor along the body. A wooden abacus stands in front of the pig. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "g08_1",
+   "seed": 1254,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "yuri"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Dressing room table with a mirror and light bulbs: a framed photograph stands on the table, in the photograph two smiling sisters with short black hair, the older one stands behind a wheelchair, the younger one sits in it. Flowers beside the frame. No hands. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "i12_1",
+   "seed": 1251,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "reika"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Memory of a night of fire, thin lines, view from above: Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit), younger, lies on her side on the ground covered with soot, eyes half open, under falling ash. A sheet of contract paper lies on the ground in front of her face, a long black shadow of a man in a hat falls on the ground. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "n08_1",
+   "seed": 1261,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up: an open round tin box on a wooden table, inside a reel of old film shines, the round lid leans against the box, a pair of empty white cotton gloves lies beside. Still life, no people."
+  },
+  {
+   "id": "aa12_1",
+   "seed": 1353,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin",
+    "utsuro"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, side view inside a train carriage: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, flies forward in a jump kick, one leg straight, the sole of his black boot hits the face of a tall thin man with neat short black hair in a long buttoned black conductor coat, who bends backwards, his arms hanging. Impact stars, speed lines. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "ad03_1",
+   "seed": 1356,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Two bare forearms of two different young men side by side on a white background, seen from above, each forearm has the same short thin cut in the same place, one red drop on each. Symmetrical, simple. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bb04_1",
+   "seed": 1356,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "jin",
+    "seimei"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: a huge square hammer head smashes a steel operating table, the table breaks in two, big flat red shock wave, splinters. Behind it Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, roars, leaning over the hammer, both hands on the long handle. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bb06_1",
+   "seed": 1358,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "reika"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. A door is flung open, backlight and rain behind: Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit) walks in straight at the viewer, a black open umbrella resting on her shoulder held in one hand, the other arm hangs down, cold angry look. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bc01_1",
+   "seed": 1354,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "tetsu",
+    "seimei"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: Tetsu Onizuka, the same broad jolly cook about 50 years old as in the reference picture (round face, thick sideburns, small moustache, towel round his head, striped apron, scars on both forearms) seen from the front spreads both arms wide and shields a young man in a red coat who stands behind his back. Thin straight lines of light fly at him from the foreground like a net. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bc10_1",
+   "seed": 1354,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Low angle, front view: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, in a high jump, swings a big square hammer above his head, both hands together on one long handle, coat flying like wings, tears fly from his eyes, roaring. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "ta32_1",
+   "seed": 1374,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid cobalt blue. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up of an earth wall of a grave from inside, thin blue glowing roots of light seep through the dark soil and cracks, small stones. No people, no hands."
+  },
+  {
+   "id": "tg17_1",
+   "seed": 1383,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "sou"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid cobalt blue. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up portrait: Sou, the same 23 year old man as in the reference picture (fluffy messy white hair with a short undercut, open grey eyes, small earring, cobalt blue hooded windbreaker over a black t-shirt, black cargo trousers, white sneakers, black headphones round his neck), gentle smile, looks straight at the viewer, blue light from below slowly fades. Only the head and shoulders, no hands. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "ga18_1",
+   "seed": 1365,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "gai"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, dynamic diagonal, side view: Gai, the same thin wiry 20 year old fighter as in the reference picture (short straight black hair with a cowlick, big calm polite eyes, plaster on the bridge of the nose, chest and arms completely wrapped in old white bandages), black loose trousers with an orange sash, bare feet bends his upper body far backwards like a dancer, both arms trailing down, a huge steel fist of a machine flies horizontally above his chest and misses him, bandage shreds fly, speed lines. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "gb06_1",
+   "seed": 1363,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "natsume",
+    "gai"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Doctor Natsume, the same adult woman about 29 years old as in the reference picture (ash blonde hair in a messy bun, white doctor coat over an elegant black evening dress, cigarette, small round sunglasses on the forehead, mocking smile) stands on the left with both hands in the pockets of the white coat, leans close and looks strictly over the glasses at Gai, the same thin wiry 20 year old fighter as in the reference picture (short straight black hair with a cowlick, big calm polite eyes, plaster on the bridge of the nose, chest and arms completely wrapped in old white bandages), black loose trousers with an orange sash, bare feet, who stands on the right with his arms hanging down and looks away guiltily. Cigarette smoke curls. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "gd05_1",
+   "seed": 1364,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "akane"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action seen from slightly above: Akane, the same tall slim adult woman about 24 years old as in the reference picture (two very long black braids, bangs, narrow shiny glasses, white sleeveless fighting top and white shorts, bare muscular arms without a single scar) spins around a confused bandaged fighter who stands in the middle, her very long braid draws a big circle, two transparent motion blur echoes of her figure, speed lines in a circle. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "sa05_1",
+   "seed": 1373,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid emerald green. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up of an old brick wall, behind the bricks a faint green light glows through the cracks like a pulse, one brick is slightly pushed out. No people, no hands."
+  },
+  {
+   "id": "sb08_1",
+   "seed": 1377,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "ren"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid emerald green. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, side view: Ren, the same 20 year old garbage man as in the reference picture (black hair over the eyes, silent calm face, scarred hands, grey work overalls with rolled sleeves, a small old metal number tag on a cord round the neck) jumps through a breaking window, body curled, both forearms crossed in front of his face, knees bent, splinters of glass fly around, black room behind him. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "a36_2",
+   "seed": 2226,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "gendo",
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Wide action shot. Gendo, the same giant old boxer as in the reference picture (bald head, long white moustache, scarred face, enormous muscular body, white tank top, black shorts, bare fists wrapped in white tape, no boxing gloves) stands calmly in the right half like a wall, both arms hanging straight down, a huge flat red circular shock wave behind his chest. Far on the left Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, is thrown back through the air, small, seen from the side, both arms trailing. Boxing ring ropes bend. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "a39_2",
+   "seed": 2229,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, slides low on his knees leaning far back, both arms trailing behind him, looking up. Above him one gigantic taped fist without a body smashes the concrete wall, cracks and splinters. Clear gap between the fist and his head. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "a41_2",
+   "seed": 2222,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Extreme close-up of two thick taped fingers of an old boxer holding a very short smoking cigarette stub, the glowing red ember touches the skin, thin smoke rises, black background. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "c24_2",
+   "seed": 2225,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up from above: sharp pieces of broken glass on a white folded handkerchief on a dark wooden table, one small red drop, soft light. Still life, no people, no hands."
+  },
+  {
+   "id": "d10_2",
+   "seed": 2221,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Half body portrait on an office roof under a grey sky: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, looks up to the side with doubt, one eyebrow raised, both hands deep in his coat pockets. a gigantic wooden Japanese seal stamp as big as a sledgehammer, a square wooden block on a long handle stands on the floor behind him. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "d30_2",
+   "seed": 2223,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Head and shoulders portrait: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, smiles with tears in his eyes, looking up. Behind him high in the sky a small paper kite, light flakes of ash fly around. No hands in the picture. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "e04_2",
+   "seed": 2225,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "reika",
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Comedy, side view: on the left Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit) looks away calmly and holds a long thin wooden pointer in one hand, the tip of the pointer hits the top of the head of Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, who stands on the right with a painful grimace, his arms hanging down, a small star on his head. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "e15_2",
+   "seed": 2227,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "procent",
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Comedy: Procent, the same tiny round red demon shaped like a piggy bank as in the reference picture (two small horns, coin slot on the back, big grin of sharp teeth) sits on the chest of Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, who lies on his back on the floor with a tired face, arms on the floor along the body. A wooden abacus stands in front of the pig. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "g08_2",
+   "seed": 2231,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "yuri"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Dressing room table with a mirror and light bulbs: a framed photograph stands on the table, in the photograph two smiling sisters with short black hair, the older one stands behind a wheelchair, the younger one sits in it. Flowers beside the frame. No hands. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "i12_2",
+   "seed": 2228,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "reika"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Memory of a night of fire, thin lines, view from above: Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit), younger, lies on her side on the ground covered with soot, eyes half open, under falling ash. A sheet of contract paper lies on the ground in front of her face, a long black shadow of a man in a hat falls on the ground. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "n08_2",
+   "seed": 2238,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up: an open round tin box on a wooden table, inside a reel of old film shines, the round lid leans against the box, a pair of empty white cotton gloves lies beside. Still life, no people."
+  },
+  {
+   "id": "aa12_2",
+   "seed": 2330,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "jin",
+    "utsuro"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, side view inside a train carriage: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, flies forward in a jump kick, one leg straight, the sole of his black boot hits the face of a tall thin man with neat short black hair in a long buttoned black conductor coat, who bends backwards, his arms hanging. Impact stars, speed lines. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "ad03_2",
+   "seed": 2333,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Two bare forearms of two different young men side by side on a white background, seen from above, each forearm has the same short thin cut in the same place, one red drop on each. Symmetrical, simple. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bb04_2",
+   "seed": 2333,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "jin",
+    "seimei"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: a huge square hammer head smashes a steel operating table, the table breaks in two, big flat red shock wave, splinters. Behind it Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, roars, leaning over the hammer, both hands on the long handle. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bb06_2",
+   "seed": 2335,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "reika"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. A door is flung open, backlight and rain behind: Reika, the same 27 year old adult woman as in the reference picture (long straight black hair, sharp fringe, red lipstick, small mole under the left eye, black business suit) walks in straight at the viewer, a black open umbrella resting on her shoulder held in one hand, the other arm hangs down, cold angry look. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bc01_2",
+   "seed": 2331,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "tetsu",
+    "seimei"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action: Tetsu Onizuka, the same broad jolly cook about 50 years old as in the reference picture (round face, thick sideburns, small moustache, towel round his head, striped apron, scars on both forearms) seen from the front spreads both arms wide and shields a young man in a red coat who stands behind his back. Thin straight lines of light fly at him from the foreground like a net. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "bc10_2",
+   "seed": 2331,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "jin"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid red. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Low angle, front view: Jin, the same 19 year old young man as in the reference picture (messy spiky black hair, long thin scar across the cheek and nose, one sharp canine tooth, narrow eyes), wearing a very long flat red coat with a high collar, chest and forearms wrapped in white bandages, black trousers, in a high jump, swings a big square hammer above his head, both hands together on one long handle, coat flying like wings, tears fly from his eyes, roaring. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "ta32_2",
+   "seed": 2351,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid cobalt blue. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up of an earth wall of a grave from inside, thin blue glowing roots of light seep through the dark soil and cracks, small stones. No people, no hands."
+  },
+  {
+   "id": "tg17_2",
+   "seed": 2360,
+   "size": [
+    1216,
+    832
+   ],
+   "raw": 1,
+   "refs": [
+    "sou"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid cobalt blue. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up portrait: Sou, the same 23 year old man as in the reference picture (fluffy messy white hair with a short undercut, open grey eyes, small earring, cobalt blue hooded windbreaker over a black t-shirt, black cargo trousers, white sneakers, black headphones round his neck), gentle smile, looks straight at the viewer, blue light from below slowly fades. Only the head and shoulders, no hands. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "ga18_2",
+   "seed": 2342,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [
+    "gai"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, dynamic diagonal, side view: Gai, the same thin wiry 20 year old fighter as in the reference picture (short straight black hair with a cowlick, big calm polite eyes, plaster on the bridge of the nose, chest and arms completely wrapped in old white bandages), black loose trousers with an orange sash, bare feet bends his upper body far backwards like a dancer, both arms trailing down, a huge steel fist of a machine flies horizontally above his chest and misses him, bandage shreds fly, speed lines. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "gb06_2",
+   "seed": 2340,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "natsume",
+    "gai"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Doctor Natsume, the same adult woman about 29 years old as in the reference picture (ash blonde hair in a messy bun, white doctor coat over an elegant black evening dress, cigarette, small round sunglasses on the forehead, mocking smile) stands on the left with both hands in the pockets of the white coat, leans close and looks strictly over the glasses at Gai, the same thin wiry 20 year old fighter as in the reference picture (short straight black hair with a cowlick, big calm polite eyes, plaster on the bridge of the nose, chest and arms completely wrapped in old white bandages), black loose trousers with an orange sash, bare feet, who stands on the right with his arms hanging down and looks away guiltily. Cigarette smoke curls. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "gd05_2",
+   "seed": 2341,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "akane"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid orange. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action seen from slightly above: Akane, the same tall slim adult woman about 24 years old as in the reference picture (two very long black braids, bangs, narrow shiny glasses, white sleeveless fighting top and white shorts, bare muscular arms without a single scar) spins around a confused bandaged fighter who stands in the middle, her very long braid draws a big circle, two transparent motion blur echoes of her figure, speed lines in a circle. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
+  },
+  {
+   "id": "sa05_2",
+   "seed": 2350,
+   "size": [
+    1024,
+    1024
+   ],
+   "raw": 1,
+   "refs": [],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid emerald green. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Close-up of an old brick wall, behind the bricks a faint green light glows through the cracks like a pulse, one brick is slightly pushed out. No people, no hands."
+  },
+  {
+   "id": "sb08_2",
+   "seed": 2354,
+   "size": [
+    832,
+    1216
+   ],
+   "raw": 1,
+   "refs": [
+    "ren"
+   ],
+   "p": "Black and white Japanese seinen manga artwork, confident G-pen ink lines of varying width, large solid black areas, fine parallel ink hatching, clean white paper, simple small nose, sharp expressive eyes, strictly monochrome ink with one single flat spot colour, vivid emerald green. No other colours, no gloss, no airbrush, no photo, no text, no letters, no speech bubbles, no signs, full bleed picture without borders and without page frame. One single scene filling the whole picture, not a comic page, no panels. Action, side view: Ren, the same 20 year old garbage man as in the reference picture (black hair over the eyes, silent calm face, scarred hands, grey work overalls with rolled sleeves, a small old metal number tag on a cord round the neck) jumps through a breaking window, body curled, both forearms crossed in front of his face, knees bent, splinters of glass fly around, black room behind him. Correct anatomy: every person has exactly two arms and two legs, natural proportions."
   }
  ]
 }
