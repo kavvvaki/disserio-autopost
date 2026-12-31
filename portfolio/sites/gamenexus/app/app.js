@@ -397,7 +397,7 @@ if (gapp) (async () => {
   const save = () => { if (mode !== 'daily') return; const s = store.get(ST, {}); s.day = dayKey(); s.tries = tries; s.done = done; store.set(ST, s); };
   const finish = (win) => {
     done = true; save(); form.hidden = true; show(Math.min(view, nShots() - 1)); img.style.filter = 'none';
-    const st = store.get(ST, {}); if (mode === 'daily' && !st.counted) { st.counted = dayKey(); st.streak = win ? (st.last === new Date(Date.now() - 864e5).toISOString().slice(0, 10) ? (st.streak || 0) + 1 : 1) : 0; st.last = dayKey(); st.best = Math.max(st.best || 0, st.streak); store.set(ST, st); }
+    const st = store.get(ST, {}); if (mode === 'daily' && st.counted !== dayKey()) { st.counted = dayKey(); st.streak = win ? (st.last === new Date(Date.now() - 864e5).toISOString().slice(0, 10) ? (st.streak || 0) + 1 : 1) : 0; st.last = dayKey(); st.best = Math.max(st.best || 0, st.streak); store.set(ST, st); }
     if (win) { xpAdd(10 * (7 - tries.length)); confetti(); }
     const grid = tries.map((t) => (t === true ? '🟩' : '🟥')).join('') + '⬛'.repeat(Math.max(0, 6 - tries.length));
     end.hidden = false; end.innerHTML = `<div class="gq-win">${gcard(game, '', 'a')}<div><h2>${esc(win ? fill(G3.win, { n: tries.length }) : fill(G3.lose, { name: game.title }))}</h2><p>${grid}</p>${mode === 'daily' ? `<p class="hint">${esc(G3.tomorrow)} ${esc(W3.play.streak)}: ${store.get(ST, {}).streak || 0}</p>` : ''}<div class="row"><button type="button" class="btn violet" data-gnext>${esc(G3.next)}</button><button type="button" class="btn soft" data-gshare>${esc(G3.share)}</button></div></div></div>`;

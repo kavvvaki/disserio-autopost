@@ -71,3 +71,4 @@ footer a:hover{color:var(--tx)}
 @media(max-width:760px){.offer{grid-template-columns:1fr}.offer .m{font-size:28px}}@media(max-width:400px){.cmp{font-size:14.5px;overflow-wrap:anywhere;hyphens:auto}}@media(max-width:1360px){.top nav{gap:18px}.top nav a{white-space:nowrap}}
 .offer ul{margin-top:18px}.offer .m{direction:inherit;unicode-bidi:normal;font-family:inherit;font-weight:600}.offer .m small{font-weight:400}.txt h3{margin-top:28px}.srcs{margin-top:12px}
 select.bt{max-width:100%;min-width:0;text-overflow:ellipsis}
+@media(max-width:430px){.ws,.ws form{grid-template-columns:minmax(0,1fr)}.ws form{grid-template-columns:repeat(2,minmax(0,1fr))}.ws>.seg{flex-wrap:wrap}}

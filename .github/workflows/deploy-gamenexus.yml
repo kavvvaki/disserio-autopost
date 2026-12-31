@@ -24,7 +24,7 @@ jobs:
       # board game photos from Wikimedia Commons (free licences, author kept); a hiccup there never blocks the deploy
       - run: python3 sites/gamenexus/data/board_fetch.py
         continue-on-error: true
-      - run: node --test tests/gamenexus.test.mjs tests/gamenexus-buy.test.mjs tests/paid-sites-ads.test.mjs
+      - run: node --test tests/gamenexus.test.mjs tests/gamenexus-buy.test.mjs tests/gamenexus-deep.test.mjs tests/paid-sites-ads.test.mjs
       - run: node --test --no-warnings tests/gamenexus-api.test.mjs
       - run: node tools/static/export.mjs gamenexus
       - name: Deploy

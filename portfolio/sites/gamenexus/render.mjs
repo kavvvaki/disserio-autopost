@@ -5,6 +5,7 @@
 // Images: official store materials (Steam, Nintendo eShop, Microsoft Store) linked to their stores; our genre art where
 // a game has none. Facts from Wikidata (CC0); session and overall length are our estimates.
 import { WATCH_MAX } from './engine/buy.mjs';
+import { DEEP } from './i18n/deep.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { adxBlock } from '../../tools/adx.mjs';
 import { GROUPS, G, COLOR, TABLE_COLORS, TIMES, MOODS, COMPANY, PLATS, SOLO, MULTI, COOP, session, length, lead, hash, deal, similar, kidsOk } from './engine/model.mjs';
@@ -461,13 +462,19 @@ function accountPage(ctx) {
   return shell(ctx, { title: `${A.title} | GameNexus`, description: L.v5.accLead, path: urls.account(loc), body, page: 'account', robots: 'noindex,follow' });
 }
 
+/** How the tool works and answers to common questions, for the languages that have the text. */
+function deepOf(ctx, key) {
+  const T = DEEP[ctx.loc], D = T?.[key]; if (!D) return { html: '', ld: [] };
+  const how = D.how.length ? `<section class="sec"><div class="sec-head"><h2>${esc(T.howH)}</h2></div><ol class="how3 flow">${D.how.map((x, i) => `<li><b>${i + 1}</b><span>${esc(x)}</span></li>`).join('')}</ol></section>` : '';
+  return { html: `${how}<section class="sec wrapn faq"><h2>${esc(T.faqH)}</h2>${D.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`, ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
+}
 function tablesPage(ctx) {
   const { loc, L } = ctx; const T4 = L.v4.tbl; const pg = byOnline().filter((g) => MEDIA[g.id]?.hero);
   const body = `<header class="phead img">${pg[6] ? `<img src="${esc(heroOf(MEDIA[pg[6].id]))}" alt="">` : ''}<p class="crumb"><a href="${urls.home(loc)}">GameNexus</a> / ${esc(T4.t)}</p><h1>${esc(T4.h1)}</h1><p class="lead">${esc(T4.lead)}</p></header>
 <ol class="how3">${T4.how.map((x, i) => `<li><b>${i + 1}</b><span>${esc(x)}</span></li>`).join('')}</ol>
 <section class="app tbl" data-app="tables"><div class="gq-skel" style="position:relative;height:120px;border-radius:18px"></div></section>
-<p class="hint">${esc(T4.rules)}</p>`;
-  return shell(ctx, { title: `${T4.h1} | GameNexus`, description: T4.lead, path: urls.tables(loc), body, page: 'tables', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [T4.t, urls.tables(loc)]])] });
+<p class="hint">${esc(T4.rules)}</p>${deepOf(ctx, 'tables').html}`;
+  return shell(ctx, { title: `${T4.h1} | GameNexus`, description: T4.lead, path: urls.tables(loc), body, page: 'tables', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [T4.t, urls.tables(loc)]]), ...deepOf(ctx, 'tables').ld] });
 }
 
 function simplePage(ctx, p) {
@@ -566,8 +573,8 @@ function playHub(ctx) {
   const cards = [['guess', P.guess, urls.guess(loc), 'search'], ['hl', P.hl, urls.hl(loc), 'scale'], ['year', P.year, urls.year(loc), 'cal']];
   const body = `${head3(ctx, P.h1, P.lead, P.t, `<div class="xpbar" data-xp hidden><b data-xp-l></b><span><i data-xp-p></i></span><small data-xp-n></small></div>`, bigHero())}
 <div class="pcards big">${cards.map(([k, [t, d], u, i], j) => { const g = pg[j * 4 + 2]; return `<a class="pcard p-${k}" href="${u}"><img src="${esc(g ? heroOf(MEDIA[g.id]) : IMG('valley'))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="pc-k">${ico(i)}</span><b>${esc(t)}</b><span>${esc(d)}</span><em class="btn sm orange">${esc(P.start)}</em><small class="pc-best" data-best="${k}"></small></a>`; }).join('')}</div>
-<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(W.tools.t)}</h2></div><div class="tools">${[['swipe', W.swipe, urls.swipe(loc)], ['wheel', W.roulette, urls.roulette(loc)], ['layers', W.tier, urls.tier(loc)], ['scale', W.cmp, urls.compare(loc)]].map(([i, X, u]) => `<a class="tool" href="${u}"><span class="tool-i">${ico(i)}</span><b>${esc(X.t)}</b><span>${esc(X.lead)}</span></a>`).join('')}</div></section>`;
-  return shell(ctx, { title: `${P.h1} | GameNexus`, description: P.lead, path: urls.play(loc), body, page: 'play', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [P.t, urls.play(loc)]])] });
+<section class="sec"><div class="sec-head"><h2>${ico('spark')}${esc(W.tools.t)}</h2></div><div class="tools">${[['swipe', W.swipe, urls.swipe(loc)], ['wheel', W.roulette, urls.roulette(loc)], ['layers', W.tier, urls.tier(loc)], ['scale', W.cmp, urls.compare(loc)]].map(([i, X, u]) => `<a class="tool" href="${u}"><span class="tool-i">${ico(i)}</span><b>${esc(X.t)}</b><span>${esc(X.lead)}</span></a>`).join('')}</div></section>${deepOf(ctx, 'play').html}`;
+  return shell(ctx, { title: `${P.h1} | GameNexus`, description: P.lead, path: urls.play(loc), body, page: 'play', ld: [crumbs(ctx, [['GameNexus', urls.home(loc)], [P.t, urls.play(loc)]]), ...deepOf(ctx, 'play').ld] });
 }
 
 // App pages: the server writes the frame and an explanation; app.js runs the game. Each works without an account.
@@ -575,8 +582,8 @@ function appPage(ctx, { key, page, path, h1, lead, crumb, crumbUrl, inner }) {
   const { loc, L } = ctx;
   const items = [['GameNexus', urls.home(loc)]]; if (crumbUrl) items.push([crumb, crumbUrl]); items.push([h1, path]);
   const body = `<header class="phead slim"><p class="crumb"><a href="${urls.home(loc)}">GameNexus</a> / ${crumbUrl ? `<a href="${crumbUrl}">${esc(crumb)}</a> / ` : ''}${esc(h1)}</p><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p></header>
-<section class="app app-${key}" data-app="${key}">${inner}<noscript><p class="deal-none">JavaScript</p></noscript></section>`;
-  return shell(ctx, { title: `${h1} | GameNexus`, description: lead, path, body, page, ld: [crumbs(ctx, items), { '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, applicationCategory: 'GameApplication', operatingSystem: 'Any', url: `${ctx.origin}${path}`, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } }] });
+<section class="app app-${key}" data-app="${key}">${inner}<noscript><p class="deal-none">JavaScript</p></noscript></section>${deepOf(ctx, key).html}`;
+  return shell(ctx, { title: `${h1} | GameNexus`, description: lead, path, body, page, ld: [crumbs(ctx, items), { '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, applicationCategory: 'GameApplication', operatingSystem: 'Any', url: `${ctx.origin}${path}`, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } }, ...deepOf(ctx, key).ld] });
 }
 const guessPage = (ctx) => { const W = ctx.L.v3; const G3 = W.guess; return appPage(ctx, { key: 'guess', page: 'guess', path: urls.guess(ctx.loc), h1: W.play.guess[0], lead: W.play.guess[1], crumb: W.play.t, crumbUrl: urls.play(ctx.loc),
   inner: `<div class="seg" role="tablist"><button type="button" data-mode="daily" aria-pressed="true">${esc(G3.daily)}</button><button type="button" data-mode="endless" aria-pressed="false">${esc(G3.endless)}</button></div>
