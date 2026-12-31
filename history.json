@@ -3476,6 +3476,34 @@
    "palette": "olive",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-31T17:52+00:00",
+   "task": "ig_reel",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Цифровой двойник? Поможем",
+   "palette": "coral",
+   "service": "10d-modeli",
+   "theme": "study",
+   "voice": true,
+   "shots": "site,app",
+   "kind": "motion"
+  },
+  {
+   "at": "2026-12-31T17:53+00:00",
+   "task": "ig_story",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "engine": "v8",
+   "kind": "single",
+   "title": "Маркетинг привлекает клиентов автономно",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "lime",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3785,7 +3813,9 @@
   "запустите систему непрерывных продаж",
   "бизнесіңіз жарқырай автопилотпен",
   "бизнесіңізге арналған автопилотты іске қосыңыз",
-  "бизнес в орбите роста"
+  "бизнес в орбите роста",
+  "цифровой двойник поможем",
+  "маркетинг привлекает клиентов автономно"
  ],
  "cf_budget": {
   "day": "2026-12-31",
@@ -6059,6 +6089,28 @@
    "palette": "red",
    "idea": "Кристальная орбита бизнеса вращается сама, привлекая новых клиентов и удерживая фокус предпринимателя на главном.",
    "headline": "Ваш бренд работает на автопилоте"
+  },
+  {
+   "task": "ig_reel",
+   "day": "2026-12-31",
+   "lang": "ru",
+   "service": "10d-modeli",
+   "direction": "motion",
+   "layout": "motion",
+   "palette": "coral",
+   "idea": "motion",
+   "headline": "Цифровой двойник? Поможем"
+  },
+  {
+   "task": "ig_story",
+   "day": "2026-12-31",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "editorial",
+   "layout": "typo",
+   "palette": "lime",
+   "idea": "Архитектурная скульптурная лента Мёбиуса из сатинированного золота и дымчатого стекла, олицетворяющая непрерывный цикл п",
+   "headline": "Маркетинг привлекает клиентов автономно"
   }
  ],
  "music": [
@@ -6090,6 +6142,7 @@
   "fa4bbd19-822b-4d76-9a84-880dcb318310",
   "10fa71f5-a269-44e2-a93e-93eb075e218d",
   "d9d90708-ab5f-42e3-a5a3-b561df548ecf",
-  "36e0be9e-5271-49b0-bec4-8a92a0e8f5d1"
+  "36e0be9e-5271-49b0-bec4-8a92a0e8f5d1",
+  "05ea893a-3dd2-4238-8354-93795021a353"
  ]
 }
