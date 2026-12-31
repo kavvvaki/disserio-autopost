@@ -1,6 +1,6 @@
 name: manga-trcf
 # Перевод страниц моделью Gemma 4 на Cloudflare: бесплатные 10 000 нейронов в день, берём не больше бюджета. Готовое не переводится повторно
-on: { push: { branches: ['manga-lab'], paths: ['trcf.txt'] }, schedule: [] }
+on: { push: { branches: ['manga-lab'], paths: ['trcf.txt'] } }
 permissions: { contents: write }
 concurrency: manga-trcf
 jobs:
