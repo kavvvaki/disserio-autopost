@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { DEEP } from '../sites/mechanica/i18n/deep.mjs';
 import { BASE, design } from '../sites/mechanica/sim/gears.mjs';
 import { TASKS, sheet } from '../sites/mechanica/sim/tasks.mjs';
-const has = (l, p, i, ...ns) => { const t = DEEP[l][p].rows[i][1]; for (const n of ns) { const v = String(+n.toFixed(2)); assert.match(t, new RegExp(`(^|[^\\d.,])${(l === 'ru' ? v.replace('.', ',') : v).replace('.', '\\.')}(?![\\d]|[.,]\\d)`), `${l} ${p} ${i}: ${v} in "${t}"`); } };
+const has = (l, p, i, ...ns) => { const t = DEEP[l][p].rows[i][1]; for (const n of ns) { const v = String(+n.toFixed(2)); assert.match(t, new RegExp(`(^|[^\\d.,])${(l !== 'en' ? v.replace('.', ',') : v).replace('.', '\\.')}(?![\\d]|[.,]\\d)`), `${l} ${p} ${i}: ${v} in "${t}"`); } };
 const D = (q) => { const d = design({ ...BASE, ...q }); assert.equal(d.stop, false); return d; }, out = (g) => 2 * (g.inner ? g.rim : g.tip);
 
 test('gear sets', () => { for (const l in DEEP) {

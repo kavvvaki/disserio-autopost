@@ -87,6 +87,7 @@ export const DEEP = {
 };
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 /** The rule of the points in words, with an example counted by the same function that counts them after a run. */
+for (const l of ['es', 'de', 'fr']) DEEP[l] = (await import(`./deep/${l}.mjs`)).default;
 export function pointsOf(g, loc) {
   const T = DEEP[loc]; if (!T) return null; if (T.own[g]) return [T.ptsQ, T.own[g]];
   const mode = MODE[g], sec = NEXT[g]?.sec ?? LIMIT[g];

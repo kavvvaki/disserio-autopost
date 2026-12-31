@@ -92,5 +92,5 @@ test('sign pages: own texts, numbers from the engine, the same answers in FAQPag
       const best = [...Array(12).keys()].filter((j) => j !== i).sort((a, b) => zodiacPair(i, b).score - zodiacPair(i, a).score).slice(0, 3), F = { 0: 2, 1: 3, 2: 0, 3: 1 }; for (const j of best) assert.ok([i % 4, F[i % 4]].includes(j % 4), `${p} ${j}`);
     }
   }
-  const de = (await R.route(ctx('de'), R.urls.sign('de', 0))).html; assert.ok(!de.includes('FAQPage') && !de.includes('sg4'));
+  assert.deepEqual(Object.keys(DEEP).sort(), ['de', 'en', 'es', 'fr', 'pt', 'ru']); const de = (await R.route(ctx('it'), R.urls.sign('it', 0))).html; assert.ok(!de.includes('FAQPage') && !de.includes('sg4'));
 });

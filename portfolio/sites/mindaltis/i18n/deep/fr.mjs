@@ -1,0 +1,25 @@
+// Only the tests that exist in French: the third set has no French pages yet.
+export default {
+  ptsQ: 'Comment les points sont-ils comptés ?',
+  pick: 'Il y a {n} exercices et {t}. En répondant au hasard, on aurait environ {g} bonnes réponses : les points commencent donc au-dessus. {k} bonnes réponses sur {n} donnent {p} points sur 100, et les {n} donnent 100. Passer un exercice ne coûte rien.',
+  sprint: 'Vous avez {sec} secondes. Une erreur annule une bonne réponse. {half} bonnes réponses de plus que d’erreurs donnent 50 points sur 100, {full} en donnent 100.',
+  type: 'Vous avez {sec} secondes. {half} bonnes réponses donnent 50 points sur 100, {full} en donnent 100. Passer un calcul ne coûte rien.',
+  own: {
+    code: 'Un code trouvé en trois essais donne 100 points, en cinq 69, au huitième 23. S’il résiste après huit essais, il n’y a pas de points.',
+    tower: 'Nous additionnons vos coups dans les trois exercices. Le chemin le plus court compte 21 coups et donne 100 points ; 30 coups en donnent 71 et 42 coups 33.',
+    paint: 'Chacune des cinq couleurs reçoit de 0 à 100 selon la ressemblance, et le résultat est la moyenne des cinq.',
+    attention: 'Nous prenons les figures trouvées, retirons les clics en trop et divisons par le nombre de figures à trouver. Toutes trouvées sans clic en trop : 100 points.',
+    hue: 'Chaque case trouvée compte pour une, et 32 cases donnent 100 points. Une erreur coûte trois secondes, pas un point.' },
+  t: { min: '{n} min pour l’ensemble', sec: '{n} secondes pour l’ensemble' },
+  how: {
+    code: ['Quels premiers essais choisir ?', 'Pour le premier essai, quatre jouets quelconques se valent. La somme des points verts et jaunes dit combien d’entre eux sont dans le code : avec six jouets, au moins deux. Au deuxième essai, gardez-en quelques-uns et changez leurs places : chaque réponse vous renseigne alors sur le jouet et sur sa position.'],
+    cubes: ['Comment compter, sur un exemple ?', 'Notez mentalement la hauteur de chaque colonne, rangée par rangée. Pour une base de trois sur trois avec les hauteurs 2 1 1, 3 2 1, 3 3 2, les rangées donnent 4, 6 et 8, soit 18 cubes. C’est plus sûr que de compter les faces visibles, où l’on compte facilement un cube deux fois.'],
+    scales: ['Pouvez-vous montrer un exemple ?', 'La première balance dit : un carré pèse autant que trois cercles. La deuxième : un triangle et un cercle pèsent autant que deux carrés. Deux carrés font six cercles ; retirez un cercle de chaque plateau, et le triangle en pèse cinq. Convertissez toujours tout en cercles.'],
+    math: ['Quelles astuces font gagner le plus de temps ?', 'Additionnez par la gauche : 46 + 38, c’est 70 et 14, donc 84. Pour soustraire 19, retirez 20 et ajoutez 1. Pour multiplier par 5, prenez la moitié et ajoutez un zéro : 18 × 5, c’est 9 et 0, donc 90. Pour multiplier par 9, multipliez par dix et retirez le nombre une fois.'],
+    attention: ['Dans quel ordre regarder ?', 'Suivez les lignes comme pour lire, sans sauter. Au premier passage, ne cherchez qu’un critère, par exemple la forme, et vérifiez le remplissage et le trait seulement sur les figures qui conviennent. Un second passage rapide retrouve souvent une ou deux figures oubliées, et vous en avez le temps.'],
+    fold: ['Comment déplier la feuille, sur un exemple ?', 'Supposons une feuille pliée de droite à gauche, puis de haut en bas, avec un trou. Ouvrez d’abord le dernier pli : le trou se reflète vers le haut, il y en a deux. Ouvrez ensuite le premier : les deux se reflètent à droite, il y en a quatre. Si les trous d’une réponse ne sont pas symétriques par rapport à un pli, elle est fausse.'],
+    tower: ['À quoi penser en premier ?', 'Au plus grand anneau mal placé. Pour le déplacer, il faut le libérer, ainsi que le piquet où il va : tous les plus petits doivent donc se réunir sur le troisième piquet. Réglez d’abord ce petit problème, puis recommencez avec l’anneau suivant. Les trois exercices demandent au mieux 4, 7 et 10 coups.'],
+    gears: ['Existe-t-il une règle rapide ?', 'Oui, comptez les engrenages de la chaîne. Le premier, le troisième et le cinquième tournent dans un sens ; le deuxième, le quatrième et le sixième dans l’autre. Avec un nombre impair, le dernier tourne donc comme le premier. Avant cela, cherchez trois engrenages qui se touchent tous entre eux : dans ce cas, rien ne bouge.'],
+    paint: ['Comment retenir une couleur ?', 'Donnez-lui un nom avec une comparaison : « comme un abricot mûr, un peu poudré ». Placez le premier curseur dans la bonne partie de l’arc-en-ciel, réglez ensuite la luminosité et gardez la saturation pour la fin. On rend souvent la couleur plus vive qu’elle n’était : réduisez donc un peu la saturation.'],
+    hue: ['Comment repérer la case plus vite ?', 'Regardez le centre de la grille sans passer les cases une par une : une nuance différente se remarque souvent du coin de l’œil. Si rien ne ressort, plissez les yeux ou reculez un peu. La grille passe de 2 × 2 à 7 × 7, et l’écart diminue à chaque étape.'],
+  } };

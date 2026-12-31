@@ -438,7 +438,7 @@ a.gc.real:hover .art{transform:scale(1.04)}
 .dcard:nth-last-child(2){transform:scale(.95) translateY(14px)}.dcard:nth-last-child(n+3){transform:scale(.9) translateY(28px);opacity:.6}
 .deck-a{display:flex;justify-content:center;gap:18px}.dbtn{width:72px;height:72px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:#fff;font-size:1.6rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:transform .15s}
 .dbtn small{font-size:.64rem;font-weight:800;margin-top:4px}.dbtn:hover{transform:scale(1.08)}.dbtn.like{border-color:var(--green);color:var(--green)}.dbtn.nope{border-color:var(--red);color:var(--red)}.dbtn.played{border-color:var(--cyan);color:var(--cyan)}
-.wheel-wrap{position:relative;width:min(560px,92vw);margin:16px auto}.wheel-wrap canvas{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 0 0 8px #1A1D31,0 0 60px rgba(139,92,255,.5)}
+.wheel-wrap{position:relative;width:min(560px,92vw,100%);margin:16px auto}.wheel-wrap canvas{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 0 0 8px #1A1D31,0 0 60px rgba(139,92,255,.5)}
 .wheel-pin{position:absolute;top:-8px;left:50%;margin-left:-16px;width:0;height:0;border-inline:16px solid transparent;border-top:30px solid var(--orange);filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .wheel-go{position:absolute;inset:0;margin:auto;width:120px;height:120px;border-radius:50%;padding:0}
 .tier-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.tier-bar .ac{flex:1 1 280px;max-width:520px}

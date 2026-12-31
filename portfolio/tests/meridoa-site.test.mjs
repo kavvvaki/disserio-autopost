@@ -35,5 +35,5 @@ test('the lists of things: how to choose, a table from the weather data, answers
     assert.deepEqual(faqs(pages.get(`/${l}/gear/`)), T.hub.faq); assert.equal(faqs(pages.get(`/${l}/embed/`)).length, L[l].embed.q.length + 3); }
   for (const k of Object.keys(WHEN)) { const R = whenRows(k); assert.ok(R.length >= 5, k); for (const [c, ms] of R) for (const m of ms) assert.ok(WHEN[k](c, m)); }
   const has = (c, m, id) => pick(c, m).includes(id); for (const c of C) for (let m = 0; m < 12; m++) { if (WHEN.beach(c, m)) assert.ok(has(c, m, 'mask')); if (WHEN.heat(c, m) && !WHEN.beach(c, m)) assert.ok(has(c, m, 'fan')); if (WHEN.cold(c, m)) assert.ok(has(c, m, 'warmers') && has(c, m, 'thermal')); }
-  assert.equal(cfg.locales.length, 12); assert.equal(faqs(pages.get('/de/gear/heat/')).length, 0); assert.ok(!pages.get('/de/gear/heat/').includes('how5'));
+  assert.equal(cfg.locales.length, 12); assert.deepEqual(Object.keys(DEEP).sort(), ['de', 'en', 'es', 'fr', 'pt', 'ru']); assert.equal(faqs(pages.get('/it/gear/heat/')).length, 0); assert.ok(!pages.get('/it/gear/heat/').includes('how5'));
 });
