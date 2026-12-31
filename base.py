@@ -8,6 +8,7 @@ def get(u,data=None,n=6):
     raise SystemExit('нет ответа')
 def sparql(q): return [{k:v['value'].rsplit('/',1)[-1] if v['type']=='uri' else v['value'] for k,v in r.items()} for r in get('https://query.wikidata.org/sparql',urllib.parse.urlencode({'query':q,'format':'json'}).encode())['results']['bindings']]
 R=sparql('SELECT DISTINCT ?m ?n WHERE { VALUES ?t { wd:Q21198342 wd:Q8274 wd:Q74262765 wd:Q747381 } ?m wdt:P31 ?t; wikibase:sitelinks ?n. FILTER(?n>=6) } ORDER BY DESC(?n) LIMIT 2600')
+R+=[r for r in sparql('SELECT DISTINCT ?m ?n WHERE { { ?m wdt:P4087 [] } UNION { ?m wdt:P8731 [] } ?m wikibase:sitelinks ?n. FILTER(?n>=10) } ORDER BY DESC(?n) LIMIT 2500')]; R.sort(key=lambda r:-int(r['n']))
 print('манга',len(R)); seen=[]; [seen.append(r['m']) for r in R if r['m'] not in seen]
 LANGS='ru en ja es pt pt-br fr de it pl uk tr ko zh zh-hans zh-cn zh-hant zh-tw id ms vi th tl fil hi bn ar fa he nl sv da nb no fi cs sk hu ro bg hr el mul'.split()
 def ents(ids,props):
@@ -38,4 +39,5 @@ for q,e in RE.items():
         L=[x for x in map(val,c.get(p,[])) if x]
         if L: o.setdefault(k,[]).extend(L[:5])
     o['id']={p:[val(x) for x in v][:1] for p,v in c.items() if p in('P11330','P1874','P4086','P8055','P8729','P5251','P4983','P345','P8013','P10043')}; RL[q]=o
-json.dump({'at':time.strftime('%Y-%m-%d'),'props':ids,'m':M,'r':RL},open('base.json','w'),ensure_ascii=False,separators=(',',':')); print('готово',len(M)); print(sorted([(v[2],p,v[0],v[1]) for p,v in ids.items() if v[2]>8],reverse=True)[:140])
+YT=sparql('SELECT DISTINCT ?q ?l ?c ?h WHERE { ?q wdt:P2397 ?c. { ?q wdt:P31/wdt:P279* wd:Q1107679 } UNION { ?q wdt:P452 wd:Q1107 } UNION { ?q wdt:P452 wd:Q8274 } UNION { ?q wdt:P31 wd:Q10689397 } OPTIONAL { ?q rdfs:label ?l. FILTER(lang(?l)="en") } OPTIONAL { ?q wdt:P11245 ?h } } LIMIT 1500'); print('каналы',len(YT))
+json.dump({'yt':YT,'at':time.strftime('%Y-%m-%d'),'props':ids,'m':M,'r':RL},open('base.json','w'),ensure_ascii=False,separators=(',',':')); print('готово',len(M)); print(sorted([(v[2],p,v[0],v[1]) for p,v in ids.items() if v[2]>8],reverse=True)[:140])
