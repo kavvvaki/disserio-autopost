@@ -1,0 +1,37 @@
+name: ikikoma-clips
+# Ролики для соцсетей: снимает живую читалку на своей копии сайта. Запуск: clips.txt = "<дней> <что угодно>". Ничего не публикует, только складывает файлы.
+on: { push: { branches: ['manga-site'], paths: ['clips.txt'] } }
+permissions: { contents: write }
+concurrency: ikikoma-clips
+jobs:
+  film:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 340
+    environment: production
+    strategy: { fail-fast: false, matrix: { lang: [en, ja] } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: "22" }
+      - name: Расшифровать
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: |
+          for f in $(ls parts/*.enc | sort); do node box.mjs open "$f" /tmp/p.zip && unzip -qo /tmp/p.zip -d /tmp/site; done
+          mkdir -p /tmp/out; git fetch -q --depth 1 origin clips-state && git show FETCH_HEAD:${{ matrix.lang }}.json > /tmp/out/state.json || rm -f /tmp/out/state.json
+      - name: Снять
+        working-directory: /tmp/site
+        run: |
+          npm i --no-audit --no-fund --silent; npm i --no-audit --no-fund --silent --prefix /tmp/pw playwright@1.63.0; (cd /tmp/pw && npx playwright install --with-deps chromium >/dev/null 2>&1); which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npx wrangler d1 execute ikikoma --local -c wrangler.live.jsonc --persist-to /tmp/ikd --file schema.sql >/dev/null 2>&1 || true
+          (npx wrangler dev -c wrangler.live.jsonc --local --port 8787 --persist-to /tmp/ikd --var DEV:1 --var FILM:1 --var LAUNCH: > /tmp/dev.log 2>&1 &) ; for i in $(seq 60); do curl -s -o /dev/null -m 3 http://127.0.0.1:8787/en && break; sleep 2; done
+          curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8787/en/m/borrowed-death/2?v=l
+          PW=/tmp/pw/node_modules/playwright/index.mjs node clips/week.mjs ${{ matrix.lang }} $(cut -d' ' -f1 $GITHUB_WORKSPACE/clips.txt) /tmp/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'clips-${{ matrix.lang }}', path: /tmp/out, retention-days: 30 }
+      - name: Запомнить место
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cd /tmp && rm -rf st && git init -q st && cd st && git config user.name ikikoma && git config user.email actions@users.noreply.github.com && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          for i in 1 2 3 4; do (git fetch -q --depth 1 origin clips-state && git checkout -q -B clips-state FETCH_HEAD) || git checkout -q -B clips-state; cp /tmp/out/state.json ${{ matrix.lang }}.json; git add -A; git commit -qm "место в роликах: ${{ matrix.lang }}" || exit 0; git push -q origin clips-state && exit 0; sleep $((RANDOM % 9 + 3)); done
