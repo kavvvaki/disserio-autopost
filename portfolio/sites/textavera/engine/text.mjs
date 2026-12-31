@@ -29,7 +29,7 @@ export function sentences(s) {
   push(s.length); return out;
 }
 
-const REFS = /^(?:\d+\.?\s*)?(?:список (?:использованн\S+ |цитируем\S+ )?(?:литературы|источников|использованных источников(?: и литературы)?)|библиографи\S*(?: список)?|литература|(?:пайдаланылған )?әдебиеттер(?: тізімі)?|references|bibliography|works cited|literature(?: cited)?|literaturverzeichnis|quellenverzeichnis|bibliographie|références|bibliografía|referencias(?: bibliográficas)?|referências(?: bibliográficas)?|bibliografia|riferimenti|spis literatury|kaynak(?:ça|lar)|daftar pustaka|tài liệu tham khảo|список (?:використаних )?джерел|参考文献|المراجع|संदर्भ)\s*:?$/i;
+const REFS = /^(?:\d+\.?\s*)?(?:список (?:использованн\S+ |цитируем\S+ )?(?:литературы|источников|использованных источников(?: и литературы)?)|библиографи\S*(?: список)?|литература|(?:пайдаланылған )?әдебиеттер(?: тізімі)?|references|bibliography|works cited|literature(?: cited)?|literaturverzeichnis|quellenverzeichnis|bibliographie|références|bibliografía|referencias(?: bibliográficas)?|referências(?: bibliográficas)?|bibliografia|riferimenti|spis literatury|kaynak(?:ça|lar)|daftar pustaka|tài liệu tham khảo|список (?:використан\S+ |цитован\S+ )?(?:джерел(?: (?:та|і|й) літератури)?|літератури(?: (?:та|і|й) джерел)?)|література|бібліографі\S*|参考文献|المراجع|संदर्भ)\s*:?$/i;
 /** The parts of a paper that are checked and those that are not: the list of sources and direct quotes are the author's right. */
 export function parts(s) {
   let refs = -1, at = 0; for (const line of s.split('\n')) { if (REFS.test(line.trim()) && at > s.length * .3) refs = at; at += line.length + 1; }

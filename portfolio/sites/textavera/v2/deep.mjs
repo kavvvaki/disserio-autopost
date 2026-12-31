@@ -1,6 +1,12 @@
 // An example and questions under the tools of one document. A page has them only in the languages written here.
 // Every sentence describes what the code does (engine/*.mjs, app/files.js); change the text together with the rule.
 // tool: { cols: the head of the table, ex: rows of the example, faq: [question, answer] }
+import kk from './deep/kk.mjs'; import uk from './deep/uk.mjs'; import de from './deep/de.mjs'; import fr from './deep/fr.mjs'; import es from './deep/es.mjs'; import pt from './deep/pt.mjs'; import it from './deep/it.mjs'; import pl from './deep/pl.mjs'; import tr from './deep/tr.mjs';
+/** The other languages are plain text: «=» labels, «#» tool and head of the table, «?» question, any other line is a row of the example. */
+export function read(text) {
+  const D = {}; let T = null; for (const line of text.split('\n').map((x) => x.trim()).filter(Boolean)) { const k = '=#?'.includes(line[0]) ? line[0] : '', p = line.slice(k ? 1 : 0).split(' | ').map((x) => x.trim()); if (k === '=') [D.exH, D.exP, D.faqH] = p; else if (k === '#') T = D[p[0]] = { cols: p.slice(1), ex: [], faq: [] }; else (k ? T.faq : T.ex).push(p); }
+  return D;
+}
 export const DEEP = {
   en: {
     exH: 'An example', exP: 'The example is made up.', faqH: 'Questions',
@@ -176,4 +182,5 @@ export const DEEP = {
       ['Сохраняются ли таблицы?', 'Только их слова. Если нужны строки и столбцы, возьмите «PDF в Word».'],
       ['Для чего нужен чистый текст?', 'Для перевода, заметок и поиска или когда сайт принимает только обычный текст.']] },
   },
+  ...Object.fromEntries(Object.entries({ kk, uk, de, fr, es, pt, it, pl, tr }).map(([l, t]) => [l, read(t)])),
 };
