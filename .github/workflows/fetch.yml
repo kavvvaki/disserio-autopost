@@ -1,0 +1,14 @@
+name: manga-fetch
+# Перекладывает уже готовые зашифрованные части из идущего задания в ветку, не дожидаясь остальных
+on: { push: { branches: ['manga-lab'], paths: ['fetch.txt'] } }
+permissions: { contents: write, actions: read }
+jobs:
+  go:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          R=$(head -1 fetch.txt | tr -dc 0-9); rm -rf cpu; gh run download "$R" -D t; mkdir -p cpu; find t -name '*.enc' -exec mv {} cpu/ \;; rm -rf t
+          git config user.name manga-bot; git config user.email actions@users.noreply.github.com
+          git add -A cpu; git commit -qm "Готовые части"; for i in 1 2 3; do git pull -q --rebase origin manga-lab && git push -q origin HEAD:manga-lab && break; sleep 4; done
