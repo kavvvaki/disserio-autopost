@@ -3421,6 +3421,47 @@
    "palette": "coral",
    "service": "biz",
    "theme": "biz"
+  },
+  {
+   "at": "2026-12-31T13:02+00:00",
+   "task": "tg",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Бизнесіңіз жарқырай автопилотпен",
+   "direction": "surreal",
+   "layout": "swiss",
+   "palette": "mint",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-31T13:10+00:00",
+   "task": "ig_post",
+   "lang": "kk",
+   "ai": "gemini/gemini-3.5-flash-lite",
+   "engine": "v8",
+   "title": "Бизнесіңізге арналған автопилотты іске қосыңыз",
+   "kind": "carousel7",
+   "direction": "sport",
+   "layout": "editorial",
+   "palette": "amber",
+   "service": "biz",
+   "theme": "biz"
+  },
+  {
+   "at": "2026-12-31T13:13+00:00",
+   "task": "fb",
+   "lang": "ru",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "title": "Бизнес в орбите роста",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "magenta",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -3726,12 +3767,15 @@
   "маркетинг на полной автономии",
   "забудьте про посты",
   "получайте клиентов на автомате",
-  "запустите систему непрерывных продаж"
+  "запустите систему непрерывных продаж",
+  "бизнесіңіз жарқырай автопилотпен",
+  "бизнесіңізге арналған автопилотты іске қосыңыз",
+  "бизнес в орбите роста"
  ],
  "cf_budget": {
   "day": "2026-12-31",
   "lucid": 1,
-  "cheap": 4,
+  "cheap": 6,
   "dead": false
  },
  "creative": [
@@ -5945,6 +5989,39 @@
    "palette": "lime",
    "idea": "Сферический кинетический гироскоп из обсидиана и платины, символизирующий бесперебойный механизм автономного маркетинга ",
    "headline": "Запустите систему непрерывных продаж"
+  },
+  {
+   "task": "tg",
+   "day": "2026-12-31",
+   "lang": "kk",
+   "service": "biz",
+   "direction": "surreal",
+   "layout": "swiss",
+   "palette": "mint",
+   "idea": "Автономды цифрлық шамшырақ бизнесіңізді күн сайын клиенттермен толтырады.",
+   "headline": "Бизнесіңіз жарқырай автопилотпен"
+  },
+  {
+   "task": "ig_post",
+   "day": "2026-12-31",
+   "lang": "kk",
+   "service": "biz",
+   "direction": "sport",
+   "layout": "editorial",
+   "palette": "amber",
+   "idea": "Автономды цифрлық шамшырақ бизнесіңізді күн сайын клиенттермен толтырады",
+   "headline": "Бизнесіңізге арналған автопилотты іске қосыңыз"
+  },
+  {
+   "task": "fb",
+   "day": "2026-12-31",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "collage",
+   "layout": "typo",
+   "palette": "magenta",
+   "idea": "Кристальная орбита бизнеса: ваш бренд вращается сам, притягивая клиентов.",
+   "headline": "Бизнес в орбите роста"
   }
  ],
  "music": [
