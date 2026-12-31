@@ -24,7 +24,7 @@ def val(c):
 W={'P50':'by','P170':'by','P58':'st','P110':'il','P136':'g','P2360':'dm','P123':'pub','P1433':'mag','P577':'d0','P571':'d0','P580':'d0','P582':'d1','P2635':'v','P1113':'n','P4969':'an','P856':'www','P495':'c','P921':'th','P31':'t','P166':'aw','P5021':'x','P444':'sc','P840':'loc','P1476':'ot','P674':'ch'}
 M=[]
 for q in seen:
-    e=E.get(q) or {}; m={'q':q,'n':len(e.get('sitelinks',{})),'t':{l:v['value'] for l,v in e.get('labels',{}).items()},'al':[a['value'] for a in e.get('aliases',{}).get('en',[])][:6],'wp':{k[:-4]:v['title'] for k,v in e.get('sitelinks',{}).items() if k.endswith('wiki') and k[:-4] in('ru','en','ja','es','pt','fr','de','it','zh','ko','id','vi','pl','tr','uk','ar')}}
+    e=E.get(q) or {}; m={'q':q,'sl':len(e.get('sitelinks',{})),'lab':{l:v['value'] for l,v in e.get('labels',{}).items()},'al':[a['value'] for a in e.get('aliases',{}).get('en',[])][:6],'wp':{k[:-4]:v['title'] for k,v in e.get('sitelinks',{}).items() if k.endswith('wiki') and k[:-4] in('ru','en','ja','es','pt','fr','de','it','zh','ko','id','vi','pl','tr','uk','ar')}}
     for p,cs in e.get('claims',{}).items():
         L=[c for c in cs if c.get('rank')!='deprecated']; pr=[c for c in L if c.get('rank')=='preferred'] or L
         if p in W and p!='P444': m.setdefault(W[p],[]).extend([x for x in map(val,pr) if x][:14])
