@@ -1,0 +1,33 @@
+name: ikikoma-live
+# Выкладка ikikoma.com. Файлы сайта лежат в ветке только зашифрованными частями, накладываются по порядку номеров.
+on: { push: { branches: ['manga-site'], paths: ['go.txt'] } }
+permissions: { contents: read }
+concurrency: ikikoma-live
+jobs:
+  live:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    environment: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: "22" }
+      - name: Расшифровать
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: |
+          for f in $(ls parts/*.enc | sort); do node box.mjs open "$f" /tmp/p.zip && unzip -qo /tmp/p.zip -d /tmp/site; done
+          if [ -f /tmp/site/_gone.txt ]; then (cd /tmp/site && xargs -r -d '\n' rm -f < _gone.txt); fi
+          echo "файлов: $(find /tmp/site/public -type f | wc -l)"
+      - name: Выложить
+        working-directory: /tmp/site
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}', GOOGLE_ID: '${{ secrets.IKIKOMA_GOOGLE_ID }}', GOOGLE_SECRET: '${{ secrets.IKIKOMA_GOOGLE_SECRET }}', OWNER_EMAILS: '${{ secrets.IKIKOMA_OWNER }}', CONTACT_MAIL: '${{ secrets.IKIKOMA_MAIL }}', CONTACT_WA: '${{ secrets.IKIKOMA_WHATSAPP }}', WRANGLER_HIDE_BANNER: 'true' }
+        run: |
+          npm i --no-audit --no-fund --silent --prefix /tmp/wr wrangler@4.177.0; W=/tmp/wr/node_modules/.bin/wrangler
+          $W deploy -c wrangler.live.jsonc
+          $W d1 execute ikikoma --remote --yes -c wrangler.live.jsonc --file schema.sql | tail -3
+          python3 -c "import json,os,hashlib;v={k:os.environ[k] for k in ('GOOGLE_ID','GOOGLE_SECRET','OWNER_EMAILS','CONTACT_MAIL','CONTACT_WA') if os.environ.get(k)};v['LAB_KEY']=hashlib.sha256(('lab:'+os.environ['CLOUDFLARE_API_TOKEN']).encode()).hexdigest();json.dump(v,open('/tmp/s.json','w'))"
+          $W secret bulk /tmp/s.json -c wrangler.live.jsonc | tail -2; rm -f /tmp/s.json
+      - name: Живая проверка
+        run: |
+          sleep 40; for u in / /ru /en/manga /ru/shop /ru/forum /ru/m/borrowed-death /c/borrowed-death/1/a01.webp /c/borrowed-death/2/b01.webp /sitemap.xml; do curl -s -o /dev/null -m 30 -w "%{http_code} $u\n" "https://ikikoma.com$u" || echo "нет ответа $u"; done
