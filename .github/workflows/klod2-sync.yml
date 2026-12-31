@@ -22,7 +22,7 @@ jobs:
       - name: Зашифровать для Клода 2
         run: |
           cd /tmp/site && find . -type f -not -path './node_modules/*' -printf '%s %p\n' | sort -k2 > /tmp/list.txt && cp /tmp/list.txt ./_list.txt
-          find . -type f -size -3M -not -path './node_modules/*' -not -path './public/c/*' -not -path './public/f/*' -not -path './public/s/*' > /tmp/take.txt
+          (find . -type f -size +2M -path './src/*'; find ./public/c -type f -name '*.json'; find ./public/f ./public/c/borrowed-death/1 ./public/c/borrowed-death/2 -type f) | sort -u > /tmp/take.txt
           tar cJf /tmp/k2.tar.xz -T /tmp/take.txt && cd "$GITHUB_WORKSPACE" && node box.mjs seal /tmp/k2.tar.xz /tmp/k2.enc MCowBQYDK2VuAyEAzUCJYD1Vm1YvDvFx3eSCTwlYcLPD2CAYaPerVo59siw && ls -la /tmp/k2.enc && wc -l /tmp/take.txt /tmp/list.txt && rm -f /tmp/k2.tar.xz
       - uses: actions/upload-artifact@v4
         with: { name: k2, path: /tmp/k2.enc, retention-days: 1, compression-level: 0 }
