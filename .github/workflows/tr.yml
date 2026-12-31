@@ -28,7 +28,7 @@ jobs:
           nproc; free -g | head -2; df -h . | tail -1; mkdir -p /tmp/m; H=https://huggingface.co; R=${M%%:*}; P=${M##*:}
           curl -fsSL "$H/api/models/$R/tree/main" > /tmp/t.json; python3 -c "import json;print([(x['path'],round(x.get('size',0)/1e9,1)) for x in json.load(open('/tmp/t.json')) if x['path'].endswith('gguf')])"
           f=$(P="$P" python3 -c "import json,os,re;print([x['path'] for x in json.load(open('/tmp/t.json')) if re.search(os.environ['P'],x['path']) and x['path'].endswith('gguf') and 'mmproj' not in x['path']][0])"); echo "$f"; curl -fsSL --retry 3 -o /tmp/m/m.gguf "$H/$R/resolve/main/$f"
-          gh release list -R ggml-org/llama.cpp -L 3; A=$(gh release view -R ggml-org/llama.cpp --json assets --jq '.assets[].name' | grep -E 'bin-ubuntu-x64\.(zip|tar\.gz)$' | head -1); echo "$A"; gh release download -R ggml-org/llama.cpp -p "$A" -D /tmp/z; cd /tmp/z; case "$A" in *.zip) unzip -qo "$A";; *) tar xzf "$A";; esac; find . -name llama-server
+          for t in $(gh release list -R ggml-org/llama.cpp -L 12 --json tagName --jq '.[].tagName'); do A=$(gh release view "$t" -R ggml-org/llama.cpp --json assets --jq '.assets[].name' | grep -E 'bin-ubuntu-x64\.(zip|tar\.gz)$' | head -1 || true); [ -n "$A" ] && break; done; echo "$t $A"; gh release download "$t" -R ggml-org/llama.cpp -p "$A" -D /tmp/z; cd /tmp/z; case "$A" in *.zip) unzip -qo "$A";; *) tar xzf "$A";; esac; find . -name llama-server
       - name: Перевод
         env: { LG: '${{ matrix.j.l }}', MIN: '${{ matrix.j.min || 320 }}' }
         run: |
