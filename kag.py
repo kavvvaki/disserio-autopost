@@ -6,7 +6,20 @@ def k(*a, q=False): r = subprocess.run(['kaggle', *a], capture_output=True, text
 if J['op'] == 'push':
     subprocess.run(['node', 'box.mjs', 'open', 'nb.enc', '/tmp/nb.zip'], check=True); subprocess.run(['unzip', '-qo', '/tmp/nb.zip', '-d', '/tmp/nb'], check=True)
     for d in sorted(glob.glob('/tmp/nb/*/')): r = k('kernels', 'push', '-p', d); r.returncode and sys.exit(1)
-for id in J['ids']: k('kernels', 'status', id)
+for id in J.get('ids', []): k('kernels', 'status', id)
+if J['op'] == 'mpick':
+    import shutil; from concurrent.futures import ThreadPoolExecutor
+    A = Path('/tmp/art'); A.mkdir(exist_ok=True)
+    def one(x):
+        nb, want = x; d = O / nb; d.mkdir(exist_ok=True); n = 0
+        for t in range(3):
+            r = subprocess.run(['kaggle', 'kernels', 'output', 'renlora/' + nb, '-p', str(d), '-o'], capture_output=True, text=True)
+            if r.returncode == 0: break
+        for f in d.rglob('*.jpg'):
+            if f.parent.name == 'out' and f.stem.replace('-depth', '') in want: (A / (nb + '__' + f.name)).write_bytes(f.read_bytes()); n += 1
+        shutil.rmtree(d); return nb, r.returncode, n, len(want) * 2
+    with ThreadPoolExecutor(5) as E: [print('код', *r, flush=True) for r in E.map(one, J['many'].items())]
+    os.chdir(A); subprocess.run('zip -q0r /tmp/k.zip .', shell=True, check=True)
 if J['op'] in ('look', 'pick'):
     from PIL import Image
     A = Path('/tmp/art'); A.mkdir(exist_ok=True)
