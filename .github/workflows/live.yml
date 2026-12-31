@@ -25,7 +25,6 @@ jobs:
         run: |
           npm i --no-audit --no-fund --silent --prefix /tmp/wr wrangler@4.177.0; W=/tmp/wr/node_modules/.bin/wrangler
           $W deploy -c wrangler.live.jsonc
-          $W d1 execute ikikoma --remote --yes -c wrangler.live.jsonc --file schema.sql | tail -3
           python3 -c "import json,os,hashlib;v={k:os.environ[k] for k in ('GOOGLE_ID','GOOGLE_SECRET','OWNER_EMAILS','CONTACT_MAIL','CONTACT_WA') if os.environ.get(k)};v['LAB_KEY']=hashlib.sha256(('lab:'+os.environ['CLOUDFLARE_API_TOKEN']).encode()).hexdigest();json.dump(v,open('/tmp/s.json','w'))"
           $W secret bulk /tmp/s.json -c wrangler.live.jsonc | tail -2; rm -f /tmp/s.json
       - name: Живая проверка
