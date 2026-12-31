@@ -8,17 +8,17 @@
   "what": "tx/merge-pdf/ru"
  },
  "story": {
-  "n": 3,
-  "day": "2026-12-30",
-  "today": 3,
-  "id": "18134877325886027",
-  "what": "tx/word-counter/ru"
+  "n": 4,
+  "day": "2026-12-31",
+  "today": 1,
+  "id": "18181733848459458",
+  "what": "topic/t6/ru"
  },
  "post": {
-  "n": 1,
-  "day": "2026-12-30",
+  "n": 2,
+  "day": "2026-12-31",
   "today": 1,
-  "id": "18121837055019347",
-  "what": "tx/text-shortener/ru"
+  "id": "17895257583491821",
+  "what": "topic/t12/ru"
  }
 }
