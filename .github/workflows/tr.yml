@@ -39,3 +39,15 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'o-${{ matrix.j.l }}-${{ matrix.j.k || 0 }}', path: '*-*.enc', retention-days: 5 }
+  save:
+    needs: tr
+    if: always() && needs.tr.result != 'skipped'
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@v4
+        with: { path: trout, pattern: 'o-*', merge-multiple: true }
+      - run: |
+          git config user.name manga-bot; git config user.email actions@users.noreply.github.com
+          ls -la trout; git add -f trout && git commit -qm "Переводы, зашифрованы" && for i in 1 2 3 4 5; do git pull -q --rebase origin manga-lab && git push -q origin HEAD:manga-lab && break; sleep 7; done

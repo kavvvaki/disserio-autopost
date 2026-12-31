@@ -27,6 +27,17 @@ def ok(x,t):
     if l not in('uk','bg') and re.search(r'[\u0400-\u04ff]',t): return 'кириллица'
     if l not in SCR and re.search(r'[\u3040-\u30ff\u4e00-\u9fff]',t): return 'иероглиф'
     if t==e and len(e)>14 and ' ' in e: return 'английский'
+KNOW={'zh':'Jin=阿金; Tome=阿留; Granny Tome=阿留婆婆; Reika=丽华; Himeko=姬子; Mikado=御门; Sion Mikado=御门紫音; Procent=百分百; Gendo=源藏; Kuroda=黑田; Morita=森田; Yuri=百合; Haru Amano=天野春; Tetsu Onizuka=鬼冢铁; Akari=灯; Sou=苍; Gai=凯; Ren=阿莲; Yuzuki=柚月; Goro=五郎; Kasumi=霞; Shizume=镇目市; Sanzu Loans=三途贷款',
+'zh-tw':'Jin=阿金; Tome=阿留; Granny Tome=阿留婆婆; Reika=麗華; Himeko=姬子; Mikado=御門; Sion Mikado=御門紫音; Procent=百分百; Gendo=源藏; Kuroda=黑田; Morita=森田; Yuri=百合; Haru Amano=天野春; Tetsu Onizuka=鬼塚鐵; Akari=燈; Sou=蒼; Gai=凱; Ren=阿蓮; Yuzuki=柚月; Goro=五郎; Kasumi=霞; Shizume=鎮目市; Sanzu Loans=三途貸款',
+'ko':'Jin=진; Tome=토메; Granny Tome=토메 할머니; Reika=레이카; Himeko=히메코; Mikado=미카도; Sion=시온; Procent=프로센트; Gendo=겐도; Kuroda=쿠로다; Morita=모리타; Yuri=유리; Haru Amano=아마노 하루; Tetsu Onizuka=오니즈카 테츠; Akari=아카리; Sou=소우; Gai=가이; Ren=렌; Yuzuki=유즈키; Goro=고로; Kasumi=카스미; Shizume=시즈메; Sanzu Loans=산즈 론',
+'uk':'Jin=Дзін; Tome=Томе; Reika=Рейка; Himeko=Хімеко; Mikado=Мікадо; Sion=Сіон; Procent=Процент; Gendo=Ґендо; Kuroda=Курода; Morita=Моріта; Yuri=Юрі; Haru Amano=Хару Амано; Tetsu Onizuka=Тецу Онідзука; Akari=Акарі; Sou=Со; Gai=Гай; Ren=Рен; Yuzuki=Юдзукі; Goro=Ґоро; Kasumi=Касумі; Shizume=Шідзуме; Sanzu Loans=«Сандзу»',
+'bg':'Jin=Джин; Tome=Томе; Reika=Рейка; Himeko=Химеко; Mikado=Микадо; Sion=Сион; Procent=Процент; Gendo=Гендо; Kuroda=Курода; Morita=Морита; Yuri=Юри; Haru Amano=Хару Амано; Tetsu Onizuka=Тецу Онидзука; Akari=Акари; Sou=Со; Gai=Гай; Ren=Рен; Yuzuki=Юдзуки; Goro=Горо; Kasumi=Касуми; Shizume=Шидзуме; Sanzu Loans=„Сандзу“'}
+EXTRA='Jin Tome Reika Himeko Mikado Sion Procent Gendo Kuroda Morita Yuri Hana Kiku Akari Haru Tetsu Ogata Sou Barabas Miravel Pim Gai Natsume Temma Saburo Akane Iwao Ren Goro Kasumi Yuzuki Shizume Sanzu Kotaro Heiji Akatsuki Shirogiri Gozu Natsuki Haruto Ryo Ozaki'.split()
+if l in KNOW: GL=KNOW[l]
+elif l in SCR:
+    Q=EXTRA; t,_=ask([{'role':'system','content':f'You transliterate Japanese character names into {N} the way published manga in {N} does.'},{'role':'user','content':'Transliterate each name, one short word each, same order: '+', '.join(Q)+'. Return JSON {"t": [...]}'}],len(Q),.1); GL='; '.join(f'{a}={b}' for a,b in zip(Q,t))
+else: GL='write every Japanese name exactly as in EN (Jin, Tome, Reika, Himeko, Yuzuki…), add case endings only if the grammar of the language needs them'
+print('ИМЕНА',GL,flush=True); SYS+=f'\n- Name glossary, always use it: {GL}'
 names=[]
 def group(g):
     X=[x for x in g['lines']]; C=14
