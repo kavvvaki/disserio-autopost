@@ -1,0 +1,26 @@
+name: manga-gpu
+# Быстрая рисовалка на Modal (бесплатные 30 $ в месяц). Без ключей в секретах просто ничего не делает.
+on: { push: { branches: ['manga-lab'], paths: ['gpu.json'] } }
+permissions: { contents: write }
+concurrency: manga-gpu
+jobs:
+  draw:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    env: { HAS: "${{ secrets.MODAL_TOKEN_ID != '' }}" }
+    steps:
+      - if: env.HAS != 'true'
+        run: echo "Modal ещё не подключён"
+      - if: env.HAS == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - if: env.HAS == 'true'
+        run: '[ -f refs_gpu.enc ] && node box.mjs open refs_gpu.enc /tmp/refs.zip && mkdir -p refs && unzip -qo /tmp/refs.zip -d refs || echo "образцов нет"'
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+      - if: env.HAS == 'true'
+        run: pip install -q --break-system-packages modal pillow || pip install -q modal pillow; python3 -m modal run gpu.py
+        env: { MODAL_TOKEN_ID: '${{ secrets.MODAL_TOKEN_ID }}', MODAL_TOKEN_SECRET: '${{ secrets.MODAL_TOKEN_SECRET }}' }
+      - if: env.HAS == 'true'
+        run: |
+          (cd art && zip -q0 ../art.zip *) && node box.mjs seal art.zip gpu.enc "$(cat owner.pub)" && rm -rf art art.zip refs
+          git config user.name manga-bot; git config user.email actions@users.noreply.github.com
+          git add gpu.enc && git commit -qm "Кадры с видеокарты, зашифрованы" && git pull -q --rebase origin manga-lab && git push -q origin HEAD:manga-lab
