@@ -1,0 +1,23 @@
+name: manga-pull
+# Забрать свежий код сайта из manga-site для Клода 1: расшифровать и запечатать ключом владельца. В журнал ничего не пишем
+on: { push: { branches: ['manga-lab'], paths: ['pull.txt'] } }
+permissions: { contents: write }
+concurrency: manga-pull
+jobs:
+  go:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { path: lab }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: manga-site, path: site, persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: "22" }
+      - env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: |
+          cd site; for f in $(ls parts/*.enc | sort); do node box.mjs open "$f" /tmp/p.zip && unzip -qo /tmp/p.zip -d /tmp/s; done
+          cd /tmp/s; ls -d src client schema.sql build.mjs wrangler.live.jsonc package.json _gone.txt tests tools i18n 2>/dev/null > /tmp/l; tar cJf /tmp/s.tar.xz --exclude=node_modules -T /tmp/l; (cd public && find . -type f -not -path './c/*' -not -path './f/*' -exec md5sum {} +) > /tmp/pub.txt; tar cJf /tmp/a.tar.xz -C /tmp s.tar.xz pub.txt
+          cd "$GITHUB_WORKSPACE/lab"; mkdir -p cpu; node box.mjs seal /tmp/a.tar.xz cpu/site.enc "$(cat owner.pub)"
+          git config user.name manga-bot; git config user.email actions@users.noreply.github.com; git add -f cpu/site.enc; git commit -qm "Код сайта, зашифрован"; for i in 1 2 3 4; do git pull -q --rebase origin manga-lab && git push -q origin HEAD:manga-lab && break; sleep 5; done
