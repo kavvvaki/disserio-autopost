@@ -15,10 +15,11 @@ if J['op'] == 'mpick':
         for t in range(3):
             r = subprocess.run(['kaggle', 'kernels', 'output', 'renlora/' + nb, '-p', str(d), '-o'], capture_output=True, text=True)
             if r.returncode == 0: break
+            __import__('time').sleep(20)
         for f in d.rglob('*.jpg'):
             if f.parent.name == 'out' and f.stem.replace('-depth', '') in want: (A / (nb + '__' + f.name)).write_bytes(f.read_bytes()); n += 1
-        shutil.rmtree(d); return nb, r.returncode, n, len(want) * 2
-    with ThreadPoolExecutor(5) as E: [print('код', *r, flush=True) for r in E.map(one, J['many'].items())]
+        shutil.rmtree(d); return nb, r.returncode, n, len(want) * 2, (r.stderr or r.stdout)[-160:].replace(chr(10), ' ') if r.returncode else ''
+    with ThreadPoolExecutor(2) as E: [print('код', *r, flush=True) for r in E.map(one, J['many'].items())]
     os.chdir(A); subprocess.run('zip -q0r /tmp/k.zip .', shell=True, check=True)
 if J['op'] in ('look', 'pick'):
     from PIL import Image
