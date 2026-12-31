@@ -21,15 +21,15 @@ WPS=('ru','en','ja','es','pt','fr','de','it','zh','ko','id','vi','pl','tr','uk',
 def wp(e): return {k[:-4]:v['title'] for k,v in e.get('sitelinks',{}).items() if k.endswith('wiki') and k[:-4] in WPS}
 A=[]
 for q in ('?m wdt:P31 wd:Q63952888','?m wdt:P31 wd:Q20650540','?m wdt:P4086 []','?m wdt:P8729 []'):
-    A+=sparql('SELECT DISTINCT ?m ?n WHERE { %s; wikibase:sitelinks ?n. FILTER(?n>=3) } ORDER BY DESC(?n) LIMIT 6000'%q if ';' in q or q.endswith('[]') is False else 'SELECT DISTINCT ?m ?n WHERE { %s. ?m wikibase:sitelinks ?n. FILTER(?n>=3) } ORDER BY DESC(?n) LIMIT 6000'%q); print('аниме',len(A),flush=True)
+    A+=sparql('SELECT DISTINCT ?m ?n WHERE { %s; wikibase:sitelinks ?n. FILTER(?n>=1) } ORDER BY DESC(?n) LIMIT 12000'%q if ';' in q or q.endswith('[]') is False else 'SELECT DISTINCT ?m ?n WHERE { %s. ?m wikibase:sitelinks ?n. FILTER(?n>=1) } ORDER BY DESC(?n) LIMIT 12000'%q); print('аниме',len(A),flush=True)
 C=[]
-for q in ('?m wdt:P31 wd:Q80447738','?m wdt:P31 wd:Q87576284','?m wdt:P31 wd:Q15632617. ?m wdt:P1441 ?w. ?w wdt:P31 wd:Q21198342','?m wdt:P1441 ?w. ?w wdt:P31 wd:Q63952888','?m wdt:P4084 []'):
-    C+=sparql('SELECT DISTINCT ?m ?n WHERE { %s. ?m wikibase:sitelinks ?n. FILTER(?n>=2) } ORDER BY DESC(?n) LIMIT 7000'%q); print('герои',len(C),flush=True)
+for q in ('?m wdt:P31 wd:Q80447738','?m wdt:P31 wd:Q87576284','?m wdt:P31 wd:Q15632617. ?m wdt:P1441 ?w. ?w wdt:P31 wd:Q21198342','?m wdt:P1441 ?w. ?w wdt:P31 wd:Q63952888','?m wdt:P1441 ?w. ?w wdt:P31 wd:Q21198342. FILTER NOT EXISTS {?m wdt:P31 wd:Q5}'):
+    C+=sparql('SELECT DISTINCT ?m ?n WHERE { %s. ?m wikibase:sitelinks ?n. FILTER(?n>=1) } ORDER BY DESC(?n) LIMIT 12000'%q); print('герои',len(C),flush=True)
 def uniq(R,n): R.sort(key=lambda r:-int(r['n'])); o=list(dict.fromkeys(r['m'] for r in R)); return o[:n]
-A=uniq(A,7000); C=uniq(C,9000); print(len(A),len(C),flush=True)
+A=uniq(A,12000); C=uniq(C,14000); print(len(A),len(C),flush=True)
 EA=ents(A,'labels|aliases|claims|sitelinks'); EC=ents(C,'labels|claims|sitelinks'); print('карточки',len(EA),len(EC),flush=True)
 PA={'P31':'t','P136':'g','P144':'src','P272':'stu','P57':'dir','P86':'mus','P725':'va','P1113':'n','P2437':'s','P495':'c','P921':'th','P179':'ser','P155':'prev','P156':'next','P449':'net','P840':'loc','P1651':'yt','P856':'www','P11330':'cr','P1874':'nf','P4086':'mal','P8729':'al','P166':'aw','P577':'d','P580':'d0','P582':'d1','P2047':'len','P674':'ch','P8055':'pv'}
-PC={'P31':'t','P1441':'w','P1080':'uni','P21':'sex','P569':'b','P2048':'h','P2067':'kg','P725':'va','P106':'job','P2563':'pow','P552':'hand','P1884':'hair','P1340':'eye','P27':'cit','P22':'dad','P25':'mom','P3373':'sib','P26':'wife','P40':'kid','P463':'org','P54':'team','P641':'sport','P170':'by','P102':'org2','P945':'al2','P7047':'foe','P1853':'blood','P5800':'role','P4084':'mal'}
+PC={'P31':'t','P1441':'w','P1080':'uni','P21':'sex','P569':'b','P2048':'h','P2067':'kg','P725':'va','P106':'job','P2563':'pow','P552':'hand','P1884':'hair','P1340':'eye','P27':'cit','P22':'dad','P25':'mom','P3373':'sib','P26':'wife','P40':'kid','P463':'org','P54':'team','P641':'sport','P170':'by','P102':'org2','P945':'al2','P7047':'foe','P1853':'blood','P5800':'role','P13711':'al'}
 def pack(E,ids,P):
     o=[]
     for q in ids:
@@ -43,9 +43,9 @@ def pack(E,ids,P):
         # актёр озвучки у героя: только с пометкой языка оригинала или без пометки
         o.append(m)
     return o
-a=pack(EA,A,PA); c=pack(EC,C,PC); have=set(A)|set(C)
+EC={q:e for q,e in EC.items() if not {'Q5','Q215380'}&set(best(e,'P31'))}; a=pack(EA,A,PA); c=pack(EC,C,PC); have=set(A)|set(C)
 rel=collections.Counter(x for m in a+c for k,v in m.items() if isinstance(v,list) for x in v if re.match(r'Q\d+$',str(x)))
-rel=[q for q,_ in rel.most_common() if q not in have]; print('связанных',len(rel),flush=True); RE=ents(rel[:26000],'labels|claims'); R={}
+rel=[q for q,_ in rel.most_common() if q not in have]; print('связанных',len(rel),flush=True); RE=ents(rel[:32000],'labels|claims'); R={}
 for q,e in RE.items():
     if not e.get('labels'): continue
     R[q]={'t':lab(e),'k':best(e,'P31')[:3]}
