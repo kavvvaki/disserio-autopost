@@ -24,12 +24,16 @@ jobs:
         env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}', OWNER_EMAILS: '${{ secrets.IKIKOMA_OWNER }}', CONTACT_MAIL: '${{ secrets.IKIKOMA_MAIL }}', CONTACT_WA: '${{ secrets.IKIKOMA_WHATSAPP }}', WRANGLER_HIDE_BANNER: 'true' }
         run: |
           npm i --no-audit --no-fund --silent --prefix /tmp/wr wrangler@4.177.0; W=/tmp/wr/node_modules/.bin/wrangler
-          Q() { $W d1 execute ikikoma --remote -y -c wrangler.live.jsonc "$@"; }
-          sed 's/--.*//' schema.sql > /tmp/schema.sql; Q --file /tmp/schema.sql | tail -1; Q --command "CREATE TABLE IF NOT EXISTS mig(id TEXT PRIMARY KEY)" > /dev/null
-          for f in data/*.sql; do [ -f "$f" ] || continue; id=$(basename "$f" .sql); if ! Q --json --command "SELECT id FROM mig WHERE id='$id'" | grep -q "\"$id\""; then Q --file "$f" | tail -1; Q --command "INSERT INTO mig(id) VALUES('$id')" > /dev/null; echo "база $id"; fi; done
           $W deploy -c wrangler.live.jsonc
           python3 -c "import json,os,hashlib;v={k:os.environ[k] for k in ('OWNER_EMAILS','CONTACT_MAIL','CONTACT_WA') if os.environ.get(k)};v['LAB_KEY']=hashlib.sha256(('lab:'+os.environ['CLOUDFLARE_API_TOKEN']).encode()).hexdigest();json.dump(v,open('/tmp/s.json','w'))"
           $W secret bulk /tmp/s.json -c wrangler.live.jsonc | tail -2; rm -f /tmp/s.json
+      - name: База
+        working-directory: /tmp/site
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: |
+          K=$(python3 -c "import hashlib,os;print(hashlib.sha256(('lab:'+os.environ['CLOUDFLARE_API_TOKEN']).encode()).hexdigest())"); echo "::add-mask::$K"; sleep 25; curl -s -o /dev/null https://ikikoma.com/ru
+          for f in $(ls data/*.json 2>/dev/null | sort); do id=$(basename "$f" .json); k=$(echo "$id" | cut -d- -f2); curl -s -m 30 -H "x-lab: $K" "https://ikikoma.com/api/ents?id=$id" | grep -q '"done":true' && continue
+            for t in 1 2 3 4; do r=$(curl -s -m 60 -H "x-lab: $K" -H 'content-type: application/json' --data-binary @"$f" "https://ikikoma.com/api/ents?id=$id&k=$k"); echo "$id $r" | cut -c1-120; echo "$r" | grep -q '"n"' && break; sleep 6; done; done
       - name: Живая проверка
         run: |
           sleep 40; for u in / /ru /en/manga /ru/shop /ru/forum /ru/m/borrowed-death /c/borrowed-death/1/a01.webp /c/borrowed-death/2/b01.webp /sitemap.xml; do curl -s -o /dev/null -m 30 -w "%{http_code} $u\n" "https://ikikoma.com$u" || echo "нет ответа $u"; done
