@@ -1,0 +1,14 @@
+name: ikikoma-base
+# Обновляет базу манги из Wikidata (CC0)
+on: { push: { branches: ['manga-lab'], paths: ['base.py'] } }
+permissions: { contents: write }
+jobs:
+  go:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 base.py && ls -la base.json && xz -9 -k -f base.json
+      - run: |
+          git config user.name manga-bot; git config user.email actions@users.noreply.github.com
+          git add -f base.json.xz && git commit -qm "База манги" && for i in 1 2 3 4; do git pull -q --rebase origin manga-lab && git push -q origin HEAD:manga-lab && break; sleep 5; done
