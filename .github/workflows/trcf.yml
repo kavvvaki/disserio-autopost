@@ -1,0 +1,22 @@
+name: manga-trcf
+# Перевод страниц моделью Gemma 4 на Cloudflare: бесплатные 10 000 нейронов в день, берём не больше бюджета. Готовое не переводится повторно
+on: { push: { branches: ['manga-lab'], paths: ['trcf.txt'] }, schedule: [] }
+permissions: { contents: write }
+concurrency: manga-trcf
+jobs:
+  go:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: node box.mjs open tr2.enc /tmp/tr.json
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+      - env: { CF_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}', CF: '${{ secrets.CF_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}', MIN: '60' }
+        run: |
+          read -r B L < trcf.txt; mkdir -p trout /tmp/o; echo "бюджет $B"; echo 0 > /tmp/used
+          run() { l=$1; [ "$(cat /tmp/used)" -ge "$B" ] && return; LG=$l OUT=/tmp/o/$l.json python3 trcf.py > /tmp/o/$l.log 2>&1; c=$?; n=$(grep -o 'нейронов [0-9]*' /tmp/o/$l.log | tail -1 | cut -d' ' -f2); flock /tmp/used sh -c "echo \$(( \$(cat /tmp/used) + ${n:-0} )) > /tmp/used.n; cp /tmp/used.n /tmp/used"; echo "$l код $c $(tail -1 /tmp/o/$l.log | cut -c1-100) нейронов ${n:-?} всего $(cat /tmp/used)"; [ $c = 3 ] && echo 999999 > /tmp/used; if [ -f /tmp/o/$l.json ]; then node box.mjs seal /tmp/o/$l.json trout/o-$l-n.enc "$(cat owner.pub)"; fi; return 0; }
+          for l in $L; do run $l & while [ $(jobs -r | wc -l) -ge 3 ]; do sleep 1; done; done; wait; grep -h "ответ\|ошибка" /tmp/o/*.log | sort | uniq -c | head -8 | cut -c1-240 || true
+      - if: always()
+        run: |
+          git config user.name manga-bot; git config user.email actions@users.noreply.github.com
+          git add -f trout && git commit -qm "Переводы страниц, зашифрованы" && for i in 1 2 3 4 5; do git pull -q --rebase origin manga-lab && git push -q origin HEAD:manga-lab && break; sleep 7; done
