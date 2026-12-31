@@ -1,0 +1,15 @@
+# Рисует свою долю кадров из cpu.json на процессоре; останавливается сам до предела времени.
+import json, os, subprocess, sys, time, glob
+from PIL import Image
+J = json.load(open('cpu.json')); N = int(os.environ['N']); M = min(3, J.get('machines', 3), len(J['frames'])); T0 = time.time(); END = T0 + J.get('minutes', 300) * 60; os.makedirs('art', exist_ok=True); long = 0
+b = [p for p in glob.glob('m/sd/**/sd*', recursive=True) if os.path.basename(p) in ('sd-cli', 'sd')][0]; os.chmod(b, 0o755); env = {**os.environ, 'LD_LIBRARY_PATH': os.path.dirname(os.path.abspath(b))}
+for j in J['frames'][N::M]:
+    if time.time() + long * 1.15 > END: print('время вышло, остальное в следующий раз'); break
+    w, h = j.get('size', [1024, 1024]); t = time.time(); c = [b, '--diffusion-model', 'm/dit.gguf', '--llm', 'm/llm.gguf', '--vae', 'm/vae.safetensors', '-p', j['p'] + ('' if j.get('raw') else ' ' + J.get('style', '')), '--cfg-scale', '1.0', '--steps', str(j.get('steps', 4)), '--sampling-method', 'euler', '--diffusion-fa', '-W', str(w), '-H', str(h), '-s', str(j.get('seed', 7)), '-t', str(os.cpu_count()), '-o', '/tmp/o.png'] + (['--vae-tiling'] if J.get('tile') else [])
+    for r in j.get('refs', []):
+        i = Image.open(f'refs/{r}.jpg').convert('RGB'); i.thumbnail((512, 512)); i.save(f'/tmp/{r}.png'); c += ['-r', f'/tmp/{r}.png']
+    if os.path.exists('/tmp/o.png'): os.remove('/tmp/o.png')
+    p = subprocess.run(c, env=env, capture_output=True, text=True, errors='ignore'); d = time.time() - t; long = max(long, d)
+    if os.path.exists('/tmp/o.png'): Image.open('/tmp/o.png').convert('RGB').save(f"art/{j['id']}.jpg", quality=93); print('ok', j['id'], w, h, round(d), 'с', flush=True)
+    else: print('err', j['id'], p.returncode, (p.stdout + p.stderr)[-1500:], flush=True)
+open('art/_log.txt', 'a').write(f'{N}\n')

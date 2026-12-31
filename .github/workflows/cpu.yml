@@ -1,0 +1,60 @@
+name: manga-cpu
+# Запасная рисовалка: та же модель FLUX.2 klein 4B (Apache 2.0) на обычном процессоре. Не больше трёх машин сразу.
+on: { push: { branches: ['manga-lab'], paths: ['cpu.json', 'cpu.py'] } }
+permissions: { contents: read }
+concurrency: manga-cpu
+jobs:
+  plan:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    outputs: { n: '${{ steps.a.outputs.n }}' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - id: a
+        run: python3 -c "import json;J=json.load(open('cpu.json'));print('n='+json.dumps(list(range(min(3,J.get('machines',3),len(J['frames']))))))" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 350
+    strategy: { fail-fast: false, matrix: { n: '${{ fromJson(needs.plan.outputs.n) }}' } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: |
+          [ -f refs_cpu.enc ] && node box.mjs open refs_cpu.enc /tmp/refs.zip && mkdir -p refs && unzip -qo /tmp/refs.zip -d refs || echo "образцов нет"
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+      - id: c
+        uses: actions/cache@v4
+        with: { path: m, key: klein-q8-1 }
+      - name: Модель и программа
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          nproc; free -g | head -2; mkdir -p m; cd m
+          if [ ! -f ok ]; then
+            H=https://huggingface.co
+            g() { f=$(curl -fsSL "$H/api/models/$1/tree/main$3" | python3 -c "import json,sys,re;L=[x['path'] for x in json.load(sys.stdin) if re.search(r'$2',x['path'])];print(L[0])"); echo "$1 $f"; curl -fsSL --retry 3 -o $4 "$H/$1/resolve/main/$f"; }
+            g leejet/FLUX.2-klein-4B-GGUF '(?i)q8_0.*gguf$' '' dit.gguf
+            g unsloth/Qwen3-4B-GGUF 'Q8_0\.gguf$' '' llm.gguf
+            g Comfy-Org/flux2-klein-4B 'vae.*safetensors$' '?recursive=true' vae.safetensors
+            gh release view -R leejet/stable-diffusion.cpp --json tagName,assets --jq '.tagName,.assets[].name'
+            gh release download -R leejet/stable-diffusion.cpp -p '*Linux*x86_64.zip' -D z && unzip -qo z/*.zip -d sd && rm -r z && touch ok
+          fi
+          ls -la . sd
+      - run: pip install -q --break-system-packages pillow || pip install -q pillow; N=${{ matrix.n }} python3 cpu.py
+      - if: always()
+        run: (cd art && zip -q0 ../art.zip *) && node box.mjs seal art.zip art${{ matrix.n }}.enc "$(cat owner.pub)" && rm -rf art art.zip refs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'enc${{ matrix.n }}', path: 'art${{ matrix.n }}.enc', retention-days: 5 }
+  save:
+    needs: draw
+    if: always() && needs.draw.result != 'skipped'
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@v4
+        with: { path: cpu, merge-multiple: true }
+      - run: |
+          git config user.name manga-bot; git config user.email actions@users.noreply.github.com
+          git rm -rq --ignore-unmatch --cached cpu; git add -f cpu && git commit -qm "Кадры с процессора, зашифрованы" && for i in 1 2 3; do git pull -q --rebase origin manga-lab && git push -q origin HEAD:manga-lab && break; sleep 5; done
