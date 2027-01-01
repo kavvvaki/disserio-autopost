@@ -1,1 +1,1 @@
-8000 es pt id ko zh fr de it zh-tw th vi pl tr uk ar hi fil ms nl fa bn he cs hu ro el sv da no fi bg hr sk 
+6300 es pt id ko zh fr de it zh-tw th vi pl tr uk ar hi fil ms nl cs hu ro el sv fa he bn da no fi bg hr sk 
