@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Catur",
+  "d": "Strategi dan logik di atas 64 petak, secara online atau di papan sebenar.",
+  "kit": [
+   "Papan dan buah catur",
+   "Jam catur"
+  ],
+  "plan": [
+   "Belajar cara setiap buah catur bergerak",
+   "Main 5 permainan menentang komputer",
+   "Belajar dua pembukaan",
+   "Main permainan ber-rating secara online"
+  ]
+ },
+ "board-games": {
+  "n": "Permainan papan",
+  "d": "Malam bersama rakan-rakan di sekeliling meja: strategi, parti dan permainan co-op.",
+  "kit": [
+   "Satu permainan gerbang (Ticket to Ride, Carcassonne)",
+   "Pelindung kad"
+  ],
+  "plan": [
+   "Baca peraturan dengan kuat bersama rakan-rakan",
+   "Main tiga permainan dalam satu malam",
+   "Cuba permainan co-op",
+   "Anjurkan malam permainan pertama anda"
+  ]
+ },
+ "puzzles": {
+  "n": "Teka-teki jigsaw",
+  "d": "Gambar tenang yang bercantum sedikit demi sedikit.",
+  "kit": [
+   "Teka-teki 500 keping",
+   "Tikar teka-teki"
+  ],
+  "plan": [
+   "asingkan kepingan tepi",
+   "Selesaikan bingkai",
+   "Siapkan satu blok warna sehari",
+   "Bingkai atau gam gambar yang siap"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Selesaikan kiub, kemudian belajar melakukannya dengan lebih pantas.",
+  "kit": [
+   "Kiub kelajuan magnetik",
+   "Aplikasi jam randik"
+  ],
+  "plan": [
+   "Belajar kaedah pemula",
+   "Selesaikannya tanpa nota",
+   "Dapatkan bawah 2 minit",
+   "Belajar trik F2L pertama"
+  ]
+ },
+ "crosswords": {
+  "n": "Teka-teki silang kata dan logik",
+  "d": "Kata, nombor dan logik: sudoku, silang kata, nonogram.",
+  "kit": [
+   "Buku teka-teki",
+   "Pensel yang bagus"
+  ],
+  "plan": [
+   "Selesaikan satu teka-teki mudah sehari",
+   "Cuba tiga jenis teka-teki",
+   "Beralih ke tahap sederhana",
+   "Selesaikan yang sukar tanpa petunjuk"
+  ]
+ },
+ "video-games": {
+  "n": "Permainan video",
+  "d": "Cerita, dunia dan persaingan di PC, konsol atau telefon.",
+  "kit": [
+   "Permainan percuma untuk bermula",
+   "Alat kawalan"
+  ],
+  "plan": [
+   "Pilih permainan mengikut mood anda",
+   "Tamatkan bab pertama",
+   "Main co-op dengan rakan",
+   "Tamatkan permainan pertama anda"
+  ]
+ },
+ "drawing": {
+  "n": "Melukis",
+  "d": "Pensel dan kertas: daripada coretan kepada lukisan sebenar.",
+  "kit": [
+   "Buku lukisan",
+   "Pensel HB-6B",
+   "Pemadam dan pengasah"
+  ],
+  "plan": [
+   "Lukis bentuk ringkas setiap hari",
+   "Salin satu objek daripada kehidupan sebenar",
+   "Lukis muka dalam kadar proporsi",
+   "Penuhi satu muka surat buku lukisan"
+  ]
+ },
+ "watercolor": {
+  "n": "Cat air",
+  "d": "Warna terang dan bersinar yang sebati di atas kertas basah.",
+  "kit": [
+   "Cat, 12 warna",
+   "Dua berus",
+   "Kertas 300 g",
+   "Pita pelekat dan balang air"
+  ],
+  "plan": [
+   "Latih sapuan dan gradasi",
+   "Lukis langit dalam tiga lapisan",
+   "Lukis landskap pertama anda",
+   "Buat kad sebagai hadiah"
+  ]
+ },
+ "oil-painting": {
+  "n": "Cat minyak",
+  "d": "Cat kaya dan lambat kering yang boleh anda ubah selama berhari-hari.",
+  "kit": [
+   "Set minyak permulaan",
+   "Berus dan pisau palet",
+   "Papan kanvas",
+   "Pelarut tanpa bau"
+  ],
+  "plan": [
+   "Campur carta warna",
+   "Lukis lukisan benda mati (still life) yang ringkas",
+   "Cuba lukisan alla prima",
+   "Siapkan lukisan kecil untuk dinding"
+  ]
+ },
+ "digital-art": {
+  "n": "Seni digital",
+  "d": "Lukis pada tablet atau telefon dengan fungsi undo tanpa had.",
+  "kit": [
+   "Aplikasi percuma (Krita, Ibis Paint)",
+   "Tablet grafik"
+  ],
+  "plan": [
+   "Belajar lapisan dan berus",
+   "Jejak (trace) dan warnakan semula foto",
+   "Lukis watak",
+   "Muat naik karya yang siap"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kaligrafi",
+  "d": "Huruf cantik menggunakan pen berus atau pen celup.",
+  "kit": [
+   "Pen berus",
+   "Pad latihan"
+  ],
+  "plan": [
+   "Latih strok asas",
+   "Tulis abjad",
+   "Tulis petikan kata-kata",
+   "Tulis kad atau poster"
+  ]
+ },
+ "photography": {
+  "n": "Fotografi",
+  "d": "Lihat dunia secara berbeza: cahaya, bingkai dan detik.",
+  "kit": [
+   "Kamera telefon anda",
+   "Tripod telefon",
+   "Aplikasi suntingan"
+  ],
+  "plan": [
+   "Ambil 20 foto menggunakan hukum pertiga (rule of thirds)",
+   "Tangkap waktu senja/fajar (golden hour)",
+   "Sunting lima foto terbaik anda",
+   "Buat siri 9 foto"
+  ]
+ },
+ "film-photography": {
+  "n": "Fotografi filem",
+  "d": "Fotografi perlahan: 36bingkai dan keseronokan menanti.",
+  "kit": [
+   "Kamera filem terpakai",
+   "Roll filem",
+   "Pembangunan filem (developing)"
+  ],
+  "plan": [
+   "Masukkan roll filem pertama anda",
+   "Habiskan satu roll filem dalam seminggu",
+   "Hantar untuk dicuci",
+   "Pilih bingkai terbaik untuk dicetak"
+  ]
+ },
+ "pottery": {
+  "n": "Tembikar",
+  "d": "Tanah liat di tangan anda: mangkuk, cawan dan barang yang anda benar-benar guna.",
+  "kit": [
+   "Kelas percubaan di studio",
+   "Tanah liat kering angin untuk dicuba di rumah"
+  ],
+  "plan": [
+   "Hadiri kelas percubaan",
+   "Buat mangkuk cubit (pinch pot)",
+   "Pusatkan tanah liat di atas roda pemutar",
+   "Glze dan bakar cawan pertama anda"
+  ]
+ },
+ "sculpting": {
+  "n": "Seni arca tanah liat",
+  "d": "Figurin dan miniatur daripada tanah liat polimer atau tanah liat kering udara.",
+  "kit": [
+   "Set tanah liat polimer",
+   "Alat pengukir"
+  ],
+  "plan": [
+   "Uli bentuk ringkas",
+   "Buat haiwan kecil",
+   "Bakar dan cat",
+   "Buat figurin sebagai hadiah"
+  ]
+ },
+ "writing": {
+  "n": "Penulisan kreatif",
+  "d": "Cerita, sajak atau novel, satu muka surat pada satu masa.",
+  "kit": [
+   "Buku nota atau aplikasi percuma",
+   "Buku panduan kraf"
+  ],
+  "plan": [
+   "Tulis 300 patah perkataan sehari",
+   "Siapkan cerita satu muka surat",
+   "Sunting semula sekali",
+   "Kongsi dengan seorang pembaca"
+  ]
+ },
+ "journaling": {
+  "n": "Menulis jurnal",
+  "d": "Beberapa baris sehari yang menjernihkan fikiran anda.",
+  "kit": [
+   "Buku nota",
+   "Pen"
+  ],
+  "plan": [
+   "Tulis 3 baris setiap petang",
+   "Cuba senarai kesyukuran",
+   "Tulis tentang satu matlamat",
+   "Baca semula catatan bulan tersebut"
+  ]
+ },
+ "knitting": {
+  "n": "Mengait",
+  "d": "Syal, topi dan baju sejuk yang anda buat sendiri.",
+  "kit": [
+   "Jarum 5 mm",
+   "Dua gulung benang bulu"
+  ],
+  "plan": [
+   "Pelajari cara mula kait dan jahitan kait",
+   "Kait bentuk segi empat sama",
+   "Pelajari jahitan rangkap (purl)",
+   "Siapkan sehelai syal"
+  ]
+ },
+ "crochet": {
+  "n": "Mengait (Crochet)",
+  "d": "Satu jarum cangkuk, pelbagai bentuk: mainan, beg, selimut.",
+  "kit": [
+   "Set jarum cangkuk",
+   "Benang kapas"
+  ],
+  "plan": [
+   "Pelajari rantai dan jahitan tunggal",
+   "Kait alas cawan",
+   "Buat bentuk granny square",
+   "Siapkan mainan kecil"
+  ]
+ },
+ "embroidery": {
+  "n": "Sulam",
+  "d": "Lukisan benang pada kain, daripada yang ringkas hingga menakjubkan.",
+  "kit": [
+   "Gelung sulam",
+   "Set benang sulam",
+   "Kain dan jarum"
+  ],
+  "plan": [
+   "Pelajari lima jahitan asas",
+   "Sulam sekuntum bunga kecil",
+   "Cuba corak baru",
+   "Bingkaikan karya pertama anda"
+  ]
+ },
+ "sewing": {
+  "n": "Menjahit",
+  "d": "Membaiki, mengubah suai dan membuat pakaian sendiri.",
+  "kit": [
+   "Set jahitan asas",
+   "Kain",
+   "Mesin jahit terpakai"
+  ],
+  "plan": [
+   "Jahit garisan lurus",
+   "Kelim seluar",
+   "Buat beg tote",
+   "Jahit baju top ringkas"
+  ]
+ },
+ "woodworking": {
+  "n": "Kerja kayu",
+  "d": "Rak, kotak dan perabot daripada kayu sebenar.",
+  "kit": [
+   "Gergaji tangan",
+   "Kapit (Clamps)",
+   "Kertas las dan gam",
+   "Cermin mata keselamatan"
+  ],
+  "plan": [
+   "Pelajari potongan selamat",
+   "Bina kotak ringkas",
+   "Buat rak",
+   "Kemasan dengan minyak atau varnis"
+  ]
+ },
+ "woodcarving": {
+  "n": "Ukiran kayu",
+  "d": "Pisau, blok kayu dan sudu siap menjelang hujung minggu.",
+  "kit": [
+   "Pisau ukir",
+   "Blok kayu basswood",
+   "Sarung tangan tahan potong"
+  ],
+  "plan": [
+   "Pelajari pegangan selamat",
+   "Ukir bentuk ringkas",
+   "Ukir sebatang sudu",
+   "Kemasan dengan minyak"
+  ]
+ },
+ "leathercraft": {
+  "n": "Kerja kulit",
+  "d": "Dompet, tali pinggang dan sarung yang tahan bertahun-tahun.",
+  "kit": [
+   "Set alat permulaan",
+   "Sisa potongan kulit",
+   "Benang dan jarum"
+  ],
+  "plan": [
+   "Pelajari jahitan pelana",
+   "Buat pemegang kunci",
+   "Buat dompet kad",
+   "Licin dan kemaskan tepi"
+  ]
+ },
+ "jewelry": {
+  "n": "Membuat barang kemas",
+  "d": "Gelang, anting-anting dan rantai dengan manik danwayar.",
+  "kit": [
+   "Set pli",
+   "Manik dan perkakasan"
+  ],
+  "plan": [
+   "Buat gelang getah/anjal",
+   "Pelajari gelung ringkas",
+   "Buat anting-anting",
+   "Reka rantai leher"
+  ]
+ },
+ "candle-making": {
+  "n": "Membuat lilin",
+  "d": "Lilin wangi dalam balang, siap dalam masa semalaman.",
+  "kit": [
+   "Lilin soya",
+   "Sumbu dan balang",
+   "Minyak wangi"
+  ],
+  "plan": [
+   "Buat lilin balang pertama anda",
+   "Cuba dua wangian",
+   "Tambah warna",
+   "Buat satu set sebagai hadiah"
+  ]
+ },
+ "soap-making": {
+  "n": "Membuat sabun",
+  "d": "Sabun cair dan tuang (melt-and-pour) dengan warna dan bau wangi.",
+  "kit": [
+   "Asas sabun",
+   "Acuan",
+   "Warna dan bau"
+  ],
+  "plan": [
+   "Buat sabun biasa",
+   "Tambah warna dan bau wangi",
+   "Buat sabun berlapis",
+   "Pakejkan set hadiah"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Sehelai kertas segi empat sama menjadi burung kaku, kotak, bintang.",
+  "kit": [
+   "Kertas origami"
+  ],
+  "plan": [
+   "Lipat burung kaku",
+   "Lipat kotak",
+   "Cuba origami modular",
+   "Lipat kalungan 20"
+  ]
+ },
+ "scale-models": {
+  "n": "Model berskala",
+  "d": "Kapal terbang, kereta kebal dan kapal, digam dan dicat dengan tangan.",
+  "kit": [
+   "Model kit pemula",
+   "Pemotong dan gam",
+   "Cat dan berus"
+  ],
+  "plan": [
+   "Bina kit pasang-tekap",
+   "Cat bahagian kecil",
+   "Cuba kesan cuaca (weathering)",
+   "Siapkan model untuk dipamerkan"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Lukisan minatur",
+  "d": "Figur kecil, perincian besar: fantasi, sci-fi, sejarah.",
+  "kit": [
+   "Set cat permulaan",
+   "Berus halus",
+   "Cat asas (primer)"
+  ],
+  "plan": [
+   "Sapu cat asas pada figur",
+   "Warna lapisan asas",
+   "Belajar teknik cuci (wash) dan berus kering",
+   "Siapkan figur pameran"
+  ]
+ },
+ "lego": {
+  "n": "Binaan LEGO",
+  "d": "Bina set atau ciptaan anda sendiri, bata demi bata.",
+  "kit": [
+   "Set saiz sederhana",
+   "Bata longgokan"
+  ],
+  "plan": [
+   "Bina set mengikut manual",
+   "Bina semula menjadi sesuatu yang baharu",
+   "Bina babak ciptaan anda sendiri",
+   "Kongsi ciptaan anda"
+  ]
+ },
+ "3d-printing": {
+  "n": "Pencetakan 3D",
+  "d": "Cetak alat ganti, mainan dan barangan pembaikan rumah.",
+  "kit": [
+   "Pencetak 3D permulaan",
+   "Gelendung filamen PLA"
+  ],
+  "plan": [
+   "Cetak model ujian",
+   "Cetak sesuatu yang berguna",
+   "Belajar tetapan hiris (slice) sendiri",
+   "Reka dan cetak alat ganti anda sendiri"
+  ]
+ },
+ "electronics": {
+  "n": "Elektronik dan Arduino",
+  "d": "Lampu berkelip, penderia dan robot kecil.",
+  "kit": [
+   "Kit permulaan Arduino",
+   "Pateri (soldering iron)"
+  ],
+  "plan": [
+   "Kelipkan LED",
+   "Baca penderia",
+   "Bina lampu tidur",
+   "Buat projek kecil untuk rumah"
+  ]
+ },
+ "programming": {
+  "n": "Pengaturcaraan",
+  "d": "Cipta permainan, laman web dan alatan dengan kod.",
+  "kit": [
+   "Kursus dan editor percuma"
+  ],
+  "plan": [
+   "Tulis program pertama anda",
+   "Buat permainan kecil",
+   "Bina halaman web",
+   "Terbitkan projek dalam talian"
+  ]
+ },
+ "drones": {
+  "n": "Terbangan dron",
+  "d": "Terbang, rakam dari atas dan berlumba melalui gelung.",
+  "kit": [
+   "Dron kamera mini",
+   "Bateri simpanan"
+  ],
+  "plan": [
+   "Ketahui undang-undang tempatan",
+   "Hover dan mendarat dengan selamat",
+   "Rakam klip pendek",
+   "Sunting video udara"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomi",
+  "d": "Bulan, planet dan galaksi dari halaman rumah anda.",
+  "kit": [
+   "Aplikasi peta bintang",
+   "Binokular 10x50",
+   "Teleskop pemula"
+  ],
+  "plan": [
+   "Cari lima buruj bintang",
+   "Lihat bulan-bulan Musytari",
+   "Perhatikan kawah Bulan",
+   "Sertai parti bintang"
+  ]
+ },
+ "video-editing": {
+  "n": "Penyuntingan video",
+  "d": "Ubah klip menjadi cerita dengan muzik dan potongan.",
+  "kit": [
+   "Editor percuma (DaVinci, CapCut)",
+   "Mikrofon untuk suara"
+  ],
+  "plan": [
+   "Potong klip 30 saat",
+   "Tambah muzik dan tajuk",
+   "Buat video percutian",
+   "Muat naik video siap"
+  ]
+ },
+ "guitar": {
+  "n": "Gitar",
+  "d": "Daripada kord pertama hingga lagu di tepi unggun api.",
+  "kit": [
+   "Gitar akustik terpakai",
+   "Penala (tuner) dan capo",
+   "Pemetik gitar (picks)"
+  ],
+  "plan": [
+   "Belajar empat kord",
+   "Tukar kord mengikut irama",
+   "Mainkan lagu pertama anda",
+   "Mainkan lagu untuk seseorang"
+  ]
+ },
+ "piano": {
+  "n": "Pianika dan papan kekunci",
+  "d": "Melodi, kord dan muzik yang selalu anda mahu mainkan.",
+  "kit": [
+   "Papan kekunci 61 kekunci",
+   "Fon kepala",
+   "Aplikasi pembelajaran"
+  ],
+  "plan": [
+   "Kenali nota pada kekunci",
+   "Main dengan kedua-dua belah tangan",
+   "Mainkan karya ringkas",
+   "Belajar lagu kegemaran anda"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Kecil, ceria dan alat muzik paling pantas untuk mainkan lagu.",
+  "kit": [
+   "Ukulele sopran",
+   "Penala (tuner)"
+  ],
+  "plan": [
+   "Belajar kord C, Am, F, G",
+   "Petik mengikut irama",
+   "Mainkan lagu penuh",
+   "Nyanyi sambil bermain"
+  ]
+ },
+ "singing": {
+  "n": "Nyanyian",
+  "d": "Pernafasan, pic dan lagu kegemaran anda.",
+  "kit": [
+   "Aplikasi vokal percuma",
+   "Mikrofon untuk rakaman"
+  ],
+  "plan": [
+   "Belajar senaman pernafasan",
+   "Nyanyi skala nada setiap hari",
+   "Rakam sebuah lagu",
+   "Nyanyi di karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Dram",
+  "d": "Irama yang anda rasai di seluruh tubuh.",
+  "kit": [
+   "Pad latihan dan kayu dram",
+   "Pelajaran atau kit elektronik kemudian"
+  ],
+  "plan": [
+   "Pegang kayu dram dengan betul",
+   "Mainkan beat asas",
+   "Main mengikut lagu",
+   "Cuba kit sebenar di studio"
+  ]
+ },
+ "music-production": {
+  "n": "Penerbitan muzik",
+  "d": "Beat dan trek pada komputer riba, tiada alat muzik diperlukan.",
+  "kit": [
+   "DAW percuma (GarageBand, LMMS)",
+   "Fon kepala",
+   "Papan kekunci MIDI"
+  ],
+  "plan": [
+   "Buat gelung (loop) 4 bar",
+   "Bina rent penuh",
+   "Adun trek",
+   "Lancarkan trek pertama anda"
+  ]
+ },
+ "djing": {
+  "n": "DJ",
+  "d": "Adun trek dan buat orang ramai terus menari.",
+  "kit": [
+   "Aplikasi DJ percuma",
+   "Pengawal asas"
+  ],
+  "plan": [
+   "Belajar penyesuaian rentak",
+   "Adun dua trek",
+   "Rakam adunan 20 minit",
+   "Main untuk rakan-rakan"
+  ]
+ },
+ "running": {
+  "n": "Larian",
+  "d": "Sukan paling ringkas: sarung kasut dan keluar rumah.",
+  "kit": [
+   "Kasut lari",
+   "Aplikasi larian percuma"
+  ],
+  "plan": [
+   "Berjalan-lari 20 minit",
+   "Lari 10 minit tanpa henti",
+   "Lari 3 km",
+   "Lari parkrun 5 km"
+  ]
+ },
+ "cycling": {
+  "n": "Berbasikal",
+  "d": "Kayuh lebih jauh daripada yang anda sangka, di bandar atau bukit.",
+  "kit": [
+   "Basikal sedia ada atau sewa",
+   "Topi keledar",
+   "Lampu"
+  ],
+  "plan": [
+   "Berbasikal 30 minit",
+   "Rancang laluan 20 km",
+   "Sertai luncur berkumpulan",
+   "Kayuh 50 km sehari"
+  ]
+ },
+ "swimming": {
+  "n": "Renang",
+  "d": "Senaman seluruh badan yang selamat untuk sendi.",
+  "kit": [
+   "Pas kolam",
+   "Cermin mata renang dan topi"
+  ],
+  "plan": [
+   "Berenang 4 panjang kolam",
+   "Belajar pernafasan gaya bebas",
+   "Berenang 500 m",
+   "Berenang 1 km tanpa henti"
+  ]
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Kekuatan, keseimbangan dan ketenangan pada sehelai tikar.",
+  "kit": [
+   "Tikar yoga",
+   "Kelas video percuma"
+  ],
+  "plan": [
+   "Lakukan kelas 15 minit",
+   "Tahan 'plank' selama seminit",
+   "Belajar 'sun salutation'",
+   "Amalkan 20 hari daripada 30"
+  ]
+ },
+ "climbing": {
+  "n": "Mendaki",
+  "d": "Penyelesaian teka-teki dengan seluruh badan pada dinding pendakian.",
+  "kit": [
+   "Pas harian dan kasut sewa",
+   "Kasut sendiri kemudian"
+  ],
+  "plan": [
+   "Cuba 'bouldering'",
+   "Daki lima laluan mudah",
+   "Belajar jatuh dengan selamat",
+   "Selesaikan laluan lebih sukar"
+  ]
+ },
+ "hiking": {
+  "n": "Hiking",
+  "d": "Laluan trail, pemandangan dan termos di puncak.",
+  "kit": [
+   "Kasut selesa",
+   "Beg sandang harian",
+   "Botol air"
+  ],
+  "plan": [
+   "Jalan trail 5 km",
+   "Rancang laluan dengan aplikasi peta",
+   "Hike 12 km",
+   "Sertai hike berkumpulan"
+  ]
+ },
+ "football": {
+  "n": "Bola sepak",
+  "d": "Sukan kegemaran dunia bersama rakan selepas kerja.",
+  "kit": [
+   "Bola",
+   "Kasut"
+  ],
+  "plan": [
+   "Imbangi bola 10 kali",
+   "Sertai perlawanan santai",
+   "Main setiap minggu selama sebulan",
+   "Sertai liga amatur"
+  ]
+ },
+ "basketball": {
+  "n": "Bola keranjang",
+  "d": "Main gelung secara solo atau 3x3 dengan rakan.",
+  "kit": [
+   "Bola",
+   "Gelanggang berdekatan"
+  ],
+  "plan": [
+   "Jaringkan 20 'free throw'",
+   "Belajar 'layup'",
+   "Main perlawanan 3x3",
+   "Sertai perlawanan mingguan"
+  ]
+ },
+ "tennis": {
+  "n": "Tenis",
+  "d": "Pertempuran pantas yang boleh anda main seumur hidup.",
+  "kit": [
+   "Raket",
+   "Bola",
+   "Sewa gelanggang sejam"
+  ],
+  "plan": [
+   "Pukul 20 'forehand' berturut-turut",
+   "Belajar servis",
+   "Main satu set",
+   "Sertai tangga kelab"
+  ]
+ },
+ "table-tennis": {
+  "n": "Ping pong",
+  "d": "Refleks pantas, meja kecil, keseronokan besar.",
+  "kit": [
+   "Bet sepasang dan bola"
+  ],
+  "plan": [
+   "Rali 30 kali",
+   "Belajar 'topspin'",
+   "Main permainan penuh hingga 11",
+   "Main pada malam kelab"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skateboard",
+  "d": "Keseimbangan, trik dan bandar sebagai tempat permainan anda.",
+  "kit": [
+   "Skateboard lengkap",
+   "Topi keledar dan pelindung"
+  ],
+  "plan": [
+   "Tolak dan berhenti dengan selamat",
+   "Meluncur menuruni cerun landai",
+   "Belajar 'ollie'",
+   "Meluncur di skatepark"
+  ]
+ },
+ "martial-arts": {
+  "n": "Seni pertahanan diri",
+  "d": "Disiplin, kecergasan dan pertahanan diri.",
+  "kit": [
+   "Kelas percubaan",
+   "Pakaian seragam kemudian"
+  ],
+  "plan": [
+   "Hadiri kelas percubaan",
+   "Belajar pendirian asas dan pergerakan",
+   "Latih dua kali seminggu",
+   "Lulus penggredan pertama anda"
+  ]
+ },
+ "dance": {
+  "n": "Tarian",
+  "d": "Salsa, hip-hop atau kontemporari: bergerak mengikut muzik.",
+  "kit": [
+   "Kelas percubaan",
+   "Kasut selesa"
+  ],
+  "plan": [
+   "Hadiri kelas percubaan",
+   "Belajar langkah asas",
+   "Tari rutin ringkas",
+   "Pergi ke malam tarian sosial"
+  ]
+ },
+ "fishing": {
+  "n": "Memancing",
+  "d": "Pagi yang tenang di tepi air dan tangkapan pertama.",
+  "kit": [
+   "Kombinasi joran dan kekili",
+   "Mata kail dan umpan",
+   "Lesen jika diperlukan"
+  ],
+  "plan": [
+   "Ketahui peraturan tempatan",
+   "Ikat dua simpulan",
+   "Tangkap ikan pertama anda",
+   "Mancing di tempat baru"
+  ]
+ },
+ "gardening": {
+  "n": "Berkebun di balkoni",
+  "d": "Herba, tomato dan bunga dalam pasu.",
+  "kit": [
+   "Pasu dan tanah",
+   "Biji benih",
+   "Getah penyiram"
+  ],
+  "plan": [
+   "Semai herba",
+   "Alih pasu anak benih",
+   "Baja dan cantas",
+   "Tuai daun pertama anda"
+  ]
+ },
+ "houseplants": {
+  "n": "Pokok hiasan dalam rumah",
+  "d": "Rumah hijau dan tanaman yang membesar bersama anda.",
+  "kit": [
+   "Dua pokok yang mudah dijaga",
+   "Pasu dan tanah"
+  ],
+  "plan": [
+   "Pilih pokok yang mudah",
+   "Cari cahaya yang betul",
+   "Ambil keratan batang",
+   "Alih pasu pokok"
+  ]
+ },
+ "birdwatching": {
+  "n": "Pemerhatian burung",
+  "d": "Kenali burung di sekeliling anda dan cari pelawat jarang ditemui.",
+  "kit": [
+   "Aplikasi ID burung percuma",
+   "Teropong jauh 8x42"
+  ],
+  "plan": [
+   "Kenal pasti 5 burung berhampiran rumah anda",
+   "Belajar 3 bunyi nyanyian",
+   "Lawati taman pada waktu subuh",
+   "Capai 30 spesies"
+  ]
+ },
+ "foraging": {
+  "n": "Mencari cendawan",
+  "d": "Berjalan di hutan dan mengumpul bakul cendawan dengan berhati-hati.",
+  "kit": [
+   "Bakul dan pisau",
+   "Panduan lapangan"
+  ],
+  "plan": [
+   "Pergi bersama pemetik berpengalaman",
+   "Kenali 3 spesies yang selamat",
+   "Cari tempat pertama anda",
+   "Masak apa yang anda pasti"
+  ]
+ },
+ "aquarium": {
+  "n": "Akuarium",
+  "d": "Dunia kecil yang hidup di rak anda.",
+  "kit": [
+   "Tangki 30 l dengan penapis",
+   "Pokok air dan batu halus",
+   "Kit ujian air"
+  ],
+  "plan": [
+   "Kitar air tangki",
+   "Masukkan pokok",
+   "Masukkan ikan pertama anda",
+   "Amalkan rutin penjagaan mingguan"
+  ]
+ },
+ "camping": {
+  "n": "Berkhemah",
+  "d": "Malam di bawah bintang dan kopi pagi tepi unggun api.",
+  "kit": [
+   "Sewa khemah dahulu",
+   "Beg tidur",
+   "Lampu kepala"
+  ],
+  "plan": [
+   "Pasang khemah di rumah",
+   "Berkhemah semalam di kawasan berdekatan",
+   "Masak guna dapur gas mudah alih",
+   "Buat perkhemahan dua malam"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Pencarian harta karun seluruh dunia guna telefon anda.",
+  "kit": [
+   "Aplikasi geocaching percuma"
+  ],
+  "plan": [
+   "Cari cache pertama anda",
+   "Cari lima dalam seminggu",
+   "Cari cache teka-teki",
+   "Sembunyikan cache anda sendiri"
+  ]
+ },
+ "travel": {
+  "n": "Perjalanan hujung minggu",
+  "d": "Tempat baru dekat dengan rumah, dirancang dalam masa semalaman.",
+  "kit": [
+   "Tiket kereta api atau bas",
+   "Aplikasi peta"
+  ],
+  "plan": [
+   "Pilih tiga tempat dalam masa 3 jam",
+   "Rancang lawatan sehari",
+   "Buat perjalanan semalaman",
+   "Buat kisah bergambar"
+  ]
+ },
+ "cooking": {
+  "n": "Memasak",
+  "d": "Makanan sebenar dari asas, lebih sedap daripada makanan bungkus.",
+  "kit": [
+   "Pisau yang bagus",
+   "Aplikasi resipi percuma"
+  ],
+  "plan": [
+   "Masak 3 makan malam ringkas",
+   "Kuasai satu sos",
+   "Masak untuk rakan-rakan",
+   "Buat hidangan tanpa resipi"
+  ]
+ },
+ "baking": {
+  "n": "Membuat kuih dan roti",
+  "d": "Roti, kek dan biskut yang memenuhi rumah dengan bau harum.",
+  "kit": [
+   "Timbangan dapur",
+   "Dulang pembakar dan kertas baking",
+   "Mangkuk adunan"
+  ],
+  "plan": [
+   "Buat biskut",
+   "Bakar sebuku roti",
+   "Buat sebiji kek",
+   "Bakar untuk majlis parti"
+  ]
+ },
+ "sourdough": {
+  "n": "Roti sourdough",
+  "d": "Yis ibu asli, doh perlahan dan kerak yang rangup.",
+  "kit": [
+   "Balang untuk yis ibu",
+   "Tepung",
+   "Bakul penaik doh"
+  ],
+  "plan": [
+   "Biakkan yis ibu",
+   "Bakar buku roti pertama anda",
+   "Belajar membentuk doh",
+   "Kelar corak pada doh"
+  ]
+ },
+ "coffee": {
+  "n": "Barista rumah",
+  "d": "Kopi tuang tangan, French press atau espresso di rumah.",
+  "kit": [
+   "Penitis kopi pour-over",
+   "Pengisar tangan",
+   "Biji kopi segar"
+  ],
+  "plan": [
+   "Bancuh kopi pour-over",
+   "Laraskan saiz kisaran",
+   "Rasa tiga asal usul kopi",
+   "Buat seni latte"
+  ]
+ },
+ "fermentation": {
+  "n": "Penapaian",
+  "d": "Kombucha, kimchi dan jeruk dengan kultur hidup.",
+  "kit": [
+   "Balang",
+   "Garam dan rempah"
+  ],
+  "plan": [
+   "Buat jeruk kubis sauerkraut",
+   "Bancuh kombucha",
+   "Buat kimchi",
+   "Kongsi sebalang"
+  ]
+ },
+ "tea": {
+  "n": "Upacara teh",
+  "d": "Teh daun lepas, seduhan perlahan dan ketenangan.",
+  "kit": [
+   "Gaiwan atau teko",
+   "Tiga jenis teh untuk dicuba"
+  ],
+  "plan": [
+   "Seduh teh hijau dengan betul",
+   "Cuba teh oolong",
+   "Rasa pu-erh",
+   "Anjur malam teh"
+  ]
+ },
+ "languages": {
+  "n": "Belajar bahasa",
+  "d": "Bahasa baharu membuka pintu kepada orang dan tempat baharu.",
+  "kit": [
+   "Aplikasi percuma (Duolingo, Anki)",
+   "Buku teks"
+  ],
+  "plan": [
+   "Belajar 100 perkataan",
+   "Berbual selama 5 minit",
+   "Tonton rancangan dengan sarikata",
+   "Bercakap dengan penutur asli"
+  ]
+ },
+ "reading": {
+  "n": "Membaca",
+  "d": "Sebuah buku sebulan, atau sebulan untuk sebuah buku.",
+  "kit": [
+   "Kad perpustakaan",
+   "Pembaca e-buku kemudian"
+  ],
+  "plan": [
+   "Baca 20 halaman sehari",
+   "Tamatkan sebuah buku",
+   "Tulis ulasan ringkas",
+   "Sertai kelab buku"
+  ]
+ },
+ "history": {
+  "n": "Sejarah dan salasilah keluarga",
+  "d": "Salasilah keluarga anda dan kisah di sebaliknya.",
+  "kit": [
+   "Laman web salasilah keluarga percuma",
+   "Permohonan arkib"
+  ],
+  "plan": [
+   "Tanya nama daripada saudara-mara",
+   "Bina tiga generasi",
+   "Cari satu rekod arkib",
+   "Tulis kisah keluarga"
+  ]
+ },
+ "public-speaking": {
+  "n": "Pengucapan awam",
+  "d": "Bercakap dengan jelas dan yakin di hadapan orang ramai.",
+  "kit": [
+   "Lawati kelab pengucapan"
+  ],
+  "plan": [
+   "Rakam ucapan 2 minit",
+   "Lawati kelab pengucapan",
+   "Sampaikan ucapan ringkas",
+   "Berucap di satu acara"
+  ]
+ },
+ "volunteering": {
+  "n": "Kerja sukarela",
+  "d": "Bantu orang lain dan kenali mereka yang prihatin.",
+  "kit": [
+   "Tiada apa yang perlu dibeli"
+  ],
+  "plan": [
+   "Pilih satu perjuangan",
+   "Sertai satu acara",
+   "Bantu setiap minggu selama sebulan",
+   "Bawa seorang kawan"
+  ]
+ },
+ "meditation": {
+  "n": "Meditasi",
+  "d": "Sepuluh minit tenang yang mengubah keseluruhan hari.",
+  "kit": [
+   "Aplikasi atau pemasa percuma"
+  ],
+  "plan": [
+   "Duduk selama 5 minit",
+   "Meditasi 10 hari berturut-turut",
+   "Cuba meditasi berjalan",
+   "Duduk selama 20 minit"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Mengumpul syiling",
+  "d": "Sejarah di tangan anda, dari duit syiling poket hingga syiling purba.",
+  "kit": [
+   "Album syiling",
+   "Kanta pembesar"
+  ],
+  "plan": [
+   "Isih duit syiling poket anda",
+   "Pilih satu tema",
+   "Lawati pameran syiling",
+   "Lengkapkan satu set"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Mengumpul setem",
+  "d": "Karya seni kecil dari setiap negara dan zaman.",
+  "kit": [
+   "Buku setem",
+   "Pinset",
+   "Pelet campur"
+  ],
+  "plan": [
+   "Isih pelet campur",
+   "Pilih satu tema",
+   "Tukar dengan pengumpul lain",
+   "Isi satu halaman"
+  ]
+ },
+ "vinyl": {
+  "n": "Piring hitam",
+  "d": "Muzik yang anda pegang, belek dan dengar dari awal hingga akhir.",
+  "kit": [
+   "Pemain piring hitam permulaan",
+   "Dua piring hitam"
+  ],
+  "plan": [
+   "Pasang pemain piring hitam",
+   "Beli piring hitam terpakai",
+   "Bersihkan piring hitam dengan betul",
+   "Lawati pameran piring hitam"
+  ]
+ },
+ "cards": {
+  "n": "Kad dagangan",
+  "d": "Kad sukan, Pokémon atau Magic untuk dikumpul dan didagangkan.",
+  "kit": [
+   "Dek permulaan atau pek",
+   "Fail dan pelindung kad"
+  ],
+  "plan": [
+   "Buka pek pertama anda",
+   "Ketahui nilai kad",
+   "Berdagang di kedai tempatan",
+   "Lengkapkan satu set"
+  ]
+ }
+}

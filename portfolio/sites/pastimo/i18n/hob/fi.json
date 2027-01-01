@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Shakki",
+  "d": "Strategiaa ja logiikkaa 64 ruudulla, netissä tai oikealla laudalla.",
+  "kit": [
+   "Shakkilauta ja -nappulat",
+   "Shakkikello"
+  ],
+  "plan": [
+   "Opettele miten kukin nappula liikkuu",
+   "Pelaa 5 peliä tietokonetta vastaan",
+   "Opettele kaksi avausta",
+   "Pelaa rankattu peli netissä"
+  ]
+ },
+ "board-games": {
+  "n": "Lautapelit",
+  "d": "Iltoja ystävien kanssa pöydän ääressä: strategia-, bile- ja yhteistyöpelejä.",
+  "kit": [
+   "Aloittelijaystävällinen peli (Ticket to Ride, Carcassonne)",
+   "Korttitaskut"
+  ],
+  "plan": [
+   "Lue säännöt ääneen ystävien kanssa",
+   "Pelaa kolme peliä yhtenä iltana",
+   "Kokeile yhteistyöpeliä",
+   "Järjestä ensimmäinen peli-ilta"
+  ]
+ },
+ "puzzles": {
+  "n": "Palapelit",
+  "d": "Rauhoittava kuva, joka rakentuu pala palalta.",
+  "kit": [
+   "500 palan palapeli",
+   "Palapelimatto"
+  ],
+  "plan": [
+   "Lajittele reunapalat",
+   "Viimeistele kehys",
+   "Kokoa yksi värialue päivässä",
+   "Kehystä tai liimaa valmis kuva"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Ratkaise kuutio, ja opettele tekemään se yhä nopeammin.",
+  "kit": [
+   "Magneettinen speedcube-kuutio",
+   "Ajastinsovellus"
+  ],
+  "plan": [
+   "Opettele aloittelijan menetelmä",
+   "Ratkaise se ilman ohjeita",
+   "Alita 2 minuuttia",
+   "Opettele ensimmäiset F2L-kikat"
+  ]
+ },
+ "crosswords": {
+  "n": "Ristikot ja logiikkapelit",
+  "d": "Sanoja, numeroita ja logiikkaa: sudokuja, ristikkoja, nonogrameja.",
+  "kit": [
+   "Tehtäväkirja",
+   "Hyvä lyijykynä"
+  ],
+  "plan": [
+   "Ratkaise yksi helppo tehtävä päivässä",
+   "Kokeile kolmea eri pulmatyyppiä",
+   "Siirry keskitasolle",
+   "Ratkaise vaikea pulma ilman vihjeitä"
+  ]
+ },
+ "video-games": {
+  "n": "Videopelit",
+  "d": "Tarinoita, maailmoja ja kilpailua PC:llä, konsolilla tai puhelimella.",
+  "kit": [
+   "Ilmainen peli alkuun",
+   "Peliohjain"
+  ],
+  "plan": [
+   "Valitse peli mielialasi mukaan",
+   "Pelaa ensimmäinen luku loppuun",
+   "Pelaa co-op-peliä kaverin kanssa",
+   "Pelaa ensimmäinen pelisi läpi"
+  ]
+ },
+ "drawing": {
+  "n": "Piirtäminen",
+  "d": "Kynä ja paperi: suttuiluista oikeisiin luonnoksiin.",
+  "kit": [
+   "Luonnoskirja",
+   "Lyijykynät HB–6B",
+   "Pyyhekumi ja teroitin"
+  ],
+  "plan": [
+   "Piirrä yksinkertaisia muotoja joka päivä",
+   "Kopioi yksi esine luonnosta",
+   "Piirrä kasvot mittasuhteiden mukaan",
+   "Täytä luonnoskirjan aukeama"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarellimaalaus",
+  "d": "Kevyitä, hehkuvia värejä, jotka sekoittuvat märällä paperilla.",
+  "kit": [
+   "Vesivärit, 12 väriä",
+   "Kaksi sivellintä",
+   "300 g paperia",
+   "Teippiä ja vesipurkki"
+  ],
+  "plan": [
+   "Harjoittele laveerauksia ja liukuvärejä",
+   "Maalaa taivas kolmessa kerroksessa",
+   "Maalaa ensimmäinen maisemasi",
+   "Tee kortti lahjaksi"
+  ]
+ },
+ "oil-painting": {
+  "n": "Öljymaalaus",
+  "d": "Mehevä, hitaasti kuivuva maali, jota voi työstää päiviä.",
+  "kit": [
+   "Öljyvärien aloituspaketti",
+   "Siveltimet ja maalausveitsi",
+   "Maalauspohjat",
+   "Hajuton tärpätti tai liuotin"
+  ],
+  "plan": [
+   "Sekoita värikartta",
+   "Maalaa yksinkertainen asetelma",
+   "Kokeile alla prima -maalausta",
+   "Viimeistele pieni taulu seinälle"
+  ]
+ },
+ "digital-art": {
+  "n": "Digitaalinen taide",
+  "d": "Piirrä tabletilla tai puhelimella – virheet voi aina kumota.",
+  "kit": [
+   "Ilmainen sovellus (Krita, Ibis Paint)",
+   "Piirtoalusta"
+  ],
+  "plan": [
+   "Opettele tasot ja siveltimet",
+   "Jäljennä ja väritä valokuva uudelleen",
+   "Piirrä hahmo",
+   "Julkaise valmis työ"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kalligrafia",
+  "d": "Kauniita kirjaimia sivellintussilla tai terällä.",
+  "kit": [
+   "Sivellintussit",
+   "Harjoittelupaperi"
+  ],
+  "plan": [
+   "Harjoittele perusvetoja",
+   "Kirjoita aakkoset",
+   "Kirjoita sitaatti",
+   "Tekstaa kortti tai juliste"
+  ]
+ },
+ "photography": {
+  "n": "Valokuvaus",
+  "d": "Katso maailmaa eri tavalla: valoa, rajauksia ja hetkiä.",
+  "kit": [
+   "Puhelimesi kamera",
+   "Pieni jalusta puhelimelle",
+   "Kuvankäsittelysovellus"
+  ],
+  "plan": [
+   "Ota 20 kuvaa kolmasosien säännön mukaan",
+   "Vangitse kultainen tunti",
+   "Muokkaa viisi parasta kuvaasi",
+   "Tee 9 kuvan sarja"
+  ]
+ },
+ "film-photography": {
+  "n": "Filmivalokuvaus",
+  "d": "Hidasta valokuvausta: 36 ruutua ja odottamisen iloa.",
+  "kit": [
+   "Käytetty filmikamera",
+   "Filmirullia",
+   "Kehitys"
+  ],
+  "plan": [
+   "Lataa ensimmäinen filmi kameraan",
+   "Kuvaa koko rulla viikossa",
+   "Vie filmi kehitettäväksi",
+   "Valitse paras ruutu tulostettavaksi"
+  ]
+ },
+ "pottery": {
+  "n": "Keramiikka",
+  "d": "Savea käsissä: kulhoja, mukeja ja esineitä, joita oikeasti käytät.",
+  "kit": [
+   "Kokeilutunti studiossa",
+   "Ilmassa kuivuva savi kokeiluun kotona"
+  ],
+  "plan": [
+   "Osallistu kokeilutunnille",
+   "Muotoile nipistelykulho",
+   "Keskitä savi dreijalle",
+   "Lasita ja polta ensimmäinen mukisi"
+  ]
+ },
+ "sculpting": {
+  "n": "Savenveisto",
+  "d": "Hahmot ja pienoismallit polymeeri- tai itsekuivuvasta savesta.",
+  "kit": [
+   "Polymeerisavesetti",
+   "Muotoilutyökalut"
+  ],
+  "plan": [
+   "Muotoile yksinkertaisia muotoja",
+   "Tee pieni eläin",
+   "Paista ja maalaa se",
+   "Tee hahmo lahjaksi"
+  ]
+ },
+ "writing": {
+  "n": "Luova kirjoittaminen",
+  "d": "Tarinoita, runoja tai romaani, yksi sivu kerrallaan.",
+  "kit": [
+   "Muistikirja tai ilmainen sovellus",
+   "Kirja kirjoittamisesta"
+  ],
+  "plan": [
+   "Kirjoita 300 sanaa päivässä",
+   "Viimeistele yksisivuinen tarina",
+   "Muokkaa sitä kerran",
+   "Jaa se yhdelle lukijalle"
+  ]
+ },
+ "journaling": {
+  "n": "Päiväkirjan pito",
+  "d": "Muutama rivi päivässä, jotka tyhjentävät pääsi.",
+  "kit": [
+   "Muistikirja",
+   "Kynä"
+  ],
+  "plan": [
+   "Kirjoita 3 riviä joka ilta",
+   "Kokeile kiitollisuuslistaa",
+   "Kirjoita yhdestä tavoitteesta",
+   "Lue kulunut kuukausi läpi"
+  ]
+ },
+ "knitting": {
+  "n": "Neulominen",
+  "d": "Itse tehdyt huivit, pipot ja villapaidat.",
+  "kit": [
+   "Puikot 5 mm",
+   "Kaksi kerää lankaa"
+  ],
+  "plan": [
+   "Opettele luominen ja oikea silmukka",
+   "Neulo neliö",
+   "Opettele nurja silmukka",
+   "Neulo valmiiksi huivi"
+  ]
+ },
+ "crochet": {
+  "n": "Virkkaus",
+  "d": "Yksi koukku, loputtomasti muotoja: leluja, laukkuja, peittoja.",
+  "kit": [
+   "Virkkuukoukkusetti",
+   "Puuvillalanka"
+  ],
+  "plan": [
+   "Opettele ketjusilmukka ja kiinteä silmukka",
+   "Virkkaa lasinalunen",
+   "Tee mummonneliö",
+   "Virkkaa pieni lelu"
+  ]
+ },
+ "embroidery": {
+  "n": "Kirjonta",
+  "d": "Lankakuvia kankaalle, yksinkertaisista upeisiin.",
+  "kit": [
+   "Kirjontakehys",
+   "Muliinilankasetti",
+   "Kangas ja neulat"
+  ],
+  "plan": [
+   "Opettele viisi peruspistoa",
+   "Kirjo pieni kukka",
+   "Kokeile mallia",
+   "Kehystä ensimmäinen tyvisi"
+  ]
+ },
+ "sewing": {
+  "n": "Ompeleminen",
+  "d": "Korjaa, tuunaa ja tee omat vaatteesi.",
+  "kit": [
+   "Perusompelusetti",
+   "Kangas",
+   "Käytetty ompelukone"
+  ],
+  "plan": [
+   "Ompele suora sauma",
+   "Lyhennä housut",
+   "Tee kestokassi",
+   "Ompele yksinkertainen toppi"
+  ]
+ },
+ "woodworking": {
+  "n": "Puutyöt",
+  "d": "Hyllyjä, laatikoita ja huonekaluja oikeasta puusta.",
+  "kit": [
+   "Käsisaha",
+   "Puristimet",
+   "Hiekkapaperi ja liima",
+   "Suojalasit"
+  ],
+  "plan": [
+   "Opettele turvalliset sahaukset",
+   "Rakenna yksinkertainen laatikko",
+   "Tee hylly",
+   "Käsittele öljyllä tai lakalla"
+  ]
+ },
+ "woodcarving": {
+  "n": "Puunveisto",
+  "d": "Veitsi, puupala ja lusikka viikonlopuksi.",
+  "kit": [
+   "Veistopuukko",
+   "Lehmspuupalat",
+   "Viiltosuojahanska"
+  ],
+  "plan": [
+   "Opettele turvalliset otteet",
+   "Veistä yksinkertainen muoto",
+   "Veistä lusikka",
+   "Käsittele öljyllä"
+  ]
+ },
+ "leathercraft": {
+  "n": "Nahkatyöt",
+  "d": "Lompakoita, vöitä ja koteloita, jotka kestävät vuosia.",
+  "kit": [
+   "Aloitustyökalusetti",
+   "Nahkapaloja",
+   "Lankaa ja neuloja"
+  ],
+  "plan": [
+   "Opettele satulaommel",
+   "Tee avaimenperä",
+   "Tee korttilompakko",
+   "Viimeistele ja siisti reunat"
+  ]
+ },
+ "jewelry": {
+  "n": "Korujen teko",
+  "d": "Rannekoruja, korvakoruja ja kaulakoruja helmistä ja langasta.",
+  "kit": [
+   "Pihtisetti",
+   "Helmiä ja korutarvikkeita"
+  ],
+  "plan": [
+   "Tee joustava rannekoru",
+   "Opettele yksinkertaiset lenkit",
+   "Tee korvakorut",
+   "Suunnittele kaulakoru"
+  ]
+ },
+ "candle-making": {
+  "n": "Kynttilöiden teko",
+  "d": "Tuoksukynttilöitä purkeissa, valmiit illassa.",
+  "kit": [
+   "Sojavaha",
+   "Sydämet ja purkit",
+   "Tuoksuöljy"
+  ],
+  "plan": [
+   "Tee ensimmäinen purkkikynttiläsi",
+   "Kokeile kahta tuoksua",
+   "Lisää väriä",
+   "Tee setti lahjaksi"
+  ]
+ },
+ "soap-making": {
+  "n": "Saippuan teko",
+  "d": "Sulata ja vala -saippua väreillä ja tuoksuilla.",
+  "kit": [
+   "Saippuamassa",
+   "Muotit",
+   "Värit ja tuoksut"
+  ],
+  "plan": [
+   "Tee perussaippua",
+   "Lisää väri ja tuoksu",
+   "Tee kerroysaippua",
+   "Pakkaa lahjapaketti"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Paperineliöstä syntyy kurki, rasia, tähti.",
+  "kit": [
+   "Origamipaperi"
+  ],
+  "plan": [
+   "Taivuttele kurki",
+   "Taivuttele rasia",
+   "Kokeile modulaarista origamia",
+   "Tee 20 osan guirlande"
+  ]
+ },
+ "scale-models": {
+  "n": "Pienoismallit",
+  "d": "Lentokoneita, panssarivaunuja ja laivoja, käsin liimattuina ja maalattuina.",
+  "kit": [
+   "Aloittelijan pienoismalli",
+   "Leikkurit ja liima",
+   "Maalit ja sivellin"
+  ],
+  "plan": [
+   "Kokoa napsautettava pienoismalli",
+   "Maalaa pienet osat",
+   "Kokeile sääkäsittelyä (weathering)",
+   "Viimeistele malli hyllylle"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Pienoismaalaus",
+  "d": "Pienoisfiguureja, paljon yksityiskohtia: fantasiaa, scifiä, historiaa.",
+  "kit": [
+   "Aloittelijan maalisetti",
+   "Tarkkuussiveltimet",
+   "Pohjamaali"
+  ],
+  "plan": [
+   "Pohjamaalaa figuuri",
+   "Maalaa perusvärit",
+   "Opettele wash- ja dry-brush-tekniikat",
+   "Viimeistele vitriinifiguuri"
+  ]
+ },
+ "lego": {
+  "n": "LEGO-rakentelu",
+  "d": "Rakenna settejä tai omia luomuksiasi, palikka palikalta.",
+  "kit": [
+   "Keskikokoinen setti",
+   "Irrallisia palikoita"
+  ],
+  "plan": [
+   "Rakenna setti ohjeen mukaan",
+   "Rakenna siitä jotain uutta",
+   "Rakenna oma maisema",
+   "Jaa luomuksesi"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D-tulostus",
+  "d": "Tulosta osia, leluja ja korjauksia kotiin.",
+  "kit": [
+   "Aloittelijan 3D-tulostin",
+   "PLA-lankakerä"
+  ],
+  "plan": [
+   "Tulosta testikappale",
+   "Tulosta jotain hyödyllistä",
+   "Opettele käyttämään sliceriä",
+   "Suunnittele ja tulosta oma osa"
+  ]
+ },
+ "electronics": {
+  "n": "Elektroniikka ja Arduino",
+  "d": "Vilkkuvia valoja, sensoreita ja pieniä роботы.",
+  "kit": [
+   "Arduinon aloituspaketti",
+   "Juotoskolvi"
+  ],
+  "plan": [
+   "Vilkuta lediä",
+   "Lue anturin arvoja",
+   "Rakenna yövalo",
+   "Tee pieni projekti kotiin"
+  ]
+ },
+ "programming": {
+  "n": "Ohjelmointi",
+  "d": "Tee pelejä, verkkosivuja ja työkaluja koodilla.",
+  "kit": [
+   "Ilmainen kurssi ja editori"
+  ],
+  "plan": [
+   "Kirjoita ensimmäinen ohjelmasi",
+   "Tee pieni peli",
+   "Rakenna verkkosivu",
+   "Julkaise projekti verkossa"
+  ]
+ },
+ "drones": {
+  "n": "Droonilennätys",
+  "d": "Lennä, kuvaa yläilmoista ja kisaa porteissa.",
+  "kit": [
+   "Minikameradrooni",
+   "VarAkkua"
+  ],
+  "plan": [
+   "Ota selvää paikallisista säännöistä",
+   "Leiju ja laskeudu turvallisesti",
+   "Kuvvaa lyhyt pätkä",
+   "Editoi ilmakuvavideo"
+  ]
+ },
+ "astronomy": {
+  "n": "Tähtitiede",
+  "d": "Kuu, planeetat ja galaksit omalta takapihalta.",
+  "kit": [
+   "Tähtikarttasovellus",
+   "Kiikarit 10x50",
+   "Aloittelijan kaukoputki"
+  ],
+  "plan": [
+   "Löydä viisi tähdistöä",
+   "Näytä Jupiterin kuut",
+   "Tarkkaile Kuun kraattereita",
+   "Osallistu tähtitapahtumaan"
+  ]
+ },
+ "video-editing": {
+  "n": "Videon muokkaus",
+  "d": "Muuta klipit tarinoiksi musiikin ja leikkauksien avulla.",
+  "kit": [
+   "Ilmainen editori (DaVinci, CapCut)",
+   "Mikrofoni puheelle"
+  ],
+  "plan": [
+   "Leikkaa 30 sekunnin pätkä",
+   "Lisää musiikkia ja tekstejä",
+   "Tee matkavideo",
+   "Julkaise valmis video"
+  ]
+ },
+ "guitar": {
+  "n": "Kitara",
+  "d": "Ensimmäisistä soinnuista nuotion ympärillä soitettaviin kappaleisiin.",
+  "kit": [
+   "Käytetty akustinen kitara",
+   "Viritin ja capodastro",
+   "Plekut"
+  ],
+  "plan": [
+   "Opettele neljä sointua",
+   "Vaihda sointuja rytmissä",
+   "Soita ensimmäinen kappaleesi",
+   "Soita kappale jollekin"
+  ]
+ },
+ "piano": {
+  "n": "Piano ja koskettimet",
+  "d": "Melodioita, sointuja ja sitä musiikkia, jota olet aina halunnut soittaa.",
+  "kit": [
+   "61 koskettimen kosketinsoitin",
+   "Kuulokkeet",
+   "Oppimissovellus"
+  ],
+  "plan": [
+   "Opi koskettimien nuotit",
+   "Soita molemmilla käsillä",
+   "Soita yksinkertainen kappale",
+   "Opettele lempikappaleesi"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Pieni, iloinen ja nopein soitin kappaleiden soittamiseen.",
+  "kit": [
+   "Sopraanoukulele",
+   "Viritin"
+  ],
+  "plan": [
+   "Opettele C, Am, F, G",
+   "Komppaa rytmissä",
+   "Soita kokonainen kappale",
+   "Laula samalla kun soitat"
+  ]
+ },
+ "singing": {
+  "n": "Laulu",
+  "d": "Hengitystä, sävelpuhtautta ja lempikappaleitasi.",
+  "kit": [
+   "Ilmainen laulusovellus",
+   "Äänitysmikrofoni"
+  ],
+  "plan": [
+   "Opettele hengitysharjoituksia",
+   "Laula asteikkoja päivittäin",
+   "Äänitä kappale",
+   "Laula karaokessa"
+  ]
+ },
+ "drums": {
+  "n": "Rummut",
+  "d": "Rytmi, jonka tunnet koko kehossasi.",
+  "kit": [
+   "Harjoitustyyny ja kapulat",
+   "Tunti tai sähkörummut myöhemmin"
+  ],
+  "plan": [
+   "Pidä kapuloista oikein",
+   "Soita peruskomppi",
+   "Soita kappaleen mukana",
+   "Kokeile oikeaa settiä treenikämpällä"
+  ]
+ },
+ "music-production": {
+  "n": "Musiikkituotanto",
+  "d": "Biisejä ja kappaleita läppärillä, ilman soitinta.",
+  "kit": [
+   "Ilmainen DAW (GarageBand, LMMS)",
+   "Kuulokkeet",
+   "MIDI-koskettimisto"
+  ],
+  "plan": [
+   "Tee 4 tahdin looppi",
+   "Tee täysi biitti",
+   "Miksaa kappale",
+   "Julkaise ensimmäinen kappaleesi"
+  ]
+ },
+ "djing": {
+  "n": "DJ-toiminta",
+  "d": "Miksaa biisejä ja pidä tanssilattia vilkkaana.",
+  "kit": [
+   "Ilmainen DJ-sovellus",
+   "Aloittelijan ohjain"
+  ],
+  "plan": [
+   "Opi biittien täsmäytys",
+   "Miksaa kaksi biisiä yhteen",
+   "Nauhoita 20 minuutin miksaus",
+   "Soita kavereille"
+  ]
+ },
+ "running": {
+  "n": "Juoksu",
+  "d": "Yksinkertaisin laji: kengät jalkaan ja ulos ovesta.",
+  "kit": [
+   "Juoksukengät",
+   "Ilmainen juoksusovellus"
+  ],
+  "plan": [
+   "Kävele-juokse 20 minuuttia",
+   "Juokse 10 minuuttia putkeen",
+   "Juokse 3 km",
+   "Juokse 5 km parkrun-tapahtumassa"
+  ]
+ },
+ "cycling": {
+  "n": "Pyöräily",
+  "d": "Pyöräile pidemmälle kuin luuletkaan, kaupungissa tai maalla.",
+  "kit": [
+   "Oma pyörä tai vuokrapyörä",
+   "Kypärä",
+   "Valot"
+  ],
+  "plan": [
+   "Aja 30 minuuttia",
+   "Suunnittele 20 km reitti",
+   "Lähde mukaan yhteislenkille",
+   "Aja 50 km päivässä"
+  ]
+ },
+ "swimming": {
+  "n": "Uinti",
+  "d": "Koko kehon treeni, joka säästää niveliä.",
+  "kit": [
+   "Uimahallilippu",
+   "Uimalasit ja -lakki"
+  ],
+  "plan": [
+   "Ui 4 altaanväliä",
+   "Opi vapaauinnin hengitystekniikka",
+   "Ui 500 m",
+   "Ui 1 km pysähtymättä"
+  ]
+ },
+ "yoga": {
+  "n": "Jooga",
+  "d": "Voimaa, tasapainoa ja mielenrauhaa yhdellä matolla.",
+  "kit": [
+   "Joogamatto",
+   "Ilmaiset videotunnit"
+  ],
+  "plan": [
+   "Tee 15 minuutin harjoitus",
+   "Kannattele lankkua minuutti",
+   "Opi aurinkotervehdys",
+   "Harjoittele 20 päivänä 30:stä"
+  ]
+ },
+ "climbing": {
+  "n": "Kiipeily",
+  "d": "Ongelmanratkaisua koko keholla kiipeilyseinällä.",
+  "kit": [
+   "Päivälippu ja vuokrakengät",
+   "Omat kengät myöhemmin"
+  ],
+  "plan": [
+   "Kokeile boulderia",
+   "Kiipeä viisi helppoa reittiä",
+   "Opi tippumaan turvallisesti",
+   "Suorita vaikeampi reitti"
+  ]
+ },
+ "hiking": {
+  "n": "Retkeily",
+  "d": "Polkuja, maisemia ja termospullo huipulla.",
+  "kit": [
+   "Mukavat kengät",
+   "Päiväreppu",
+   "Vesipullo"
+  ],
+  "plan": [
+   "Kävele 5 km polku",
+   "Suunnittele reitti karttasovelluksella",
+   "Patikoi 12 km",
+   "Liity ryhmäretkelle"
+  ]
+ },
+ "football": {
+  "n": "Jalkapallo",
+  "d": "Maailman suosituin peli kavereiden kanssa työpäivän jälkeen.",
+  "kit": [
+   "Pallo",
+   "Kengät"
+  ],
+  "plan": [
+   "Pomputtele palloa 10 kertaa",
+   "Mukaan höntsypeliin",
+   "Pelaa viikoittain kuukauden ajan",
+   "Liity harrasteliigaan"
+  ]
+ },
+ "basketball": {
+  "n": "Koripallo",
+  "d": "Heitä koreja yksin tai pelaa 3x3 kavereiden kanssa.",
+  "kit": [
+   "Pallo",
+   "Kenttä lähellä"
+  ],
+  "plan": [
+   "Upota 20 vapaaheittoa",
+   "Opi lay up -korinteko",
+   "Pelaa 3x3-peli",
+   "Mukaan viikoittaiseen peliin"
+  ]
+ },
+ "tennis": {
+  "n": "Tennis",
+  "d": "Vauhdikas kaksintaistelu, jota voi pelata läpi elämän.",
+  "kit": [
+   "Maila",
+   "Pallot",
+   "Kenttätunti"
+  ],
+  "plan": [
+   "Lyö 20 kämmenlyöntiä peräkkäin",
+   "Opi syöttämään",
+   "Pelaa erä",
+   "Liity seuran rankinglistalle"
+  ]
+ },
+ "table-tennis": {
+  "n": "Pöytätennis",
+  "d": "Nopeat refleksit, pieni pöytä, paljon hupia.",
+  "kit": [
+   "Mailapari ja pallot"
+  ],
+  "plan": [
+   "Syöttele 30 kertaa putkeen",
+   "Opi yläkierre",
+   "Pelaa kokonainen peli 11 pisteeseen",
+   "Pelaa seuran peli-illassa"
+  ]
+ },
+ "skateboarding": {
+  "n": "Rullalautailu",
+  "d": "Tasapainoa, temppuja ja kaupunki leikkikenttänä.",
+  "kit": [
+   "Valmis rullalauta",
+   "Kypärä ja suojat"
+  ],
+  "plan": [
+   "Potki ja pysähdy turvallisesti",
+   "Laskeudu loiva mäki",
+   "Opi ollie",
+   "Rullauta skeittipuistossa"
+  ]
+ },
+ "martial-arts": {
+  "n": "Taistelulajit",
+  "d": "Kurinalaisuutta, kuntoa ja itsepuolustusta.",
+  "kit": [
+   "Kokeilutunti",
+   "Puku myöhemmin"
+  ],
+  "plan": [
+   "Osallistu kokeilutunnille",
+   "Opi perusasento ja liikkeet",
+   "Treenaa kahdesti viikossa",
+   "Läpäise ensimmäinen vyökoe"
+  ]
+ },
+ "dance": {
+  "n": "Tanssi",
+  "d": "Salsaa, hiphopia tai nykytanssia: liiku musiikin tahtiin.",
+  "kit": [
+   "Kokeilutunti",
+   "Mukavat kengät"
+  ],
+  "plan": [
+   "Osallistu kokeilutunnille",
+   "Opi perusaskel",
+   "Tanssi lyhyt koreografia",
+   "Suuntaa tanssi-iltaan"
+  ]
+ },
+ "fishing": {
+  "n": "Kalastus",
+  "d": "Hiljaisia aamuja veden äärellä ja ensimmäinen saalis.",
+  "kit": [
+   "Vapa ja kela -yhdistelmä",
+   "Vavat ja vieheet",
+   "Kalastuslupa tarvittaessa"
+  ],
+  "plan": [
+   "Ota selvää paikallisista säännöistä",
+   "Solmi kaksi solmua",
+   "Saalis",
+   "Kalasta uudessa paikassa"
+  ]
+ },
+ "gardening": {
+  "n": "Parvekeviljely",
+  "d": "Yrttejä, tomaatteja ja kukkia ruukuissa.",
+  "kit": [
+   "Ruukut ja multa",
+   "Siemenet",
+   "Kastelukannu"
+  ],
+  "plan": [
+   "Kylvä yrtit",
+   "Kouli taimet",
+   "Lannoita ja leikkaa",
+   "Kerää ensimmäiset lehdet"
+  ]
+ },
+ "houseplants": {
+  "n": "Huonekasvit",
+  "d": "Vihreä koti ja kasveja, jotka kasvavat kanssasi.",
+  "kit": [
+   "Kaksi helppoa kasvia",
+   "Ruukut ja multa"
+  ],
+  "plan": [
+   "Valitse helpot kasvit",
+   "Etsi oikea valo",
+   "Ota pistokas",
+   "Istuta kasvi uudelleen"
+  ]
+ },
+ "birdwatching": {
+  "n": "Lintujen tarkkailu",
+  "d": "Opi tunnistamaan lähiympäristön linnut ja bongaa harvinaisuuksia.",
+  "kit": [
+   "Ilmainen lintusovellus",
+   "Kiikarit 8x42"
+  ],
+  "plan": [
+   "Tunnista 5 lintua kotikulmiltasi",
+   "Opi 3 linnun laulu",
+   "Käy puistossa aamunkoitteessa",
+   "Saavuta 30 lajia"
+  ]
+ },
+ "foraging": {
+  "n": "Sienestys",
+  "d": "Metsäretkiä ja sieniä koriin, turvallisesti.",
+  "kit": [
+   "Kori ja veitsi",
+   "Sieniopas"
+  ],
+  "plan": [
+   "Mene mukaan kokeneen sienestäjän kanssa",
+   "Opi 3 varmaa sienenlajia",
+   "Löydä oma apajasi",
+   "Valmista vain sieniä, joista olet varma"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvaario",
+  "d": "Pieni elävä maailma hyllylläsi.",
+  "kit": [
+   "30 litran akvaario suodattimella",
+   "Kasvit ja sora",
+   "Vesitestit"
+  ],
+  "plan": [
+   "Kypsytä akvaario",
+   "Lisää kasvit",
+   "Lisää ensimmäiset kalat",
+   "Pidä kiinni viikoittaisesta hoitorutiinista"
+  ]
+ },
+ "camping": {
+  "n": "Retkeily",
+  "d": "Öitä tähtien alla ja aamukahvit nuotion äärellä.",
+  "kit": [
+   "Vuokraa teltta ensin",
+   "Makuupussi",
+   "Otsalamppu"
+  ],
+  "plan": [
+   "Pystytä teltta kotona",
+   "Yy yö lähellä",
+   "Kokkaa retkikeittimellä",
+   "Tee kahden yön retki"
+  ]
+ },
+ "geocaching": {
+  "n": "Geokätköily",
+  "d": "Maailmanlaajuinen aarteenetsintä puhelimella.",
+  "kit": [
+   "Ilmainen geokätköilusovellus"
+  ],
+  "plan": [
+   "Löydä ensimmäinen kätkösi",
+   "Löydä viisi viikossa",
+   "Löydä mysteerikätkö",
+   "Piilota oma kätkö"
+  ]
+ },
+ "travel": {
+  "n": "Viikonloppureissut",
+  "d": "Uusia paikkoja lähellä, suunniteltu illassa.",
+  "kit": [
+   "Juna- tai bussiliput",
+   "Karttasovellus"
+  ],
+  "plan": [
+   "Valitse kolme paikkaa 3 tunnin säteellä",
+   "Suunnittele päiväretki",
+   "Tee yön yli -reissu",
+   "Tee valokuvatarina"
+  ]
+ },
+ "cooking": {
+  "n": "Ruoanlaitto",
+  "d": "Oikeaa ruokaa alusta asti, parempaa kuin noutoruoka.",
+  "kit": [
+   "Hyvä veitsi",
+   "Ilmainen reseptisovellus"
+  ],
+  "plan": [
+   "Valmista 3 helppoa illallista",
+   "Ota haltuun yksi kastike",
+   "Kokkaa ystäville",
+   "Valmista ruokaa ilman reseptiä"
+  ]
+ },
+ "baking": {
+  "n": "Leivonta",
+  "d": "Leipää, kakkuja ja keksejä, jotka täyttävät kodin tuoksulla.",
+  "kit": [
+   "Keittiövaaka",
+   "Uunipelti ja leivinpaperi",
+   "Kulho"
+  ],
+  "plan": [
+   "Leivo keksejä",
+   "Leivo leipä",
+   "Tee kakku",
+   "Leivo juhliin"
+  ]
+ },
+ "sourdough": {
+  "n": "Hapanjuurileipä",
+  "d": "Elävä juuri, hidasta taikinaa ja rouskuva kuori.",
+  "kit": [
+   "Purkki juurelle",
+   "Jauhot",
+   "Kohotuskori"
+  ],
+  "plan": [
+   "Kasvata juuri",
+   "Leivo ensimmäinen leipäsi",
+   "Opi muotoilemaan",
+   "Vedä viillot leipään"
+  ]
+ },
+ "coffee": {
+  "n": "Kotibarista",
+  "d": "Suodatinkahvia, French press -kahvia tai espressoa kotona.",
+  "kit": [
+   "Suodatinpidike",
+   "Käsikäyttöinen kahvimylly",
+   "Tuoreet pavut"
+  ],
+  "plan": [
+   "Valmista suodatinkahvia",
+   "Säädä jauhatuskoko",
+   "Maistele kolmea eri alkuperää",
+   "Tee latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentointi",
+  "d": "Kombuchaa, kimchiä ja pikkelöintiä elävillä bakteerikannoilla.",
+  "kit": [
+   "Purkkeja",
+   "Suola ja mausteet"
+  ],
+  "plan": [
+   "Tee hapankaalia",
+   "Pane kombuchaa",
+   "Tee kimchiä",
+   "Jaa purkki"
+  ]
+ },
+ "tea": {
+  "n": "Tee seremonia",
+  "d": "irtoteetä, hidasta hauduttamista ja rauhaa.",
+  "kit": [
+   "Gaiwan tai teekannu",
+   "Kolme teetä maisteltavaksi"
+  ],
+  "plan": [
+   "Hauduta vihreä tee oikein",
+   "Kokeile oolongia",
+   "Maista pu'er-teetä",
+   "Järjestä tee-ilta"
+  ]
+ },
+ "languages": {
+  "n": "Kielten opiskelu",
+  "d": "Uusi kieli avaa uusia ihmisiä ja paikkoja.",
+  "kit": [
+   "Ilmainen sovellus (Duolingo, Anki)",
+   "Oppikirja"
+  ],
+  "plan": [
+   "Opi 100 sanaa",
+   "Käy 5 minuutin keskustelu",
+   "Katso ohjelma tekstityksellä",
+   "Puhu äidinkielisen kanssa"
+  ]
+ },
+ "reading": {
+  "n": "Lukeminen",
+  "d": "Kirja kuussa tai kuukausi kirjassa.",
+  "kit": [
+   "Kirjastokortti",
+   "E-kirjanlukija myöhemmin"
+  ],
+  "plan": [
+   "Lue 20 sivua päivässä",
+   "Lue yksi kirja loppuun",
+   "Kirjoita lyhyt arvostelu",
+   "Liity lukupiiriin"
+  ]
+ },
+ "history": {
+  "n": "Historia ja sukututkimus",
+  "d": "Sukupuusi ja sen taustalla olevat tarinat.",
+  "kit": [
+   "Ilmainen sukupuusivusto",
+   "Arkistopyynnöt"
+  ],
+  "plan": [
+   "Kysy sukulaisilta nimiä",
+   "Rakenna kolme sukupolvea",
+   "Löydä yksi arkistomerkintä",
+   "Kirjoita sukutarina"
+  ]
+ },
+ "public-speaking": {
+  "n": "Esiintymistaito",
+  "d": "Puhu selkeästi ja itsevarmasti ihmisten edessä.",
+  "kit": [
+   "Vieraile puhujaklubissa"
+  ],
+  "plan": [
+   "Nauhoita 2 minuutin puhe",
+   "Vieraile puhujaklubissa",
+   "Pidä lyhyt puhe",
+   "Puhu jossakin tapahtumassa"
+  ]
+ },
+ "volunteering": {
+  "n": "Vapaaehtoistyö",
+  "d": "Auta muita ja tapaa samanhenkisiä ihmisiä.",
+  "kit": [
+   "Ei ostettavaa"
+  ],
+  "plan": [
+   "Valitse kohde",
+   "Osallistu yhteen tapahtumaan",
+   "Auta viikoittain kuukauden ajan",
+   "Ota ystävä mukaan"
+  ]
+ },
+ "meditation": {
+  "n": "Meditaatio",
+  "d": "Kymmenen hiljaista minuuttia, jotka muuttavat koko päivän.",
+  "kit": [
+   "Ilmainen sovellus tai ajastin"
+  ],
+  "plan": [
+   "Istu 5 minuuttia",
+   "Meditoi 10 päivää peräkkäin",
+   "Kokeile kävelymeditaatiota",
+   "Istu 20 minuuttia"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Kolikoiden keräily",
+  "d": "Historiaa kädessäsi taskurahoista antiikin kolikoihin.",
+  "kit": [
+   "Kolikkokansio",
+   "Suurennuslasi"
+  ],
+  "plan": [
+   "Lajittele taskurahasi",
+   "Valitse teema",
+   "Vieraile kolikkomessuilla",
+   "Kerää yksi sarja valmiiksi"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Postimerkkien keräily",
+  "d": "Pieniä taideteoksia jokaisesta maasta ja aikakaudesta.",
+  "kit": [
+   "Merkkikirja",
+   "Pinsetit",
+   "Sekapussi"
+  ],
+  "plan": [
+   "Lajittele sekapussi",
+   "Valitse teema",
+   "Vaihda toisen keräilijän kanssa",
+   "Täytä sivu"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinyylilevyt",
+  "d": "Musiikkia, jota voit pidellä, kääntää ja kuunnella alusta loppuun.",
+  "kit": [
+   "Perustason levysoitin",
+   "Kaksi levyä"
+  ],
+  "plan": [
+   "Ota levysoitin käyttöön",
+   "Osta käytetty levy",
+   "Puhdista levyt oikein",
+   "Vieraile levymessuilla"
+  ]
+ },
+ "cards": {
+  "n": "Keräilykortit",
+  "d": "Urheilu-, Pokémon- tai Magic-kortteja keräilyyn ja vaihtoon.",
+  "kit": [
+   "Aloituspakkaus tai boosterit",
+   "Kansio ja suojataskut"
+  ],
+  "plan": [
+   "Avaa ensimmäiset pakkauksesi",
+   "Ota selvää korttien arvoista",
+   "Vaihda paikallisessa liikkeessä",
+   "Kerää yksi sarja valmiiksi"
+  ]
+ }
+}

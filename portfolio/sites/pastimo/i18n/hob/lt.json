@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Šachmatai",
+  "d": "Strategija ir logika ant 64 langelių – internete arba prie tikros lentos.",
+  "kit": [
+   "Lenta ir figūrėlės",
+   "Šachmatų laikrodis"
+  ],
+  "plan": [
+   "Išmokti, kaip juda kiekviena figūrėlė",
+   "Sužaisti 5 partijas su kompiuteriu",
+   "Išmokti du debiutus",
+   "Sužaisti reitinguotą partiją internete"
+  ]
+ },
+ "board-games": {
+  "n": "Stalo žaidimai",
+  "d": "Vakaras su draugais prie stalo: strateginiai, vakarėlių ir kooperaciniai žaidimai.",
+  "kit": [
+   "Vienas įvadinis žaidimas (Ticket to Ride, Carcassonne)",
+   "Kortų įmautės"
+  ],
+  "plan": [
+   "Perskaityti taisykles balsu kartu su draugais",
+   "Sužaisti tris žaidimus per vieną vakarą",
+   "Išbandyti kooperacinį žaidimą",
+   "Surengti savo pirmąjį stalo žaidimų vakarą"
+  ]
+ },
+ "puzzles": {
+  "n": "Dėlionės",
+  "d": "Ramus paveikslas, susidedantis gabalėlis po gabalėlio.",
+  "kit": [
+   "500 dalių dėlionė",
+   "Kilimėlis dėlionei"
+  ],
+  "plan": [
+   "Atrūšiuoti kraštų detales",
+   "Pabaigti rėmą",
+   "Surinkti po vieną spalvų bloką per dieną",
+   "Įrėminti arba priklijuoti gatavą paveikslą"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Greitasis kubiko lankstymas",
+  "d": "Sudėlioti kubiką, o tada išmokti tai daryti vis greičiau.",
+  "kit": [
+   "Magnetinis greitasis kubikas",
+   "Laikmačio programėlė"
+  ],
+  "plan": [
+   "Išmokti pradedančiųjų metodą",
+   "Sudėlioti be užrašų",
+   "Tilpti į 2 minutes",
+   "Išmokti pirmuosius F2L triukus"
+  ]
+ },
+ "crosswords": {
+  "n": "Kryžiažodžiai ir loginiai galvosūkiai",
+  "d": "Žodžiai, skaičiai ir logika: sudokai, kryžiažodžiai, nonogramos.",
+  "kit": [
+   "Galvosūkių knyga",
+   "Geras pieštukas"
+  ],
+  "plan": [
+   "Išspręsti vieną lengvą galvosūkį per dieną",
+   "Išbandyti tris galvosūkių tipus",
+   "Pereiti prie vidutinio lygio",
+   "Sunkų galvosūkį išspręsti be užuominų"
+  ]
+ },
+ "video-games": {
+  "n": "Vaizdo žaidimai",
+  "d": "Istorijos, pasauliai ir varžybos kompiuteryje, konsolėje ar telefone.",
+  "kit": [
+   "Nemokamas žaidimas pradžiai",
+   "Valdiklis"
+  ],
+  "plan": [
+   "Pasirinkti žaidimą pagal nuotaiką",
+   "Pereiti pirmą skyrių",
+   "Pažaisti kooperaciniu režimu su draugu",
+   "Pabaigti savo pirmąjį žaidimą"
+  ]
+ },
+ "drawing": {
+  "n": "Piešimas",
+  "d": "Pieštukas ir popierius: nuo šskribelių iki tikrų eskizų.",
+  "kit": [
+   "Eskizų sąsiuvinis",
+   "HB–6B pieštukai",
+   "Trintukas ir drožtukas"
+  ],
+  "plan": [
+   "Kasdien piešti paprastas formas",
+   "Nupiešti vieną objektą iš natūros",
+   "Nupiešti veidą išlaikant proporcijas",
+   "Užpildyti eskizų sąsiuvinio atvartą"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarelė",
+  "d": "Lengvos, švytinčios spalvos, kurios susilieja ant šlapio popieriaus.",
+  "kit": [
+   "Dažai, 12 spalvų",
+   "Du teptukai",
+   "300 g popierius",
+   "Lipni juosta ir indelis vandeniui"
+  ],
+  "plan": [
+   "Pasitreniruoti lieti plovimus ir perėjimus",
+   "Nupiešti dangų trimis sluoksniais",
+   "Nupiešti savo pirmąjį peizažą",
+   "Sukurti atviruką dovanai"
+  ]
+ },
+ "oil-painting": {
+  "n": "Tapyba aliejumi",
+  "d": "Sodrūs, lėtai džiūstantys dažai, kuriuos galima taisyti kelias dienas.",
+  "kit": [
+   "Pradinis aliejinių dažų rinkinys",
+   "Teptukai ir paletės peiliukas",
+   "Drobės ant kartono",
+   "Bevajus tirpiklis"
+  ],
+  "plan": [
+   "Pasidaryti spalvų paletės lentelę",
+   "Nupiešti paprastą natiurmortą",
+   "Išbandyti „alla prima“ tapybos techniką",
+   "Nupiešti nedidelį paveikslą ant sienos"
+  ]
+ },
+ "digital-art": {
+  "n": "Skaitmeninis menas",
+  "d": "Piešk planšetėje ar telefone su neribota atšaukimo funkcija.",
+  "kit": [
+   "Nemokama programėlė (Krita, Ibis Paint)",
+   "Grafinė planšetė"
+  ],
+  "plan": [
+   "Išmokti naudotis sluoksniais ir teptukais",
+   "Apvedžioti ir nuspalvinti nuotrauką",
+   "Nupiešti personažą",
+   "Pasidalinti baigtu darbu internete"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kaligrafija",
+  "d": "Gražios raidės su teptukiniu pieštuku arba plunksnakočiu.",
+  "kit": [
+   "Teptukiniai flomasteriai",
+   "Pratybų sąsiuvinis"
+  ],
+  "plan": [
+   "Treniruoti bazinius brūkšnius",
+   "Parašyti abėcėlę",
+   "Užrašyti citatą",
+   "Gražiai apipavidalinti atviruką ar plakatą"
+  ]
+ },
+ "photography": {
+  "n": "Fotografija",
+  "d": "Pamatyti pasaulį kitaip: šviesa, kadravimas ir akimirkos.",
+  "kit": [
+   "Tavo telefono kamera",
+   "Telefono trikojis",
+   "Nuotraukų redagavimo programėlė"
+  ],
+  "plan": [
+   "Padaryti 20 nuotraukų laikantis trečdalių taisyklės",
+   "Pagauti „auksinę valandą“",
+   "Redaguoti geriausias penkias nuotraukas",
+   "Sukurti 9 nuotraukų ciklą"
+  ]
+ },
+ "film-photography": {
+  "n": "Juostinė fotografija",
+  "d": "Lėtoji fotografija: 36 kadrai ir laukimo džiaugsmas.",
+  "kit": [
+   "Naudotas juostinis fotoaparatas",
+   "Fotojuostelės",
+   "Ryškinimas"
+  ],
+  "plan": [
+   "Įdėti savo pirmąją juostelę",
+   "Iš fotografuoti visą juostelę per savaitę",
+   "Duoti išryškinti",
+   "Išsirinkti geriausią kadrą atspaudui"
+  ]
+ },
+ "pottery": {
+  "n": "Keramika",
+  "d": "Molis tavo rankose: dubenėliai, puodeliai ir daiktai, kuriais iš tiesų naudojiesi.",
+  "kit": [
+   "Bandomoji pamoka studijoje",
+   "Greitai džiūstantis molis bandymams namuose"
+  ],
+  "plan": [
+   "Apsilankyti bandomojoje pamokoje",
+   "Lipdyti gniaužymo būdu",
+   "Centruoti molį ant žiestuvo",
+   "Nuglazūruoti ir išdegti savo pirmąjį puodelį"
+  ]
+ },
+ "sculpting": {
+  "n": "Lipdymas iš molio",
+  "d": "Figūrėlės ir miniatiūros iš polimerinio arba ore džiūstančio molio.",
+  "kit": [
+   "Polimerinio molio rinkinys",
+   "Lipdymo įrankiai"
+  ],
+  "plan": [
+   "Lipdyk paprastas formas",
+   "Sukurk nedidelį gyvūnėlį",
+   "Iškepk ir nudažyk jį",
+   "Padaryk figūrėlę dovanai"
+  ]
+ },
+ "writing": {
+  "n": "Kūrybinis rašymas",
+  "d": "Istorijos, eilėraščiai ar romanas – po puslapį kasdien.",
+  "kit": [
+   "Užrašų knyguotė arba nemokama programėlė",
+   "Knyga apie rašymo amatą"
+  ],
+  "plan": [
+   "Parašyk po 300 žodžių kasdien",
+   "Parašyk vieno puslapio istoriją",
+   "Perrašyk ją vieną kartą",
+   "Pasidalink ja su vienu skaitytoju"
+  ]
+ },
+ "journaling": {
+  "n": "Dienoraščio rašymas",
+  "d": "Kelios eilutės kasdien, išvalančios mintis.",
+  "kit": [
+   "Užrašų knyguotė",
+   "Tušinukas"
+  ],
+  "plan": [
+   "Parašyk 3 eilutes kiekvieną vakarą",
+   "Išbandyk padėkos sąrašą",
+   "Parašyk apie vieną tikslą",
+   "Peržvelk praėjusį mėnesį"
+  ]
+ },
+ "knitting": {
+  "n": "Mezgimas",
+  "d": "Šalikai, kepurės ir megztiniai, sukurti tavo paties.",
+  "kit": [
+   "5 mm virbalai",
+   "Du siūlų kamuoliukai"
+  ],
+  "plan": [
+   "Išmok uždėti akis ir megzti gerąja akimi",
+   "Numegzk kvadratą",
+   "Išmok išvirkščią akį",
+   "Pabaik šaliką"
+  ]
+ },
+ "crochet": {
+  "n": "Nėrimas",
+  "d": "Vienas vąšelis ir begalė formų: žaislai, krepšiai, pledai.",
+  "kit": [
+   "Vąšelių rinkinys",
+   "Medvilniniai siūlai"
+  ],
+  "plan": [
+   "Išmok kilpjuostę ir stulpelius be užmetimo",
+   "Nunerk padėkliuką puodukui",
+   "Padaryk močiutės kvadratą",
+   "Pabaik nedidelį žaisliuką"
+  ]
+ },
+ "embroidery": {
+  "n": "Siuvinėjimas",
+  "d": "Paveikslai siūlais ant audinio – nuo paprastų iki stulbinančių.",
+  "kit": [
+   "Lankelis",
+   "Siūlų rinkinys",
+   "Audinys ir adatos"
+  ],
+  "plan": [
+   "Išmok penkis pagrindinius dygsnius",
+   "Išsiuvinėk nedidelę gėlytę",
+   "Išbandyk raštą",
+   "Įrėmink savo pirmąjį darbą"
+  ]
+ },
+ "sewing": {
+  "n": "Siuvimas",
+  "d": "Taisyk, koreguok ir siuk savo drabužius.",
+  "kit": [
+   "Pagrindinis siuvimo rinkinys",
+   "Audinys",
+   "Naudota siuvimo mašina"
+  ],
+  "plan": [
+   "Siūk tiesią siūlę",
+   "Atvyniok ir prisiūk kelnių apačią",
+   "Pasisiūk medžiaginį maišelį",
+   "Pasisiūk paprastą palaidinę"
+  ]
+ },
+ "woodworking": {
+  "n": "Medžio apdirbimas",
+  "d": "Lentynos, dėžutės ir baldai iš tikros medienos.",
+  "kit": [
+   "Rankinis pjūklas",
+   "Spaustuvai",
+   "Švitrinis popierius ir klijai",
+   "Apsauginiai akiniai"
+  ],
+  "plan": [
+   "Išmok saugiai pjauti",
+   "Sukurk paprastą dėžutę",
+   "Padaryk lentyną",
+   "Padenk alyva arba laku"
+  ]
+ },
+ "woodcarving": {
+  "n": "Medžio drožyba",
+  "d": "Peilis, medžio kaladėlė ir šaukštas iki savaitgalio.",
+  "kit": [
+   "Drožybos peilis",
+   "Liepos medienos kaladėlės",
+   "Nuo įpjovimų sauganti pirštinė"
+  ],
+  "plan": [
+   "Išmok saugiai laikyti įrankį",
+   "Išdrožk paprastą formą",
+   "Išdrožk šaukštą",
+   "Padenk alyva"
+  ]
+ },
+ "leathercraft": {
+  "n": "Odos dirbiniai",
+  "d": "Piniginės, diržai ir dėklai, tarnauja metus.",
+  "kit": [
+   "Pradedančiojo įrankių rinkinys",
+   "Odos skiautės",
+   "Siūlai ir adatos"
+  ],
+  "plan": [
+   "Išmok balninko dygsnį",
+   "Pasidaryk raktų pakabuką",
+   "Pasidaryk kortelių dėklą",
+   "Nupoliruok ir pabaik kraštus"
+  ]
+ },
+ "jewelry": {
+  "n": "Papuošalų gamyba",
+  "d": "Apyrankės, auskarai ir vėriniai iš karoliukų bei vielutės.",
+  "kit": [
+   "Replikių rinkinys",
+   "Karoliukai ir detalių rinkiniai"
+  ],
+  "plan": [
+   "Pasidaryk tamprią apyrankę",
+   "Išmok lankstyti paprastas kilpas",
+   "Pasidaryk auskarus",
+   "Sukurk vėrinio dizainą"
+  ]
+ },
+ "candle-making": {
+  "n": "Žvakių gamyba",
+  "d": "Kvapnios žvakės indeliuose, pagamintos per vakarą.",
+  "kit": [
+   "Sojų vaškas",
+   "Dagtys ir indeliai",
+   "Kvapusis aliejus"
+  ],
+  "plan": [
+   "Pasigamink savo pirmąją žvakę indelyje",
+   "Išbandyk du kvapus",
+   "Įmaišyk spalvą",
+   "Padaryk rinkinį dovanai"
+  ]
+ },
+ "soap-making": {
+  "n": "Muilo gamyba",
+  "d": "Lydomas ir liejamas muilas su spalvomis bei kvapais.",
+  "kit": [
+   "Muilo bazė",
+   "Formelės",
+   "Spalvos ir kvapai"
+  ],
+  "plan": [
+   "Pasigamink paprastą muilo gabalėlį",
+   "Pridėk spalvos ir kvapo",
+   "Padaryk sluoksniuotą muilą",
+   "Suformuok dovanų rinkinį"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Popieriaus lapas virsta gervele, dėžute, žvaigžde.",
+  "kit": [
+   "Origami popierius"
+  ],
+  "plan": [
+   "Išlankstyk gervelę",
+   "Išlankstyk dėžutę",
+   "Išbandyk modulinį origami",
+   "Išlankstyk 20 elementų girliandą"
+  ]
+ },
+ "scale-models": {
+  "n": "Modeliavimas",
+  "d": "Lėktuvai, tankai ir laivai, klijuojami ir dažomi rankomis.",
+  "kit": [
+   "Pradedančiųjų modelio rinkinys",
+   "Peiliukai ir klijai",
+   "Dažai ir teptukas"
+  ],
+  "plan": [
+   "Surink modelį be klijų",
+   "Nudažyk mažas detales",
+   "Išbandyk sendinimo efektus",
+   "Užbaik modelį lentynai"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Miniatiūrų tapyba",
+  "d": "Mažos figūrėlės, daug detalių: fantazija, mokslinė fantastika, istorija.",
+  "kit": [
+   "Pradinis dažų rinkinys",
+   "Smulkūs teptukai",
+   "Gruntas"
+  ],
+  "plan": [
+   "Sugruntuok figūrėlę",
+   "Nudažyk pagrindinėmis spalvomis",
+   "Išmok šešėliavimo ir sauso teptuko techniką",
+   "Užbaik ekspozicinę figūrėlę"
+  ]
+ },
+ "lego": {
+  "n": "LEGO konstravimas",
+  "d": "Statyk rinkinius arba savo kūrinius – plyta po plytos.",
+  "kit": [
+   "Vidutinio dydžio rinkinys",
+   "Kaladėlių rinkinys"
+  ],
+  "plan": [
+   "Pastatyk rinkinį pagal instrukciją",
+   "Perstatyk į ką nors naujo",
+   "Sukurk savo sceną",
+   "Pasidalink savo kūriniu"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D spausdinimas",
+  "d": "Spausdink detales, žaislus ir naudingus daiktus namams.",
+  "kit": [
+   "Pradedančiųjų 3D spausdintuvas",
+   "PLA siūlelio ritė"
+  ],
+  "plan": [
+   "Atspausdink bandomąjį modelį",
+   "Atspausdink kažką naudingo",
+   "Išmok paruošti modelius spausdinimui",
+   "Suprojektuok ir atspausdink savo detalę"
+  ]
+ },
+ "electronics": {
+  "n": "Elektronika ir Arduino",
+  "d": "Mirksinčios lemputės, jutikliai ir maži robotai.",
+  "kit": [
+   "Arduino pradinis rinkinys",
+   "Litavimo įrankis"
+  ],
+  "plan": [
+   "Uždek LED lemputę",
+   "Nuskaityk jutiklio duomenis",
+   "Sukurk naktinį šviestuvą",
+   "Pasidaryk nedidelį projektą namams"
+  ]
+ },
+ "programming": {
+  "n": "Programavimas",
+  "d": "Kurk žaidimus, svetaines ir įrankius parašydamas kodą.",
+  "kit": [
+   "Nemokamas kursas ir redaktorius"
+  ],
+  "plan": [
+   "Parašyk savo pirmąją programą",
+   "Sukurk nedidelį žaidimą",
+   "Sukurk internetinį puslapį",
+   "Publikuok projektą internete"
+  ]
+ },
+ "drones": {
+  "n": "Skraidymas dronu",
+  "d": "Skrisk, filmuok iš viršaus ir lenktyniauk per vartus.",
+  "kit": [
+   "Mini kameros dronas",
+   "Atsarginės baterijos"
+  ],
+  "plan": [
+   "Susipažink su vietinėmis taisyklėmis",
+   "Pabūkik vietoje ir saugiai nutūpk",
+   "Nufilmuok trumpą klipą",
+   "Sumontuok vaizdo įrašą iš paukščio skrydžio"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomija",
+  "d": "Mėnulis, planetos ir galaktikos iš tavo kiemo.",
+  "kit": [
+   "Žvaigždžių žemėlapio programėlė",
+   "Žiūronai 10x50",
+   "Pradedančiųjų teleskopas"
+  ],
+  "plan": [
+   "Rask penkis žvaigždynus",
+   "Pamatyk Jupiterio palydovus",
+   "Apžiūrėk Mėnulio kraterius",
+   "Prisijunk prie bendro stebėjimo vakaro"
+  ]
+ },
+ "video-editing": {
+  "n": "Vaizdo montažas",
+  "d": " paversk klipus istorijomis su muzika ir montažu.",
+  "kit": [
+   "Nemokamas redaktorius (DaVinci, CapCut)",
+   "Mikrofonas balsui"
+  ],
+  "plan": [
+   "Sumontuok 30 sekundžių klipą",
+   "Pridėk muziką ir titrus",
+   "Sukurk kelionių vaizdo įrašą",
+   "Paskelbk baigtą vaizdo įrašą"
+  ]
+ },
+ "guitar": {
+  "n": "Gitaros",
+  "d": "Nuo pirmųjų akordų iki dainų prie laužo.",
+  "kit": [
+   "Naudota akustinė gitaros",
+   "Derintuvas ir kapodasteris",
+   "Medialtoriai"
+  ],
+  "plan": [
+   "Išmok keturis akordus",
+   "Keisk akordus ritmu",
+   "Sugrok savo primąją dainą",
+   "Sugrok dainą kam nors"
+  ]
+ },
+ "piano": {
+  "n": "Fortepijonas ir sintezatorius",
+  "d": "Melodijos, akordai ir muzika, kurią visada norėjai groti.",
+  "kit": [
+   "61 klavišo sintezatorius",
+   "Ausinės",
+   "Mokymosi programėlė"
+  ],
+  "plan": [
+   "Išmok natas ant klavišų",
+   "Groti abiem rankomis",
+   "Sugrok nesudėtingą kūrinį",
+   "Išmok savo mėgstamą dainą"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulėlė",
+  "d": "Maža, linksma ir greičiausiai įsisavinamas instrumentas dainoms.",
+  "kit": [
+   "Soprano ukulėlė",
+   "Derintuvas"
+  ],
+  "plan": [
+   "Išmok C, Am, F, G akordus",
+   "Brūkštelėk ritmą",
+   "Sugrok visą dainą",
+   "Dainuok grodamas"
+  ]
+ },
+ "singing": {
+  "n": "Dainavimas",
+  "d": "Kvėpavimas, tonas ir tavo mėgstamiausios dainos.",
+  "kit": [
+   "Nemokama vokalo programėlė",
+   "Mikrofonas įrašymui"
+  ],
+  "plan": [
+   "Išmok kvėpavimo pratimų",
+   "Dainuok gamas kasdien",
+   "Įrašyk dainą",
+   "Padainuok karaokėje"
+  ]
+ },
+ "drums": {
+  "n": "Būgnai",
+  "d": "Ritmas, kurį jauti visu kūnu.",
+  "kit": [
+   "Treniruočių padas ir lazdelės",
+   "Pamoka arba elektroniniai būgnai vėliau"
+  ],
+  "plan": [
+   "Taisyklingai laikyk lazdeles",
+   "Sugrok pagrindinį ritmą",
+   "Pagrok kartu su daina",
+   "Išbandyk tikrą būgnų komplektą studijoje"
+  ]
+ },
+ "music-production": {
+  "n": "Muzikos kūrimas",
+  "d": "Ritmai ir kūriniai nešiojamajame kompiuteryje, nereikia jokio instrumento.",
+  "kit": [
+   "Nemokama DAW programa (GarageBand, LMMS)",
+   "Ausinės",
+   "MIDI klaviatūra"
+  ],
+  "plan": [
+   "Sukurk 4 taktų ciklą",
+   "Sukurk pilną beatą",
+   "Sumiksuok takelį",
+   "Išleisk savo pirmą takelį"
+  ]
+ },
+ "djing": {
+  "n": "Didžėjavimas",
+  "d": "Miksuok takelius ir palaikyk šokių aikštelės energiją.",
+  "kit": [
+   "Nemokama didžėjaus programėlė",
+   "Pradinis pultas"
+  ],
+  "plan": [
+   "Išmok derinti ritmus",
+   "Sumiksuok du takelius",
+   "Įrašyk 20 minučių miksą",
+   "Pagroki draugams"
+  ]
+ },
+ "running": {
+  "n": "Bėgimas",
+  "d": "Paprastiausia sporto šaka: apsiauei ir į lauką.",
+  "kit": [
+   "Bėgimo bateliai",
+   "Nemokama bėgimo programėlė"
+  ],
+  "plan": [
+   "Ėjimas-bėgimas 20 minučių",
+   "Bėk 10 minučių be sustojimo",
+   "Prabėk 3 km",
+   "Prabėk 5 km parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Dviračiai",
+  "d": "Važiuok toliau, nei manai, mieste ar kalvose.",
+  "kit": [
+   "Tavo ar nuomojamas dviratis",
+   "Šalmas",
+   "Žibintai"
+  ],
+  "plan": [
+   "Važiuok 30 minučių",
+   "Suplanuok 20 km maršrutą",
+   "Prisijunk prie bendro pasivažinėjimo",
+   "Nuvažiuok 50 km per dieną"
+  ]
+ },
+ "swimming": {
+  "n": "Plaukimas",
+  "d": "Viso kūno treniruotė, neapkraunanti sąnarių.",
+  "kit": [
+   "Baseino abonementas",
+   "Akinukai ir kepuraitė"
+  ],
+  "plan": [
+   "Nuplauk 4 baseino ilgius",
+   "Išmok kvėpuoti plaukiant krūtine",
+   "Nuplauk 500 m",
+   "Nuplauk 1 km sustodamas"
+  ]
+ },
+ "yoga": {
+  "n": "Joga",
+  "d": "Jėga, pusiausvyra ir ramybė ant vieno kilimėlio.",
+  "kit": [
+   "Jogos kilimėlis",
+   "Nemokami vaizdo įrašų užsiėmimai"
+  ],
+  "plan": [
+   "Atlik 15 minučių treniruotę",
+   "Išlaikyk lentą (planką) minutę",
+   "Išmok saulės pasveikinimą",
+   "Praktikuok 20 dienų iš 30"
+  ]
+ },
+ "climbing": {
+  "n": "Laipiojimas",
+  "d": "Galvosūkių sprendimas visu kūnu ant laipiojimo sienelės.",
+  "kit": [
+   "Dienos bilietas ir nuomojami bateliai",
+   "Savi bateliai vėliau"
+  ],
+  "plan": [
+   "Išmėgink boulderingą",
+   "Įlipk penkias lengvas trasas",
+   "Išmok saugiai kristi",
+   "Įveik sunkesnę trasą"
+  ]
+ },
+ "hiking": {
+  "n": "Žygiai",
+  "d": "Takai, vaizdai ir termosas viršūnėje.",
+  "kit": [
+   "Patogūs batai",
+   "Dienos kuprinė",
+   "Gertuvė"
+  ],
+  "plan": [
+   "Praeik 5 km taką",
+   "Suplanuok maršrutą žemėlapio programėlėje",
+   "Nuženk 12 km",
+   "Prisijunk prie grupinio žygio"
+  ]
+ },
+ "football": {
+  "n": "Futbolas",
+  "d": "Populiariausias pasaulio žaidimas su draugais po darbo.",
+  "kit": [
+   "Kamuolys",
+   "Bateliai"
+  ],
+  "plan": [
+   "Pasauliuką palaikyk 10 kartų",
+   "Prisijunk laisvam žaidimui",
+   "Žaisk kas savaitę mėnesį",
+   "Prisijunk prie mėgėjų lygos"
+  ]
+ },
+ "basketball": {
+  "n": "Krepšinis",
+  "d": "Mėtyk į krepšį vienas arba žaisk 3x3 su draugais.",
+  "kit": [
+   "Kamuolys",
+   "Aikštelė netoliese"
+  ],
+  "plan": [
+   "Pataikyk 20 baudų",
+   "Išmok metimą iš po krepšio",
+   "Sužaisk 3x3 rungtynes",
+   "Prisijunk prie savaitinio žaidimo"
+  ]
+ },
+ "tennis": {
+  "n": "Tenisas",
+  "d": "Greita dvikova, kuria galima mėgautis visą gyvenimą.",
+  "kit": [
+   "Raketė",
+   "Kamuoliukai",
+   "Aikštelės valanda"
+  ],
+  "plan": [
+   "Atmušk 20 priekinių smūgių iš eilės",
+   "Išmok paduoti",
+   "Sužaisk setą",
+   "Prisijunk prie klubo reitingo"
+  ]
+ },
+ "table-tennis": {
+  "n": "Stalo tenisas",
+  "d": "Greiti refleksai, mažas stalas, didelis džiaugsmas.",
+  "kit": [
+   "Ekspertų pora ir kamuoliukai"
+  ],
+  "plan": [
+   "Palaikyk kamuoliuką 30 kartų",
+   "Išmok suktuką",
+   "Sužaisk pilną partiją iki 11",
+   "Žaisk klubo vakare"
+  ]
+ },
+ "skateboarding": {
+  "n": "Ritlenis",
+  "d": "Pusiausvyra, triukai ir miestas kaip tavo aikštelė.",
+  "kit": [
+   "Pilnas rietlentė",
+   "Šalmas ir apsaugos"
+  ],
+  "plan": [
+   "Pasispardyk ir sustok saugiai",
+   "Nusileisk nuolaidžia nuokalne",
+   "Išmok ollie triuką",
+   "Važinėk rietlenčių parke"
+  ]
+ },
+ "martial-arts": {
+  "n": "Kovos menai",
+  "d": "Disciplina, fizinė forma ir savigyna.",
+  "kit": [
+   "Bandomoji treniruotė",
+   "Apranga vėliau"
+  ],
+  "plan": [
+   "Apsilankyk bandomojoje treniruotėje",
+   "Išmok pagrindinę stovėseną ir judesius",
+   "Treniruokis du kartus per savaitę",
+   "Išlaikyk pirmąjį diržą"
+  ]
+ },
+ "dance": {
+  "n": "Šokiai",
+  "d": "Salsa, hiphopas ar šiuolaikiniai: judėk pagal muziką.",
+  "kit": [
+   "Bandomoji pamoka",
+   "Patogūs batai"
+  ],
+  "plan": [
+   "Apsilankyk bandomojoje pamokoje",
+   "Išmok pagrindinį žingsnį",
+   "Sušok trumpą kompoziciją",
+   "Eik į socialinių šokių vakarą"
+  ]
+ },
+ "fishing": {
+  "n": "Žvejyba",
+  "d": "Tylūs rytų prie vandens ir pirmasis laimikis.",
+  "kit": [
+   "Meškerės ir ritės komplektas",
+   "Kabliukai ir masalai",
+   "Leidimas, jei jo reikia"
+  ],
+  "plan": [
+   "Sužinok vietos taisykles",
+   "Išmok rišti du mazgus",
+   "Pagauk savo pirmąją žuvį",
+   "Žvejok naujoje vietoje"
+  ]
+ },
+ "gardening": {
+  "n": "Balkono sodininkystė",
+  "d": "Žolelės, pomidorai ir gėlės vazonuose.",
+  "kit": [
+   "Vazonai ir žemė",
+   "Sėklos",
+   "Laistytuvas"
+  ],
+  "plan": [
+   "Pasėk žoleles",
+   "Persodink daigus",
+   "Tręšk ir genėk",
+   "Nuimk pirmąjį lapų derlių"
+  ]
+ },
+ "houseplants": {
+  "n": "Kambariniai augalai",
+  "d": "Žali namai ir augalai, kurie auga kartu su jumis.",
+  "kit": [
+   "Du lengvai prižiūrimi augalai",
+   "Vazonai ir žemė"
+  ],
+  "plan": [
+   "Išsirink lengvai auginamus augalus",
+   "Rask tinkamą apšvietimą",
+   "Nupjauk auginį",
+   "Persodink augalą"
+  ]
+ },
+ "birdwatching": {
+  "n": "Paukščių stebėjimas",
+  "d": "Pažink aplinkinius paukščius ir pastebėk retus svečius.",
+  "kit": [
+   "Nemokama paukščių pažinimo programėlė",
+   "Žiūronai 8x42"
+  ],
+  "plan": [
+   "Atpažink 5 paukščius šalia namų",
+   "Išmok 3 giesmes",
+   "Aplankyk parką auštant",
+   "Pasiek 30 rūšių"
+  ]
+ },
+ "foraging": {
+  "n": "Grybavimas",
+  "d": "Pasivaikščiojimai miške ir krepšiai grybų – atsargiai.",
+  "kit": [
+   "Krepšys ir peilis",
+   "Žinynas"
+  ],
+  "plan": [
+   "Eik su patyrusiu grybautoju",
+   "Išmok 3 saugias rūšis",
+   "Rask savo pirmąją vietelę",
+   "Gamink tai, kuo esi tikras"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvariumas",
+  "d": "Mažas gyvas pasaulis ant tavo lentynos.",
+  "kit": [
+   "30 l akvariumas su filtru",
+   "Augalai ir gruntas",
+   "Testų rinkinys"
+  ],
+  "plan": [
+   "Paruošk akvariumą (ciklą)",
+   "Pasodink augalus",
+   "Įleisk pirmąją žuvį",
+   "Laikykis savaitinės priežiūros rutinos"
+  ]
+ },
+ "camping": {
+  "n": "Kempingas",
+  "d": "Naktys po žvaigždėmis ir rytinė kavos puodelis prie laužo.",
+  "kit": [
+   "Išsinuomok palapinę",
+   "Miegmaišis",
+   "Prožektorius ant galvos"
+  ],
+  "plan": [
+   "Pasistatyk palapinę namie",
+   "Praleisk naktį palapinėje netoliese",
+   "Gamink ant viryklės",
+   "Leiskis į dviejų naktų išvyką"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Visuotinis lobių ieškojimas su telefonu.",
+  "kit": [
+   "Nemokama geocaching programėlė"
+  ],
+  "plan": [
+   "Rask savo pirmąjį lobį",
+   "Rask penkis per savaitę",
+   "Rask galvosūkių lobį",
+   "Paslėpk savo paties lobį"
+  ]
+ },
+ "travel": {
+  "n": "Savaitgalio kelionės",
+  "d": "Naujos vietos netoli namų, suplanuotos per vakarą.",
+  "kit": [
+   "Traukinio ar autobuso bilietai",
+   "Žemėlapių programėlė"
+  ],
+  "plan": [
+   "Išsirink tris vietas, pasiekiamas per 3 valandas",
+   "Suplanuok vienos dienos išvyką",
+   "Leiskis į kelionę su nakvyne",
+   "Sukurk nuotraukų istoriją"
+  ]
+ },
+ "cooking": {
+  "n": "Maisto gaminimas",
+  "d": "Tikras maistas nuo nulio, geresnis nei išsinešimui.",
+  "kit": [
+   "Geras peilis",
+   "Nemokama receptų programėlė"
+  ],
+  "plan": [
+   "Išvirk 3 paprastas vakarienes",
+   "Įvaldyk vieną padažą",
+   "Gamink draugams",
+   "Paruošk patiekalą be recepto"
+  ]
+ },
+ "baking": {
+  "n": "Kepiniai",
+  "d": "Duona, pyragai ir sausainiai, kurie pripildo namus kvapo.",
+  "kit": [
+   "Virtuvinės svarstyklės",
+   "Kepimo skarda ir popierius",
+   "Dubuo tešlai maišyti"
+  ],
+  "plan": [
+   "Iškepk sausainius",
+   "Iškepk duonos kepalą",
+   "Iškepk pyragą",
+   "Iškepk vakarėliui"
+  ]
+ },
+ "sourdough": {
+  "n": "Raugintos tešlos duona",
+  "d": "Gyvas raugas, lėta tešla and traški pluta.",
+  "kit": [
+   "Stiklainis raugui",
+   "Miltai",
+   "Krepšelis kildinimui"
+  ],
+  "plan": [
+   "Užsiaugink raugą",
+   "Iškepk savo pirmąjį kepalą",
+   "Išmok formuoti",
+   "Įpjauk raštą"
+  ]
+ },
+ "coffee": {
+  "n": "Namų barista",
+  "d": "Filtras, prancūziškas presas arba espresas namuose.",
+  "kit": [
+   "Lašelinis kavos filtras (dripper)",
+   "Rankinė kavos malūnėlė",
+   "Šviežios pupelės"
+  ],
+  "plan": [
+   "Paruošk filtrinę kavą",
+   "Sureguliuok malimo rupumą",
+   "Paragauk trijų kilmės šalių kavos",
+   "Sukurk piešinį pieno puta (latte art)"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentacija",
+  "d": "Kombucha, kimchi ir rauginti produktai su gyvosiomis kultūromis.",
+  "kit": [
+   "Stiklainiai",
+   "Druska ir prieskoniai"
+  ],
+  "plan": [
+   "Raugink kopūstus",
+   "Paruošk kombucha",
+   "Pasidaryk kimchi",
+   "Pasidalink stiklainiu"
+  ]
+ },
+ "tea": {
+  "n": "Arbatos ceremonija",
+  "d": "Birios arbatos, lėtas plikymas ir ramybė.",
+  "kit": [
+   "Gaiwan arba arbatinukas",
+   "Trys arbatos paragavimui"
+  ],
+  "plan": [
+   "Tinkamai užplikyk žaliąją arbata",
+   "Išbandyk oolong",
+   "Paskanauk pu-erh",
+   "Surengk arbatos vakarą"
+  ]
+ },
+ "languages": {
+  "n": "Kalbų mokymasis",
+  "d": "Nauja kalba atveria naujus žmones ir vietas.",
+  "kit": [
+   "Nemokama programėlė (Duolingo, Anki)",
+   "Vadovėlis"
+  ],
+  "plan": [
+   "Išmok 100 žodžių",
+   "Pakalbėk 5 minutes",
+   "Pažiūrėk filmą su subtitrais",
+   "Pasikalbėk su gimtąja kalba kalbančiu asmeniu"
+  ]
+ },
+ "reading": {
+  "n": "Skaitymas",
+  "d": "Knyga per mėnesį arba mėnuo vienoje knygoje.",
+  "kit": [
+   "Bibliotekos kortelė",
+   "El. skaitytuvėliai vėliau"
+  ],
+  "plan": [
+   "Skaityk po 20 puslapių per dieną",
+   "Perskaityk vieną knygą",
+   "Parašyk trumpą atsiliepimą",
+   "Prisijunk laisvalaikiu prie knygų klubo"
+  ]
+ },
+ "history": {
+  "n": "Istorija ir genealogija",
+  "d": "Tavo šeimos medis ir jo istorijos.",
+  "kit": [
+   "Nemokama šeimos medžio svetainė",
+   "Archyvo užklausos"
+  ],
+  "plan": [
+   "Paklausk giminių vardų",
+   "Sukurk tris kartas",
+   "Rask vieną archyvo įrašą",
+   "Parašyk šeimos istoriją"
+  ]
+ },
+ "public-speaking": {
+  "n": "Viešasis kalbėjimas",
+  "d": "Kalbėk aiškiai ir užtikrintai prieš žmones.",
+  "kit": [
+   "Apsilankyk kalbėjimo klube"
+  ],
+  "plan": [
+   "Įrašyk 2 minučių kalbą",
+   "Apsilankyk kalbėjimo klube",
+   "Pasakyk trumpą kalbą",
+   "Kalbėk renginyje"
+  ]
+ },
+ "volunteering": {
+  "n": "Savanorystė",
+  "d": "Padėk kitiems ir sutik neabejingų žmonių.",
+  "kit": [
+   "Nėra ką pirkti"
+  ],
+  "plan": [
+   "Pasirink veiklą",
+   "Dalyvauk viename renginyje",
+   "Padėk kas savaitę visą mėnesį",
+   "Atsivedk draugą"
+  ]
+ },
+ "meditation": {
+  "n": "Meditacija",
+  "d": "Dešimt ramių minučių, kurios pakeičia visą dieną.",
+  "kit": [
+   "Nemokama programėlė arba laikmatis"
+  ],
+  "plan": [
+   "Pasėdėk 5 minutes",
+   "Medituok 10 dienų iš eilės",
+   "Išbandyk vaikščiojimo meditaciją",
+   "Pasėdėk 20 minučių"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Monetų kolekcionavimas",
+  "d": "Istorija tavo delne – nuo kišenėje turimų centų iki senovinių monetų.",
+  "kit": [
+   "Monetų albumas",
+   "Didinamasis stiklas"
+  ],
+  "plan": [
+   "Sutvarkyk savo kišenės centus",
+   "Pasirink temą",
+   "Apsilankyk monetų mugėje",
+   "Surink vieną rinkinį"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Pašto ženklų kolekcionavimas",
+  "d": "Mažyčiai meno kūriniai iš kiekvienos šalies ir epochos.",
+  "kit": [
+   "Pašto ženklų albumas",
+   "Pinsetas",
+   "Mišrus paketas"
+  ],
+  "plan": [
+   "Sutvarkyk mišrų paketą",
+   "Pasirink temą",
+   "Atsisiųsk su kolekcioniu",
+   "Užpildyk puslapį"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinilinės plokštelės",
+  "d": "Muzika, kurią laikai rankose, vartai ir klausaisi nuo pradžios iki pabaigos.",
+  "kit": [
+   "Pradinis plokštelių grotuvas",
+   "Dvi plokštelės"
+  ],
+  "plan": [
+   "Nustatyk grotuvą",
+   "Nusipirk naudotą plokštelę",
+   "Tinkamai išvalyk plokšteles",
+   "Apsilankyk plokštelių mugėje"
+  ]
+ },
+ "cards": {
+  "n": "Kolekcionavimo kortelės",
+  "d": "Sporto, Pokémon arba Magic kortelės kolekcionavimui ir mainams.",
+  "kit": [
+   "Pradinė kaladė arba pakuotės",
+   "Segtuvas ir įmautės"
+  ],
+  "plan": [
+   "Atidaryk savo pirmuosius pakelius",
+   "Sužinok kortelių vertes",
+   "Keiskis vietinėje parduotuvėje",
+   "Surink rinkinį"
+  ]
+ }
+}

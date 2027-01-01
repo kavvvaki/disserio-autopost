@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Sjakk",
+  "d": "Strategi og logikk på 64 felter, online eller på et ekte brett.",
+  "kit": [
+   "Brett og brikker",
+   "Sjakkur"
+  ],
+  "plan": [
+   "Lær hvordan hver brikke flytter seg",
+   "Spill 5 partier mot datamaskinen",
+   "Lær to åpninger",
+   "Spill et rangert parti online"
+  ]
+ },
+ "board-games": {
+  "n": "Brettspill",
+  "d": "Kvelder med venner rundt bordet: strategi-, selskaps- og samarbeidsspill.",
+  "kit": [
+   "Ett inngangsspill (Ticket to Ride, Carcassonne)",
+   "Kortomslagsmapper"
+  ],
+  "plan": [
+   "Les reglene høyt sammen med venner",
+   "Spill tre spill på en kveld",
+   "Prøv et samarbeidsspill",
+   "Arranger din første spillkveld"
+  ]
+ },
+ "puzzles": {
+  "n": "Puslespill",
+  "d": "Et rolig bilde som tar form brikke for brikke.",
+  "kit": [
+   "Puslespill på 500 brikker",
+   "Puslespillmatte"
+  ],
+  "plan": [
+   "Sorter brikkene til kanten",
+   "Fullfør rammen",
+   "Fullfør én fargeblokk om dagen",
+   "Ramm inn eller lim det ferdige bildet"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Løs rubiks kuben, og lær å gjøre det raskere og raskere.",
+  "kit": [
+   "Magnetisk hastighetskube",
+   "Tidtaker-app"
+  ],
+  "plan": [
+   "Lær nybegynnermetoden",
+   "Løs den uten notater",
+   "Kom under 2 minutter",
+   "Lær de første F2L-triksene"
+  ]
+ },
+ "crosswords": {
+  "n": "Kryssord og logiske oppgaver",
+  "d": "Ord, tall og logikk: sudoku, kryssord, nonogrammer.",
+  "kit": [
+   "Oppgavehefte",
+   "God blyant"
+  ],
+  "plan": [
+   "Løs én enkel oppgave om dagen",
+   "Prøv tre oppgavetyper",
+   "Gå videre til middels nivå",
+   "Løs en vanskelig en uten hint"
+  ]
+ },
+ "video-games": {
+  "n": "Videospill",
+  "d": "Historier, verdener og konkurranse på PC, konsoll eller telefon.",
+  "kit": [
+   "Et gratis spill for å komme i gang",
+   "Kontroller"
+  ],
+  "plan": [
+   "Velg et spill etter humøret ditt",
+   "Fullfør det første kapittelet",
+   "Spill co-op med en venn",
+   "Fullfør ditt første spill"
+  ]
+ },
+ "drawing": {
+  "n": "Tegning",
+  "d": "Blyant og papir: fra kruseduller til ekte skisser.",
+  "kit": [
+   "Skisseblokk",
+   "Blyanter HB-6B",
+   "Viskelær og blyantspisser"
+  ],
+  "plan": [
+   "Tegn enkle former hver dag",
+   "Kopier én gjenstand fra virkeligheten",
+   "Tegn et ansikt i proporsjon",
+   "Fyll et oppslag i skisseblokken"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarell",
+  "d": "Lette, glødende farger som flyter sammen på vått papir.",
+  "kit": [
+   "Maling, 12 farger",
+   "To pensler",
+   "300 g papir",
+   "Teip og vannkrukke"
+  ],
+  "plan": [
+   "Øv på flader og fargeoverganger",
+   "Mal en himmel i tre lag",
+   "Mal ditt første landskap",
+   "Lag et kort som gave"
+  ]
+ },
+ "oil-painting": {
+  "n": "Oljemaling",
+  "d": "Rik, treg maling du kan arbeide med i dagesvis.",
+  "kit": [
+   "Startsett med oljemaling",
+   "Pensler og palettkniv",
+   "Malelerretplater",
+   "Luktfri løsemiddel"
+  ],
+  "plan": [
+   "Bland et fargekart",
+   "Mal et enkelt stilleben",
+   "Prøv å male alla prima",
+   "Fullfør et lite maleri til veggen"
+  ]
+ },
+ "digital-art": {
+  "n": "Digital kunst",
+  "d": "Tegn på et nettbrett eller en telefon med uendelig angre-funksjon.",
+  "kit": [
+   "Gratis app (Krita, Ibis Paint)",
+   "Tegnebrett"
+  ],
+  "plan": [
+   "Lær om lag og pensler",
+   "Kalker og fargelegg et foto på nytt",
+   "Tegn en karakter",
+   "Legg ut et ferdig verk"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kalligrafi",
+  "d": "Vakre bokstaver med penselpenn eller splittpenn.",
+  "kit": [
+   "Penselpenner",
+   "Øveblokk"
+  ],
+  "plan": [
+   "Øv på grunnleggende strøk",
+   "Skriv alfabetet",
+   "Skriv et sitat",
+   "Lag et kort eller en poster med tekst"
+  ]
+ },
+ "photography": {
+  "n": "Fotografering",
+  "d": "Se verden på en annen måte: lys, innramming og øyeblikk.",
+  "kit": [
+   "Telefonkameraet ditt",
+   "Tripod for telefon",
+   "Redigeringsapp"
+  ],
+  "plan": [
+   "Ta 20 bilder med tredjedelsregelen",
+   "Fang den gylne timen",
+   "Rediger de fem beste",
+   "Lag en serie på 9 bilder"
+  ]
+ },
+ "film-photography": {
+  "n": "Film- og analog fotografering",
+  "d": "Langsom fotografering: 36 bilder og gleden ved å vente.",
+  "kit": [
+   "Brukt filmkamera",
+   "Filmruller",
+   "Fremkalling"
+  ],
+  "plan": [
+   "Sett i din første filmrull",
+   "Ta en hel filmrull på en uke",
+   "Få den fremkalt",
+   "Velg ut det beste bildet til utskrift"
+  ]
+ },
+ "pottery": {
+  "n": "Keramikk",
+  "d": "Leire mellom hendene: boller, kopper og ting du faktisk bruker.",
+  "kit": [
+   "Prøvetime i et studio",
+   "Selvluftende leire til å prøve hjemme"
+  ],
+  "plan": [
+   "Ta en prøvetime",
+   "Lag en klypeklypebolle",
+   "Sentrer leiren på dreiesskiven",
+   "Glasser og brenn din første kopp"
+  ]
+ },
+ "sculpting": {
+  "n": "Leirskulptur",
+  "d": "Figurer og miniatyrer av polymerleire eller lufttørkende leire.",
+  "kit": [
+   "Polymerleiresett",
+   "Modelleringsverktøy"
+  ],
+  "plan": [
+   "Form enkle former",
+   "Lag et lite dyr",
+   "Steik og mal den",
+   "Lag en figur som gave"
+  ]
+ },
+ "writing": {
+  "n": "Kreativ skriving",
+  "d": "Historier, dikt eller en roman, én side av gangen.",
+  "kit": [
+   "Notatbok eller gratisapp",
+   "Bok om skrivekunst"
+  ],
+  "plan": [
+   "Skriv 300 ord om dagen",
+   "Fullfør en historie på én side",
+   "Skriv den om én gang",
+   "Del den med én leser"
+  ]
+ },
+ "journaling": {
+  "n": "Dagbokskriving",
+  "d": "Noen linjer om dagen som renser hodet.",
+  "kit": [
+   "Notatbok",
+   "Penn"
+  ],
+  "plan": [
+   "Skriv 3 linjer hver kveld",
+   "Prøv en takknemlighetsliste",
+   "Skriv om ett mål",
+   "Les gjennom måneden som gikk"
+  ]
+ },
+ "knitting": {
+  "n": "Strikking",
+  "d": "Skjerf, luer og gensere du har laget selv.",
+  "kit": [
+   "Pinner 5 mm",
+   "To nøster ullgarn"
+  ],
+  "plan": [
+   "Lær opplegg og rett maske",
+   "Strikk en firkant",
+   "Lær vrang maske",
+   "Fullfør et skjerf"
+  ]
+ },
+ "crochet": {
+  "n": "Hekling",
+  "d": "Én nål, endeløse former: leker, vesker, tepper.",
+  "kit": [
+   "Heklenålsett",
+   "Bomullsgarn"
+  ],
+  "plan": [
+   "Lær luftmaske og fastmaske",
+   "Hekle en koppbrikke",
+   "Lag en bestemorrute",
+   "Fullfør et lite kosedyr"
+  ]
+ },
+ "embroidery": {
+  "n": "Broderi",
+  "d": "Trådbilder på stoff, fra enkle til fantastiske.",
+  "kit": [
+   "Broderiramme",
+   "Muldensett",
+   "Stoff og nåler"
+  ],
+  "plan": [
+   "Lær fem grunnleggende sting",
+   "Broder en liten blomst",
+   "Prøv et mønster",
+   "Ram inn ditt første arbeid"
+  ]
+ },
+ "sewing": {
+  "n": "Sying",
+  "d": "Fiks, tilpass og lag dine egne klær.",
+  "kit": [
+   "Enkelt syutstyr",
+   "Stoff",
+   "Brukt symaskin"
+  ],
+  "plan": [
+   "Sy en rett søm",
+   "Legg opp et par bukser",
+   "Lag et handlenett",
+   "Sy en enkel topp"
+  ]
+ },
+ "woodworking": {
+  "n": "Trearbeid",
+  "d": "Hyller, esker og møbler av ekte tre.",
+  "kit": [
+   "Håndsag",
+   "Tvinger",
+   "Sandpapir og lim",
+   "Vernebriller"
+  ],
+  "plan": [
+   "Lær trygge kutt",
+   "Bygg en enkel eske",
+   "Lag en hylle",
+   "Behandle med olje eller lakk"
+  ]
+ },
+ "woodcarving": {
+  "n": "Treskjæring",
+  "d": "En kniv, en treblokk og en skje til helgen.",
+  "kit": [
+   "Skjærekniv",
+   "Lindeblokker",
+   "Kuttbestandig hanske"
+  ],
+  "plan": [
+   "Lær trygge grep",
+   "Skjær ut en enkel form",
+   "Skjær ut en skje",
+   "Overflatebehandle med olje"
+  ]
+ },
+ "leathercraft": {
+  "n": "Lærarbeid",
+  "d": "Lommebøker, belter og etuier som varer i årvisss.",
+  "kit": [
+   "Startsett for verktøy",
+   "Lærrester",
+   "Tråd og nåler"
+  ],
+  "plan": [
+   "Lær sadelsøm",
+   "Lag en nøkkelring",
+   "Lag en kortholder",
+   "Puss og forsegle kanter"
+  ]
+ },
+ "jewelry": {
+  "n": "Smykkelaging",
+  "d": "Armbånd, øredobber og halskjeder med perler og tråd.",
+  "kit": [
+   "Tangsett",
+   "Perler og funn"
+  ],
+  "plan": [
+   "Lag et elastisk armbånd",
+   "Lær enkle løkker",
+   "Lag øredobber",
+   "Design et halskjede"
+  ]
+ },
+ "candle-making": {
+  "n": "Lyslaging",
+  "d": "Duftlys i glass, laget på en kveld.",
+  "kit": [
+   "Soyavoks",
+   "Veiker og glass",
+   "Duftolje"
+  ],
+  "plan": [
+   "Lag ditt første glasslys",
+   "Prøv to dufter",
+   "Tilsett farge",
+   "Lag et sett som gave"
+  ]
+ },
+ "soap-making": {
+  "n": "Såpelaging",
+  "d": "Smelt-og-hell-såpe med farger og dufter.",
+  "kit": [
+   "Såpebase",
+   "Former",
+   "Farger og dufter"
+  ],
+  "plan": [
+   "Lag en enkel såpebit",
+   "Tilsett farge og duft",
+   "Lag såpe i flere lag",
+   "Pakk inn et gavesett"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Et papirark blir til en trane, en boks, en stjerne.",
+  "kit": [
+   "Origamipapir"
+  ],
+  "plan": [
+   "Brett en trane",
+   "Brett en boks",
+   "Prøv modulorigami",
+   "Brett en girlander på 20"
+  ]
+ },
+ "scale-models": {
+  "n": "Modellbygging",
+  "d": "Fly, stridsvogner og skip, limt og malt for hånd.",
+  "kit": [
+   "Nybynnermodell",
+   "Avbitertang og lim",
+   "Maling og pensel"
+  ],
+  "plan": [
+   "Bygg et klikksett uten lim",
+   "Mal små deler",
+   "Prøv slitasjeeffekter (weathering)",
+   "Fullfør en modell til hylla"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Miniatyrmaling",
+  "d": "Små figurer, store detaljer: fantasy, sci-fi, historie.",
+  "kit": [
+   "Startsett med maling",
+   "Fine pensler",
+   "Grunning (primer)"
+  ],
+  "plan": [
+   "Grunn en figur",
+   "Legg basefarger",
+   "Lær vask og tørrbørsting",
+   "Fullfør en utstillingsfigur"
+  ]
+ },
+ "lego": {
+  "n": "LEGO-bygging",
+  "d": "Bygg sett eller egne kreasjoner, kloss for kloss.",
+  "kit": [
+   "Et mellomstort sett",
+   "Blandet eske med klosser"
+  ],
+  "plan": [
+   "Bygg et sett etter manualen",
+   "Bygg det om til noe nytt",
+   "Bygg din egen scene",
+   "Del kreasjonen din"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D-printing",
+  "d": "Print deler, leker og ting som ordner opp hjemme.",
+  "kit": [
+   "Enkel 3D-printer",
+   "Snelle med PLA"
+  ],
+  "plan": [
+   "Print en testmodell",
+   "Print noe nyttig",
+   "Lær å bruke slicer-innstillinger",
+   "Design og print din egen del"
+  ]
+ },
+ "electronics": {
+  "n": "Elektronikk og Arduino",
+  "d": "Blinkende lys, sensorer og små roboter.",
+  "kit": [
+   "Arduino startsett",
+   "Loddebolt"
+  ],
+  "plan": [
+   "Få en LED til å blinke",
+   "Les av en sensor",
+   "Bygg en nattlampe",
+   "Lag et lite prosjekt til hjemmet"
+  ]
+ },
+ "programming": {
+  "n": "Programmering",
+  "d": "Lag spill, nettsider og verktøy med kode.",
+  "kit": [
+   "Gratis kurs og redigeringsverktøy"
+  ],
+  "plan": [
+   "Skriv ditt første program",
+   "Lag et lite spill",
+   "Bygg en nettside",
+   "Publiser et prosjekt på nett"
+  ]
+ },
+ "drones": {
+  "n": "Droneflyging",
+  "d": "Fly, film ovenfra og race gjennom porter.",
+  "kit": [
+   "Minikameradrone",
+   "Ekstrabatterier"
+  ],
+  "plan": [
+   "Lær de lokale reglene",
+   "Hovre og land trygt",
+   "Film et kort klipp",
+   "Rediger en dronevideo"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomi",
+  "d": "Månen, planeter og galakser fra din egen bakgård.",
+  "kit": [
+   "Stjernekart-app",
+   "Kikkert 10x50",
+   "Nybynnerteleskop"
+  ],
+  "plan": [
+   "Finn fem stjernebilder",
+   "Se Jupiters måner",
+   "Studer Månens kratre",
+   "Bli med på en stjernekveld"
+  ]
+ },
+ "video-editing": {
+  "n": "Videoredigering",
+  "d": "Gjør klipp om til historier med musikk og kutt.",
+  "kit": [
+   "Gratis redigering (DaVinci, CapCut)",
+   "Mikrofon til stemme"
+  ],
+  "plan": [
+   "Kutt et 30-sekunders klipp",
+   "Legg til musikk og titler",
+   "Lag en reisevideo",
+   "Publiser en ferdig video"
+  ]
+ },
+ "guitar": {
+  "n": "Gitar",
+  "d": "Fra første grep til sanger rundt bålet.",
+  "kit": [
+   "Brukt akustisk gitar",
+   "Stemmeapparat og capostreng",
+   "Gitarprikker (plektre)"
+  ],
+  "plan": [
+   "Lær fire akkorder",
+   "Skift akkorder i rytme",
+   "Spill din første sang",
+   "Spill en sang for noen"
+  ]
+ },
+ "piano": {
+  "n": "Piano og keyboard",
+  "d": "Melodier, akkorder og musikken du alltid har villet spille.",
+  "kit": [
+   "61-tasters keyboard",
+   "Hodetelefoner",
+   "Læringsapp"
+  ],
+  "plan": [
+   "Lær notene på tangenter",
+   "Spill med begge hender",
+   "Spill et enkelt stykke",
+   "Lær en sang du elsker"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Liten, lystig og det raskeste instrumentet å spille sanger på.",
+  "kit": [
+   "Sopranukulele",
+   "Stemmeapparat"
+  ],
+  "plan": [
+   "Lær C, Am, F, G",
+   "Komp en rytme",
+   "Spill en hel sang",
+   "Syng mens du spiller"
+  ]
+ },
+ "singing": {
+  "n": "Sangkunst",
+  "d": "Pusteteknikk, tonehøyde og favorittsangene dine.",
+  "kit": [
+   "Gratis vokalapp",
+   "Mikrofon for opptak"
+  ],
+  "plan": [
+   "Lær pusteøvelser",
+   "Syng skalaer hver dag",
+   "Spill inn en sang",
+   "Syng på karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Trommer",
+  "d": "Rytme du kjenner i hele kroppen.",
+  "kit": [
+   "Øvingspad og stikker",
+   "Time eller el-trommesett senere"
+  ],
+  "plan": [
+   "Hold stikkene riktig",
+   "Spill et enkelt komp",
+   "Spill til en sang",
+   "Prøv et ekte sett i studio"
+  ]
+ },
+ "music-production": {
+  "n": "Musikkproduksjon",
+  "d": "Beats og låter på en bærbar PC, ingen instrumenter trengs.",
+  "kit": [
+   "Gratis DAW (GarageBand, LMMS)",
+   "Hodetelefoner",
+   "MIDI-keyboard"
+  ],
+  "plan": [
+   "Lag en 4-takters loop",
+   "Lag en full beat",
+   "Mikx et spor",
+   "Gi ut din første låt"
+  ]
+ },
+ "djing": {
+  "n": "DJing",
+  "d": "Mikx låter og hold liv i dansegulvet.",
+  "kit": [
+   "Gratis DJ-app",
+   "Nybegynnerkontroller"
+  ],
+  "plan": [
+   "Lær beatmatching",
+   "Mikx to låter",
+   "Spill inn en 20-minutters miks",
+   "Spill for venner"
+  ]
+ },
+ "running": {
+  "n": "Løping",
+  "d": "Den enkleste sporten: på med skoene og ut døra.",
+  "kit": [
+   "Løpesko",
+   "Gratis løpeapp"
+  ],
+  "plan": [
+   "Gå-løp i 20 minutter",
+   "Løp i 10 minutter uten pause",
+   "Løp 3 km",
+   "Løp en 5 km parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Sykling",
+  "d": "Sykle lenger enn du tror, i byen eller i marka.",
+  "kit": [
+   "Sykkel du har eller leiesykkel",
+   "Hjelm",
+   "Lys"
+  ],
+  "plan": [
+   "Sykle i 30 minutter",
+   "Planlegg en 20 km rute",
+   "Bli med på en felles tur",
+   "Sykle 50 km på en dag"
+  ]
+ },
+ "swimming": {
+  "n": "Svømming",
+  "d": "En helkroppstrening som er skånsom for leddene.",
+  "kit": [
+   "Badebillett",
+   "Svømmebriller og badehette"
+  ],
+  "plan": [
+   "Svøm 4 lengder",
+   "Lær pusteteknikk for brystsvømming eller crawl",
+   "Svøm 500 m",
+   "Svøm 1 km uten å stoppe"
+  ]
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Styrke, balanse og ro på én matte.",
+  "kit": [
+   "Yogamatte",
+   "Gratis videokurs"
+  ],
+  "plan": [
+   "Gjennomfør en 15-minutters økt",
+   "Hold planken i et minutt",
+   "Lær en solhilsen",
+   "Tren 20 av 30 dager"
+  ]
+ },
+ "climbing": {
+  "n": "Klatring",
+  "d": "Puslespill med hele kroppen på en klatrevegg.",
+  "kit": [
+   "Inngang og leiesko",
+   "Egne sko senere"
+  ],
+  "plan": [
+   "Prøv bouldering",
+   "Klatre fem enkle ruter",
+   "Lær å falle trygt",
+   "Fullfør en vanskeligere rute"
+  ]
+ },
+ "hiking": {
+  "n": "Fotturer",
+  "d": "Stier, utsikt og termos på toppen.",
+  "kit": [
+   "Behagelige sko",
+   "Dagssekk",
+   "Vannflaske"
+  ],
+  "plan": [
+   "Gå en 5 km sti",
+   "Planlegg en rute med en kartapp",
+   "Gå 12 km",
+   "Bli med på fottur med andre"
+  ]
+ },
+ "football": {
+  "n": "Fotball",
+  "d": "Verdens spill med venner etter jobb.",
+  "kit": [
+   "Ball",
+   "Sko"
+  ],
+  "plan": [
+   "Trix ballen 10 ganger",
+   "Bli med på en løkke- eller løkkekamp",
+   "Spill ukentlig i en måned",
+   "Bli med i et bedrifts- eller amatørlag"
+  ]
+ },
+ "basketball": {
+  "n": "Basketball",
+  "d": "Kast ballen alene eller spill 3x3 med venner.",
+  "kit": [
+   "Ball",
+   "Bane i nærheten"
+  ],
+  "plan": [
+   "Sett 20 straffekast",
+   "Lær legget",
+   "Spill en 3x3-kamp",
+   "Bli med på ukentlig spill"
+  ]
+ },
+ "tennis": {
+  "n": "Tennis",
+  "d": "En rask duell du kan spille hele livet.",
+  "kit": [
+   "Racket",
+   "Baller",
+   "Banetime"
+  ],
+  "plan": [
+   "Slå 20 forehand på rad",
+   "Lær å serve",
+   "Spill et sett",
+   "Bli med på klubblisten"
+  ]
+ },
+ "table-tennis": {
+  "n": "Bordtennis",
+  "d": "Raske reflekser, lite bord, mye gøy.",
+  "kit": [
+   "Padlepar og baller"
+  ],
+  "plan": [
+   "Spill ballen fram og tilbake 30 ganger",
+   "Lær topspin",
+   "Spill et fullt spill til 11",
+   "Spill på en klubbkveld"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skateboarding",
+  "d": "Balanse, triks og byen som lekeplass.",
+  "kit": [
+   "Komplett skateboard",
+   "Hjelm og beskyttelse"
+  ],
+  "plan": [
+   "Skyv fra og stopp trygt",
+   "Rull ned en slak bakke",
+   "Lær en ollie",
+   "Skate i en skatepark"
+  ]
+ },
+ "martial-arts": {
+  "n": "Kampsport",
+  "d": "Disiplin, form og selvforsvar.",
+  "kit": [
+   "Prøvetime",
+   "Drakt senere"
+  ],
+  "plan": [
+   "Ta en prøvetime",
+   "Lær en grunnleggende stivhet og bevegelser",
+   "Tren to ganger i uken",
+   "Bestå din første gradering"
+  ]
+ },
+ "dance": {
+  "n": "Dans",
+  "d": "Salsa, hiphop eller samtidsdans: beveg deg til musikken.",
+  "kit": [
+   "Prøvetime",
+   "Behagelige sko"
+  ],
+  "plan": [
+   "Ta en prøvetime",
+   "Lær et grunnleggende trinn",
+   "Dans en kort koreografi",
+   "Gå på en sosial danse kveld"
+  ]
+ },
+ "fishing": {
+  "n": "Fiske",
+  "d": "Stille morgener ved vannet og den første fangsten.",
+  "kit": [
+   "Stang og snelle-kombinasjon",
+   "Kroker og sluker",
+   "Fiskekort der det trengs"
+  ],
+  "plan": [
+   "Lær de lokale reglene",
+   "Knytt to knuter",
+   "Få din første fisk",
+   "Fisk på et nytt sted"
+  ]
+ },
+ "gardening": {
+  "n": "Balkong-dyrking",
+  "d": "Urter, tomater og blomster i potter.",
+  "kit": [
+   "Potter og jord",
+   "Frø",
+   "Vannkanne"
+  ],
+  "plan": [
+   "Så urter",
+   "Potte om småplanter",
+   "Gi gjødsel og beskjær",
+   "Høst inn dine første blader"
+  ]
+ },
+ "houseplants": {
+  "n": "Stueplanter",
+  "d": "Et grønt hjem og planter som vokser med deg.",
+  "kit": [
+   "To enkle planter",
+   "Potter og jord"
+  ],
+  "plan": [
+   "Velg enkle planter",
+   "Finn riktig lys",
+   "Ta en stikling",
+   "Potte om en plante"
+  ]
+ },
+ "birdwatching": {
+  "n": "Fuglekikking",
+  "d": "Lær deg fuglene rundt deg og få øye på sjeldne gjester.",
+  "kit": [
+   "Gratis fugle-ID-app",
+   "Kikkert 8x42"
+  ],
+  "plan": [
+   "Identifiser 5 fugler i nærheten av der du bor",
+   "Lær 3 sangmønstre",
+   "Besøk en park ved daggry",
+   "Nå 30 arter"
+  ]
+ },
+ "foraging": {
+  "n": "Soppsanking",
+  "d": "Skogsturer og kurver med sopp, med omhu.",
+  "kit": [
+   "Soppkurv og kniv",
+   "Soppbok"
+  ],
+  "plan": [
+   "Bli med en erfaren soppsanker",
+   "Lær 3 trygge arter",
+   "Finn ditt første soppsted",
+   "Tilbered det du er sikker på"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvaristikk",
+  "d": "En liten levende verden på hyllen din.",
+  "kit": [
+   "30-liters akvarium med filter",
+   "Planter og grus",
+   "Testsett"
+  ],
+  "plan": [
+   "Kjør inn akvariet",
+   "Tilsett planter",
+   "Sett inn dine første fisker",
+   "Hold en ukentlig vedlikeholdsrutine"
+  ]
+ },
+ "camping": {
+  "n": "Camping",
+  "d": "Netter under stjernene og morgenkaffe ved bålet.",
+  "kit": [
+   "Leie telt først",
+   "Sovepose",
+   "Hodelykt"
+  ],
+  "plan": [
+   "Sett opp teltet hjemme",
+   "Overnatt ute en natt i nærheten",
+   "Lag mat på primus",
+   "Ta en tur på to netter"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "En verdensomspennende skattejakt med telefonen.",
+  "kit": [
+   "Gratis geocaching-app"
+  ],
+  "plan": [
+   "Finn din første soke",
+   "Finn fem på en uke",
+   "Finn en puzzlescachen",
+   "Gjem din egen"
+  ]
+ },
+ "travel": {
+  "n": "Helgeturer",
+  "d": "Nye steder nær hjemmet, planlagt på en kveld.",
+  "kit": [
+   "Tog- eller bussbilletter",
+   "Kartapp"
+  ],
+  "plan": [
+   "Velg tre steder innen 3 timer",
+   "Planlegg en dagstur",
+   "Ta en overnattingstur",
+   "Lag en fotohistorie"
+  ]
+ },
+ "cooking": {
+  "n": "Matlaging",
+  "d": "Ekte mat fra bunnen av, bedre enn uteservering.",
+  "kit": [
+   "God kniv",
+   "Gratis oppskriftsapp"
+  ],
+  "plan": [
+   "Lag 3 enkle middager",
+   "Mestre én saus",
+   "Lag mat for venner",
+   "Lag en rett uten oppskrift"
+  ]
+ },
+ "baking": {
+  "n": "Baking",
+  "d": "Brød, kaker og kjeks som fyller hjemmet med god lukt.",
+  "kit": [
+   "Kjøkkenvekt",
+   "Stekebrett og bakepapir",
+   "Bakebolle"
+  ],
+  "plan": [
+   "Bak kjeks",
+   "Bak et brød",
+   "Lag en kake",
+   "Bak til et selskap"
+  ]
+ },
+ "sourdough": {
+  "n": "Surdeigsbrød",
+  "d": "Levende starter, treg deig og en sprø skorpe.",
+  "kit": [
+   "Norgesglass til surdeig",
+   "Mel",
+   "Hevekurv"
+  ],
+  "plan": [
+   "Dyrk en surdeigsstarter",
+   "Bak ditt første brød",
+   "Lær å forme deigen",
+   "Snitt et mønster"
+  ]
+ },
+ "coffee": {
+  "n": "Hjemmebarista",
+  "d": "Filterkaffe, stempelkanne eller espresso hjemme.",
+  "kit": [
+   "Drypptragt for filterkaffe",
+   "Håndkvern",
+   "Ferske bønner"
+  ],
+  "plan": [
+   "Brygg med filter",
+   "Finn riktig malingsgrad",
+   "Smak på tre ulike opprinnelser",
+   "Lag latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentering",
+  "d": "Kombucha, kimchi og syltede grønnsaker med levende kulturer.",
+  "kit": [
+   "Glasskrukker",
+   "Salt og krydder"
+  ],
+  "plan": [
+   "Lag surkål",
+   "Brygg kombucha",
+   "Lag kimchi",
+   "Del et glass med noen"
+  ]
+ },
+ "tea": {
+  "n": "Teseremoni",
+  "d": "Løsvekt-te, rolig brygging og indrefred.",
+  "kit": [
+   "Gaiwan eller tekanne",
+   "Tre tesorter å smake på"
+  ],
+  "plan": [
+   "Brygg grønn te riktig",
+   "Prøv oolong",
+   "Smak på en pu-erh",
+   "Arranger en kveld med te"
+  ]
+ },
+ "languages": {
+  "n": "Språklæring",
+  "d": "Et nytt språk åpner for nye mennesker og steder.",
+  "kit": [
+   "Gratis app (Duolingo, Anki)",
+   "Lærebok"
+  ],
+  "plan": [
+   "Lær 100 ord",
+   "Ha en 5-minutters prat",
+   "Se et program med undertekster",
+   "Snakk med en som har språket som morsmål"
+  ]
+ },
+ "reading": {
+  "n": "Lesing",
+  "d": "En bok i måneden, eller en måned i en bok.",
+  "kit": [
+   "Bibliotekkort",
+   "E-读者 etter hvert"
+  ],
+  "plan": [
+   "Les 20 sider om dagen",
+   "Fullfør én bok",
+   "Skriv en kort omtale",
+   "Bli med i en bokklubb"
+  ]
+ },
+ "history": {
+  "n": "Historie og slektsgransking",
+  "d": "Slektstreet ditt og historiene bak det.",
+  "kit": [
+   "Gratis nettsted for slektstre",
+   "Arkivforespørsler"
+  ],
+  "plan": [
+   "Spør slektninger om navn",
+   "Bygg tre generasjoner",
+   "Finn ett arkivdokument",
+   "Skriv en slektshistorie"
+  ]
+ },
+ "public-speaking": {
+  "n": "Offentlig talekunst",
+  "d": "Snakk tydelig og selvsikker foran folk.",
+  "kit": [
+   "Besøk en taleclub"
+  ],
+  "plan": [
+   "Ta opp en 2-minutters prat",
+   "Besøk en taleclub",
+   "Hold en kort tale",
+   "Snakk på et arrangement"
+  ]
+ },
+ "volunteering": {
+  "n": "Frivillig arbeid",
+  "d": "Hjelp andre og møt mennesker som bryr seg.",
+  "kit": [
+   "Ingenting å kjøpe"
+  ],
+  "plan": [
+   "Velg en sak",
+   "Bli med på ett arrangement",
+   "Hjelp ukentlig i en måned",
+   "Ta med en venn"
+  ]
+ },
+ "meditation": {
+  "n": "Meditasjon",
+  "d": "Ti stille minutter som endrer hele dagen.",
+  "kit": [
+   "Gratis app eller tidtaker"
+  ],
+  "plan": [
+   "Sitt i 5 minutter",
+   "Mediter 10 dager på rad",
+   "Prøv gående meditasjon",
+   "Sitt i 20 minutter"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Myntsamling",
+  "d": "Historie i hånden din, fra vekslepenger til antikke mynter.",
+  "kit": [
+   "Myntalbum",
+   "Forstørrelsesglass"
+  ],
+  "plan": [
+   "Sorter vekslepengene dine",
+   "Velg et tema",
+   "Besøk en myntmesse",
+   "Fullfør ett sett"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Frimerkesamling",
+  "d": "Små kunstverk fra alle land og epoker.",
+  "kit": [
+   "Innsettsbok",
+   "Frimerkespiss",
+   "Blandet pakke"
+  ],
+  "plan": [
+   "Sorter en blandet pakke",
+   "Velg et tema",
+   "Bytt med en samler",
+   "Fyll en side"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinylplater",
+  "d": "Musikk du kan holde i hånden, snu og lytte til fra start til slutt.",
+  "kit": [
+   "Inngangsnivå platespiller",
+   "To plater"
+  ],
+  "plan": [
+   "Sett opp platespilleren",
+   "Kjøp en brukt plate",
+   "Rengjør plater ordentlig",
+   "Besøk en platemesse"
+  ]
+ },
+ "cards": {
+  "n": "Samlekort",
+  "d": "Sport-, Pokémon- eller Magic-kort å samle på og bytte.",
+  "kit": [
+   "Startpakke eller startsett",
+   "Perm og plastlommer"
+  ],
+  "plan": [
+   "Åpne dine første pakker",
+   "Lær kortenes verdi",
+   "Bytt i en lokal butikk",
+   "Fullfør et sett"
+  ]
+ }
+}

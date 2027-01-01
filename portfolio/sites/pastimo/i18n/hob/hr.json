@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Šah",
+  "d": "Strategija i logika na 64 polja, online ili na pravoj ploči.",
+  "kit": [
+   "Šahovska ploča i figure",
+   "Šahovski sat"
+  ],
+  "plan": [
+   "Nauči kako se svaka figura kreće",
+   "Odigraj 5 partija protiv računala",
+   "Nauči dva otvaranja",
+   "Odigraj rangiranu partiju online"
+  ]
+ },
+ "board-games": {
+  "n": "Društvene igre",
+  "d": "Večeri s prijateljima uz stol: strateške, zabavne i kooperativne igre.",
+  "kit": [
+   "Jedna uvodna igra (Ticket to Ride, Carcassonne)",
+   "Zaštitne folije za kartice"
+  ],
+  "plan": [
+   "Pročitaj pravila naglas s prijateljima",
+   "Odigraj tri igre u jednoj večeri",
+   "Isprobaj kooperativnu igru",
+   "Organiziraj svoju prvu večer društvenih igara"
+  ]
+ },
+ "puzzles": {
+  "n": "Puzzleri",
+  "d": "Smirujuća slika koja se slaže dio po dio.",
+  "kit": [
+   "Puzzle od 500 dijelova",
+   "Podloga za puzzle"
+  ],
+  "plan": [
+   "Razvrstaj rubne dijelove",
+   "Složi okvir",
+   "Dnevno složi jedan blok u istoj boji",
+   "Uokviri ili zalijepi gotovu sliku"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Složi kocku, a zatim uči kako je složiti sve brže i brže.",
+  "kit": [
+   "Magnetska Rubikova kocka",
+   "Aplikacija s mjeračem vremena"
+  ],
+  "plan": [
+   "Nauči početničku metodu",
+   "Složi je bez bilješki",
+   "Spusti se ispod 2 minute",
+   "Nauči prve F2L trikove"
+  ]
+ },
+ "crosswords": {
+  "n": "Križaljke i logičke zagonetke",
+  "d": "Riječi, brojevi i logika: sudoku, križaljke, nonogrami.",
+  "kit": [
+   "Zbirka zagonetki",
+   "Dobra olovka"
+  ],
+  "plan": [
+   "Riješi jednu laku zagonetku dnevno",
+   "Isprobaj tri vrste zagonetki",
+   "Prijeđi na srednju razinu",
+   "Riješi tešku zagonetku bez nagovještaja"
+  ]
+ },
+ "video-games": {
+  "n": "Videoigre",
+  "d": "Priče, svjetovi i natjecanje na računalu, konzoli ili telefonu.",
+  "kit": [
+   "Besplatna igra za početak",
+   "Kontroler"
+  ],
+  "plan": [
+   "Odaberi igru prema raspoloženju",
+   "Završi prvo poglavlje",
+   "Zaigraj u co-op modu s prijateljem",
+   "Završi svoju prvu igru"
+  ]
+ },
+ "drawing": {
+  "n": "Crrtanje",
+  "d": "Olovka i papir: od škrabotina do pravih skica.",
+  "kit": [
+   "Blok za crtanje",
+   "Olovke HB-6B",
+   "Gumica i šiljilo"
+  ],
+  "plan": [
+   "Crrtaj jednostavne oblike svaki dan",
+   "Kopiraj jedan predmet iz stvarnog života",
+   "Nacrtaj lice u proporcijama",
+   "Ispuni dvostruku stranicu u bloku za crtanje"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarel",
+  "d": "Lagane, sjajne boje koje se prelijevaju na vlažnom papiru.",
+  "kit": [
+   "Boje, 12 nijansi",
+   "Dva kista",
+   "Papir od 300 g",
+   "Ljepljiva traka i posudica za vodu"
+  ],
+  "plan": [
+   "Vježbaj isprane tonove i prijelaze",
+   "Nacrtaj nebo u tri sloja",
+   "Naslikaj svoj prvi krajolik",
+   "Izradi čestitku kao poklon"
+  ]
+ },
+ "oil-painting": {
+  "n": "Slikanje uljem",
+  "d": "Bogate, spore boje koje možeš dorađivati danima.",
+  "kit": [
+   "Početni set uljanih boja",
+   "Kistovi i paletni nož",
+   "Slikarska platna na kartonu",
+   "Razrjeđivač bez mirisa"
+  ],
+  "plan": [
+   "Zamiješaj paletu boja",
+   "Naslikaj jednostavnu mrtvu prirodu",
+   "Isprobaj tehniku alla prima",
+   "Završi malu sliku za zid"
+  ]
+ },
+ "digital-art": {
+  "n": "Digitalna umjetnost",
+  "d": "Crtaj na tablet uređaju ili telefonu uz neograničeno vraćanje koraka.",
+  "kit": [
+   "Besplatna aplikacija (Krita, Ibis Paint)",
+   "Grafički tablet"
+  ],
+  "plan": [
+   "Nauči raditi sa slojevima i kistovima",
+   "Precrtaj i oboji fotografiju",
+   "Nacrtaj lik",
+   "Objavi gotov rad"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kaligrafija",
+  "d": "Lijepa slova pomoću kist-pera ili pera s umakanjem.",
+  "kit": [
+   "Kist-pera",
+   "Blok za vježbanje"
+  ],
+  "plan": [
+   "Vježbaj osnovne poteze",
+   "Napiši alfabet",
+   "Napiši citat",
+   "Ispiši čestitku ili poster"
+  ]
+ },
+ "photography": {
+  "n": "Fotografija",
+  "d": "Upoznaj svijet drugačije: svjetlost, kadar i trenuci.",
+  "kit": [
+   "Kamera tvog telefona",
+   "Stativ za telefon",
+   "Aplikacija za uređivanje"
+  ],
+  "plan": [
+   "Snimi 20 fotografija koristeći pravilo trećina",
+   "Uhvati zlatni sat",
+   "Uredi svojih pet najboljih fotografija",
+   "Napravi seriju od 9 fotografija"
+  ]
+ },
+ "film-photography": {
+  "n": "Filmska fotografija",
+  "d": "Spore fotografije: 36 snimaka i radost čekanja.",
+  "kit": [
+   "Rabljeni filmski fotoaparat",
+   "Role filma",
+   "Razvijanje"
+  ],
+  "plan": [
+   "Umetni svoju prvu rolu",
+   "Ispucaj cijelu rolu u tjedan dana",
+   "Daj film na razvijanje",
+   "Odaberi najbolji kadar za ispis"
+  ]
+ },
+ "pottery": {
+  "n": "Keramika",
+  "d": "Glinu u ruke: zdjelice, šalicu i stvari koje stvarno koristiš.",
+  "kit": [
+   "Probni sat u studiju",
+   "Glina koja se suši na zraku za rad kod kuće"
+  ],
+  "plan": [
+   "Posjeti probni sat",
+   "Izradi zdjelicu prstima",
+   "Centriraj glinu na lončarskom kolu",
+   "Glaziraj i ispeci svoju prvu šalicu"
+  ]
+ },
+ "sculpting": {
+  "n": "Skulpture od gline",
+  "d": "Figure i minijature od polimerne gline ili gline koja se suši na zraku.",
+  "kit": [
+   "Set polimerne gline",
+   "Alati za oblikovanje"
+  ],
+  "plan": [
+   "Oblikuj jednostavne likove",
+   "Napravi malu životinju",
+   "Ispeci i obojaj to",
+   "Napravi figuricu za poklon"
+  ]
+ },
+ "writing": {
+  "n": "Kreativno pisanje",
+  "d": "Priče, pjesme ili roman, stranicu po stranicu.",
+  "kit": [
+   "Bilježnica ili besplatna aplikacija",
+   "Knjiga o zanatu"
+  ],
+  "plan": [
+   "Piši 300 riječi dnevno",
+   "Dovrši priču na jednoj stranici",
+   "Prepiši je jednom",
+   "Podijeli je s jednim čitateljem"
+  ]
+ },
+ "journaling": {
+  "n": "Vođenje dnevnika",
+  "d": "Nekoliko linija dnevno koje ti čiste glavu.",
+  "kit": [
+   "Bilježnica",
+   "Olovka"
+  ],
+  "plan": [
+   "Napiši 3 retka svake večeri",
+   "Isprobaj popis zahvalnosti",
+   "Piši o jednom cilju",
+   "Pročitaj ponovno cijeli mjesec"
+  ]
+ },
+ "knitting": {
+  "n": "Pletenje",
+  "d": "Šalovi, kape i džemperi koje si sam/a izradio/la.",
+  "kit": [
+   "Igle 5 mm",
+   "Dvije klupke vune"
+  ],
+  "plan": [
+   "Nauči navlačenje petlji i pravo bod",
+   "Ispleti kvadrat",
+   "Nauči krivo bod",
+   "Dovrši šal"
+  ]
+ },
+ "crochet": {
+  "n": "Kukičanje",
+  "d": "Jedna kukica, beskrajni oblici: igračke, torbe, dekice.",
+  "kit": [
+   "Set kukica",
+   "Pamučna pređa"
+  ],
+  "plan": [
+   "Nauči lančić i obični x",
+   "Ispleti podmetač za čašu",
+   "Napravi baka-kvadrat",
+   "Dovrši malu igračku"
+  ]
+ },
+ "embroidery": {
+  "n": "Vez",
+  "d": "Slike koncem na tkanini, od jednostavnih do prekrasnih.",
+  "kit": [
+   "Obruč",
+   "Set konaca za vez",
+   "Tkanina i igle"
+  ],
+  "plan": [
+   "Nauči pet osnovnih bodova",
+   "Izvezi mali cvijet",
+   "Isprobaj uzorak",
+   "Uokviri svoj prvi rad"
+  ]
+ },
+ "sewing": {
+  "n": "Šivanje",
+  "d": "Popravi, prepravi i napravi svoju odjeću.",
+  "kit": [
+   "Osnovni set za šivanje",
+   "Tkanina",
+   "Rabljeni šivaći stroj"
+  ],
+  "plan": [
+   "Šivaj ravni šav",
+   "Skrati hlače",
+   "Napravi platnenu torbu",
+   "Šivaj jednostavan top"
+  ]
+ },
+ "woodworking": {
+  "n": "Obrada drva",
+  "d": "Police, kutije i namještaj od pravog drva.",
+  "kit": [
+   "Ručna pila",
+   "Stege",
+   "Brusni papir i ljepilo",
+   "Zaštitne naočale"
+  ],
+  "plan": [
+   "Nauči sigurno rezanje",
+   "Izgradi jednostavnu kutiju",
+   "Napravi policu",
+   "Završi uljem ili lakom"
+  ]
+ },
+ "woodcarving": {
+  "n": "Rezbarenje drva",
+  "d": "Nož, komad drva i žlica do vikenda.",
+  "kit": [
+   "Nož za rezbarenje",
+   "Blokovi lipe",
+   "Rukavica otporna na posjekotine"
+  ],
+  "plan": [
+   "Nauči siguran hvat",
+   "Izrezbari jednostavan oblik",
+   "Izrezbari žlicu",
+   "Završi uljem"
+  ]
+ },
+ "leathercraft": {
+  "n": "Izrada predmeta od kože",
+  "d": "Novčanici, remeni i etuiji koji traju godinama.",
+  "kit": [
+   "Početni set alata",
+   "Ostaci kože",
+   "Konac i igle"
+  ],
+  "plan": [
+   "Nauči sedlarski bod",
+   "Napravi privjesak za ključeve",
+   "Napravi etui za kartice",
+   "Izglačaj i završi rubove"
+  ]
+ },
+ "jewelry": {
+  "n": "Izrada nakita",
+  "d": "Narukvice, naušnice i ogrlice s perlicama i žicom.",
+  "kit": [
+   "Set kliješta",
+   "Perlice i komponente"
+  ],
+  "plan": [
+   "Napravi rastezljivu narukvicu",
+   "Nauči jednostavne omče",
+   "Napravi naušnice",
+   "Dizajniraj ogrlicu"
+  ]
+ },
+ "candle-making": {
+  "n": "Izrada svijeća",
+  "d": "Mirisne svijeće u staklenkama, napravljene u jednoj večeri.",
+  "kit": [
+   "Sojin vosak",
+   "Fitilji i staklenke",
+   "Mirisno ulje"
+  ],
+  "plan": [
+   "Napravi svoju prvu svijeću u staklenki",
+   "Isprobaj dva mirisa",
+   "Dodaj boju",
+   "Napravi set za poklon"
+  ]
+ },
+ "soap-making": {
+  "n": "Izrada sapuna",
+  "d": "Rastopi i izlij sapun s bojama i mirisima.",
+  "kit": [
+   "Baza za sapun",
+   "Kalupi",
+   "Boje i mirisi"
+  ],
+  "plan": [
+   "Napravi običan sapun",
+   "Dodaj boju i miris",
+   "Napravi višeslojni sapun",
+   "Zapakiraj poklon-set"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Kvadrat papira postaje ždral, kutija, zvijezda.",
+  "kit": [
+   "Origami papir"
+  ],
+  "plan": [
+   "Presavij ždrala",
+   "Presavij kutiju",
+   "Isprobaj modularni origami",
+   "Presavij vijenac od 20 komada"
+  ]
+ },
+ "scale-models": {
+  "n": "Maketarstvo",
+  "d": "Avioni, tenkovi i brodovi, lijepljeni i bojani ručno.",
+  "kit": [
+   "Početni model za sastavljanje",
+   "Nožići i ljepilo",
+   "Boje i kist"
+  ],
+  "plan": [
+   "Sastavi model bez lijepljenja",
+   "Oboji male dijelove",
+   "Isprobaj efekt istrošenosti (weathering)",
+   "Dovrši model za policu"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Slikanje minijatura",
+  "d": "Sitne figure, puno detalja: fantasy, sci-fi, povijest.",
+  "kit": [
+   "Početni set boja",
+   "Fini kistovi",
+   "Temeljna boja (primer)"
+  ],
+  "plan": [
+   "Nanemi temeljnu boju na figuru",
+   "Oboji osnovne tonove",
+   "Nauči tehnike sjenčanja (wash) i suhog kista",
+   "Dovrši figuru za izlaganje"
+  ]
+ },
+ "lego": {
+  "n": "LEGO slaganje",
+  "d": "Slaži setove ili vlastite kreacije, kockicu po kockicu.",
+  "kit": [
+   "Set srednje veličine",
+   "Kockice u rinfuzi"
+  ],
+  "plan": [
+   "Složi set prema uputama",
+   "Pretvori ga u nešto novo",
+   "Složi vlastitu scenu",
+   "Podijeli svoju kreaciju"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D printanje",
+  "d": "Printaj dijelove, igračke i popravke za dom.",
+  "kit": [
+   "Početni 3D printer",
+   "Kolut PLA plastike"
+  ],
+  "plan": [
+   "Isprintaj testni model",
+   "Isprintaj nešto korisno",
+   "Nauči podešavati postavke u programu za slicing",
+   "Dizajniraj i isprintaj vlastiti dio"
+  ]
+ },
+ "electronics": {
+  "n": "Elektronika i Arduino",
+  "d": "Treptajuće svjetiljke, senzori i mali roboti.",
+  "kit": [
+   "Arduino početni set",
+   "Lemilo"
+  ],
+  "plan": [
+   "Uključi LED diodu koja treperi",
+   "Očitaj vrijednost senzora",
+   "Napravi noćnu svjetiljku",
+   "Napravi mali projekt za dom"
+  ]
+ },
+ "programming": {
+  "n": "Programiranje",
+  "d": "Stvaraj igre, web-stranice i alate pomoću koda.",
+  "kit": [
+   "Besplatni tečaj i uređivač"
+  ],
+  "plan": [
+   "Napiši svoj prvi program",
+   "Napravi malu igru",
+   "Izradi web-stranicu",
+   "Objavi projekt na internetu"
+  ]
+ },
+ "drones": {
+  "n": "Letenje dronom",
+  "d": "Leti, snimaj iz zraka i utrkuj se kroz prepreke.",
+  "kit": [
+   "Mali kamerom opremljen dron",
+   "Rezervne baterije"
+  ],
+  "plan": [
+   "Prouči lokalna pravila",
+   "Lebdi i sleti sigurno",
+   "Snimi kratki videoisječak",
+   "Uredi zračni video"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomija",
+  "d": "Mjesec, planeti i galaksije iz vašeg dvorišta.",
+  "kit": [
+   "Aplikacija za zvjezdanu kartu",
+   "Dvogled 10x50",
+   "Početni teleskop"
+  ],
+  "plan": [
+   "Pronađi pet zviježđa",
+   "Vidi Jupiterove mjesece",
+   "Promatraj Mjesečeve kratere",
+   "Pridruži se okupljanju astronoma"
+  ]
+ },
+ "video-editing": {
+  "n": "Uređivanje videa",
+  "d": "Pretvori snimke u priče s glazbom i rezovima.",
+  "kit": [
+   "Besplatni uređivač (DaVinci, CapCut)",
+   "Mikrofon za glas"
+  ],
+  "plan": [
+   "Izreži isječak od 30 sekundi",
+   "Dodaj glazbu i natpise",
+   "Napravi video s putovanja",
+   "Objavi dovršeni video"
+  ]
+ },
+ "guitar": {
+  "n": "Gitara",
+  "d": "Od prvih akorda do pjesama uz vatru.",
+  "kit": [
+   "Rabljenja akustična gitara",
+   "Štimer i kapodaster",
+   "Trzalice"
+  ],
+  "plan": [
+   "Nauči četiri akorda",
+   "Mijenjaj akorde u ritmu",
+   "Odsviraj svoju prvu pjesmu",
+   "Odsviraj pjesmu nekome"
+  ]
+ },
+ "piano": {
+  "n": "Klavir i klavijature",
+  "d": "Melodije, akordi i glazba koju ste uvijek željeli svirati.",
+  "kit": [
+   "Klavijatura s 61 tipkom",
+   "Slušalice",
+   "Aplikacija za učenje"
+  ],
+  "plan": [
+   "Nauči note na tipkama",
+   "Sviraj s obje ruke",
+   "Odsviraj jednostavnu skladbu",
+   "Nauči pjesmu koju voliš"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Malo, zabavno i najbrže glazbalo za sviranje pjesama.",
+  "kit": [
+   "Sopranski ukulele",
+   "Štimer"
+  ],
+  "plan": [
+   "Nauči C, Am, F, G",
+   "Odradi ritam trzanja",
+   "Odsviraj cijelu pjesmu",
+   "Pjevaj dok sviraš"
+  ]
+ },
+ "singing": {
+  "n": "Pjevanje",
+  "d": "Disanje, ton i vaše omiljene pjesme.",
+  "kit": [
+   "Besplatna aplikacija za pjevanje",
+   "Mikrofon za snimanje"
+  ],
+  "plan": [
+   "Nauči vježbe disanja",
+   "Pjevaj ljestvice svakodnevno",
+   "Snimi pjesmu",
+   "Pjevaj na karaokama"
+  ]
+ },
+ "drums": {
+  "n": "Bubnjevi",
+  "d": "Ritam koji osjećaš cijelim tijelom.",
+  "kit": [
+   "Jastučić za vježbanje i palice",
+   "Lekcija ili elektronički bubnjevi kasnije"
+  ],
+  "plan": [
+   "Drži palice ispravno",
+   "Odsviraj osnovni ritam",
+   "Sviraj uz pjesmu",
+   "Isprobaj prave bubnjeve u studiju"
+  ]
+ },
+ "music-production": {
+  "n": "Glazbena produkcija",
+  "d": "Bitovi i trake na prijenosnom računalu, bez potrebe za instrumentom.",
+  "kit": [
+   "Besplatni DAW (GarageBand, LMMS)",
+   "Slušalice",
+   "MIDI klavijatura"
+  ],
+  "plan": [
+   "Napravi petlju od 4 mjere",
+   "Napravi cijeli beat",
+   "Miksaj traku",
+   "Izdaj svoju prvu traku"
+  ]
+ },
+ "djing": {
+  "n": "DJ-ing",
+  "d": "Miksaj trake i držite ekipu na podiju.",
+  "kit": [
+   "Besplatna DJ aplikacija",
+   "Početnički kontroler"
+  ],
+  "plan": [
+   "Nauči usklađivanje beatova",
+   "Miksaj dvije trake",
+   "Snimi miks od 20 minuta",
+   "Zasviraj za prijatelje"
+  ]
+ },
+ "running": {
+  "n": "Trčanje",
+  "d": "Najjednostavniji sport: tenisice na noge i van.",
+  "kit": [
+   "Tenisice za trčanje",
+   "Besplatna aplikacija za trčanje"
+  ],
+  "plan": [
+   "Hodaj-trči 20 minuta",
+   "Trči 10 minuta u komadu",
+   "Pretrči 3 km",
+   "Trči na 5 km parkrunu"
+  ]
+ },
+ "cycling": {
+  "n": "Biciklizam",
+  "d": "Vozite dalje nego što misliš, u gradu ili u prirodi.",
+  "kit": [
+   "Bicikl koji imaš ili iznajmljeni",
+   "Kaciga",
+   "Svjetla"
+  ],
+  "plan": [
+   "Vozi 30 minuta",
+   "Isplaniraj rutu od 20 km",
+   "Pridruži se grupnoj vožnji",
+   "Vozi 50 km u jednom danu"
+  ]
+ },
+ "swimming": {
+  "n": "Plivanje",
+  "d": "Trening cijelog tijela koji ne opterećuje zglobove.",
+  "kit": [
+   "Propusnica za bazen",
+   "Naočale i kapa"
+  ],
+  "plan": [
+   "Isplivaj 4 dužine",
+   "Nauči disanje za prsni stil",
+   "Isplivaj 500 m",
+   "Isplivaj 1 km bez stajanja"
+  ]
+ },
+ "yoga": {
+  "n": "Joga",
+  "d": "Snaga, ravnoteža i mir na jednoj prostirci.",
+  "kit": [
+   "Prostirka za jogu",
+   "Besplatni videotečajevi"
+  ],
+  "plan": [
+   "Odradi sat u trajanju od 15 minuta",
+   "Izdrži u planku minutu",
+   "Nauči pozdrav suncu",
+   "Vježbaj 20 dana od 30"
+  ]
+ },
+ "climbing": {
+  "n": "Penjanje",
+  "d": "Rješavanje zagonetki cijelim tijelom na umjetnoj stijeni.",
+  "kit": [
+   "Dnevna propusnica i najam cipela",
+   "Vlastite cipele kasnije"
+  ],
+  "plan": [
+   "Isprobaj bouldering",
+   "Popni se na pet lakih smjerova",
+   "Nauči sigurno padati",
+   "Završi teži smjer"
+  ]
+ },
+ "hiking": {
+  "n": "Planinarenje",
+  "d": "Staze, vidici i termosica na vrhu.",
+  "kit": [
+   "Udobne cipele",
+   "Mali ruksak",
+   "Bočica za vodu"
+  ],
+  "plan": [
+   "Prošeći stazom od 5 km",
+   "Isplaniraj rutu pomoću aplikacije s kartom",
+   "Planinari 12 km",
+   "Pridruži se grupnom izletu"
+  ]
+ },
+ "football": {
+  "n": "Nogomet",
+  "d": "Najvažnija sporedna stvar na svijetu s prijateljima nakon posla.",
+  "kit": [
+   "Lopta",
+   "Kopačke"
+  ],
+  "plan": [
+   "Žongliraj loptom 10 puta",
+   "Pridruži se haklu",
+   "Igraj tjedno mjesec dana",
+   "Pridruži se amaterskoj ligi"
+  ]
+ },
+ "basketball": {
+  "n": "Košarka",
+  "d": "Ubaci koju loptu na koš sam ili zaigraj 3x3 s prijateljima.",
+  "kit": [
+   "Lopta",
+   "Igralište u blizini"
+  ],
+  "plan": [
+   "Pogodi 20 slobodnih bacanja",
+   "Nauči polaganje",
+   "Odigraj utakmicu 3x3",
+   "Pridruži se redovnom terminu"
+  ]
+ },
+ "tennis": {
+  "n": "Tenis",
+  "d": "Brz duel koji možeš igrati cijeli život.",
+  "kit": [
+   "Requet",
+   "Loptice",
+   "Sat terena"
+  ],
+  "plan": [
+   "Udarite 20 forehanda zaredom",
+   "Nauči servisirati",
+   "Odigraj set",
+   "Pridruži se klupskoj ljestvici"
+  ]
+ },
+ "table-tennis": {
+  "n": "Stolni tenis",
+  "d": "Brzi refleksi, mali stol, velika zabava.",
+  "kit": [
+   "Par reketâ i loptice"
+  ],
+  "plan": [
+   "Razmijeni lopticu 30 puta",
+   "Nauči topspin",
+   "Odigraj cijelu igru do 11",
+   "Zaigraj na klupskoj večeri"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skateboarding",
+  "d": "Ravnoteža, trikovi i grad kao tvoj poligon.",
+  "kit": [
+   "Kompletan skateboard",
+   "Kaciga i štitnici"
+  ],
+  "plan": [
+   "Gurni se i zaustavi se sigurno",
+   "Spusti se niz blagu padinu",
+   "Nauči ollie",
+   "Vozi u skateparku"
+  ]
+ },
+ "martial-arts": {
+  "n": "Borilačke vještine",
+  "d": "Disciplina, kondicija i samoobrana.",
+  "kit": [
+   "Probni trening",
+   "Kimono kasnije"
+  ],
+  "plan": [
+   "Otiđi na probni trening",
+   "Nauči osnovni stav i kretnje",
+   "Treniraj dva puta tjedno",
+   "Položi svoj prvi pojas"
+  ]
+ },
+ "dance": {
+  "n": "Ples",
+  "d": "Salsa, hip-hop ili suvremeni: kreći se uz glazbu.",
+  "kit": [
+   "Probni sat",
+   "Udobne cipele"
+  ],
+  "plan": [
+   "Otiđi na probni sat",
+   "Nauči osnovni korak",
+   "Opleši kratku koreografiju",
+   "Idi na večer društvenog plesa"
+  ]
+ },
+ "fishing": {
+  "n": "Ribolov",
+  "d": "Tiha jutra uz vodu i prvi ulov.",
+  "kit": [
+   "Kombinacija štapa i role",
+   "Udice i varalice",
+   "Dozvola gdje je potrebna"
+  ],
+  "plan": [
+   "Saznaj lokalna pravila",
+   "Zaveži dva čvora",
+   "Ulovi svoju prvu ribu",
+   "Pecaj na novoj lokaciji"
+  ]
+ },
+ "gardening": {
+  "n": "Vrtlarenje na balkonu",
+  "d": "Začini, rajčice i cvijeće u teglama.",
+  "kit": [
+   "Tegle i zemlja",
+   "Sjeme",
+   "Kanticu za zalijevanje"
+  ],
+  "plan": [
+   "Posadi začine",
+   "Presadi sadnice",
+   "Prihrani i orezuj",
+   "Uberi svoje prve listove"
+  ]
+ },
+ "houseplants": {
+  "n": "Sobne biljke",
+  "d": "Zeleni dom i biljke koje rastu s tobom.",
+  "kit": [
+   "Dvije jednostavne biljke",
+   "Tegle i zemlja"
+  ],
+  "plan": [
+   "Odaberi jednostavne biljke",
+   "Pronađi pravo svjetlo",
+   "Uzmi reznicu",
+   "Presadi biljku"
+  ]
+ },
+ "birdwatching": {
+  "n": "Promatranje ptica",
+  "d": "Upoznaj ptice oko sebe i uoči rijetke posjetitelje.",
+  "kit": [
+   "Besplatna aplikacija za prepoznavanje ptica",
+   "Dvogled 8x42"
+  ],
+  "plan": [
+   "Prepoznaj 5 ptica u blizini doma",
+   "Nauči 3 glasa",
+   "Posjeti park u zoru",
+   "Doseigni 30 vrsta"
+  ]
+ },
+ "foraging": {
+  "n": "Branje gljiva",
+  "d": "Šumske šetnje i košare puno gljiva, uz oprez.",
+  "kit": [
+   "Košara i nožić",
+   "Vodič za prepoznavanje"
+  ],
+  "plan": [
+   "Idi s iskusnim beračem",
+   "Nauči 3 sigurne vrste",
+   "Pronađi svoje prvo mjesto",
+   "Skuhaj ono u što si siguran/na"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvarij",
+  "d": "Mali živi svijet na tvojoj polici.",
+  "kit": [
+   "Akvarij od 30 l s filterom",
+   "Biljke i šljunak",
+   "Set za testiranje vode"
+  ],
+  "plan": [
+   "Uspostavi biološku ravnotežu u akvariju",
+   "Dodaj biljke",
+   "Dodaj svoju prvu ribu",
+   "Održavaj tjednu rutinu brige"
+  ]
+ },
+ "camping": {
+  "n": "Kampiranje",
+  "d": "Noći pod zvijezdama i jutarnja kava uz vatru.",
+  "kit": [
+   "Prvo unajmi šator",
+   "Vreća za spavanje",
+   "Čeona lampa"
+  ],
+  "plan": [
+   "Postavi šator kod kuće",
+   "Kampiraj jednu noć u blizini",
+   "Kuhaj na kuhalu",
+   "Idi na dvodnevni izlet"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Svjetska potraga za blagom uz pomoć mobitela.",
+  "kit": [
+   "Besplatna geocaching aplikacija"
+  ],
+  "plan": [
+   "Pronađi svoj prvi sakriveni predmet",
+   "Pronađi pet komada u tjedan dana",
+   "Pronađi skrivenu zagonetku",
+   "Sakrij vlastiti predmet"
+  ]
+ },
+ "travel": {
+  "n": "Vikend putovanja",
+  "d": "Nova mjesta blizu doma, isplanirana u jednoj večeri.",
+  "kit": [
+   "Karte za vlak ili autobus",
+   "Aplikacija s kartama"
+  ],
+  "plan": [
+   "Odaberi tri mjesta unutar 3 sata vožnje",
+   "Isplaniraj jednodnevni izlet",
+   "Idi na putovanje s jednim noćenjem",
+   "Napravi foto-priču"
+  ]
+ },
+ "cooking": {
+  "n": "Kuhanje",
+  "d": "Pravi obroci odabranih sastojaka, bolji od dostave.",
+  "kit": [
+   "Dobar nož",
+   "Besplatna aplikacija s receptima"
+  ],
+  "plan": [
+   "Skuhaj 3 jednostavne večere",
+   "Svladaj jedan umak",
+   "Skuhaj za prijatelje",
+   "Napravi jelo bez recepta"
+  ]
+ },
+ "baking": {
+  "n": "Ppečenje kolača i kruha",
+  "d": "Kruh, kolači i keksi koji ispunjavaju dom prekrasnim mirisom.",
+  "kit": [
+   "Kuhinjska vaga",
+   "Lim za pečenje i papir",
+   "Posuda za miješanje"
+  ],
+  "plan": [
+   "Ispeci kekse",
+   "Ispeci štrucu kruha",
+   "Napravi tortu",
+   "Peci za zabavu"
+  ]
+ },
+ "sourdough": {
+  "n": "Kruh s kiselim tijestom",
+  "d": "Živi kvasac, sporo tijesto i hrskava kora.",
+  "kit": [
+   "Staklenka za kvasac",
+   "Brašno",
+   "Košara za dizanje tijesta"
+  ],
+  "plan": [
+   "Uzgoji kvasac",
+   "Ispeci svoju prvu štrucu",
+   "Nauči oblikovanje",
+   "Zareži uzorak"
+  ]
+ },
+ "coffee": {
+  "n": "Kućni barista",
+  "d": "Prelijevana kava, French press ili espresso kod kuće.",
+  "kit": [
+   "Lijevak za prelijevanje kave",
+   "Ručni mlinac",
+   "Svježa zrna kave"
+  ],
+  "plan": [
+   "Pripremi prelijevanu kavu",
+   "Podesi finoću mljevenja",
+   "Kušaj tri podrijetla",
+   "Napravi latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentacija",
+  "d": "Kombucha, kimchi i kiseli krastavci s živim kulturama.",
+  "kit": [
+   "Staklenke",
+   "Sol i začini"
+  ],
+  "plan": [
+   "Napravi kiseli kupus",
+   "Pripremi kombuchu",
+   "Napravi kimchi",
+   "Podijeli staklenku"
+  ]
+ },
+ "tea": {
+  "n": "Čajna ceremonija",
+  "d": "Čaj u rinfuzi, sporo pripremanje i mir.",
+  "kit": [
+   "Gaiwan ili čajnik",
+   "Tri čaja za kušanje"
+  ],
+  "plan": [
+   "Ispravno pripremi zeleni čaj",
+   "Probaj oolong",
+   "Kučaj pu-erh",
+   "Organiziraj večer čaja"
+  ]
+ },
+ "languages": {
+  "n": "Učenje jezika",
+  "d": "Novi jezik otvara nova lica i mjesta.",
+  "kit": [
+   "Besplatna aplikacija (Duolingo, Anki)",
+   "Udžbenik"
+  ],
+  "plan": [
+   "Nauči 100 riječi",
+   "Odradi 5-minutni razgovor",
+   "Pogledaj seriju s titlovima",
+   "Razgovaraj s izvornim govornikom"
+  ]
+ },
+ "reading": {
+  "n": "Čitanje",
+  "d": "Knjiga mjesečno ili mjesec u jednoj knjizi.",
+  "kit": [
+   "Knjižnična iskaznica",
+   "Čitač e-knjiga kasnije"
+  ],
+  "plan": [
+   "Čitaj 20 stranica dnevno",
+   "Dovrši jednu knjigu",
+   "Napiši kratku recenziju",
+   "Pridruži se čitateljskom klubu"
+  ]
+ },
+ "history": {
+  "n": "Povijest i genealogija",
+  "d": "Tvoje obiteljsko stablo i priče iza njega.",
+  "kit": [
+   "Besplatna stranica za obiteljsko stablo",
+   "Arhivski zahtjevi"
+  ],
+  "plan": [
+   "Pitaj rodbinu za imena",
+   "Složi tri generacije",
+   "Pronađi jedan arhivski zapis",
+   "Napiši obiteljsku priču"
+  ]
+ },
+ "public-speaking": {
+  "n": "Javno govorništvo",
+  "d": "Govori jasno i samouvjereno pred ljudima.",
+  "kit": [
+   "Posjeti govornički klub"
+  ],
+  "plan": [
+   "Snimi 2-minutni govor",
+   "Posjeti govornički klub",
+   "Održi kratki govor",
+   "Govori na nekom događaju"
+  ]
+ },
+ "volunteering": {
+  "n": "Volontiranje",
+  "d": "Pomozi drugima i upoznaj ljude kojima je stalo.",
+  "kit": [
+   "Ništa za kupiti"
+  ],
+  "plan": [
+   "Izaberi cilj ili udrugu",
+   "Sudjeluj na jednom događaju",
+   "Pomaži tjedno mjesec dana",
+   "Povedi prijatelja"
+  ]
+ },
+ "meditation": {
+  "n": "Meditacija",
+  "d": "Deset mirnih minuta koje mijenjaju cijeli dan.",
+  "kit": [
+   "Besplatna aplikacija ili štoperica"
+  ],
+  "plan": [
+   "Sjedi u miru 5 minuta",
+   "Meditiraj 10 dana zaredom",
+   "Isprobaj hodajuću meditaciju",
+   "Sjedi u miru 20 minuta"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Skupljanje kovanica",
+  "d": "Povijest u vašoj ruci, od sitniša iz džepa do antičkih kovanica.",
+  "kit": [
+   "Album za kovanice",
+   "Povećalo"
+  ],
+  "plan": [
+   "Razvrstaj sitniš iz džepa",
+   "Izaberi temu",
+   "Posjeti sajam kovanica",
+   "Dovrši jedan komplet"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Skupljanje maraka",
+  "d": "Mala umjetnička djela iz svake zemlje i ere.",
+  "kit": [
+   "Klser za marke",
+   "Pinceta za marke",
+   "Miješani paket"
+  ],
+  "plan": [
+   "Razvrstaj miješani paket",
+   "Izaberi temu",
+   "Razmijeni s kolecionarom",
+   "Ispuni jednu stranicu"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinilne ploče",
+  "d": "Glazba koju držiš, okrećeš i slušaš od početka do kraja.",
+  "kit": [
+   "Početni gramofon",
+   "Dvije ploče"
+  ],
+  "plan": [
+   "Postavi gramofon",
+   "Kupi rabljenu ploču",
+   "Pravilno očisti ploče",
+   "Posjeti sajam ploča"
+  ]
+ },
+ "cards": {
+  "n": "Kolekcionarske kartice",
+  "d": "Sportske, Pokémon ili Magic kartice za skupljanje i razmjenu.",
+  "kit": [
+   "Početni špil ili paketići",
+   "Registrator i košuljice"
+  ],
+  "plan": [
+   "Otvorite svoje prve paketiće",
+   "Nauči vrijednosti kartica",
+   "Mjenjaj se u lokalnoj trgovini",
+   "Dovrši set"
+  ]
+ }
+}

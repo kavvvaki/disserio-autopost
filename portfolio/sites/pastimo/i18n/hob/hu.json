@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Sakk",
+  "d": "Stratégia és logika 64 mezőn, online vagy egy igazi táblán.",
+  "kit": [
+   "Sakkkészlet",
+   "Sakkóra"
+  ],
+  "plan": [
+   "Ismerd meg az egyes figurák lépéseit",
+   "Játszd le 5 partit a gép ellen",
+   "Tanulj meg két megnyitást",
+   "Játszd le az első rangsorolt meccsed online"
+  ]
+ },
+ "board-games": {
+  "n": "Társasjátékok",
+  "d": "Esték barátokkal az asztal körül: stratégiai, parti- és kooperatív játékok.",
+  "kit": [
+   "Egy belépő szintű játék (Ticket to Ride, Carcassonne)",
+   "Kártyavédő fóliák"
+  ],
+  "plan": [
+   "Olvassátok el a szabályokat hangosan a barátokkal",
+   "Játszatok le három játékot egy este alatt",
+   "Próbálj ki egy kooperatív játékot",
+   "Rendezd meg az első társasjátékos estédet"
+  ]
+ },
+ "puzzles": {
+  "n": "Kirakók",
+  "d": "Egy nyugodt kép, ami darabról darabra áll össze.",
+  "kit": [
+   "500 darabos kirakó",
+   "Kirakós alátét"
+  ],
+  "plan": [
+   "Válogasd szét a szélső darabokat",
+   "Rakd ki a keretet",
+   "Complettálj naponta egy színblokkot",
+   "Keretezd be vagy ragaszd össze a kész képet"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Oldd meg a kockát, aztán gyakorold egyre gyorsabban.",
+  "kit": [
+   "Mágneses gyorsasági Rubik-kocka",
+   "Időmérő app"
+  ],
+  "plan": [
+   "Tanuld meg a kezdő módszert",
+   "Oldd meg segédlet nélkül",
+   "Menj 2 perc alá",
+   "Tanuld meg az első F2L trükköt"
+  ]
+ },
+ "crosswords": {
+  "n": "Rejtvények és logikai feladatok",
+  "d": "Szavak, számok és logika: suduko, keresztrejtvény, nonogram.",
+  "kit": [
+   "Feladványkönyv",
+   "Jó ceruza"
+  ],
+  "plan": [
+   "Oldj meg naponta egy könnyű feladványt",
+   "Próbálj ki háromféle feladványt",
+   "Lépj át a közepes szintre",
+   "Oldj meg egy nehezet tippek nélkül"
+  ]
+ },
+ "video-games": {
+  "n": "Videójátékok",
+  "d": "Történetek, világok és kihívások PC-n, konzolon vagy telefonon.",
+  "kit": [
+   "Egy ingyenes játék indításként",
+   "Kontroller"
+  ],
+  "plan": [
+   "Válassz játékot a hangulatodhoz",
+   "Játsszd végig az első fejezetet",
+   "Játszatok co-op módban egy baráttal",
+   "Játssz végig az első játékodat"
+  ]
+ },
+ "drawing": {
+  "n": "Rajzolás",
+  "d": "Ceruza és papír: a firkálástól az igazi vázlatokig.",
+  "kit": [
+   "Vázlatfüzet",
+   "HB–6B ceruzák",
+   "Radír és hegyező"
+  ],
+  "plan": [
+   "Rajzolj egyszerű formákat minden nap",
+   "Másolj le egy tárgyat a Valóságból",
+   "Rajzolj le egy arcot arányosan",
+   "Tölts tele egy vázlatfüzet-oldalt"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarell",
+  "d": "Könnyed, ragyogó színek, amelyek a nedves papíron összefolynak.",
+  "kit": [
+   "Festék, 12 szín",
+   "Két ecset",
+   "300 g-os papír",
+   "Maszkolószalag és vizesedény"
+  ],
+  "plan": [
+   "Gyakorold a lazúrt és az átmeneteket",
+   "Festj meg egy eget három rétegben",
+   "Festd meg az első tájképedet",
+   "Készíts egy képeslapot ajándékba"
+  ]
+ },
+ "oil-painting": {
+  "n": "Olajfestés",
+  "d": "Gazdag, lassan száradó festék, amit napokig alakíthatsz.",
+  "kit": [
+   "Kezdő olajfesték készlet",
+   "Ecsetek és festőkést",
+   "Festővászon lapok",
+   "Szagtalan hígító"
+  ],
+  "plan": [
+   "Keverj ki egy színtáblázatot",
+   "Fests meg egy egyszerű csendéletet",
+   "Próbáld ki az alla prima festést",
+   "Fejezz be egy kisebb képet a falra"
+  ]
+ },
+ "digital-art": {
+  "n": "Digitális művészet",
+  "d": "Rajzolj tableten vagy telefonon végtelen visszavonási lehetőséggel.",
+  "kit": [
+   "Ingyenes app (Krita, Ibis Paint)",
+   "Rajztábla"
+  ],
+  "plan": [
+   "Tanuld meg a rétegek és ecsetek használatát",
+   "Rajzolj át és színezz újra egy fotót",
+   "Rajzolj meg egy karaktert",
+   "Posztold ki a kész alkotásodat"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kalligráfia",
+  "d": "Gyönyörű betűk ecsetfilccel vagy mártogatós tollal.",
+  "kit": [
+   "Ecsetfilcek",
+   "Gyakorlótömb"
+  ],
+  "plan": [
+   "Gyakorold az alapmozdulatokat",
+   "Írd le az ábécét",
+   "Írj le egy idézetet",
+   "Készíts feliratos képeslapot vagy posztert"
+  ]
+ },
+ "photography": {
+  "n": "Fotózás",
+  "d": "Lásd meg a világot másképp: fények, kompozíció és pillanatok.",
+  "kit": [
+   "A telefonod kamerája",
+   "Telefontartó állvány",
+   "Képszerkesztő app"
+  ],
+  "plan": [
+   "Készíts 20 fotót a harmadolás szabálya szerint",
+   "Kapd el az aranyórát",
+   "Szerkeszd meg a legszebb ötöt",
+   "Készíts egy 9 fotóból álló sorozatot"
+  ]
+ },
+ "film-photography": {
+  "n": "Analóg fotózás",
+  "d": "Lassú fotózás: 36 képkocka és a várakozás öröme.",
+  "kit": [
+   "Használt analóg fényképezőgép",
+   "Filmtekercsek",
+   "Előhívás"
+  ],
+  "plan": [
+   "Fűzd be az első tekercs filmdet",
+   "Lőjj el egy egész tekercset egy hét alatt",
+   "Hívasd elő",
+   "Válaszd ki a legjobb képkockát a kinagyításhoz"
+  ]
+ },
+ "pottery": {
+  "n": "Kerámia készítés",
+  "d": "Agyag a kezedben: tálak, bögrék és dolgok, amiket ténylegesen használsz.",
+  "kit": [
+   "Próbaóra egy stúdióban",
+   "Levegőn száradó agyag otthoni kipróbálásra"
+  ],
+  "plan": [
+   "Menj el egy próbaórára",
+   "Készíts egy csipkedett tálkát",
+   "Központosítsd az agyagot a korongon",
+   "Mázazd be és égesd ki az első bögrédet"
+  ]
+ },
+ "sculpting": {
+  "n": "Agyagszobrászat",
+  "d": "Figurák és miniatúrák polimerből vagy levegőn száradó agyagból.",
+  "kit": [
+   "Polimer agyag készlet",
+   "Szobrász szerszámok"
+  ],
+  "plan": [
+   "Egyszerű formák formázása",
+   "Készíts egy kis állatot",
+   "Süsd meg és fesd le",
+   "Készíts egy figurát ajándékba"
+  ]
+ },
+ "writing": {
+  "n": "Kreatív írás",
+  "d": "Történetek, versek vagy egy regény, oldalanként haladva.",
+  "kit": [
+   "Füzet vagy ingyenes app",
+   "Könyv az írásról"
+  ],
+  "plan": [
+   "Írj napi 300 szót",
+   "Fejezz be egy egyoldalas történetet",
+   "Írd át egyszer",
+   "Oszd meg egy olvasóval"
+  ]
+ },
+ "journaling": {
+  "n": "Naplóírás",
+  "d": "Néhány sor nap végén, ami tisztítja a fejed.",
+  "kit": [
+   "Füzet",
+   "Toll"
+  ],
+  "plan": [
+   "Írj 3 sort minden este",
+   "Próbáld ki a hála-listát",
+   "Írj egy célodról",
+   "Ovasd át a hónapot"
+  ]
+ },
+ "knitting": {
+  "n": "Kötés",
+  "d": "Sálak, sapkák és pulóverek, amiket magad készítettél.",
+  "kit": [
+   "5 mm-es tűk",
+   "Két gombolyag fonal"
+  ],
+  "plan": [
+   "Tanuld meg a sima kötést és a kezdést",
+   "Köss egy négyzetet",
+   "Tanuld meg a fordított szemet",
+   "Fejezz be egy sálat"
+  ]
+ },
+ "crochet": {
+  "n": "Horgolás",
+  "d": "Egy tű, végtelen forma: játékok, táskák, takarók.",
+  "kit": [
+   "Horgolótű készlet",
+   "Pamutfonal"
+  ],
+  "plan": [
+   "Tanuld meg a láncszemet és a rövidpálcát",
+   "Horgolj egy poháralátétet",
+   "Készíts egy nagymama-négyzetet",
+   "Fejezz be egy kis játékot"
+  ]
+ },
+ "embroidery": {
+  "n": "Hímzés",
+  "d": "Képek varrása anyagra, az egyszerűtől a lenyűgözőig.",
+  "kit": [
+   "Hímzőkeret",
+   "Hímzőfonal készlet",
+   "Anyag és tűk"
+  ],
+  "plan": [
+   "Tanuld meg az öt alapöltést",
+   "Hímezz ki egy kis virágot",
+   "Próbálj ki egy mintát",
+   "Keretezd be az első műved"
+  ]
+ },
+ "sewing": {
+  "n": "Varrás",
+  "d": "Javíts, alakíts át és készíts saját ruhákat.",
+  "kit": [
+   "Alap varrókészlet",
+   "Anyag",
+   "Használt varrógép"
+  ],
+  "plan": [
+   "Varrj egy egyenes varratot",
+   "Hajts fel egy nadrágot",
+   "Készíts egy vászontáskát",
+   "Varrj egy egyszerű felsőt"
+  ]
+ },
+ "woodworking": {
+  "n": "Asztalosmunka",
+  "d": "Polcok, dobozok és bútorok igazi fából.",
+  "kit": [
+   "Kézi fűrész",
+   "Szorítók",
+   "Csiszolópapír és ragasztó",
+   "Védőszemüveg"
+  ],
+  "plan": [
+   "Tanuld meg a biztonságos vágást",
+   "Építs egy egyszerű dobozt",
+   "Készíts egy polcot",
+   "Kezeld le olajjal vagy lakkal"
+  ]
+ },
+ "woodcarving": {
+  "n": "Fafaragás",
+  "d": "Egy kés, egy fadarab és egy kanál a hétvégére.",
+  "kit": [
+   "Faragókés",
+   "Hársfa tömbök",
+   "Vágásbiztos kesztyű"
+  ],
+  "plan": [
+   "Tanuld meg a biztonságos fogást",
+   "Faragj ki egy egyszerű formát",
+   "Faragj egy kanalat",
+   "Kezeld le olajjal"
+  ]
+ },
+ "leathercraft": {
+  "n": "Bőrdíszművesség",
+  "d": "Pénztárcák, övek és tokok, amik évekig tartanak.",
+  "kit": [
+   "Kezdő szerszámkészlet",
+   "Bőrhulladékok",
+   "Cérna és tűk"
+  ],
+  "plan": [
+   "Tanuld meg az nyereges öltést",
+   "Készíts egy kulcstartót",
+   "Készíts egy kártyatartót",
+   "Polírozd és zárd le a széleket"
+  ]
+ },
+ "jewelry": {
+  "n": "Ékszerkészítés",
+  "d": "Karkötők, fülbevalók és nyakláncok gyöngyökkel és dróttal.",
+  "kit": [
+   "Fogókészlet",
+   "Gyöngyök és alkatrészek"
+  ],
+  "plan": [
+   "Készíts egy gumis karkötőt",
+   "Tanuld meg az egyszerű hurkokat",
+   "Készíts fülbevalót",
+   "Tervezz meg egy nyakláncot"
+  ]
+ },
+ "candle-making": {
+  "n": "Gyertyakészítés",
+  "d": "Illatos gyertyák üvegben, egyeste alatt elkészülnek.",
+  "kit": [
+   "Szójaviasz",
+   "Kanócok és üvegek",
+   "Illóolaj"
+  ],
+  "plan": [
+   "Készítsd el az első üveges gyertyádat",
+   "Próbálj ki két illatot",
+   "Adj hozzá színt",
+   "Készíts egy szettet ajándékba"
+  ]
+ },
+ "soap-making": {
+  "n": "Szappankészítés",
+  "d": "Olvaszd-és-öntsd szappan színekkel és illatokkal.",
+  "kit": [
+   "Szappan alap",
+   "Formák",
+   "Színek és illatok"
+  ],
+  "plan": [
+   "Készíts egy sima tömböt",
+   "Adj hozzá színt és illatot",
+   "Készíts réteges szappant",
+   "Csomagolj össze egy ajándékszettet"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Egy papírlapból daru, doboz vagy csillag lesz.",
+  "kit": [
+   "Origami papír"
+  ],
+  "plan": [
+   "Hajts meg egy darut",
+   "Hajts meg egy dobozt",
+   "Próbáld ki a moduláris origamit",
+   "Hajtogass ki egy 20 darabos füzért"
+  ]
+ },
+ "scale-models": {
+  "n": "Makettezés",
+  "d": "Repülők, tankok és hajók, kézzel ragasztva és festve.",
+  "kit": [
+   "Kezdő modellépítő szett",
+   "Vágó és ragasztó",
+   "Festékek és ecset"
+  ],
+  "plan": [
+   "Építs meg egy ragasztó nélkül összenyomható modellt",
+   "Fess ki apró alkatrészeket",
+   "Próbáld ki az elhasználódás hatásait (weathering)",
+   "Fejezz be egy modellt a polcra"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Miniatúrafestés",
+  "d": "Apró figurák, hatalmas részletek: fantasy, sci-fi, történelem.",
+  "kit": [
+   "Kezdő festékkészlet",
+   "Finom ecsetek",
+   "Alapozó"
+  ],
+  "plan": [
+   "Alapozz le egy figurát",
+   "Vidd fel az alapszíneket",
+   "Tanuld meg a wash és dry-brush technikát",
+   "Fejezz be egy kiállítási figurát"
+  ]
+ },
+ "lego": {
+  "n": "LEGO-építés",
+  "d": "Építs készleteket vagy saját alkotásokat, tégláról téglára.",
+  "kit": [
+   "Egy közepes méretű készlet",
+   "Alapkocka csomag"
+  ],
+  "plan": [
+   "Építs meg egy szettet a kézikönyv alapján",
+   "Építsd át valami újjá",
+   "Építsd meg a saját jeleneted",
+   "Oszd meg az alkotásodat"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D nyomtatás",
+  "d": "Nyomtass alkatrészeket, játékokat és otthoni segédeszközöket.",
+  "kit": [
+   "Belépő szintű 3D nyomtató",
+   "PLA izzószál tekercs"
+  ],
+  "plan": [
+   "Nyomtass ki egy tesztmodellt",
+   "Nyomtass valami hasznosat",
+   "Tanuld meg a saját beállítások szeletelését (slicing)",
+   "Tvezess és nyomtass ki egy saját alkatrészt"
+  ]
+ },
+ "electronics": {
+  "n": "Elektronika és Arduino",
+  "d": "Villogó fények, szenzorok és kis robotok.",
+  "kit": [
+   "Arduino kezdőkészlet",
+   "Forrasztópáka"
+  ],
+  "plan": [
+   "Villogtass meg egy LED-et",
+   "Olvass le egy szenzort",
+   "Építs egy éjjeli fényt",
+   "Készíts egy kis otthoni projektet"
+  ]
+ },
+ "programming": {
+  "n": "Programozás",
+  "d": "Készíts játékokat, weboldalakat és eszközöket kóddal.",
+  "kit": [
+   "Ingyenes tanfolyam és szerkesztő"
+  ],
+  "plan": [
+   "Írd meg az első programodat",
+   "Készíts egy kis játékot",
+   "Építs egy weboldalt",
+   "Publikálj egy projektet online"
+  ]
+ },
+ "drones": {
+  "n": "Drónozás",
+  "d": "Repülj, filmezz fentről és versenyezz a kapuk között.",
+  "kit": [
+   "Mini kamerás drón",
+   "Tartalék akkumulátorok"
+  ],
+  "plan": [
+   "Ismerd meg a helyi szabályokat",
+   "Lebegj és szállj le biztonságosan",
+   "Filmezz le egy rövid klipet",
+   "Vágj meg egy légi videót"
+  ]
+ },
+ "astronomy": {
+  "n": "Csillagászat",
+  "d": "A Hold, a bolygók és a galaxisok a hátsó udvarból.",
+  "kit": [
+   "Csillagtérkép alkalmazás",
+   "10x50-es távcső",
+   "Kezdő távcső (teleszkóp)"
+  ],
+  "plan": [
+   "Találj meg öt csillagképet",
+   "Nézd meg a Jupiter holdjait",
+   "Figyeld meg a Hold krátereit",
+   "Csatlakozz egy csillagászati találkozóhoz"
+  ]
+ },
+ "video-editing": {
+  "n": "Videószerkesztés",
+  "d": "Alakíts klipjeket történetekké zenével és vágásokkal.",
+  "kit": [
+   "Ingyenes szerkesztő (DaVinci, CapCut)",
+   "Mikrofon a hanghoz"
+  ],
+  "plan": [
+   "Vágj meg egy 30 másodperces klipet",
+   "Adj hozzá zenét és feliratokat",
+   "Készíts egy utazós videót",
+   "Tegyél közzé egy kész videót"
+  ]
+ },
+ "guitar": {
+  "n": "Gitár",
+  "d": "Az első akkordoktól a tábortűz melletti dalokig.",
+  "kit": [
+   "Használt akusztikus gitár",
+   "Hangológép és capodastro",
+   "Pikkmek (pengetők)"
+  ],
+  "plan": [
+   "Tanulj meg négy akkordot",
+   "Válts akkordot ritmusra",
+   "Játszd el az első dalodat",
+   "Játssz el egy dalt valakinek"
+  ]
+ },
+ "piano": {
+  "n": "Zongora és szintetizátor",
+  "d": "Dallamok, akkordok és a zene, amit mindig is játszani akartál.",
+  "kit": [
+   "61 billentyűs szintetizátor",
+   "Fejhallgató",
+   "Tanulóalkalmazás"
+  ],
+  "plan": [
+   "Ismerd meg a billentyűk hangjait",
+   "Játssz mindkét kezeddel",
+   "Játssz el egy egyszerű darabot",
+   "Tanulj meg egy kedvenc dalt"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulelé",
+  "d": "Kicsi, vidám és a leggyorsabb hangszer dalok előadásához.",
+  "kit": [
+   "Szoprán ukulelé",
+   "Hangológép"
+  ],
+  "plan": [
+   "Tanuld meg a C, Am, F, G akkordokat",
+   "Pengess egy ritmust",
+   "Játssz el egy teljes dalt",
+   "Énekelj játék közben"
+  ]
+ },
+ "singing": {
+  "n": "Éneklés",
+  "d": "Légzés, hangmagasság és a kedvenc dalaid.",
+  "kit": [
+   "Ingyenes énekes alkalmazás",
+   "Mikrofon a felvételhez"
+  ],
+  "plan": [
+   "Tanulj légzőgyakorlatokat",
+   "Énekelj skálákat naponta",
+   "Vegyél fel egy dalt",
+   "Énekelj karaokéban"
+  ]
+ },
+ "drums": {
+  "n": "Dob",
+  "d": "Ritmus, amit az egész testedben érzel.",
+  "kit": [
+   "Gyakorló pad és verők",
+   "Lecke vagy e-dobkészlet később"
+  ],
+  "plan": [
+   "Tartsd helyesen a verőket",
+   "Játssz le egy alaprítmust",
+   "Játssz együtt egy dallal",
+   "Próbálj ki egy igazi dobszettet egy stúdióban"
+  ]
+ },
+ "music-production": {
+  "n": "Zenei producerkedés",
+  "d": "Ütemek és zeneszámok laptopon, hangszer nélkül.",
+  "kit": [
+   "Ingyenes DAW (GarageBand, LMMS)",
+   "Fejhallgató",
+   "MIDI billentyűzet"
+  ],
+  "plan": [
+   "Készíts egy 4 ütemes loopot",
+   "Teljes ütem készítése",
+   "Szám keverése",
+   "Add ki az első számodat"
+  ]
+ },
+ "djing": {
+  "n": "DJ-zés",
+  "d": "Keverj számokat, és tartsd lázban a közönséget.",
+  "kit": [
+   "Ingyenes DJ alkalmazás",
+   "Belépő szintű kontroller"
+  ],
+  "plan": [
+   "Beatmatching (ütemigazítás) tanulása",
+   "Két szám összeverése",
+   "20 perces mix rögzítése",
+   "Játssz a barátoknak"
+  ]
+ },
+ "running": {
+  "n": "Futás",
+  "d": "A legegyszerűbb sport: cipő fel, és irány ki a szabadba.",
+  "kit": [
+   "Futócipő",
+   "Ingyenes futóalkalmazás"
+  ],
+  "plan": [
+   "20 perc séta-futás",
+   "10 perc folyamatos futás",
+   "3 km futás",
+   "Egy 5 km-es parkrun teljesítése"
+  ]
+ },
+ "cycling": {
+  "n": "Kerékpározás",
+  "d": "Tekarj többet, mint gondolnád, a városban vagy a hegyekben.",
+  "kit": [
+   "Meglévő vagy bérelt kerékpár",
+   "Bukósisak",
+   "Lámpák"
+  ],
+  "plan": [
+   "30 perc tekerés",
+   "Egy 20 km-es útvonal megtervezése",
+   "Csatlakozás egy közös tekeréshez",
+   "50 km egy nap alatt"
+  ]
+ },
+ "swimming": {
+  "n": "Úszás",
+  "d": "Teljes testet átmozgató edzés, ami kíméli az ízületeket.",
+  "kit": [
+   "Uszodabérlet",
+   "Úszószemüveg és sapka"
+  ],
+  "plan": [
+   "4 hossz leúszása",
+   "Mell- vagy gyorsúszás légzéstechnika elsajátítása",
+   "500 m úszás",
+   "1 km úszás megállás nélkül"
+  ]
+ },
+ "yoga": {
+  "n": "Jóga",
+  "d": "Erő, egyensúly és nyugalom egyetlen matracon.",
+  "kit": [
+   "Jógamatrac",
+   "Ingyenes videós órák"
+  ],
+  "plan": [
+   "15 perces óra elvégzése",
+   "Plank (alkartámasz) kitartása egy percig",
+   "Napüdvözlet elsajátítása",
+   "Gyakorlás 20 napon át"
+  ]
+ },
+ "climbing": {
+  "n": "Falmászás",
+  "d": "Rejtvényfejtés az egész testtel egy mászófalon.",
+  "kit": [
+   "Napijegy és mászócipő bérlés",
+   "Saját cipő később"
+  ],
+  "plan": [
+   "Boulderezés kipróbálása",
+   "Öt könnyű út megmászása",
+   "Biztonságos esés tanulása",
+   "Egy nehezebb út teljesítése"
+  ]
+ },
+ "hiking": {
+  "n": "Túrázás",
+  "d": "Ösvények, kilátás és egy termosz tea a csúcson.",
+  "kit": [
+   "Kényelmes cipő",
+   "Hátizsák",
+   "Kulacs"
+  ],
+  "plan": [
+   "5 km-es ösvény bejárása",
+   "Útvonaltervezés térképalkalmazással",
+   "12 km-es túra",
+   "Csatlakozás egy közös túrához"
+  ]
+ },
+ "football": {
+  "n": "Foci",
+  "d": "A világ legnépszerűbb játéka a haverokkal munka után.",
+  "kit": [
+   "Labda",
+   "Cipő"
+  ],
+  "plan": [
+   "Dekázás 10-szer",
+   "Csatlakozás egy rögtönzött meccshez",
+   "Játssz hetente egy hónapon át",
+   "Csatlakozás egy amatőr bajnoksághoz"
+  ]
+ },
+ "basketball": {
+  "n": "Kosárlabda",
+  "d": "Dobj kosárra egyedül, vagy tolj egy 3x3-at a barátokkal.",
+  "kit": [
+   "Labda",
+   "Közeli pálya"
+  ],
+  "plan": [
+   "20 büntetődobás bedobása",
+   "Ziccer tanulása",
+   "Egy 3x3-as meccs lejátszása",
+   "Csatlakozás egy heti játékhoz"
+  ]
+ },
+ "tennis": {
+  "n": "Tenisz",
+  "d": "Pörgős párbaj, amit egész életedben játszhatsz.",
+  "kit": [
+   "Ütő",
+   "Labdák",
+   "Pályabérlés egy órára"
+  ],
+  "plan": [
+   "20 tenyeres ütés egymás után",
+   "Szerválás tanulása",
+   "Egy szett lejátszása",
+   "Csatlakozás egy klub ranglistájához"
+  ]
+ },
+ "table-tennis": {
+  "n": "Asztalitenisz",
+  "d": "Gyors reflexek, kis asztal, hatalmas móka.",
+  "kit": [
+   "Ütőpár és labdák"
+  ],
+  "plan": [
+   "30 labdamenet hiba nélkül",
+   "Pörgetés (topspin) tanulása",
+   "Teljes játszma 11 pontig",
+   "Játék egy klubestén"
+  ]
+ },
+ "skateboarding": {
+  "n": "Gördeszkázás",
+  "d": "Egyensúly, trükkök és a város mint játszótér.",
+  "kit": [
+   "Komplett gördeszka",
+   "Bukósisak és védők"
+  ],
+  "plan": [
+   "Biztonságos elrugaszkodás és megállás",
+   "Gördülés lefelé egy enyhe lejtőn",
+   "Ollie tanulása",
+   "Gördeszkázás egy skateparkban"
+  ]
+ },
+ "martial-arts": {
+  "n": "Küzdősportok",
+  "d": "Fegyelem, edzettség és önvédelem.",
+  "kit": [
+   "Próbaóra",
+   "Egyenruha később"
+  ],
+  "plan": [
+   "Részvétel egy próbaórán",
+   "Alapállás és mozdulatok tanulása",
+   "Edzés hetente kétszer",
+   "Az első övvizsga / szintfelmérő teljesítése"
+  ]
+ },
+ "dance": {
+  "n": "Tánc",
+  "d": "Salsa, hip-hop vagy kortárs: mozdulj a zenére.",
+  "kit": [
+   "Próbaóra",
+   "Kényelmes cipő"
+  ],
+  "plan": [
+   "Részvétel egy próbaórán",
+   "Alaplépés elsajátítása",
+   "Egy rövidebb koreográfia eltáncolása",
+   "Elmenni egy közösségi táncestre"
+  ]
+ },
+ "fishing": {
+  "n": "Horgászat",
+  "d": "Csendes reggelek a víz partján és az első fogás.",
+  "kit": [
+   "Bot és orsó szett",
+   "Horgok és csalik",
+   "Engedély, ahol szükséges"
+  ],
+  "plan": [
+   "Ismerd meg a helyi szabályokat",
+   "Köss két csomót",
+   "Fogd meg az első halad",
+   "Horgássz egy új helyen"
+  ]
+ },
+ "gardening": {
+  "n": "Erkélyes kertészkedés",
+  "d": "Fűszernövények, paradicsom és virágok cserépben.",
+  "kit": [
+   "Cserép és föld",
+   "Magok",
+   "Locsolókanna"
+  ],
+  "plan": [
+   "Vess fűszernövényeket",
+   "Ültesd át a palántákat",
+   "Tápoldatozz és metssz",
+   "Szüreteld le az első leveleket"
+  ]
+ },
+ "houseplants": {
+  "n": "Szobanövények",
+  "d": "Zöld otthon és növények, amelyek veled együtt nőnek.",
+  "kit": [
+   "Két könnyen gondozható növény",
+   "Cserép és föld"
+  ],
+  "plan": [
+   "Válassz egyszerű növényeket",
+   "Találd meg a megfelelő fényt",
+   "Vágj le egy hajtást",
+   "Ültess át egy növényt"
+  ]
+ },
+ "birdwatching": {
+  "n": "Madármegfigyelés",
+  "d": "Ismerd meg a környezeted madarait és less meg ritka vendégeket.",
+  "kit": [
+   "Ingyenes madárhatározó app",
+   "8x42-es távcső"
+  ],
+  "plan": [
+   "Határozz meg 5 madarat a ház körül",
+   "Tanulj meg 3 madárhangot",
+   "Látogass ki egy parkba hajnalban",
+   "Érj el 30 fajt"
+  ]
+ },
+ "foraging": {
+  "n": "Gombászat",
+  "d": "Erdei séták és kosárnyi gomba, óvatosan.",
+  "kit": [
+   "Kosár és kés",
+   "Gombahatározó kézikönyv"
+  ],
+  "plan": [
+   "Menj el egy tapasztalt gombásszal",
+   "Ismerj meg 3 biztonságos fajt",
+   "Találd meg az első lelőhelyed",
+   "Főzd meg azt, amiben biztos vagy"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvárium",
+  "d": "Egy apró élő világ a polcodon.",
+  "kit": [
+   "30 literes akvárium szűrővel",
+   "Növények és kavics",
+   "Vítesztkészlet"
+  ],
+  "plan": [
+   "Indítsd be az akváriumot",
+   "Adj hozzá növényeket",
+   "Engedd be az első halakat",
+   "Alakíts ki heti karbantartási rutint"
+  ]
+ },
+ "camping": {
+  "n": "Kempingezés",
+  "d": "Éjszakák a csillagok alatt és reggeli kávé a tûz mellett.",
+  "kit": [
+   "Először bérelj egy sátrat",
+   "Hálózsák",
+   "Fejlámpa"
+  ],
+  "plan": [
+   "Verj fel egy sátrat otthon",
+   "Kempingezz egy éjszakát a közelben",
+   "Főzz kempingfőzőn",
+   "Menj el egy kétéjszakás túrára"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Világméretű kincsvadászat a telefonoddal.",
+  "kit": [
+   "Ingyenes geocaching app"
+  ],
+  "plan": [
+   "Találd meg az első ládádat",
+   "Találj meg ötöt egy hét alatt",
+   "Találj meg egy rejtvényes ládát",
+   "Rejts el egy sajátot"
+  ]
+ },
+ "travel": {
+  "n": "Hétvégi utazások",
+  "d": "Új helyek otthonról, egy este alatt megtervezve.",
+  "kit": [
+   "Vonat- vagy buszjegyek",
+   "Térkép app"
+  ],
+  "plan": [
+   "Válassz három helyet 3 órán belül",
+   "Tervezz meg egy egynapos kirándulást",
+   "Menj el egy egyéjszakás utazásra",
+   "Készíts fotósorozatot"
+  ]
+ },
+ "cooking": {
+  "n": "Főzés",
+  "d": "Valódi ételek alapokból, jobb, mint a házhoz rendelés.",
+  "kit": [
+   "Jó kés",
+   "Ingyenes receptes app"
+  ],
+  "plan": [
+   "Főzz meg 3 egyszerű vacsorát",
+   "Sajátíts el egy szószt",
+   "Főzz a barátaidnak",
+   "Készíts ételt recept nélkül"
+  ]
+ },
+ "baking": {
+  "n": "Sütés",
+  "d": "Kenyér, sütemények és kekszek, amelyek betöltik az otthont illattal.",
+  "kit": [
+   "Konyhai mérleg",
+   "Sütőlemez és sütőpapír",
+   "Keverőtál"
+  ],
+  "plan": [
+   "Süss kekszet",
+   "Süss meg egy cipó kenyeret",
+   "Készíts egy tortát",
+   "Süss egy bulira"
+  ]
+ },
+ "sourdough": {
+  "n": "Kovászos kenyér",
+  "d": "Élő kovász, lassan kelt tészta és ropogós kéreg.",
+  "kit": [
+   "Befőttesüveg a kovásznak",
+   "Liszt",
+   "Kelesztőkosár"
+  ],
+  "plan": [
+   "Növessz saját kovászt",
+   "Süss meg egy cipóval",
+   "Tanuld meg a formázást",
+   "Vágd be a mintát"
+  ]
+ },
+ "coffee": {
+  "n": "Otthoni barista",
+  "d": "Pour-over, French press vagy espresso otthon.",
+  "kit": [
+   "Filteres kávéfőző tölcsér",
+   "Kézi kávédaráló",
+   "Friss kávébab"
+  ],
+  "plan": [
+   "Készíts filteres kávét",
+   "Finomhangold az őrlési méretet",
+   "Kóstolj meg háromféle származási helyet",
+   "Készíts latte artot"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentálás",
+  "d": "Kombucha, kimchi és savanyúságok élő kultúrákkal.",
+  "kit": [
+   "Üvegek",
+   "Só és fűszerek"
+  ],
+  "plan": [
+   "Készíts savanyú káposztát",
+   "Főzz kombuchát",
+   "Készíts kimchit",
+   "Oszd meg egy üveggel"
+  ]
+ },
+ "tea": {
+  "n": "Teaceremónia",
+  "d": "Szálas tea, lassú készítés és nyugalom.",
+  "kit": [
+   "Gaiwan vagy teáskanna",
+   "Három tea kóstolásra"
+  ],
+  "plan": [
+   "Készítsd el helyesen a zöld teát",
+   "Próbáld ki az oolongot",
+   "Kóstolj meg egy pu-erh teát",
+   "Rendezz egy teaestét"
+  ]
+ },
+ "languages": {
+  "n": "Nyelvtanulás",
+  "d": "Egy új nyelv új embereket és helyeket nyit meg.",
+  "kit": [
+   "Ingyenes app (Duolingo, Anki)",
+   "Tankönyv"
+  ],
+  "plan": [
+   "Tanulj meg 100 szót",
+   "Beszélgess 5 percig",
+   "Nézz meg egy műsort felirattal",
+   "Beszélgess egy anyanyelvűvel"
+  ]
+ },
+ "reading": {
+  "n": "Olvasás",
+  "d": "Havi egy könyv, vagy egy hónap egy könyvben.",
+  "kit": [
+   "Könyvtári olvasójegy",
+   "E-olvasó később"
+  ],
+  "plan": [
+   "Olvass el napi 20 oldalt",
+   "Fejezz be egy könyvet",
+   "Írj egy rövid értékelést",
+   "Csatlakozz egy könyvklubhoz"
+  ]
+ },
+ "history": {
+  "n": "Történelem és genealógia",
+  "d": "A családfád és a mögötte rejlő történetek.",
+  "kit": [
+   "Ingyenes családfakutató oldal",
+   "Levéltári kérelmek"
+  ],
+  "plan": [
+   "Kérdezd meg a rokonokat a nevekről",
+   "Építs fel három generációt",
+   "Találj egy levéltári bejegyzést",
+   "Írj egy családi történetet"
+  ]
+ },
+ "public-speaking": {
+  "n": "Nyilvános beszéd",
+  "d": "Beszélj tisztán és magabiztosan emberek előtt.",
+  "kit": [
+   "Látogass el egy beszédklubba"
+  ],
+  "plan": [
+   "Vegyél fel egy 2 perces beszédet",
+   "Látogass el egy beszédklubba",
+   "Tartsd meg egy rövid beszédet",
+   "Szólalj meg egy rendezvényen"
+  ]
+ },
+ "volunteering": {
+  "n": "Önkénteskedés",
+  "d": "Segíts másokon és ismerj meg hasonló gondolkodású embereket.",
+  "kit": [
+   "Nincs mit venni"
+  ],
+  "plan": [
+   "Válassz egy ügyet",
+   "Vegy részt egy eseményen",
+   "Segíts hetente egy hónapon át",
+   "Hozz magaddal egy barátot"
+  ]
+ },
+ "meditation": {
+  "n": "Meditáció",
+  "d": "Tíz csendes perc, ami megváltoztatja az egész napot.",
+  "kit": [
+   "Ingyenes app vagy időzítő"
+  ],
+  "plan": [
+   "Ülj csendben 5 percig",
+   "Meditálj 10 napig zsinórban",
+   "Próbáld ki a sétáló meditációt",
+   "Ülj csendben 20 percig"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Pénzégyűjtés",
+  "d": "Történelem a kezedben, a aprópénztől az ókori érmékig.",
+  "kit": [
+   "Érmegyűjtő album",
+   "Nagyító"
+  ],
+  "plan": [
+   "Válogasd szét az aprópénzedet",
+   "Válassz egy témát",
+   "Látogass el egy érmebörzére",
+   "Gyűjts ki egy teljes sorozatot"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Bélyeggyűjtés",
+  "d": "Apró műalkotások minden országból és korszakból.",
+  "kit": [
+   "Bélyegalbum",
+   "Bélyegcsipesz",
+   "Kevert bélyegcsomag"
+  ],
+  "plan": [
+   "Rendezz szét egy vegyes csomagot",
+   "Válassz egy témát",
+   "Cserélj egy másik gyűjtővel",
+   "Tölts meg egy oldalt"
+  ]
+ },
+ "vinyl": {
+  "n": "Hanglemezek",
+  "d": "Zene, amit kézbe vehetsz, átlapozhatsz és elejétől a végéig meghallgathatsz.",
+  "kit": [
+   "Kezdő lemezjátszó",
+   "Két hanglemez"
+  ],
+  "plan": [
+   "Állítsd be a lemezjátszót",
+   "Vegyél egy használt lemezt",
+   "Tisztítsd meg helyesen a lemezeket",
+   "Látogass el egy lemezbörzére"
+  ]
+ },
+ "cards": {
+  "n": "Gyűjtögetős kártyák",
+  "d": "Sport-, Pokémon- vagy Magic-kártyák gyűjtéshez és cseréhez.",
+  "kit": [
+   "Kezdő pakli vagy csomagok",
+   "Gyűjtőkönyv és tasakok"
+  ],
+  "plan": [
+   "Nyisd ki az első csomagjaidat",
+   "Ismerd meg a kártyák értékét",
+   "Cserélj egy helyi boltban",
+   "Gyűjts ki egy teljes szettet"
+  ]
+ }
+}
