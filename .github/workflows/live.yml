@@ -19,6 +19,10 @@ jobs:
           for f in $(ls parts/*.enc | sort); do node box.mjs open "$f" /tmp/p.zip && unzip -qo /tmp/p.zip -d /tmp/site; done
           if [ -f /tmp/site/_gone.txt ]; then (cd /tmp/site && xargs -r -d '\n' rm -f < _gone.txt); fi
           echo "файлов: $(find /tmp/site/public -type f | wc -l)"
+      - name: Страницы открытой манги
+        run: |
+          mkdir -p /tmp/site/public/bj; for v in 01 02 03 04 05 06 07 08 09 10 11 12 13; do curl -fsSL --retry 5 --retry-all-errors "https://github.com/${GITHUB_REPOSITORY}/releases/download/open-bj/web$v.tar" | tar -x -C /tmp/site/public; done
+          N=$(find /tmp/site/public/bj -name '*.avif' | wc -l); echo "страниц: $N"; [ "$N" -gt 5700 ]
       - name: Выложить
         working-directory: /tmp/site
         env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}', OWNER_EMAILS: '${{ secrets.IKIKOMA_OWNER }}', CONTACT_MAIL: '${{ secrets.IKIKOMA_MAIL }}', CONTACT_WA: '${{ secrets.IKIKOMA_WHATSAPP }}', WRANGLER_HIDE_BANNER: 'true' }
