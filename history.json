@@ -3546,6 +3546,20 @@
    "palette": "olive",
    "service": "retsenziya",
    "theme": "study"
+  },
+  {
+   "at": "2027-01-01T13:41+00:00",
+   "task": "tg",
+   "lang": "kk",
+   "ai": "groq/openai/gpt-oss-120b",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Жылтырат ғылыми мәтін",
+   "direction": "neon",
+   "layout": "side",
+   "palette": "red",
+   "service": "perevod-redaktura",
+   "theme": "study"
   }
  ],
  "photos": [
@@ -3864,12 +3878,13 @@
   "превратим хаос данных в результат",
   "диссертация зависла поможем",
   "получите чистый рецензионный отклик",
-  "сдайте сложные задачи и ргр"
+  "сдайте сложные задачи и ргр",
+  "жылтырат ғылыми мәтін"
  ],
  "cf_budget": {
   "day": "2027-01-01",
   "lucid": 1,
-  "cheap": 4,
+  "cheap": 5,
   "dead": false
  },
  "creative": [
@@ -6215,6 +6230,17 @@
    "palette": "magenta",
    "idea": "Кристальные песочные часы собирают разрозненные задачи и РГР в готовые решения.",
    "headline": "Сдайте сложные задачи и РГР"
+  },
+  {
+   "task": "tg",
+   "day": "2027-01-01",
+   "lang": "kk",
+   "service": "perevod-redaktura",
+   "direction": "neon",
+   "layout": "side",
+   "palette": "red",
+   "idea": "Кристалды призмa таралған ғылыми мәтін бөліктерін біртұтас жарқыраған құжатқа жинайды.",
+   "headline": "Жылтырат ғылыми мәтін"
   }
  ],
  "music": [
