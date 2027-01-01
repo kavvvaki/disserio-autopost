@@ -74,6 +74,7 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          HANDED_OVER: "ig,fb,threads"   # эти сети переданы IKIKOMA 1.01.2027; убрать строку, чтобы вернуть Disserio
           THREADS_REFRESH: ${{ github.event.schedule == '7 5 * * *' && '1' || '0' }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
           MOTION_REELS: "1"   # моушн-Reels автоматизации (одобрено 11.12)
