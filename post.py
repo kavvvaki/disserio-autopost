@@ -174,6 +174,13 @@ def main():
         "ig_story": bool(os.getenv("IG_USER_ID")), "fb": bool(os.getenv("FB_PAGE_ID")),
         "threads": bool(os.getenv("THREADS_TOKEN")),
     }
+    # Сети, отданные другому проекту (IKIKOMA): в них Disserio больше не пишет.
+    # Список в HANDED_OVER через запятую: ig, fb, threads, tg. Пусто — работает всё как раньше.
+    gone = {x.strip() for x in os.getenv("HANDED_OVER", "").split(",") if x.strip()}
+    for name in list(have):
+        if name in gone or name.split("_")[0] in gone:
+            have[name] = False
+
     hist = load_hist()
     hist.setdefault("topics", []); hist.setdefault("services", [])
     ok = fail = 0
@@ -183,7 +190,7 @@ def main():
             if lang == "auto":
                 lang = pick_lang(hist, name)
             if not a.dry_run and not have.get(name):
-                print(f"[run] {name}: пропуск (не подключено)")
+                print(f"[run] {name}: пропуск ({'сеть отдана IKIKOMA' if name in gone or name.split('_')[0] in gone else 'не подключено'})")
                 continue
             try:
                 TK.TASKS[name](ctx, lang)
