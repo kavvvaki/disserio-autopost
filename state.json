@@ -8,17 +8,17 @@
   "what": "niche/coffee/ru"
  },
  "story": {
-  "n": 6,
-  "day": "2026-12-31",
-  "today": 3,
-  "id": "17984696654916208",
-  "what": "niche/kids/ru"
+  "n": 7,
+  "day": "2027-01-01",
+  "today": 1,
+  "id": "18147332983618631",
+  "what": "tx/citation-generator/ru"
  },
  "post": {
-  "n": 2,
-  "day": "2026-12-31",
+  "n": 3,
+  "day": "2027-01-01",
   "today": 1,
-  "id": "17895257583491821",
-  "what": "topic/t12/ru"
+  "id": "18430705192153726",
+  "what": "tx/ai-detector/ru"
  }
 }
