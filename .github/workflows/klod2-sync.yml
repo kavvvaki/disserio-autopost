@@ -1,0 +1,28 @@
+name: ikikoma-klod2-sync
+# Только чтение. Владелец разрешил 01.01.2027: отдать Клоду 2 свежий код ikikoma.com, зашифрованный его ключом. Ничего не выкладывает.
+on: { push: { branches: ['ikikoma-klod2'], paths: ['sync.txt'] } }
+permissions: { contents: read }
+concurrency: ikikoma-klod2-sync
+jobs:
+  sync:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: baefc7b454fe4527bf88f03bba431a98f79a19f9, persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: "22" }
+      - name: Расшифровать
+        env: { SEED: '${{ secrets.CLOUDFLARE_API_TOKEN }}' }
+        run: |
+          for f in $(ls parts/*.enc | sort); do node box.mjs open "$f" /tmp/p.zip && unzip -qo /tmp/p.zip -d /tmp/site; done
+          if [ -f /tmp/site/_gone.txt ]; then (cd /tmp/site && xargs -r -d '\n' rm -f < _gone.txt); fi
+          node box.mjs pub
+      - name: Зашифровать для Клода 2
+        run: |
+          cd /tmp/site && find . -type f -not -path './node_modules/*' -printf '%s %p\n' | sort -k2 > /tmp/list.txt && cp /tmp/list.txt ./_list.txt
+          find . -type f -not -path './node_modules/*' -not -path './public/c/*' -not -path './public/f/*' -not -path './public/og/*' > /tmp/take.txt
+          tar cJf /tmp/k2.tar.xz -T /tmp/take.txt && cd "$GITHUB_WORKSPACE" && node box.mjs seal /tmp/k2.tar.xz /tmp/k2.enc MCowBQYDK2VuAyEAzUCJYD1Vm1YvDvFx3eSCTwlYcLPD2CAYaPerVo59siw && ls -la /tmp/k2.enc && wc -l /tmp/take.txt /tmp/list.txt && rm -f /tmp/k2.tar.xz
+      - uses: actions/upload-artifact@v4
+        with: { name: k2, path: /tmp/k2.enc, retention-days: 1, compression-level: 0 }
