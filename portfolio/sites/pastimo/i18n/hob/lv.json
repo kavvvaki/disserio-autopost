@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Šahs",
+  "d": "Stratēģija un loģika uz 64 lauciņiem, tiešsaistē vai uz īstas tāfeles.",
+  "kit": [
+   "Galdiņš un figūras",
+   "Šaha pulkstenis"
+  ],
+  "plan": [
+   "Iemācies, kā pārvietojas katra figūra",
+   "Izspēlē 5 partijas pret datoru",
+   "Apgūsti divus atklātnes variantus",
+   "Izspēlē reitinga partiju tiešsaistē"
+  ]
+ },
+ "board-games": {
+  "n": "Galda spēles",
+  "d": "Vakari ar draugiem pie viena galda: stratēģijas, ballīšu un kooperatīvās spēles.",
+  "kit": [
+   "Viena ievas spēle (Ticket to Ride, Carcassonne)",
+   "Kāršu kabatiņas"
+  ],
+  "plan": [
+   "Izlasi noteikumus balsī kopā ar draugiem",
+   "Izspēlē trīs spēles vienā vakarā",
+   "Izmēģini kooperatīvo spēli",
+   "Noorganizē savu pirmo spēļu vakaru"
+  ]
+ },
+ "puzzles": {
+  "n": "Puzles",
+  "d": "Mierīga bilde, kas gabals pa gabalam saliekas kopā.",
+  "kit": [
+   "500 gabaliņu puzle",
+   "Paklājiņš puzlei"
+  ],
+  "plan": [
+   "Sašķiro malas gabaliņus",
+   "Pabeidz rāmi",
+   "Saliec vienu krāsu laukumu dienā",
+   "Ierāmē vai ielīmē gatavo bildi"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Spīdkubiks",
+  "d": "Saliec kubiku, pēc tam iemācies to darīt arvien ātrāk un ātrāk.",
+  "kit": [
+   "Magnētiskais ātruma kubiks",
+   "Taimera lietotne"
+  ],
+  "plan": [
+   "Apgūsti iesācēju metodi",
+   "Saliec to bez pierakstiem",
+   "Iekļaujies zem 2 minūtēm",
+   "Apgūsti pirmos F2L trikus"
+  ]
+ },
+ "crosswords": {
+  "n": "Krustvārdu mīklas un loģikas spēles",
+  "d": "Vārdi, skaitļi un loģika: sudoku, krustvārdu mīklas, nonogrammas.",
+  "kit": [
+   "Mīklu žurnāls",
+   "Labs zīmulis"
+  ],
+  "plan": [
+   "Atrisini vienu vieglu mīklu dienā",
+   "Izmēģini trīs mīklu veidus",
+   "Pārej uz vidējo līmeni",
+   "Atrisini grūto mīklu bez mājieniem"
+  ]
+ },
+ "video-games": {
+  "n": "Video spēles",
+  "d": "Stāsti, pasaules un sacensība uz datora, konsoles vai tālruņa.",
+  "kit": [
+   "Bezmakas spēle sākumam",
+   "Kontrolieris"
+  ],
+  "plan": [
+   "Izvēlies spēli pēc garastāvokļa",
+   "Pabeidz pirmo nodaļu",
+   "Spēlē kooperatīvā ar draugu",
+   "Izize savu pirmo spēli"
+  ]
+ },
+ "drawing": {
+  "n": "Zīmēšana",
+  "d": "Zīmulis un papīrs: no ķeburiem līdz īstiem skiču zīmējumiem.",
+  "kit": [
+   "Skiču burtnīca",
+   "Zīmuļi HB-6B",
+   "Dzēšgumija un asināmais"
+  ],
+  "plan": [
+   "Zīmē vienkāršas formas katru dienu",
+   "Nokopē vienu priekšmetu no dabas",
+   "Uzzīmē seju proporcijās",
+   "Aizpildi skiču burtnīcas atvērumu"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarelis",
+  "d": "Gaišas, mirdzošas krāsas, kas saplūst uz mitra papīra.",
+  "kit": [
+   "Krāsas, 12 toņi",
+   "Divas otas",
+   "300 g papīrs",
+   "Līmlenta un ūdens trauks"
+  ],
+  "plan": [
+   "Trenējies krāsot laukumus un pārejas",
+   "Uzzīmē debesis trīs slāņos",
+   "Uzzīmē savu pirmo ainavu",
+   "Uztaisi kartīti kā dāvanu"
+  ]
+ },
+ "oil-painting": {
+  "n": "Eļļas glezniecība",
+  "d": "Biezg, lēnas krāsas, ko var labot dienām ilgi.",
+  "kit": [
+   "Eļļas krāsu komplekts iesācējiem",
+   "Otas un paletes nazis",
+   "Audekli uz pamatnes",
+   "Bezsmaržas šķīdinātājs"
+  ],
+  "plan": [
+   "Sajauc krāsu paleti",
+   "Uzzīmē vienkāršu kluso dabu",
+   "Izmēģini gleznošanu alla prima",
+   "Pabeidz nelielu gleznu pie sienas"
+  ]
+ },
+ "digital-art": {
+  "n": "Digitālā māksla",
+  "d": "Zīmē uz planšetes vai tālruņa ar neierobežotām atsaukšanas iespējām.",
+  "kit": [
+   "Bezmaksas lietotne (Krita, Ibis Paint)",
+   "Grafiskā planšete"
+  ],
+  "plan": [
+   "Apgūsti slāņus un otas",
+   "Pārvelc un pārkrāso fotogrāfiju",
+   "Uzzīmē tēlu",
+   "Publicē gatavo darbu"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kaligrāfija",
+  "d": "Skaisti burti ar otas flomāsteru vai spalvu.",
+  "kit": [
+   "Otas flomāsteri",
+   "Trenniņa burtnīca"
+  ],
+  "plan": [
+   "Trenējies zīmēt pamatelementus",
+   "Uzraksti alfabētu",
+   "Uzraksti citātu",
+   "Noformē kartīti vai plakātu"
+  ]
+ },
+ "photography": {
+  "n": "Fotogrāfija",
+  "d": "Ieraugi pasauli citādi: gaisma, kadrs un mirkļi.",
+  "kit": [
+   "Tavs viedtālruņa kameras objektīvs",
+   "Statīvs tālrunim",
+   "Attēlu apstrādes lietotne"
+  ],
+  "plan": [
+   "Uzņem 20 fotogrāfijas, izmantojot trešdaļu likumu",
+   "Noķer zelta stundu",
+   "Apstrādā savas piecas labākās bildes",
+   "Izveido 9 fotogrāfiju sēriju"
+  ]
+ },
+ "film-photography": {
+  "n": "Filmu fotogrāfija",
+  "d": "Lēnā fotogrāfija: 36 kadri un gaidīšanas prieks.",
+  "kit": [
+   "Lietota filmu kamera",
+   "Filmu rullīši",
+   "Attīstīšana"
+  ],
+  "plan": [
+   "Ievieto savu pirmo filmiņu",
+   "Izfotografē visu rullīti nedēļas laikā",
+   "Nodod to attīstīšanai",
+   "Izvēlies labāko kadru drukai"
+  ]
+ },
+ "pottery": {
+  "n": "Keramika",
+  "d": "Māls tavās rokās: bļodas, krūzes un lietas, ko reāli izmanto.",
+  "kit": [
+   "Ievadnodarbība studijā",
+   "Pašžūstošais māls mājokļa eksperimentiem"
+  ],
+  "plan": [
+   "Apmeklē izmēģinājuma nodarbību",
+   "Izveido trauciņu ar kniebšanas tehniku",
+   "Centrē mālu uz virpas",
+   "Glazē un apdedzini savu pirmo krūzi"
+  ]
+ },
+ "sculpting": {
+  "n": "Māla tēlniecība",
+  "d": "Figūras un miniatūras no polimērmāla vai gaisā žūstoša māla.",
+  "kit": [
+   "Polimērmāla komplekts",
+   "Tēlniecības rīki"
+  ],
+  "plan": [
+   "Veido vienkāršas formas",
+   "Uzmacerē mazu dzīvnieciņu",
+   "Cep un apglezno to",
+   "Uzmacerē figūriņu dāvanai"
+  ]
+ },
+ "writing": {
+  "n": "Radošā rakstīšana",
+  "d": "Stāsti, dzejoļi vai romāns – pa vienai lappusei dienā.",
+  "kit": [
+   "Burtnīca vai bezmaksas lietotne",
+   "Grāmata par rakstniecību"
+  ],
+  "plan": [
+   "Raksti 300 vārdus dienā",
+   "Pabeidz vienas lappuses stāstu",
+   "Pārraksti to vienu reizi",
+   "Parādi to vienam lasītājam"
+  ]
+ },
+ "journaling": {
+  "n": "Dienasgrāmatas rakstīšana",
+  "d": "Dažas rindiņas dienā, kas sakārto domas.",
+  "kit": [
+   "Burtnīca",
+   "Pildspalva"
+  ],
+  "plan": [
+   "Uzraksti 3 rindas katru vakaru",
+   "Izmēģini pateicības sarakstu",
+   "Uzraksti par vienu mērķi",
+   "Pārlasi mēneša ierakstus"
+  ]
+ },
+ "knitting": {
+  "n": "Adīšana",
+  "d": "Šalles, cepures un džemperi, ko esi uzadījis pats.",
+  "kit": [
+   "Adatas 5 mm",
+   "Divas dzijas kamoli"
+  ],
+  "plan": [
+   "Iemācies uzmest valdziņus un adīt labiski",
+   "Noadi kvadrātu",
+   "Iemācies adīt kreiliski",
+   "Pabeidz šalli"
+  ]
+ },
+ "crochet": {
+  "n": "Tamborēšana",
+  "d": "Viena adata, bezgalīgas formas: rotaļlietas, somas, segas.",
+  "kit": [
+   "Āķu komplekts",
+   "Kokvilnas dzija"
+  ],
+  "plan": [
+   "Iemācies gaisa cilpiņas un īsos stabiņus",
+   "No tamborē krūzīšu paliktni",
+   "Uztamborē vecmāmiņas kvadrātu",
+   "Pabeidz mazu rotaļlietu"
+  ]
+ },
+ "embroidery": {
+  "n": "Izšūšana",
+  "d": "Zīmējumi ar diegu uz auduma – no vienkāršiem līdz satriecošiem.",
+  "kit": [
+   "Rāmis",
+   "Diegu komplekts",
+   "Audums un adatas"
+  ],
+  "plan": [
+   "Iemācies piecus pamata dūrienus",
+   "Izšuj mazu ziedu",
+   "Izmēģini kādu shēmu",
+   "Ierāmē savu pirmo darbu"
+  ]
+ },
+ "sewing": {
+  "n": "Šūšana",
+  "d": "Labo, pielāgo un šuj savas drēbes pats.",
+  "kit": [
+   "Pamata šūšanas komplekts",
+   "Audums",
+   "Lietota šujmašīna"
+  ],
+  "plan": [
+   "Nošuj taisnu vīli",
+   "Pārloki un nošuj bikšu staras",
+   "Ušuj auduma maisiņu",
+   "Ušuj vienkāršu topiņu"
+  ]
+ },
+ "woodworking": {
+  "n": "Kokapstrāde",
+  "d": "Plaukti, kastītes un mēbeles no īsta koka.",
+  "kit": [
+   "Rokas zāģis",
+   "Spīles",
+   "Smilšpapīrs un līme",
+   "Aizsargbrilles"
+  ],
+  "plan": [
+   "Iemācies droši zāģēt",
+   "Uzmacerē vienkāršu kasti",
+   "Uzmacerē plauktu",
+   "Noklāj ar eļļu vai laku"
+  ]
+ },
+ "woodcarving": {
+  "n": "Koka grebšana",
+  "d": "Nazis, koka klucītis un karote līdz nedēļas beigām.",
+  "kit": [
+   "Grebšanas nazis",
+   "Liepas koka klucīši",
+   "Pretgriezuma cimdi"
+  ],
+  "plan": [
+   "Iemācies droši satvert nazi",
+   "Izgreb vienkāršu formu",
+   "Izgreb karoti",
+   "Noklāj ar eļļu"
+  ]
+ },
+ "leathercraft": {
+  "n": "Ādas apstrāde",
+  "d": "Maki, jostas un futrāļi, kas kalpo gadiem ilgi.",
+  "kit": [
+   "Sākuma rīku komplekts",
+   "Ādas atgriezumi",
+   "Diegi un adatas"
+  ],
+  "plan": [
+   "Iemācies seglu dūrienu",
+   "Uzmacerē atslēgu piekariņu",
+   "Uzmacerē karšu maciņu",
+   "Nopulē un apstrādā malas"
+  ]
+ },
+ "jewelry": {
+  "n": "Rotu izgatavošana",
+  "d": "Aproces, auskari un kaklarotas no pērlītēm un stieples.",
+  "kit": [
+   "Knaibles komplektā",
+   "Pērlītes un furnitūra"
+  ],
+  "plan": [
+   "Uzmacerē elastīgu aproci",
+   "Iemācies vienkāršas cilpas",
+   "Uzmacerē auskarus",
+   "Izveido kaklarotas dizainu"
+  ]
+ },
+ "candle-making": {
+  "n": "Sveču liešana",
+  "d": "Smaržīgas sveces burciņās, gatavas vienā vakarā.",
+  "kit": [
+   "Sojas vasks",
+   "Daktis un burciņas",
+   "Smaržīgā eļļa"
+  ],
+  "plan": [
+   "Izveido savu pirmo sveci burciņā",
+   "Izmēģini divas smaržas",
+   "Pievieno krāsu",
+   "Izveido komplektu dāvanai"
+  ]
+ },
+ "soap-making": {
+  "n": "Ziepju vārīšana",
+  "d": "Kausējamās ziepes ar krāsām un smaržām.",
+  "kit": [
+   "Ziepju bāze",
+   "Formiņas",
+   "Krāsas un smaržas"
+  ],
+  "plan": [
+   "Uzmacerē vienkāršu ziepju gabaliņu",
+   "Pievieno krāsu un smaržu",
+   "Uzmacerē daudzslāņu ziepes",
+   "Sagatavo dāvanu komplektu"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Papīra kvadrāts kļūst par dzurru, kasti, zvaigzni.",
+  "kit": [
+   "Origami papīrs"
+  ],
+  "plan": [
+   "Saloki dzurru",
+   "Saloki kastīti",
+   "Izmēģini modulāro origami",
+   "Saloki 20 gabalu virteni"
+  ]
+ },
+ "scale-models": {
+  "n": "Mēroga modeļi",
+  "d": "Lidmašīnas, tanki un kuģi, salīmēti un krāsoti ar rokām.",
+  "kit": [
+   "Iesācēja modeļa komplekts",
+   "Kuteris un līme",
+   "Krāsas un otiņa"
+  ],
+  "plan": [
+   "Saliec klikšķināmo modeli",
+   "Nokrāso sīkās detaļas",
+   "Izmēģini novecināšanas tehniku",
+   "Pabeidz modeli plauktam"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Miniatūru gleznošana",
+  "d": "Mazsīki tēli, milzu detaļas: fantāzija, sci-fi, vēsture.",
+  "kit": [
+   "Sākuma krāsu komplekts",
+   "Smalkas otiņas",
+   "Gruntējums"
+  ],
+  "plan": [
+   "Nogruntē figūriņu",
+   "Uzklāj pamattoņus",
+   "Apgūsti tonēšanu un sausās otas tehniku",
+   "Pabeidz izstādes figūriņu"
+  ]
+ },
+ "lego": {
+  "n": "LEGO būvēšana",
+  "d": "Būvē komplektus vai savus darbus, ķieģelīti pa ķieģelītim.",
+  "kit": [
+   "Vidēja izmēra komplekts",
+   "Beramie klucīši"
+  ],
+  "plan": [
+   "Saliec komplektu pēc instrukcijas",
+   "Pārbūvē to par kaut ko jaunu",
+   "Uzbūvē savu ainu",
+   "Padalies ar savu darbu"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D drukāšana",
+  "d": "Drukā detaļas, rotaļlietas un noderīgas lietas mājai.",
+  "kit": [
+   "Sākuma 3D printeris",
+   "PLA kvēldiega spole"
+  ],
+  "plan": [
+   "Izdrukā testa modeli",
+   "Izdrukā kaut ko noderīgu",
+   "Iemācies pielāgot savus griešanas iestatījumus",
+   "Dizainē un izdrukā savu detaļu"
+  ]
+ },
+ "electronics": {
+  "n": "Elektronika un Arduino",
+  "d": "Mirgojošas gaismas, sensori un mazi roboti.",
+  "kit": [
+   "Arduino sākuma komplekts",
+   "Lodāmurs"
+  ],
+  "plan": [
+   "Iededzini LED",
+   "Nolasi sensoru",
+   "Uzbūvē naktslampiņu",
+   "Uztaisi nelielu projektu mājai"
+  ]
+ },
+ "programming": {
+  "n": "Programmēšana",
+  "d": "Veido spēles, vietnes un rīkus ar kodu.",
+  "kit": [
+   "Bezmaksas kurss un redaktors"
+  ],
+  "plan": [
+   "Uzraksti savu pirmo programmu",
+   "Uztaisi mazu spēli",
+   "Izveido tīmekļa lapu",
+   "Publicē projektu tiešsaistē"
+  ]
+ },
+ "drones": {
+  "n": "Dronu lidināšana",
+  "d": "Lido, filmē no augšas un traucies cauri vārtiem.",
+  "kit": [
+   "Mini kameras drons",
+   "Rezerves baterijas"
+  ],
+  "plan": [
+   "Iepazīsties ar vietējiem noteikumiem",
+   "Noturies gaisā un droši nolaidies",
+   "Nofilmē īsu klipu",
+   "Samontē video no putna lidojuma"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomija",
+  "d": "Mēness, planētas un galaktikas no tavas sētas.",
+  "kit": [
+   "Zvaigžņu kartes lietotne",
+   "Binoklis 10x50",
+   "Iesācēja teleskops"
+  ],
+  "plan": [
+   "Atrodi piecus zvaigznājus",
+   "Ieraugi Jupitera pavadoņus",
+   "Apskati Mēness krāterus",
+   "Pievienojies zvaigžņu vērošanas pasākumam"
+  ]
+ },
+ "video-editing": {
+  "n": "Video montāža",
+  "d": "Pārvērt klipus stāstos ar mūziku un montāžu.",
+  "kit": [
+   "Bezmaksas redaktors (DaVinci, CapCut)",
+   "Mikrofons balsij"
+  ],
+  "plan": [
+   "Saīsini 30 sekunžu klipu",
+   "Pievieno mūziku un titrus",
+   "Uzveido ceļojumu video",
+   "Publicē gatavo video"
+  ]
+ },
+ "guitar": {
+  "n": "Ģitāra",
+  "d": "No pirmajiem akordiem līdz dziesmām pie ugunskura.",
+  "kit": [
+   "Lietota akustiskā ģitāra",
+   "Skaņotājs un kapodastrs",
+   "Mediatori"
+  ],
+  "plan": [
+   "Iemācies četrus akordus",
+   "Maini akordus ritmā",
+   "Nospēlē savu pirmo dziesmu",
+   "Nospēlē dziesmu kādam"
+  ]
+ },
+ "piano": {
+  "n": "Klavieres un sintezators",
+  "d": "Melodijas, akordi un mūzika, ko vienmēr esi vēlējies spēlēt.",
+  "kit": [
+   "61 taustiņa sintezators",
+   "Austiņas",
+   "Mācību lietotne"
+  ],
+  "plan": [
+   "Apgūsti notis uz taustiņiem",
+   "Spēlē ar abām rokām",
+   "Nospēlē vienkāršu skaņdarbu",
+   "Iemācies mīļāko dziesmu"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Maza, priecīga un visātrāk apgūstamais instruments dziesmām.",
+  "kit": [
+   "Soprāna ukulele",
+   "Skaņotājs"
+  ],
+  "plan": [
+   "Iemācies C, Am, F, G",
+   "Pasit ritmu",
+   "Nospēlē pilnu dziesmu",
+   "Dziedi spēlējot"
+  ]
+ },
+ "singing": {
+  "n": "Dziedāšana",
+  "d": "Elpošana, toņkārta un tavas mīļākās dziesmas.",
+  "kit": [
+   "Bezmaksas vokālā lietotne",
+   "Mikrofons ierakstīšanai"
+  ],
+  "plan": [
+   "Iemācies elpošanas vingrinājumus",
+   "Katru dienu izdziedi gammas",
+   "Ieraksti dziesmu",
+   "Dziedi karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Bungas",
+  "d": "Ritms, ko jūti ar visu ķermeni.",
+  "kit": [
+   "Prakses pads un vālītes",
+   "Nodarbība vai e-bungas vēlāk"
+  ],
+  "plan": [
+   "Pareizi turi vālītes",
+   "Nospēlē pamata ritmu",
+   "Spēlē līdzi dziesmai",
+   "Izmēģini īstas bungas studijā"
+  ]
+ },
+ "music-production": {
+  "n": "Mūzikas producēšana",
+  "d": "Bīti un ieraksti klēpjdatorā, instruments nav nepieciešams.",
+  "kit": [
+   "Bezmaksas DAW (GarageBand, LMMS)",
+   "Austiņas",
+   "MIDI klaviatūra"
+  ],
+  "plan": [
+   "Izveido 4 taktu cilpu",
+   "Uztaisi pilnu bītu",
+   "Samiksē skaņdarbu",
+   "Izdod savu pirmo skaņdarbu"
+  ]
+ },
+ "djing": {
+  "n": "Dīdžejošana",
+  "d": "Miksē gabalus un iekustini visu deju grīdu.",
+  "kit": [
+   "Bezmaksas dīdžeja lietotne",
+   "Sākuma līmeņa kontrolieris"
+  ],
+  "plan": [
+   "Iemācies saskaņot bītus",
+   "Samiksē divus gabalus",
+   "Ieraksti 20 minūšu miksu",
+   "Nospēlē draugiem"
+  ]
+ },
+ "running": {
+  "n": "Skriešana",
+  "d": "Vienkāršākais sports: kedas kājās un prom uz ielas.",
+  "kit": [
+   "Skriešanas apavi",
+   "Bezmaksas skriešanas lietotne"
+  ],
+  "plan": [
+   "Pastaiga-skriešana 20 minūtes",
+   "Paskrien 10 minūtes bez apstājas",
+   "Noskrien 3 km",
+   "Noskrien 5 km parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Riteņbraukšana",
+  "d": "Brauc tālāk, nekā domā, pilsētā vai kalnos.",
+  "kit": [
+   "Esošais vai īrēts velosipēds",
+   "Ķivere",
+   "Lukturi"
+  ],
+  "plan": [
+   "Pabrak 30 minūtes",
+   "Ieplāno 20 km maršrutu",
+   "Pievienojies kopīgajam izbraucienam",
+   "Nobrauc 50 km vienā dienā"
+  ]
+ },
+ "swimming": {
+  "n": "Peldēšana",
+  "d": "Vispusīgs treniņš ķermenim, kas saudzē locītavas.",
+  "kit": [
+   "Baseina abonements",
+   "Brilles un cepurīte"
+  ],
+  "plan": [
+   "Peldēt 4 baseina garumus",
+   "Iemācies elpot uz krūtīm",
+   "Noeldēt 500 m",
+   "Noeldēt 1 km bez apstāšanās"
+  ]
+ },
+ "yoga": {
+  "n": "Joga",
+  "d": "Spēks, līdzsvars un miers uz viena paklājiņa.",
+  "kit": [
+   "Jogas paklājiņš",
+   "Bezmaksas video nodarbības"
+  ],
+  "plan": [
+   "Aizej uz 15 minūšu nodarbību",
+   "Noturi planku minūti",
+   "Iemācies saules sveicienu",
+   "Praktizē 20 dienas no 30"
+  ]
+ },
+ "climbing": {
+  "n": "Kāpšana",
+  "d": "Puzles risināšana ar visu ķermeni uz kāpšanas sienas.",
+  "kit": [
+   "Dienas biļete un īres apavi",
+   "Savus apavus iegādājies vēlāk"
+  ],
+  "plan": [
+   "Izmēģini boulderingu",
+   "Uzkāp pieciem viegliem maršrutiem",
+   "Iemācies droši krist",
+   "Pabeidz grūtāku maršrutu"
+  ]
+ },
+ "hiking": {
+  "n": "Pārgājieni",
+  "d": "Taka, skati un termoss galapunktā.",
+  "kit": [
+   "Ērti apavi",
+   "Mugursoma",
+   "Ūdens pudele"
+  ],
+  "plan": [
+   "Noej 5 km taku",
+   "Ieplāno maršrutu kartes lietotnē",
+   "Dodies 12 km pārgājienā",
+   "Pievienojies grupas pārgājienam"
+  ]
+ },
+ "football": {
+  "n": "Futbols",
+  "d": "Pasaules populārākā spēle ar draugiem pēc darba.",
+  "kit": [
+   "Bumba",
+   "Apavi"
+  ],
+  "plan": [
+   "Pažonglē ar bumbu 10 reizes",
+   "Pievienojies spontānai spēlei",
+   "Spēlē katru nedēļu mēnesi ilgi",
+   "Pievienojies amatieru līgai"
+  ]
+ },
+ "basketball": {
+  "n": "Basketbols",
+  "d": "Met grozā vienatnē vai spēlē 3x3 ar draugiem.",
+  "kit": [
+   "Bumba",
+   "Tuvējais laukums"
+  ],
+  "plan": [
+   "Iemet 20 soda metienus",
+   "Iemācies mest no apakšas (layup)",
+   "Izspēlē 3x3 maču",
+   "Pievienojies iknedēļas spēlei"
+  ]
+ },
+ "tennis": {
+  "n": "Teniss",
+  "d": "Aizraujoša divkauja, ko var spēlēt visu mūžu.",
+  "kit": [
+   "Rakete",
+   "Bumbiņas",
+   "Korta stunda"
+  ],
+  "plan": [
+   "Izsit 20 forehand sitienus pēc kārtas",
+   "Iemācies servēt",
+   "Izspēlē setu",
+   "Pievienojies kluba rangam"
+  ]
+ },
+ "table-tennis": {
+  "n": "Galda teniss",
+  "d": "Ātri refleksi, mazs galds, liels prieks.",
+  "kit": [
+   "Kikera nūjas un bumbiņas"
+  ],
+  "plan": [
+   "Izspēlē 30 sitienu izspēli",
+   "Iemācies topspin sitienu",
+   "Izspēlē pilnu spēli līdz 11 punktiem",
+   "Spēlē kluba vakarā"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skeitbords",
+  "d": "Līdzsvars, triki un pilsēta kā tavs rotaļu laukums.",
+  "kit": [
+   "Salikts skeitbords",
+   "Ķivere un aizsargi"
+  ],
+  "plan": [
+   "Atspruro un droši apstājies",
+   "Nobrauc pa lēzenu nogāzi",
+   "Iemācies ollie triku",
+   "Brauc skeitparkā"
+  ]
+ },
+ "martial-arts": {
+  "n": "Cīņas mākslas",
+  "d": "Disciplīna, fiziskā forma un pašaizsardzība.",
+  "kit": [
+   "Izmēģinājuma nodarbība",
+   "Formas tērps vēlāk"
+  ],
+  "plan": [
+   "Apmeklē izmēģinājuma nodarbību",
+   "Iemācies pamata stāju un kustības",
+   "Trenējies divreiz nedēļā",
+   "Nokārto savu pirmo jostas eksāmenu"
+  ]
+ },
+ "dance": {
+  "n": "Dejošana",
+  "d": "Salsa, hiphops vai laikmetīgā dejas: kusties mūzikas pavadījumā.",
+  "kit": [
+   "Izmēģinājuma nodarbība",
+   "Ērti apavi"
+  ],
+  "plan": [
+   "Apmeklē izmēģinājuma nodarbību",
+   "Iemācies pamata soli",
+   "Nedejo īsu dejas kombināciju",
+   "Dodies uz saviesīgu deju vakaru"
+  ]
+ },
+ "fishing": {
+  "n": "Makšķerēšana",
+  "d": "Klusi rīti pie ūdens un pirmais loms.",
+  "kit": [
+   "Makšķerkāta un spoles komplekts",
+   "Āķi un mānekļi",
+   "Licence, ja nepieciešams"
+  ],
+  "plan": [
+   "Uzzini vietējos noteikumus",
+   "Sien divus mezglus",
+   "Noķer savu pirmo zivi",
+   "Makšķerē jaunā vietā"
+  ]
+ },
+ "gardening": {
+  "n": "Balkona dārzkopība",
+  "d": "Garšaugi, tomāti un puķes podos.",
+  "kit": [
+   "Podu un zeme",
+   "Sēklas",
+   "Laistāmā kanna"
+  ],
+  "plan": [
+   "Iesēj garšaugus",
+   "Pārstādi dēstus",
+   "Pabaro un apgriez",
+   "Novāc savas pirmās lapas"
+  ]
+ },
+ "houseplants": {
+  "n": "Telpaugi",
+  "d": "Zaļa māja un augi, kas aug kopā ar tevi.",
+  "kit": [
+   "Divi viegli augi",
+   "Podu un zeme"
+  ],
+  "plan": [
+   "Izvēlies vieglus augus",
+   "Atrodi pareizo gaismu",
+   "Paņem spraudeni",
+   "Pārstādi augu"
+  ]
+ },
+ "birdwatching": {
+  "n": "Putnu vērošana",
+  "d": "Iepazīsti apkārtnes putnus un pamani retus viesus.",
+  "kit": [
+   "Bezmaksas putnu noteikšanas lietotne",
+   "Binoklis 8x42"
+  ],
+  "plan": [
+   "Atpazīsti 5 putnus pie savas mājas",
+   "Iemācies 3 dziesmas",
+   "Apmeklē parku saullēktā",
+   "Sasniedz 30 sugas"
+  ]
+ },
+ "foraging": {
+  "n": "Sēņošana",
+  "d": "Pastaigas mežā un pilni grozi sēņu, ar rūpību.",
+  "kit": [
+   "Grozs un nazis",
+   "Noteicējs"
+  ],
+  "plan": [
+   "Ej kopā ar pieredzējušu sēņotāju",
+   "Iemācies 3 drošas sugas",
+   "Atrodi savu pirmo vietu",
+   "Pagatavo to, par ko esi drošs"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvārijs",
+  "d": "Maza dzīva pasaule tavā plauktā.",
+  "kit": [
+   "30 l akvārijs ar filtru",
+   "Augi un grunts",
+   "Testu komplekts"
+  ],
+  "plan": [
+   "Iestartē akvārija bioloģiju",
+   "Pievieno augus",
+   "Pievieno savas pirmās zivis",
+   "Uzturi iknedēļas kopšanas rutīnu"
+  ]
+ },
+ "camping": {
+  "n": "Kempings",
+  "d": "Naktis zem zvaigznēm un rīta kafija pie ugunskura.",
+  "kit": [
+   "Vispirms izīrē telti",
+   "Guļammaiss",
+   "Galvas lukturis"
+  ],
+  "plan": [
+   "Uzslej telti mājās",
+   "Pavadi vienu nakti tuvumā",
+   "Gatavo uz plītiņas",
+   "Dodies divu nakšu izbraukumā"
+  ]
+ },
+ "geocaching": {
+  "n": "Ģeokešings",
+  "d": "Pasaules mēroga dārgumu medības ar tavu tālruni.",
+  "kit": [
+   "Bezmaksas ģeokešinga lietotne"
+  ],
+  "plan": [
+   "Atrodi savu pirmo slēptuvi",
+   "Atrodi piecas nedēļas laikā",
+   "Atrodi mīklu slēptuvi",
+   "Paslēp savējo"
+  ]
+ },
+ "travel": {
+  "n": "Nedēļas nogales braucieni",
+  "d": "Jaunas vietas tuvu mājām, izplānotas vienā vakarā.",
+  "kit": [
+   "Vilciena vai autobusa biļetes",
+   "Karšu lietotne"
+  ],
+  "plan": [
+   "Izvēlies trīs vietas 3 stundu attālumā",
+   "Saplāno vienas dienas braucienu",
+   "Dodies ceļojumā ar nakšņošanu",
+   "Izveido foto stāstu"
+  ]
+ },
+ "cooking": {
+  "n": "Gatavošana",
+  "d": "Īstas maltītes no nulles, labākas par pasūtītajām.",
+  "kit": [
+   "Labs nazis",
+   "Bezmaksas recepšu lietotne"
+  ],
+  "plan": [
+   "Pagatavo 3 vienkāršas vakariņas",
+   "Apgūsti vienu mērci",
+   "Pagatavo maltīti draugiem",
+   "Pagatavo ēdienu bez receptes"
+  ]
+ },
+ "baking": {
+  "n": "Cepšana",
+  "d": "Maize, kūkas un cepumi, kas piepilda māju ar smaržu.",
+  "kit": [
+   "Virtuves svari",
+   "Cepamā pannu un papīrs",
+   "Maisīšanas bļoda"
+  ],
+  "plan": [
+   "Cep cepumus",
+   "Izcep maizes kuku",
+   "Pagatavo kūku",
+   "Izcep kaut ko ballītei"
+  ]
+ },
+ "sourdough": {
+  "n": "Rauga maizes",
+  "d": "Dzīvs ieraugs, lēna mīkla un kraukšķīga garoziņa.",
+  "kit": [
+   "Burka ieraugam",
+   "Milti",
+   "Rudzzišu grozs"
+  ],
+  "plan": [
+   "Izaudzē ieraugu",
+   "Izcep savu pirmo kuku",
+   "Iemācies veidot formu",
+   "Iegriez rakstu"
+  ]
+ },
+ "coffee": {
+  "n": "Mājas barista",
+  "d": "Pārlejamā kafija, Franču prese vai espresso mājās.",
+  "kit": [
+   "Pārlejamais piltuves filtrs",
+   "Rokas dzirnaviņas",
+   "Svaigas pupiņas"
+  ],
+  "plan": [
+   "Pagatavo pārlejamo kafiju",
+   "Pieregulē maluma rupjumu",
+   "Nogaršo trīs izcelsmes valstis",
+   "Uzzīmē latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentācija",
+  "d": "Kombucha, kimchi un marinējumi ar dzīvām kultūrām.",
+  "kit": [
+   "Burkas",
+   "Sāls un garšvielas"
+  ],
+  "plan": [
+   "Pagatavo skābētus kāpostus",
+   "Brūvē Kombucha",
+   "Pagatavo kimchi",
+   "Padalies ar burku"
+  ]
+ },
+ "tea": {
+  "n": "Tējas ceremonija",
+  "d": "Birstošā tēja, lēna gatavošana un miers.",
+  "kit": [
+   "Gaiwan vai tējkanna",
+   "Trīs tējas izgaršošanai"
+  ],
+  "plan": [
+   "Pareizi pagatavo zaļo tēju",
+   "Izmēģini ūluņu",
+   "Nogaršo pu-erh",
+   "Rīko tējas vakaru"
+  ]
+ },
+ "languages": {
+  "n": "Valodas mācīšanās",
+  "d": "Jauna valoda paver jaunos cilvēkus un vietas.",
+  "kit": [
+   "Bezmaksas lietotne (Duolingo, Anki)",
+   "Mācību grāmata"
+  ],
+  "plan": [
+   "Iemācies 100 vārdus",
+   "Aprunājies 5 minūtes",
+   "Skaties šovu ar subtitriem",
+   "Aprunājies ar dzimtās valodas runātāju"
+  ]
+ },
+ "reading": {
+  "n": "Lasīšana",
+  "d": "Grāmata mēnesī vai mēnesis vienā grāmatā.",
+  "kit": [
+   "Bibliotēkas karte",
+   "E-grāmatu lasītājs vēlāk"
+  ],
+  "plan": [
+   "Izlasi 20 lappuses dienā",
+   "Izlasi vienu grāmatu",
+   "Uzzaksti īsu atsauksmi",
+   "Pievienojies grāmatu klubam"
+  ]
+ },
+ "history": {
+  "n": "Vēsture un ģenealoģija",
+  "d": "Tavs dzimtas koks un stāsti tajā.",
+  "kit": [
+   "Bezmaksas dzimtas koka vietne",
+   "Arhīva pieprasījumi"
+  ],
+  "plan": [
+   "Pajautā radiniekiem vārdus",
+   "Izveido trīs paaudzes",
+   "Atrodi vienu arhīva ierakstu",
+   "Uzraksti ģimenes stāstu"
+  ]
+ },
+ "public-speaking": {
+  "n": "Publiskā runa",
+  "d": "Runā skaidri un pārliecinoši cilvēku priekšā.",
+  "kit": [
+   "Apmeklē runātāju klubu"
+  ],
+  "plan": [
+   "Ieraksti 2 minūšu runu",
+   "Apmeklē runātāju klubu",
+   "Noturi īsu runu",
+   "Uzstājies pasākumā"
+  ]
+ },
+ "volunteering": {
+  "n": "Brīvprātīgais darbs",
+  "d": "Palīdzi citiem un iepazīsti līdzīgi domājošos.",
+  "kit": [
+   "Nekas nav jāpērk"
+  ],
+  "plan": [
+   "Izvēlies mērķi",
+   "Apmeklē vienu pasākumu",
+   "Palīdzi katru nedēļu mēneša garumā",
+   "Paņem līdzi draugu"
+  ]
+ },
+ "meditation": {
+  "n": "Meditācija",
+  "d": "Desmit klusas minūtes, kas maina visu dienu.",
+  "kit": [
+   "Bezmaksas lietotne vai taimeris"
+  ],
+  "plan": [
+   "Pasēdi 5 minūtes",
+   "Meditē 10 dienas pēc kārtas",
+   "Izmēģini iešanas meditāciju",
+   "Pasēdi 20 minūtes"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Monētu kolekcionēšana",
+  "d": "Vēsture tavā plaukstā – no sīknaudas kabatā līdz senām monētām.",
+  "kit": [
+   "Monētu albums",
+   "Lupa"
+  ],
+  "plan": [
+   "Sašķiro savu sīknaudu",
+   "Izvēlies tēmu",
+   "Apmeklē monētu tirgu",
+   "Savāc vienu komplektu"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Pastmarku kolekcionēšana",
+  "d": "Sīki mākslas darbi no katras valsts un laikmeta.",
+  "kit": [
+   "Kolekcijas albums",
+   "Pinzete",
+   "Jaukta paciņa"
+  ],
+  "plan": [
+   "Sašķiro jaukto paciņu",
+   "Izvēlies tēmu",
+   "Mainies ar citu kolekcionāru",
+   "Aizpildi lapu"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinila plates",
+  "d": "Mūzika, ko vari paturēt rokās, pagriezt un noklausīties no sākuma līdz beigām.",
+  "kit": [
+   "Sākuma līmeņa atskaņotājs",
+   "Divas plates"
+  ],
+  "plan": [
+   "Uzstādi atskaņotāju",
+   "Nopērc lietotu plati",
+   "Pareizi iztīri plates",
+   "Apmeklē plašu tirgu"
+  ]
+ },
+ "cards": {
+  "n": "Kolekcionējamas kartītes",
+  "d": "Sporta, Pokémon vai Magic kartītes kolekcionēšanai un maiņai.",
+  "kit": [
+   "Sākuma komplekts vai paciņas",
+   "Albums un kabatiņas"
+  ],
+  "plan": [
+   "Atver savas pirmās paciņas",
+   "Uzzini karšu vērtību",
+   "Mainies vietējā veikalā",
+   "Savāc pilnu komplektu"
+  ]
+ }
+}

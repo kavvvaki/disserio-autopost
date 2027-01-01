@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Chess",
+  "d": "Mkakati na mantiki kwenye mraba 64, mtandaoni au kwenye ubao halisi.",
+  "kit": [
+   "Ubao na vipande",
+   "Saa ya chess"
+  ],
+  "plan": [
+   "Jifunze jinsi kila kipande kinavyosogea",
+   "Cheza michezo 5 dhidi ya kompyuta",
+   "Jifunze mianzo miwili",
+   "Cheza mchezo wa viwango mtandaoni"
+  ]
+ },
+ "board-games": {
+  "n": "Michezo ya ubaoni",
+  "d": "Jioni na marafiki kuzunguka meza: michezo ya mkakati, karamu na ushirikiano.",
+  "kit": [
+   "Mchezo mmoja wa kianzio (Ticket to Ride, Carcassonne)",
+   "Mifuko ya kadi"
+  ],
+  "plan": [
+   "Soma sheria kwa sauti na marafiki",
+   "Cheza michezo mitatu katika jioni moja",
+   "Jaribu mchezo wa ushirikiano",
+   "Andaa usiku wako wa kwanza wa mchezo"
+  ]
+ },
+ "puzzles": {
+  "n": "Pazia za vipande",
+  "d": "Picha tulivu inayoungana kipande baada ya kipande.",
+  "kit": [
+   "Pazia ya vipande 500",
+   "Mkeka wa pazia"
+  ],
+  "plan": [
+   "Panga vipande vya pembezoni",
+   "Maliza fremu",
+   "Kamilisha kizuizi kimoja cha rangi kwa siku",
+   "Weka fremu au gundisha picha iliyokamilika"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Tatua mchemraba, kisha ujifunze kuufanya haraka zaidi na zaidi.",
+  "kit": [
+   "Mchemraba wa kasi wa sumaku",
+   "Programu ya saa"
+  ],
+  "plan": [
+   "Jifunze mbinu ya kuanzia",
+   "Iangalie bila maelezo",
+   "Pata chini ya dakika 2",
+   "Jifunze mbinu za kwanza za F2L"
+  ]
+ },
+ "crosswords": {
+  "n": "Maneno mtambuka na mafumbo ya mantiki",
+  "d": "Maneno, namba na mantiki: sudoku, maneno mtambuka, nonograms.",
+  "kit": [
+   "Kitabu cha mafumbo",
+   "Kalamu nzuri ya risasi"
+  ],
+  "plan": [
+   "Tatua fumbo moja rahisi kwa siku",
+   "Jaribu aina tatu za mafumbo",
+   "Hamia kiwango cha kati",
+   "Tatua gumu bila vidokezo"
+  ]
+ },
+ "video-games": {
+  "n": "Video games",
+  "d": "Hadithi, ulimwengu na ushindani kwenye PC, koni au simu.",
+  "kit": [
+   "Mchezo wa bure wa kuanzia",
+   "Kidhibiti"
+  ],
+  "plan": [
+   "Chagua mchezo kulingana na hali yako",
+   "Maliza sura ya kwanza",
+   "Cheza kwa ushirikiano na rafiki",
+   "Maliza mchezo wako wa kwanza"
+  ]
+ },
+ "drawing": {
+  "n": "Kuchora",
+  "d": "Kalamu ya risasi na karatasi: kutoka michoro midogo hadi michoro halisi.",
+  "kit": [
+   "Kitabu cha michoro",
+   "Kalamu za HB-6B",
+   "Kifutio na kiinuo"
+  ],
+  "plan": [
+   "Chora maumbo rahisi kila siku",
+   "Nakili kitu kimoja kutoka maisha halisi",
+   "Chora uso kwa uwiano sahihi",
+   "Jaza ukurasa wa kitabu cha michoro"
+  ]
+ },
+ "watercolor": {
+  "n": "Rangi za maji",
+  "d": "Rangi nyepesi, zinazong'aa zinazochanganyika kwenye karatasi ya maji.",
+  "kit": [
+   "Rangi, rangi 12",
+   "Brashi mbili",
+   "Karatasi ya g 300",
+   "Tape na chupa ya maji"
+  ],
+  "plan": [
+   "Fanya mazoezi ya michoro ya maji na mabadiliko ya rangi",
+   "Chora anga katika matabaka matatu",
+   "Chora mazingira yako ya kwanza",
+   "Tengeneza kadi kama zawadi"
+  ]
+ },
+ "oil-painting": {
+  "n": "Uchoraji wa mafuta",
+  "d": "Rangi nzito, za polepole unazoweza kuzibadilisha kwa siku.",
+  "kit": [
+   "Seti ya kuanzia ya mafuta",
+   "Brashi na kisu cha rangi",
+   "Bodi za turubai",
+   "Kiyeyusho kisicho na harufu"
+  ],
+  "plan": [
+   "Changanya chati ya rangi",
+   "Chora kitu rahisi cha mezani",
+   "Jaribu kuchora alla prima",
+   "Maliza picha ndogo ya ukutani"
+  ]
+ },
+ "digital-art": {
+  "n": "Sanaa ya dijiti",
+  "d": "Chora kwenye kompyuta kibao au simu na uwezo wa kufuta usiokoma.",
+  "kit": [
+   "Programu ya bure (Krita, Ibis Paint)",
+   "Kompyuta kibao ya picha"
+  ],
+  "plan": [
+   "Jifunze matabaka na brashi",
+   "Fuatilia na upake rangi upya picha",
+   "Chora mhusika",
+   "Weka kazi iliyokamilika mtandaoni"
+  ]
+ },
+ "calligraphy": {
+  "n": "Hati ya mkono",
+  "d": "Herufi nzuri zenye brashi au ncha ya kuzamisha.",
+  "kit": [
+   "Kalamu za brashi",
+   "Karatasi ya mazoezi"
+  ],
+  "plan": [
+   "Fanya mazoezi ya viboko vya msingi",
+   "Andika alfabeti",
+   "Andika nukuu",
+   "Andika herufi kwenye kadi au bango"
+  ]
+ },
+ "photography": {
+  "n": "Upigaji picha",
+  "d": "Ona ulimwengu kwa njia tofauti: mwanga, fremu na nyakati.",
+  "kit": [
+   "Kamera ya simu yako",
+   "Tripod ya simu",
+   "Programu ya kuhariri"
+  ],
+  "plan": [
+   "Piga picha 20 kwa sheria ya theluthi",
+   "Kamata saa ya dhahabu",
+   "Hariri picha zako tano bora",
+   "Tengeneza mfululizo wa picha 9"
+  ]
+ },
+ "film-photography": {
+  "n": "Upigaji picha wa filamu",
+  "d": "Upigaji picha wa polepole: fremu 36 na furaha ya kusubiri.",
+  "kit": [
+   "Kamera ya zamani ya filamu",
+   "Roli za filamu",
+   "Kutengeneza picha"
+  ],
+  "plan": [
+   "Weka roli yako ya kwanza",
+   "Piga roli nzima kwa wiki moja",
+   "Zitengeneze",
+   "Chagua fremu bora ya kuchapisha"
+  ]
+ },
+ "pottery": {
+  "n": "Ufinyanzi",
+  "d": "Udongo mikononi mwako: bakuli, vikombe na vitu unavyovitumia kweli.",
+  "kit": [
+   "Kipindi cha majaribio kwenye studio",
+   "Udongo unaojikausha wenyewe wa kujaribu nyumbani"
+  ],
+  "plan": [
+   "Hudhuria darasa la majaribio",
+   "Tengeneza chungu cha kubana",
+   "Weka udongo katikati kwenye gurudumu",
+   "Paka rangi na uchome kikombe chako cha kwanza"
+  ]
+ },
+ "sculpting": {
+  "n": "Uchongaji wa udongo",
+  "d": "Vibonzo na vidude kutoka kwa udongo wa polymer au unaokauka kwa hewa.",
+  "kit": [
+   "Seti ya udongo wa polymer",
+   "Zana za kuchonga"
+  ],
+  "plan": [
+   "Chonga maumbo rahisi",
+   "Tengeneza mnyama mdogo",
+   "Oka na upake rangi",
+   "Tengeneza kibonzo kama zawadi"
+  ]
+ },
+ "writing": {
+  "n": "Uandishi wa ubunifu",
+  "d": "Hadithi, mashairi au riwaya, ukurasa mmoja kwa wakati.",
+  "kit": [
+   "Daftari au programu ya bure",
+   "Kitabu cha ufundi"
+  ],
+  "plan": [
+   "Andika maneno 300 kwa siku",
+   "Maliza hadithi ya ukurasa mmoja",
+   "Iandike upya mara moja",
+   "I-shirikishe na msomaji mmoja"
+  ]
+ },
+ "journaling": {
+  "n": "Kuandika shajara",
+  "d": "Mistari michache kwa siku inayotoa mawazo yako.",
+  "kit": [
+   "Daftari",
+   "Kalamu"
+  ],
+  "plan": [
+   "Andika mistari 3 kila jioni",
+   "Jaribu orodha ya shukrani",
+   "Andika kuhusu lengo moja",
+   "Soma tena mwezi uliopita"
+  ]
+ },
+ "knitting": {
+  "n": "Kushona kwa sindano (Knitting)",
+  "d": "Skafu, kofia na sweta ulizotengeneza mwenyewe.",
+  "kit": [
+   "Sindano za mm 5",
+   "Mipira miwili ya sufu"
+  ],
+  "plan": [
+   "Jifunze kuanzisha na kushona",
+   "Shona mraba",
+   "Jifunze kushona kwa kurudi nyuma",
+   "Maliza skafu"
+  ]
+ },
+ "crochet": {
+  "n": "Kushona kwa ndoano (Crochet)",
+  "d": "Ndoa moja, maumbo yasiyoisha: vinyago, mifuko, blanketi.",
+  "kit": [
+   "Seti ya ndoano",
+   "Uzi wa pamba"
+  ],
+  "plan": [
+   "Jifunze mnyororo na kushona moja",
+   "Shona kibanio cha kikombe",
+   "Tengeneza mraba wa bibi",
+   "Maliza kinyago kidogo"
+  ]
+ },
+ "embroidery": {
+  "n": "Urembeshaji wa nyuzi",
+  "d": "Picha za nyuzi kwenye kitambaa, kuanzia rahisi hadi za kupendeza.",
+  "kit": [
+   "Pete ya kitambaa",
+   "Seti ya nyuzi",
+   "Kitambaa na sindano"
+  ],
+  "plan": [
+   "Jifunze mishono mitano ya msingi",
+   "Shona ua dogo",
+   "Jaribu muundo",
+   "Weka kwenye fremu kazi yako ya kwanza"
+  ]
+ },
+ "sewing": {
+  "n": "Kushona",
+  "d": "Tengeneza, rekebisha na tengeneza nguo zako mwenyewe.",
+  "kit": [
+   "Seti ya msingi ya kushona",
+   "Kitambaa",
+   "Mashine ya kushona iliyotumika"
+  ],
+  "plan": [
+   "Shona mshono ulio nyooka",
+   "Fanya pindo la suruali",
+   "Tengeneza mfuko wa mkoba",
+   "Shona top rahisi"
+  ]
+ },
+ "woodworking": {
+  "n": "Uchongaji wa mbao",
+  "d": "Rafu, masanduku na samani kutoka kwa mbao halisi.",
+  "kit": [
+   "Msumeno wa mkono",
+   "Vibana",
+   "Karatasi ya mchanga na gundi",
+   "Miwani ya usalama"
+  ],
+  "plan": [
+   "Jifunze kukata kwa usalama",
+   "Jenga sanduku rahisi",
+   "Tengeneza rafu",
+   "Malizia kwa mafuta au rangi maalum"
+  ]
+ },
+ "woodcarving": {
+  "n": "Kuchonga mbao",
+  "d": "Kisu, kipande cha mbao na kijiko kufikia wikendi.",
+  "kit": [
+   "Kisu cha kuchonga",
+   "Vipande vya mbao laini",
+   "Glovu inayozuia kukatwa"
+  ],
+  "plan": [
+   "Jifunze kushika kwa usalama",
+   "Chonga umbo rahisi",
+   "Chonga kijiko",
+   "Malizia kwa mafuta"
+  ]
+ },
+ "leathercraft": {
+  "n": "Ufundi wa ngozi",
+  "d": "Pochi, mikanda na pochi zinazodumu kwa miaka.",
+  "kit": [
+   "Seti ya zana za kuanzia",
+   "Vipande vya ngozi vilivyobaki",
+   "Uzi na sindano"
+  ],
+  "plan": [
+   "Jifunze mshono wa tandiko",
+   "Tengeneza kitunza funguo",
+   "Tengeneza pochi ya kadi",
+   "Lainisha na malizia kingo"
+  ]
+ },
+ "jewelry": {
+  "n": "Utengenezaji wa vito",
+  "d": "Bangili, hereni na mikufu yenye ushanga na waya.",
+  "kit": [
+   "Seti ya koleo",
+   "Ushanga na vifaa"
+  ],
+  "plan": [
+   "Tengeneza bangili ya kutanuka",
+   "Jifunze vitanzi rahisi",
+   "Tengeneza hereni",
+   "Sanifu mkufu"
+  ]
+ },
+ "candle-making": {
+  "n": "Utengenezaji wa mishumaa",
+  "d": "Mishumaa yenye harufu nzuri kwenye mitungi, iliyotengenezwa kwa jioni moja.",
+  "kit": [
+   "Wax ya soya",
+   "Uzi wa mshumaa na mitungi",
+   "Mafuta ya harufu nzuri"
+  ],
+  "plan": [
+   "Tengeneza mshumaa wako wa kwanza wa mtungi",
+   "Jaribu harufu mbili",
+   "Ongeza rangi",
+   "Tengeneza seti kama zawadi"
+  ]
+ },
+ "soap-making": {
+  "n": "Utengenezaji wa sabuni",
+  "d": "Sabuni ya kuyeyusha na kumimina yenye rangi na harufu.",
+  "kit": [
+   "Msingi wa sabuni",
+   "Ukungu",
+   "Rangi na harufu"
+  ],
+  "plan": [
+   "Tengeneza kipande cha kawaida",
+   "Ongeza rangi na harufu",
+   "Tengeneza sabuni ya matabaka",
+   "Funga seti ya zawadi"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Kipande cha karatasi cha mraba kinakuwa korongo, sanduku, nyota.",
+  "kit": [
+   "Karatasi ya origami"
+  ],
+  "plan": [
+   "kunja korongo",
+   "Kunja sanduku",
+   "Jaribu origami ya moduli",
+   "Kunja mfululizo wa 20"
+  ]
+ },
+ "scale-models": {
+  "n": "Mifano ya mizani",
+  "d": "Ndege, mizinga na meli, zilizobandikwa na kupakwa rangi kwa mkono.",
+  "kit": [
+   "Modeli ya kwanza ya kujenga",
+   "Vifaa vya kukata na gundi",
+   "Rangi na brashi"
+  ],
+  "plan": [
+   "Jenga modeli inayounganika bila gundi",
+   "Renti sehemu ndogo",
+   "Jaribu kuweka athari za hali ya ya hewa (weathering)",
+   "Maliza modeli ya kuweka kwenye rafu"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Uchoraji wa vijipicha",
+  "d": "Vifananiso vidogo, maelezo mengi: fantasia, sci-fi, historia.",
+  "kit": [
+   "Seti ya kwanza ya rangi",
+   "Brashi nzuri za kuchorea",
+   "Rangi ya msingi (Primer)"
+  ],
+  "plan": [
+   "Weka rangi ya msingi kwenye kibonzo",
+   "Weka rangi ya msingi ya kwanza",
+   "Jifunze kuchora kwa kuosha na brashi kavu",
+   "Maliza kibonzo cha maonyesho"
+  ]
+ },
+ "lego": {
+  "n": "Ujenzi wa LEGO",
+  "d": "Jenga seti au ubunifu wako mwenyewe, tofali kwa tofali.",
+  "kit": [
+   "Seti ya ukubwa wa kati",
+   "Matofali ya ziada ya LEGO"
+  ],
+  "plan": [
+   "Jenga seti kwa kufuata mwongozo",
+   "Ibadilishe iwe kitu kipya",
+   "Jenga eneo lako mwenyewe",
+   "Shirikisha wengine ulichounda"
+  ]
+ },
+ "3d-printing": {
+  "n": "Uchapishaji wa 3D",
+  "d": "Chapisha sehemu, vinyago na vitu vya kusaidia nyumbani.",
+  "kit": [
+   "Printa ya 3D ya kuanzia",
+   "Roli ya PLA"
+  ],
+  "plan": [
+   "Chapisha modeli ya majaribio",
+   "Chapisha kitu chenye manufaa",
+   "Jifunze kuweka mipangilio yako ya uchapishaji",
+   "Sanifu na uchapishe sehemu yako mwenyewe"
+  ]
+ },
+ "electronics": {
+  "n": "Elektroniki na Arduino",
+  "d": "Taa zinazowaka, vitambuzi na roboti ndogo.",
+  "kit": [
+   "Seti ya kwanza ya Arduino",
+   "Chuma cha kuuzia (Soldering iron)"
+  ],
+  "plan": [
+   "Washa taa ya LED",
+   "Soma taarifa za kitambuzi",
+   "Jenga taa ya usiku",
+   "Tengeneza mradi mdogo wa nyumbani"
+  ]
+ },
+ "programming": {
+  "n": "Upangaji programu",
+  "d": "Tengeneza michezo, tovuti na vifaa kwa kutumia msimbo.",
+  "kit": [
+   "Kozi ya bure na kihariri"
+  ],
+  "plan": [
+   "Andika programu yako ya kwanza",
+   "Tengeneza mchezo mdogo",
+   "Jenga ukurasa wa wavuti",
+   "Chapisha mradi mtandaoni"
+  ]
+ },
+ "drones": {
+  "n": "Urushaji wa drone",
+  "d": "Rusha, piga picha kutoka juu na shindana kupitia milango.",
+  "kit": [
+   "Drone ndogo ya kamera",
+   "Betri za ziada"
+  ],
+  "plan": [
+   "Jifunze sheria za eneo lako",
+   "Elea na utue salama",
+   "Rekodi klipu fupi",
+   "Hariri video ya anga"
+  ]
+ },
+ "astronomy": {
+  "n": "Unajimu",
+  "d": "Mwezi, sayari na galaksi kutoka uwanja wako wa nyuma.",
+  "kit": [
+   "Programu ya ramani ya nyota",
+   "Darubini ndogo ya mikono 10x50",
+   "Darubini ya kwanza ya nyota"
+  ],
+  "plan": [
+   "Tafuta makundi matano ya nyota",
+   "Ona miezi ya Jupiter",
+   "Tazama mashimo ya Mwezi",
+   "Jiunge na mkusanyiko wa kutazama nyota"
+  ]
+ },
+ "video-editing": {
+  "n": "Uhariri wa video",
+  "d": "Geuza klipu kuwa hadithi zenye muziki na ukataji.",
+  "kit": [
+   "Kihariri cha bure (DaVinci, CapCut)",
+   "Kipaza sauti cha kurekodi"
+  ],
+  "plan": [
+   "Kata klipu ya sekunde 30",
+   "Ongeza muziki na vichwa vya habari",
+   "Tengeneza video ya safari",
+   "Chapisha video iliyokamilika"
+  ]
+ },
+ "guitar": {
+  "n": "Gitaa",
+  "d": "Kutoka akodi za kwanza hadi nyimbo karibu na moto.",
+  "kit": [
+   "Gitaa la kienyeji lililotumika",
+   "Kiosha sauti na kifaa cha kubana nyuzi (Capo)",
+   "Viplectrum vya gitaa"
+  ],
+  "plan": [
+   "Jifunze akodi nne",
+   "Badilisha akodi kwa mpigo",
+   "Piga wimbo wako wa kwanza",
+   "Piga wimbo kwa ajili ya mtu"
+  ]
+ },
+ "piano": {
+  "n": "Piano na kibodi",
+  "d": "Nyimbo, akodi na muziki uliotaka kucheza siku zote.",
+  "kit": [
+   "Kibodi yenye funguo 61",
+   "Vipokea sauti vinavyobanwa kichwani",
+   "Programu ya kujifunzia"
+  ],
+  "plan": [
+   "Jifunze maelezo kwenye funguo",
+   "Cheza kwa mikono yote miwili",
+   "Piga kipande rahisi cha muziki",
+   "Jifunze wimbo unaoupenda"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Ndogo, ya kufurahisha na chombo rahisi na cha haraka zaidi kupiga nyimbo.",
+  "kit": [
+   "Ukulele wa Soprano",
+   "Kiosha sauti"
+  ],
+  "plan": [
+   "Jifunze C, Am, F, G",
+   "Piga mdundo",
+   "Piga wimbo kamili",
+   "Imba wakati unapiga"
+  ]
+ },
+ "singing": {
+  "n": "Kuimba",
+  "d": "Kupumua, sauti na nyimbo unazozipenda.",
+  "kit": [
+   "Programu ya bure ya sauti",
+   "Kipaza sauti cha kurekodi"
+  ],
+  "plan": [
+   "Jifunze mazoezi ya kupumua",
+   "Imba mizani ya sauti kila siku",
+   "Rekodi wimbo",
+   "Imba kwenye karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Ngoma",
+  "d": "Mdundo unaohisi katika mwili wako wote.",
+  "kit": [
+   "Pedi ya mazoezi na vijiti",
+   "Somo au ngoma za kielektroniki baadaye"
+  ],
+  "plan": [
+   "Shika vijiti kwa usahihi",
+   "Piga mdundo wa msingi",
+   "Piga pamoja na wimbo",
+   "Jaribu ngoma halisi kwenye studio"
+  ]
+ },
+ "music-production": {
+  "n": "Uzalishaji wa muziki",
+  "d": "Midundo na nyimbo kwenye kompyuta mpakato, bila haja ya chombo cha muziki.",
+  "kit": [
+   "Programu ya bure ya DAW (GarageBand, LMMS)",
+   "Vipokea sauti vinavyobanwa kichwani",
+   "Kibodi ya MIDI"
+  ],
+  "plan": [
+   "Tengeneza mzunguko wa pau 4",
+   "Tengeneza mdundo kamili",
+   "Changanya wimbo",
+   "Toa wimbo wako wa kwanza"
+  ]
+ },
+ "djing": {
+  "n": "Kuwa DJ",
+  "d": "Changanya nyimbo na uweke watu wakicheza.",
+  "kit": [
+   "Programu ya bure ya DJ",
+   "Kidhibiti cha kuanzia"
+  ],
+  "plan": [
+   "Jifunze kulinganisha midundo",
+   "Changanya nyimbo mbili",
+   "Rekodi mchanganyiko wa dakika 20",
+   "Cheza kwa ajili ya marafiki"
+  ]
+ },
+ "running": {
+  "n": "Kukimbia",
+  "d": "Mchezo rahisi zaidi: vaa viatu na utoke nje.",
+  "kit": [
+   "Viatu vya kukimbia",
+   "Programu ya bure ya kukimbia"
+  ],
+  "plan": [
+   "Tembea-kimbia dakika 20",
+   "Kimbia dakika 10 bila kusimama",
+   "Kimbia km 3",
+   "Kimbia parkrun ya km 5"
+  ]
+ },
+ "cycling": {
+  "n": "Kuendesha Baiskeli",
+  "d": "Endesha mbali kuliko unavyofikiria, mjini au milimani.",
+  "kit": [
+   "Baiskeli uliyonayo au ya kukodi",
+   "Kofia ngumu ya usalama",
+   "Taa"
+  ],
+  "plan": [
+   "Endesha dakika 30",
+   "Panga njia ya km 20",
+   "Jiunge na safari ya kikundi",
+   "Endesha km 50 kwa siku"
+  ]
+ },
+ "swimming": {
+  "n": "Kuogelea",
+  "d": "Mazoezi ya mwili mzima ambayo ni rafiki kwa viungo vya mwili.",
+  "kit": [
+   "Kibali cha kuingia kwenye bwawa",
+   "Miwani ya kuogelea na kofia"
+  ],
+  "plan": [
+   "Ogelea urefu 4 wa bwawa",
+   "Jifunze kupumua kwa mtindo wa kizamani (front crawl)",
+   "Ogelea m 500",
+   "Ogelea km 1 bila kusimama"
+  ]
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Nguvu, uwiano na utulivu kwenye mkeka mmoja.",
+  "kit": [
+   "Mkeka wa yoga",
+   "Madarasa ya video ya bure"
+  ],
+  "plan": [
+   "Fanya darasa la dakika 15",
+   "Shikilia ubao (plank) kwa dakika moja",
+   "Jifunze salamu ya jua",
+   "Fanya mazoezi siku 20 kati ya 30"
+  ]
+ },
+ "climbing": {
+  "n": "Kupanda Mlima/Miamba",
+  "d": "Kutatua mafumbo kwa mwili wako wote kwenye ukuta wa kupanda.",
+  "kit": [
+   "Kibali cha siku moja na viatu vya kukodi",
+   "Viatu vyako mwenyewe baadaye"
+  ],
+  "plan": [
+   "Jaribu kupanda miamba ya chini (bouldering)",
+   "Panda njia tano rahisi",
+   "Jifunze kuanguka kwa usalama",
+   "Maliza njia ngumu zaidi"
+  ]
+ },
+ "hiking": {
+  "n": "Kutembea kwa Miguu Asilia (Hiking)",
+  "d": "Njia za asili, maoni mazuri na chupa ya maji ya moto kileleni.",
+  "kit": [
+   "Viatu vizuri",
+   "Mfuko wa mgongoni wa siku",
+   "Chupa ya maji"
+  ],
+  "plan": [
+   "Tembea njia ya km 5",
+   "Panga njia kwa kutumia programu ya ramani",
+   "Tembea km 12",
+   "Jiunge na matembezi ya kikundi"
+  ]
+ },
+ "football": {
+  "n": "Mpira wa Miguu",
+  "d": "Mchezo maarufu duniani na marafiki baada ya kazi.",
+  "kit": [
+   "Mpira",
+   "Viatu"
+  ],
+  "plan": [
+   "Gongea mpira mara 10",
+   "Jiunge na mchezo wa mtaani",
+   "Cheza kila wiki kwa mwezi mmoja",
+   "Jiunge na ligi ya vijijini/amateur"
+  ]
+ },
+ "basketball": {
+  "n": "Mpira wa Kikapu",
+  "d": "Tupa mipira kwenye kikapu peke yako au cheza 3x3 na marafiki.",
+  "kit": [
+   "Mpira",
+   "Uwanja wa karibu"
+  ],
+  "plan": [
+   "Funga mikwaju ya bure 20",
+   "Jifunze kufunga kwa kupachika (layup)",
+   "Cheza mchezo wa 3x3",
+   "Jiunge na mchezo wa kila wiki"
+  ]
+ },
+ "tennis": {
+  "n": "Tenisi",
+  "d": "Mpambano wa kasi unaoweza kuucheza maisha yako yote.",
+  "kit": [
+   "Racket",
+   "Mipira",
+   "Saa ya uwanja"
+  ],
+  "plan": [
+   "Piga mipira 20 ya mbele (forehands) mfululizo",
+   "Jifunze kutumikia",
+   "Cheza seti moja",
+   "Jiunge na mfumo wa ngazi wa klabu"
+  ]
+ },
+ "table-tennis": {
+  "n": "Tenisi ya Meza",
+  "d": "Mwitikio wa haraka, meza ndogo, furaha kubwa.",
+  "kit": [
+   "Pasi ya vigogo na mipira"
+  ],
+  "plan": [
+   "Pokezana kupiga mara 30",
+   "Jifunze kupiga kwa mzunguko wa juu (topspin)",
+   "Cheza mchezo kamili hadi 11",
+   "Cheza katika usiku wa klabu"
+  ]
+ },
+ "skateboarding": {
+  "n": "Utelezi wa Sketi (Skateboarding)",
+  "d": "Usawa, hila na jiji kama uwanja wako wa michezo.",
+  "kit": [
+   "Sketi kamili",
+   "Kofia ngumu na vilinda viungo"
+  ],
+  "plan": [
+   "Sukuma na simama kwa usalama",
+   "Teleza kwenye mteremko mpole",
+   "Jifunze hila ya ollie",
+   "Teleza kwenye uwanja wa sketi (skatepark)"
+  ]
+ },
+ "martial-arts": {
+  "n": "Sanaa ya Vita",
+  "d": "Nidhamu, utimamu wa mwili na kujilinda.",
+  "kit": [
+   "Darasa la majaribio",
+   "Sare baadaye"
+  ],
+  "plan": [
+   "Chukua darasa la majaribio",
+   "Jifunze msimamo wa msingi na miondoko",
+   "Fanya mazoezi mara mbili kwa wiki",
+   "Faulu mtihani wako wa kwanza wa daraja"
+  ]
+ },
+ "dance": {
+  "n": "Kucheza Ngoma/Dansi",
+  "d": "Salsa, hip-hop au ya kisasa: nenda sambamba na muziki.",
+  "kit": [
+   "Darasa la majaribio",
+   "Viatu vizuri"
+  ],
+  "plan": [
+   "Chukua darasa la majaribio",
+   "Jifunze hatua ya msingi",
+   "Cheza mchezo mfupi wa dansi",
+   "Nenda kwenye usiku wa dansi ya kijamii"
+  ]
+ },
+ "fishing": {
+  "n": "Uvuvi",
+  "d": "Asubuhi tulivu kando ya maji na samaki wa kwanza kupatikana.",
+  "kit": [
+   "Fimbo ya uvuvi na reel",
+   "Vifijo na chambo",
+   "Leseni inapohitajika"
+  ],
+  "plan": [
+   "Jifunze sheria za eneo lako",
+   "Funga fundo mbili",
+   "Pata samaki wako wa kwanza",
+   "Vua samaki eneo jipya"
+  ]
+ },
+ "gardening": {
+  "n": "Kilimo cha bustani ya kwenye balcony",
+  "d": "Mboga, nyanya na maua kwenye sufuria.",
+  "kit": [
+   "Sufuria na udongo",
+   "Mbegu",
+   "Mtungi wa kumwagilia"
+  ],
+  "plan": [
+   "Panda mboga",
+   "Hamishia miche kwenye sufuria kubwa",
+   "Lisha na punguza matawi",
+   "Vuna majani yako ya kwanza"
+  ]
+ },
+ "houseplants": {
+  "n": "Mimea ya ndani",
+  "d": "Nyumba ya kijani kibichi na mimea inayokua na wewe.",
+  "kit": [
+   "Mimea miwili rahisi",
+   "Sufuria na udongo"
+  ],
+  "plan": [
+   "Chagua mimea rahisi",
+   "Tafuta mwanga unaofaa",
+   "Kata tawi kwa ajili ya mmea mpya",
+   "Hamishia mmea kwenye sufuria mpya"
+  ]
+ },
+ "birdwatching": {
+  "n": "Kuangalia ndege",
+  "d": "Jifunze ndege walio karibu nawe na uone wageni adimu.",
+  "kit": [
+   "Programu ya bure ya utambuzi wa ndege",
+   "Darubini za 8x42"
+  ],
+  "plan": [
+   "Tambua ndege 5 karibu na nyumba yako",
+   "Jifunze nyimbo 3",
+   "Tembelea bustani wakati wa mapambazuko",
+   "Fikia spishi 30"
+  ]
+ },
+ "foraging": {
+  "n": "Kuokota uyoga",
+  "d": "Tembea misituni na vikapu vya uyoga, kwa uangalifu.",
+  "kit": [
+   "Kikapu na kisu",
+   "Mwongozo wa uwandani"
+  ],
+  "plan": [
+   "Nenda na mtu mwenye uzoefu wa kuokota uyoga",
+   "Jifunze spishi 3 salama",
+   "Tafuta eneo lako la kwanza",
+   "Pika kile unachokiweka rehani kwa uhakika"
+  ]
+ },
+ "aquarium": {
+  "n": "Aquarium",
+  "d": "Dunia ndogo ya viumbe hai kwenye rafu yako.",
+  "kit": [
+   "Tangi la lita 30 lenye kichujio",
+   "Mimea na changarawe",
+   "Kifaa cha kupima"
+  ],
+  "plan": [
+   "Anzisha mzunguko wa maji kwenye tanki",
+   "Ongeza mimea",
+   "Weka samaki wako wa kwanza",
+   "Kuwa na utaratibu wa wiki wa utunzaji"
+  ]
+ },
+ "camping": {
+  "n": "Kupiga kambi",
+  "d": "Usiku chini ya nyota na kahawa ya asubuhi kando ya moto.",
+  "kit": [
+   "Kodi hema kwanza",
+   "Mfuko wa kulalia",
+   "Taa ya kichwani"
+  ],
+  "plan": [
+   "Simika hema nyumbani",
+   "Piga kambi usiku mmoja karibu",
+   "Pika kwenye jiko",
+   "Fanya safari ya siku mbili za usiku"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Uwindaji wa hazina duniani kote kwa kutumia simu yako.",
+  "kit": [
+   "Programu ya bure ya geocaching"
+  ],
+  "plan": [
+   "Tafuta hazina yako ya kwanza",
+   "Tafuta tano kwa wiki",
+   "Tafuta hazina ya mafumbo",
+   "ficha yako mwenyewe"
+  ]
+ },
+ "travel": {
+  "n": "Safari za wikendi",
+  "d": "Maeneo mapya karibu na nyumbani, yaliyopangwa kwa jioni moja.",
+  "kit": [
+   "Tikiti za treni au basi",
+   "Programu ya ramani"
+  ],
+  "plan": [
+   "Chagua maeneo matatu ndani ya masaa 3",
+   "Panga safari ya siku",
+   "Fanya safari ya kulala nje usiku",
+   "Tengeneza hadithi ya picha"
+  ]
+ },
+ "cooking": {
+  "n": "Kupika",
+  "d": "Mlo halisi kutoka mwanzo, bora kuliko chakula cha migahawa cha kuchukua.",
+  "kit": [
+   "Kisu kizuri",
+   "Programu ya bure ya mapishi"
+  ],
+  "plan": [
+   "Pika chakula cha jioni 3 rahisi",
+   "Bobea katika mchuzi mmoja",
+   "Pikia marafiki",
+   "Tengeneza chakula bila kichocheo"
+  ]
+ },
+ "baking": {
+  "n": "Kuoka",
+  "d": "Mkate, keki na biskuti zinazojaza nyumba harufu nzuri.",
+  "kit": [
+   "Mzani wa jikoni",
+   "Tray ya kuokea na karatasi",
+   "Bakuli la kuchanganyia"
+  ],
+  "plan": [
+   "Oka biskuti",
+   "Oka mkate mmoja",
+   "Tengeneza keki",
+   "Oka kwa ajili ya sherehe"
+  ]
+ },
+ "sourdough": {
+  "n": "Mkate wa chachu asilia (Sourdough)",
+  "d": "Chachu hai, unga unaoiva polepole na ukoko unaosikika.",
+  "kit": [
+   "Mtungi wa chachu",
+   "Unga",
+   "Kikapu cha kuivaishia unga"
+  ],
+  "plan": [
+   "Kuza chachu",
+   "Oka mkate wako wa kwanza",
+   "Jifunze kuumba sura",
+   "Chora michoro kwenye mkate"
+  ]
+ },
+ "coffee": {
+  "n": "Mtaalamu wa kahawa ya nyumbani",
+  "d": "Kahawa ya kuchuja, French press au espresso nyumbani.",
+  "kit": [
+   "Kichujio cha kahawa",
+   "Kinu cha kusaga kwa mkono",
+   "Maharagwe safi ya kahawa"
+  ],
+  "plan": [
+   "Tengeneza kahawa ya kuchuja",
+   "Rekebisha ukubwa wa kusaga",
+   "Onja asili tatu",
+   "Tengeneza picha za povu la maziwa (latte art)"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentation",
+  "d": "Kombucha, kimchi na achari zenye viumbe hai.",
+  "kit": [
+   "Mitungi",
+   "Chumvi na viungo"
+  ],
+  "plan": [
+   "Tengeneza sauerkraut",
+   "Tengeneza kombucha",
+   "Tengeneza kimchi",
+   "Gawana mtungi"
+  ]
+ },
+ "tea": {
+  "n": "Sherehe ya chai",
+  "d": "Chai ya majani, kutengenezwa polepole na utulivu.",
+  "kit": [
+   "Gaiwan au buli ya chai",
+   "Aina tatu za chai za kuonja"
+  ],
+  "plan": [
+   "Tengeneza chai ya kijani vizuri",
+   "Jaribu chai ya oolong",
+   "Oja ladha ya pu-erh",
+   "Andaa jioni ya chai"
+  ]
+ },
+ "languages": {
+  "n": "Kujifunza lugha",
+  "d": "Lugha mpya inafungua mlango kwa watu na maeneo mapya.",
+  "kit": [
+   "Programu ya bure (Duolingo, Anki)",
+   "Kitabu cha kiada"
+  ],
+  "plan": [
+   "Jifunze maneno 100",
+   "Fanya mazungumzo ya dakika 5",
+   "Tazama kipindi chenye maneno chini ya skrini",
+   "Ongea na mwenyeji wa lugha hiyo"
+  ]
+ },
+ "reading": {
+  "n": "Kusoma",
+  "d": "Kitabu kimoja kwa mwezi, au mwezi katika kitabu kimoja.",
+  "kit": [
+   "Kadi ya maktaba",
+   "Kisoma-vitabu cha mtandao baadaye"
+  ],
+  "plan": [
+   "Soma kurasa 20 kwa siku",
+   "Maliza kitabu kimoja",
+   "Andika hakiki fupi",
+   "Jiunge na klabu ya vitabu"
+  ]
+ },
+ "history": {
+  "n": "Historia na nasaba",
+  "d": "Mti wa familia yako na hadithi zilizofichwa nyuma yake.",
+  "kit": [
+   "Tovuti ya bure ya miti ya familia",
+   "Maombi ya kumbukumbu za kihistoria"
+  ],
+  "plan": [
+   "Uliza jamaa majina",
+   "Jenga vizazi vitatu",
+   "Tafuta rekodi moja ya kumbukumbu",
+   "Andika hadithi ya familia"
+  ]
+ },
+ "public-speaking": {
+  "n": "Kuzungumza mbele za watu",
+  "d": "Ongea kwa uwazi na kwa ujasiri mbele ya watu.",
+  "kit": [
+   "Tembelea klabu ya mazungumzo"
+  ],
+  "plan": [
+   "Rekodi mazungumzo ya dakika 2",
+   "Tembelea klabu ya mazungumzo",
+   "Toa hotuba fupi",
+   "Ongea katika hafla"
+  ]
+ },
+ "volunteering": {
+  "n": "Kazi ya kujitolea",
+  "d": "Saidia wengine na ukutane na watu wenye moyo wa kujali.",
+  "kit": [
+   "Hakuna cha kununua"
+  ],
+  "plan": [
+   "Chagua lengo la kusaidia",
+   "Jiunge na tukio moja",
+   "Saidia kila wiki kwa mwezi mmoja",
+   "Leta rafiki"
+  ]
+ },
+ "meditation": {
+  "n": "Kutafakari",
+  "d": "Dakika kumi za utulivu zinazobadilisha siku nzima.",
+  "kit": [
+   "Programu ya bure au kipima muda"
+  ],
+  "plan": [
+   "Kaa kimya kwa dakika 5",
+   "Tafakari siku 10 mfululizo",
+   "Jaribu kutafakari huku ukitembea",
+   "Kaa kimya kwa dakika 20"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Kukusanya sarafu",
+  "d": "Historia mikononi mwako, kuanzia sarafu za mfukoni hadi za kale.",
+  "kit": [
+   "Albamu ya sarafu",
+   "Kioo cha kukuzia"
+  ],
+  "plan": [
+   "Panga sarafu zako za mfukoni",
+   "Chagua mada",
+   "Tembelea maonyesho ya sarafu",
+   "Kamilisha seti moja"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Kukusanya stempu",
+  "d": "Sanaa ndogo kutoka kila nchi na enzi.",
+  "kit": [
+   "Kitabu cha stempu",
+   "Vibano",
+   "Bahasha iliyochanganyika"
+  ],
+  "plan": [
+   "Panga bahasha iliyochanganyika",
+   "Chagua mada",
+   "Badilishana na mkusanyaji mwingine",
+   "Jaza ukurasa mmoja"
+  ]
+ },
+ "vinyl": {
+  "n": "Santuri za vinyl",
+  "d": "Muziki unaoweza kuushika, kuupindua na kuusikiliza tangu mwanzo hadi mwisho.",
+  "kit": [
+   "Kicheza santuri cha kuanzia",
+   "Santuri mbili"
+  ],
+  "plan": [
+   "Weka kicheza santuri sawa",
+   "Nunua santuri iliyotumiwa",
+   "Safisha santuri vizuri",
+   "Tembelea maonyesho ya santuri"
+  ]
+ },
+ "cards": {
+  "n": "Kadi za kucheza na kukusanya",
+  "d": "Kadi za michezo, Pokémon au Magic za kukusanya na kubadilishana.",
+  "kit": [
+   "Staka au pakiti ya kuanzia",
+   "Saraka na mifuko ya plastiki"
+  ],
+  "plan": [
+   "Fungua pakiti zako za kwanza",
+   "Jifunze thamani za kadi",
+   "Badilishana kwenye duka la karibu",
+   "Kamilisha seti"
+  ]
+ }
+}

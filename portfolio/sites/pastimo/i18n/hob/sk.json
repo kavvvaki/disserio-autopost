@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Šach",
+  "d": "Stratégia a logika na 64 poliach, online alebo na reálnej šachovnici.",
+  "kit": [
+   "Šachovnica a figúrky",
+   "Šachové hodiny"
+  ],
+  "plan": [
+   "Nauč sa, ako sa hýbe každá figúrka",
+   "Zahraj si 5 partií proti počítaču",
+   "Nauč sa dve otvorenia",
+   "Zahraj si hodnotenú partiu online"
+  ]
+ },
+ "board-games": {
+  "n": "Spoločenské hry",
+  "d": "Večery s priateľmi za stolom: strategické, Párty hry a kooperatívne hry.",
+  "kit": [
+   "Jedna vstupná hra (Ticket to Ride, Carcassonne)",
+   "Obaly na karty"
+  ],
+  "plan": [
+   "Prečítaj pravidlá nahlas s priateľmi",
+   "Zahraj si tri hry za jeden večer",
+   "Vyskúšaj kooperatívnu hru",
+   "Usporiadaj svoj prvý herný večer"
+  ]
+ },
+ "puzzles": {
+  "n": "Puzle",
+  "d": "Pokojný obraz, ktorý do seba zapadá kúsok po kúsku.",
+  "kit": [
+   "500-dielne puzle",
+   "Podložka na puzle"
+  ],
+  "plan": [
+   "Roztrieď okrajové dieliky",
+   "Dokonči rám",
+   "Zlož jeden farebný blok za deň",
+   "Rám alebo lepidlo na hotový obraz"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Zostav kocku a potom sa ju nauč skladovať rýchlejšie a rýchlejšie.",
+  "kit": [
+   "Magnetická rýchlostná kocka",
+   "Aplikácia s stopkami"
+  ],
+  "plan": [
+   "Nauč sa začiatočnícku metódu",
+   "Zostav ju bez poznámok",
+   "Dostaň sa pod 2 minúty",
+   "Nauč sa prvé triky F2L"
+  ]
+ },
+ "crosswords": {
+  "n": "Krížovky a logické hlavolamy",
+  "d": "Slová, čísla a logika: Sudoku, krížovky, nonogramy.",
+  "kit": [
+   "Kniha hlavolamov",
+   "Dobrá ceruzka"
+  ],
+  "plan": [
+   "Vyrieš jeden jednoduchý hlavolam denne",
+   "Vyskúšaj tri typy hlavolamov",
+   "Prejdite na strednú úroveň",
+   "Vyrieš ťažký hlavolam bez rád"
+  ]
+ },
+ "video-games": {
+  "n": "Videoherná tvorba",
+  "d": "Príbehy, svety a súťaženie na PC, konzole alebo mobile.",
+  "kit": [
+   "Hra zadarmo na začiatok",
+   "Ovládač"
+  ],
+  "plan": [
+   "Vyber si hru podľa nálady",
+   "Dokonči prvú kapitolu",
+   "Zahraj si kooperáciu s priateľom",
+   "Dokonči svoju prvú hru"
+  ]
+ },
+ "drawing": {
+  "n": "Kreslenie",
+  "d": "Ceruzka a papier: od čmáraníc až po skutočné skice.",
+  "kit": [
+   "Skicár",
+   "Ceruzky HB-6B",
+   "Guma a strúhadlo"
+  ],
+  "plan": [
+   "Kresli jednoduché tvary každý deň",
+   "Odskicuj jeden objekt podľa skutočnosti",
+   "Nakresli tvár v proporciách",
+   "Zaplň dvojstranu v skicári"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarel",
+  "d": "Svetlé, žiarivé farby, ktoré sa miešajú na mokrom papieri.",
+  "kit": [
+   "Farby, 12 odtieňov",
+   "Dva štetce",
+   "300g papier",
+   "Páska a pohár na vodu"
+  ],
+  "plan": [
+   "Precvičuj vrstvy a farebné prechody",
+   "Namaľuj oblohu v troch vrstvách",
+   "Namaľuj svoju prvú krajinku",
+   "Vyrob pohľadnicu ako darček"
+  ]
+ },
+ "oil-painting": {
+  "n": "Olejomaľba",
+  "d": "Bohatá, pomalá farba, ktorú môžeš upravovať celé dni.",
+  "kit": [
+   "Začiatočnícka olejová súprava",
+   "Štetce a maliarska špachtľa",
+   "Maliarske plátna",
+   "Bez zápachu riedidlo"
+  ],
+  "plan": [
+   "Namiešaj vzorkovník farieb",
+   "Namaľuj jednoduché zátišie",
+   "Vyskúšaj maľbu alla prima",
+   "Dokonči malý obraz na stenu"
+  ]
+ },
+ "digital-art": {
+  "n": "Digitálne umenie",
+  "d": "Kresli na tablete alebo mobile s nekonečným vracaním krokov späť.",
+  "kit": [
+   "Bezplatná aplikácia (Krita, Ibis Paint)",
+   "Grafický tablet"
+  ],
+  "plan": [
+   "Nauč sa vrstvy a štetce",
+   "Obkresli a prefarbi fotografiu",
+   "Nakresli postavu",
+   "Zverejnite hotové dielo"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kaligrafia",
+  "d": "Krásne písmená pomocou štetcového pera alebo namáčacieho pera.",
+  "kit": [
+   "Štetcové perá",
+   "Cvičný blok"
+  ],
+  "plan": [
+   "Precvičuj základné ťahy",
+   "Napíš abecedu",
+   "Napíš citát",
+   "Nakresli nápis na kartu alebo plagát"
+  ]
+ },
+ "photography": {
+  "n": "Fotografovanie",
+  "d": "Pozvrš svet inak: svetlo, kompozícia a momenty.",
+  "kit": [
+   "Tvoj telefónny fotoaparát",
+   "Statív na telefón",
+   "Aplikácia na úpravu"
+  ],
+  "plan": [
+   "Odfoť 20 fotiek pomocou pravidla tretín",
+   "Zachyť zlatú hodinku",
+   "Uprav svojich päť najlepších",
+   "Vytvor sériu 9 fotografií"
+  ]
+ },
+ "film-photography": {
+  "n": "Analógová fotografia",
+  "d": "Pomalá fotografia: 36 snímok a radosť z čakania.",
+  "kit": [
+   "Použitý filmový fotoaparát",
+   "Zvitky filmu",
+   "Vyvolávanie"
+  ],
+  "plan": [
+   "Vlož svoj prvý film",
+   "Odfoť celý film za týždeň",
+   "Daj ho vyvolať",
+   "Vyber najlepší záber na tlač"
+  ]
+ },
+ "pottery": {
+  "n": "Keramika",
+  "d": "Hlina v rukách: misky, šálky a veci, ktoré skutočne používaš.",
+  "kit": [
+   "Skúšobná hodina v štúdiu",
+   "Samotvrdnúca hlina na vyskúšanie doma"
+  ],
+  "plan": [
+   "Absolvuj skúšobnú hodinu",
+   "Vytvor misku štipkanou technikou",
+   "Vycentruj hlinu na kruhu",
+   "Glazuj a vypáľ svoju prvú šálku"
+  ]
+ },
+ "sculpting": {
+  "n": "Hrnčiarstvo",
+  "d": "Figúrky a miniatúry z polymérovej hmoty alebo hmoty tuhnúcej na vzduchu.",
+  "kit": [
+   "Sada polymérovej hmoty",
+   "Modelárske nástroje"
+  ],
+  "plan": [
+   "Vymodeluj jednoduché tvary",
+   "Sprav malé zvieratko",
+   "Upeč to a namaľuj",
+   "Vyrob figúrku ako darček"
+  ]
+ },
+ "writing": {
+  "n": "Kreatívne písanie",
+  "d": "Príbehy, básne alebo román, pekne strana po strane.",
+  "kit": [
+   "Zápisník alebo bezplatná aplikácia",
+   "Kniha o písaní"
+  ],
+  "plan": [
+   "Napíš 300 slov denne",
+   "Dokonči jednostranový príbeh",
+   "Raz ho prepíš",
+   "Zdieľaj ho s jedným čitateľom"
+  ]
+ },
+ "journaling": {
+  "n": "Písanie denníka",
+  "d": "Pár riadkov denne, ktoré ti prečistia hlavu.",
+  "kit": [
+   "Zápisník",
+   "Pero"
+  ],
+  "plan": [
+   "Napíš 3 riadky každý večer",
+   "Vyskúšaj zoznam vďačnosti",
+   "Píš o jednom cieli",
+   "Prečítaj si uplynulý mesiac"
+  ]
+ },
+ "knitting": {
+  "n": "Pletenie",
+  "d": "Šále, čiapky a svetre, ktoré si si vytvoril sám.",
+  "kit": [
+   "Ihlice 5 mm",
+   "Dve klbká vlny"
+  ],
+  "plan": [
+   "Nauč sa nahodiť očká a hladko pliesť",
+   "Uplet štvorec",
+   "Nauč sa obrátene",
+   "Dokonči šál"
+  ]
+ },
+ "crochet": {
+  "n": "Háčkovanie",
+  "d": "Jedna háčkovka, nekonečné tvary: hračky, tašky, deky.",
+  "kit": [
+   "Sada háčikov",
+   "Bavlnená priadza"
+  ],
+  "plan": [
+   "Nauč sa retiazkové očko a krátky stĺpik",
+   "Uháčkuj podložku pod pohár",
+   "Sprav starodávny štvorec (granny square)",
+   "Dokonči malú hračku"
+  ]
+ },
+ "embroidery": {
+  "n": "Vyšívanie",
+  "d": "Obrázky vytvorené niťou na látke, od jednoduchých po ohromujúce.",
+  "kit": [
+   "Vyšívací rámik",
+   "Sada muliniek",
+   "Látka a ihly"
+  ],
+  "plan": [
+   "Nauč sa päť základných stehov",
+   "Vyšite malý kvet",
+   "Vyskúšaj vzor",
+   "Zarámkuj svoje prvé dielo"
+  ]
+ },
+ "sewing": {
+  "n": "Šitie",
+  "d": "Opravuj, upravuj a vyrábaj si vlastné oblečenie.",
+  "kit": [
+   "Základná sada na šitie",
+   "Látka",
+   "Používaný šijací stroj"
+  ],
+  "plan": [
+   "Ušij rovný šev",
+   "Zasklenné nohavice / Skráť nohavice",
+   "Ušij látkovú tašku",
+   "Ušij jednoduchý top"
+  ]
+ },
+ "woodworking": {
+  "n": "Práca s drevom",
+  "d": "Police, debničky a nábytok z pravého dreva.",
+  "kit": [
+   "Ručná píla",
+   "Svorky",
+   "Brúsny papier a lepidlo",
+   "Ochranné okuliare"
+  ],
+  "plan": [
+   "Nauč sa bezpečne rezať",
+   "Postav jednoduchú krabicu",
+   "Vyrob poličku",
+   "Dokonči olejom alebo lakom"
+  ]
+ },
+ "woodcarving": {
+  "n": "Rezanie do dreva",
+  "d": "Nôž, kus dreva a lyžica hotová do víkendu.",
+  "kit": [
+   "Rezbársky nôž",
+   "Lipové bloky",
+   "Rukavice odolné voči porezaniu"
+  ],
+  "plan": [
+   "Nauč sa bezpečné úchopy",
+   "Vyrezať jednoduchý tvar",
+   "Vyrezať lyžicu",
+   "Dokonči olejom"
+  ]
+ },
+ "leathercraft": {
+  "n": "Práca s kožou",
+  "d": "Peňaženky, opasky a puzdrá, ktoré vydržia roky.",
+  "kit": [
+   "Štartovacia sada nástrojov",
+   "Zvyšky kože",
+   "Nite a ihly"
+  ],
+  "plan": [
+   "Nauč sa sedlársky steh",
+   "Vyrob držiak na kľúče",
+   "Vyrob puzdro na karty",
+   "Zacel a dokonči okraje"
+  ]
+ },
+ "jewelry": {
+  "n": "Výroba šperkov",
+  "d": "Náramky, náušnice a náhrdelníky z korálok a drôtu.",
+  "kit": [
+   "Sada klieští",
+   "Korálky a komponenty"
+  ],
+  "plan": [
+   "Vyrob elastický náramok",
+   "Nauč sa jednoduché očká",
+   "Vyrob náušnice",
+   "Navrhni náhrdelník"
+  ]
+ },
+ "candle-making": {
+  "n": "Výroba sviečok",
+  "d": "Voňavé sviečky v pohároch hotové za jeden večer.",
+  "kit": [
+   "Sójový vosk",
+   "Knihy / Knôtiky a poháre",
+   "Vonná esencia"
+  ],
+  "plan": [
+   "Vyrob svoju prvú sviečku v pohári",
+   "Vyskúšaj dve vône",
+   "Pridaj farbu",
+   "Vyrob sadu ako darček"
+  ]
+ },
+ "soap-making": {
+  "n": "Výroba mydla",
+  "d": "Mydlová hmota (rozpusti a nalej) s farbami a vôňami.",
+  "kit": [
+   "Mydlový základ",
+   "Formy",
+   "Farby a vône"
+  ],
+  "plan": [
+   "Vyrob jednoduchú kocku mydla",
+   "Pridaj farbu a vôňu",
+   "Vyrob vrstvené mydlo",
+   "Zabaliť darčekovú sadu"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Štvorec papiera sa stane žeriavom, krabičkou, hviezdou.",
+  "kit": [
+   "Papier na origami"
+  ],
+  "plan": [
+   "Zlož žeriava",
+   "Zlož krabičku",
+   "Vyskúšaj modulárne origami",
+   "Zlož reťaz z 20 kusov"
+  ]
+ },
+ "scale-models": {
+  "n": "Modelárstvo",
+  "d": "Lietadlá, tanky a lode, zlepené a namaľované ručne.",
+  "kit": [
+   "Začiatočnícky modelársky kit",
+   "Klieštiky a lepidlo",
+   "Farby a štetec"
+  ],
+  "plan": [
+   "Zložiť model bez lepenia",
+   "Namaľovať malé časti",
+   "Vyskúšať patináciu",
+   "Dokončiť model na poličku"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Maľovanie miniatúr",
+  "d": "Drobné figúrky, veľké detaily: fantasy, sci-fi, história.",
+  "kit": [
+   "Štartovacia sada farieb",
+   "Jemné štetce",
+   "Základná farba (primer)"
+  ],
+  "plan": [
+   "Nalepiť základ na figúrku",
+   "Naniesť základné farby",
+   "Naučiť sa tieňovanie a suchý štetec",
+   "Dokončiť výstavnú figúrku"
+  ]
+ },
+ "lego": {
+  "n": "Stavanie LEGO",
+  "d": "Stavajte sety alebo vlastné výtvory, kocku po kocku.",
+  "kit": [
+   "Stredne veľký set",
+   "Zásobník kociek"
+  ],
+  "plan": [
+   "Postaviť set podľa návodu",
+   "Prebudovať ho na niečo nové",
+   "Postaviť vlastnú scénu",
+   "Zdieľať svoj výtvor"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D tlač",
+  "d": "Tlačte diely, hračky a vychytávky do domácnosti.",
+  "kit": [
+   "Základná 3D tlačiareň",
+   "Cievka PLA filamentu"
+  ],
+  "plan": [
+   "Vytlačiť testovací model",
+   "Vytlačiť niečo užitočné",
+   "Naučiť sa rezať modely v sliceri",
+   "Navrhnúť a vytlačiť vlastný diel"
+  ]
+ },
+ "electronics": {
+  "n": "Elektronika a Arduino",
+  "d": "Blikajúce svetielka, senzory a malé roboty.",
+  "kit": [
+   "Štartovacia sada Arduino",
+   "Spájkovačka"
+  ],
+  "plan": [
+   "Rozblikať LED diódu",
+   "Načítať dáta zo senzorov",
+   "Postaviť nočné svetlo",
+   "Urobiť malý projekt domov"
+  ]
+ },
+ "programming": {
+  "n": "Programovanie",
+  "d": "Tvorba hier, webov a nástrojov pomocou kódu.",
+  "kit": [
+   "Bezplatný kurz a editor"
+  ],
+  "plan": [
+   "Napísať prvý program",
+   "Vytvoriť malú hru",
+   "Postaviť webovú stránku",
+   "Zverejniť projekt online"
+  ]
+ },
+ "drones": {
+  "n": "Lietanie s dronom",
+  "d": "Lietajte, natáčajte z výšky a pretekajte cez brány.",
+  "kit": [
+   "Mini kamera dron",
+   "Náhradné batérie"
+  ],
+  "plan": [
+   "Zistiť miestne predpisy",
+   "Vznášať sa a bezpečne pristáť",
+   "NATOčiť krátke video",
+   "Upraviť zábery z dronu"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronómia",
+  "d": "Mesiac, planéty a galaxie priamo z vašej záhrady.",
+  "kit": [
+   "Aplikácia hviezdnej mapy",
+   "Ďalekohľad 10x50",
+   "Začiatočnícky teleskop"
+  ],
+  "plan": [
+   "Nájsť päť súhvezdí",
+   "Pozrieť si Jupiterove mesiace",
+   "Pozorovať krátery na Mesiaci",
+   "Pridať sa k pozorovaniu oblohy"
+  ]
+ },
+ "video-editing": {
+  "n": "Strih videí",
+  "d": "Premeňte zábery na príbehy pomocou hudby a strihu.",
+  "kit": [
+   "Bezplatný editor (DaVinci, CapCut)",
+   "Mikrofón na hlas"
+  ],
+  "plan": [
+   "Vystrihnúť 30-sekundový klip",
+   "Pridať hudbu a titulky",
+   "Spraviť cestovateľské video",
+   "Zverejniť hotové video"
+  ]
+ },
+ "guitar": {
+  "n": "Gitara",
+  "d": "Od prvých akordov po pesničky k táboráku.",
+  "kit": [
+   "Použitá akustická gitara",
+   "Ladička a kapodaster",
+   "Trsátka"
+  ],
+  "plan": [
+   "Naučiť sa štyri akordy",
+   "Striedať akordy v rytme",
+   "Zahrať prvú pesničku",
+   "Zahrať pesničku niekomu inému"
+  ]
+ },
+ "piano": {
+  "n": "Klavír a klávesy",
+  "d": "Melódie, akordy a hudba, ktorú ste vždy chceli hrať.",
+  "kit": [
+   "61-klávesové klávesy",
+   "Slúchadlá",
+   "Výučbová aplikácia"
+  ],
+  "plan": [
+   "Naučiť sa tóny na klávesoch",
+   "Hrať oboma rukami",
+   "Zahrať jednoduchú skladbu",
+   "Naučiť sa obľúbenú pesničku"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Malé, veselé a najrýchlejší nástroj na hranie pesničiek.",
+  "kit": [
+   "Sopránové ukulele",
+   "Ladička"
+  ],
+  "plan": [
+   "Naučiť sa C, Am, F, G",
+   "Brnkať rytmus",
+   "Zahrať celú pesničku",
+   "Spievať a pritom hrať"
+  ]
+ },
+ "singing": {
+  "n": "Spev",
+  "d": "Dýchanie, výška tónu a vaše obľúbené pesničky.",
+  "kit": [
+   "Bezplatná hlasová aplikácia",
+   "Mikrofón na nahrávanie"
+  ],
+  "plan": [
+   "Naučiť sa dýchacie cvičenia",
+   "Spievať stupnice denne",
+   "Nahrať pesničku",
+   "Spievať na karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Bicie",
+  "d": "Rytmus, ktorý cítite v celom tele.",
+  "kit": [
+   "Cvičný pad a paličky",
+   "Lekcia alebo elektronické bicie neskôr"
+  ],
+  "plan": [
+   "Držať paličky správne",
+   "Zahrať základný rytmus",
+   "Hrať spolu s pesničkou",
+   "Vyskúšať reálne bicie v štúdiu"
+  ]
+ },
+ "music-production": {
+  "n": "Tvorba hudby",
+  "d": "Beaty a skladby na notebooku, bez potreby hudobného nástroja.",
+  "kit": [
+   "Bezplatný DAW (GarageBand, LMMS)",
+   "Slúchadlá",
+   "MIDI klávesy"
+  ],
+  "plan": [
+   "Vytvoriť 4-taktovú slučku",
+   "Vytvorte celý beat",
+   "Mixujte skladbu",
+   "Vydajte svoju prvú skladbu"
+  ]
+ },
+ "djing": {
+  "n": "DJing",
+  "d": "Mixujte skladby a udržte ľudí na parkete.",
+  "kit": [
+   "Bezplatná DJ aplikácia",
+   "Základný kontrolér"
+  ],
+  "plan": [
+   "Naučte sa beatmatching",
+   "Zmixujte dve skladby",
+   "Nahrajte 20-minútový mix",
+   "Zahrajte pre priateľov"
+  ]
+ },
+ "running": {
+  "n": "Beh",
+  "d": "Najjednoduchší šport: tenisky na nohy a von dverami.",
+  "kit": [
+   "Bežecké tenisky",
+   "Bezplatná bežecká aplikácia"
+  ],
+  "plan": [
+   "Striedavá chôdza a beh na 20 minút",
+   "Bežte 10 minút v kuse",
+   "Zabehnite 3 km",
+   "Zabehnite 5 km parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Cyklistika",
+  "d": "Zajazdite si ďalej, než si myslíte, v meste alebo v kopcoch.",
+  "kit": [
+   "Vlastný bicykel alebo prenájom",
+   "Prilba",
+   "Svetlá"
+  ],
+  "plan": [
+   "Bicyklujte 30 minút",
+   "Naplánujte si 20 km trasu",
+   "Pridajte sa k skupinovej jazde",
+   "Zajazdite 50 km za deň"
+  ]
+ },
+ "swimming": {
+  "n": "Plávanie",
+  "d": "Tréning celého tela, ktorý šetrí kĺby.",
+  "kit": [
+   "Vstup do bazéna",
+   "Okuliare a čiapka"
+  ],
+  "plan": [
+   "Preplávajte 4 bazény",
+   "Naučte sa dýchanie pri kraulovom spôsobe",
+   "Preplávajte 500 m",
+   "Preplávajte 1 km bez zastavenia"
+  ]
+ },
+ "yoga": {
+  "n": "Joga",
+  "d": "Sila, rovnováha a pokoj na jednej podložke.",
+  "kit": [
+   "Podložka na jogu",
+   "Bezplatné videá s lekciami"
+  ],
+  "plan": [
+   "Absolvujte 15-minútovú lekciu",
+   "Vydržte v doske (planku) minútu",
+   "Naučte sa pozdrav slnku",
+   "Cvičte 20 dní z 30"
+  ]
+ },
+ "climbing": {
+  "n": "Lezenie",
+  "d": "Riešenie hlavolamov celým telom na lezeckej stene.",
+  "kit": [
+   "Denný lístok a prenájom lezečiek",
+   "Vlastné lezečky neskôr"
+  ],
+  "plan": [
+   "Vyskúšajte bouldering",
+   "Vylezte päť jednoduchých ciest",
+   "Naučte sa bezpečne padadovať",
+   "Dokončite ťažšiu cestu"
+  ]
+ },
+ "hiking": {
+  "n": "Turistika",
+  "d": "Chodníky, výhľady a termoska na vrchole.",
+  "kit": [
+   "Pohodlná obuv",
+   "Denný batoh",
+   "Fľaša na vodu"
+  ],
+  "plan": [
+   "Prejdite 5 km trasu",
+   "Naplánujte si trasu pomocou mapovej aplikácie",
+   "Absolvujte 12 km túru",
+   "Pridajte sa ku skupinovej túre"
+  ]
+ },
+ "football": {
+  "n": "Futbal",
+  "d": "Najpopulárnejší šport na svete s priateľmi po práci.",
+  "kit": [
+   "Lopta",
+   "Kopačky"
+  ],
+  "plan": [
+   "Zonglujte s loptou 10-krát",
+   "Zahrajte si amatérsky zápas (pickup game)",
+   "Hrávajte týždenne po dobu jedného mesiaca",
+   "Prihláste sa do amatérskej ligy"
+  ]
+ },
+ "basketball": {
+  "n": "Basketbal",
+  "d": "Hádzte na kôš sami alebo si zahrajte 3x3 s priateľmi.",
+  "kit": [
+   "Lopta",
+   "Ihrisko v okolí"
+  ],
+  "plan": [
+   "Premenujte 20 trestných hodov",
+   "Naučte sa nájazd (layup)",
+   "Zahrajte si zápas 3x3",
+   "Chodievajte hrávať pravidelne každý týždeň"
+  ]
+ },
+ "tennis": {
+  "n": "Tenis",
+  "d": "Rýchly duel, ktorý môžete hrať celý život.",
+  "kit": [
+   "Raketa",
+   "Loptičky",
+   "Hodina kurtu"
+  ],
+  "plan": [
+   "Utriafajte 20 forehandov za sebou",
+   "Naučte sa podávať",
+   "Zahrajte si set",
+   "Pridajte sa do klubového rebríčka"
+  ]
+ },
+ "table-tennis": {
+  "n": "Stolný tenis",
+  "d": "Rýchle reflexy, malý stôl, veľa zábavy.",
+  "kit": [
+   "Dve pálky a loptičky"
+  ],
+  "plan": [
+   "Vymieňajte si loptičku 30-krát",
+   "Naučte sa rotáciu (topspin)",
+   "Zahrajte si celý zápas do 11 bodov",
+   "Zahrajte si na klubovom večeri"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skateboarding",
+  "d": "Rovnováha, triky a mesto ako vaše ihrisko.",
+  "kit": [
+   "Kompletný skateboard",
+   "Prilba a chrániče"
+  ],
+  "plan": [
+   "Odrazte sa a bezpečne zastavte",
+   "Zíďte mierny svah",
+   "Naučte sa ollie",
+   "Jazdite v skateparku"
+  ]
+ },
+ "martial-arts": {
+  "n": "Bojové umenia",
+  "d": "Disciplína, kondícia a sebaobrana.",
+  "kit": [
+   "Skúšobná hodina",
+   "Kimono/oblečenie neskôr"
+  ],
+  "plan": [
+   "Absolvujte skúšobnú hodinu",
+   "Naučte sa základný postoj a pohyby",
+   "Trénujte dvakrát týždenne",
+   "Zvládnite svoje prvé skúšky/páskovanie"
+  ]
+ },
+ "dance": {
+  "n": "Tancovanie",
+  "d": "Salsa, hip-hop alebo súčasný tanec: hýbte sa do rytmu.",
+  "kit": [
+   "Skúšobná hodina",
+   "Pohodlná obuv"
+  ],
+  "plan": [
+   "Absolvujte skúšobnú hodinu",
+   "Naučte sa základný krok",
+   "Zatančite krátku zostavu",
+   "Choďte na tanečnú tančiareň/akciu"
+  ]
+ },
+ "fishing": {
+  "n": "Rybárčenie",
+  "d": "Pokojné rána pri vode a prvý úlovok.",
+  "kit": [
+   "Súprava prúta a navijaka",
+   "Háčiky a nástrahy",
+   "Povolenie, ak je potrebné"
+  ],
+  "plan": [
+   "Zistite miestne pravidlá",
+   "Uviažte dva uzly",
+   "Chyťte svoju prvú rybu",
+   "Vyskúšajte nové miesto na rybolov"
+  ]
+ },
+ "gardening": {
+  "n": "Balkónové záhradníctvo",
+  "d": "Bylinky, paradajky a kvety v kvetináčoch.",
+  "kit": [
+   "Kvetináče a zemina",
+   "Semená",
+   "Krhla na polievanie"
+  ],
+  "plan": [
+   "Zasievajte bylinky",
+   "Presádzajte sadenice",
+   "Hnojte a zastrihávajte",
+   "Zozbierajte prvé lístky"
+  ]
+ },
+ "houseplants": {
+  "n": "Izbové rastliny",
+  "d": "Zelený domov a rastliny, ktoré rastú s vami.",
+  "kit": [
+   "Dve nenáročné rastliny",
+   "Kvetináče a zemina"
+  ],
+  "plan": [
+   "Vyberte nenáročné rastliny",
+   "Nájdite správne svetlo",
+   "Urobte odrezok",
+   "Presadte rastlinu"
+  ]
+ },
+ "birdwatching": {
+  "n": "Pozorovanie vtákov",
+  "d": "Spoznajte vtáky vo svojom okolí a objavte vzácnych návštevníkov.",
+  "kit": [
+   "Bezplatná aplikácia na určovanie vtákov",
+   "Ďalekohľad 8x42"
+  ],
+  "plan": [
+   "Identifikujte 5 vtákov v okolí domova",
+   "Naučte sa 3 spevy",
+   "Navštívte park za úsvitu",
+   "Dosiahnite 30 druhov"
+  ]
+ },
+ "foraging": {
+  "n": "Hubačenie",
+  "d": "Prechádzky lesom a košíky húb s opatrnosťou.",
+  "kit": [
+   "Košík a nôž",
+   "Určovací kľúč"
+  ],
+  "plan": [
+   "Choďte so skúseným hubárom",
+   "Naučte sa 3 bezpečné druhy",
+   "Nájdite svoje prvé miesto",
+   "Uvarte to, čím si ste istí"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvárium",
+  "d": "Malý živý svet na vašej polici.",
+  "kit": [
+   "30 l akvárium s filtrom",
+   "Rastliny a štrk",
+   "Testovacia súprava"
+  ],
+  "plan": [
+   "Zabehnite akvárium",
+   "Pridajte rastliny",
+   "Pridajte prvú rybu",
+   "Udržujte týždennú rutinu starostlivosti"
+  ]
+ },
+ "camping": {
+  "n": "Kempovanie",
+  "d": "Noci pod hviezdami a ranná káva pri ohni.",
+  "kit": [
+   "Najprv si požičajte stan",
+   "Spací vak",
+   "Čelovka"
+  ],
+  "plan": [
+   "Postavte stan doma",
+   "Kempujte jednu noc neďaleko",
+   "Varte na variči",
+   "Absolvujte dvojdňový výlet"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "Celosvetová hra na hľadanie pokladov s vaším telefónom.",
+  "kit": [
+   "Bezplatná aplikácia na geocaching"
+  ],
+  "plan": [
+   "Nájdite svoju prvú skrýšu",
+   "Nájdite päť za týždeň",
+   "Nájdite hlavolamovú skrýšu",
+   "Schovajte vlastnú"
+  ]
+ },
+ "travel": {
+  "n": "Víkendové výlety",
+  "d": "Nové miesta blízko domova, naplánované za večer.",
+  "kit": [
+   "Vlakové alebo autobusové lístky",
+   "Mapová aplikácia"
+  ],
+  "plan": [
+   "Vyberte tri miesta v okruhu 3 hodín",
+   "Naplánujte si jednodňový výlet",
+   "Absolvujte výlet s prespaním",
+   "Vytvorte fotopríbeh"
+  ]
+ },
+ "cooking": {
+  "n": "Varenie",
+  "d": "Skutočné jedlá od základu, lepšie ako donáška.",
+  "kit": [
+   "Kvalitný nôž",
+   "Bezplatná aplikácia s receptami"
+  ],
+  "plan": [
+   "Uvarte 3 jednoduché večere",
+   "Zvládnite jednu omáčku",
+   "Uvarte pre priateľov",
+   "Pripravte jedlo bez receptu"
+  ]
+ },
+ "baking": {
+  "n": "Pečenie",
+  "d": "Chlieb, koláče a sušienky, ktoré naplnia domov vôňou.",
+  "kit": [
+   "Kuchynská váha",
+   "Plech na pečenie a papier",
+   "Miska na miešanie"
+  ],
+  "plan": [
+   "Upečte sušienky",
+   "Upečte bochník chleba",
+   "Upečte koláč",
+   "Upečte niečo na oslavu"
+  ]
+ },
+ "sourdough": {
+  "n": "Kvasinkový chlieb",
+  "d": "Živý kváskový štartér, pomalé cesto a chrumkavá kôrka.",
+  "kit": [
+   "Pohár na štartér",
+   "Múka",
+   "Osúška alebo otepľovacia ošatka"
+  ],
+  "plan": [
+   "Vypestujte si štartér",
+   "Upečte svoj prvý bochník",
+   "Naučte sa tvarovanie",
+   "Narežte vzor"
+  ]
+ },
+ "coffee": {
+  "n": "Domáci barista",
+  "d": "Prekvapkávaná káva, French press alebo espresso doma.",
+  "kit": [
+   "Dripper na prekvapkávanú kávu",
+   "Ručný mlynček",
+   "Čerstvá káva"
+  ],
+  "plan": [
+   "Pripravte prekvapkávanú kávu",
+   "Nastavte hrubosť mletia",
+   "Ochutnajte tri pôvody",
+   "Vytvorte latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentácia",
+  "d": "Kombucha, kimchi a nakladaná zelenina so živými kultúrami.",
+  "kit": [
+   "Poháre",
+   "Soľ a koreniny"
+  ],
+  "plan": [
+   "Pripravte kyslú kapustu",
+   "Uvarte kombuchu",
+   "Pripravte kimchi",
+   "Podarujte pohár"
+  ]
+ },
+ "tea": {
+  "n": "Čajový obrad",
+  "d": "Sypaný čaj, pomalé lúhovanie a pokoj.",
+  "kit": [
+   "Gaj-wan alebo čajník",
+   "Tri čaje na ochutnanie"
+  ],
+  "plan": [
+   "Pripravte zelený čaj správne",
+   "Vyskúšaj oolong",
+   "Ochutnaj pu-erh",
+   "Usporiadaj čajový večer"
+  ]
+ },
+ "languages": {
+  "n": "Učenie sa jazyka",
+  "d": "Nový jazyk ti otvorí dvere k novým ľuďom a miestam.",
+  "kit": [
+   "Bezplatná aplikácia (Duolingo, Anki)",
+   "Učebnica"
+  ],
+  "plan": [
+   "Naučiť sa 100 slovíčok",
+   "Dát si 5-minútový rozhovor",
+   "Pozrieť si seriál s titulkami",
+   "Porozprávať sa s rodeným hovoriacim"
+  ]
+ },
+ "reading": {
+  "n": "Čítanie",
+  "d": "Jedna kniha za mesiac, alebo mesiac s jednou knihou.",
+  "kit": [
+   "Čitateľský preukaz",
+   "Elektronická čítačka neskôr"
+  ],
+  "plan": [
+   "Prečítať 20 strán denne",
+   "Dokončiť jednu knihu",
+   "Napísať krátku recenziu",
+   "Pridať sa do knižného klubu"
+  ]
+ },
+ "history": {
+  "n": "História a genealógia",
+  "d": "Tvoj rodokmeň a príbehy, ktoré sa za ním skrývajú.",
+  "kit": [
+   "Bezplatná stránka na tvorbu rodokmeňa",
+   "Žiadosti do archívu"
+  ],
+  "plan": [
+   "Opýtať sa príbuzných na mená",
+   "Zostaviť tri generácie",
+   "Nájsť jeden záznam v archíve",
+   "Napísať rodinný príbeh"
+  ]
+ },
+ "public-speaking": {
+  "n": "Rečnícke umenie",
+  "d": "Hovoriť zreteľne a sebavedomo pred ľuďmi.",
+  "kit": [
+   "Navštíviť rečnícky klub"
+  ],
+  "plan": [
+   "Nahrať 2-minútový prejav",
+   "Navštíviť rečnícky klub",
+   "Predniesť krátky prejav",
+   "Vystúpiť na podujatí"
+  ]
+ },
+ "volunteering": {
+  "n": "Dobrovoľníctvo",
+  "d": "Pomáhať ostatným a stretávať ľudí s dobrým srdcom.",
+  "kit": [
+   "Netreba nič kupovať"
+  ],
+  "plan": [
+   "Vybrať si srdcovú záležitosť",
+   "Zúčastniť sa jednej akcie",
+   "Pomáhať každý týždeň počas mesiaca",
+   "Vziať so sebou kamaráta"
+  ]
+ },
+ "meditation": {
+  "n": "Meditácia",
+  "d": "Desať tichých minút, ktoré zmenia celý deň.",
+  "kit": [
+   "Bezplatná aplikácia alebo časovač"
+  ],
+  "plan": [
+   "Posedieť si 5 minút v tichu",
+   "Meditovať 10 dní po sebe",
+   "Vyskúšať meditáciu chôdzou",
+   "Posedieť si 20 minút v tichu"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Zberateľstvo mincí",
+  "d": "História priamo v tvojej ruke, od mincí z peňaženky až po tie antické.",
+  "kit": [
+   "Zberateľský album na mince",
+   "Lupa"
+  ],
+  "plan": [
+   "Prebrať mince z peňaženky",
+   "Vybrať si tému",
+   "Navštíviť burzu mincí",
+   "Kompletne zozbierať jednu sériu"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Zberateľstvo známok",
+  "d": "Drobné umelecké dielka z každej krajiny a obdobia.",
+  "kit": [
+   "Zakladač na známky",
+   "Pinzeta na známky",
+   "Zmiešaný balíček"
+  ],
+  "plan": [
+   "Roztriediť zmiešaný balíček",
+   "Vybrať si tému",
+   "Vymeniť si známky s iným zberateľom",
+   "Zaplniť celú stranu"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinylové platne",
+  "d": "Hudba, ktorú chytíš do rúk, otočíš a počúvaš od začiatku do konca.",
+  "kit": [
+   "Základný gramofón",
+   "Dve platne"
+  ],
+  "plan": [
+   "Nastaviť gramofón",
+   "Kúpiť si staršiu platňu z druhej ruky",
+   "Správne vyčistiť platne",
+   "Navštíviť hudobnú burzu"
+  ]
+ },
+ "cards": {
+  "n": "Zberateľské kartičky",
+  "d": "Športové, Pokémon alebo Magic karty na zbieranie a výmenu.",
+  "kit": [
+   "Štartovací balíček alebo balíčky kariet",
+   "Zakladač a obaly na karty"
+  ],
+  "plan": [
+   "Otvoriť svoje prvé balíčky",
+   "Zistiť hodnotu kariet",
+   "Vymieňať si karty v lokálnom obchode",
+   "Kompletne zozbierať sériu"
+  ]
+ }
+}

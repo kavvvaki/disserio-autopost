@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Male",
+  "d": "Strateegia ja loogika 64 ruudul, veebis või päris laual.",
+  "kit": [
+   "Laud ja nupud",
+   "Malekell"
+  ],
+  "plan": [
+   "Õpi selgeks iga nupu käigud",
+   "Mängi 5 partiid arvuti vastu",
+   "Õpi selgeks kaks avakat",
+   "Mängi reitinguga partiid veebis"
+  ]
+ },
+ "board-games": {
+  "n": "Lauamängud",
+  "d": "Õhtud sõpradega laua taga: strateegia-, seltskonna- ja koostöömängud.",
+  "kit": [
+   "Üks sissejuhatav mäng (Ticket to Ride, Carcassonne)",
+   "Kaarditaskud"
+  ],
+  "plan": [
+   "Lugege reeglid sõpradega valjusti läbi",
+   "Mängige kolm mängu ühel õhtul",
+   "Proovi koostöömängu",
+   "Korralda oma esimene mänguõhtu"
+  ]
+ },
+ "puzzles": {
+  "n": "Pusled",
+  "d": "Rahulik pilt, mis paneb end tükkhaaval kokku.",
+  "kit": [
+   "500-tükidine pusle",
+   "Puslealus"
+  ],
+  "plan": [
+   "Sorteeri ääretükid välja",
+   "Pane raam kokku",
+   "Pane iga päev kokku üks värviplokk",
+   "Kleebi valmis pilt kokku või raami see ära"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Lahenda kuubik, siis õpi seda üha kiiremini tegema.",
+  "kit": [
+   "Magnetiline kiiruskuubik",
+   "Taimeri rakendus"
+  ],
+  "plan": [
+   "Õpi algajate meetodit",
+   "Lahenda see ilma juhisteta",
+   "Saa aeg alla 2 minuti",
+   "Õpi esimesi F2L-i nippe"
+  ]
+ },
+ "crosswords": {
+  "n": "Ristsõnad ja loogikamõistatused",
+  "d": "Sõnad, numbrid ja loogika: sudoku, ristsõnad, nonogrammid.",
+  "kit": [
+   "Mõistatuste raamat",
+   "Hea pliiats"
+  ],
+  "plan": [
+   "Lahenda päevas üks lihtne mõistatus",
+   "Proovi kolme tüüpi mõistatusi",
+   "Liigu keskmisele tasemele",
+   "Lahenda raske mõistatus ilma vihjeteta"
+  ]
+ },
+ "video-games": {
+  "n": "Videomängud",
+  "d": "Lood, maailmad ja võistlus PC-l, konsoolil või telefonis.",
+  "kit": [
+   "Tasuta mäng alustuseks",
+   "Puldid"
+  ],
+  "plan": [
+   "Vali mäng oma tuju järgi",
+   "Tee esimene peatükk läbi",
+   "Mängi sõbraga koos",
+   "Mängi oma esimene mäng lõpuni"
+  ]
+ },
+ "drawing": {
+  "n": "Joonistamine",
+  "d": "Pliiats ja paber: kritseldustest päris visanditeni.",
+  "kit": [
+   "Visandivihik",
+   "HB–6B pliiatsid",
+   "Kustutuskumm ja teritaja"
+  ],
+  "plan": [
+   "Joonista iga päev lihtsaid kujundeid",
+   "Kopeeri üks ese elust",
+   "Joonista nägu proportsioonides",
+   "Täida visandivihiku leheküljed"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarell",
+  "d": "Kerged, helendavad värvid, mis sulavad märjal paberil.",
+  "kit": [
+   "Värvid, 12 tooni",
+   "Kaks pintslit",
+   "300 g paber",
+   "Teip ja veetops"
+  ],
+  "plan": [
+   "Harjuta tuunimist ja üleminekuid",
+   "Maali taevas kolmes kihis",
+   "Maali oma esimene maastik",
+   "Valmista kingituseks kaart"
+  ]
+ },
+ "oil-painting": {
+  "n": "Õlimaal",
+  "d": "Rikas, aeglane värv, mida saab päevi muuta.",
+  "kit": [
+   "Õlivärvide stardikomplekt",
+   "Pintslid ja maalinuga",
+   "Lõuenditahvlid",
+   "Lõhnatu lahusti"
+  ],
+  "plan": [
+   "Sega kokku värvikaart",
+   "Maali lihtne natüürmort",
+   "Proovi alla prima maalimisstiili",
+   "Lõpeta väike maal seinale riputamiseks"
+  ]
+ },
+ "digital-art": {
+  "n": "Digikunst",
+  "d": "Joonista tahvelarvutis või telefonis lõputu tagasivõtmise võimalusega.",
+  "kit": [
+   "Tasuta rakendus (Krita, Ibis Paint)",
+   "Joonistustahvel"
+  ],
+  "plan": [
+   "Õpi kihte ja pintsleid kasutama",
+   "Joonista foto järgi ja värvi see ümber",
+   "Joonista tegelane",
+   "Postita valmis teos"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kalligraafia",
+  "d": "Kaunid tähed pintselpliiatsi või sulega.",
+  "kit": [
+   "Pintselpliiatsid",
+   "Harjutusvihik"
+  ],
+  "plan": [
+   "Harjuta põhilisi tõmbeid",
+   "Kirjuta tähestik",
+   "Kirjuta tsitaat",
+   "Kujunda kaardile või posterile kiri"
+  ]
+ },
+ "photography": {
+  "n": "Fotograafia",
+  "d": "Vaata maailma teise pilguga: valgus, kadreering ja hetked.",
+  "kit": [
+   "Sinu telefonikaamera",
+   "Telefoni statiiv",
+   "Töötlusrakendus"
+  ],
+  "plan": [
+   "Tee 20 fotot kolmandike reeglit järgides",
+   "Püüa kinni kuldne tund",
+   "Töötle oma viis parimat fotot",
+   "Tee 9 fotost koosnev seeria"
+  ]
+ },
+ "film-photography": {
+  "n": "Filmifotograafia",
+  "d": "Aeglane fotograafia: 36 kaadrit ja ootamis rõõm.",
+  "kit": [
+   "Kasutatud kaameraga filmikaamera",
+   "Filmirullid",
+   "Mutatsioon"
+  ],
+  "plan": [
+   "Laadi oma esimene filmirull sisse",
+   "Pildista nädalaga terve filmirull täis",
+   "Lase film ilmutada",
+   "Vali trükkimiseks välja parim kaader"
+  ]
+ },
+ "pottery": {
+  "n": "Keraamika",
+  "d": "Savi su kätes: kausid, tassid ja asjad, mida päriselt kasutad.",
+  "kit": [
+   "Proovitund stuudios",
+   "Õhu käes kuivav savi kodus katsetamiseks"
+  ],
+  "plan": [
+   "Osale proovitunnis",
+   "Vali näpuvahel tehnikas kauss",
+   "Tsentreeri savi potikettal",
+   "Glasuurige ja põletage oma esimene tass"
+  ]
+ },
+ "sculpting": {
+  "n": "Savist skulptuuri tegemine",
+  "d": "Figuurid ja miniatuurid polümeer- või õhu käes kuivavast savist.",
+  "kit": [
+   "Polümeersavi komplekt",
+   "Modelleerimistööriistad"
+  ],
+  "plan": [
+   "Vormi lihtsaid kujundeid",
+   "Meisterda väike loom",
+   "Küpseta ja värvi see",
+   "Tee kujuke kingituseks"
+  ]
+ },
+ "writing": {
+  "n": "Loovkirjutamine",
+  "d": "Jutud, luuletused või romaan, lehekülghaaval.",
+  "kit": [
+   "Märkmik või tasuta äpp",
+   "Raamat kirjutamisoskusest"
+  ],
+  "plan": [
+   "Kirjuta 300 sõna päevas",
+   "Lõpeta üheleheküljeline lugu",
+   "Toimeta see korra läbi",
+   "Jaga seda ühe lugejaga"
+  ]
+ },
+ "journaling": {
+  "n": "Päeviku pidamine",
+  "d": "Paar rida päevas, mis teevad pea selgeks.",
+  "kit": [
+   "Märkmik",
+   "Pliiats või pastakas"
+  ],
+  "plan": [
+   "Kirjuta igal õhtul 3 rida",
+   "Proovi tänulikkuse nimekirja",
+   "Kirjuta ühest eesmärgist",
+   "Loe möödunud kuu tagasi"
+  ]
+ },
+ "knitting": {
+  "n": "Kudumine",
+  "d": "Sallid, mütsid ja kampsunid, mille oled ise teinud.",
+  "kit": [
+   "Kvardid 5 mm",
+   "Kaks tokki lõnga"
+  ],
+  "plan": [
+   "Õpi silmade luomist ja parempidist koet",
+   "Koo ruut",
+   "Õpi pahempidist koet",
+   "Lõpeta sall"
+  ]
+ },
+ "crochet": {
+  "n": "Heegeldamine",
+  "d": "Üks heegelnõel, lõputud vormid: mänguasjad, kotid, tekid.",
+  "kit": [
+   "Heegelnõelte komplekt",
+   "Puuvillane lõng"
+  ],
+  "plan": [
+   "Õpi kettpistet ja kinnissilmuseid",
+   "Heegelda tassialus",
+   "Tee vanaema ruut (granny square)",
+   "Lõpeta väike mänguasi"
+  ]
+ },
+ "embroidery": {
+  "n": "Tikand",
+  "d": "Lõngapildid kangal, lihtsatest hingematvateni.",
+  "kit": [
+   "Tikandirõngas",
+   "Niidikomplekt",
+   "Kangas ja nõelad"
+  ],
+  "plan": [
+   "Õpi viit põhipistet",
+   "Tiki väike lilleke",
+   "Proovi mustrit",
+   "Raami oma esimene töö"
+  ]
+ },
+ "sewing": {
+  "n": "Õmblemine",
+  "d": "Paranda, kohenda ja valmista oma riided ise.",
+  "kit": [
+   "Põhiline õmbluskomplekt",
+   "Kangas",
+   "Kasutatud õmblusmasin"
+  ],
+  "plan": [
+   "Õmble sirge õmblus",
+   "Palistatud püksid",
+   "Õmble poekott",
+   "Õmble lihtne topp"
+  ]
+ },
+ "woodworking": {
+  "n": "Puutöö",
+  "d": "Riiulid, kastid ja mööbel päris puidust.",
+  "kit": [
+   "Käsisaag",
+   "Pitskruvid",
+   "Liivapaber ja liim",
+   "Kaitseprillid"
+  ],
+  "plan": [
+   "Õpi ohutuid lõikeid",
+   "Ehita lihtne kast",
+   "Valmista riiul",
+   "Viimistle õli või lakiga"
+  ]
+ },
+ "woodcarving": {
+  "n": "Puunikerdus",
+  "d": "Nuga, puuklots ja lusikas nädalavahetuseks.",
+  "kit": [
+   "Nikerdusnuga",
+   "Pärnapuust klotsid",
+   "Sisselõikekindel kinnas"
+  ],
+  "plan": [
+   "Õpi ohutuid haardeid",
+   "Nikerda lihtne kuju",
+   "Nikerda lusikas",
+   "Viimistle õliga"
+  ]
+ },
+ "leathercraft": {
+  "n": "Nahatöö",
+  "d": "Rahakotid, vööd ja vutlarid, mis kestavad aastaid.",
+  "kit": [
+   "Alustav tööriistakomplekt",
+   "Naha jäägid",
+   "Nöör ja nõelad"
+  ],
+  "plan": [
+   "Õpi sadulapistet",
+   "Tee võtmehoidja",
+   "Tee kaarditasku",
+   "Silu ja viimistle servad"
+  ]
+ },
+ "jewelry": {
+  "n": "Ehete tegemine",
+  "d": "Käevõrud, kõrvarõngad ja kaelakeed helmeste ja traadiga.",
+  "kit": [
+   "Tangide komplekt",
+   "Helmed ja kinnitused"
+  ],
+  "plan": [
+   "Tee veniv käevõru",
+   "Õpi lihtsaid aasasid",
+   "Tee kõrvarõngad",
+   "Kavanda kaelakee"
+  ]
+ },
+ "candle-making": {
+  "n": "Küünlavalmistamine",
+  "d": "Lõhnavad küünlad purkides, valmivad ühe õhtuga.",
+  "kit": [
+   "Sojavaha",
+   "Tahid ja purgid",
+   "Lõhnaõli"
+  ],
+  "plan": [
+   "Valmista oma esimene purk küünal",
+   "Proovi kahte lõhna",
+   "Lisa värvi",
+   "Tee komplekt kingituseks"
+  ]
+ },
+ "soap-making": {
+  "n": "Seebivalmistamine",
+  "d": "Sulata-ja-vala seep värvide ja lõhnadega.",
+  "kit": [
+   "Seebimass",
+   "Vormid",
+   "Värvid ja lõhnad"
+  ],
+  "plan": [
+   "Tee tavaline seebitükk",
+   "Lisa värv ja lõhn",
+   "Tee mitmekihiline seep",
+   "Paki kingikomplekt"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Paberiruudust saab kurk, karp, täht.",
+  "kit": [
+   "Origamipaber"
+  ],
+  "plan": [
+   "Voldi kurk",
+   "Voldi karp",
+   "Proovi modulaarset origamit",
+   "Voldi 20-ne lindiga vanik"
+  ]
+ },
+ "scale-models": {
+  "n": "Mudelism",
+  "d": "Lennukid, tankid ja laevad, käsitsi liimitud ja värvitud.",
+  "kit": [
+   "Algaja mudelikomplekt",
+   "Lõiketangid ja liim",
+   "Värvid ja pintsel"
+  ],
+  "plan": [
+   "Pane kokku liimivaba mudel",
+   "Värvi pisikesi detaile",
+   "Katseta kulutusefekte",
+   "Valmista riiulisse mudel"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Miniatuuride maalimist",
+  "d": "Pisikesed kujud, palju detaile: fantaasia, sci-fi, ajalugu.",
+  "kit": [
+   "Stardikomplekt värvidega",
+   "Peened pintslid",
+   "Kruntvärv"
+  ],
+  "plan": [
+   "Kruntige figuur",
+   "Kandke peale alusvärvid",
+   "Õpi varjutamist ja kuivpintsli tehnikat",
+   "Lõpeta vaatefiguur"
+  ]
+ },
+ "lego": {
+  "n": "LEGO ehitamine",
+  "d": "Ehita komplekte või oma loomingut, klots klotsi haaval.",
+  "kit": [
+   "Keskmise suurusega komplekt",
+   "Klotside tagavara"
+  ],
+  "plan": [
+   "Ehita komplekt juhendi järgi",
+   "Ehitage see ümber millekski uueks",
+   "Ehita oma stseen",
+   "Jaga oma loomingut"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D-printimine",
+  "d": "Prindi osi, mänguasju ja koduseid parandusi.",
+  "kit": [
+   "Algaja 3D-printer",
+   "Rull PLA-hõõgniiti"
+  ],
+  "plan": [
+   "Prindi testmudel",
+   "Prindi midagi kasulikku",
+   "Õpi oma sätteid viilutama",
+   "Disaini ja prindi oma detail"
+  ]
+ },
+ "electronics": {
+  "n": "Elektroonika ja Arduino",
+  "d": "Vilkuvad tulukesed, sensorid ja väikesed robotid.",
+  "kit": [
+   "Arduino stardikomplekt",
+   "Jootekolb"
+  ],
+  "plan": [
+   "Pane LED vilkuma",
+   "Loe anduri väärtust",
+   "Ehita öölamp",
+   "Tee koju väike projekt"
+  ]
+ },
+ "programming": {
+  "n": "Programmeerimine",
+  "d": "Tee koodiga mänge, veebisaite ja tööriistu.",
+  "kit": [
+   "Tasuta kursus ja redaktor"
+  ],
+  "plan": [
+   "Kirjuta oma esimene programm",
+   "Tee väike mäng",
+   "Ehita veebileht",
+   "Avalda projekt internetis"
+  ]
+ },
+ "drones": {
+  "n": "Drooniga lendamine",
+  "d": "Lenda, filmi ülalt ja võiduajamine väravatest.",
+  "kit": [
+   "Väike kaameradroon",
+   "Varuakud"
+  ],
+  "plan": [
+   "Õpi kohalikke reegleid",
+   "Hõljuge ja maanduge turvaliselt",
+   "Filmi lühike klipp",
+   "Monteeri droonivideo"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronoomia",
+  "d": "Kuu, planeedid ja galaktikatest oma tagahoovist.",
+  "kit": [
+   "Tähekaardi äpp",
+   "Binokkel 10x50",
+   "Algaja teleskoop"
+  ],
+  "plan": [
+   "Leia viis tähtkuju",
+   "Näe Jupiteri kuusid",
+   "Vaata Kuu kraatreid",
+   "Liitu tähevaatlusõhtuga"
+  ]
+ },
+ "video-editing": {
+  "n": "Videomontaaž",
+  "d": "Muuda klipid lugudeks muusika ja lõigetega.",
+  "kit": [
+   "Tasuta redaktor (DaVinci, CapCut)",
+   "Mikrofon hääle jaoks"
+  ],
+  "plan": [
+   "Lõika 30-sekundiline klipp",
+   "Lisa muusika ja tiitrid",
+   "Tee reisivideo",
+   "Postita valmis video"
+  ]
+ },
+ "guitar": {
+  "n": "Kitarr",
+  "d": "Esimesest akordist lõkkeäärsete lauludeni.",
+  "kit": [
+   "Kasutatud akustiline kitarr",
+   "Tuuner ja capo",
+   "Kitarriribid"
+  ],
+  "plan": [
+   "Õpi neli akordi",
+   "Vaheta akorde rütmis",
+   "Mängi oma esimene laul",
+   "Mängi kellelegi laulu"
+  ]
+ },
+ "piano": {
+  "n": "Klaver ja süntesaator",
+  "d": "Meloodiad, akordid ja muusika, mida oled alati tahtnud mängida.",
+  "kit": [
+   "61 klahviga klaviatuur",
+   "Kõrvaklapid",
+   "Õpperakendus"
+  ],
+  "plan": [
+   "Õpi klahvidel noote",
+   "Mängi kahe käega",
+   "Mängi lihtsat pala",
+   "Õpi ära oma lemmiklaul"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Väike, rõõmus ja kõige kiirem instrument laulude mängimiseks.",
+  "kit": [
+   "Sopran-ukulele",
+   "Tuuner"
+  ],
+  "plan": [
+   "Õpi C, Am, F, G",
+   "Mängi rütmi",
+   "Mängi terve laul",
+   "Laula mängimise ajal"
+  ]
+ },
+ "singing": {
+  "n": "Laulmine",
+  "d": "Hingamine, helikõrgus ja su lemmiklaulud.",
+  "kit": [
+   "Tasuta vokaalirakendus",
+   "Mikrofon salvestamiseks"
+  ],
+  "plan": [
+   "Õpi hingamisharjutusi",
+   "Laula iga päev helilaudu",
+   "Salvesta laul",
+   "Laula karaokes"
+  ]
+ },
+ "drums": {
+  "n": "Trummid",
+  "d": "Rütm, mida tunned kogu kehaga.",
+  "kit": [
+   "Harjutuspadi ja pulgad",
+   "Tund või elektrooniline trummikomplekt hiljem"
+  ],
+  "plan": [
+   "Hoia pulgakesi õigesti",
+   "Mängi lihtsat rütmi",
+   "Mängi laulule kaasa",
+   "Katseta stuudios päris trumme"
+  ]
+ },
+ "music-production": {
+  "n": "Muusikaproduktsioon",
+  "d": "Rütmid ja lood sülearvutis, instrumente pole vaja.",
+  "kit": [
+   "Tasuta DAW (GarageBand, LMMS)",
+   "Kõrvaklapid",
+   "MIDI-klaviatuur"
+  ],
+  "plan": [
+   "Tee 4-taktiline luup",
+   "Ehita täielik rütm",
+   "Mikrofonista lugu",
+   "Anna välja oma esimene lugu"
+  ]
+ },
+ "djing": {
+  "n": "DJ-töö",
+  "d": "Mikrofonista lugusid ja hoia tantsupõrand täis.",
+  "kit": [
+   "Tasuta DJ-rakendus",
+   "Algtaseme pult"
+  ],
+  "plan": [
+   "Õpi lugude sobitamist",
+   "Mikrofonista kaks lugu kokku",
+   "Salvesta 20-minutiline sett",
+   "Mängi sõpradele"
+  ]
+ },
+ "running": {
+  "n": "Jooksmine",
+  "d": "Kõige lihtsam spordiala: tossud jalka ja uksest välja.",
+  "kit": [
+   "Jooksujalatsid",
+   "Tasuta jooksurakendus"
+  ],
+  "plan": [
+   "Kõnni-jookse 20 minutit",
+   "Jookse 10 minutit järjest",
+   "Jookse 3 km",
+   "Jookse 5 km parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Jalgrattasõit",
+  "d": "Sõida kaugemale kui arvad, linnas või mägedes.",
+  "kit": [
+   "Olemasolev ratas või rendiratas",
+   "Kiiver",
+   "Tuli"
+  ],
+  "plan": [
+   "Sõida 30 minutit",
+   "Planeeri 20 km marsruut",
+   "Osale grupisõidul",
+   "Sõida päevaga 50 km"
+  ]
+ },
+ "swimming": {
+  "n": "Ujumine",
+  "d": "Kogu keha treening, mis säästab liigeseid.",
+  "kit": [
+   "Ujula pilet",
+   "Ujumisprillid ja müts"
+  ],
+  "plan": [
+   "Uju 4 basseidipikkust",
+   "Õpi rinnuli- või vabaujumise hingamist",
+   "Uju 500 m",
+   "Uju 1 km peatumata"
+  ]
+ },
+ "yoga": {
+  "n": "Jooga",
+  "d": "Jõud, tasakaal ja rahu ühel matil.",
+  "kit": [
+   "Joogamatt",
+   "Tasuta videotreeningud"
+  ],
+  "plan": [
+   "Tee 15-minutiline treening",
+   "Hoia planku üks minut",
+   "Õpi päikesetervitust",
+   "Harjuta 20 päeva 30-st"
+  ]
+ },
+ "climbing": {
+  "n": "Ronimine",
+  "d": "Mõistatuste lahendamine kogu kehaga ronimisseinal.",
+  "kit": [
+   "Päevapilet ja rendijalatsid",
+   "Omatud jalanõud hiljem"
+  ],
+  "plan": [
+   "Proovi boulderingi",
+   "Roni viis lihtsat rada",
+   "Õpi ohutult kukkuma",
+   "Lõpeta raskem rada"
+  ]
+ },
+ "hiking": {
+  "n": "Matkamine",
+  "d": "Rajad, vaated ja termos tipus.",
+  "kit": [
+   "Mugavad jalanõud",
+   "Päevaseljakott",
+   "Veepudel"
+  ],
+  "plan": [
+   "Kõnni 5 km rada",
+   "Planeeri marsruut kaardirakendusega",
+   "Matka 12 km",
+   "Osale grupi matkal"
+  ]
+ },
+ "football": {
+  "n": "Jalgpall",
+  "d": "Maailma populaarseim mäng sõpradega pärast tööd.",
+  "kit": [
+   "Pall",
+   "Jalanõud"
+  ],
+  "plan": [
+   "Kupata palli 10 korda",
+   "Osale vabaajamängus",
+   "Mängi kord nädalas kuu aega",
+   "Liitu amatöörliigaga"
+  ]
+ },
+ "basketball": {
+  "n": "Korvpall",
+  "d": "Viska korvi üksi või mängi sõpradega 3x3.",
+  "kit": [
+   "Pall",
+   "Lähedalolev väljak"
+  ],
+  "plan": [
+   "Tabele 20 vabaviset",
+   "Õpi korvialust viset",
+   "Mängi 3x3 mängu",
+   "Osale nädalases mängus"
+  ]
+ },
+ "tennis": {
+  "n": "Tennis",
+  "d": "Kiire duell, mida saab mängida terve elu.",
+  "kit": [
+   "Reket",
+   "Pallid",
+   "Väljaku tund"
+  ],
+  "plan": [
+   "Löö 20 eeskäe tõrjet järjest",
+   "Õpi pallingut",
+   "Mängi sett",
+   "Liitu klubi edetabeliga"
+  ]
+ },
+ "table-tennis": {
+  "n": "Lauatennis",
+  "d": "Kiired refleksid, väike laud, suur rõõm.",
+  "kit": [
+   "Reketin paar ja pallid"
+  ],
+  "plan": [
+   "Vaheta palli 30 korda",
+   "Õpi vinti",
+   "Mängi täismäng 11 punktini",
+   "Osale klubi õhtul"
+  ]
+ },
+ "skateboarding": {
+  "n": "Rulasõit",
+  "d": "Tasakaal, trikid ja linn kui sinu mänguväljak.",
+  "kit": [
+   "Täielik rula",
+   "Kiiver ja kaitsmed"
+  ],
+  "plan": [
+   "Tõuka ja pidurda ohutult",
+   "Sõida alla laugest nõlvast",
+   "Õpi olliet",
+   "Sõida rulapargis"
+  ]
+ },
+ "martial-arts": {
+  "n": "Võitluskunstid",
+  "d": "Distsipliin, vorm ja enesekaitse.",
+  "kit": [
+   "Proovitund",
+   "Vormiriietus hiljem"
+  ],
+  "plan": [
+   "Osale proovitunnis",
+   "Õpi põhiasendit ja liigutusi",
+   "Treeni kaks korda nädalas",
+   "Soorita oma esimene vöö- või tasemeeksam"
+  ]
+ },
+ "dance": {
+  "n": "Tantsimine",
+  "d": "Salsa, hiphop või nüüdistants: liigu muusika saatel.",
+  "kit": [
+   "Proovitund",
+   "Mugavad jalanõud"
+  ],
+  "plan": [
+   "Osale proovitunnis",
+   "Õpi põhisamm",
+   "Tantsi lühike kava",
+   "Mine seltskondlikule tantsuõhtule"
+  ]
+ },
+ "fishing": {
+  "n": "Kalapüük",
+  "d": "Vaiksed hommikud vee ääres ja esimene saak.",
+  "kit": [
+   "Õng ja rull",
+   "Konksud ja landid",
+   "Luba, kus vajalik"
+  ],
+  "plan": [
+   "Tutvu kohalike reeglitega",
+   "Siduge kaks sõlme",
+   "Püüa oma esimene kala",
+   "Püüa uues kohas"
+  ]
+ },
+ "gardening": {
+  "n": "Rõhuaedandus",
+  "d": "Ürdid, tomatid ja lilled pottides.",
+  "kit": [
+   "Potid ja muld",
+   "Seemned",
+   "Kastmiskann"
+  ],
+  "plan": [
+   "Külva ürdid",
+   "Pongeeri taimed ümber",
+   "Väeta ja kärbi",
+   "Korja oma esimesed lehed"
+  ]
+ },
+ "houseplants": {
+  "n": "Toataimed",
+  "d": "Roheline kodu ja taimed, mis kasvavad sinuga koos.",
+  "kit": [
+   "Kaks lihtsat taime",
+   "Potid ja muld"
+  ],
+  "plan": [
+   "Vali lihtsad taimed",
+   "Leia õige valgus",
+   "Võta pistik",
+   "Istuta taim ümber"
+  ]
+ },
+ "birdwatching": {
+  "n": "Linnuvaatlus",
+  "d": "Tunne ära ümbruskonna linnud ja märka haruldasi külalisi.",
+  "kit": [
+   "Tasuta linnutuvastuse äpp",
+   "Binokkel 8x42"
+  ],
+  "plan": [
+   "Tuvasta 5 kodu lähedal elavat lindi",
+   "Õpi selgeks 3 laulu",
+   "Külasta parki koidikul",
+   "Jõua 30 liigini"
+  ]
+ },
+ "foraging": {
+  "n": "Seenekorjamine",
+  "d": "Metsamatkad ja seenekorvid, ettevaatusega.",
+  "kit": [
+   "Korv ja nuga",
+   "Määraja"
+  ],
+  "plan": [
+   "Mine kogenud korjajaga",
+   "Õpi selgeks 3 ohutut liiki",
+   "Leia oma esimene koht",
+   "Valmista seda, milles oled kindel"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvaarium",
+  "d": "Väike elav maailm sinu riiulil.",
+  "kit": [
+   "30 l akvaarium filtriga",
+   "Taimed ja kruus",
+   "Testikomplekt"
+  ],
+  "plan": [
+   "Käivita akvaarium",
+   "Lisa taimed",
+   "Lisa oma esimene kala",
+   "Järgi iganädalast hooldusrutiini"
+  ]
+ },
+ "camping": {
+  "n": "Telkimine",
+  "d": "Ööd tähistaeva all ja hommikukohv lõkke ääres.",
+  "kit": [
+   "Laenuta telk esmalt",
+   "Magamiskott",
+   "Pealamp"
+  ],
+  "plan": [
+   "Pane telk kodus püsti",
+   "Telgi üks öö läheduses",
+   "Kokka pliidil",
+   "Tee kahepäevane reis"
+  ]
+ },
+ "geocaching": {
+  "n": "Geopeitus",
+  "d": "Ülemaailmne aardejaht telefoniga.",
+  "kit": [
+   "Tasuta geopeituse äpp"
+  ],
+  "plan": [
+   "Leia oma esimene aare",
+   "Leia viis tükki nädalaga",
+   "Leia mõistatusaare",
+   "Peida oma aare"
+  ]
+ },
+ "travel": {
+  "n": "Nädalavahetuse reisid",
+  "d": "Uued kohad kodu lähedal, planeeritud õhtuga.",
+  "kit": [
+   "Rongi- või bussi piletid",
+   "Kaardirakendus"
+  ],
+  "plan": [
+   "Vali kolm kohta 3 tunni raadiuses",
+   "Planeeri ühepäevane reis",
+   "Tee ööbimisega reis",
+   "Tee fotolugu"
+  ]
+ },
+ "cooking": {
+  "n": "Kokkamine",
+  "d": "Päris toidud nullist, paremad kui tellitud toit.",
+  "kit": [
+   "Hea nuga",
+   "Tasuta retseptiäpp"
+  ],
+  "plan": [
+   "Valmista 3 lihtsat õhtusööki",
+   "Valda ühte kastet",
+   "Valmista süüa sõpradele",
+   "Valmista roog ilma retseptita"
+  ]
+ },
+ "baking": {
+  "n": "Küpsetamine",
+  "d": "Leib, koogid ja küpsised, mis täidavad kodu lõhnaga.",
+  "kit": [
+   "Köögikaal",
+   "Küpsetusplaat ja paber",
+   "Segamiskauss"
+  ],
+  "plan": [
+   "Küpseta küpsiseid",
+   "Küpseta päts leiba",
+   "Küpseta kook",
+   "Küpseta peoks"
+  ]
+ },
+ "sourdough": {
+  "n": "Juuretisega leib",
+  "d": "Elus juuretis, aeglane taigen ja krõbe koorik.",
+  "kit": [
+   "Purk juuretisele",
+   "Jahu",
+   "Kergituskorv"
+  ],
+  "plan": [
+   "Kasvata juuretis",
+   "Küpseta oma esimene päts",
+   "Õpi vormimist",
+   "Lõika mustriks"
+  ]
+ },
+ "coffee": {
+  "n": "Kodune barista",
+  "d": "Käsitsi valatav kohv, Prantsuse presskann või espresso kodus.",
+  "kit": [
+   "Võrktilga filter",
+   "Käsiveski",
+   "Värsked oad"
+  ],
+  "plan": [
+   "Valmista filtrikohvi",
+   "Leia õige jahvatussuurus",
+   "Maitse kolme päritolumaad",
+   "Tee latte-art'i"
+  ]
+ },
+ "fermentation": {
+  "n": "Kääritamine",
+  "d": "Kombutša, kimchi ja hapukurgid elusate kultuuridega.",
+  "kit": [
+   "Purgid",
+   "Sool ja vürtsid"
+  ],
+  "plan": [
+   "Valmista hapukapsast",
+   "Pruuli kombutšat",
+   "Valmista kimchit",
+   "Jaga purki"
+  ]
+ },
+ "tea": {
+  "n": "Teetseremoonia",
+  "d": "Lahtine tee, aeglane valmistamine ja rahu.",
+  "kit": [
+   "Gaiwan või teekann",
+   "Kolm teed maitsmiseks"
+  ],
+  "plan": [
+   "Valmista roheline tee õigesti",
+   "Proovi oolong-teed",
+   "Maitse pu-erh teed",
+   "Korralda teeõhtu"
+  ]
+ },
+ "languages": {
+  "n": "Keeleõpe",
+  "d": "Uus keel avab uued inimesed ja kohad.",
+  "kit": [
+   "Tasuta rakendus (Duolingo, Anki)",
+   "Õpik"
+  ],
+  "plan": [
+   "Õpi selgeks 100 sõna",
+   "Pea 5-minutiline vestlus",
+   "Vaata saadet subtiitritega",
+   "Räägi emakeelse kõnelejaga"
+  ]
+ },
+ "reading": {
+  "n": "Lugemine",
+  "d": "Üks raamat kuus või kuu aja jooksul üks raamat.",
+  "kit": [
+   "Raamatukogukaart",
+   "E-luger hiljem"
+  ],
+  "plan": [
+   "Loe 20 lehekülge päevas",
+   "Loe üks raamat lõpuni",
+   "Kirjuta lühike arvustus",
+   "Liitu raamatuklubiga"
+  ]
+ },
+ "history": {
+  "n": "Ajalugu ja genealoogia",
+  "d": "Sinu sugupuu ja selle taga olevad lood.",
+  "kit": [
+   "Tasuta sugupuu veebisait",
+   "Arhiivipäringud"
+  ],
+  "plan": [
+   "Küsi sugulastelt nimesid",
+   "Pane kokku kolm põlvkonda",
+   "Leia üks arhiivikanne",
+   "Kirjuta suguvõsa lugu"
+  ]
+ },
+ "public-speaking": {
+  "n": "Avalik esinemine",
+  "d": "Räägi selgelt ja enesekindlalt inimeste ees.",
+  "kit": [
+   "Külasta esinemisklubi"
+  ],
+  "plan": [
+   "Salvesta 2-minutiline kõne",
+   "Külasta esinemisklubi",
+   "Pea lühike kõne",
+   "Esinemine üritusel"
+  ]
+ },
+ "volunteering": {
+  "n": "Vabatahtlik töö",
+  "d": "Aita teisi ja kohtu hoolivate inimestega.",
+  "kit": [
+   "Midagi pole vaja osta"
+  ],
+  "plan": [
+   "Vali südaasjana toetatav teema",
+   "Osale ühel üritusel",
+   "Aita kord nädalas kuu aja jooksul",
+   "Võta sõber kaasa"
+  ]
+ },
+ "meditation": {
+  "n": "Meditatsioon",
+  "d": "Kümme vaikset minutit, mis muudavad terve päeva.",
+  "kit": [
+   "Tasuta rakendus või taimer"
+  ],
+  "plan": [
+   "Istu vaikuses 5 minutit",
+   "Mediteeri 10 päeva järjest",
+   "Proovi kõndimismeditatsiooni",
+   "Istu vaikuses 20 minutit"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Müntide kogumine",
+  "d": "Ajalugu sinu peopesal, alates taskurahast kuni antiiksete müntideni.",
+  "kit": [
+   "Mündialbum",
+   "Luup"
+  ],
+  "plan": [
+   "Sorteeri oma taskuraha",
+   "Vali teema",
+   "Külasta mündilaata",
+   "Täida üks komplekt"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Postmarkide kogumine",
+  "d": "Väikesed kunstiteosed igast riigist ja ajastust.",
+  "kit": [
+   "Margialbum",
+   "Margipinsetid",
+   "Segapakk"
+  ],
+  "plan": [
+   "Sorteeri segapakk",
+   "Vali teema",
+   "Vaheta teise kollektsionääriga",
+   "Täida üks lehekülg"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinüülplaadid",
+  "d": "Muusika, mida saad käes hoida, ümber pöörata ja kuulata algusest lõpuni.",
+  "kit": [
+   "Algtaseme grammofon",
+   "Kaks plaati"
+  ],
+  "plan": [
+   "Pane grammofon valmis",
+   "Osta kasutatud plaat",
+   "Puhasta plaadid korralikult",
+   "Külasta plaadilaata"
+  ]
+ },
+ "cards": {
+  "n": "Kogutavad kaardid",
+  "d": "Spordi-, Pokémoni või Magicu kaardid kogumiseks ja vahetamiseks.",
+  "kit": [
+   "Stardipakk või pakid",
+   "Kaardimapp ja taskud"
+  ],
+  "plan": [
+   "Ava oma esimesed pakid",
+   "Õpi tundma kaartide väärtust",
+   "Vaheta kohalikus poes",
+   "Täida komplekt"
+  ]
+ }
+}

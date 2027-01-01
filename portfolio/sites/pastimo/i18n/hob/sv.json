@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Schack",
+  "d": "Strategi och logik på 64 rutor, online eller vid ett riktigt bräde.",
+  "kit": [
+   "Bräde och pjäser",
+   "Schackklocka"
+  ],
+  "plan": [
+   "Lär dig hur varje pjäs flyttas",
+   "Spela 5 partier mot datorn",
+   "Lär dig två öppningar",
+   "Spela ett rankat parti online"
+  ]
+ },
+ "board-games": {
+  "n": "Brädspel",
+  "d": "Kvällar med vänner runt ett bord: strategi-, sällskaps- och samarbetsspel.",
+  "kit": [
+   "Ett ingångsspel (Ticket to Ride, Carcassonne)",
+   "Kortfodral"
+  ],
+  "plan": [
+   "Läs reglerna högt med vänner",
+   "Spela tre spel under en kväll",
+   "Prova ett samarbetsspel",
+   "Ordna din första spélkväll"
+  ]
+ },
+ "puzzles": {
+  "n": "Pussel",
+  "d": "En lugn bild som växer fram bit för bit.",
+  "kit": [
+   "Pussel på 500 bitar",
+   "Pusselmatta"
+  ],
+  "plan": [
+   "Sortera kantbitarna",
+   "Sätt ihop ramarna",
+   "Klarför ett färgfält om dagen",
+   "Ramma in eller limma det färdiga pusslet"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Lös kuben och lär dig sedan att göra det snabbare och snabbare.",
+  "kit": [
+   "Magnetisk speedcube",
+   "Timer-app"
+  ],
+  "plan": [
+   "Lär dig nybörjarmetoden",
+   "Lös den utan anteckningar",
+   "Kom under 2 minuter",
+   "Lär dig de första F2L-knepen"
+  ]
+ },
+ "crosswords": {
+  "n": "Korsord och logikpussel",
+  "d": "Ord, siffror och logik: sudoku, korsord, nonogram.",
+  "kit": [
+   "Pusselbok",
+   "Bra blyertspenna"
+  ],
+  "plan": [
+   "Lös ett lätt pussel om dagen",
+   "Prova tre pusseltyper",
+   "Gå vidare till medelnivå",
+   "Lös ett svårt utan ledtrådar"
+  ]
+ },
+ "video-games": {
+  "n": "Videospel",
+  "d": "Berättelser, världar och tävling på dator, konsol eller telefon.",
+  "kit": [
+   "Ett gratisspel att börja med",
+   "Handkontroll"
+  ],
+  "plan": [
+   "Välj spel efter humör",
+   "Klarför första kapitlet",
+   "Spela co-op med en vän",
+   "Klarför ditt första spel"
+  ]
+ },
+ "drawing": {
+  "n": "Teckning",
+  "d": "Blyerts och papper: från klotter till riktiga skisser.",
+  "kit": [
+   "Skissblock",
+   "Blyertspennor HB-6B",
+   "Suddgummi och vässare"
+  ],
+  "plan": [
+   "Rita enkla former varje dag",
+   "Kopiera ett föremål från verkligheten",
+   "Rita ett ansikte med rätt proportioner",
+   "Fyll ett uppslag i skissblocket"
+  ]
+ },
+ "watercolor": {
+  "n": "Akvarell",
+  "d": "Ljusa, lysande färger som flyter ihop på blött papper.",
+  "kit": [
+   "Färger, 12 stycken",
+   "Två penslar",
+   "300 g papper",
+   "Tejp och vattenglas"
+  ],
+  "plan": [
+   "Öva på laveringar och övergångar",
+   "Måla en himmel i tre lager",
+   "Måla ditt första landskap",
+   "Gör ett kort i present"
+  ]
+ },
+ "oil-painting": {
+  "n": "Oljemålning",
+  "d": "Fyllig, långsam färg som du kan bearbeta i dagar.",
+  "kit": [
+   "Startset för olja",
+   "Penslar och målardukspalett",
+   "Dukpannåer",
+   "Luktfritt lösningsmedel"
+  ],
+  "plan": [
+   "Blanda ett färgschema",
+   "Måla ett enkelt stilleben",
+   "Prova på att måla alla prima",
+   "Klarför en liten tavla till väggen"
+  ]
+ },
+ "digital-art": {
+  "n": "Digital konst",
+  "d": "Rita på platta eller telefon med oändligt ångra.",
+  "kit": [
+   "Gratis app (Krita, Ibis Paint)",
+   "Rita platta"
+  ],
+  "plan": [
+   "Lär dig lager och penslar",
+   "Kalkera och färglägg ett foto på nytt",
+   "Rita en karaktär",
+   "Publicera ett färdigt verk"
+  ]
+ },
+ "calligraphy": {
+  "n": "Kalligrafi",
+  "d": "Vackra bokstäver med penselpenna eller stiftpenna.",
+  "kit": [
+   "Penselpenna",
+   "Övningsblock"
+  ],
+  "plan": [
+   "Öva på grundläggande drag",
+   "Skriv alfabetet",
+   "Skriv ett citat",
+   "Gör ett kort eller en poster med text"
+  ]
+ },
+ "photography": {
+  "n": "Fotografi",
+  "d": "Se världen på ett nytt sätt: ljus, inramning och ögonblick.",
+  "kit": [
+   "Din telefonkamera",
+   "Telefonstativ",
+   "Redigeringsapp"
+  ],
+  "plan": [
+   "Ta 20 foton med tredjedelsregeln",
+   "Fånga gyllene timmen",
+   "Redigera dina fem bästa",
+   "Gör en serie med 9 foton"
+  ]
+ },
+ "film-photography": {
+  "n": "Filmbaserat fotografi",
+  "d": "Långsamt foto: 36 rutor och glädjen i att vänta.",
+  "kit": [
+   "Begagnad filmkamera",
+   "Rullar med film",
+   "Framkallning"
+  ],
+  "plan": [
+   "Ladda din första rulle",
+   "Förbruka en hel rulle på en vecka",
+   "Lämna in den på framkallning",
+   "Välj ut den bästa rutan att skriva ut"
+  ]
+ },
+ "pottery": {
+  "n": "Keramik",
+  "d": "Lera i händerna: skålar, muggar och sådant du faktiskt använder.",
+  "kit": [
+   "Prova på-kurs i studio",
+   "Lufttorkande lera att testa hemma"
+  ],
+  "plan": [
+   "Gå en prova på-kurs",
+   "Gör en nyp-skål",
+   "Centrera leran på drejskivan",
+   "Glasera och bränn din första mugg"
+  ]
+ },
+ "sculpting": {
+  "n": "Skulptera i lera",
+  "d": "Figurer och miniatyrer av polymerlera eller lufttorkande lera.",
+  "kit": [
+   "Polymerler-set",
+   "Skulpteringsverktyg"
+  ],
+  "plan": [
+   "Skulptera enkla former",
+   "Gör ett litet djur",
+   "Grädda och måla den",
+   "Gör en figur i present"
+  ]
+ },
+ "writing": {
+  "n": "Kreativt skrivande",
+  "d": "Berättelser, dikter eller en roman, en sida i taget.",
+  "kit": [
+   "Anteckningsbok eller gratisapp",
+   "Bok om hantverket"
+  ],
+  "plan": [
+   "Skriv 300 ord om dagen",
+   "Skriv klart en ensidiga berättelse",
+   "Skriv om den en gång",
+   "Dela den med en läsare"
+  ]
+ },
+ "journaling": {
+  "n": "Dagboksskrivande",
+  "d": "Några rader om dagen som rensar huvudet.",
+  "kit": [
+   "Anteckningsbok",
+   "Penna"
+  ],
+  "plan": [
+   "Skriv 3 rader varje kväll",
+   "Testa en tacksamhetslista",
+   "Skriv om ett mål",
+   "Läs igenom månaden som gått"
+  ]
+ },
+ "knitting": {
+  "n": "Stickning",
+  "d": "Halsdukar, mössor och tröjor som du gjort själv.",
+  "kit": [
+   "Stickor 5 mm",
+   "Två nystan ull"
+  ],
+  "plan": [
+   "Lär dig lägga upp och sticka räta maskor",
+   "Sticka en kvadrat",
+   "Lär dig aviga maskor",
+   "Gör färdigt en halsduk"
+  ]
+ },
+ "crochet": {
+  "n": "Virkning",
+  "d": "En virknål, oändliga former: gosedjur, väskor, filtar.",
+  "kit": [
+   "Virknålsset",
+   "Bomullsgarn"
+  ],
+  "plan": [
+   "Lär dig luftmaskor och fasta maskor",
+   "Virk ett glasunderlägg",
+   "Gör en mormorsruta",
+   "Gör färdigt ett litet gosedjur"
+  ]
+ },
+ "embroidery": {
+  "n": "Broderi",
+  "d": "Trådbilder på tyg, från enkla till fantastiska.",
+  "kit": [
+   "Broderibåge",
+   "Garnset",
+   "Tyg och nålar"
+  ],
+  "plan": [
+   "Lär dig fem grundläggande stygn",
+   "Brodera en liten blomma",
+   "Testa ett mönster",
+   "Rama in ditt första verk"
+  ]
+ },
+ "sewing": {
+  "n": "Sömnad",
+  "d": "Laga, ändra och gör dina egna kläder.",
+  "kit": [
+   "Enkelt sy-kit",
+   "Tyg",
+   "Begagnad symaskin"
+  ],
+  "plan": [
+   "Sy en rak söm",
+   "Lägg upp ett par byxor",
+   "Sy en tygkasse",
+   "Sy en enkel topp"
+  ]
+ },
+ "woodworking": {
+  "n": "Träslöjd",
+  "d": "Hyllor, lådor och möbler av riktigt trä.",
+  "kit": [
+   "Handsåg",
+   "Tvingar",
+   "Sandpapper och lim",
+   "Skyddsglasögon"
+  ],
+  "plan": [
+   "Lär dig såga säkert",
+   "Bygg en enkel låda",
+   "Gör en hylla",
+   "Behandla med olja eller lack"
+  ]
+ },
+ "woodcarving": {
+  "n": "Träsnideri",
+  "d": "En kniv, en träbit och en sked till helgen.",
+  "kit": [
+   "Täljkniv",
+   "Lindbitsblock",
+   "Skärtålig handske"
+  ],
+  "plan": [
+   "Lär dig säkra grepp",
+   "Tälj en enkel form",
+   "Tälj en sked",
+   "Behandla med olja"
+  ]
+ },
+ "leathercraft": {
+  "n": "Läderhantverk",
+  "d": "Plånböcker, skärp och fodral som håller i åratal.",
+  "kit": [
+   "Startset för verktyg",
+   "Läderbitar",
+   "Tråd och nålar"
+  ],
+  "plan": [
+   "Lär dig sadelmakarsöm",
+   "Gör en nyckelring",
+   "Gör en kortfodral",
+   "Palsera och snygga till kanter"
+  ]
+ },
+ "jewelry": {
+  "n": "Smyckestillverkning",
+  "d": "Armband, örhängen och halsband med pärlor och metalltråd.",
+  "kit": [
+   "Tångset",
+   "Pärlor och tillbehör"
+  ],
+  "plan": [
+   "Gör ett elastiskt armband",
+   "Lär dig enkla ölor",
+   "Gör örhängen",
+   "Designa ett halsband"
+  ]
+ },
+ "candle-making": {
+  "n": "Ljuttillverkning",
+  "d": "Doftljus i burk, tillverkade på en kväll.",
+  "kit": [
+   "Sojavax",
+   "Vekar och burkar",
+   "Doftolja"
+  ],
+  "plan": [
+   "Gör ditt första burkljus",
+   "Testa två dofter",
+   "Tillsätt färg",
+   "Gör ett set som present"
+  ]
+ },
+ "soap-making": {
+  "n": "Tvåltillverkning",
+  "d": "Smält-och-häll-tvål med färger och dofter.",
+  "kit": [
+   "Tvålbas",
+   "Formar",
+   "Färger och dofter"
+  ],
+  "plan": [
+   "Gör en naturell tvål",
+   "Tillsätt färg och doft",
+   "Gör skiktad tvål",
+   "Gör ett presentkit"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Ett pappersark blir en trana, en låda, en stjärna.",
+  "kit": [
+   "Origamipapper"
+  ],
+  "plan": [
+   "Vik en trana",
+   "Vik en låda",
+   "Testa modulorigami",
+   "Vik en girlang med 20 delar"
+  ]
+ },
+ "scale-models": {
+  "n": "Modellbygge",
+  "d": "Flygplan, stridsvagnar och fartyg, limmade och målade för hand.",
+  "kit": [
+   "Nybörjarmodell",
+   "Avbitartång och lim",
+   "Färger och pensel"
+  ],
+  "plan": [
+   "Bygg en modell som klickas ihop",
+   "Måla små delar",
+   "Prova vädringseffekter (weathering)",
+   "Slutför en modell till hyllan"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Miniatyrmålning",
+  "d": "Små figurer med stora detaljer: fantasy, sci-fi, historia.",
+  "kit": [
+   "Startpaket med färger",
+   "Fina penslar",
+   "Primer"
+  ],
+  "plan": [
+   "Grunda en figur",
+   "Måla grundfärger",
+   "Lär dig wash och torrmålning",
+   "Slutför en uppvisningsfigur"
+  ]
+ },
+ "lego": {
+  "n": "LEGO-bygge",
+  "d": "Bygg set eller dina egna skapelser, bit för bit.",
+  "kit": [
+   "Ett medelstort set",
+   "Blandade legobitar"
+  ],
+  "plan": [
+   "Bygg ett set efter instruktionsboken",
+   "Bygg om det till något helt nytt",
+   "Bygg en egen scen",
+   "Dela ditt skapelse"
+  ]
+ },
+ "3d-printing": {
+  "n": "3D-printing",
+  "d": "Skriv ut delar, leksaker och praktiska prylar till hemmet.",
+  "kit": [
+   "Enklare 3D-skrivare",
+   "Rulle med PLA-filament"
+  ],
+  "plan": [
+   "Skriv ut en testmodell",
+   "Skriv ut något användbart",
+   "Lär dig slicer-inställningar",
+   "Designa och skriv ut din egen del"
+  ]
+ },
+ "electronics": {
+  "n": "Elektronik och Arduino",
+  "d": "Blinkande lampor, sensorer och små robotar.",
+  "kit": [
+   "Arduino startpaket",
+   "Lödpenna"
+  ],
+  "plan": [
+   "Få en LED-lampa att blinka",
+   "Läs av en sensor",
+   "Bygg en nattlampa",
+   "Gör ett litet projekt till hemmet"
+  ]
+ },
+ "programming": {
+  "n": "Programmering",
+  "d": "Skapa spel, webbplatser och verktyg med kod.",
+  "kit": [
+   "Gratis kurs och kodredigerare"
+  ],
+  "plan": [
+   "Skriv ditt första program",
+   "Skapa ett litet spel",
+   "Bygg en webbsida",
+   "Publicera ett projekt online"
+  ]
+ },
+ "drones": {
+  "n": "Drönarflygning",
+  "d": "Flyg, filma från ovan och tävla genom portar.",
+  "kit": [
+   "Minikamera-drönare",
+   "Reservbatterier"
+  ],
+  "plan": [
+   "Lär dig lokala regler",
+   "Hovra och landa säkert",
+   "Filma ett kort klipp",
+   "Redigera en flygvideo"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomi",
+  "d": "Månen, planeter och galaxer från din bakgård.",
+  "kit": [
+   "Stjärnkarta-app",
+   "Kikare 10x50",
+   "Nybörjarteleskop"
+  ],
+  "plan": [
+   "Hitta fem stjärnbilder",
+   "Se Jupiters månar",
+   "Studera månens kratrar",
+   "Gå med i en astronomiklubb"
+  ]
+ },
+ "video-editing": {
+  "n": "Videoredigering",
+  "d": "Förvandla klipp till berättelser med musik och klipp.",
+  "kit": [
+   "Gratis redigerare (DaVinci, CapCut)",
+   "Mikrofon för röst"
+  ],
+  "plan": [
+   "Klipp till ett 30-sekundersklipp",
+   "Lägg till musik och titlar",
+   "Gör en resevideo",
+   "Publicera en färdig video"
+  ]
+ },
+ "guitar": {
+  "n": "Gitarr",
+  "d": "Från de första ackorden till lägereldssånger.",
+  "kit": [
+   "Begagnad akustisk gitarr",
+   "Stämapparat och kapo",
+   "Plektrum"
+  ],
+  "plan": [
+   "Lär dig fyra ackord",
+   "Byt ackord i rätt rytm",
+   "Spela din första låt",
+   "Spela en låt för någon"
+  ]
+ },
+ "piano": {
+  "n": "Piano och keyboard",
+  "d": "Melodier, ackord och musiken du alltid har velat spela.",
+  "kit": [
+   "61-tasters keyboard",
+   "Hörlurar",
+   "Inlärningsapp"
+  ],
+  "plan": [
+   "Lär dig noterna på tangenterna",
+   "Spela med båda händerna",
+   "Spela ett enkelt stycke",
+   "Lär dig en låt du älskar"
+  ]
+ },
+ "ukulele": {
+  "n": "Ukulele",
+  "d": "Liten, glad och det snabbaste instrumentet för att spela låtar.",
+  "kit": [
+   "Sopranukulele",
+   "Stämapparat"
+  ],
+  "plan": [
+   "Lär dig C, Am, F, G",
+   "Kompa i ett visst komp",
+   "Spela en hel låt",
+   "Sjung medan du spelar"
+  ]
+ },
+ "singing": {
+  "n": "Sång",
+  "d": "Andning, tonhöjd och dina favoritlåtar.",
+  "kit": [
+   "Gratis sångapp",
+   "Mikrofon för inspelning"
+  ],
+  "plan": [
+   "Lär dig andningsövningar",
+   "Sjung skalor dagligen",
+   "Spela in en låt",
+   "Sjung på karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Trummor",
+  "d": "Rytm som du känner i hela kroppen.",
+  "kit": [
+   "Övningspad och stockar",
+   "Lektion eller el-trummor senare"
+  ],
+  "plan": [
+   "Håll stockarna på rätt sätt",
+   "Spela ett enkelt komp",
+   "Spela med till en låt",
+   "Prova ett riktigt trumset i en studio"
+  ]
+ },
+ "music-production": {
+  "n": "Musikproduktion",
+  "d": "Beats och spår på laptopen, inget instrument behövs.",
+  "kit": [
+   "Gratis DAW (GarageBand, LMMS)",
+   "Hörlurar",
+   "MIDI-klaviatur"
+  ],
+  "plan": [
+   "Skapa en 4-takters loop",
+   "Bygg ett helt beat",
+   "Mixa ett spår",
+   "Släpp ditt första spår"
+  ]
+ },
+ "djing": {
+  "n": "DJ-ing",
+  "d": "Mixa låtar och få dansgolvet att koka.",
+  "kit": [
+   "Gratis DJ-app",
+   "Nybörjarkontroller"
+  ],
+  "plan": [
+   "Lär dig beatmatching",
+   "Mixa två låtar",
+   "Spela in en 20-minutersmix",
+   "Spela för vänner"
+  ]
+ },
+ "running": {
+  "n": "Löpning",
+  "d": "Den enklaste sporten: på med skorna och ut genom dörren.",
+  "kit": [
+   "Löparskor",
+   "Gratis löparapp"
+  ],
+  "plan": [
+   "Gå-jogg i 20 minuter",
+   "Spring 10 minuter utan stopp",
+   "Spring 3 km",
+   "Spring ett 5 km parkrun"
+  ]
+ },
+ "cycling": {
+  "n": "Cykling",
+  "d": "Cykla längre än du tror, i stan eller på landet.",
+  "kit": [
+   "Cykla på den du har eller hyr en",
+   "Hjälm",
+   "Lampor"
+  ],
+  "plan": [
+   "Cykla i 30 minuter",
+   "Planera en rutt på 20 km",
+   "Följ med på en gemensam tur",
+   "Cykla 50 km på en dag"
+  ]
+ },
+ "swimming": {
+  "n": "Simning",
+  "d": "Ett helkroppspass som är skonsamt mot lederna.",
+  "kit": [
+   "Badkort",
+   "Simglasögon och badmössa"
+  ],
+  "plan": [
+   "Simma 4 längder",
+   "Lär dig andas i bröstsim/crawl",
+   "Simma 500 m",
+   "Simma 1 km utan stopp"
+  ]
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Styrka, balans och lugn på en och samma matta.",
+  "kit": [
+   "Yogamatta",
+   "Gratis videoklasser"
+  ],
+  "plan": [
+   "Gör ett 15-minuterspass",
+   "Håll en planka i en minut",
+   "Lär dig en solhälsning",
+   "Kör 20 dagar av 30"
+  ]
+ },
+ "climbing": {
+  "n": "Klättring",
+  "d": "Pussellösning med hela kroppen på en klättervägg.",
+  "kit": [
+   "Engångsbiljett och hyrskor",
+   "Egna skor senare"
+  ],
+  "plan": [
+   "Prova bouldering",
+   "Klättra fem enkla leder",
+   "Lär dig falla säkert",
+   "K klarar en svårare led"
+  ]
+ },
+ "hiking": {
+  "n": "Vandring",
+  "d": "Stigar, utsikter och en termos på toppen.",
+  "kit": [
+   "Bekväma skor",
+   "Ryggsäck",
+   "Vattenflaska"
+  ],
+  "plan": [
+   "Gå en 5 km lång stig",
+   "Planera en rutt med en kartapp",
+   "Vandra 12 km",
+   "Häng med på en gemensam vandring"
+  ]
+ },
+ "football": {
+  "n": "Fotboll",
+  "d": "Världens sport med kompisarna efter jobbet.",
+  "kit": [
+   "Boll",
+   "Skor"
+  ],
+  "plan": [
+   "Jonglera bollen 10 gånger",
+   "Häng med på en spontanmatch",
+   "Spela varje vecka i en månad",
+   "Gå med i en amatörliga"
+  ]
+ },
+ "basketball": {
+  "n": "Basket",
+  "d": "Kasta skott ensam eller spela 3x3 med vänner.",
+  "kit": [
+   "Boll",
+   "Plan i närheten"
+  ],
+  "plan": [
+   "Sätt 20 straffkast",
+   "Lär dig layups",
+   "Spela en 3x3-match",
+   "Spela en fast match varje vecka"
+  ]
+ },
+ "tennis": {
+  "n": "Tennis",
+  "d": "En fartfylld duell som du kan spela hela livet.",
+  "kit": [
+   "Racket",
+   "Bollar",
+   "Bantimme"
+  ],
+  "plan": [
+   "Slå 20 forehand i rad",
+   "Lär dig serva",
+   "Spela ett set",
+   "Gå med i klubbens stege"
+  ]
+ },
+ "table-tennis": {
+  "n": "Bordtennis",
+  "d": "Snabba reflexer, litet bord, stor rolighetsfaktor.",
+  "kit": [
+   "Rack och bollar"
+  ],
+  "plan": [
+   "Spela en duell på 30 bollar",
+   "Lär dig överskruv",
+   "Spela ett helt set till 11",
+   "Spela på en klubbkväll"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skateboard",
+  "d": "Balans, tricks och staden som din lekplats.",
+  "kit": [
+   "Komplett skateboard",
+   "Hjälm och skydd"
+  ],
+  "plan": [
+   "Rulla och stanna säkert",
+   "Åka ner för en flack backe",
+   "Lär dig en ollie",
+   "Åk i en skatepark"
+  ]
+ },
+ "martial-arts": {
+  "n": "Kampsport",
+  "d": "Disciplin, träning och självförsvar.",
+  "kit": [
+   "Prova-på-pass",
+   "Dräkt senare"
+  ],
+  "plan": [
+   "Gå på ett prova-på-pass",
+   "Lär dig en grundläggande ställning och rörelser",
+   "Träna två gånger i veckan",
+   "Klarar din första gradering"
+  ]
+ },
+ "dance": {
+  "n": "Dans",
+  "d": "Salsa, hiphop eller modernt: rör dig till musiken.",
+  "kit": [
+   "Prova-på-pass",
+   "Bekväma skor"
+  ],
+  "plan": [
+   "Gå på ett prova-på-pass",
+   "Lär dig ett grundsteg",
+   "Dansa en kort rutin",
+   "Gå till en social danskväll"
+  ]
+ },
+ "fishing": {
+  "n": "Fiske",
+  "d": "Tysta morgnar vid vattnet och den första fångsten.",
+  "kit": [
+   "Kombo med spö och rulle",
+   "Krokar och beten",
+   "Fiskekort där det behövs"
+  ],
+  "plan": [
+   "Lär dig de lokala reglerna",
+   "Knyt två knutar",
+   "Fånga din första fisk",
+   "Fiska på ett nytt ställe"
+  ]
+ },
+ "gardening": {
+  "n": "Balkongodling",
+  "d": "Örter, tomater och blommor i krukor.",
+  "kit": [
+   "Krukor och jord",
+   "Frön",
+   "Vattenkanna"
+  ],
+  "plan": [
+   "Så örter",
+   "Plantera om småplantor",
+   "Gödsla och beskära",
+   "Skörda dina första blad"
+  ]
+ },
+ "houseplants": {
+  "n": "Krukväxter",
+  "d": "Ett grönt hem och växter som växer med dig.",
+  "kit": [
+   "Två lättskötta växter",
+   "Krukor och jord"
+  ],
+  "plan": [
+   "Välj lätta växter",
+   "Hitta rätt ljus",
+   "Ta en stickling",
+   "Plantera om en växt"
+  ]
+ },
+ "birdwatching": {
+  "n": "Fågelskådning",
+  "d": "Lär känna fåglarna i din närhet och upptäck ovanliga gäster.",
+  "kit": [
+   "Gratis app för fågelbestämning",
+   "Kikare 8x42"
+  ],
+  "plan": [
+   "Artbestäm 5 fåglar nära hemmet",
+   "Lär dig 3 fågelsånger",
+   "Besök en park i gryningen",
+   "Nå 30 arter"
+  ]
+ },
+ "foraging": {
+  "n": "Svampplockning",
+  "d": "Skogspromenader och korgar fyllda med svamp, med försiktighet.",
+  "kit": [
+   "Korg och kniv",
+   "Svampbok"
+  ],
+  "plan": [
+   "Följ med en erfaren plockare",
+   "Lär dig 3 säkra svampar",
+   "Hitta ditt första ställe",
+   "Tillaga det du är säker på"
+  ]
+ },
+ "aquarium": {
+  "n": "Akvarium",
+  "d": "En liten levande värld i bokhyllan.",
+  "kit": [
+   "30 l akvarium med filter",
+   "Växter och grus",
+   "Testkit"
+  ],
+  "plan": [
+   "Kör igång akvariet",
+   "Lägg till växter",
+   "Sätt i din första fisk",
+   "Skapa en veckorutin för skötsel"
+  ]
+ },
+ "camping": {
+  "n": "Camping",
+  "d": "Nätter under stjärnorna och morgonkaffe vid elden.",
+  "kit": [
+   "Hyr ett tält först",
+   "Sovsäck",
+   "Pannlampor"
+  ],
+  "plan": [
+   "Res ett tält hemma",
+   "Campa en natt i närheten",
+   "Laga mat på ett friluftskök",
+   "Gör en tvånättersresa"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "En världsomspännande skattjakt med mobilen.",
+  "kit": [
+   "Gratis geocaching-app"
+  ],
+  "plan": [
+   "Hitta din första gömma",
+   "Hitta fem på en vecka",
+   "Hitta en pusselcache",
+   "Göm din egen"
+  ]
+ },
+ "travel": {
+  "n": "Helgturer",
+  "d": "Nya platser nära hemmet, planewde på en kväll.",
+  "kit": [
+   "Tåg- eller bussbiljetter",
+   "Kartapp"
+  ],
+  "plan": [
+   "Välj tre platser inom 3 timmar",
+   "Planera en dagsutflykt",
+   "Gör en övernattningsresa",
+   "Gör ett fotoreportage"
+  ]
+ },
+ "cooking": {
+  "n": "Matlagning",
+  "d": "Riktig mat från grunden, godare än hämtmat.",
+  "kit": [
+   "Bra kniv",
+   "Gratis receptapp"
+  ],
+  "plan": [
+   "Laga 3 enkla middagar",
+   "Bemästra en sås",
+   "Laga mat åt vänner",
+   "Gör en rätt utan recept"
+  ]
+ },
+ "baking": {
+  "n": "Bakning",
+  "d": "Bröd, kakor och småkakor som fyller hemmet med ljuvlig doft.",
+  "kit": [
+   "Köksvåg",
+   "Bakplåt och bakplåtspapper",
+   "Bunke"
+  ],
+  "plan": [
+   "Baka kakor",
+   "Baka en limpa bröd",
+   "Baka en tårta",
+   "Baka till en fest"
+  ]
+ },
+ "sourdough": {
+  "n": "Surdegsbröd",
+  "d": "Levande surdeg, långsam jäsning och en knaprig skorpa.",
+  "kit": [
+   "Burk för surdeg",
+   "Mjöl",
+   "Jäsningkorg"
+  ],
+  "plan": [
+   "Odla en surdeg",
+   "Baka din första limpa",
+   "Lär dig forma",
+   "Snitta ett mönster"
+  ]
+ },
+ "coffee": {
+  "n": "Hemmabarista",
+  "d": "Pour-over, presskannekaffe eller espresso hemma.",
+  "kit": [
+   "Drypper för pour-over",
+   "Handkvarn",
+   "Färska bönor"
+  ],
+  "plan": [
+   "Brygg pour-over",
+   "Ställ in malningsgrad",
+   "Smaka på tre ursprung",
+   "Gör latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentering",
+  "d": "Kombucha, kimchi och inlagdt med levande kulturer.",
+  "kit": [
+   "Burkar",
+   "Salt och kryddor"
+  ],
+  "plan": [
+   "Gör surkål",
+   "Brygg kombucha",
+   "Gör kimchi",
+   "Dela med dig av en burk"
+  ]
+ },
+ "tea": {
+  "n": "Teceremoni",
+  "d": "Lösviktste, långsam bryggning och ett lugn.",
+  "kit": [
+   "Gaiwan eller tekanna",
+   "Tre teer att smaka på"
+  ],
+  "plan": [
+   "Brygg det gröna teet på rätt sätt",
+   "Testa oolong",
+   "Smaka på ett pu-erh-te",
+   "Ordna en tekväll"
+  ]
+ },
+ "languages": {
+  "n": "Språkstudier",
+  "d": "Ett nytt språk öppnar upp för nya människor och platser.",
+  "kit": [
+   "Gratis app (Duolingo, Anki)",
+   "Lärobok"
+  ],
+  "plan": [
+   "Lär dig 100 ord",
+   "Ha en 5-minuterskonversation",
+   "Titta på en serie med undertexter",
+   "Prata med en modersmålstalare"
+  ]
+ },
+ "reading": {
+  "n": "Läsning",
+  "d": "En bok i månaden, eller en månad med en bok.",
+  "kit": [
+   "Bibliotekskort",
+   "E-läsare senare"
+  ],
+  "plan": [
+   "Läs 20 sidor om dagen",
+   "Läs ut en bok",
+   "Skriv en kort recension",
+   "Gå med i en bokklubb"
+  ]
+ },
+ "history": {
+  "n": "Historia och släktforskning",
+  "d": "Ditt släktträd och berättelserna bakom det.",
+  "kit": [
+   "Gratis släktforskningssajt",
+   "Arkivförfrågningar"
+  ],
+  "plan": [
+   "Fråga släktingar efter namn",
+   "Bygg tre generationer",
+   "Hitta en arkivhandling",
+   "Skriv en släktberättelse"
+  ]
+ },
+ "public-speaking": {
+  "n": "Tala inför folk",
+  "d": "Tala tydligt och självsäkert inför en publik.",
+  "kit": [
+   "Besök en talarklubb"
+  ],
+  "plan": [
+   "Spela in ett 2-minutersanförande",
+   "Besök en talarklubb",
+   "Håll ett kort tal",
+   "Tala på ett evenemang"
+  ]
+ },
+ "volunteering": {
+  "n": "Volontärarbete",
+  "d": "Hjälp andra och träffa människor som bryr sig.",
+  "kit": [
+   "Inget att köpa"
+  ],
+  "plan": [
+   "Välj en sak",
+   "Delta i ett evenemang",
+   "Hjälp till varje vecka i en månad",
+   "Ta med en vän"
+  ]
+ },
+ "meditation": {
+  "n": "Meditation",
+  "d": "Tio tysta minuter som förändrar hela dagen.",
+  "kit": [
+   "Gratis app eller timer"
+  ],
+  "plan": [
+   "Sitt i 5 minuter",
+   "Meditera 10 dagar i rad",
+   "Testa gåmeditation",
+   "Sitt i 20 minuter"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Myntsamlande",
+  "d": "Historia i din hand, från växelmynt till antika mynt.",
+  "kit": [
+   "Myntalbum",
+   "Förstoringsglas"
+  ],
+  "plan": [
+   "Sortera dina växelmynt",
+   "Välj ett tema",
+   "Besök en myntmässa",
+   "Komplettera en uppsättning"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Frimärkssamlande",
+  "d": "Små konstverk från varje land och epok.",
+  "kit": [
+   "Insticksbok",
+   "Frimärkstång",
+   "Blandat paket"
+  ],
+  "plan": [
+   "Sortera ett blandat paket",
+   "Välj ett tema",
+   "Byt med en samlare",
+   "Fyll en sida"
+  ]
+ },
+ "vinyl": {
+  "n": "Vinylskivor",
+  "d": "Musik du kan hålla i, vända på och lyssna på från början till slut.",
+  "kit": [
+   "Enkel skivspelare",
+   "Två skivor"
+  ],
+  "plan": [
+   "Installera skivspelaren",
+   "Köp en begagnad skiva",
+   "Rengör skivorna ordentligt",
+   "Besök en skivmässa"
+  ]
+ },
+ "cards": {
+  "n": "Samlarkort",
+  "d": "Sport-, Pokémon- eller Magic-kort att samla på och byta.",
+  "kit": [
+   "Startlek eller paket",
+   "Pärm och fickor"
+  ],
+  "plan": [
+   "Öppna dina första paket",
+   "Lär dig kortens värde",
+   "Byt i en lokal affär",
+   "Komplettera ett set"
+  ]
+ }
+}

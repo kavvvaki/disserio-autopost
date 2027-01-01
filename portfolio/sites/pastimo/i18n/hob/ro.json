@@ -1,0 +1,1175 @@
+{
+ "chess": {
+  "n": "Șah",
+  "d": "Strategie și logică pe 64 de pătrate, online sau pe o tablă adevărată.",
+  "kit": [
+   "Tablă și piese",
+   "Ceas de șah"
+  ],
+  "plan": [
+   "Învață cum se mută fiecare piesă",
+   "Joacă 5 meciuri împotriva calculatorului",
+   "Învață două deschideri",
+   "Joacă un meci cotat online"
+  ]
+ },
+ "board-games": {
+  "n": "Jocuri de societate",
+  "d": "Seri cu prietenii în jurul mesei: jocuri de strategie, de petrecere și cooperative.",
+  "kit": [
+   "Un joc de inițiere (Ticket to Ride, Carcassonne)",
+   "Huse pentru cărți"
+  ],
+  "plan": [
+   "Citește regulile cu voce tare împreună cu prietenii",
+   "Joacă trei jocuri într-o singură seară",
+   "Încearcă un joc cooperativ",
+   "Găzduiește-ți prima seară de jocuri"
+  ]
+ },
+ "puzzles": {
+  "n": "Puzzle-uri",
+  "d": "O imagine liniștitoare care se leagă piesă cu piesă.",
+  "kit": [
+   "Puzzle de 500 de piese",
+   "Covoraș pentru puzzle"
+  ],
+  "plan": [
+   "Sortează piesele de la margine",
+   "Termină rama",
+   "Completează un bloc de culoare pe zi",
+   "Înrămează sau lipește imaginea terminată"
+  ]
+ },
+ "rubiks-cube": {
+  "n": "Speedcubing",
+  "d": "Rezolvă cubul, apoi învață să o faci din ce în ce mai repede.",
+  "kit": [
+   "Cub magnetic de viteză",
+   "Aplicație cu cronometru"
+  ],
+  "plan": [
+   "Învață metoda pentru începători",
+   "Rezolvă-l fără notițe",
+   "Obține sub 2 minute",
+   "Învață primele trucuri F2L"
+  ]
+ },
+ "crosswords": {
+  "n": "Careuri și puzzle-uri logice",
+  "d": "Cuvinte, numere și logică: sudoku, careuri, nonograme.",
+  "kit": [
+   "Caiet cu puzzle-uri",
+   "Un creion bun"
+  ],
+  "plan": [
+   "Rezolvă un puzzle ușor pe zi",
+   "Încearcă trei tipuri de puzzle-uri",
+   "Treci la nivelul mediu",
+   "Rezolvă unul dificil fără indicii"
+  ]
+ },
+ "video-games": {
+  "n": "Jocuri video",
+  "d": "Povești, lumi și competiție pe PC, consolă sau telefon.",
+  "kit": [
+   "Un joc gratuit pentru început",
+   "Controller"
+  ],
+  "plan": [
+   "Alege un joc în funcție de starea ta de spirit",
+   "Termină primul capitol",
+   "Joacă în mod cooperativ cu un prieten",
+   "Termină primul tău joc"
+  ]
+ },
+ "drawing": {
+  "n": "Desen",
+  "d": "Creion și hârtie: de la mâzgăleli la schițe reale.",
+  "kit": [
+   "Caiet de schițe",
+   "Creioane HB-6B",
+   "Gumă de șters și ascuțitoare"
+  ],
+  "plan": [
+   "Desenează forme simple în fiecare zi",
+   "Copiază un obiect după natură",
+   "Desenează un chip în proporții",
+   "Umple o pagină dublă din caietul de schițe"
+  ]
+ },
+ "watercolor": {
+  "n": "Pictură în acuarelă",
+  "d": "Culori luminoase și vibrante care se întrepătrund pe hârtia udă.",
+  "kit": [
+   "Vopsele, 12 culori",
+   "Două pensule",
+   "Hârtie de 300 g",
+   "Bandă adezivă și borcan cu apă"
+  ],
+  "plan": [
+   "Exersează spălările și degradeurile",
+   "Pictează un cer în trei straturi",
+   "Pictează primul tău peisaj",
+   "Fă o felicitare cadou"
+  ]
+ },
+ "oil-painting": {
+  "n": "Pictură în ulei",
+  "d": "Vopsea bogată și cu uscare lentă, pe care o poți remodela zile întregi.",
+  "kit": [
+   "Set de start pentru ulei",
+   "Pensule și șpaclu de pictură",
+   "Pânze pe șasiu",
+   "Solvent fără miros"
+  ],
+  "plan": [
+   "Amestecă un catalog de culori",
+   "Pictează o natură moartă simplă",
+   "Încearcă pictura în strat direct (alla prima)",
+   "Termină un tablou mic pentru perete"
+  ]
+ },
+ "digital-art": {
+  "n": "Artă digitală",
+  "d": "Desenează pe o tabletă sau telefon cu posibilitate infinită de anulare.",
+  "kit": [
+   "Aplicație gratuită (Krita, Ibis Paint)",
+   "Tabletă grafică"
+  ],
+  "plan": [
+   "Învață straturile și pensulele",
+   "Urmărește conturul și recolorează o fotografie",
+   "Desenează un personaj",
+   "Publică o lucrare terminată"
+  ]
+ },
+ "calligraphy": {
+  "n": "Caligrafie",
+  "d": "Litere frumoase cu un stilou cu pensulă sau peniță.",
+  "kit": [
+   "Stilouri cu pensulă (brush pens)",
+   "Bloc de exersare"
+  ],
+  "plan": [
+   "Exersează liniile de bază",
+   "Scrie alfabetul",
+   "Scrie un citat",
+   "Caligrafiază o felicitare sau un poster"
+  ]
+ },
+ "photography": {
+  "n": "Fotografie",
+  "d": "Vezi lumea diferit: lumină, încadrare și momente.",
+  "kit": [
+   "Camera telefonului tău",
+   "Trepied pentru telefon",
+   "Aplicație de editare"
+  ],
+  "plan": [
+   "Fă 20 de fotografii folosind regula treimilor",
+   "Prinde ora de aur",
+   "Editează cele mai bune cinci fotografii",
+   "Fă o serie de 9 fotografii"
+  ]
+ },
+ "film-photography": {
+  "n": "Fotografie pe film",
+  "d": "Fotografie lentă: 36 de cadre și bucuria așteptării.",
+  "kit": [
+   "Aparat foto pe film utilizat",
+   "Role de film",
+   "Developare"
+  ],
+  "plan": [
+   "Încarcă prima ta rolă",
+   "Trage o rolă întreagă într-o săptămână",
+   "Du-o la developat",
+   "Alege cel mai bun cadru de imprimat"
+  ]
+ },
+ "pottery": {
+  "n": "Olărit",
+  "d": "Argilă în mâinile tale: boluri, căni și obiecte pe care chiar le folosești.",
+  "kit": [
+   "Lecție de încercare la un studio",
+   "Argilă cu uscare la aer de încercat acasă"
+  ],
+  "plan": [
+   "Ia o lecție de probă",
+   "Fă un vas prin ciupire",
+   "Centrează argila pe roata olarului",
+   "Smălțuiește și coace prima ta căniță"
+  ]
+ },
+ "sculpting": {
+  "n": "Modelaj în lut",
+  "d": "Figurine și miniaturi din lut polimeric sau care se usucă la aer.",
+  "kit": [
+   "Set cu lut polimeric",
+   "Unelte de modelaj"
+  ],
+  "plan": [
+   "Modelează forme simple",
+   "Fă un animal mic",
+   "Coace-l și pictează-l",
+   "Fă o figurină cadou"
+  ]
+ },
+ "writing": {
+  "n": "Scriere creativă",
+  "d": "Povești, poezii sau un roman, câte o pagină pe rând.",
+  "kit": [
+   "Caiet sau aplicație gratuită",
+   "Carte despre scris"
+  ],
+  "plan": [
+   "Scrie 300 de cuvinte pe zi",
+   "Termină o poveste de o pagină",
+   "Rescrie-o o dată",
+   "Împărtășește-o cu un cititor"
+  ]
+ },
+ "journaling": {
+  "n": "Jurnal",
+  "d": "Câteva rânduri pe zi care îți limpezesc mintea.",
+  "kit": [
+   "Caiet",
+   "Pix"
+  ],
+  "plan": [
+   "Scrie 3 rânduri în fiecare seară",
+   "Încearcă o listă de recunoștință",
+   "Scrie despre un obiectiv",
+   "Recitește luna trecută"
+  ]
+ },
+ "knitting": {
+  "n": "Tricotat",
+  "d": "Eșarfe, căciuli și pulovere făcute de tine.",
+  "kit": [
+   "Ace de 5 mm",
+   "Două gheme de lână"
+  ],
+  "plan": [
+   "Învață montarea ochiurilor și punctul pe față",
+   "Tricotează un pătrat",
+   "Învață punctul pe dos",
+   "Termină o eșarfă"
+  ]
+ },
+ "crochet": {
+  "n": "Croșetat",
+  "d": "O croșetă, forme infinite: jucării, genți, pturi.",
+  "kit": [
+   "Set de croșete",
+   "Fire de bumbac"
+  ],
+  "plan": [
+   "Învață ochiul de lanț și piciorușul simplu",
+   "Croșetează un suport de pahar",
+   "Fă un pătrat bunicuță",
+   "Termină o jucărie mică"
+  ]
+ },
+ "embroidery": {
+  "n": "Broderie",
+  "d": "Imagini cusute pe material, de la simple la spectaculoase.",
+  "kit": [
+   "Gherghef",
+   "Set de fire muline",
+   "Material textil și ace"
+  ],
+  "plan": [
+   "Învață cinci cusături de bază",
+   "Cusează o floare mică",
+   "Încearcă un model",
+   "Înrămează prima ta lucrare"
+  ]
+ },
+ "sewing": {
+  "n": "Cusut",
+  "d": "Repară, modifică și creează-ți propriile haine.",
+  "kit": [
+   "Kit de cusut de bază",
+   "Material textil",
+   "Mașină de cusut second-hand"
+  ],
+  "plan": [
+   "Cusează o cusătură dreaptă",
+   "Fă tivul unei perechi de pantaloni",
+   "Fă o geantă tip tote",
+   "Cusează o bluză simplă"
+  ]
+ },
+ "woodworking": {
+  "n": "Prelucrarea lemnului",
+  "d": "Rafturi, cutii și mobilă din lemn masiv.",
+  "kit": [
+   "Fierăstrău de mână",
+   "Cleme de strângere",
+   "Șmirghel și aracet",
+   "Ochelari de protecție"
+  ],
+  "plan": [
+   "Învață tăieturi sigure",
+   "Construiește o cutie simplă",
+   "Fă un raft",
+   "Finisează cu ulei sau lac"
+  ]
+ },
+ "woodcarving": {
+  "n": "Cioplirea lemnului",
+  "d": "Un cuțit, o bucată de lemn și o lingură până în weekend.",
+  "kit": [
+   "Cuțit de cioplit",
+   "Blocuri de tei",
+   "Mănușă anti-tăiere"
+  ],
+  "plan": [
+   "Învață prize sigure",
+   "Cioplește o formă simplă",
+   "Cioplește o lingură",
+   "Finisează cu ulei"
+  ]
+ },
+ "leathercraft": {
+  "n": "Marochinărie",
+  "d": "Portofele, curele și huse care țin ani de zile.",
+  "kit": [
+   "Kit de unelte de start",
+   "Resturi de piele",
+   "Ață și ace"
+  ],
+  "plan": [
+   "Învață cusătura șelărească",
+   "Fă un suport de chei",
+   "Fă un portofel de carduri",
+   "Brunisează și finisează marginile"
+  ]
+ },
+ "jewelry": {
+  "n": "Fabricarea bijuteriilor",
+  "d": "Brățări, cercei și coliere cu mărgele și sârmă.",
+  "kit": [
+   "Set de clești",
+   "Mărgele și accesorii de prindere"
+  ],
+  "plan": [
+   "Fă o brățară elastică",
+   "Învață bucle simple",
+   "Fă cercei",
+   "Proiectează un colier"
+  ]
+ },
+ "candle-making": {
+  "n": "Fabricarea lumânărilor",
+  "d": "Lumânări parfumate în borcane, făcute într-o seară.",
+  "kit": [
+   "Ceară de soia",
+   "Fitiluri și borcane",
+   "Ulei parfumat"
+  ],
+  "plan": [
+   "Fă prima ta lumânare în borcan",
+   "Încearcă două arome",
+   "Adaugă culoare",
+   "Fă un set cadou"
+  ]
+ },
+ "soap-making": {
+  "n": "Fabricarea săpunului",
+  "d": "Săpun topit și turnat cu culori și arome.",
+  "kit": [
+   "Bază de săpun",
+   "Forme de turnare",
+   "Culori și arome"
+  ],
+  "plan": [
+   "Fă un săpun simplu",
+   "Adaugă culoare și aromă",
+   "Fă un săpun în straturi",
+   "Pregătește un set cadou"
+  ]
+ },
+ "origami": {
+  "n": "Origami",
+  "d": "Un pătrat de hârtie devine o macara, o cutie, o stea.",
+  "kit": [
+   "Hârtie origami"
+  ],
+  "plan": [
+   "Împăturește un cocor",
+   "Împăturește o cutie",
+   "Încearcă origami modular",
+   "Împăturește o ghirlandă din 20 de piese"
+  ]
+ },
+ "scale-models": {
+  "n": "Machete",
+  "d": "Avioane, tancuri și nave, lipite și pictate manual.",
+  "kit": [
+   "Model de nivel începător",
+   "Cutter și lipici",
+   "Vopsele și pensulă"
+  ],
+  "plan": [
+   "Construiește un kit cu îmbinare prin presare",
+   "Pictează piese mici",
+   "Încearcă tehnica de îmbătrânire (weathering)",
+   "Termină un model pentru raft"
+  ]
+ },
+ "miniature-painting": {
+  "n": "Pictură de miniaturi",
+  "d": "Figurine mici, detalii mari: fantasy, sci-fi, istorie.",
+  "kit": [
+   "Set de vopsele pentru începători",
+   "Pensule fine",
+   "Grund"
+  ],
+  "plan": [
+   "Dă cu grund o figurină",
+   "Aplică culorile de bază",
+   "Învață tehnicile wash și dry-brush",
+   "Termină o figurină de colecție"
+  ]
+ },
+ "lego": {
+  "n": "Construcții LEGO",
+  "d": "Construiește seturi sau propriile creații, piesă cu piesă.",
+  "kit": [
+   "Un set de dimensiune medie",
+   "Cărămizi în vrac"
+  ],
+  "plan": [
+   "Construiește un set după manual",
+   "Reconstruiește-l în ceva nou",
+   "Construiește propria ta scenă",
+   "Împărtășește-ți creația"
+  ]
+ },
+ "3d-printing": {
+  "n": "Printare 3D",
+  "d": "Printează piese, jucării și reparații pentru casa ta.",
+  "kit": [
+   "Imprimantă 3D pentru începători",
+   "Rolă de filament PLA"
+  ],
+  "plan": [
+   "Printează un model de test",
+   "Printează ceva util",
+   "Învață să-ți configurezi propriile setări în slicer",
+   "Proiectează și printează propria piesă"
+  ]
+ },
+ "electronics": {
+  "n": "Electronică și Arduino",
+  "d": "Lumina care clipește, senzori și roboței.",
+  "kit": [
+   "Kit de start Arduino",
+   "Ciocan de lipit"
+  ],
+  "plan": [
+   "Aprinde intermitent un LED",
+   "Citește datele de la un senzor",
+   "Construiește o lumină de veghe",
+   "Fă un mic proiect pentru casă"
+  ]
+ },
+ "programming": {
+  "n": "Programare",
+  "d": "Creează jocuri, site-uri și unelte cu ajutorul codului.",
+  "kit": [
+   "Curs gratuit și editor"
+  ],
+  "plan": [
+   "Scrie primul tău program",
+   "Creează un joc mic",
+   "Construiește o pagină web",
+   "Publică un proiect online"
+  ]
+ },
+ "drones": {
+  "n": "Pilotare de drone",
+  "d": "Zboară, filmează de sus și navighează prin porți de cursă.",
+  "kit": [
+   "Minidronă cu cameră",
+   "Acumulatoare de rezervă"
+  ],
+  "plan": [
+   "Află regulile locale",
+   "Menține zborul staționar și aterizează în siguranță",
+   "Filmează un scurt clip",
+   "Editează un videoclip aerian"
+  ]
+ },
+ "astronomy": {
+  "n": "Astronomie",
+  "d": "Luna, planete și galaxii chiar din curtea ta.",
+  "kit": [
+   "Aplicație hartă stelară",
+   "Binoclu 10x50",
+   "Telescop pentru începători"
+  ],
+  "plan": [
+   "Găsește cinci constelații",
+   "Vezi lunile lui Jupiter",
+   "Observă craterele Lunii",
+   "Participă la o întâlnire de astronomie"
+  ]
+ },
+ "video-editing": {
+  "n": "Editare video",
+  "d": "Transformă clipurile în povești cu muzică și tăieturi.",
+  "kit": [
+   "Editor gratuit (DaVinci, CapCut)",
+   "Microfon pentru voce"
+  ],
+  "plan": [
+   "Taie un clip de 30 de secunde",
+   "Adaugă muzică și titluri",
+   "Fă un videoclip de călătorie",
+   "Postează un video finalizat"
+  ]
+ },
+ "guitar": {
+  "n": "Chitară",
+  "d": "De la primele acorduri la cântece în jurul focului.",
+  "kit": [
+   "Chitară acustică second-hand",
+   "Acordor și capo",
+   "Pene de chitară"
+  ],
+  "plan": [
+   "Învață patru acorduri",
+   "Schimbă acordurile în ritm",
+   "Cântă prima ta melodie",
+   "Cântă o melodie pentru cineva"
+  ]
+ },
+ "piano": {
+  "n": "Pian și orgă electronică",
+  "d": "Melodii, acorduri și muzica pe care ai vrut mereu să o cânți.",
+  "kit": [
+   "Claviatură cu 61 de clape",
+   "Căști",
+   "Aplicație de învățare"
+  ],
+  "plan": [
+   "Învață notele de pe clape",
+   "Cântă cu ambele mâini",
+   "Cântă o piesă simplă",
+   "Învață o melodie care îți place"
+  ]
+ },
+ "ukulele": {
+  "n": "Uculele",
+  "d": "Mic, vesel și cel mai rapid instrument pentru a cânta melodii.",
+  "kit": [
+   "Uculele sopran",
+   "Acordor"
+  ],
+  "plan": [
+   "Învață Do, Lam, Fa, Sol (C, Am, F, G)",
+   "Fă o bătaie ritmică (strum)",
+   "Cântă o piesă întreagă",
+   "Cântă în timp ce cânți la instrument"
+  ]
+ },
+ "singing": {
+  "n": "Canto",
+  "d": "Respirație, intonație și melodiile tale preferate.",
+  "kit": [
+   "Aplicație vocală gratuită",
+   "Microfon pentru înregistrare"
+  ],
+  "plan": [
+   "Învață exerciții de respirație",
+   "Fă game vocale zilnic",
+   "Înregistrează o melodie",
+   "Cântă la karaoke"
+  ]
+ },
+ "drums": {
+  "n": "Tobe",
+  "d": "Ritm pe care îl simți în tot corul.",
+  "kit": [
+   "Pad de practică și bețe",
+   "Lecție sau tobe electronice mai târziu"
+  ],
+  "plan": [
+   "Ține bețele corect",
+   "Cântă un ritm de bază",
+   "Cântă pe fundalul unei melodii",
+   "Încearcă un set real la un studio"
+  ]
+ },
+ "music-production": {
+  "n": "Producție muzicală",
+  "d": "Beat-uri și piese pe un laptop, fără a fi nevoie de un instrument.",
+  "kit": [
+   "DAW gratuit (GarageBand, LMMS)",
+   "Căști",
+   "Tastatură MIDI"
+  ],
+  "plan": [
+   "Fă un buclă de 4 măsuri (loop)",
+   "Construiește un beat complet",
+   "Mixează o piesă",
+   "Lansează prima ta piesă"
+  ]
+ },
+ "djing": {
+  "n": "DJing",
+  "d": "Mixează piese și ține lumea pe ringul de dans.",
+  "kit": [
+   "Aplicație de DJ gratuită",
+   "Controler pentru începători"
+  ],
+  "plan": [
+   "Învață potrivirea beat-urilor (beatmatching)",
+   "Mixează două piese",
+   "Înregistrează un mix de 20 de minute",
+   "Pune muzică pentru prieteni"
+  ]
+ },
+ "running": {
+  "n": "Alergare",
+  "d": "Cel mai simplu sport: iei adidașii și ai ieșit pe ușă.",
+  "kit": [
+   "Pantofi de alergare",
+   "Aplicație de alergare gratuită"
+  ],
+  "plan": [
+   "Mergi pe jos și aleargă 20 de minute",
+   "Aleargă 10 minute fără oprire",
+   "Aleargă 3 km",
+   "Participă la un parkrun de 5 km"
+  ]
+ },
+ "cycling": {
+  "n": "Ciclism",
+  "d": "Mergi mai departe decât crezi, în oraș sau pe dealuri.",
+  "kit": [
+   "Bicicleta pe care o ai sau una de închiriat",
+   "Cască",
+   "Lumini"
+  ],
+  "plan": [
+   "O tură de 30 de minute",
+   "Planifică un traseu de 20 km",
+   "Alătură-te unei turede grup",
+   "Mergi 50 km într-o zi"
+  ]
+ },
+ "swimming": {
+  "n": "Înot",
+  "d": "Un antrenament pentru tot corul, blând cu articulațiile.",
+  "kit": [
+   "Abonament la piscină",
+   "Ochelari și cască de înot"
+  ],
+  "plan": [
+   "Înoată 4 lungimi de bazin",
+   "Învață respirația pentru stilul liber (crawl)",
+   "Înoată 500 m",
+   "Înoată 1 km fără oprire"
+  ]
+ },
+ "yoga": {
+  "n": "Yoga",
+  "d": "Forță, echilibru și liniște pe o singură salteluță.",
+  "kit": [
+   "Salteluță de yoga",
+   "Cursuri video gratuite"
+  ],
+  "plan": [
+   "Fă o sesiune de 15 minute",
+   "Menține poziția de scândură (plank) un minut",
+   "Învață salutul soarelui",
+   "Practică 20 de zile din 30"
+  ]
+ },
+ "climbing": {
+  "n": "Cățărat",
+  "d": "Rezolvi puzzle-uri cu tot corul pe un panou de cățărat.",
+  "kit": [
+   "Bilet de o zi și pantofi de închiriat",
+   "Papuci proprii mai târziu"
+  ],
+  "plan": [
+   "Încearcă bouldering-ul",
+   "Cățărește-te pe cinci trasee ușoare",
+   "Învață să cazi în siguranță",
+   "Termină un traseu mai greu"
+  ]
+ },
+ "hiking": {
+  "n": "Drumeții",
+  "d": "Trasee, priveliști și un termos cu ceai la vârf.",
+  "kit": [
+   "Pantofi confortabili",
+   "Rucsac de zi",
+   "Sticlă de apă"
+  ],
+  "plan": [
+   "Mergi pe un traseu de 5 km",
+   "Planifică un traseu cu o aplicație de hărți",
+   "Fă o drumeție de 12 km",
+   "Alătură-te unei drumeții de grup"
+  ]
+ },
+ "football": {
+  "n": "Fotbal",
+  "d": "Cel mai popular sport din lume, jucat cu prietenii după muncă.",
+  "kit": [
+   "Minge",
+   "Ghete"
+  ],
+  "plan": [
+   "Loviții mingea de 10 ori fără să cadă",
+   "Participă la un meci spontan (pickup game)",
+   "Joacă săptămânal timp de o lună",
+   "Înscrie-te într-o ligă amatoare"
+  ]
+ },
+ "basketball": {
+  "n": "Baschet",
+  "d": "Aruncă la coș singur sau joacă 3x3 cu prietenii.",
+  "kit": [
+   "Minge",
+   "Teren în apropiere"
+  ],
+  "plan": [
+   "Înscrie 20 de aruncări libere",
+   "Învață intrarea la coș (layup)",
+   "Joacă un meci 3x3",
+   "Participă la un meci săptămânal"
+  ]
+ },
+ "tennis": {
+  "n": "Tenis",
+  "d": "Un duel rapid pe care îl poți juca toată viața.",
+  "kit": [
+   "Rachetă",
+   "Mingci",
+   "Oră de teren"
+  ],
+  "plan": [
+   "Lovește 20 de mingi de forehand la rând",
+   "Învață să servești",
+   "Joacă un set",
+   "Participă la clasamentul unui club"
+  ]
+ },
+ "table-tennis": {
+  "n": "Tenis de masă",
+  "d": "Reflexe rapide, masă mică, distracție mare.",
+  "kit": [
+   "Set de palete și mingi"
+  ],
+  "plan": [
+   "Schimbă mingea de 30 de ori",
+   "Învață efectul (topspin)",
+   "Joacă un meci complet până la 11",
+   "Participă la o seară de club"
+  ]
+ },
+ "skateboarding": {
+  "n": "Skateboarding",
+  "d": "Echilibru, scheme și orașul drept teren de joacă.",
+  "kit": [
+   "Skateboard complet",
+   "Cască și protecții"
+  ],
+  "plan": [
+   "Împinge-te și oprește-te în siguranță",
+   "Dă-te pe o pantă lină",
+   "Învață un ollie",
+   "Mergi la un skatepark"
+  ]
+ },
+ "martial-arts": {
+  "n": "Arte marțiale",
+  "d": "Disciplină, condiție fizică și autoapărare.",
+  "kit": [
+   "Clsă de probă",
+   "Uniformă mai târziu"
+  ],
+  "plan": [
+   "Mergi la o clasă de probă",
+   "Învață o poziție de bază și mișcări",
+   "Antrenează-te de două ori pe săptămână",
+   "Treci primul tău examen de grad"
+  ]
+ },
+ "dance": {
+  "n": "Dans",
+  "d": "Salsa, hip-hop sau contemporan: mișcă-te pe muzică.",
+  "kit": [
+   "Clsă de probă",
+   "Încălțăminte confortabilă"
+  ],
+  "plan": [
+   "Mergi la o clasă de probă",
+   "Învață un pas de bază",
+   "Danează o coregrafie scurtă",
+   "Mergi la o seară de dans social"
+  ]
+ },
+ "fishing": {
+  "n": "Pescuit",
+  "d": "Dimineți liniștite pe malul apei și prima captură.",
+  "kit": [
+   "Set de lansetă și mulinetă",
+   "Anse și momeli",
+   "Permis acolo unde este necesar"
+  ],
+  "plan": [
+   "Află regulile locale",
+   "Fă două noduri",
+   "Prinde primul tău pește",
+   "Pescuiește într-un loc nou"
+  ]
+ },
+ "gardening": {
+  "n": "Grădinărit pe balcon",
+  "d": "Verdețuri, roșii și flori în ghivece.",
+  "kit": [
+   "Ghivece și pământ",
+   "Semințe",
+   "Stropitoare"
+  ],
+  "plan": [
+   "Semană verdețuri",
+   "Replantează răsadurile",
+   "Hrănește și taie",
+   "Recoltează primele tale frunze"
+  ]
+ },
+ "houseplants": {
+  "n": "Plante de apartament",
+  "d": "O casă verde și plante care cresc odată cu tine.",
+  "kit": [
+   "Două plante ușor de întreținut",
+   "Ghivece și pământ"
+  ],
+  "plan": [
+   "Alege plante ușor de întreținut",
+   "Găsește lumina potrivită",
+   "Ia un butaș",
+   "Replantează o plantă"
+  ]
+ },
+ "birdwatching": {
+  "n": "Observarea păsărilor",
+  "d": "Învață despre păsările din jur și zărește vizitatori rari.",
+  "kit": [
+   "Aplicație gratuită de identificare a păsărilor",
+   "Binoclu 8x42"
+  ],
+  "plan": [
+   "Identifică 5 păsări lângă casa ta",
+   "Învață 3 cântece",
+   "Vizitează un parc în zori",
+   "Atinge 30 de specii"
+  ]
+ },
+ "foraging": {
+  "n": "Cules de ciuperci",
+  "d": "Plimbări în pădure și coșuri cu ciuperci, cu atenție.",
+  "kit": [
+   "Coș și cuțit",
+   "Ghid de teren"
+  ],
+  "plan": [
+   "Mergi cu cineva experimentat în cules",
+   "Învață 3 specii sigure",
+   "Găsește primul tău loc",
+   "Gătește ce știi sigur că e bun"
+  ]
+ },
+ "aquarium": {
+  "n": "Acvaristică",
+  "d": "O mică lume vie pe raftul tău.",
+  "kit": [
+   "Acvariu de 30 l cu filtru",
+   "Plante și pietriș",
+   "Kit de testare"
+  ],
+  "plan": [
+   "Ciclează acvariul",
+   "Adaugă plante",
+   "Adaugă primii tăi pești",
+   "Menține o rutină săptămânală de îngrijire"
+  ]
+ },
+ "camping": {
+  "n": "Camping",
+  "d": "Nopți sub stele și cafea de dimineață la foc.",
+  "kit": [
+   "Închiriază un cort mai întâi",
+   "Sac de dormit",
+   "Lanternă frontală"
+  ],
+  "plan": [
+   "Montează un cort acasă",
+   "Mergi cu cortul o noapte aproape",
+   "Gătește pe un aragaz portabil",
+   "Fă o excursie de două nopți"
+  ]
+ },
+ "geocaching": {
+  "n": "Geocaching",
+  "d": "O vânătoare de comori la nivel mondial cu telefonul tău.",
+  "kit": [
+   "Aplicație de geocaching gratuită"
+  ],
+  "plan": [
+   "Găsește prima ta ascunzătoare",
+   "Găsește cinci într-o săptămână",
+   "Găsește o ascunzătoare tip puzzle",
+   "Ascunde propria ta comoară"
+  ]
+ },
+ "travel": {
+  "n": "Excursii de weekend",
+  "d": "Locuri noi aproape de casă, planificate într-o seară.",
+  "kit": [
+   "Bilete de tren sau autobuz",
+   "Aplicație cu hărți"
+  ],
+  "plan": [
+   "Alege trei locuri la cel mult 3 ore distanță",
+   "Planifică o excursie de o zi",
+   "Fă o excursie cu o noapte în oraș",
+   "Creează o poveste foto"
+  ]
+ },
+ "cooking": {
+  "n": "Gătit",
+  "d": "Mâncăruri adevărate de la zero, mai bune decât cele comandate.",
+  "kit": [
+   "Cuțit bun",
+   "Aplicație gratuită de rețete"
+  ],
+  "plan": [
+   "Gătește 3 cine simple",
+   "Perfecționează un sos",
+   "Gătește pentru prieteni",
+   "Fă un preparat fără rețetă"
+  ]
+ },
+ "baking": {
+  "n": "Patiserie și copt",
+  "d": "Pâine, prăjituri și fursecuri care umplu casa de miros îmbietor.",
+  "kit": [
+   "Cântar de bucătărie",
+   "Tavă de copt și hârtie de copt",
+   "Bol de amestecare"
+  ],
+  "plan": [
+   "Coace fursecuri",
+   "Coace o pâine",
+   "Fă o prăjitură",
+   "Coace pentru o petrecere"
+  ]
+ },
+ "sourdough": {
+  "n": "Pâine cu maia",
+  "d": "Maia vie, aluat dospit încet și o crustă crocantă.",
+  "kit": [
+   "Borcan pentru maia",
+   "Făină",
+   "Coș de dospire"
+  ],
+  "plan": [
+   "Crește o maia",
+   "Coace prima ta pâine",
+   "Învață modelarea aluatului",
+   "Crestează un model"
+  ]
+ },
+ "coffee": {
+  "n": "Barista acasă",
+  "d": "Pour-over, presă franceză sau espresso acasă.",
+  "kit": [
+   "Dripper pentru pour-over",
+   "Râșniță manuală",
+   "Cafea boabe proaspătă"
+  ],
+  "plan": [
+   "Prepară cafea pour-over",
+   "Reglează finețea măcinării",
+   "Gustă trei origini",
+   "Fă latte art"
+  ]
+ },
+ "fermentation": {
+  "n": "Fermentare",
+  "d": "Kombucha, kimchi și murături cu culturi vii.",
+  "kit": [
+   "Borcane",
+   "Sare și mirodenii"
+  ],
+  "plan": [
+   "Fă varză murată",
+   "Prepară kombucha",
+   "Fă kimchi",
+   "Împarte un borcan"
+  ]
+ },
+ "tea": {
+  "n": "Ceremonia ceaiului",
+  "d": "Ceai vrac, infuzare lentă și liniște.",
+  "kit": [
+   "Gaiwan sau ceainic",
+   "Trei ceaiuri de gustat"
+  ],
+  "plan": [
+   "Prepară ceaiul verde cum trebuie",
+   "Încearcă oolong",
+   "Gustă un pu-erh",
+   "Găzduiește o seară a ceaiului"
+  ]
+ },
+ "languages": {
+  "n": "Învățarea unei limbi străine",
+  "d": "O limbă nouă îți deschide oameni și locuri noi.",
+  "kit": [
+   "Aplicație gratuită (Duolingo, Anki)",
+   "Manual"
+  ],
+  "plan": [
+   "Învață 100 de cuvinte",
+   "Ai o discuție de 5 minute",
+   "Urmărește un show cu subtitrări",
+   "Vorbește cu un vorbitor nativ"
+  ]
+ },
+ "reading": {
+  "n": "Cititul",
+  "d": "O carte pe lună sau o lună într-o carte.",
+  "kit": [
+   "Permis de bibliotecă",
+   "E-reader mai târziu"
+  ],
+  "plan": [
+   "Citește 20 de pagini pe zi",
+   "Termină o carte",
+   "Scrie o recenzie scurtă",
+   "Alătură-te unui club de lectură"
+  ]
+ },
+ "history": {
+  "n": "Istorie și genealogie",
+  "d": "Arborele tău genealogic și poveștile din spatele lui.",
+  "kit": [
+   "Site gratuit pentru arbore genealogic",
+   "Cereri la arhive"
+  ],
+  "plan": [
+   "Întreabă rudele de nume",
+   "Construiește trei generații",
+   "Găsește un document de arhivă",
+   "Scrie o poveste de familie"
+  ]
+ },
+ "public-speaking": {
+  "n": "Vorbitul în public",
+  "d": "Vorbește clar și cu încredere în fața oamenilor.",
+  "kit": [
+   "Vizitează un club de vorbire"
+  ],
+  "plan": [
+   "Înregistrează o discuție de 2 minute",
+   "Vizitează un club de vorbire",
+   "Ține un discurs scurt",
+   "Vorbește la un eveniment"
+  ]
+ },
+ "volunteering": {
+  "n": "Voluntariat",
+  "d": "Ajută-i pe alții și cunoaște oameni cărora le pasă.",
+  "kit": [
+   "Nimic de cumpărat"
+  ],
+  "plan": [
+   "Alege o cauză",
+   "Participă la un eveniment",
+   "Ajută săptămânal timp de o lună",
+   "Adu un prieten"
+  ]
+ },
+ "meditation": {
+  "n": "Meditație",
+  "d": "Zece minute de liniște care schimbă întreaga zi.",
+  "kit": [
+   "Aplicație gratuită sau cronometru"
+  ],
+  "plan": [
+   "Stai în liniște 5 minute",
+   "Meditează 10 zile la rând",
+   "Încearcă meditația în mers",
+   "Stai în liniște 20 de minute"
+  ]
+ },
+ "coin-collecting": {
+  "n": "Colecționare de monede",
+  "d": "Istorie în palma ta, de la mărunțișul din buzunar la monede antice.",
+  "kit": [
+   "Clasor de monede",
+   "Lupă"
+  ],
+  "plan": [
+   "Sortează mărunțișul din buzunar",
+   "Alege o temă",
+   "Vizitează un târg de numismatică",
+   "Completează un set"
+  ]
+ },
+ "stamp-collecting": {
+  "n": "Colecționare de timbre",
+  "d": "Opere de artă mici din fiecare țară și epocă.",
+  "kit": [
+   "Clasor",
+   "Pensetă pentru timbre",
+   "Pachet mixt"
+  ],
+  "plan": [
+   "Sortează un pachet mixt",
+   "Alege o temă",
+   "Schimbă cu un colecționar",
+   "Umple o pagină"
+  ]
+ },
+ "vinyl": {
+  "n": "Discuri de vinil",
+  "d": "Muzică pe care o ții în mână, o întorci și o asculți de la început până la sfârșit.",
+  "kit": [
+   "Pick-up de nivel începător",
+   "Două discuri"
+  ],
+  "plan": [
+   "Configurează pick-up-ul",
+   "Cumpără un disc folosit",
+   "Curăță discurile corespunzător",
+   "Vizitează un târg de discuri"
+  ]
+ },
+ "cards": {
+  "n": "Cărți de colecție",
+  "d": "Cărți cu sporturi, Pokémon sau Magic de colecționat și schimbat.",
+  "kit": [
+   "Pachet de start sau pachete",
+   "Dosar și folii de protecție"
+  ],
+  "plan": [
+   "Deschide primele pachete",
+   "Află valoarea cărților",
+   "Schimbă la un magazin local",
+   "Completează un set"
+  ]
+ }
+}
