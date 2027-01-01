@@ -1,0 +1,49 @@
+name: klod2-draw
+# Рисунки тем для блога и новостей: та же модель FLUX.2 klein 4B (Apache 2.0) на обычном процессоре. Не больше трёх машин сразу.
+on: { push: { branches: ['ikikoma-klod2'], paths: ['cpu.json', 'cpu.py'] } }
+permissions: { contents: read }
+concurrency: klod2-draw
+jobs:
+  plan:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    outputs: { n: '${{ steps.a.outputs.n }}' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - id: a
+        run: python3 -c "import json;J=json.load(open('cpu.json'));print('n='+json.dumps(list(range(min(9,J.get('machines',3),len(J['frames']))))))" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 350
+    strategy: { fail-fast: false, matrix: { n: '${{ fromJson(needs.plan.outputs.n) }}' } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - id: c
+        uses: actions/cache@v4
+        with: { path: m, key: klein-q8-1 }
+      - name: Модель и программа
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          nproc; free -g | head -2; mkdir -p m; cd m
+          if [ ! -f ok ]; then
+            H=https://huggingface.co
+            g() { f=$(curl -fsSL "$H/api/models/$1/tree/main$3" | python3 -c "import json,sys,re;L=[x['path'] for x in json.load(sys.stdin) if re.search(r'$2',x['path'])];print(L[0])"); echo "$1 $f"; curl -fsSL --retry 3 -o $4 "$H/$1/resolve/main/$f"; }
+            g leejet/FLUX.2-klein-4B-GGUF '(?i)q8_0.*gguf$' '' dit.gguf
+            g unsloth/Qwen3-4B-GGUF 'Q8_0\.gguf$' '' llm.gguf
+            g Comfy-Org/flux2-klein-4B 'vae.*safetensors$' '?recursive=true' vae.safetensors
+            gh release view -R leejet/stable-diffusion.cpp --json tagName,assets --jq '.tagName,.assets[].name'
+            gh release download -R leejet/stable-diffusion.cpp -p '*Linux*x86_64.zip' -D z && unzip -qo z/*.zip -d sd && rm -r z && touch ok
+          fi
+          ls -la . sd
+      - name: Модель для аниме (Z-Anime, Apache 2.0)
+        run: |
+          if grep -q '"model": "z"' cpu.json; then mkdir -p za; H=https://huggingface.co; curl -fsSL "$H/api/models/SeeSee21/Z-Anime/tree/main?recursive=true" > /tmp/t.json
+          python3 -c "import json;L=[(x['path'],x.get('size')) for x in json.load(open('/tmp/t.json')) if x['type']=='file'];print(*[l for l in L if 'step' in l[0] or 'ae' in l[0] or 'gguf' in l[0]],sep=chr(10))"
+          for k in 4step 8step; do [ "$(N=${{ matrix.n }} K=$k python3 cpu.py need)" = 1 ] || continue; f=$(K=$k python3 -c "import json,os;print([x['path'] for x in json.load(open('/tmp/t.json')) if os.environ['K'] in x['path'] and 'aio' not in x['path'] and 'fp8' in x['path'] and x['path'].endswith('.safetensors')][0])"); curl -fsSL --retry 3 -o za/$k.safetensors "$H/SeeSee21/Z-Anime/resolve/main/$f"; done
+          f=$(python3 -c "import json;print([x['path'] for x in json.load(open('/tmp/t.json')) if x['path'].split('/')[-1]=='ae.safetensors'][0])"); curl -fsSL --retry 3 -o za/ae.safetensors "$H/SeeSee21/Z-Anime/resolve/main/$f"; ls -la za; df -h . | tail -1; fi
+      - run: pip install -q --break-system-packages pillow || pip install -q pillow; N=${{ matrix.n }} python3 cpu.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'pic${{ matrix.n }}', path: art, retention-days: 3 }
