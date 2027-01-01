@@ -35,11 +35,12 @@ MODELS = {
 # ---------------- Расписание на день (время UTC; Астана = UTC+5) ----------------
 # В каждом запуске выполняются задания своей «смены». "auto" — язык выбирается сам.
 SLOTS = {
-    "s1": [("tg", "auto"), ("ig_post", "auto"), ("fb", "auto")],   # 10:07 — Telegram, пост Instagram, Facebook
-    "s2": [("ig_story", "auto"), ("threads", "auto")],             # 12:37 — сторис, Threads
-    "s3": [("ig_reel", "auto"), ("ig_story", "auto")],             # 15:07 — Reels, сторис
-    "s4": [("tg", "auto"), ("threads", "auto")],                   # 18:07 — Telegram, Threads
-    "s5": [("ig_reel", "auto"), ("ig_story", "auto"), ("threads", "auto")],  # 20:37 — 2-й Reels, сторис, Threads
+    # 01.01.2027: Instagram, Facebook и Threads отданы сайту IKIKOMA (решение владельца), Disserio остаётся в Telegram
+    "s1": [("tg", "auto")],   # 10:07 — Telegram
+    "s2": [],
+    "s3": [],
+    "s4": [("tg", "auto")],   # 18:07 — Telegram
+    "s5": [],
 }
 KK_SHARE = 0.15  # доля публикаций на казахском в каждой соцсети, остальное — на русском
 CRON_SLOT = {"7 5 * * *": "s1", "37 7 * * *": "s2", "7 10 * * *": "s3", "7 13 * * *": "s4", "37 15 * * *": "s5"}
