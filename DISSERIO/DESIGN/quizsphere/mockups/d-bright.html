@@ -1,0 +1,95 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuizSphere — D «Солнечная викторина»</title><link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#0E1A3B;--ink2:#56618A;--bg:#EEF5FF;--card:#fff;--tan:#FF6A3D;--tan2:#E9541F;--sky:#3B9BFF;--sun:#FFC738;--mint:#22C3A6;--t-tan:#FFE6DC;--t-sky:#DCEBFF;--t-sun:#FFF1C7;--t-mint:#D9F6EF;--t-pink:#FFE1EE;--r:28px;--sh:0 14px 40px -18px rgba(14,26,59,.28)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Onest,system-ui,sans-serif}
+h1,h2,h3,.un{font-family:Unbounded,sans-serif;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.top{display:flex;align-items:center;gap:26px;height:84px}
+.logo{display:flex;align-items:center;gap:10px;font:800 23px Unbounded}
+.mark{width:42px;height:42px;border-radius:14px 14px 14px 4px;background:var(--tan);display:grid;place-items:center;color:#fff;font:800 24px Unbounded;box-shadow:0 8px 18px -8px var(--tan)}
+.nav{display:flex;gap:4px;font-weight:600}.nav a{padding:10px 14px;border-radius:999px}.nav a.on{background:#fff}
+.search{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:12px 18px;width:280px;color:var(--ink2)}
+.ic{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700}
+.streak{background:var(--t-sun);border-radius:999px;padding:10px 16px;font-weight:700;display:flex;gap:6px;align-items:center}.streak img{width:22px}
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:10px;align-items:center;background:linear-gradient(160deg,#D6E8FF 0%,#EAF4FF 55%,#FFF4E8 100%);border-radius:44px;padding:56px 56px 56px 64px;overflow:hidden;min-height:560px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 16px 8px 8px;font-weight:700}
+.eyebrow b{background:var(--tan);color:#fff;border-radius:999px;padding:3px 10px;font-size:14px}
+h1{font-size:66px;line-height:1.03;margin:22px 0 18px;font-weight:800}
+.lead{font-size:20px;color:var(--ink2);max-width:33ch;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 18px Onest;padding:18px 28px;border-radius:999px;background:#fff;color:var(--ink);border:0}
+.btn.go{background:var(--tan);color:#fff;box-shadow:0 12px 24px -12px var(--tan)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}.facts span{background:rgba(255,255,255,.7);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.art{position:relative;height:470px}
+.sun{position:absolute;right:30px;top:40px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFD86B,var(--sun) 60%,#FFB21C)}
+.art img{position:absolute;filter:drop-shadow(0 22px 24px rgba(14,26,59,.22))}
+.q3d{width:250px;right:95px;top:70px;transform:rotate(8deg)}
+.g3d{width:150px;left:20px;top:220px}.t3d{width:118px;right:0;top:300px}.b3d{width:96px;left:90px;top:40px;transform:rotate(-12deg)}.p3d{width:110px;right:20px;top:0}.bk3d{width:108px;left:210px;bottom:0}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;font-weight:700;box-shadow:var(--sh);display:flex;gap:10px;align-items:center}
+.chip i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--t-mint);color:#0B8F77;font:800 14px Unbounded}
+.c1{left:0;top:120px}.c2{right:10px;bottom:30px}.c2 i{background:var(--t-tan);color:var(--tan2)}
+/* pills */
+.pills{display:flex;gap:12px;margin:26px 0 8px;overflow:auto;padding-bottom:6px}
+.pill{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 20px 8px 8px;font-weight:700}
+.pill img{width:40px;height:40px;border-radius:50%;background:var(--bg);padding:5px}
+.sec{margin:46px 0}.sec-h{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.sec-h h2{font-size:36px;margin:0}.more{font-weight:700;color:var(--tan2)}
+/* daily */
+.daily{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;background:var(--ink);color:#fff;border-radius:40px;padding:40px 44px;position:relative;overflow:hidden}
+.daily h2{font-size:40px;margin:10px 0}.daily p{color:#B9C3E6;margin:0 0 24px;max-width:38ch}
+.dk{color:var(--sun);font-weight:700}.dstats{display:flex;gap:30px;margin:6px 0 26px}.dstats b{font:800 28px Unbounded;display:block}.dstats span{color:#B9C3E6;font-size:15px}
+.grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-self:center}
+.grid10 i{aspect-ratio:1;border-radius:18px;background:#1D2B57;display:grid;place-items:center;font:800 20px Unbounded;color:#56618A;font-style:normal}
+.grid10 i.ok{background:var(--mint);color:#fff}.grid10 i.no{background:var(--tan);color:#fff}
+.share{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#1D2B57;border-radius:18px;padding:12px 16px;color:#DDE3F7;font-weight:600}
+/* topic cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tc{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.tc .ph{height:170px;display:grid;place-items:center;position:relative}.tc .ph img{width:120px;filter:drop-shadow(0 16px 16px rgba(14,26,59,.2))}
+.tc .lv{position:absolute;left:14px;top:14px;background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.tc .bd{padding:18px 20px 20px}.tc h3{font-size:20px;margin:0 0 6px}.tc p{margin:0;color:var(--ink2);font-size:15px}
+.tc .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.go-r{width:44px;height:44px;border-radius:50%;background:var(--tan);color:#fff;display:grid;place-items:center;font-weight:800}
+.prog{height:8px;border-radius:9px;background:var(--bg);flex:1;margin-right:14px;overflow:hidden}.prog i{display:block;height:100%;background:var(--mint)}
+/* phone */
+.phones{display:flex;gap:30px;padding:30px}
+.phone{width:390px;min-height:844px;background:var(--bg);border-radius:0;padding:14px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.pt{display:flex;align-items:center;gap:10px}.pt .logo{font-size:19px}.pt .mark{width:36px;height:36px;font-size:20px}.pt .sp{margin-left:auto}
+.bar{height:10px;border-radius:9px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--mint),#5BD8C2)}
+.qcard{background:#fff;border-radius:30px;padding:22px;text-align:center;box-shadow:var(--sh);position:relative}
+.qcard img{width:110px;margin:-6px auto 6px;display:block;filter:drop-shadow(0 14px 14px rgba(14,26,59,.2))}
+.qcard .meta{display:flex;justify-content:space-between;font-weight:700;color:var(--ink2);font-size:15px}.tm{background:var(--t-sun);color:var(--ink);border-radius:999px;padding:3px 12px}
+.qcard h3{font-size:25px;margin:6px 0 2px;line-height:1.2}
+.ans{display:flex;flex-direction:column;gap:10px}.an{background:#fff;border-radius:20px;padding:15px 16px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:12px;border:2px solid transparent}
+.an i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:800 14px Unbounded}
+.an.ok{border-color:var(--mint);background:var(--t-mint)}.an.ok i{background:var(--mint);color:#fff}.an.ok::after{content:"✓";margin-left:auto;color:#0B8F77;font-weight:800}
+.an.no{border-color:var(--tan);background:var(--t-tan)}.an.no i{background:var(--tan);color:#fff}
+.fact{background:var(--t-sky);border-radius:20px;padding:14px 16px;font-size:15px}
+.mhero{background:linear-gradient(160deg,#D6E8FF,#FFF4E8);border-radius:32px;padding:22px 20px 0;overflow:hidden}
+.mhero h1{font-size:34px;margin:14px 0 10px}.mhero .lead{font-size:17px;margin-bottom:18px}.mhero .btn{width:100%;justify-content:center}
+.mart{position:relative;height:250px}.mart img{position:absolute;filter:drop-shadow(0 18px 18px rgba(14,26,59,.22))}.mart .sun{width:220px;height:220px;right:40px;top:20px}.mart .q3d{width:150px;right:70px;top:30px}.mart .g3d{width:96px;left:10px;top:120px}.mart .t3d{width:80px;right:10px;top:150px}
+</style></head><body>
+<section id="home"><div class="wrap">
+<header class="top"><a class="logo"><span class="mark">?</span>QuizSphere</a><nav class="nav"><a class="on">Главная</a><a>Викторина дня</a><a>Темы</a><a>Учить</a></nav><div class="search">🔍 Флаги, космос, столицы…</div><span class="streak"><img src="img/fire.webp" alt="">3 дня</span><span class="ic">RU</span></header>
+<div class="hero"><div><span class="eyebrow"><b>Выпуск № 1</b>Викторина дня уже ждёт</span><h1>Проверь себя. Три минуты в день.</h1><p class="lead">Десять вопросов обо всём на свете: страны, космос, наука, история. Играйте сразу, без регистрации, и сравнивайте результат с друзьями.</p>
+<div class="cta"><a class="btn go">Играть викторину дня →</a><a class="btn">Выбрать тему</a></div><div class="facts"><span>10 вопросов</span><span>без регистрации</span><span>40 языков</span></div></div>
+<div class="art"><div class="sun"></div><img class="p3d" src="img/ringed_planet.webp" alt=""><img class="b3d" src="img/light_bulb.webp" alt=""><img class="q3d" src="img/red_question_mark.webp" alt=""><img class="g3d" src="img/globe_showing_europe-africa.webp" alt=""><img class="t3d" src="img/trophy.webp" alt=""><img class="bk3d" src="img/books.webp" alt="">
+<div class="chip c1"><i>B</i>Канберра</div><div class="chip c2"><i>⏱</i>12 секунд</div></div></div>
+<div class="pills"><a class="pill"><img src="img/globe_showing_europe-africa.webp" alt="">География</a><a class="pill"><img src="img/triangular_flag.webp" alt="">Флаги</a><a class="pill"><img src="img/microscope.webp" alt="">Наука</a><a class="pill"><img src="img/ringed_planet.webp" alt="">Космос</a><a class="pill"><img src="img/classical_building.webp" alt="">История</a><a class="pill"><img src="img/lion.webp" alt="">Животные</a><a class="pill"><img src="img/artist_palette.webp" alt="">Искусство</a><a class="pill"><img src="img/soccer_ball.webp" alt="">Спорт</a><a class="pill"><img src="img/musical_notes.webp" alt="">Музыка</a></div>
+<div class="sec"><div class="daily"><div><span class="dk">1 января · Выпуск № 1</span><h2>Викторина дня</h2><p>Одинаковые 10 вопросов для всех. Сыграйте, получите карточку результата и отправьте её другу.</p><div class="dstats"><div><b>10</b><span>вопросов</span></div><div><b>~3 мин</b><span>на игру</span></div><div><b>1</b><span>попытка</span></div></div><a class="btn go">Начать</a></div>
+<div class="grid10"><i class="ok">1</i><i class="ok">2</i><i class="no">3</i><i class="ok">4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><div class="share">Карточка: 🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜ · отправить другу</div></div></div></div>
+<div class="sec"><div class="sec-h"><h2>Популярные темы</h2><a class="more">Все темы →</a></div><div class="cards">
+<a class="tc"><div class="ph" style="background:var(--t-sky)"><span class="lv">3 уровня</span><img src="img/globe_showing_europe-africa.webp" alt=""></div><div class="bd"><h3>Столицы мира</h3><p>Все страны ООН</p><div class="row"><div class="prog"><i style="width:30%"></i></div><span class="go-r">→</span></div></div></a>
+<a class="tc"><div class="ph" style="background:var(--t-tan)"><span class="lv">4 уровня</span><img src="img/crossed_flags.webp" alt=""></div><div class="bd"><h3>Флаги стран</h3><p>Угадай страну по флагу</p><div class="row"><div class="prog"><i style="width:0"></i></div><span class="go-r">→</span></div></div></a>
+<a class="tc"><div class="ph" style="background:var(--t-mint)"><span class="lv">3 уровня</span><img src="img/test_tube.webp" alt=""></div><div class="bd"><h3>Химические элементы</h3><p>Символы и номера</p><div class="row"><div class="prog"><i style="width:0"></i></div><span class="go-r">→</span></div></div></a>
+<a class="tc"><div class="ph" style="background:var(--t-sun)"><span class="lv">2 уровня</span><img src="img/rocket.webp" alt=""></div><div class="bd"><h3>Планеты и луны</h3><p>Солнечная система</p><div class="row"><div class="prog"><i style="width:0"></i></div><span class="go-r">→</span></div></div></a>
+</div></div></div></section>
+<div class="phones">
+<section id="mhome" class="phone"><div class="pt"><a class="logo"><span class="mark">?</span>QuizSphere</a><span class="streak sp"><img src="img/fire.webp" alt="">3</span></div>
+<div class="mhero"><span class="eyebrow"><b>№ 1</b>Викторина дня</span><h1>Проверь себя. Три минуты в день.</h1><p class="lead">Десять вопросов обо всём на свете. Без регистрации.</p><a class="btn go">Играть →</a><div class="mart"><div class="sun"></div><img class="q3d" src="img/red_question_mark.webp" alt=""><img class="g3d" src="img/globe_showing_europe-africa.webp" alt=""><img class="t3d" src="img/trophy.webp" alt=""></div></div>
+<div class="pills" style="margin:0"><a class="pill"><img src="img/globe_showing_europe-africa.webp" alt="">География</a><a class="pill"><img src="img/triangular_flag.webp" alt="">Флаги</a><a class="pill"><img src="img/microscope.webp" alt="">Наука</a></div></section>
+<section id="q" class="phone"><div class="pt"><a class="logo"><span class="mark">?</span></a><b>Вопрос 4 из 10</b><span class="streak sp">✕</span></div><div class="bar"><i></i></div>
+<div class="qcard"><div class="meta"><span>География</span><span class="tm">⏱ 11 с</span></div><img src="img/globe_showing_europe-africa.webp" alt=""><h3>Какая столица у Австралии?</h3></div>
+<div class="ans"><div class="an no"><i>A</i>Сидней</div><div class="an ok"><i>B</i>Канберра</div><div class="an"><i>C</i>Мельбурн</div><div class="an"><i>D</i>Перт</div></div>
+<div class="fact">💡 Канберру построили как компромисс между Сиднеем и Мельбурном.</div><a class="btn go" style="justify-content:center">Дальше →</a></section>
+</div></body></html>
