@@ -10381,5 +10381,225 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "antiplagiat-ii-voprosy-kotorye-stoit-zadat-ispolnitelyu",
+  "svc": "snizhenie-ii",
+  "topic": "антиплагиат ии: вопросы, которые стоит задать исполнителю",
+  "ai": "gemini/gemini-3.5-flash-lite",
+  "ru": {
+   "slug": "antiplagiat-ii-voprosy-kotorye-stoit-zadat-ispolnitelyu",
+   "svc": "snizhenie-ii",
+   "title": "Антиплагиат ИИ: вопросы, которые стоит задать исполнителю",
+   "desc": "Как проверить исполнителя студенческой работы на умение обходить антиплагиат ИИ? Вопросы для контроля качества и честный разбор критериев.",
+   "sec": [
+    [
+     "Почему проверка на искусственный интеллект стала проблемой",
+     [
+      "Современные системы проверки текста все точнее определяют материалы, написанные нейросетями. Университетские системы и антиплагиат ИИ анализируют стилистику, лексику, логические связки и предсказуемость формулировок. Если курсовая или дипломная полностью сгенерирована, система сразу подсветит фрагменты с искусственным происхождением.",
+      "Для студентов это означает риск отправки на доработку еще до содержательной проверки научным руководителем. Именно поэтому при заказе технической документации, чертежей или аналитических разделов важно заранее понимать, какими методами исполнитель планирует убрать ии из текста и добиться нужных процентов оригинальности."
+     ],
+     []
+    ],
+    [
+     "Технические дисциплины: специфика проверки кода и схем",
+     [
+      "Гуманитарные работы проверяются по одним критериям, а точные науки — по совершенно другим. Когда студенты сдают сложные инженерные проекты, где затрагивается программирование, проверка систем антиплагиата работает иначе. Стандартные алгоритмы могут некорректно считывать код, фрагменты формул или специфические термины.",
+      "Если вам требуется плк и микроконтроллеры помощь Тольятти или узкоспециализированные инженерные расчеты, исполнитель должен четко понимать специфику оформления технической документации. Нельзя просто скопировать код из открытых источников или сгенерировать его в нейросети без ручной адаптации."
+     ],
+     []
+    ],
+    [
+     "Графическая часть и чертежи: подводные камни",
+     [
+      "Сложные инженерные проекты редко обходятся без графических материалов. Когда студенты планируют заказать чертежи на заказ Липецк или выполняют их самостоятельно, возникает вопрос оформления пояснительной записки к ним. Текст должен полностью соответствовать ГОСТам и методическим указаниям вуза.",
+      "Типичная ошибка исполнителей — использование шаблонных описаний из интернета, которые система вуза мгновенно распознает как заимствования или результат работы алгоритмов. Качественная пояснительная записка пишется на основе конкретных расчетов, выполненных для вашей задачи, а не скачивается из готовых баз."
+     ],
+     []
+    ],
+    [
+     "Главные вопросы исполнителю перед началом работы",
+     [
+      "Прежде чем утверждать заказ, задайте специалисту несколько конкретных вопросов. Это поможет оценить его квалификацию и защитить себя от некачественного выполнения работы. Ниже приведены основные критерии проверки:",
+      "Как именно будет обеспечиваться оригинальность текста без потери технического смысла?",
+      "Используются ли в работе автоматические генераторы текста или материал пишется с нуля на основе литературы?",
+      "Предусмотрена ли ручная переработка сгенерированных фрагментов, чтобы снизить процент ии до безопасного уровня?",
+      "Как оформляются ссылки на источники, нормативные документы, ГОСТы и техническую литературу?",
+      "Что входит в гарантийные обязательства, если вузовская проверка выявит заимствования?"
+     ],
+     []
+    ],
+    [
+     "Типичные ошибки студентов при проверке на заимствования",
+     [
+      "Многие учащиеся пытаются решить проблему оригинальности техническими методами, которые легко вычисляются кафедрами. Использование различных онлайн-скриптов для изменения кодировки файла, скрытые символы или автоматическая замена букв приводят к тому, что документ просто не открывается у преподавателя.",
+      "Другая крайность — слепое доверие сервисам автоперевода. Если перевести иностранную статью через переводчик и вставить в диплом, текст будет изобиловать неечественными оборотами, которые моментально фиксирует антиплагиат ИИ. Работа должна выглядеть так, будто ее написал студент, владеющий материалом."
+     ],
+     []
+    ],
+    [
+     "Когда разумно обратиться за помощью к профессионалам",
+     [
+      "Самостоятельная подготовка диплома или крупного проекта — это стандартный путь студента. Однако в ряде случаев привлечение профильных специалистов становится оправданным шагом. Например, если у вас катастрофически не хватает времени из-за работы или если тема требует работы со сложным специализированным софтом.",
+      "Обращаться за помощью стоит тогда, когда вы сами понимаете суть задачи, можете защитить проект перед комиссией, но вам нужна поддержка в трудоемких расчетах, оформлении графики или вычитке текста, чтобы успешно убрать ии из текста и пройти университетский контроль."
+     ],
+     []
+    ],
+    [
+     "Чек-лист для проверки готового проекта",
+     [
+      "Перед тем как нести работу на кафедру или отправлять руководителю, пройдите по этому короткому списку контроля:",
+      "Проверьте текст в системе, максимально приближенной к вузовской (желательно по полному тарифу антиплагиата с подключенными модулями поиска).",
+      "Убедитесь, что все формулы, таблицы и списки литературы оформлены по методичке вашего учебного заведения.",
+      "Внимательно прочитайте работу самостоятельно: в тексте не должно быть резких скачков стиля, странных терминов и логических разрывов, характерных для сырого машинного перевода.",
+      "Убедитесь, что вы сами понимаете суть написанного и можете пояснить любой график, расчет или строчку кода на защите."
+     ],
+     []
+    ]
+   ]
+  },
+  "en": {
+   "slug": "antiplagiat-ii-voprosy-kotorye-stoit-zadat-ispolnitelyu",
+   "svc": "snizhenie-ii",
+   "title": "AI Anti-Plagiarism: Questions to Ask the Expert",
+   "desc": "How to evaluate a student work expert's ability to bypass AI anti-plagiarism checks? Quality control questions and an honest breakdown of criteria.",
+   "sec": [
+    [
+     "Why AI Detection Has Become a Problem",
+     [
+      "Modern text verification systems are becoming increasingly accurate at identifying materials written by neural networks. University systems and AI anti-plagiarism tools analyze style, vocabulary, logical connections, and the predictability of formulations. If a term paper or thesis is entirely generated, the system will immediately highlight fragments of artificial origin.",
+      "For students, this means the risk of being sent for revision even before the academic advisor reviews the content. That is why when ordering technical documentation, drawings, or analytical sections, it is important to understand in advance how the expert plans to remove AI from the text and achieve the required originality percentages."
+     ],
+     []
+    ],
+    [
+     "Technical Disciplines: The Specifics of Code and Circuit Verification",
+     [
+      "Humanities papers are checked using one set of criteria, while exact sciences follow completely different ones. When students submit complex engineering projects involving programming, anti-plagiarism systems operate differently. Standard algorithms may incorrectly read code, formula fragments, or specific terms.",
+      "If you require PLC and microcontroller assistance in Tolyatti or highly specialized engineering calculations, the expert must clearly understand the specifics of formatting technical documentation. You cannot simply copy code from open sources or generate it in a neural network without manual adaptation."
+     ],
+     []
+    ],
+    [
+     "Graphics and Drawings: Pitfalls",
+     [
+      "Complex engineering projects rarely do without graphic materials. When students plan to order custom drawings in Lipetsk or complete them independently, the question of formatting the explanatory note arises. The text must fully comply with state standards (GOSTs) and university methodological guidelines.",
+      "A typical mistake made by experts is using template descriptions from the internet, which the university system instantly recognizes as borrowings or algorithmic output. A high-quality explanatory note is written based on specific calculations performed for your task rather than downloaded from ready-made databases."
+     ],
+     []
+    ],
+    [
+     "Main Questions to Ask the Expert Before Starting Work",
+     [
+      "Before approving the order, ask the specialist a few specific questions. This will help assess their qualifications and protect you against poor-quality work. Below are the main evaluation criteria:",
+      "How exactly will text originality be ensured without losing technical meaning?",
+      "Are automatic text generators used in the work, or is the material written from scratch based on literature?",
+      "Is manual reworking of generated fragments provided to reduce the AI percentage to a safe level?",
+      "How are citations for sources, regulatory documents, GOSTs, and technical literature formatted?",
+      "What is included in the warranty obligations if the university check detects borrowings?"
+     ],
+     []
+    ],
+    [
+     "Typical Student Mistakes During Plagiarism Checks",
+     [
+      "Many learners attempt to solve the originality problem using technical methods that are easily detected by academic departments. Using various online scripts to change file encoding, hidden characters, or automatic letter replacement results in the document simply failing to open for the instructor.",
+      "Another extreme is blind trust in automated translation services. If you translate a foreign article via a translator and insert it into a thesis, the text will be full of unnatural turns of phrase that AI anti-plagiarism tools instantly flag. The work should look as though it was written by a student who commands the material."
+     ],
+     []
+    ],
+    [
+     "When It Is Reasonable to Seek Professional Help",
+     [
+      "Preparing a thesis or major project independently is the standard path for a student. However, in a number of cases, involving specialized professionals becomes a justified step. For example, if you are catastrophically short on time due to work or if the topic requires working with complex specialized software.",
+      "You should seek help when you understand the essence of the task yourself and can defend the project before the commission, but you need support with labor-intensive calculations, graphic formatting, or proofreading to successfully remove AI from the text and pass university controls."
+     ],
+     []
+    ],
+    [
+     "Checklist for Reviewing the Completed Project",
+     [
+      "Before taking the work to the department or submitting it to your advisor, go through this short checklist:",
+      "Check the text in a system as close to the university's as possible (preferably via the full tariff of an anti-plagiarism service with connected search modules).",
+      "Ensure that all formulas, tables, and reference lists are formatted according to your educational institution's guidelines.",
+      "Carefully read the work yourself: the text should not contain sharp style jumps, strange terms, and logical gaps typical of raw machine translation.",
+      "Make sure you understand the essence of what is written and can explain any chart, calculation, or line of code during your defense."
+     ],
+     []
+    ]
+   ]
+  },
+  "kk": {
+   "slug": "antiplagiat-ii-voprosy-kotorye-stoit-zadat-ispolnitelyu",
+   "svc": "snizhenie-ii",
+   "title": "Жасанды интеллект антиплагиаты: орындаушыға қоюға тиіс сұрақтар",
+   "desc": "Студенттік жұмыстың орындаушысының жасанды интеллект антиплагиатын айналып өту қабілетін қалай тексеруге болады? Сапаны бақылауға арналған сұрақтар және критерийлердің шынайы талдауы.",
+   "sec": [
+    [
+     "Жасанды интеллектке тексеру неліктен мәселеге айналды",
+     [
+      "Мәтінді тексерудің заманауи жүйелері нейрожелілер арқылы жазылған материалдарды бұрынғыдан да дәл анықтай бастады. Университет жүйелері мен жасанды интеллект антиплагиаты стилистиканы, лексиканы, логикалық байланыстарды және тұжырымдардың болжамдылығын талдайды. Егер курстық немесе дипломдық жұмыс толығымен генерацияланған болса, жүйе бірден жасанды шығу тегі бар фрагменттерді көрсетеді.",
+      "Студенттер үшін бұл ғылыми жетекшінің мазмұндық тексеруінен бұрын жұмысты қайта өңдеуге жіберу қаупін білдіреді. Дәл сол себепті техникалық құжаттамаға, сызбаларға немесе аналитикалық бөлімдерге тапсырыс берген кезде орындаушының мәтіннен жасанды интеллектті қандай әдістермен алып тастап, қажетті оригиналдық пайызына қол жеткізетінін алдын ала түсіну маңызды."
+     ],
+     []
+    ],
+    [
+     "Техникалық пәндер: код пен сұлбаларды тексеру ерекшелігі",
+     [
+      "Гуманитарлық жұмыстар бір критерийлер бойынша тексерілсе, нақты ғылымдар мүлде басқаша тексеріледі. Студенттер бағдарламалауды қамтитын күрделі инженерлік жобаларды тапсырған кезде, антиплагиат жүйелерінің жұмысы өзгеше жұмыс істейді. Стандартты алгоритмдер кодты, формула фрагменттерін немесе арнайы терминдерді қате оқуы мүмкін.",
+      "Егер сізге ПЛК және микроконтроллерлер бойынша Тольятти көмегі немесе арнайы инженерлік есептер қажет болса, орындаушы техникалық құжаттаманы ресімдеу ерекшелігін нақты түсінуі тиіс. Ашық көздерден кодты жай ғана көшіруге немесе қолмен бейімдеусіз нейрожеліде генерациялауға болмайды."
+     ],
+     []
+    ],
+    [
+     "Графикалық бөлім және сызбалар: жасырын тұстары",
+     [
+      "Күрделі инженерлік жобалар графикалық материалдарсыз сирек орындалады. Студенттер Липецк қаласына сызбаларға тапсырыс беруді жоспарлағанда немесе оларды өз бетінше орындаған кезде, оларға түсіндірме жазбаны ресімдеу мәселесі туындайды. Мәтін ГОСТ стандарттарына және ЖОО-ның әдістемелік нұсқауларына толық сәйкес келуі тиіс.",
+      "Орындаушылардың жиі жіберетін қатесі — ЖОО жүйесі бірден кірме немесе алгоритмдер жұмысының нәтижесі ретінде танитын интернеттегі үлгілік сипаттамаларды қолдану. Сапалы түсіндірме жазба дайын базалардан жүктелмей, сіздің тапсырмаңыз үшін орындалған нақты есептеулер негізінде жазылады."
+     ],
+     []
+    ],
+    [
+     "Жұмысты бастамас бұрын орындаушыға қойылатын басты сұрақтар",
+     [
+      "Тапсырысты бекітпе бұрын, маманға бірнеше нақты сұрақ қойыңыз. Бұл оның біліктілігін бағалауға және сапасыз орындалған жұмыстан қорғануға көмектеседі. Төменде тексерудің негізгі критерийлері келтірілген:",
+      "Мәтіннің оригиналдығы техникалық мағынасын жоғалтпай нақты қалай қамтамасыз етіледі?",
+      "Жұмыста автоматты мәтін генераторлары қолданыла ма, әлде материал әдебиеттер негізінде нөлден бастап жазыла ма?",
+      "Жасанды интеллект пайызын қауіпсіз деңгейге дейін төмендету үшін генерацияланған фрагменттерді қолмен қайта өңдеу қарастырылған ба?",
+      "Дереккөздерге, нормативтік құжаттарға, ГОСТтарға және техникалық әдебиеттерге сілтемелер қалай ресімделеді?",
+      "ЖОО тексеруі кірмелерді анықтаған жағдайда кепілдік міндеттемелеріне не кіреді?"
+     ],
+     []
+    ],
+    [
+     "Студенттердің кірмелерді тексеру кезінде жіберетін жиі қателіктері",
+     [
+      "Көптеген білім алушылар кафедралар оңай анықтайтын техникалық әдістер арқылы оригиналдық мәселесін шешуге тырысады. Файлдың кодталуын өзгертуге арналған әртүрлі онлайн-скрипттерді қолдану, жасырын символдар немесе әріптерді автоматты түрде алмастыру құжаттың оқытушыда жай ғана ашылмауына әкеледі.",
+      "Тағы бір шектен шығу — автоаудару сервистеріне соқыр сенім арту. Егер шетелдік мақаланы аудармашы арқылы аударып, дипломға енгізсеңіз, мәтін жасанды интеллект антиплагиаты бірден тіркейтін табиғи емес айналымдарға толы болады. Жұмыс оны материалды меңгерген студент жазғандай көрінуі тиіс."
+     ],
+     []
+    ],
+    [
+     "Кәсіби мамандардың көмегіне жүгіну қашан орынды",
+     [
+      "Дипломды немесе ірі жобаны өз бетінше дайындау — бұл студенттің стандартты жолы. Алайда кейбір жағдайларда бейінді мамандарды тарту негізделген қадамға айналады. Мысалы, жұмыстың көптігінен уақытыңыз катастрофикалық түрде жетпесе немесе тақырып күрделі мамандандырылған бағдарламалық жасақтамамен жұмыс істеуді талап етсе.",
+      "Көмекке жүгіну тапсырманың мәнін өзіңіз түсініп, жобаны комиссия алдында қорғай алатын, бірақ мәтіннен жасанды интеллектті сәтті алып тастап, университет бақылауынан өту үшін еңбекті қажет ететін есептерде, графиканы ресімдеуде немесе мәтінді оқып шығуда қолдау қажет болған кезде тұрады."
+     ],
+     []
+    ],
+    [
+     "Дайын жобаны тексеруге арналған чек-лист",
+     [
+      "Жұмысты кафедраға апармас бұрын немесе жетекшіге жібермес бұрын, бұл қысқа бақылау тізімінен өтіңіз:",
+      "Мәтінді ЖОО жүйесіне барынша жақын жүйеде тексеріңіз (іздеу модулдері қосылған антиплагиаттың толық тарифі бойынша болғаны абзал).",
+      "Барлық формулалар, кестелер мен әдебиеттер тізімі оқу орныңыздың әдістемелігі бойынша ресімделгеніне көз жеткізіңіз.",
+      "Жұмысты өзіңіз мұқият оқып шығыңыз: мәтінде стилдің күрт өзгеруі, біртүрлі терминдер мен шикі машиналық аудармаға тән логикалық үзілістер болмауы тиіс.",
+      "Жазылғандардың мәнін өзіңіз түсінетініңізге және қорғауда кез келген график, есеп немесе код жолын түсіндіре алатыныңызға көз жеткізіңіз."
+     ],
+     []
+    ]
+   ]
+  }
  }
 ]
