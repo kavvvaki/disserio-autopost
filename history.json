@@ -3560,6 +3560,20 @@
    "palette": "red",
    "service": "perevod-redaktura",
    "theme": "study"
+  },
+  {
+   "at": "2027-01-01T20:48+00:00",
+   "task": "tg",
+   "lang": "ru",
+   "ai": "gemini/gemini-3.8-flash",
+   "engine": "v8",
+   "format": "v8",
+   "title": "Контент привлекает клиентов круглосуточно",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "coral",
+   "service": "biz",
+   "theme": "biz"
   }
  ],
  "photos": [
@@ -6241,6 +6255,17 @@
    "palette": "red",
    "idea": "Кристалды призмa таралған ғылыми мәтін бөліктерін біртұтас жарқыраған құжатқа жинайды.",
    "headline": "Жылтырат ғылыми мәтін"
+  },
+  {
+   "task": "tg",
+   "day": "2027-01-02",
+   "lang": "ru",
+   "service": "biz",
+   "direction": "cinema",
+   "layout": "typo",
+   "palette": "coral",
+   "idea": "Сложный кинетический хронометр из полированного титана и тёплого янтаря плавно вращается в невесомости, символизируя авт",
+   "headline": "Контент привлекает клиентов круглосуточно"
   }
  ],
  "music": [
