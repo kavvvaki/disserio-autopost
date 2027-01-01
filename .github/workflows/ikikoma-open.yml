@@ -1,0 +1,16 @@
+name: ikikoma-open
+# Открытая манга: берёт архивы, которые автор раздаёт сам, и готовит страницы. Ключей не получает, ничего не публикует.
+on: { push: { branches: ['manga-site'], paths: ['open.txt'] } }
+permissions: { contents: read }
+concurrency: ikikoma-open
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: pip install -q pillow && python3 open/look.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: open, path: /tmp/out, retention-days: 14 }
