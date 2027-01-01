@@ -10,7 +10,7 @@ jobs:
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 110
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python3 portfolio/sites/gamenexus/data/live_update.py
       # new releases from Steam (owner, 25.12.2026); a hiccup there never blocks the players and prices refresh
       - run: python3 portfolio/sites/gamenexus/data/steam_new.py
